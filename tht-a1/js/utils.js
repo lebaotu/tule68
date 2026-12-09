@@ -406,8 +406,10 @@
           wPara(wRun('Kết quả (.out)', { bold: true, pt: 11 }), { align: 'center', before: 15, after: 15 })
         ]
       }];
-      p.tests.forEach(function (t, ti) {
-        const inpPreview = t.input.length > 140 ? t.input.slice(0, 140) + '...' : t.input;
+      (p.tests || []).forEach(function (t, ti) {
+        const inpPreview = (global.THTTestGen && global.THTTestGen.previewInput)
+          ? global.THTTestGen.previewInput(t.input)
+          : (String(t.input).length > 140 ? String(t.input).slice(0, 140) + '...' : String(t.input));
         const outPreview = t.output.length > 120 ? t.output.slice(0, 120) + '...' : t.output;
         tRows.push({
           header: false,
@@ -425,19 +427,28 @@
     return wrapDocx(parts.join(''));
   };
 
-  THTUtils.buildTestsZip = function (exam) {
+  THTUtils.buildTestsZip = async function (exam) {
     const entries = [];
-    exam.items.forEach(function (item, idx) {
+    for (let idx = 0; idx < exam.items.length; idx++) {
+      const item = exam.items[idx];
       const p = item.problem;
+      if (typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function') {
+        await global.THT_ENSURE_PROBLEM_DETAIL(p);
+      }
       const base = p.filename.replace(/\.py$/i, '');
       const folder = 'Bai' + (idx + 1) + '_' + base;
-      p.tests.forEach(function (t, ti) {
+      const rawTests = Array.isArray(p.tests) ? p.tests : [];
+      const matTests = (global.THTTestGen && typeof global.THTTestGen.materializeTests === 'function')
+        ? await global.THTTestGen.materializeTests(rawTests)
+        : rawTests;
+      for (let ti = 0; ti < matTests.length; ti++) {
+        const t = matTests[ti];
         const num = String(ti + 1).padStart(2, '0');
         entries.push({ name: folder + '/Test' + num + '/' + base + '.inp', data: t.input + '\n' });
         entries.push({ name: folder + '/Test' + num + '/' + base + '.out', data: t.output + '\n' });
-      });
-      entries.push({ name: folder + '/' + p.filename, data: p.solution + '\n' });
-    });
+      }
+      entries.push({ name: folder + '/' + p.filename, data: (p.solution || '') + '\n' });
+    }
     return THTUtils.buildZip(entries);
   };
 

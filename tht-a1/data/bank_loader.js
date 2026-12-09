@@ -1,4 +1,4 @@
-/* ===== Nạp và quản lý cấu trúc ngân hàng bài Tin học trẻ Bảng A1 (mở rộng đa ngôn ngữ) ===== */
+/* ===== Nạp ngân hàng bài dạng phân mảnh nạp lười (meta nhẹ + details nạp khi cần) ===== */
 (function (global) {
   'use strict';
 
@@ -62,6 +62,80 @@
   };
 
   global.THT_BANK_BATCHES = global.THT_BANK_BATCHES || [];
+  global.THT_BANK_META_BATCHES = global.THT_BANK_META_BATCHES || [];
+  global.THT_BANK_DETAIL_CHUNKS = global.THT_BANK_DETAIL_CHUNKS || {};
+
+  const loadingPromises = {};
+
+  function loadDetailChunk(batchTag) {
+    if (!batchTag) return Promise.resolve({});
+    if (global.THT_BANK_DETAIL_CHUNKS[batchTag]) {
+      return Promise.resolve(global.THT_BANK_DETAIL_CHUNKS[batchTag]);
+    }
+    if (loadingPromises[batchTag]) return loadingPromises[batchTag];
+    loadingPromises[batchTag] = new Promise(function (resolve, reject) {
+      const s = document.createElement('script');
+      s.src = 'data/details/detail_' + batchTag + '.js';
+      s.async = true;
+      s.onload = function () {
+        const chunk = global.THT_BANK_DETAIL_CHUNKS[batchTag];
+        if (!chunk) {
+          delete loadingPromises[batchTag];
+          reject(new Error('Tệp chi tiết đợt ' + batchTag + ' không có dữ liệu hợp lệ.'));
+          return;
+        }
+        resolve(chunk);
+      };
+      s.onerror = function () {
+        delete loadingPromises[batchTag];
+        reject(new Error('Không nạp được tệp dữ liệu chi tiết data/details/detail_' + batchTag + '.js'));
+      };
+      document.head.appendChild(s);
+    });
+    return loadingPromises[batchTag];
+  }
+
+  function attachDetail(p, chunk) {
+    if (!p || !chunk) return p;
+    const det = chunk[p.id];
+    if (det) {
+      p.solution = det.solution || '';
+      p.starterCode = det.starterCode || '';
+      p.testGeneratorNote = det.testGeneratorNote || '';
+      p.tests = Array.isArray(det.tests) ? det.tests : [];
+      p._detailLoaded = true;
+    }
+    return p;
+  }
+
+  global.THT_ENSURE_PROBLEM_DETAIL = async function (p) {
+    if (!p) return null;
+    if (p._detailLoaded || (p.solution && Array.isArray(p.tests) && p.tests.length > 0)) {
+      p._detailLoaded = true;
+      return p;
+    }
+    if (!p.batch) return p;
+    const chunk = await loadDetailChunk(p.batch);
+    return attachDetail(p, chunk);
+  };
+
+  global.THT_ENSURE_PROBLEMS_DETAIL = async function (list) {
+    if (!Array.isArray(list) || !list.length) return [];
+    const needed = new Set();
+    list.forEach(function (p) {
+      if (p && !p._detailLoaded && !(p.solution && Array.isArray(p.tests) && p.tests.length > 0) && p.batch) {
+        needed.add(p.batch);
+      }
+    });
+    await Promise.all(Array.from(needed).map(loadDetailChunk));
+    list.forEach(function (p) {
+      if (p && !p._detailLoaded && p.batch && global.THT_BANK_DETAIL_CHUNKS[p.batch]) {
+        attachDetail(p, global.THT_BANK_DETAIL_CHUNKS[p.batch]);
+      }
+    });
+    return list;
+  };
+
   global.THT_META = {
     categories: THT_CATEGORIES,
     catMap: Object.fromEntries(THT_CATEGORIES.map(function (c) { return [c.id, c.name]; })),
@@ -74,14 +148,18 @@
   global.THT_GET_DEFAULT_BANK = function () {
     const seen = new Set();
     const all = [];
-    for (let i = 0; i < global.THT_BANK_BATCHES.length; i++) {
-      const batch = global.THT_BANK_BATCHES[i];
+    const sources = global.THT_BANK_META_BATCHES.length
+      ? global.THT_BANK_META_BATCHES
+      : global.THT_BANK_BATCHES;
+    for (let i = 0; i < sources.length; i++) {
+      const batch = sources[i];
       if (!Array.isArray(batch)) continue;
       for (let j = 0; j < batch.length; j++) {
         const p = batch[j];
         if (!p || !p.id || seen.has(p.id)) continue;
         seen.add(p.id);
         if (!p.language) p.language = 'python';
+        if (!Array.isArray(p.steps)) p.steps = [];
         all.push(p);
       }
     }

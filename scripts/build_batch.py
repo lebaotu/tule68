@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Biên dịch một module nguồn Python (scripts/batches/batch_XX_src.py) thành tệp JS
-tht-a1/data/batch_XX.js bằng cách tự chạy lời giải mẫu trên mọi ví dụ và bộ test
-để tính kết quả chuẩn xác 100%, đồng thời cập nhật danh sách script trong tht-a1/index.html.
+Biên dịch module nguồn Python (scripts/batches/batch_XX_src.py) thành hai tệp nhỏ:
+- tht-a1/data/meta/meta_XX.js   (nhẹ, nạp khi khởi động: đề bài, ví dụ, lời giải từng bước)
+- tht-a1/data/details/detail_XX.js (nạp lười khi cần: lời giải mẫu, starterCode, bộ test có sinh test dài)
 """
 import importlib.util
 import io
@@ -12,7 +12,12 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import testgen
+
 DATA_DIR = os.path.join(ROOT, "tht-a1", "data")
+META_DIR = os.path.join(DATA_DIR, "meta")
+DETAIL_DIR = os.path.join(DATA_DIR, "details")
 INDEX_HTML = os.path.join(ROOT, "tht-a1", "index.html")
 
 
@@ -31,10 +36,11 @@ def run_sol(code, stdin_text):
 
 
 def update_index_html():
-    batches = sorted(
-        f for f in os.listdir(DATA_DIR) if re.match(r"^batch_\d+\.js$", f)
+    os.makedirs(META_DIR, exist_ok=True)
+    metas = sorted(
+        f for f in os.listdir(META_DIR) if re.match(r"^meta_\d+\.js$", f)
     )
-    tags = "\n".join(f'  <script src="data/{b}"></script>' for b in batches)
+    tags = "\n".join(f'  <script src="data/meta/{b}"></script>' for b in metas)
     html = open(INDEX_HTML, encoding="utf-8").read()
     new_html = re.sub(
         r"<!-- BANK_BATCHES_START -->.*?<!-- BANK_BATCHES_END -->",
@@ -43,16 +49,21 @@ def update_index_html():
         flags=re.S,
     )
     open(INDEX_HTML, "w", encoding="utf-8").write(new_html)
-    print(f"Updated tht-a1/index.html with {len(batches)} batch scripts.")
+    print(f"Updated tht-a1/index.html with {len(metas)} meta batch scripts.")
 
 
 def build_batch(src_path, batch_num):
+    os.makedirs(META_DIR, exist_ok=True)
+    os.makedirs(DETAIL_DIR, exist_ok=True)
     spec = importlib.util.spec_from_file_location("batch_src", src_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     raw_items = mod.PROBLEMS
 
-    built = []
+    batch_tag = f"{batch_num:02d}"
+    meta_list = []
+    detail_map = {}
+
     for item in raw_items:
         sol = item["solution"].strip()
         exs = []
@@ -71,17 +82,25 @@ def build_batch(src_path, batch_num):
         tests = []
         for idx, t in enumerate(item["tests"]):
             if isinstance(t, tuple):
-                t_in, st = str(t[0]).strip(), int(t[1])
+                raw_in, st = t[0], int(t[1])
             elif isinstance(t, dict):
-                t_in, st = str(t["input"]).strip(), int(t.get("subtest", 1 if idx < 4 else 2))
+                raw_in, st = t["input"], int(t.get("subtest", 1 if idx < 4 else 2))
             else:
-                t_in, st = str(t).strip(), (1 if idx < 4 else 2)
-            t_out = run_sol(sol, t_in)
-            tests.append({"input": t_in, "output": t_out, "subtest": st})
+                raw_in, st = t, (1 if idx < 4 else 2)
+            # Hỗ trợ cả chuỗi lẫn dict bộ sinh xác định trong file nguồn
+            mat_in = testgen.decode_input(raw_in).strip() if isinstance(raw_in, dict) else str(raw_in).strip()
+            t_out = run_sol(sol, mat_in)
+            stored_in = raw_in if isinstance(raw_in, dict) else testgen.encode_input(mat_in)
+            tests.append({"input": stored_in, "output": t_out, "subtest": st})
 
-        built.append({
+        steps = item.get("steps") or []
+        if isinstance(steps, str):
+            steps = [s.strip() for s in steps.splitlines() if s.strip()]
+
+        meta_list.append({
             "id": item["id"],
             "language": "python",
+            "batch": batch_tag,
             "title": item["title"].strip(),
             "filename": item["filename"].strip().upper(),
             "difficulty": item["difficulty"],
@@ -95,20 +114,38 @@ def build_batch(src_path, batch_num):
             "constraints": item["constraints"].strip(),
             "subtests": [item["subtests"][0].strip(), item["subtests"][1].strip()],
             "examples": exs,
+            "steps": steps,
+            "testCount": len(tests),
+        })
+
+        detail_map[item["id"]] = {
             "solution": sol,
             "starterCode": item["starterCode"].strip(),
             "testGeneratorNote": item.get("testGeneratorNote", "Gồm 4 test Subtest 1 và 6 test Subtest 2 có test biên.").strip(),
             "tests": tests,
-        })
+        }
 
-    out_path = os.path.join(DATA_DIR, f"batch_{batch_num:02d}.js")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(f"// Ngân hàng bài Tin học trẻ Bảng A1 - Đợt {batch_num} ({len(built)} bài)\n")
-        f.write("window.THT_BANK_BATCHES = window.THT_BANK_BATCHES || [];\n")
-        f.write("window.THT_BANK_BATCHES.push(")
-        json.dump(built, f, ensure_ascii=False, separators=(",", ":"))
+    meta_path = os.path.join(META_DIR, f"meta_{batch_tag}.js")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        f.write(f"// Ngân hàng THT Bảng A1 - Metadata Đợt {batch_num} ({len(meta_list)} bài)\n")
+        f.write("window.THT_BANK_META_BATCHES = window.THT_BANK_META_BATCHES || [];\n")
+        f.write("window.THT_BANK_META_BATCHES.push(")
+        json.dump(meta_list, f, ensure_ascii=False, separators=(",", ":"))
         f.write(");\n")
-    print(f"Built {out_path}: {len(built)} problems.")
+
+    detail_path = os.path.join(DETAIL_DIR, f"detail_{batch_tag}.js")
+    with open(detail_path, "w", encoding="utf-8") as f:
+        f.write(f"// Ngân hàng THT Bảng A1 - Chi tiết & Bộ test Đợt {batch_num} ({len(detail_map)} bài)\n")
+        f.write("window.THT_BANK_DETAIL_CHUNKS = window.THT_BANK_DETAIL_CHUNKS || {};\n")
+        f.write(f'window.THT_BANK_DETAIL_CHUNKS["{batch_tag}"] = ')
+        json.dump(detail_map, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+
+    print(
+        f"Built batch {batch_tag}: {len(meta_list)} problems | "
+        f"meta={os.path.getsize(meta_path)/1024:.1f}KB, "
+        f"detail={os.path.getsize(detail_path)/1024:.1f}KB"
+    )
     update_index_html()
 
 

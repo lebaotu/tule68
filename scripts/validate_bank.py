@@ -15,7 +15,12 @@ import time
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import testgen
+
 DATA_DIR = os.path.join(ROOT, "tht-a1", "data")
+META_DIR = os.path.join(DATA_DIR, "meta")
+DETAIL_DIR = os.path.join(DATA_DIR, "details")
 
 VALID_CATS = {
     "so-hoc", "chu-so", "day-so", "chu-ky", "xau-ky-tu", "thoi-gian",
@@ -44,6 +49,41 @@ OLD_ADMIN_RE = re.compile(r"\b(quận|huyện)\b", re.I)
 
 
 def load_all_problems():
+    meta_files = sorted(glob.glob(os.path.join(META_DIR, "meta_*.js")))
+    if meta_files:
+        problems = []
+        for mfp in meta_files:
+            tag = re.search(r"meta_(\d+)\.js$", mfp).group(1)
+            dfp = os.path.join(DETAIL_DIR, f"detail_{tag}.js")
+            raw_m = open(mfp, encoding="utf-8").read()
+            mm = re.search(r"THT_BANK_META_BATCHES\.push\((\[.*\])\)\s*;?\s*$", raw_m, re.S)
+            if not mm:
+                raise ValueError(f"Không đọc được JSON mảng trong {mfp}")
+            arr = json.loads(mm.group(1))
+            raw_d = open(dfp, encoding="utf-8").read()
+            md = re.search(r'THT_BANK_DETAIL_CHUNKS\["\d+"\]\s*=\s*(\{.*\})\s*;?\s*$', raw_d, re.S)
+            if not md:
+                raise ValueError(f"Không đọc được JSON chi tiết trong {dfp}")
+            dmap = json.loads(md.group(1))
+            for p in arr:
+                det = dmap.get(p["id"], {})
+                merged = dict(p)
+                merged["solution"] = det.get("solution", "")
+                merged["starterCode"] = det.get("starterCode", "")
+                merged["testGeneratorNote"] = det.get("testGeneratorNote", "")
+                raw_tests = det.get("tests", [])
+                merged["tests"] = [
+                    {
+                        "input": testgen.decode_input(t["input"]),
+                        "output": t["output"],
+                        "subtest": t.get("subtest", 1 if idx < 4 else 2),
+                    }
+                    for idx, t in enumerate(raw_tests)
+                ]
+                merged["_file"] = os.path.basename(mfp)
+                problems.append(merged)
+        return meta_files, problems
+
     files = sorted(glob.glob(os.path.join(DATA_DIR, "batch_*.js")))
     problems = []
     for fp in files:

@@ -389,13 +389,23 @@
     opts = opts || {};
     const timeLimitMs = opts.timeLimitMs || 1500;
     const totalPoints = opts.points != null ? opts.points : 10;
-    const tests = opts.onlyExamples
-      ? problem.examples.map(function (ex, idx) {
-          return { input: ex.input, output: ex.output, subtest: 1, label: 'Ví dụ ' + (idx + 1) };
-        })
-      : problem.tests.map(function (t, idx) {
-          return { input: t.input, output: t.output, subtest: t.subtest || (idx < 4 ? 1 : 2), label: 'Test ' + String(idx + 1).padStart(2, '0') };
-        });
+    if (typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function') {
+      await global.THT_ENSURE_PROBLEM_DETAIL(problem);
+    }
+    let tests;
+    if (opts.onlyExamples) {
+      tests = problem.examples.map(function (ex, idx) {
+        return { input: ex.input, output: ex.output, subtest: 1, label: 'Ví dụ ' + (idx + 1) };
+      });
+    } else {
+      const rawTests = Array.isArray(problem.tests) ? problem.tests : [];
+      const matTests = (global.THTTestGen && typeof global.THTTestGen.materializeTests === 'function')
+        ? await global.THTTestGen.materializeTests(rawTests)
+        : rawTests;
+      tests = matTests.map(function (t, idx) {
+        return { input: t.input, output: t.output, subtest: t.subtest || (idx < 4 ? 1 : 2), label: 'Test ' + String(idx + 1).padStart(2, '0') };
+      });
+    }
 
     const results = [];
     for (let i = 0; i < tests.length; i++) {

@@ -60,12 +60,14 @@
     bankFilter: { q: '', diff: 'all', cat: 'all', out: 'all', extra: 'all' }
   };
 
-  /* ===== STORAGE ===== */
-  function loadStorage() {
+  /* ===== STORAGE (localStorage cho cấu hình nhẹ, IndexedDB cho ngân hàng JSON cỡ lớn) ===== */
+  async function loadStorage() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_SETTINGS) || 'null');
       if (s && typeof s === 'object') state.settings = Object.assign({}, DEFAULT_SETTINGS, s);
-    } catch (_) {}
+    } catch (e) {
+      toast('Cảnh báo: không đọc được cài đặt đã lưu (' + e.message + ').', true);
+    }
     try {
       const u = JSON.parse(localStorage.getItem(LS_USED) || '[]');
       if (Array.isArray(u)) state.usedIds = new Set(u);
@@ -76,17 +78,36 @@
     } catch (_) {}
 
     let bank = global.THT_GET_DEFAULT_BANK();
-    try {
-      const custom = JSON.parse(localStorage.getItem(LS_CUSTOM_BANK) || 'null');
-      if (Array.isArray(custom) && custom.length > 0) {
-        const map = new Map(bank.map(function (p) { return [p.id, p]; }));
-        custom.forEach(function (p) {
-          if (p && p.id && p.title && p.solution && Array.isArray(p.tests)) map.set(p.id, p);
-        });
-        bank = Array.from(map.values());
-      }
-    } catch (_) {}
     setBank(bank);
+
+    // Chuyển dữ liệu cũ (nếu có) từ localStorage sang IndexedDB và tải ngân hàng tùy chỉnh từ IndexedDB
+    if (global.THTStorage) {
+      try {
+        const legacy = localStorage.getItem(LS_CUSTOM_BANK);
+        if (legacy) {
+          const arr = JSON.parse(legacy);
+          if (Array.isArray(arr) && arr.length > 0) {
+            await global.THTStorage.saveCustomBank(arr);
+            localStorage.removeItem(LS_CUSTOM_BANK);
+          }
+        }
+        const custom = await global.THTStorage.loadCustomBank();
+        if (Array.isArray(custom) && custom.length > 0) {
+          const map = new Map(state.bank.map(function (p) { return [p.id, p]; }));
+          custom.forEach(function (p) {
+            if (p && p.id && p.title && p.solution && Array.isArray(p.tests)) {
+              p._detailLoaded = true;
+              p.testCount = p.tests.length;
+              map.set(p.id, p);
+            }
+          });
+          setBank(Array.from(map.values()));
+          renderAll();
+        }
+      } catch (err) {
+        toast('Lỗi tải ngân hàng tùy chỉnh từ IndexedDB: ' + (err && err.message ? err.message : String(err)), true);
+      }
+    }
   }
 
   function setBank(list) {
@@ -124,19 +145,22 @@
     });
   }
 
-  /* ===== TOAST ===== */
-  function toast(msg) {
+  /* ===== TOAST (không chồng lặp, báo lỗi rõ) ===== */
+  let toastTimer = null;
+  function toast(msg, isError) {
     const wrap = document.getElementById('toastWrap');
     if (!wrap) return;
+    wrap.innerHTML = '';
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
     const el = document.createElement('div');
-    el.className = 'toast';
+    el.className = 'toast' + (isError ? ' toast-err' : '');
     el.textContent = msg;
     wrap.appendChild(el);
-    setTimeout(function () {
+    toastTimer = setTimeout(function () {
       el.style.opacity = '0';
       el.style.transition = 'opacity 0.25s';
       setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
-    }, 2800);
+    }, isError ? 5200 : 2800);
   }
 
   /* ===== SCORING & EXAM GENERATION ===== */
@@ -409,7 +433,7 @@
         '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
         '<span class="tag tag-out">' + U.esc(M.out[p.outputType] || p.outputType) + '</span>' +
         (p.largeLimit ? '<span class="tag tag-big">Giới hạn lớn &gt; 10^6</span>' : '') +
-        '<span class="tag tag-out">' + p.tests.length + ' test</span>' +
+        '<span class="tag tag-out">' + (p.testCount || (p.tests ? p.tests.length : 10)) + ' test</span>' +
         '</div>' +
         '<p class="prob-story">' + U.esc(p.story) + '</p>' +
         '<div class="prob-mini-grid">' +
@@ -494,11 +518,27 @@
       return;
     }
     const ex = state.currentExam;
+    const needDetail = ex.items.some(function (it) { return !it.problem._detailLoaded && !it.problem.solution; });
+    if (needDetail && typeof global.THT_ENSURE_PROBLEMS_DETAIL === 'function') {
+      wrap.innerHTML = '<div class="card"><p class="sub-note">Đang nạp lời giải mẫu và bộ test của đề hiện tại...</p></div>';
+      global.THT_ENSURE_PROBLEMS_DETAIL(ex.items.map(function (it) { return it.problem; }))
+        .then(function () { renderAnswerKey(); })
+        .catch(function (err) {
+          wrap.innerHTML = '<div class="card"><p style="color:var(--red);margin:0">Lỗi nạp chi tiết bài: ' + U.esc(err.message || String(err)) + '</p></div>';
+        });
+      return;
+    }
     let html = '<div class="prob-list">';
     ex.items.forEach(function (it, idx) {
       const p = it.problem;
       const s1Pts = Math.round(it.points * 40) / 100;
       const s2Pts = Math.round((it.points - s1Pts) * 100) / 100;
+      const testsArr = Array.isArray(p.tests) ? p.tests : [];
+      const stepsHtml = (Array.isArray(p.steps) && p.steps.length)
+        ? '<div class="steps-box"><strong>Lời giải từng bước:</strong><ol>' +
+          p.steps.map(function (st) { return '<li>' + U.esc(st) + '</li>'; }).join('') +
+          '</ol></div>'
+        : '';
       html += '<article class="card">' +
         '<div class="card-head">' +
         '<div class="card-title">Bài ' + (idx + 1) + '. ' + U.esc(p.title.toUpperCase()) + ' <span class="prob-fname">' + U.esc(p.filename) + '</span></div>' +
@@ -508,14 +548,17 @@
         '<button class="btn btn-sm btn-mint" data-grade-id="' + U.esc(p.id) + '">' + ICONS.grade + ' Mở chấm bài</button>' +
         '</div></div>' +
         '<p class="sub-note" style="margin:0 0 10px"><strong>Hướng dẫn chấm:</strong> Subtest 1 (' + U.formatPoints(s1Pts) + ' điểm – 40%): ' + U.esc(U.cleanSubtest(p.subtests[0])) + ' (4 test đầu). Subtest 2 (' + U.formatPoints(s2Pts) + ' điểm – 60%): ' + U.esc(U.cleanSubtest(p.subtests[1])) + ' (6 test sau). ' + (p.testGeneratorNote ? '<em>' + U.esc(p.testGeneratorNote) + '</em>' : '') + '</p>' +
+        stepsHtml +
         '<div class="code-box">' +
         '<div class="code-box-head"><span>Lời giải Python mẫu (chuẩn tiểu học)</span><span>' + U.esc(p.filename) + '</span></div>' +
-        '<pre class="code-pre"><code>' + U.highlightPython(p.solution) + '</code></pre>' +
+        '<pre class="code-pre"><code>' + U.highlightPython(p.solution || '') + '</code></pre>' +
         '</div>' +
-        '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--pri);font-size:0.9rem">Xem bảng ' + p.tests.length + ' bộ test (.inp / .out)</summary>' +
+        '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:var(--pri);font-size:0.9rem">Xem bảng ' + testsArr.length + ' bộ test (.inp / .out)</summary>' +
         '<div class="test-table-wrap" style="margin-top:8px"><table class="data-table"><thead><tr><th>Test</th><th>Subtest</th><th>Dữ liệu vào</th><th>Kết quả mong đợi</th></tr></thead><tbody>' +
-        p.tests.map(function (t, ti) {
-          const inp = t.input.length > 180 ? t.input.slice(0, 180) + '...' : t.input;
+        testsArr.map(function (t, ti) {
+          const inp = (global.THTTestGen && global.THTTestGen.previewInput)
+            ? global.THTTestGen.previewInput(t.input)
+            : (String(t.input).length > 180 ? String(t.input).slice(0, 180) + '...' : String(t.input));
           const out = t.output.length > 140 ? t.output.slice(0, 140) + '...' : t.output;
           return '<tr><td>Test ' + String(ti + 1).padStart(2, '0') + '</td><td>Subtest ' + (t.subtest || (ti < 4 ? 1 : 2)) + '</td><td><pre style="margin:0;font-family:var(--font-mono);font-size:0.8rem">' + U.esc(inp) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono);font-size:0.8rem">' + U.esc(out) + '</pre></td></tr>';
         }).join('') +
@@ -559,7 +602,7 @@
       '<span class="tag ' + dm.cls + '">' + dm.label + '</span>' +
       '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
       '<span class="prob-fname">' + U.esc(p.filename) + '</span>' +
-      '<span class="tag tag-out">' + p.tests.length + ' test (40% / 60%)</span></div>' +
+      '<span class="tag tag-out">' + (p.testCount || (p.tests ? p.tests.length : 10)) + ' test (40% / 60%)</span></div>' +
       '<p style="margin:4px 0;font-size:0.9rem"><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</p>' +
       '<p style="margin:4px 0;font-size:0.86rem;color:var(--muted)"><strong>Vào:</strong> ' + U.esc(p.inputDesc) + ' · <strong>Ra:</strong> ' + U.esc(p.outputDesc) + '</p>';
   }
@@ -574,13 +617,20 @@
     gut.textContent = out;
   }
 
-  function loadStarterForCurrent() {
+  async function loadStarterForCurrent() {
     const p = state.bankMap[state.graderProblemId];
     const ta = document.getElementById('studentCode');
     if (!p || !ta) return;
-    ta.value = p.starterCode || '# Nhập dữ liệu theo đề bài và viết lời giải của em\n';
-    updateEditorGutter();
-    toast('Đã nạp khung bài mẫu (chưa có lời giải sẵn) cho bài ' + p.title);
+    try {
+      if (typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function') {
+        await global.THT_ENSURE_PROBLEM_DETAIL(p);
+      }
+      ta.value = p.starterCode || '# Nhập dữ liệu theo đề bài và viết lời giải của em\n';
+      updateEditorGutter();
+      toast('Đã nạp khung bài mẫu (chưa có lời giải sẵn) cho bài ' + p.title);
+    } catch (err) {
+      toast('Lỗi nạp khung bài mẫu: ' + (err && err.message ? err.message : String(err)), true);
+    }
   }
 
   async function runGrading(onlyExamples) {
@@ -720,7 +770,7 @@
     }
   }
 
-  function openProblemModal(id) {
+  async function openProblemModal(id) {
     const p = state.bankMap[id];
     const bd = document.getElementById('probModalBackdrop');
     const titleEl = document.getElementById('probModalTitle');
@@ -728,6 +778,21 @@
     if (!p || !bd || !titleEl || !bodyEl) return;
 
     titleEl.textContent = p.title + ' (' + p.filename + ')';
+    bodyEl.innerHTML = '<p class="sub-note">Đang nạp chi tiết lời giải mẫu...</p>';
+    bd.classList.remove('hidden');
+    try {
+      if (typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function') {
+        await global.THT_ENSURE_PROBLEM_DETAIL(p);
+      }
+    } catch (err) {
+      bodyEl.innerHTML = '<p style="color:var(--red)">Lỗi nạp chi tiết bài: ' + U.esc(err.message || String(err)) + '</p>';
+      return;
+    }
+    const stepsHtml = (Array.isArray(p.steps) && p.steps.length)
+      ? '<div class="steps-box"><strong>Lời giải từng bước:</strong><ol>' +
+        p.steps.map(function (st) { return '<li>' + U.esc(st) + '</li>'; }).join('') +
+        '</ol></div>'
+      : '';
     bodyEl.innerHTML = '<div class="prob-meta">' +
       '<span class="tag ' + (M.diff[p.difficulty] || M.diff.easy).cls + '">' + (M.diff[p.difficulty] || M.diff.easy).label + '</span>' +
       '<span class="tag tag-cat">' + U.esc(M.catMap[p.category] || p.category) + '</span>' +
@@ -744,9 +809,9 @@
         return '<tr><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.input) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.output) + '</pre></td><td>' + U.esc(e.explanation) + '</td></tr>';
       }).join('') +
       '</tbody></table>' +
+      stepsHtml +
       '<div class="code-box"><div class="code-box-head"><span>Lời giải Python mẫu</span><span>' + U.esc(p.filename) + '</span></div>' +
-      '<pre class="code-pre"><code>' + U.highlightPython(p.solution) + '</code></pre></div>';
-    bd.classList.remove('hidden');
+      '<pre class="code-pre"><code>' + U.highlightPython(p.solution || '') + '</code></pre></div>';
   }
 
   /* ===== HISTORY TAB ===== */
@@ -791,7 +856,9 @@
     renderBuilderControls();
     renderBuilderPreview();
     renderExamPaper();
-    renderAnswerKey();
+    if (state.activeTab === 'answer') {
+      renderAnswerKey();
+    }
     renderGraderSelector();
     renderBank();
     renderHistory();
@@ -806,6 +873,9 @@
     document.querySelectorAll('.tab-pane').forEach(function (p) {
       p.classList.toggle('on', p.id === 'pane-' + tabId);
     });
+    if (tabId === 'answer') {
+      renderAnswerKey();
+    }
     if (tabId === 'grade') {
       updateEditorGutter();
     }
@@ -913,8 +983,14 @@
       const copyBtn = ev.target.closest('[data-copy-sol]');
       if (copyBtn) {
         const p = state.bankMap[copyBtn.getAttribute('data-copy-sol')];
-        if (p && navigator.clipboard) {
-          navigator.clipboard.writeText(p.solution).then(function () { toast('Đã sao chép lời giải mẫu.'); });
+        if (p) {
+          Promise.resolve(typeof global.THT_ENSURE_PROBLEM_DETAIL === 'function' ? global.THT_ENSURE_PROBLEM_DETAIL(p) : p)
+            .then(function () {
+              if (navigator.clipboard) {
+                return navigator.clipboard.writeText(p.solution || '').then(function () { toast('Đã sao chép lời giải mẫu.'); });
+              }
+            })
+            .catch(function (err) { toast('Không sao chép được lời giải: ' + (err.message || err), true); });
         }
         return;
       }
@@ -971,13 +1047,25 @@
           U.downloadBlob(blob, 'De_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
           toast('Đã tạo và tải tệp Word đề thi (.docx).');
         } else if (a === 'dl-ans-docx' && state.currentExam) {
-          const blob = U.buildAnswerDocx(state.currentExam, state.settings);
-          U.downloadBlob(blob, 'DapAn_HDC_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
-          toast('Đã tạo và tải tệp Word đáp án và hướng dẫn chấm (.docx).');
+          Promise.resolve(
+            typeof global.THT_ENSURE_PROBLEMS_DETAIL === 'function'
+              ? global.THT_ENSURE_PROBLEMS_DETAIL(state.currentExam.items.map(function (it) { return it.problem; }))
+              : null
+          ).then(function () {
+            const blob = U.buildAnswerDocx(state.currentExam, state.settings);
+            U.downloadBlob(blob, 'DapAn_HDC_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
+            toast('Đã tạo và tải tệp Word đáp án và hướng dẫn chấm (.docx).');
+          }).catch(function (err) {
+            toast('Lỗi xuất Word đáp án: ' + (err.message || String(err)), true);
+          });
         } else if (a === 'dl-tests-zip' && state.currentExam) {
-          const blob = U.buildTestsZip(state.currentExam);
-          U.downloadBlob(blob, 'BoTest_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.zip');
-          toast('Đã nén và tải bộ test (.zip).');
+          toast('Đang tổng hợp và nén bộ test (.zip)...');
+          Promise.resolve(U.buildTestsZip(state.currentExam)).then(function (blob) {
+            U.downloadBlob(blob, 'BoTest_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.zip');
+            toast('Đã nén và tải bộ test (.zip).');
+          }).catch(function (err) {
+            toast('Lỗi tạo tệp ZIP bộ test: ' + (err.message || String(err)), true);
+          });
         } else if (a === 'print-exam') {
           printPane('pane-view');
         } else if (a === 'print-ans') {
@@ -1083,16 +1171,25 @@
 
     const btnExpJson = document.getElementById('btnExportBankJson');
     if (btnExpJson) {
-      btnExpJson.addEventListener('click', function () {
-        const payload = {
-          app: 'THT-A1-Python',
-          exportedAt: new Date().toISOString(),
-          count: state.bank.length,
-          problems: state.bank
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        U.downloadBlob(blob, 'ngan_hang_tht_a1_' + state.bank.length + '_bai.json');
-        toast('Đã xuất ngân hàng ' + state.bank.length + ' bài (.json).');
+      btnExpJson.addEventListener('click', async function () {
+        try {
+          toast('Đang nạp đầy đủ dữ liệu ' + state.bank.length + ' bài để xuất JSON...');
+          if (typeof global.THT_ENSURE_PROBLEMS_DETAIL === 'function') {
+            await global.THT_ENSURE_PROBLEMS_DETAIL(state.bank);
+          }
+          const payload = {
+            app: 'THT-A1-Python',
+            formatVersion: 2,
+            exportedAt: new Date().toISOString(),
+            count: state.bank.length,
+            problems: state.bank
+          };
+          const blob = new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8' });
+          U.downloadBlob(blob, 'ngan_hang_tht_a1_' + state.bank.length + '_bai.json');
+          toast('Đã xuất ngân hàng ' + state.bank.length + ' bài (.json).');
+        } catch (err) {
+          toast('Lỗi xuất ngân hàng JSON: ' + (err && err.message ? err.message : String(err)), true);
+        }
       });
     }
     const impInput = document.getElementById('importBankJsonFile');
@@ -1101,21 +1198,35 @@
         const f = this.files && this.files[0];
         if (!f) return;
         const r = new FileReader();
-        r.onload = function () {
+        r.onerror = function () {
+          toast('Lỗi đọc tệp JSON từ máy: ' + (r.error ? r.error.message : 'không rõ'), true);
+        };
+        r.onload = async function () {
           try {
             const parsed = JSON.parse(String(r.result || ''));
             const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.problems) ? parsed.problems : null);
             if (!arr || arr.length === 0) throw new Error('Tệp JSON không có danh sách bài hợp lệ.');
             const valid = arr.filter(function (p) { return p && p.id && p.title && p.solution && Array.isArray(p.tests); });
             if (!valid.length) throw new Error('Không có bài nào đạt định dạng chuẩn.');
+            valid.forEach(function (p) {
+              p._detailLoaded = true;
+              p.testCount = p.tests.length;
+            });
+            if (!global.THTStorage) {
+              throw new Error('Không tìm thấy mô-đun lưu trữ IndexedDB.');
+            }
+            const existing = await global.THTStorage.loadCustomBank();
+            const customMap = new Map(existing.map(function (p) { return [p.id, p]; }));
+            valid.forEach(function (p) { customMap.set(p.id, p); });
+            await global.THTStorage.saveCustomBank(Array.from(customMap.values()));
+
             const map = new Map(state.bank.map(function (p) { return [p.id, p]; }));
             valid.forEach(function (p) { map.set(p.id, p); });
             setBank(Array.from(map.values()));
-            try { localStorage.setItem(LS_CUSTOM_BANK, JSON.stringify(valid)); } catch (_) {}
             renderAll();
-            toast('Đã nhập ' + valid.length + ' bài vào ngân hàng.');
+            toast('Đã nhập và lưu bền ' + valid.length + ' bài vào IndexedDB.');
           } catch (err) {
-            toast('Lỗi nhập JSON: ' + err.message);
+            toast('Lỗi nhập/lưu JSON: ' + (err && err.message ? err.message : String(err)), true);
           }
         };
         r.readAsText(f, 'utf-8');
