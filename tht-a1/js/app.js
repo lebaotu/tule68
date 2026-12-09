@@ -14,7 +14,7 @@
 
   const DEFAULT_SETTINGS = {
     orgName: 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ',
-    schoolYear: '2025 - 2026',
+    schoolYear: '2026 - 2027',
     durPhuong: 90,
     durThanhPho: 100,
     durTinh: 120,

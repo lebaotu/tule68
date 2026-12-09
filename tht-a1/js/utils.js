@@ -287,7 +287,7 @@
   THTUtils.buildExamDocx = function (exam, settings) {
     const parts = [];
     const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
-    const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2025 - 2026');
+    const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2026 - 2027');
     const examHeading = 'HỘI THI TIN HỌC TRẺ ' + exam.levelLabel.toUpperCase();
 
     // Header table (borderless 2 columns)
