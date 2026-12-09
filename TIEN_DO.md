@@ -303,4 +303,5 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 
 | Đợt | Số bài thêm | Tổng bài gốc | Kết quả kiểm tra | Commit | Ghi chú |
 |---|---:|---:|---|---|---|
-| Đợt 1 | 50 | 50 | 600/600 test PASS, 0 lỗi, 0 trùng AST, 0 câu lặp | Đang đẩy | Khung giao diện + Pyodide offline + 50 bài đầu + bộ kiểm tra |
+| Đợt 1 | 50 | 50 | 600/600 test PASS, 0 lỗi, 0 trùng AST, 0 câu lặp | `94dbfee` | Khung giao diện + Pyodide offline + 50 bài đầu + bộ kiểm tra |
+| Đợt 2 | 75 | 125 | 1500/1500 test PASS, 0 lỗi, 0 trùng AST, 0 câu lặp | Đang đẩy | Thêm 75 bài trải đều 12 dạng (8.0%–8.8%/dạng), 40.8% đa kiểu kết quả |
