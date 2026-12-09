@@ -52,6 +52,29 @@ def update_index_html():
     print(f"Updated tht-a1/index.html with {len(metas)} meta batch scripts.")
 
 
+SENT_SPLIT_RE = re.compile(r"(?<=[.?])\s+(?=[A-ZĐÀ-Ỹ])")
+
+
+def _load_endings():
+    """Nạp các câu kết truyện viết lại (endings_group*.py: ENDINGS = {id: câu kết mới})."""
+    endings = {}
+    bdir = os.path.join(ROOT, "scripts", "batches")
+    for name in sorted(os.listdir(bdir)):
+        if not re.match(r"^endings_group\d+\.py$", name):
+            continue
+        sp = importlib.util.spec_from_file_location(name[:-3], os.path.join(bdir, name))
+        m = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(m)
+        endings.update(getattr(m, "ENDINGS", {}))
+    return endings
+
+
+def apply_ending(story, new_last):
+    sents = SENT_SPLIT_RE.split(story.strip())
+    sents[-1] = new_last.strip()
+    return " ".join(sents)
+
+
 def _load_patch_maps():
     steps_map = {}
     sol_map = {}
@@ -72,6 +95,7 @@ def build_batch(src_path, batch_num):
     os.makedirs(META_DIR, exist_ok=True)
     os.makedirs(DETAIL_DIR, exist_ok=True)
     patch_steps, patch_sols = _load_patch_maps()
+    endings = _load_endings()
     spec = importlib.util.spec_from_file_location("batch_src", src_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -126,7 +150,7 @@ def build_batch(src_path, batch_num):
             "category": item["category"],
             "outputType": item["outputType"],
             "largeLimit": bool(item.get("largeLimit", False)),
-            "story": item["story"].strip(),
+            "story": (apply_ending(item["story"], endings[item["id"]]) if item["id"] in endings else item["story"].strip()),
             "requirement": item["requirement"].strip(),
             "inputDesc": item["inputDesc"].strip(),
             "outputDesc": item["outputDesc"].strip(),

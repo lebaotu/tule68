@@ -21,19 +21,20 @@
     @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/bvp-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
     @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/bvp-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
     @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/bvp-700.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+    @font-face { font-family: 'HNH Serif'; src: url('assets/fonts/hnh-serif.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
     :root {
       --ink: #16244a; --ink2: #31426b; --muted: #5a6989; --bg: #f2f5fb; --card: #ffffff;
       --soft: #eaf0fc; --line: #dfe5f1; --pri: #1d4aa8; --pri2: #2f6ad9; --gold: #d99a1e; --mint: #0f9f7b;
       --grad: linear-gradient(115deg, #1d4aa8, #2f6ad9);
       --sh1: 0 2px 10px rgba(22,36,74,.06); --sh2: 0 12px 30px rgba(22,36,74,.11);
-      --hnh1: #2f6ad9; --hnh2: #12306e;
+      --hnh1: #1d4aa8; --hnh2: #d99a1e;
     }
     html[data-theme="dark"] {
       --ink: #e8eef9; --ink2: #c5d1ea; --muted: #93a2c2; --bg: #0f1729; --card: #17223a;
       --soft: #1f2e4d; --line: #29385d; --pri: #6ea0f5; --pri2: #8bb5fa; --gold: #eab950; --mint: #38c99f;
       --grad: linear-gradient(115deg, #2558c4, #3b76e6);
       --sh1: 0 2px 10px rgba(0,0,0,.28); --sh2: 0 14px 34px rgba(0,0,0,.42);
-      --hnh1: #9ec0ff; --hnh2: #f3d58a;
+      --hnh1: #bdd4ff; --hnh2: #eab950;
     }
     * { box-sizing: border-box; }
     body {
@@ -43,13 +44,20 @@
                   radial-gradient(900px 420px at 100% 0%, rgba(217,154,30,.09), transparent 60%), var(--bg);
       display: flex; flex-direction: column;
     }
-    .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 24px 20px 40px; flex: 1; }
-    .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(29,74,168,.24); }
-    .hnh { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.15; }
-    .hnh1 { font-family: 'Lexend', sans-serif; font-size: .74rem; font-weight: 700; letter-spacing: .08em; color: var(--hnh1); }
-    .hnh2 { font-family: 'Lexend', sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--hnh2); }
+    .head { width: 100%; padding: 20px 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 26px 20px 40px; flex: 1; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 68px; height: 68px; border-radius: 50%; background: #fff; box-shadow: 0 4px 16px rgba(29,74,168,.26); }
+    .hnh { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.14; }
+    .hnh1 { font-family: 'HNH Serif', 'Times New Roman', Georgia, serif; font-size: 1.1875rem; font-weight: 700; letter-spacing: .07em; color: var(--hnh1); white-space: nowrap; }
+    .hnh2 { font-family: 'HNH Serif', 'Times New Roman', Georgia, serif; font-size: 1.75rem; font-weight: 800; letter-spacing: .025em; color: var(--hnh2); white-space: nowrap; }
+    @media (max-width: 680px) {
+      .head { padding: 14px 16px 0; }
+      .brand { gap: 10px; }
+      .brand img { width: 44px; height: 44px; }
+      .hnh1 { font-size: .78rem; }
+      .hnh2 { font-size: 1.15rem; }
+    }
     .theme-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); gap: 2px; }
     .theme-seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 999px; font-size: .82rem; font-weight: 600; color: var(--muted); cursor: pointer; }
     .theme-seg button.on { background: var(--card); color: var(--pri); box-shadow: var(--sh1); }
@@ -73,21 +81,21 @@
   </style>
 </head>
 <body>
+  <header class="head">
+    <div class="brand">
+      <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
+      <div class="hnh">
+        <span class="hnh1">TRƯỜNG TIỂU HỌC</span>
+        <span class="hnh2">HUỲNH NGỌC HUỆ</span>
+      </div>
+    </div>
+    <div class="theme-seg" role="radiogroup" aria-label="Chế độ màu">
+      <button type="button" data-theme-pref="auto" class="on">Tự động</button>
+      <button type="button" data-theme-pref="light">Sáng</button>
+      <button type="button" data-theme-pref="dark">Tối</button>
+    </div>
+  </header>
   <div class="wrap">
-    <header class="head">
-      <div class="brand">
-        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
-        <div class="hnh">
-          <span class="hnh1">TRƯỜNG TIỂU HỌC</span>
-          <span class="hnh2">HUỲNH NGỌC HUỆ</span>
-        </div>
-      </div>
-      <div class="theme-seg" role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on">Tự động</button>
-        <button type="button" data-theme-pref="light">Sáng</button>
-        <button type="button" data-theme-pref="dark">Tối</button>
-      </div>
-    </header>
 
     <h1>Thư viện ứng dụng dạy học Tin học</h1>
     <p class="sub">Tập hợp các ứng dụng hỗ trợ giảng dạy, ôn luyện và tổ chức kiểm tra môn Tin học tiểu học, hoạt động trực tiếp trên trình duyệt và dùng được ngay khi không có mạng.</p>

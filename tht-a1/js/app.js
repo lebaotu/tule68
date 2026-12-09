@@ -17,7 +17,15 @@
   const SS_PIN_LOCK_UNTIL = 'tht-a1-pin-lock-until';
   const PIN_SALT = 'tule68-tht-a1:';
   const PIN_HASH = 'c290030edd0d8dfde33140c685543750438afd80d17f350665c0fd6ac9a66c56';
-  const PIN_PROTECTED_TABS = { compose: true, view: true, answer: true, bank: true };
+  const PIN_PROTECTED_TABS = {
+    compose: true,
+    view: true,
+    answer: true,
+    grade: true,
+    bank: true,
+    history: true,
+    settings: true
+  };
   const PIN_MAX_FAILS = 5;
   const PIN_LOCK_MS = 60000;
 
@@ -1100,8 +1108,9 @@
   }
 
   function switchTab(tabId) {
-    if (PIN_PROTECTED_TABS[tabId] && !isPinUnlocked()) {
-      requirePinThen(function () { switchTab(tabId); });
+    if (!isPinUnlocked()) {
+      returnToWelcome();
+      requirePinThen(function () { enterApp({ tab: tabId }); });
       return;
     }
     state.activeTab = tabId;
@@ -1123,7 +1132,7 @@
   function enterApp(opts) {
     opts = opts || {};
     const targetTab = opts.tab || 'compose';
-    if (PIN_PROTECTED_TABS[targetTab] && !isPinUnlocked()) {
+    if (!isPinUnlocked()) {
       requirePinThen(function () { enterApp(opts); });
       return;
     }
@@ -1134,7 +1143,7 @@
     if (opts.level) {
       state.cfg.level = opts.level;
       generateExam(true);
-    } else if (!state.currentExam && state.bank.length > 0 && isPinUnlocked()) {
+    } else if (!state.currentExam && state.bank.length > 0) {
       generateExam(true);
     }
     switchTab(targetTab);
