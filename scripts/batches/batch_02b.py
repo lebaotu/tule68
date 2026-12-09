@@ -999,7 +999,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong tuần lễ thu gom giấy vụn làm Kế hoạch nhỏ ở Trường Tiểu học Nguyễn Du, mỗi lớp đều cân số lượng giấy đóng góp và ghi vào bảng tổng hợp của liên đội. "
             "Cô phụ trách muốn tuyên dương riêng những lớp đóng góp vượt hẳn mức trung bình chung của toàn trường. "
@@ -1075,7 +1075,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Cuộc thi vẽ tranh về cầu Sông Hàn và biển Đà Nẵng tại Trường Tiểu học Phan Thanh vừa khép lại với rất nhiều tác phẩm đẹp được ban giám khảo chấm điểm. "
             "Để công bố hai mức điểm cao nhất tương ứng với giải Nhất và giải Nhì, thầy giáo cần biết mức điểm lớn nhất và mức điểm lớn thứ hai khác hẳn mức điểm lớn nhất. "
@@ -1151,7 +1151,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong kỳ nghỉ hè, bạn Tuấn Kiệt ghi lại số bước chân đi bộ thể dục của mình vào mỗi buổi sáng dọc đường Bạch Đằng ven sông Hàn. "
             "Kiệt rất vui mỗi khi thấy phong độ của bản thân tiến bộ đều đặn, tức là ngày hôm sau đi được nhiều bước hơn hẳn ngày hôm trước. "
@@ -1228,7 +1228,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Ở buổi sinh hoạt ngoài trời tại Công viên 29 tháng 3, các bạn học sinh xếp thành một hàng dài cầm bảng số thứ tự để chơi trò luân phiên chuyển vị trí. "
             "Mỗi tiếng còi vang lên, bạn đứng đầu hàng sẽ chạy xuống đứng ở cuối hàng và tất cả các bạn phía sau đồng loạt nhích lên một bước. "
@@ -1301,7 +1301,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Dọc theo tuyến đường đi bộ gần chợ Hàn, ban tổ chức lễ hội ẩm thực Đà Nẵng bố trí N gian hàng liên tiếp nhau và ghi lại số lượt khách ghé thăm mỗi gian trong buổi tối khai mạc. "
             "Nhóm tình nguyện viên nhí của bạn Gia Bảo được chọn phụ trách đúng K gian hàng đứng sát cạnh nhau để phát tờ rơi hướng dẫn phân loại rác. "
@@ -1377,7 +1377,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong hội chợ trao đổi đồ chơi cũ gây quỹ tặng bạn vùng cao Hòa Bắc, bàn trưng bày của lớp bạn Ngọc Hân có N món đồ chơi, mỗi món được dán một phiếu điểm nguyên dương. "
             "Ban tổ chức mở chương trình ưu đãi cho phép người tham gia chọn đúng hai món khác nhau sao cho tổng điểm của hai món bằng đúng con số may mắn S. "
@@ -1520,7 +1520,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "dem-to-hop",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sáng Chủ nhật, mẹ đưa cho bạn Quỳnh Chi một số tiền N nghìn đồng đi mua dụng cụ học tập ở nhà sách đường Phan Châu Trinh. "
             "Để tiện trả tiền lẻ khi mua bút và vở, Quỳnh Chi nhờ cô thu ngân đổi số tiền đó thành các tờ tiền mệnh giá 10 nghìn đồng và 20 nghìn đồng. "
@@ -1585,7 +1585,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "dem-to-hop",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong giờ học ngoại khóa tại Trường Tiểu học Hòa Thọ Tây, thầy giáo phát cho N bạn học sinh mỗi bạn một tấm thẻ mang một số tự nhiên. "
             "Hai bạn bất kỳ có thể bắt cặp với nhau để nhân hai số trên thẻ của mình lại; cặp nào tạo ra tích là một số chẵn sẽ nhận được một ngôi sao thưởng. "

@@ -192,7 +192,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "mo-phong",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Giờ ra chơi dưới tán phượng sân Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, nhóm bạn tổ chức trò chơi đấu thẻ bài nhân vật cổ tích. "
             "Mỗi tấm thẻ ghi một chỉ số sức mạnh riêng biệt và toàn bộ bộ bài được xếp thành một hàng dọc ngay ngắn. "
@@ -360,7 +360,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "mo-phong",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chiều thứ tư nắng dịu bên công viên gần sông Hàn, lớp Năm B Trường Tiểu học Nguyễn Du tổ chức trò chơi chuyền bóng tập thể. "
             "Tất cả học sinh đứng thành một vòng tròn rộng, đánh số thứ tự nối tiếp nhau theo chiều kim đồng hồ. "
@@ -1099,7 +1099,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "toi-uu",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Nhân dịp liên hoan cuối học kỳ ở Trường Tiểu học Điện Biên Phủ phường Thanh Khê, phụ huynh mang đến rất nhiều chiếc bánh bông lan tròn với kích cỡ lớn nhỏ khác nhau. "
             "Mỗi bạn nhỏ trong lớp đều có sức ăn riêng và chỉ thực sự hài lòng nếu được chia một chiếc bánh lớn tối thiểu bằng mong muốn của mình. "
@@ -1188,7 +1188,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "toi-uu",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Cuối tháng thi đua làm việc tốt ở Trường Tiểu học Nguyễn Bá Ngọc phường Liên Chiểu, cô tổng phụ trách ghi lại số bông hoa điểm tốt hiện có của từng tổ. "
             "Để mọi tổ đều phấn đấu đạt cùng thành tích ngang với tổ đang dẫn đầu, cô phát động tuần lễ thi đua thưởng thêm hoa cho những tổ còn thiếu. "
@@ -1266,7 +1266,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "toi-uu",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sau buổi quyên góp đồ dùng học tập tại Trường Tiểu học Võ Thị Sáu phường Hải Châu, nhà kho còn lại rất nhiều hộp giấy hình vuông rỗng đủ kích thước. "
             "Để tiết kiệm diện tích mặt sàn, thầy bảo vệ xếp các hộp nhỏ nằm gọn vào bên trong hộp lớn hơn hẳn, tạo thành từng chồng hộp lồng nhau gọn gàng. "
@@ -1350,7 +1350,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "toi-uu",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Hội thao cầu lông đôi của Trường Tiểu học Trần Quang Diệu phường Cẩm Lệ có một số chẵn thí sinh tham dự, mỗi em đã được chấm sẵn một điểm kỹ năng riêng. "
             "Ban tổ chức muốn chia toàn bộ các bạn thành các đôi thi đấu sao cho không có đội nào quá áp đảo so với mặt bằng chung. "
@@ -1754,7 +1754,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "thuc-te",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Kết thúc học kỳ một, lớp Năm A Trường Tiểu học Lê Đình Chinh phường Hải Châu tổng kết quỹ lớp để chuẩn bị phần thưởng cho buổi họp mặt phụ huynh. "
             "Trước hết, cô chủ nhiệm dành tiền mua đủ số phần quà chính có giá như nhau để trao cho các bạn đạt danh hiệu xuất sắc. "

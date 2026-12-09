@@ -274,7 +274,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "mo-phong",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trước giờ thi Kể chuyện sách tại Thư viện Khoa học Tổng hợp Đà Nẵng bên bờ sông Hàn, phòng trực chỉ có một máy in hoạt động. "
             "Các thầy cô lần lượt gửi nhiều tệp kịch bản và phiếu chấm vào máy theo thứ tự thời gian nối tiếp nhau. "
@@ -1624,7 +1624,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "thuc-te",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trước dịp Trung thu, cơ sở mỹ nghệ làng đá Non Nước phường Ngũ Hành Sơn đóng gói nhiều kiện quà giống nhau gửi bưu điện tới các tỉnh bạn. "
             "Bưu điện thu một mức cước cơ bản cố định cho từng kiện hàng. "

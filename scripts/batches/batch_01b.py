@@ -181,7 +181,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chuẩn bị cho lễ diễu hành đồng diễn tại công viên 29/3 ở Đà Nẵng, thầy phụ trách thể dục đo chiều cao tính theo mi-li-mét của N học sinh khối 5. "
             "Thầy cần chọn ra hai bạn ở hai vị trí khác nhau trong danh sách để cầm cờ mở màn sao cho chiều cao của hai bạn gần bằng nhau nhất có thể. "
@@ -258,7 +258,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Thư viện Khoa học Tổng hợp Đà Nẵng bên bờ sông Hàn có máy quét tự động ghi lại mã số thẻ của từng lượt bạn đọc nhỏ tuổi đến mượn sách trong tuần. "
             "Mỗi lần mượn sách, mã số thẻ của bạn đó lại xuất hiện thêm một lần trong bản ghi nhật ký. "

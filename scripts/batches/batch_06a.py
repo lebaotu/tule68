@@ -97,7 +97,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "so-hoc",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong hội trại thiếu nhi ven biển Mỹ Khê, ba tổ của lớp 5C Trường "
             "Tiểu học Trần Cao Vân cùng đi thu gom vỏ chai nhựa đổi cây xanh. "
@@ -750,7 +750,7 @@ PROBLEMS = [
         "filename": "DOICOSOK.PY",
         "difficulty": "medium",
         "category": "chu-so",
-        "outputType": "string",
+        "outputType": "number",
         "largeLimit": False,
         "story": (
             "Tại câu lạc bộ Tin học Trường Tiểu học Bế Văn Đàn, phường Thanh "

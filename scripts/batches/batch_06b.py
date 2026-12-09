@@ -1283,7 +1283,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sáng thứ hai, lớp Năm Trường Tiểu học Võ Thị Sáu ở phường Hải Châu xếp thành một hàng dọc ngay ngắn dưới sân trường để phát phiếu điểm thi đua. "
             "Mỗi bạn đứng ở một vị trí đánh số lần lượt từ 1 trở đi và cầm trên tay tấm thẻ ghi số điểm của tổ mình. "
@@ -1359,7 +1359,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "yes_no",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sau buổi thi đấu cờ vua cấp trường tại Trường Tiểu học Hai Bà Trưng ở phường Sơn Trà, ban trọng tài thu gom lại bộ thẻ đánh số bàn thi từ 1 đến N. "
             "Do học sinh nộp thẻ lộn xộn nên các con số không còn nằm theo thứ tự tăng dần nữa. "
@@ -1441,7 +1441,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Giờ ra chơi tại Trường Tiểu học Nguyễn Tri Phương ở phường Sơn Trà, lớp Bốn sắp xếp lại tủ đựng hộp màu vẽ nằm dọc theo một kệ dài. "
             "Mỗi ngăn trên kệ ghi số lượng bút màu bên trong; những ngăn đã dùng hết bút được ghi bằng số 0. "
@@ -1521,7 +1521,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chuẩn bị cho hội trại hè trên bãi biển Mỹ Khê, các bạn khối Năm Trường Tiểu học Đoàn Thị Điểm ở phường Ngũ Hành Sơn tổ chức bỏ phiếu chọn mẫu áo đồng phục. "
             "Mỗi học sinh viết mã số mẫu áo mình thích nhất vào một tờ phiếu bầu. "
@@ -1611,7 +1611,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Dọc con đường dẫn vào Trường Tiểu học Ông Ích Đường ở phường Cẩm Lệ có một hàng cây xanh dài được trồng thẳng tắp. "
             "Trong giờ khoa học, các bạn học sinh đo chiều cao từng cây làm tròn theo đơn vị đề-xi-mét và ghi lại thành một dãy số. "
@@ -1714,7 +1714,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong hội chợ xuân gây quỹ ủng hộ bạn nghèo tại Trường Tiểu học Trần Quang Diệu ở phường Cẩm Lệ, "
             "có N gian hàng xếp nối tiếp nhau dọc sân trường, mỗi gian ghi nhận số sản phẩm bán được trong ngày. "
@@ -1884,7 +1884,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "dem-to-hop",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong tiết toán vui tại Trường Tiểu học Hòa Nhơn ở xã Hòa Vang, cô giáo bày ra một hàng gồm N thẻ số tự nhiên trên bảng từ. "
             "Cô đố cả lớp quan sát thật tinh xem có bao nhiêu nhóm gồm đúng ba thẻ đứng liền kề nhau mà khoảng cách giữa thẻ thứ nhất với thẻ thứ hai "

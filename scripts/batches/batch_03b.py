@@ -1092,7 +1092,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "yes_no",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong buổi thiết kế hàng đèn trang trí dọc sân Trường Tiểu học Bế Văn Đàn ở phường Thanh Khê, các bạn đánh mã số màu cho từng bóng đèn xếp thành một hàng thẳng. "
             "Cô Tổng phụ trách đề nghị hàng đèn phải có tính đối xứng, nghĩa là đọc dãy mã màu từ đầu này sang đầu kia giống hệt khi đọc ngược lại. "
@@ -1173,7 +1173,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Ngày hội thể thao của Trường Tiểu học Ngô Gia Tự ở phường Sơn Trà tổ chức diễu hành qua hai cổng riêng cho các bạn đeo số báo danh chẵn và số báo danh lẻ. "
             "Ban tổ chức muốn gom toàn bộ số chẵn lên đầu danh sách rồi xếp tiếp toàn bộ số lẻ ra phía sau, nhưng vẫn giữ nguyên thứ tự đăng ký ban đầu trong mỗi nhóm. "
@@ -1324,7 +1324,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Tại quầy bán vé tham quan Công viên Châu Á ở Đà Nẵng, máy quét mã thẻ đoàn học sinh tiểu học thỉnh thoảng quét lặp một mã nhiều lần khi các bạn đi qua cổng. "
             "Cô giáo phụ trách đoàn Trường Tiểu học Lê Lai muốn lọc bỏ toàn bộ các mã bị ghi trùng để biết đúng danh sách học sinh đã vào cổng, đồng thời giữ nguyên thứ tự xuất hiện đầu tiên của từng em. "
@@ -1401,7 +1401,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Hội chợ sách thiếu nhi ven bờ đông sông Hàn bày bán một dãy N cuốn truyện đặt nối tiếp nhau trên giá dài, mỗi cuốn đều ghi rõ giá tiền nguyên dương. "
             "Bạn Thiên Ân mang theo số tiền S đồng và muốn chọn mua một đoạn gồm nhiều cuốn sách đứng liền kề nhau nhất sao cho tổng giá tiền không vượt quá số tiền đang có. "
@@ -1483,7 +1483,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong giờ thực hành khoa học tại Trường Tiểu học Võ Thị Sáu ở phường Hải Châu, lớp 5C xếp N thùng quà thành một hàng ngang từ trái sang phải, mỗi thùng ghi rõ khối lượng tính bằng gam. "
             "Cô giáo đố các bạn tìm vị trí đầu tiên trên hàng sao cho tổng khối lượng các thùng ở bên trái nó bằng đúng tổng khối lượng các thùng ở bên phải nó. "
@@ -1780,7 +1780,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "dem-to-hop",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Hai lớp 5A và 5B của Trường Tiểu học Hòa Sơn ở xã Hòa Vang chuẩn bị tiết mục đồng diễn múa sạp đôi nhân ngày khai giảng. "
             "Mỗi cặp nhảy gồm đúng một bạn lớp 5A đứng cùng một bạn lớp 5B và để đội hình đều đẹp, độ chênh lệch chiều cao giữa hai bạn trong cặp không được vượt quá D mi-li-mét. "

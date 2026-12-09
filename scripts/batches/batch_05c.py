@@ -271,7 +271,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "mo-phong",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong dự án công nghệ xanh ở Trường Tiểu học Ngô Gia Tự phường Sơn Trà, nhóm học sinh thử nghiệm chú robot dọn rác dọc tuyến đường ven biển. "
             "Con đường thẳng có nhiều điểm tập kết rác mà robot phải đi qua theo đúng thứ tự từ đầu đến cuối. "
@@ -1075,7 +1075,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "toi-uu",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sáng chủ nhật, bé Huy học sinh Trường Tiểu học Bế Văn Đàn ở phường Thanh Khê đập ống tiết kiệm lấy ra những đồng xu lưu niệm đủ mệnh giá để mua bộ ghép hình tặng em trai. "
             "Cửa hàng đồ chơi niêm yết giá bán rõ ràng và luôn trả lại tiền thừa nếu khách đưa dư. "

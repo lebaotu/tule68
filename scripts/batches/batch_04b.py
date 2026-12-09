@@ -1206,7 +1206,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong dự án trải nghiệm chợ quê tại phường Cẩm Lệ, nhóm bạn lớp 5 Trường Tiểu học Ông Ích Đường ghi lại giá bán một món đặc sản thủ công qua N ngày liên tiếp. "
             "Các bạn thử phân tích xem nếu chọn một ngày mua vào và một ngày sau đó bán ra thì mức chênh lệch thu về cao nhất là bao nhiêu. "
@@ -1284,7 +1284,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sau đợt quyên góp giấy vụn làm kế hoạch nhỏ ở Trường Tiểu học Hai Bà Trưng phường Sơn Trà, Liên đội tổng hợp cân nặng theo lạng của N túi giấy từ tất cả các lớp. "
             "Cô Tổng phụ trách muốn xem hai con số đặc trưng: có bao nhiêu mức cân nặng khác nhau xuất hiện trong danh sách và mức cân nặng ở chính giữa khi xếp tăng dần là bao nhiêu. "
@@ -1363,7 +1363,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "yes_no",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Nhóm địa lý nhí của Trường Tiểu học Đinh Bộ Lĩnh ở phường Thanh Khê đang khảo sát mặt cắt độ cao dọc con đường vượt đèo Hải Vân. "
             "Một đoạn đường có dáng núi chuẩn nếu đi từ đầu độ cao tăng liên tục đến đúng một đỉnh duy nhất ở giữa, rồi từ đỉnh đó hạ thấp liên tục tới cuối. "
@@ -1447,7 +1447,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong ngày hội bán hàng gây quỹ từ thiện tại Trường Tiểu học Trần Quang Diệu ở phường Cẩm Lệ, các lớp bày N gian hàng xếp thẳng một hàng dọc theo sân trường. "
             "Mỗi gian hàng ghi lại số phiếu thưởng nguyên dương đã thu được trong buổi sáng. "

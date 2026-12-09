@@ -96,7 +96,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "so-hoc",
         "outputType": "number",
-        "largeLimit": True,
+        "largeLimit": False,
         "story": (
             "Trong buổi tham quan Bảo tàng Đà Nẵng cuối tuần, đội câu lạc bộ Tin "
             "học Trường Tiểu học Trần Cao Vân, phường Thanh Khê tham gia thử thách "
@@ -1492,7 +1492,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Tại buổi giao lưu bóng rổ tiểu học khu vực phường Cẩm Lệ, huấn luyện viên "
             "ghi lại số áo tự nhiên của N cầu thủ đang tập luyện trên sân. Để chia "

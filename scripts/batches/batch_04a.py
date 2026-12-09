@@ -618,7 +618,7 @@ PROBLEMS = [
         "filename": "DOINHIPHAN.PY",
         "difficulty": "easy",
         "category": "chu-so",
-        "outputType": "string",
+        "outputType": "number",
         "largeLimit": False,
         "story": (
             "Trong tiết thực hành câu lạc bộ Robot tại Trường Tiểu học Nguyễn Du, "

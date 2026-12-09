@@ -822,7 +822,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "luoi-hinh",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Giờ Mỹ thuật tại Trường Tiểu học Võ Thị Sáu phường Liên Chiểu, các bạn dùng tờ giấy màu hình chữ nhật cắt thành nhiều mảnh hình vuông làm đèn lồng trang trí. "
             "Theo hướng dẫn của cô giáo, mỗi lần cắt các bạn luôn cắt ra hình vuông lớn nhất có cạnh bằng đúng cạnh ngắn hơn của phần giấy hiện có. "
@@ -1552,7 +1552,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "thuc-te",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Kết thúc học kỳ một, nhóm bạn lớp Năm Trường Tiểu học Quang Trung phường Sơn Trà tổ chức buổi liên hoan nhỏ với bánh mì và nước mía. "
             "Khi nhận tờ hóa đơn tính tròn theo nghìn đồng, cả nhóm muốn chia đều để ai cũng đóng số tiền nguyên nghìn đồng gọn gàng. "
@@ -1703,7 +1703,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "thuc-te",
         "outputType": "string",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Đầu năm học mới, phòng Tin học Trường Tiểu học Trần Văn Ơn phường Hải Châu cần chọn đăng ký đường truyền Internet cho các buổi thi trực tuyến. "
             "Nhà mạng giới thiệu hai gói cước đều gồm phí thuê bao cố định hằng tháng kèm một hạn mức dung lượng miễn phí. "

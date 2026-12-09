@@ -162,7 +162,7 @@ PROBLEMS = [
         "filename": "PHIMSODT.PY",
         "difficulty": "medium",
         "category": "xau-ky-tu",
-        "outputType": "string",
+        "outputType": "number",
         "largeLimit": False,
         "story": (
             "Cuối tuần qua, Khôi lớp 5C Trường Tiểu học Trần Văn Ơn phường Hải Châu cùng ông nội ghé thăm bảo tàng bưu điện gần cầu sông Hàn. "
@@ -970,7 +970,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chuyến dã ngoại sáng chủ nhật đưa lớp 4C Trường Tiểu học Trần Cao Vân phường Thanh Khê đến tham quan khu danh thắng Ngũ Hành Sơn. "
             "Dọc lối đi ngắm cảnh có nhiều cột mốc đo độ cao ghi lại cao độ của từng điểm dừng chân nối tiếp nhau theo đúng lộ trình đoàn đi qua. "
@@ -1044,7 +1044,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "yes_no",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chiều thứ năm, đội xe đạp thiếu nhi Trường Tiểu học Nguyễn Tri Phương phường Sơn Trà đạp xe dọc con đường ven biển Hoàng Sa thoáng gió. "
             "Hàng cây dừa mới trồng dọc vỉa hè được gắn bảng đánh dấu khoảng cách tính từ đầu tuyến đường theo đúng thứ tự đi qua. "
@@ -1124,7 +1124,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong ngày hội Đọc sách mùa xuân tại Trường Tiểu học Hòa Khánh phường Liên Chiểu, học sinh quyên góp nhiều truyện tranh và sách khoa học. "
             "Thư viện ghi số trang từng quyển rồi chia toàn bộ sách mới thành hai kệ theo một ngưỡng số trang chuẩn. "
@@ -1204,7 +1204,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Tại hội chợ khoa học Trường Tiểu học Đoàn Thị Điểm phường Thanh Khê, nhóm bạn làm trò chơi gom viên năng lượng dọc một hàng ô vuông. "
             "Mỗi ô chứa một số tự nhiên viên năng lượng, nhưng chiếc xe đồ chơi chỉ được gom liên tiếp các ô mang số chẵn đứng sát nhau. "
@@ -1284,7 +1284,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trước lễ chào cờ tại Trường Tiểu học Hai Bà Trưng phường Sơn Trà, thầy tổng phụ trách xếp hàng học sinh lớp 5 theo chiều cao tăng dần để chụp ảnh. "
             "Lúc mới tập hợp, hàng đứng còn lộn xộn nên nhiều bạn cao lại đứng trước những bạn thấp hơn mình. "
@@ -1361,7 +1361,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chi đội Trường Tiểu học Quang Trung phường Hải Châu phát động phong trào nuôi heo đất quyên góp tặng bạn vùng cao Hòa Bắc. "
             "Mỗi ngày suốt cả học kỳ, lớp ghi vào sổ tay số nghìn đồng cả lớp góp thêm vào ống heo. "
@@ -1765,7 +1765,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "dem-to-hop",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sáng thứ bảy tại vườn ươm Trường Tiểu học Hòa Phước xã Hòa Vang, câu lạc bộ Xanh đặt một hàng dài các chậu hoa giấy dọc lối vào. "
             "Mỗi chậu cây được đo chiều cao cẩn thận và ghi thành một dãy số tự nhiên. "

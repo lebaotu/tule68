@@ -1026,7 +1026,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trong buổi đồng diễn thể dục giữa giờ tại Trường Tiểu học Quang Trung ở phường Sơn Trà, học sinh xếp một hàng dài và mỗi em đeo thẻ số báo danh trên áo. "
             "Thầy thể dục muốn xem mức độ xen kẽ giữa số chẵn và số lẻ dọc hàng đứng để sắp xếp đội hình cho đều mắt. "
@@ -1098,7 +1098,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Hưởng ứng phong trào Kế hoạch nhỏ thu gom giấy vụn tại Trường Tiểu học Bế Văn Đàn ở phường Thanh Khê, chi đội lớp 5B lập bảng ghi số ki-lô-gam giấy nộp vào mỗi ngày học. "
             "Để mọi thành viên nhìn vào bảng là biết ngay tổng lượng giấy lớp đã gom được tính từ ngày đầu tiên cho đến từng ngày, bạn lớp trưởng cần tạo thêm một dòng số liệu cộng dồn. "
@@ -1172,7 +1172,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Tại hội chợ khoa học cuối năm của Trường Tiểu học Lương Thế Vinh ở phường Liên Chiểu, gian hàng trò chơi toán học bày ra một dãy dài các thẻ điểm số tự nhiên. "
             "Mỗi người chơi được quyền chọn lấy hai thẻ ở hai vị trí khác nhau trên bàn sao cho tích hai số ghi trên hai thẻ đạt giá trị lớn nhất có thể để đổi lấy phần quà đặc biệt. "
@@ -1250,7 +1250,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Đứng trên ban công Trường Tiểu học Nguyễn Tri Phương nhìn ra cầu Rồng, bạn Gia Bảo thích thú quan sát dãy tòa nhà cao tầng nối tiếp dọc bờ sông Hàn. "
             "Từ phía biển nhìn vào thành phố, một tòa nhà gọi là vượt trội nếu nó cao hơn hẳn mọi tòa nhà đứng phía bên phải nó. "
@@ -1326,7 +1326,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Thư viện Thiếu nhi phường Ngũ Hành Sơn vừa tiếp nhận một thùng sách truyện mới và mỗi cuốn cần được dán mã số nguyên dương bắt đầu từ 1, 2, 3 tăng dần. "
             "Khi kiểm tra lại danh sách mã số đã dán trên kệ, bạn Khánh Linh phát hiện có vài mã bị trùng lặp hoặc nhảy vọt lên số rất lớn khiến một số mã nhỏ bị bỏ trống. "
@@ -1403,7 +1403,7 @@ PROBLEMS = [
         "difficulty": "hard",
         "category": "danh-sach",
         "outputType": "multi_line",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Trường Tiểu học Trần Văn Ơn ở phường Cẩm Lệ vừa tổng hợp hai danh sách mã số học sinh đăng ký câu lạc bộ Tin học sáng tạo và Mỹ thuật ứng dụng. "
             "Do vài em nộp phiếu nhiều lần nên mỗi danh sách có thể xuất hiện các mã số bị ghi lặp lại. "

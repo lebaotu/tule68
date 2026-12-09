@@ -1035,7 +1035,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "toi-uu",
         "outputType": "number",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Nhân dịp Tết Trung thu, chi đội Trường Tiểu học Ông Ích Khiêm phường Cẩm Lệ gom được một khoản tiền quỹ B đồng để mua quà gửi tặng các em nhỏ ở mái ấm tình thương. "
             "Gian hàng lưu niệm bày sẵn N món quà khác nhau gồm đèn ông sao, hộp bút màu, truyện tranh và gấu bông, mỗi món có một giá bán cố định và chỉ có đúng một chiếc. "
@@ -1444,7 +1444,7 @@ PROBLEMS = [
         "difficulty": "easy",
         "category": "thuc-te",
         "outputType": "string",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Sáng thứ bảy, câu lạc bộ Lịch sử nhí Trường Tiểu học Phan Đăng Lưu tổ chức cho N học sinh đến tham quan Bảo tàng Đà Nẵng tìm hiểu truyền thống quê hương. "
             "Giá vé vào cổng niêm yết cho mỗi học sinh là G đồng. "
@@ -1598,7 +1598,7 @@ PROBLEMS = [
         "difficulty": "medium",
         "category": "thuc-te",
         "outputType": "multi_num",
-        "largeLimit": False,
+        "largeLimit": True,
         "story": (
             "Chuẩn bị cho chương trình Tiếp sức đến trường tặng học sinh xã Hòa Bắc xã Hòa Vang, toàn thể học sinh Trường Tiểu học Hai Bà Trưng quyên góp được N quyển vở ô ly và M cây bút bi mới tinh. "
             "Các cô giáo thống nhất đóng tất cả thành những túi quà giống hệt nhau để trao tận tay các bạn nhỏ, mỗi túi đều chứa đúng A quyển vở và B cây bút bi. "

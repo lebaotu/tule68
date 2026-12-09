@@ -303,6 +303,29 @@ def check_test_bounds(p, tests):
     return errs
 
 
+def infer_large_limit(p):
+    """Tự suy luận largeLimit từ ràng buộc chung (có cận trên > 10^6)."""
+    g_bounds, g_extra = parse_upper_bounds(p.get("constraints", ""))
+    vals = list(g_bounds.values()) + g_extra
+    return (max(vals) > 10 ** 6) if vals else False
+
+
+def infer_output_type(p, real_outputs):
+    """Tự suy luận outputType từ toàn bộ đầu ra thực tế (ví dụ + test)."""
+    outs = [norm_out(o).strip() for o in real_outputs if o is not None]
+    if not outs:
+        return p.get("outputType")
+    if any("\n" in o for o in outs):
+        return "multi_line"
+    if all(o in ("YES", "NO") for o in outs):
+        return "yes_no"
+    if all(re.match(r"^\d+$", o) for o in outs):
+        return "number"
+    if all(re.match(r"^\d+(\s+\d+)*$", o) for o in outs) and any(" " in o for o in outs):
+        return "multi_num"
+    return "string"
+
+
 def main():
     t_start = time.perf_counter()
     files, problems = load_all_problems()
@@ -490,6 +513,15 @@ def main():
         if starter_passed_any:
             starter_autopass_count += 1
             errors.append(f"[{pid}] starterCode tự ăn điểm ở Test 1!")
+
+        # Tự đối chiếu lại largeLimit và outputType từ ràng buộc và output thật
+        expected_ll = infer_large_limit(p)
+        if bool(p.get("largeLimit", False)) != expected_ll:
+            errors.append(f"[{pid}] Cờ largeLimit={p.get('largeLimit')} lệch với ràng buộc (suy luận={expected_ll}): {p.get('constraints')}")
+        real_outs = [t["output"] for t in tests] + [ex.get("output", "") for ex in exs]
+        expected_ot = infer_output_type(p, real_outs)
+        if otype != expected_ot:
+            errors.append(f"[{pid}] Nhãn outputType={otype!r} lệch với output thật (suy luận={expected_ot!r})")
 
     dup_sentences = {s: pids for s, pids in story_sentences.items() if len(set(pids)) > 1}
     dup_algos = [pids for pids in algo_sigs.values() if len(pids) > 1]
