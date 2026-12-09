@@ -1,0 +1,441 @@
+/* ===== Tiện ích dùng chung: ZIP/CRC32, Xuất Word (.docx thật), Tô màu Python ===== */
+(function (global) {
+  'use strict';
+
+  const THTUtils = {};
+
+  THTUtils.esc = function (s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  };
+
+  THTUtils.xmlEsc = function (s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  };
+
+  THTUtils.formatPoints = function (n) {
+    const rounded = Math.round(n * 100) / 100;
+    return String(rounded).replace('.', ',');
+  };
+
+  THTUtils.slugAscii = function (s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'D')
+      .replace(/[^a-zA-Z0-9]+/g, '')
+      .toUpperCase();
+  };
+
+  /* ===== PYTHON SYNTAX HIGHLIGHTER ===== */
+  const PY_KW = new Set([
+    'and', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else',
+    'except', 'False', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
+    'lambda', 'None', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'True',
+    'try', 'while', 'with', 'yield'
+  ]);
+  const PY_BI = new Set([
+    'input', 'int', 'str', 'print', 'range', 'len', 'min', 'max', 'sum', 'abs',
+    'list', 'ord', 'chr', 'sorted', 'reversed', 'enumerate', 'round', 'float', 'bool', 'pow'
+  ]);
+
+  THTUtils.highlightPython = function (code) {
+    const src = String(code || '');
+    const lines = src.split('\n');
+    return lines.map(function (line) {
+      let out = '';
+      let i = 0;
+      const n = line.length;
+      while (i < n) {
+        const ch = line[i];
+        if (ch === '#') {
+          out += '<span class="syn-cmt">' + THTUtils.esc(line.slice(i)) + '</span>';
+          break;
+        }
+        if (ch === '"' || ch === "'") {
+          const q = ch;
+          let j = i + 1;
+          while (j < n) {
+            if (line[j] === '\\' && j + 1 < n) { j += 2; continue; }
+            if (line[j] === q) { j++; break; }
+            j++;
+          }
+          out += '<span class="syn-str">' + THTUtils.esc(line.slice(i, j)) + '</span>';
+          i = j;
+          continue;
+        }
+        if (/[0-9]/.test(ch) && (i === 0 || !/[A-Za-z0-9_]/.test(line[i - 1]))) {
+          let j = i + 1;
+          while (j < n && /[0-9._]/.test(line[j])) j++;
+          out += '<span class="syn-num">' + THTUtils.esc(line.slice(i, j)) + '</span>';
+          i = j;
+          continue;
+        }
+        if (/[A-Za-z_]/.test(ch)) {
+          let j = i + 1;
+          while (j < n && /[A-Za-z0-9_]/.test(line[j])) j++;
+          const word = line.slice(i, j);
+          if (PY_KW.has(word)) {
+            out += '<span class="syn-kw">' + word + '</span>';
+          } else if (PY_BI.has(word)) {
+            out += '<span class="syn-fn">' + word + '</span>';
+          } else {
+            out += THTUtils.esc(word);
+          }
+          i = j;
+          continue;
+        }
+        out += THTUtils.esc(ch);
+        i++;
+      }
+      return out;
+    }).join('\n');
+  };
+
+  /* ===== PURE JS ZIP BUILDER (STORE, CRC32) – 100% OFFLINE ===== */
+  const CRC_TABLE = (function () {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function u16(v) { return [v & 0xff, (v >>> 8) & 0xff]; }
+  function u32(v) { return [v & 0xff, (v >>> 8) & 0xff, (v >>> 16) & 0xff, (v >>> 24) & 0xff]; }
+
+  THTUtils.buildZip = function (entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xffff;
+    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff;
+
+    for (let i = 0; i < entries.length; i++) {
+      const nameBytes = enc.encode(entries[i].name);
+      const dataBytes = (entries[i].data instanceof Uint8Array)
+        ? entries[i].data
+        : enc.encode(String(entries[i].data));
+      const crc = crc32(dataBytes);
+      const sz = dataBytes.length;
+
+      const localHeader = new Uint8Array([
+        0x50, 0x4b, 0x03, 0x04,
+        20, 0,
+        0, 8, // UTF-8 flag (bit 11)
+        0, 0, // store
+        ...u16(dosTime), ...u16(dosDate),
+        ...u32(crc), ...u32(sz), ...u32(sz),
+        ...u16(nameBytes.length), 0, 0
+      ]);
+      localParts.push(localHeader, nameBytes, dataBytes);
+
+      const centralHeader = new Uint8Array([
+        0x50, 0x4b, 0x01, 0x02,
+        20, 0, 20, 0,
+        0, 8,
+        0, 0,
+        ...u16(dosTime), ...u16(dosDate),
+        ...u32(crc), ...u32(sz), ...u32(sz),
+        ...u16(nameBytes.length), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ...u32(offset)
+      ]);
+      centralParts.push(centralHeader, nameBytes);
+      offset += localHeader.length + nameBytes.length + sz;
+    }
+
+    let centralSize = 0;
+    for (let i = 0; i < centralParts.length; i++) centralSize += centralParts[i].length;
+
+    const eocd = new Uint8Array([
+      0x50, 0x4b, 0x05, 0x06,
+      0, 0, 0, 0,
+      ...u16(entries.length), ...u16(entries.length),
+      ...u32(centralSize), ...u32(offset),
+      0, 0
+    ]);
+
+    let totalLen = offset + centralSize + eocd.length;
+    const out = new Uint8Array(totalLen);
+    let pos = 0;
+    for (let i = 0; i < localParts.length; i++) { out.set(localParts[i], pos); pos += localParts[i].length; }
+    for (let i = 0; i < centralParts.length; i++) { out.set(centralParts[i], pos); pos += centralParts[i].length; }
+    out.set(eocd, pos);
+    return new Blob([out], { type: 'application/zip' });
+  };
+
+  THTUtils.downloadBlob = function (blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+  };
+
+  /* ===== REAL OOXML (.DOCX) GENERATOR – TIMES NEW ROMAN ===== */
+  function wRun(text, opts) {
+    opts = opts || {};
+    const font = opts.mono ? 'Consolas' : 'Times New Roman';
+    const sz = (opts.pt || 13) * 2;
+    let rPr = '<w:rPr><w:rFonts w:ascii="' + font + '" w:hAnsi="' + font + '" w:cs="' + font + '"/>';
+    if (opts.bold) rPr += '<w:b/>';
+    if (opts.italic) rPr += '<w:i/>';
+    if (opts.color) rPr += '<w:color w:val="' + opts.color + '"/>';
+    rPr += '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>';
+    const lines = String(text == null ? '' : text).split('\n');
+    return lines.map(function (ln, idx) {
+      return '<w:r>' + rPr + (idx > 0 ? '<w:br/>' : '') + '<w:t xml:space="preserve">' + THTUtils.xmlEsc(ln) + '</w:t></w:r>';
+    }).join('');
+  }
+
+  function wPara(runsXml, opts) {
+    opts = opts || {};
+    let pPr = '<w:pPr>';
+    if (opts.align) pPr += '<w:jc w:val="' + opts.align + '"/>';
+    const sb = opts.before != null ? opts.before : 40;
+    const sa = opts.after != null ? opts.after : 80;
+    const line = opts.line != null ? opts.line : 276;
+    pPr += '<w:spacing w:before="' + sb + '" w:after="' + sa + '" w:line="' + line + '" w:lineRule="auto"/>';
+    if (opts.indent) pPr += '<w:ind w:left="' + opts.indent + '"/>';
+    if (opts.shading) pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shading + '"/>';
+    if (opts.keepNext) pPr += '<w:keepNext/>';
+    if (opts.pageBreakBefore) pPr += '<w:pageBreakBefore/>';
+    pPr += '</w:pPr>';
+    return '<w:p>' + pPr + runsXml + '</w:p>';
+  }
+
+  function wTable(rows, colWidths, borderless) {
+    const bVal = borderless ? 'none' : 'single';
+    const bSz = borderless ? '0' : '6';
+    const borders = '<w:tblBorders>' +
+      '<w:top w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="333333"/>' +
+      '<w:left w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="333333"/>' +
+      '<w:bottom w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="333333"/>' +
+      '<w:right w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="333333"/>' +
+      '<w:insideH w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="333333"/>' +
+      '<w:insideV w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="333333"/>' +
+      '</w:tblBorders>';
+    const grid = '<w:tblGrid>' + colWidths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>';
+    const trXml = rows.map(function (row) {
+      const cells = row.cells.map(function (cell, ci) {
+        const w = colWidths[ci] || 2000;
+        const shd = row.header ? '<w:shd w:val="clear" w:color="auto" w:fill="EEF2F9"/>' : '';
+        return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + shd +
+          '<w:tcMar><w:top w:w="70" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar>' +
+          '</w:tcPr>' + cell + '</w:tc>';
+      }).join('');
+      return '<w:tr>' + (row.header ? '<w:trPr><w:tblHeader/></w:trPr>' : '') + cells + '</w:tr>';
+    }).join('');
+    return '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>' + borders + '</w:tblPr>' + grid + trXml + '</w:tbl>';
+  }
+
+  function wrapDocx(bodyXml) {
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '</Types>';
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>';
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:body>' + bodyXml +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248"/></w:sectPr>' +
+      '</w:body></w:document>';
+    const zipBlob = THTUtils.buildZip([
+      { name: '[Content_Types].xml', data: contentTypes },
+      { name: '_rels/.rels', data: rels },
+      { name: 'word/document.xml', data: docXml }
+    ]);
+    return new Blob([zipBlob], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+
+  THTUtils.buildExamDocx = function (exam, settings) {
+    const parts = [];
+    const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
+    const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2025 - 2026');
+    const examHeading = 'HỘI THI TIN HỌC TRẺ ' + exam.levelLabel.toUpperCase();
+
+    // Header table (borderless 2 columns)
+    parts.push(wTable([
+      {
+        header: false,
+        cells: [
+          wPara(wRun(orgLine1, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 20 }) +
+          wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 0 }),
+          wPara(wRun(examHeading, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 20 }) +
+          wPara(wRun(yearLine, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 20 }) +
+          wPara(wRun('ĐỀ THI BẢNG A1 – KHỐI TIỂU HỌC (PYTHON)', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }) +
+          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 0 })
+        ]
+      }
+    ], [4300, 5338], true));
+
+    parts.push(wPara(wRun('TỔNG QUAN ĐỀ THI', { bold: true, pt: 13 }), { align: 'center', before: 140, after: 80 }));
+
+    // Overview table
+    const ovRows = [{
+      header: true,
+      cells: [
+        wPara(wRun('Bài', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Tên bài', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Tên tệp chương trình', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Giới hạn thời gian', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Điểm', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 })
+      ]
+    }];
+    exam.items.forEach(function (item, idx) {
+      ovRows.push({
+        header: false,
+        cells: [
+          wPara(wRun('Bài ' + (idx + 1), { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(item.problem.title, { pt: 12 }), { before: 20, after: 20 }),
+          wPara(wRun(item.problem.filename, { mono: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('1 giây/test', { pt: 12 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(THTUtils.formatPoints(item.points), { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 })
+        ]
+      });
+    });
+    parts.push(wTable(ovRows, [950, 3250, 2600, 1738, 1100], false));
+    parts.push(wPara(wRun('Chú ý: Dữ liệu vào đọc từ bàn phím (stdin), kết quả in ra màn hình (stdout). Thí sinh lập trình bằng ngôn ngữ Python và lưu đúng tên tệp quy định.', { italic: true, pt: 11.5 }), { before: 60, after: 140 }));
+
+    // Each problem
+    exam.items.forEach(function (item, idx) {
+      const p = item.problem;
+      parts.push(wPara(
+        wRun('Bài ' + (idx + 1) + '. ' + p.title.toUpperCase() + ' (' + p.filename + ') – ' + THTUtils.formatPoints(item.points) + ' điểm', { bold: true, pt: 13.5 }),
+        { before: 180, after: 80, keepNext: true }
+      ));
+      parts.push(wPara(wRun(p.story, { pt: 13 }), { align: 'both', before: 20, after: 80 }));
+      parts.push(wPara(wRun('Yêu cầu: ', { bold: true, pt: 13 }) + wRun(p.requirement, { pt: 13 }), { align: 'both', before: 20, after: 60 }));
+      parts.push(wPara(wRun('Dữ liệu vào: ', { bold: true, pt: 13 }) + wRun(p.inputDesc, { pt: 13 }), { align: 'both', before: 20, after: 60 }));
+      parts.push(wPara(wRun('Kết quả: ', { bold: true, pt: 13 }) + wRun(p.outputDesc, { pt: 13 }), { align: 'both', before: 20, after: 60 }));
+      parts.push(wPara(wRun('Ràng buộc: ', { bold: true, pt: 13 }) + wRun(p.constraints, { pt: 13 }), { align: 'both', before: 20, after: 40 }));
+      parts.push(wPara(wRun('• Subtest 1 (40% số điểm): ' + p.subtests[0], { pt: 12.5 }), { indent: 360, before: 10, after: 20 }));
+      parts.push(wPara(wRun('• Subtest 2 (60% số điểm): ' + p.subtests[1], { pt: 12.5 }), { indent: 360, before: 10, after: 80 }));
+      parts.push(wPara(wRun('Ví dụ:', { bold: true, pt: 13 }), { before: 40, after: 40, keepNext: true }));
+
+      const exRows = [{
+        header: true,
+        cells: [
+          wPara(wRun('Dữ liệu vào', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('Kết quả', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('Giải thích', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 })
+        ]
+      }];
+      p.examples.forEach(function (ex) {
+        exRows.push({
+          header: false,
+          cells: [
+            wPara(wRun(ex.input, { mono: true, pt: 11 }), { before: 20, after: 20, line: 240 }),
+            wPara(wRun(ex.output, { mono: true, pt: 11 }), { before: 20, after: 20, line: 240 }),
+            wPara(wRun(ex.explanation, { pt: 12 }), { before: 20, after: 20, line: 250 })
+          ]
+        });
+      });
+      parts.push(wTable(exRows, [2050, 1950, 5638], false));
+    });
+
+    parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 240, after: 140 }));
+    parts.push(wPara(wRun('Họ và tên thí sinh: .......................................................   SBD: .................   Phòng thi: ...........', { italic: true, pt: 12 }), { before: 80, after: 0 }));
+
+    return wrapDocx(parts.join(''));
+  };
+
+  THTUtils.buildAnswerDocx = function (exam, settings) {
+    const parts = [];
+    const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
+    parts.push(wPara(wRun(orgLine1, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
+    parts.push(wPara(wRun('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A1 (' + exam.levelLabel.toUpperCase() + ')', { bold: true, pt: 13.5 }), { align: 'center', before: 40, after: 140 }));
+
+    exam.items.forEach(function (item, idx) {
+      const p = item.problem;
+      const s1Pts = Math.round(item.points * 40) / 100;
+      const s2Pts = Math.round((item.points - s1Pts) * 100) / 100;
+      parts.push(wPara(
+        wRun('Bài ' + (idx + 1) + '. ' + p.title.toUpperCase() + ' (' + p.filename + ') – ' + THTUtils.formatPoints(item.points) + ' điểm', { bold: true, pt: 13.5 }),
+        { before: 160, after: 60, keepNext: true }
+      ));
+      parts.push(wPara(wRun('1. Hướng dẫn chấm theo Subtest:', { bold: true, pt: 12.5 }), { before: 20, after: 30 }));
+      parts.push(wPara(wRun('• Subtest 1 (' + THTUtils.formatPoints(s1Pts) + ' điểm – 40%): ' + p.subtests[0] + ' (4 test đầu).', { pt: 12 }), { indent: 360, before: 10, after: 20 }));
+      parts.push(wPara(wRun('• Subtest 2 (' + THTUtils.formatPoints(s2Pts) + ' điểm – 60%): ' + p.subtests[1] + ' (6 test sau).', { pt: 12 }), { indent: 360, before: 10, after: 60 }));
+      parts.push(wPara(wRun('2. Lời giải Python tham khảo (chuẩn tiểu học):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
+      parts.push(wPara(wRun(p.solution, { mono: true, pt: 10.5 }), { shading: 'F4F6FA', indent: 200, before: 40, after: 100, line: 240 }));
+
+      parts.push(wPara(wRun('3. Bảng tóm tắt bộ test (' + p.tests.length + ' test):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
+      const tRows = [{
+        header: true,
+        cells: [
+          wPara(wRun('Test', { bold: true, pt: 11 }), { align: 'center', before: 15, after: 15 }),
+          wPara(wRun('Subtest', { bold: true, pt: 11 }), { align: 'center', before: 15, after: 15 }),
+          wPara(wRun('Dữ liệu vào (.inp)', { bold: true, pt: 11 }), { align: 'center', before: 15, after: 15 }),
+          wPara(wRun('Kết quả (.out)', { bold: true, pt: 11 }), { align: 'center', before: 15, after: 15 })
+        ]
+      }];
+      p.tests.forEach(function (t, ti) {
+        const inpPreview = t.input.length > 140 ? t.input.slice(0, 140) + '...' : t.input;
+        const outPreview = t.output.length > 120 ? t.output.slice(0, 120) + '...' : t.output;
+        tRows.push({
+          header: false,
+          cells: [
+            wPara(wRun('Test ' + String(ti + 1).padStart(2, '0'), { pt: 10.5 }), { align: 'center', before: 15, after: 15 }),
+            wPara(wRun('ST ' + (t.subtest || (ti < 4 ? 1 : 2)), { pt: 10.5 }), { align: 'center', before: 15, after: 15 }),
+            wPara(wRun(inpPreview, { mono: true, pt: 10 }), { before: 15, after: 15, line: 220 }),
+            wPara(wRun(outPreview, { mono: true, pt: 10 }), { before: 15, after: 15, line: 220 })
+          ]
+        });
+      });
+      parts.push(wTable(tRows, [1050, 1050, 4200, 3338], false));
+    });
+
+    return wrapDocx(parts.join(''));
+  };
+
+  THTUtils.buildTestsZip = function (exam) {
+    const entries = [];
+    exam.items.forEach(function (item, idx) {
+      const p = item.problem;
+      const base = p.filename.replace(/\.py$/i, '');
+      const folder = 'Bai' + (idx + 1) + '_' + base;
+      p.tests.forEach(function (t, ti) {
+        const num = String(ti + 1).padStart(2, '0');
+        entries.push({ name: folder + '/Test' + num + '/' + base + '.inp', data: t.input + '\n' });
+        entries.push({ name: folder + '/Test' + num + '/' + base + '.out', data: t.output + '\n' });
+      });
+      entries.push({ name: folder + '/' + p.filename, data: p.solution + '\n' });
+    });
+    return THTUtils.buildZip(entries);
+  };
+
+  global.THTUtils = THTUtils;
+})(window);

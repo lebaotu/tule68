@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""
+Bộ kiểm tra tự động toàn diện cho ngân hàng bài Tin Học Trẻ Bảng A1 (Python).
+Đo trực tiếp trên toàn bộ các tệp tht-a1/data/batch_*.js.
+"""
+import ast
+import glob
+import io
+import json
+import os
+import re
+import signal
+import sys
+import time
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(ROOT, "tht-a1", "data")
+
+VALID_CATS = {
+    "so-hoc", "chu-so", "day-so", "chu-ky", "xau-ky-tu", "thoi-gian",
+    "danh-sach", "dem-to-hop", "mo-phong", "luoi-hinh", "toi-uu", "thuc-te"
+}
+VALID_DIFFS = {"easy", "medium", "hard"}
+VALID_OUTS = {"number", "yes_no", "string", "multi_num", "multi_line"}
+
+ALLOWED_BUILTINS = {
+    "input", "int", "str", "print", "range", "len", "min", "max", "sum",
+    "abs", "list", "ord", "chr", "sorted", "reversed", "enumerate",
+    "round", "float", "bool", "pow", "set", "dict", "tuple", "zip", "map"
+}
+
+FORBIDDEN_TEMPLATES = [
+    "dữ liệu vào là",
+    "kết quả cần in là",
+    "kết quả bài toán là",
+    "đầu vào là",
+    "đầu ra là",
+    "với dữ liệu trên ta được",
+]
+
+DRAWING_KEYWORDS = ["turtle", "scratch", "vẽ hình", "bút vẽ", "con rùa", "nhân vật di chuyển trên sân khấu"]
+
+
+def load_all_problems():
+    files = sorted(glob.glob(os.path.join(DATA_DIR, "batch_*.js")))
+    problems = []
+    for fp in files:
+        raw = open(fp, encoding="utf-8").read()
+        m = re.search(r"THT_BANK_BATCHES\.push\((\[.*\])\)\s*;?\s*$", raw, re.S)
+        if not m:
+            raise ValueError(f"Không đọc được JSON mảng trong {fp}")
+        arr = json.loads(m.group(1))
+        for p in arr:
+            p["_file"] = os.path.basename(fp)
+            problems.append(p)
+    return files, problems
+
+
+def check_forbidden_python(code):
+    """Kiểm tra AST: cấm def, import, lambda, class, comprehension."""
+    issues = []
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as e:
+        return [f"SyntaxError: {e}"]
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            issues.append("def")
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            issues.append("import")
+        elif isinstance(node, ast.Lambda):
+            issues.append("lambda")
+        elif isinstance(node, ast.ClassDef):
+            issues.append("class")
+        elif isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            issues.append("comprehension")
+    return sorted(set(issues))
+
+
+class AlgoNormalizer(ast.NodeTransformer):
+    """Chuẩn hóa tên biến, hằng số và phép so sánh đối ngược để dò trùng thuật toán."""
+
+    def visit_Name(self, node):
+        if node.id in ALLOWED_BUILTINS:
+            return node
+        return ast.copy_location(ast.Name(id="V", ctx=node.ctx), node)
+
+    def visit_Constant(self, node):
+        if isinstance(node.value, bool):
+            return ast.copy_location(ast.Constant(value=True), node)
+        if isinstance(node.value, (int, float)):
+            # Giữ phân biệt 0 và 1 với hằng số lớn hơn một chút? Đề yêu cầu chuẩn hóa hằng số
+            return ast.copy_location(ast.Constant(value=9), node)
+        if isinstance(node.value, str):
+            return ast.copy_location(ast.Constant(value="S"), node)
+        return node
+
+    def visit_Compare(self, node):
+        self.generic_visit(node)
+        new_ops = []
+        for op in node.ops:
+            if isinstance(op, (ast.Lt, ast.Gt)):
+                new_ops.append(ast.Lt())
+            elif isinstance(op, (ast.LtE, ast.GtE)):
+                new_ops.append(ast.LtE())
+            elif isinstance(op, (ast.Eq, ast.NotEq)):
+                new_ops.append(ast.Eq())
+            else:
+                new_ops.append(op)
+        node.ops = new_ops
+        return node
+
+
+def algo_signature(code):
+    tree = ast.parse(code)
+    norm = AlgoNormalizer().visit(tree)
+    ast.fix_missing_locations(norm)
+    return ast.dump(norm, annotate_fields=False)
+
+
+class _Timeout(Exception):
+    pass
+
+
+def _alarm_handler(signum, frame):
+    raise _Timeout("TLE")
+
+
+def run_python_code(code, stdin_text, timeout_sec=2):
+    old_in, old_out, old_err = sys.stdin, sys.stdout, sys.stderr
+    buf_out = io.StringIO()
+    buf_err = io.StringIO()
+    sys.stdin = io.StringIO(stdin_text + "\n")
+    sys.stdout = buf_out
+    sys.stderr = buf_err
+    ns = {"__name__": "__main__"}
+    old_handler = signal.signal(signal.SIGALRM, _alarm_handler)
+    signal.alarm(timeout_sec)
+    try:
+        exec(compile(code, "<solution>", "exec"), ns, ns)
+        signal.alarm(0)
+        return "OK", buf_out.getvalue(), buf_err.getvalue()
+    except _Timeout:
+        return "TLE", "", "Quá thời gian"
+    except SystemExit:
+        signal.alarm(0)
+        return "OK", buf_out.getvalue(), buf_err.getvalue()
+    except Exception as e:
+        signal.alarm(0)
+        return "RE", buf_out.getvalue(), f"{type(e).__name__}: {e}"
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old_handler)
+        sys.stdin, sys.stdout, sys.stderr = old_in, old_out, old_err
+
+
+def norm_out(s):
+    lines = str(s).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return "\n".join(l.rstrip(" \t") for l in lines).rstrip("\n")
+
+
+def split_sentences(text):
+    t = re.sub(r"\s+", " ", text.strip())
+    if not t:
+        return []
+    # Split on . ? ! followed by space and non-digit (avoid splitting numbers like 2.5)
+    parts = re.split(r"(?<=[.!?])\s+(?=[^\d])", t)
+    return [p.strip() for p in parts if p.strip()]
+
+
+def starts_with_lowercase(sentence):
+    s = sentence.lstrip("\"'“‘( ")
+    if not s:
+        return False
+    ch = s[0]
+    return ch.isalpha() and ch.islower()
+
+
+def main():
+    t_start = time.perf_counter()
+    files, problems = load_all_problems()
+    total = len(problems)
+
+    errors = []
+    warnings = []
+
+    diff_counts = Counter()
+    cat_counts = Counter()
+    out_counts = Counter()
+    hard_big_count = 0
+    forbidden_sol_count = 0
+    forbidden_starter_count = 0
+    starter_autopass_count = 0
+
+    word_counts = []
+    story_sentences = defaultdict(list)  # normalized sentence -> [pid]
+    truncated_count = 0
+    lowercase_start_count = 0
+    template_expl_count = 0
+    drawing_count = 0
+
+    algo_sigs = defaultdict(list)  # sig -> [pid]
+    algo_norm_tokens = {}  # pid -> list of normalized AST node tags
+
+    seen_ids = set()
+    seen_titles = set()
+    seen_fnames = set()
+
+    total_tests_run = 0
+    test_failures = 0
+    example_failures = 0
+
+    for p in problems:
+        pid = p.get("id", "UNKNOWN")
+        if pid in seen_ids:
+            errors.append(f"[{pid}] Trùng mã bài (id)")
+        seen_ids.add(pid)
+
+        title = p.get("title", "").strip()
+        if not title or title.lower() in seen_titles:
+            errors.append(f"[{pid}] Thiếu hoặc trùng tên bài: {title}")
+        seen_titles.add(title.lower())
+
+        fname = p.get("filename", "").strip()
+        if not re.match(r"^[A-Z0-9_]+\.PY$", fname) or fname in seen_fnames:
+            errors.append(f"[{pid}] Tên tệp không hợp lệ hoặc bị trùng: {fname}")
+        seen_fnames.add(fname)
+
+        diff = p.get("difficulty")
+        cat = p.get("category")
+        otype = p.get("outputType")
+        if diff not in VALID_DIFFS:
+            errors.append(f"[{pid}] Mức độ không hợp lệ: {diff}")
+        if cat not in VALID_CATS:
+            errors.append(f"[{pid}] Dạng bài không hợp lệ: {cat}")
+        if otype not in VALID_OUTS:
+            errors.append(f"[{pid}] Kiểu kết quả không hợp lệ: {otype}")
+
+        diff_counts[diff] += 1
+        cat_counts[cat] += 1
+        out_counts[otype] += 1
+        if diff == "hard" and p.get("largeLimit"):
+            hard_big_count += 1
+
+        # Drawing check
+        full_text = (title + " " + p.get("story", "") + " " + p.get("requirement", "")).lower()
+        if any(kw in full_text for kw in DRAWING_KEYWORDS):
+            drawing_count += 1
+            errors.append(f"[{pid}] Có dấu hiệu bài vẽ hình/Scratch")
+
+        # Story checks
+        story = p.get("story", "").strip()
+        words = story.split()
+        wc = len(words)
+        word_counts.append(wc)
+        if wc < 60 or wc > 120:
+            errors.append(f"[{pid}] Số chữ câu chuyện ngoài [60, 120]: {wc} chữ")
+        if not story or story[-1] not in ".?!":
+            truncated_count += 1
+            errors.append(f"[{pid}] Câu chuyện bị cắt cụt (không kết thúc bằng dấu câu)")
+        sents = split_sentences(story)
+        for s in sents:
+            if starts_with_lowercase(s):
+                lowercase_start_count += 1
+                errors.append(f"[{pid}] Câu chuyện có câu bắt đầu chữ thường: {s[:45]}")
+            norm_s = re.sub(r"\s+", " ", s.lower().strip())
+            if len(norm_s) >= 20:
+                story_sentences[norm_s].append(pid)
+
+        # Examples checks
+        exs = p.get("examples", [])
+        if len(exs) != 2:
+            errors.append(f"[{pid}] Phải có đúng 2 ví dụ, hiện có {len(exs)}")
+        else:
+            o0 = norm_out(exs[0].get("output", ""))
+            o1 = norm_out(exs[1].get("output", ""))
+            if o0 == "0" or o1 == "0":
+                errors.append(f"[{pid}] Ví dụ có kết quả bằng 0")
+            if o0 == o1:
+                errors.append(f"[{pid}] Hai ví dụ bị trùng kết quả ({o0})")
+            for ei, ex in enumerate(exs):
+                expl = ex.get("explanation", "").strip()
+                if not expl or expl[-1] not in ".?!":
+                    truncated_count += 1
+                    errors.append(f"[{pid}] Giải thích ví dụ {ei+1} bị cắt cụt")
+                expl_low = expl.lower()
+                if any(tpl in expl_low for tpl in FORBIDDEN_TEMPLATES):
+                    template_expl_count += 1
+                    errors.append(f"[{pid}] Giải thích ví dụ {ei+1} dùng khuôn cấm")
+                esents = split_sentences(expl)
+                if len(esents) < 2 or len(esents) > 5:
+                    warnings.append(f"[{pid}] Giải thích ví dụ {ei+1} có {len(esents)} câu")
+                for es in esents:
+                    if starts_with_lowercase(es):
+                        lowercase_start_count += 1
+                        errors.append(f"[{pid}] Giải thích ví dụ {ei+1} bắt đầu chữ thường: {es[:40]}")
+
+        # Forbidden Python syntax
+        sol = p.get("solution", "")
+        f_sol = check_forbidden_python(sol)
+        if f_sol:
+            forbidden_sol_count += 1
+            errors.append(f"[{pid}] Lời giải mẫu dùng cú pháp cấm: {f_sol}")
+        else:
+            sig = algo_signature(sol)
+            algo_sigs[sig].append(pid)
+            algo_norm_tokens[pid] = re.findall(r"[A-Za-z_][A-Za-z0-9_]*", sig)
+
+        starter = p.get("starterCode", "")
+        if not starter.strip():
+            errors.append(f"[{pid}] Thiếu starterCode")
+        else:
+            f_st = check_forbidden_python(starter)
+            if f_st:
+                forbidden_starter_count += 1
+                errors.append(f"[{pid}] Bài mẫu khởi đầu dùng cú pháp cấm: {f_st}")
+
+        # Run solution on examples
+        for ei, ex in enumerate(exs):
+            st, out, err = run_python_code(sol, ex["input"])
+            total_tests_run += 1
+            if st != "OK" or norm_out(out) != norm_out(ex["output"]):
+                example_failures += 1
+                test_failures += 1
+                errors.append(f"[{pid}] Ví dụ {ei+1} KHÔNG KHỚP (status={st}, expected={norm_out(ex['output'])!r}, got={norm_out(out)!r}, err={err})")
+
+        # Run solution on all tests
+        tests = p.get("tests", [])
+        if len(tests) < 10:
+            errors.append(f"[{pid}] Chỉ có {len(tests)} test (cần >= 10)")
+        st1_n = sum(1 for t in tests if t.get("subtest") == 1)
+        st2_n = sum(1 for t in tests if t.get("subtest") == 2)
+        if st1_n < 4 or st2_n < 6:
+            errors.append(f"[{pid}] Phân chia Subtest chưa chuẩn 40/60 (ST1={st1_n}, ST2={st2_n})")
+
+        starter_passed_any = False
+        for ti, t in enumerate(tests):
+            # Check no negative numbers in numeric inputs/outputs
+            if otype in ("number", "multi_num"):
+                if re.search(r"(^|\s)-\d", t["output"]):
+                    errors.append(f"[{pid}] Test {ti+1} có số âm trong kết quả: {t['output']}")
+            st, out, err = run_python_code(sol, t["input"])
+            total_tests_run += 1
+            if st != "OK" or norm_out(out) != norm_out(t["output"]):
+                test_failures += 1
+                errors.append(f"[{pid}] Test {ti+1} THẤT BẠI (status={st}, expected={norm_out(t['output'])!r}, got={norm_out(out)!r}, err={err})")
+            # Check starter code on first test only to ensure it doesn't auto-pass
+            if ti == 0 and starter.strip():
+                sst, sout, _ = run_python_code(starter, t["input"])
+                if sst == "OK" and norm_out(sout) == norm_out(t["output"]):
+                    starter_passed_any = True
+        if starter_passed_any:
+            starter_autopass_count += 1
+            errors.append(f"[{pid}] starterCode tự ăn điểm ở Test 1!")
+
+    dup_sentences = {s: pids for s, pids in story_sentences.items() if len(set(pids)) > 1}
+    dup_algos = [pids for pids in algo_sigs.values() if len(pids) > 1]
+
+    # Dò gần trùng thuật toán bằng Jaccard trên 5-gram AST đã chuẩn hóa
+    near_dups = []
+    pids_list = sorted(algo_norm_tokens.keys())
+    grams = {}
+    for pid in pids_list:
+        toks = algo_norm_tokens[pid]
+        if len(toks) >= 5:
+            grams[pid] = set(tuple(toks[i:i+5]) for i in range(len(toks) - 4))
+        else:
+            grams[pid] = set(toks)
+    exact_pairs = set()
+    for grp in dup_algos:
+        for i in range(len(grp)):
+            for j in range(i + 1, len(grp)):
+                exact_pairs.add((min(grp[i], grp[j]), max(grp[i], grp[j])))
+    for i in range(len(pids_list)):
+        pi = pids_list[i]
+        gi = grams[pi]
+        if len(gi) < 6:
+            continue
+        for j in range(i + 1, len(pids_list)):
+            pj = pids_list[j]
+            if (pi, pj) in exact_pairs:
+                continue
+            gj = grams[pj]
+            if len(gj) < 6:
+                continue
+            inter = len(gi & gj)
+            union = len(gi | gj)
+            if union and (inter / union) >= 0.88:
+                near_dups.append((pi, pj, round(inter / union, 3)))
+
+    non_single = sum(v for k, v in out_counts.items() if k != "number")
+    non_single_pct = (non_single / total * 100) if total else 0.0
+    hard_n = diff_counts["hard"]
+    hard_big_pct = (hard_big_count / hard_n * 100) if hard_n else 0.0
+
+    elapsed = time.perf_counter() - t_start
+
+    print("=" * 68)
+    print(f"BÁO CÁO KIỂM TRA TỰ ĐỘNG NGÂN HÀNG BÀI THT BẢNG A1 ({len(files)} đợt)")
+    print("=" * 68)
+    print(f"Tổng số bài gốc           : {total}")
+    print(f"Theo mức độ               : Dễ={diff_counts['easy']}, Trung bình={diff_counts['medium']}, Nâng cao={diff_counts['hard']}")
+    print(f"Nâng cao giới hạn > 10^6  : {hard_big_count}/{hard_n} ({hard_big_pct:.1f}%)")
+    print("Theo 12 dạng bài:")
+    for c in sorted(VALID_CATS):
+        cnt = cat_counts[c]
+        pct = (cnt / total * 100) if total else 0.0
+        print(f"  - {c:12s}: {cnt:4d} ({pct:5.1f}%)")
+    print("Theo kiểu kết quả:")
+    for o in ["number", "yes_no", "string", "multi_num", "multi_line"]:
+        cnt = out_counts[o]
+        pct = (cnt / total * 100) if total else 0.0
+        print(f"  - {o:12s}: {cnt:4d} ({pct:5.1f}%)")
+    print(f"Tỷ lệ KHÔNG phải 1 số     : {non_single}/{total} ({non_single_pct:.1f}%)")
+    print("-" * 68)
+    print(f"Cú pháp cấm (lời giải)    : {forbidden_sol_count}")
+    print(f"Cú pháp cấm (bài mẫu)     : {forbidden_starter_count}")
+    print(f"Bài mẫu tự ăn điểm        : {starter_autopass_count}")
+    print(f"Bài vẽ hình / Scratch     : {drawing_count}")
+    if word_counts:
+        print(f"Số chữ câu chuyện         : min={min(word_counts)}, avg={sum(word_counts)/len(word_counts):.1f}, max={max(word_counts)}")
+    print(f"Câu lặp giữa các bài      : {len(dup_sentences)}")
+    print(f"Câu bị cắt cụt            : {truncated_count}")
+    print(f"Chữ thường đầu câu        : {lowercase_start_count}")
+    print(f"Giải thích dùng khuôn     : {template_expl_count}")
+    print(f"Nhóm trùng thuật toán AST : {len(dup_algos)}")
+    print(f"Cặp gần trùng (>=88% AST) : {len(near_dups)}")
+    print("-" * 68)
+    print(f"Tổng test đã chạy (gồm VD): {total_tests_run}")
+    print(f"Số lỗi chạy test / ví dụ  : {test_failures} (ví dụ: {example_failures})")
+    print(f"Thời gian chạy kiểm tra   : {elapsed:.2f} giây")
+    print("=" * 68)
+
+    if dup_sentences:
+        print("\n[CÂU LẶP GIỮA CÁC BÀI]")
+        for s, pids in list(dup_sentences.items())[:10]:
+            print(f"  {pids}: {s}")
+
+    if dup_algos:
+        print("\n[NHÓM TRÙNG THUẬT TOÁN AST]")
+        for grp in dup_algos[:15]:
+            print(f"  Nhóm trùng: {grp}")
+
+    if near_dups:
+        print("\n[CẶP GẦN TRÙNG THUẬT TOÁN (>=88% 5-gram AST)]")
+        for a, b, sim in near_dups[:15]:
+            print(f"  {a} ~ {b} (sim={sim})")
+
+    if errors:
+        print(f"\n[CÓ {len(errors)} LỖI CẦN SỬA]")
+        for e in errors[:40]:
+            print("  !", e)
+        if len(errors) > 40:
+            print(f"  ... và {len(errors) - 40} lỗi khác.")
+        sys.exit(1)
+
+    if dup_sentences or dup_algos:
+        print("\n[PHÁT HIỆN TRÙNG CÂU HOẶC TRÙNG THUẬT TOÁN – CẦN XỬ LÝ]")
+        sys.exit(1)
+
+    print("\nTẤT CẢ KIỂM TRA ĐỀU ĐẠT 100% (0 LỖI)!")
+
+
+if __name__ == "__main__":
+    main()
