@@ -26,6 +26,21 @@
     return String(rounded).replace('.', ',');
   };
 
+  THTUtils.formatOrgLines = function (orgName) {
+    const s = String(orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ').trim();
+    const m = s.match(/^(TRƯỜNG TIỂU HỌC)\s+(.+)$/i);
+    if (m) return [m[1].toUpperCase(), m[2].toUpperCase()];
+    return [s];
+  };
+
+  THTUtils.formatOrgHtml = function (orgName) {
+    const lines = THTUtils.formatOrgLines(orgName);
+    if (lines.length === 2) {
+      return '<span class="ep-school-top">' + THTUtils.esc(lines[0]) + '</span><span class="ep-school-name">' + THTUtils.esc(lines[1]) + '</span>';
+    }
+    return '<span class="ep-school-name">' + THTUtils.esc(lines[0]) + '</span>';
+  };
+
   THTUtils.cleanSubtest = function (s) {
     return String(s || '').replace(/^subtest\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '').trim();
   };
@@ -290,13 +305,17 @@
     const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2026 - 2027');
     const examHeading = 'HỘI THI TIN HỌC TRẺ ' + exam.levelLabel.toUpperCase();
 
+    const orgLines = THTUtils.formatOrgLines(orgLine1);
+    const orgCellXml = orgLines.map(function (ln, i) {
+      return wPara(wRun(ln, { bold: true, pt: i === 0 && orgLines.length > 1 ? 11.5 : 12.5 }), { align: 'center', before: 0, after: 15 });
+    }).join('') + wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 11.5 }), { align: 'center', before: 30, after: 0 });
+
     // Header table (borderless 2 columns)
     parts.push(wTable([
       {
         header: false,
         cells: [
-          wPara(wRun(orgLine1, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 20 }) +
-          wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 0 }),
+          orgCellXml,
           wPara(wRun(examHeading, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 20 }) +
           wPara(wRun(yearLine, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 20 }) +
           wPara(wRun('ĐỀ THI BẢNG A1 – KHỐI TIỂU HỌC (PYTHON)', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }) +

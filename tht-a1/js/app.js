@@ -457,7 +457,7 @@
     let html = '<div class="exam-paper">' +
       '<div class="ep-header">' +
       '<div>' +
-      '<div class="ep-school">' + U.esc(st.orgName) + '</div>' +
+      '<div class="ep-school">' + U.formatOrgHtml(st.orgName) + '</div>' +
       '<div class="ep-official">ĐỀ THI CHÍNH THỨC</div>' +
       '</div>' +
       '<div>' +
@@ -467,8 +467,8 @@
       '<div class="ep-time">Thời gian làm bài: ' + ex.duration + ' phút (không kể thời gian giao đề)</div>' +
       '</div></div>' +
       '<h3 style="text-align:center;margin:8px 0 6px;font-size:13pt">TỔNG QUAN ĐỀ THI</h3>' +
-      '<table class="ep-table"><thead><tr>' +
-      '<th style="width:9%">Bài</th><th>Tên bài</th><th style="width:26%">Tên tệp chương trình</th><th style="width:18%">Thời gian/test</th><th style="width:12%">Điểm</th>' +
+      '<div class="ep-table-wrap"><table class="ep-table ep-overview"><thead><tr>' +
+      '<th style="width:11%">Bài</th><th style="width:31%">Tên bài</th><th style="width:28%">Tên tệp</th><th style="width:17%">Thời gian</th><th style="width:13%">Điểm</th>' +
       '</tr></thead><tbody>';
 
     ex.items.forEach(function (it, idx) {
@@ -480,7 +480,7 @@
         '<td class="c"><strong>' + U.formatPoints(it.points) + '</strong></td>' +
         '</tr>';
     });
-    html += '</tbody></table>' +
+    html += '</tbody></table></div>' +
       '<p style="font-style:italic;font-size:11.5pt;margin:4px 0 12px">Chú ý: Dữ liệu vào đọc từ bàn phím (stdin), kết quả ghi ra màn hình (stdout). Thí sinh lập trình bằng ngôn ngữ Python và lưu bài đúng tên tệp quy định.</p>';
 
     ex.items.forEach(function (it, idx) {
@@ -497,11 +497,11 @@
         '<li>Subtest 2 (60% số điểm): ' + U.esc(U.cleanSubtest(p.subtests[1])) + '</li>' +
         '</ul>' +
         '<p><strong>Ví dụ:</strong></p>' +
-        '<table class="ep-table"><thead><tr><th style="width:22%">Dữ liệu vào</th><th style="width:20%">Kết quả</th><th>Giải thích</th></tr></thead><tbody>';
+        '<div class="ep-table-wrap"><table class="ep-table"><thead><tr><th style="width:22%">Dữ liệu vào</th><th style="width:20%">Kết quả</th><th>Giải thích</th></tr></thead><tbody>';
       p.examples.forEach(function (e) {
         html += '<tr><td><pre>' + U.esc(e.input) + '</pre></td><td><pre>' + U.esc(e.output) + '</pre></td><td>' + U.esc(e.explanation) + '</td></tr>';
       });
-      html += '</tbody></table></section>';
+      html += '</tbody></table></div></section>';
     });
 
     html += '<div class="ep-end">----- HẾT -----</div>' +
