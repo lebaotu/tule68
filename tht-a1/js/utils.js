@@ -393,10 +393,16 @@
       parts.push(wPara(wRun('1. Hướng dẫn chấm theo Subtest:', { bold: true, pt: 12.5 }), { before: 20, after: 30 }));
       parts.push(wPara(wRun('• Subtest 1 (' + THTUtils.formatPoints(s1Pts) + ' điểm – 40%): ' + THTUtils.cleanSubtest(p.subtests[0]) + ' (4 test đầu).', { pt: 12 }), { indent: 360, before: 10, after: 20 }));
       parts.push(wPara(wRun('• Subtest 2 (' + THTUtils.formatPoints(s2Pts) + ' điểm – 60%): ' + THTUtils.cleanSubtest(p.subtests[1]) + ' (6 test sau).', { pt: 12 }), { indent: 360, before: 10, after: 60 }));
-      parts.push(wPara(wRun('2. Lời giải Python tham khảo (chuẩn tiểu học):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
-      parts.push(wPara(wRun(p.solution, { mono: true, pt: 10.5 }), { shading: 'F4F6FA', indent: 200, before: 40, after: 100, line: 240 }));
+      if (Array.isArray(p.steps) && p.steps.length) {
+        parts.push(wPara(wRun('2. Lời giải từng bước:', { bold: true, pt: 12.5 }), { before: 20, after: 30, keepNext: true }));
+        p.steps.forEach(function (st, si) {
+          parts.push(wPara(wRun('Bước ' + (si + 1) + ': ' + st, { pt: 12 }), { indent: 360, before: 10, after: 20 }));
+        });
+      }
+      parts.push(wPara(wRun((Array.isArray(p.steps) && p.steps.length ? '3' : '2') + '. Lời giải Python tham khảo (chuẩn tiểu học):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
+      parts.push(wPara(wRun(p.solution || '', { mono: true, pt: 10.5 }), { shading: 'F4F6FA', indent: 200, before: 40, after: 100, line: 240 }));
 
-      parts.push(wPara(wRun('3. Bảng tóm tắt bộ test (' + p.tests.length + ' test):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
+      parts.push(wPara(wRun((Array.isArray(p.steps) && p.steps.length ? '4' : '3') + '. Bảng tóm tắt bộ test (' + (p.tests || []).length + ' test):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
       const tRows = [{
         header: true,
         cells: [

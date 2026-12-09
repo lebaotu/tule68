@@ -496,6 +496,11 @@ def main():
 
         # Forbidden Python syntax
         sol = p.get("solution", "")
+        if "#" not in sol:
+            errors.append(f"[{pid}] Lời giải mẫu chưa có chú thích tiếng Việt (# ...)")
+        steps = p.get("steps", [])
+        if not isinstance(steps, list) or len(steps) < 3:
+            errors.append(f"[{pid}] Thiếu mục 'Lời giải từng bước' (cần ít nhất 3 bước)")
         f_sol = check_forbidden_python(sol)
         if f_sol:
             forbidden_sol_count += 1

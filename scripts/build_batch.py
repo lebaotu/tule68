@@ -52,9 +52,26 @@ def update_index_html():
     print(f"Updated tht-a1/index.html with {len(metas)} meta batch scripts.")
 
 
+def _load_patch_maps():
+    steps_map = {}
+    sol_map = {}
+    bdir = os.path.join(ROOT, "scripts", "batches")
+    for name in ("steps_group1.py", "steps_group2.py", "steps_group3.py", "steps_group4.py"):
+        fp = os.path.join(bdir, name)
+        if not os.path.exists(fp):
+            continue
+        sp = importlib.util.spec_from_file_location(name[:-3], fp)
+        m = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(m)
+        steps_map.update(getattr(m, "STEPS", {}))
+        sol_map.update(getattr(m, "COMMENTED_SOLUTIONS", {}))
+    return steps_map, sol_map
+
+
 def build_batch(src_path, batch_num):
     os.makedirs(META_DIR, exist_ok=True)
     os.makedirs(DETAIL_DIR, exist_ok=True)
+    patch_steps, patch_sols = _load_patch_maps()
     spec = importlib.util.spec_from_file_location("batch_src", src_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -66,6 +83,8 @@ def build_batch(src_path, batch_num):
 
     for item in raw_items:
         sol = item["solution"].strip()
+        if "#" not in sol and item["id"] in patch_sols:
+            sol = patch_sols[item["id"]].strip()
         exs = []
         for ex in item["examples"]:
             out = run_sol(sol, ex["input"])
@@ -93,7 +112,7 @@ def build_batch(src_path, batch_num):
             stored_in = raw_in if isinstance(raw_in, dict) else testgen.encode_input(mat_in)
             tests.append({"input": stored_in, "output": t_out, "subtest": st})
 
-        steps = item.get("steps") or []
+        steps = item.get("steps") or patch_steps.get(item["id"]) or []
         if isinstance(steps, str):
             steps = [s.strip() for s in steps.splitlines() if s.strip()]
 
