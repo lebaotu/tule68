@@ -310,4 +310,21 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 5 | 75 | 350 | 4200/4200 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `5879eec` | Nâng tổng lên 350 bài (8.3%–8.6%/dạng, 43.1% không phải 1 số) |
 | Đợt 6 | 75 | 425 | 5100/5100 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `33e5184` | Nâng tổng lên 425 bài (8.2%–8.7%/dạng, 43.3% không phải 1 số) |
 | Đợt 7 | 75 | 500 | 6000/6000 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `0029bf9` | Cán mốc 500 bài gốc (8.2%–8.6%/dạng, 43.2% không phải 1 số, 78.5% NC > 10^6) |
-| Đợt 8 | 40 | 540 | 6480/6480 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | Đang đẩy | Hoàn thiện đúng 540 bài gốc: tròn 45 bài/dạng × 12 dạng (8.3%/dạng), 179 Dễ / 180 TB / 181 NC |
+| Đợt 8 | 40 | 540 | 6480/6480 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `d855259` | Hoàn thiện đúng 540 bài gốc: tròn 45 bài/dạng × 12 dạng (8.3%/dạng), 179 Dễ / 180 TB / 181 NC |
+| Kiểm thử `file://` & hoàn thiện UI | 0 | 540 | 6480/6480 test PASS, Chrome `file://` PASS toàn bộ (Worker + Fallback), 0 tràn ngang 390px/768px | Đang đẩy | Tinh chỉnh SVG màn chào, kiểm thử thực tế Pyodide/Word/ZIP/PDF trên `file://` |
+
+## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
+
+- **Google Chrome (`file:///.../tht-a1/index.html`):**
+  - Tải 540/540 bài gốc, logo trường 320×320, phông offline `Be Vietnam Pro` & `Lexend`, 0 lỗi console / 0 ngoại lệ runtime.
+  - Soạn đề, đổi riêng từng bài, thang điểm Cấp phường (2,5×4=10), Cấp thành phố (2,5×4=10), Cấp tỉnh (20+20+30+30=100), bộ đếm chống lặp `Đã dùng x/540 bài`: **Đạt**.
+  - Chấm bài Python bằng **Pyodide 3.12 offline** (`pyodide/pyodide-offline.js`) ở cả chế độ **Blob Worker** (`mode="worker"`) lẫn chế độ **trực tiếp dự phòng** (`mode="main"` giả lập trình duyệt chặn Worker trên `file://`):
+    - `starterCode`: 0/10 test, 0 điểm (không tự ăn điểm).
+    - `solution`: 10/10 AC (ST1: 4/4, ST2: 6/6, đạt tối đa điểm, kể cả bài Nâng cao `CS045` giới hạn `10^12`).
+    - Vòng lặp vô hạn `while True: pass`: bắt `TLE` đúng hạn mức thời gian, tự phục hồi chạy bài tiếp theo bình thường.
+  - Xuất Word đề thi (`.docx`, 62.883 byte) & Đáp án/HDC (`.docx`, 112.512 byte): mở kiểm tra bằng `zipfile` + `xml.etree.ElementTree`, hợp lệ chuẩn OOXML, phông `Times New Roman`.
+  - Xuất bộ test `.zip` (183.775 byte, 40 `.inp`, 40 `.out`, 4 `.PY`): kiểm tra CRC32 `testzip() == None`.
+  - In / Lưu PDF (`Page.printToPDF`): tạo PDF 5 trang (295.879 byte), đầy đủ bảng `TỔNG QUAN ĐỀ THI` và nội dung tiếng Việt.
+  - Responsive: **0 tràn ngang** trên cả 7 tab ở màn hình điện thoại dọc **390×844** (`scrollWidth = 390`) và iPad **768×1024** (`scrollWidth = 768`).
+  - Trang mục lục gốc `file:///.../index.html`: tải logo và thẻ dẫn sang `tht-a1/index.html` đầy đủ.
+- **Safari (macOS):** `safaridriver` báo máy chưa bật tùy chọn Developer → *Allow Remote Automation* nên không điều khiển tự động được từ CLI; tuy nhiên toàn bộ mã `grader.js` đã dùng `DecompressionStream('gzip')` (Safari 16.4+/iPadOS 16.4+) và đã kiểm thử thành công cơ chế dự phòng `mode="main"` khi Blob Worker bị chặn trên `file://`.
