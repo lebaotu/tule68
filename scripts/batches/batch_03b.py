@@ -1860,54 +1860,70 @@ PROBLEMS = [
     # 24. DT015
     {
         "id": "DT015",
-        "title": "Đếm cặp số nguyên dương tổng không quá N",
-        "filename": "DEMCAPAB.PY",
+        "title": "Dãy đèn tín hiệu không sáng kề nhau",
+        "filename": "DENDOCLAP.PY",
         "difficulty": "hard",
         "category": "dem-to-hop",
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong góc toán vui tại Trường Tiểu học Đinh Bộ Lĩnh ở phường Thanh Khê, cô giáo đặt bài đố chọn hai viên bi mang hai số nguyên dương phân biệt. "
-            "Luật chơi quy định số ghi trên viên nhỏ hơn là a, viên lớn hơn là b và tổng hai số không vượt quá ngưỡng N cho trước. "
-            "Khi N lên tới hàng trăm triệu, việc liệt kê từng cặp không còn khả thi nên bạn Gia Bảo muốn tìm cách tính trực tiếp thật nhanh. "
-            "Em hãy viết chương trình giúp Gia Bảo."
+            "Dọc theo hành lang Trường Tiểu học Đinh Bộ Lĩnh ở phường Thanh Khê, ban tổ chức gắn một dãy gồm N bóng đèn led đánh số từ 1 đến N. "
+            "Mỗi bóng đèn chỉ có hai trạng thái là tắt (ký hiệu 0) hoặc bật sáng (ký hiệu 1). "
+            "Để tránh chói mắt và tiết kiệm điện năng, quy tắc thiết kế yêu cầu không được có hai bóng đèn đứng kề nhau cùng bật sáng một lúc. "
+            "Bạn Gia Bảo muốn đếm tổng số cách thiết lập trạng thái hợp lệ cho dãy N bóng đèn, lấy phần dư khi chia cho 10^9 + 7."
         ),
         "requirement": (
-            "Cho số nguyên dương N. "
-            "Hãy đếm số lượng cặp số nguyên dương (a, b) thỏa mãn đồng thời hai điều kiện 1 <= a < b và a + b <= N."
+            "Cho số nguyên dương N. Hãy đếm số lượng xâu nhị phân độ dài N không chứa hai ký tự '1' đứng cạnh nhau, kết quả chia lấy dư cho 10^9 + 7."
         ),
         "inputDesc": "Một dòng duy nhất chứa số nguyên dương N.",
-        "outputDesc": "Một số nguyên duy nhất là số cặp (a, b) thỏa mãn yêu cầu bài toán.",
-        "constraints": "1 <= N <= 10^9.",
+        "outputDesc": "Một số nguyên duy nhất là số cách hợp lệ chia lấy dư cho 1000000007.",
+        "constraints": "1 <= N <= 10^15.",
         "subtests": [
-            "Subtest 1 (40%): N không quá 2000.",
-            "Subtest 2 (60%): N lên đến 10^9.",
+            "Subtest 1 (40%): 1 <= N <= 10^5.",
+            "Subtest 2 (60%): 1 <= N <= 10^15.",
         ],
         "examples": [
             {
-                "input": "5",
+                "input": "3",
                 "explanation": (
-                    "Với N bằng 5, các cặp số nguyên dương (a, b) có a nhỏ hơn b và tổng không quá 5 gồm (1, 2), (1, 3), (1, 4) và (2, 3). "
-                    "Không còn cặp nào khác thỏa mãn điều kiện nên số cặp đếm được là 4."
+                    "Với 3 bóng đèn, các cấu hình không có hai số 1 cạnh nhau gồm 000, 001, 010, 100 và 101. "
+                    "Có tất cả 5 cách bật tắt hợp lệ nên kết quả bằng 5."
                 ),
             },
             {
-                "input": "6",
+                "input": "4",
                 "explanation": (
-                    "Khi N bằng 6, với a = 1 ta chọn được b thuộc 2, 3, 4, 5 (4 cặp), còn với a = 2 ta chọn được b bằng 3 hoặc 4 (2 cặp). "
-                    "Cộng hai trường hợp lại ta thu được tất cả 6 cặp hợp lệ."
+                    "Khi N bằng 4, ta liệt kê được 8 chuỗi hợp lệ là 0000, 0001, 0010, 0100, 0101, 1000, 1001 và 1010. "
+                    "Do đó số cách thỏa mãn yêu cầu là 8."
                 ),
             },
         ],
+        "steps": [
+            "Nhận xét số xâu nhị phân độ dài N không có hai số 1 kề nhau thỏa hệ thức F(1)=2, F(2)=3 và F(N)=F(N-1)+F(N-2).",
+            "Biểu diễn bước chuyển bằng ma trận 2x2 [[1, 1], [1, 0]] rồi tính lũy thừa bậc N bằng kỹ thuật bình phương và nhân trong O(log N).",
+            "Nhân ma trận kết quả với trạng thái khởi đầu theo modulo 1000000007 để lấy F(N) và in ra màn hình.",
+        ],
         "solution": (
-            "# Dùng công thức toán học O(1) theo tính chẵn lẻ của N\n"
+            "# Đếm xâu nhị phân không có '11' kề nhau bằng lũy thừa ma trận 2x2 trong O(log N)\n"
             "n = int(input())\n"
-            "if n % 2 == 0:\n"
-            "    k = n // 2\n"
-            "    ket_qua = (k - 1) * k\n"
-            "else:\n"
-            "    k = (n - 1) // 2\n"
-            "    ket_qua = k * k\n"
+            "mod = 1000000007\n"
+            "r00, r01, r10, r11 = 1, 0, 0, 1\n"
+            "a00, a01, a10, a11 = 1, 1, 1, 0\n"
+            "k = n\n"
+            "while k > 0:\n"
+            "    if k % 2 == 1:\n"
+            "        n00 = (r00 * a00 + r01 * a10) % mod\n"
+            "        n01 = (r00 * a01 + r01 * a11) % mod\n"
+            "        n10 = (r10 * a00 + r11 * a10) % mod\n"
+            "        n11 = (r10 * a01 + r11 * a11) % mod\n"
+            "        r00, r01, r10, r11 = n00, n01, n10, n11\n"
+            "    b00 = (a00 * a00 + a01 * a10) % mod\n"
+            "    b01 = (a00 * a01 + a01 * a11) % mod\n"
+            "    b10 = (a10 * a00 + a11 * a10) % mod\n"
+            "    b11 = (a10 * a01 + a11 * a11) % mod\n"
+            "    a00, a01, a10, a11 = b00, b01, b10, b11\n"
+            "    k //= 2\n"
+            "ket_qua = (r00 + r01) % mod\n"
             "print(ket_qua)"
         ),
         "starterCode": (
@@ -1915,16 +1931,16 @@ PROBLEMS = [
             "# Viết lời giải của em ở bên dưới\n"
         ),
         "tests": [
-            ("5", 1),
-            ("6", 1),
+            ("3", 1),
+            ("4", 1),
             ("1", 1),
-            ("2", 1),
-            ("3", 2),
+            ("10", 1),
+            ("20", 2),
             ("100", 2),
-            ("1999", 2),
-            ("1000000", 2),
-            ("999999999", 2),
+            ("100000", 2),
             ("1000000000", 2),
+            ("999999999999999", 2),
+            ("1000000000000000", 2),
         ],
     },
     # 25. DT016

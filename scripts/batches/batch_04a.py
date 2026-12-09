@@ -90,66 +90,73 @@ PROBLEMS = [
     # 2. SH019
     {
         "id": "SH019",
-        "title": "Đếm ước số chẵn của tấm thẻ",
-        "filename": "UOCSOCHAN.PY",
+        "title": "Chữ số khác không tận cùng của giai thừa",
+        "filename": "CHUSOKHAC0GT.PY",
         "difficulty": "easy",
         "category": "so-hoc",
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi sinh hoạt ngoại khóa tại công viên 29 Tháng 3, thầy giáo "
-            "Trường Tiểu học Trần Cao Vân tổ chức trò chơi chia nhóm theo số thẻ "
-            "mang trên áo. Mỗi học sinh nhận một tấm thẻ in số nguyên dương N và "
-            "cần tìm số cách chia đều N chiếc lá cờ nhỏ thành các bó có số cờ mỗi "
-            "bó là một số chẵn dương. Bạn Gia Huy lớp 4A muốn biết có bao nhiêu "
-            "ước nguyên dương chẵn của số N in trên thẻ mình đang cầm. Hãy lập "
-            "trình tính nhanh đáp án chính xác cho thử thách thú vị này."
+            "Trong tiết sinh hoạt câu lạc bộ Tin học tại Trường Tiểu học Trần Cao Vân, "
+            "phường Thanh Khê, cô giáo giới thiệu về tích giai thừa của số nguyên dương N, "
+            "được tính bằng tích mọi số nguyên dương từ 1 đến N. Khi N lớn, kết quả giai "
+            "thừa của N có rất nhiều chữ số 0 ở tận cùng khiến học sinh khó quan sát. Bạn "
+            "Gia Huy lớp 4A nhận thử thách tìm chữ số tận cùng khác 0 của giai thừa N mà "
+            "không cần in toàn bộ tích khổng lồ này. Hãy lập trình xác định nhanh chữ số đó."
         ),
         "requirement": (
-            "Đếm số lượng ước nguyên dương chẵn của số tự nhiên N."
+            "Tìm chữ số khác 0 ở hàng thấp nhất (tận cùng bên phải) của N! = 1 x 2 x ... x N."
         ),
         "inputDesc": "Gồm một dòng duy nhất chứa số nguyên dương N.",
-        "outputDesc": "In ra một số nguyên là số lượng ước nguyên dương chẵn của N.",
-        "constraints": "1 <= N <= 10^6.",
+        "outputDesc": "In ra một chữ số từ 1 đến 9 là chữ số khác 0 tận cùng của N!.",
+        "constraints": "1 <= N <= 10^4.",
         "subtests": [
-            "Subtest 1 (40%): 1 <= N <= 1 000.",
-            "Subtest 2 (60%): 1 <= N <= 10^6.",
+            "Subtest 1 (40%): 1 <= N <= 20.",
+            "Subtest 2 (60%): 1 <= N <= 10^4.",
         ],
         "examples": [
             {
-                "input": "12",
+                "input": "5",
                 "explanation": (
-                    "Tất cả các ước nguyên dương của 12 gồm 1, 2, 3, 4, 6 và 12. "
-                    "Trong danh sách này có 4 ước chẵn là 2, 4, 6 và 12. "
-                    "Vậy số lượng ước chẵn cần tìm là 4."
+                    "Giai thừa của 5 bằng 1 x 2 x 3 x 4 x 5 = 120. "
+                    "Bỏ chữ số 0 ở tận cùng bên phải đi, chữ số đầu tiên khác 0 là 2. "
+                    "Do đó kết quả cần tìm bằng 2."
                 ),
             },
             {
-                "input": "18",
+                "input": "7",
                 "explanation": (
-                    "Số 18 có các ước nguyên dương là 1, 2, 3, 6, 9 và 18. "
-                    "Chỉ có ba số 2, 6 và 18 chia hết cho 2. "
-                    "Do đó đáp án thu được là 3."
+                    "Ta tính 7! = 1 x 2 x 3 x 4 x 5 x 6 x 7 = 5040. "
+                    "Khi loại bỏ chữ số 0 ở hàng đơn vị, chữ số tận cùng còn lại là 4. "
+                    "Vậy đáp án đúng cho N = 7 là 4."
                 ),
             },
         ],
+        "steps": [
+            "Đọc số nguyên dương N, khởi tạo chữ số tận cùng kq = 1 cùng hai biến đếm thừa số 2 (dem2 = 0) và thừa số 5 (dem5 = 0).",
+            "Duyệt từng số i từ 1 đến N: tách hết thừa số 2 để cộng vào dem2, tách hết thừa số 5 để cộng vào dem5, rồi nhân phần còn lại vào kq và lấy dư cho 10.",
+            "Vì mỗi cặp (2, 5) tạo ra một số 0 ở cuối nên chỉ còn dư (dem2 - dem5) thừa số 2; nhân kq với 2 đúng (dem2 - dem5) lần và luôn giữ lại chữ số cuối (chia lấy dư 10).",
+            "In ra giá trị kq là chữ số khác 0 tận cùng của N!.",
+        ],
         "solution": (
-            "# Nếu N lẻ thì không có ước chẵn; nếu N chẵn thì đếm số ước của N // 2\n"
+            "# Tách riêng thừa số 2 và 5 khi nhân từ 1 đến N để tránh số 0 tận cùng\n"
             "n = int(input())\n"
-            "if n % 2 != 0:\n"
-            "    print(0)\n"
-            "else:\n"
-            "    m = n // 2\n"
-            "    dem = 0\n"
-            "    u = 1\n"
-            "    while u * u <= m:\n"
-            "        if m % u == 0:\n"
-            "            if u * u == m:\n"
-            "                dem += 1\n"
-            "            else:\n"
-            "                dem += 2\n"
-            "        u += 1\n"
-            "    print(dem)"
+            "kq = 1\n"
+            "dem2 = 0\n"
+            "dem5 = 0\n"
+            "for i in range(1, n + 1):\n"
+            "    x = i\n"
+            "    while x % 2 == 0:\n"
+            "        dem2 += 1\n"
+            "        x //= 2\n"
+            "    while x % 5 == 0:\n"
+            "        dem5 += 1\n"
+            "        x //= 5\n"
+            "    kq = (kq * x) % 10\n"
+            "# Nhân bù số thừa số 2 còn thừa sau khi ghép cặp với thừa số 5\n"
+            "for _ in range(dem2 - dem5):\n"
+            "    kq = (kq * 2) % 10\n"
+            "print(kq)"
         ),
         "starterCode": (
             "n = int(input())\n"
@@ -157,15 +164,15 @@ PROBLEMS = [
         ),
         "tests": [
             ("1", 1),
-            ("2", 1),
-            ("15", 1),
-            ("720", 1),
-            ("1000", 2),
-            ("999983", 2),
-            ("720720", 2),
-            ("524288", 2),
-            ("999998", 2),
-            ("1000000", 2),
+            ("5", 1),
+            ("10", 1),
+            ("20", 1),
+            ("25", 2),
+            ("100", 2),
+            ("512", 2),
+            ("2026", 2),
+            ("7777", 2),
+            ("10000", 2),
         ],
     },
 

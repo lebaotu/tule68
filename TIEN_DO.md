@@ -312,6 +312,14 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 7 | 75 | 500 | 6000/6000 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `0029bf9` | Cán mốc 500 bài gốc (8.2%–8.6%/dạng, 43.2% không phải 1 số, 78.5% NC > 10^6) |
 | Đợt 8 | 40 | 540 | 6480/6480 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `d855259` | Hoàn thiện đúng 540 bài gốc: tròn 45 bài/dạng × 12 dạng (8.3%/dạng), 179 Dễ / 180 TB / 181 NC |
 | Kiểm thử `file://` & hoàn thiện UI | 0 | 540 | 6480/6480 test PASS, Chrome `file://` PASS toàn bộ (Worker + Fallback), 0 tràn ngang 390px/768px | `3ea9cac` | Tinh chỉnh SVG màn chào, bỏ lặp nhãn Subtest khi hiển thị/xuất Word, kiểm thử thực tế Pyodide/Word/ZIP/PDF trên `file://` |
+| Phần A.1 – Địa danh Đà Nẵng mới | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `89b8194` | Thay 332 địa danh quận/huyện Đà Nẵng bằng phường/xã (từ 01/07/2025) + thêm kiểm tra tự động vào `validate_bank.py` |
+| Phần A.2 – Khớp giới hạn Subtest 1 & chung | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `4bf8407` | Sửa 14 bài có test vượt giới hạn ST1/chung + thêm kiểm tra tự động `check_test_bounds` vào `validate_bank.py` |
+| Phần A.3 – Đồng bộ `largeLimit` & `outputType` | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `17e2783` | Sửa 60 cờ `largeLimit` & 3 nhãn `outputType` + validator tự tính kiểm chứng từ ràng buộc và output thật |
+| Phần A.4 – Giảm dung lượng + IndexedDB | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `cd57602` | Tách `meta/` (1,1MB) + nạp lười `details/` (3,1MB), nén test dài bằng `testgen`, lưu kho JSON vào IndexedDB có báo lỗi rõ |
+| Phần A.5 – Năm học mặc định 2026 - 2027 | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `2861311` | Đổi năm học mặc định thành `2026 - 2027` |
+| Phần A.6 – Lời giải từng bước + chú thích | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `4598a4e` | Thêm mục "Lời giải từng bước" cho 540/540 bài và chú thích tiếng Việt cho 220 bài thiếu + kiểm tra tự động |
+| Phần A.7 – Sửa 390px, toast & tên trường khi in | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `dd0c21c` | Chống cắt cột bảng Tổng quan 390px, không chồng toast, giữ nguyên 2 dòng `TRƯỜNG TIỂU HỌC / HUỲNH NGỌC HUỆ` khi in & Word |
+| Phần A.8 – Thay cặp gần trùng SH019 & DT015 | 0 | 540 | 6480/6480 test PASS, 0 lỗi, 0 gần trùng | (A.8) | Thay `SH019` (`CHUSOKHAC0GT.PY`) và `DT015` (`DENDOCLAP.PY`) bằng thuật toán hoàn toàn mới |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 
