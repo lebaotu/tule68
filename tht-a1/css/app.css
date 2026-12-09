@@ -1214,6 +1214,101 @@ html[data-theme="dark"] .toast {
   color: var(--ink2);
 }
 
+/* ===== PIN LOCK MODAL & TOPBAR BUTTON ===== */
+.btn-lock {
+  border-color: rgba(212, 68, 90, 0.32);
+  color: var(--red);
+  background: rgba(212, 68, 90, 0.08);
+  white-space: nowrap;
+}
+.btn-lock:hover {
+  background: rgba(212, 68, 90, 0.16);
+  border-color: var(--red);
+}
+html[data-theme="dark"] .btn-lock {
+  color: #ff8598;
+  border-color: rgba(255, 133, 152, 0.35);
+  background: rgba(212, 68, 90, 0.16);
+}
+.pin-modal {
+  max-width: 440px;
+}
+.pin-head-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pin-head-title h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.pin-head-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r1);
+  background: var(--grad);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 6px 16px rgba(29, 74, 168, 0.28);
+}
+.pin-head-ic .ic {
+  width: 20px;
+  height: 20px;
+}
+.pin-sub {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.pin-form {
+  gap: 14px;
+}
+.pin-input {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  letter-spacing: 0.42em;
+  padding: 12px 14px;
+  border-radius: var(--r1);
+  border: 1.5px solid var(--line2);
+  background: var(--soft2);
+  color: var(--ink);
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.pin-input:focus {
+  outline: none;
+  border-color: var(--pri2);
+  box-shadow: 0 0 0 3px rgba(47, 106, 217, 0.18);
+  background: var(--card);
+}
+.pin-msg {
+  padding: 10px 12px;
+  border-radius: var(--r1);
+  background: rgba(212, 68, 90, 0.1);
+  border: 1px solid rgba(212, 68, 90, 0.35);
+  color: var(--red);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+html[data-theme="dark"] .pin-msg {
+  color: #ff94a4;
+  background: rgba(212, 68, 90, 0.18);
+}
+.pin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 2px;
+}
+
 /* ===== SETTINGS & HISTORY ===== */
 .settings-grid {
   display: grid;
@@ -1259,6 +1354,8 @@ html[data-theme="dark"] .toast {
   .hnh1 { font-size: 0.62rem; }
   .hnh2 { font-size: 0.86rem; }
   .used-chip { display: none; }
+  .btn-lock { padding: 5px 8px; font-size: 0.76rem; }
+  .btn-lock span { display: none; }
   .theme-seg button { padding: 4px 8px; font-size: 0.76rem; }
   .nav-wrap { padding: 6px 10px; }
   .tab-btn { padding: 7px 11px; font-size: 0.83rem; }

@@ -12,6 +12,21 @@
   const LS_SETTINGS = 'tht-a1-settings';
   const LS_CUSTOM_BANK = 'tht-a1-custom-bank';
 
+  const SS_PIN_UNLOCKED = 'tht-a1-pin-unlocked';
+  const SS_PIN_FAILS = 'tht-a1-pin-fails';
+  const SS_PIN_LOCK_UNTIL = 'tht-a1-pin-lock-until';
+  const PIN_SALT = 'tule68-tht-a1:';
+  const PIN_HASH = 'c290030edd0d8dfde33140c685543750438afd80d17f350665c0fd6ac9a66c56';
+  const PIN_PROTECTED_TABS = { compose: true, view: true, answer: true, bank: true };
+  const PIN_MAX_FAILS = 5;
+  const PIN_LOCK_MS = 60000;
+
+  let pinMemUnlocked = false;
+  let pinMemFails = 0;
+  let pinMemLockUntil = 0;
+  let pendingPinAction = null;
+  let pinLockTimer = null;
+
   const DEFAULT_SETTINGS = {
     orgName: 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ',
     schoolYear: '2026 - 2027',
@@ -865,7 +880,230 @@
     renderSettings();
   }
 
+  /* ===== SHA-256 & KHÓA MÃ PIN (hỗ trợ cả crypto.subtle lẫn file:// fallback) ===== */
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(str);
+    }
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 128) {
+        out.push(c);
+      } else if (c < 2048) {
+        out.push(192 | (c >> 6), 128 | (c & 63));
+      } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        const c2 = str.charCodeAt(++i);
+        const cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+        out.push(
+          240 | (cp >> 18),
+          128 | ((cp >> 12) & 63),
+          128 | ((cp >> 6) & 63),
+          128 | (cp & 63)
+        );
+      } else {
+        out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function sha256JsHex(str) {
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    const bytes = utf8Bytes(str);
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 9 + 63) & ~63);
+    const buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(padLen - 4, bitLen >>> 0, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map(function (v) {
+      return v.toString(16).padStart(8, '0');
+    }).join('');
+  }
+
+  async function sha256Hex(str) {
+    try {
+      if (global.crypto && global.crypto.subtle && typeof global.crypto.subtle.digest === 'function') {
+        const digest = await global.crypto.subtle.digest('SHA-256', utf8Bytes(str));
+        const arr = new Uint8Array(digest);
+        let hex = '';
+        for (let i = 0; i < arr.length; i++) hex += arr[i].toString(16).padStart(2, '0');
+        return hex;
+      }
+    } catch (_) {}
+    return sha256JsHex(str);
+  }
+
+  function isPinUnlocked() {
+    try {
+      if (sessionStorage.getItem(SS_PIN_UNLOCKED) === '1') return true;
+    } catch (_) {}
+    return pinMemUnlocked;
+  }
+
+  function setPinUnlocked(flag) {
+    pinMemUnlocked = !!flag;
+    try {
+      if (flag) sessionStorage.setItem(SS_PIN_UNLOCKED, '1');
+      else sessionStorage.removeItem(SS_PIN_UNLOCKED);
+    } catch (_) {}
+    updateLockUI();
+  }
+
+  function getPinFails() {
+    try {
+      const v = Number(sessionStorage.getItem(SS_PIN_FAILS) || '0');
+      if (!isNaN(v) && v >= 0) return v;
+    } catch (_) {}
+    return pinMemFails;
+  }
+
+  function setPinFails(n) {
+    pinMemFails = n;
+    try {
+      if (n > 0) sessionStorage.setItem(SS_PIN_FAILS, String(n));
+      else sessionStorage.removeItem(SS_PIN_FAILS);
+    } catch (_) {}
+  }
+
+  function getPinLockUntil() {
+    try {
+      const v = Number(sessionStorage.getItem(SS_PIN_LOCK_UNTIL) || '0');
+      if (!isNaN(v) && v > 0) return v;
+    } catch (_) {}
+    return pinMemLockUntil;
+  }
+
+  function setPinLockUntil(ts) {
+    pinMemLockUntil = ts;
+    try {
+      if (ts > 0) sessionStorage.setItem(SS_PIN_LOCK_UNTIL, String(ts));
+      else sessionStorage.removeItem(SS_PIN_LOCK_UNTIL);
+    } catch (_) {}
+  }
+
+  function getPinLockRemainingSec() {
+    const rem = Math.ceil((getPinLockUntil() - Date.now()) / 1000);
+    if (rem <= 0) {
+      if (getPinLockUntil() > 0) setPinLockUntil(0);
+      return 0;
+    }
+    return rem;
+  }
+
+  function updateLockUI() {
+    const btn = document.getElementById('btnLockPin');
+    if (btn) btn.classList.toggle('hidden', !isPinUnlocked());
+  }
+
+  function returnToWelcome() {
+    const w = document.getElementById('welcomeScreen');
+    const a = document.getElementById('appShell');
+    if (w) w.classList.remove('hidden');
+    if (a) a.classList.add('hidden');
+  }
+
+  function closePinModal() {
+    const bd = document.getElementById('pinModalBackdrop');
+    const inp = document.getElementById('pinInput');
+    const msg = document.getElementById('pinMsg');
+    if (pinLockTimer) { clearInterval(pinLockTimer); pinLockTimer = null; }
+    if (inp) inp.value = '';
+    if (msg) { msg.textContent = ''; msg.classList.add('hidden'); }
+    if (bd) bd.classList.add('hidden');
+  }
+
+  function refreshPinLockBanner() {
+    const rem = getPinLockRemainingSec();
+    const msg = document.getElementById('pinMsg');
+    const inp = document.getElementById('pinInput');
+    const btn = document.getElementById('btnPinUnlock');
+    if (rem > 0) {
+      if (msg) {
+        msg.textContent = 'Đang tạm khóa do nhập sai 5 lần liên tiếp. Vui lòng thử lại sau ' + rem + ' giây.';
+        msg.classList.remove('hidden');
+      }
+      if (inp) inp.disabled = true;
+      if (btn) btn.disabled = true;
+      return true;
+    }
+    if (inp) inp.disabled = false;
+    if (btn) btn.disabled = false;
+    if (msg && !msg.classList.contains('hidden')) {
+      msg.textContent = '';
+      msg.classList.add('hidden');
+    }
+    if (pinLockTimer) { clearInterval(pinLockTimer); pinLockTimer = null; }
+    return false;
+  }
+
+  function openPinModal(onSuccess) {
+    pendingPinAction = onSuccess || null;
+    const bd = document.getElementById('pinModalBackdrop');
+    const inp = document.getElementById('pinInput');
+    if (inp) inp.value = '';
+    if (bd) bd.classList.remove('hidden');
+    const locked = refreshPinLockBanner();
+    if (locked) {
+      if (pinLockTimer) clearInterval(pinLockTimer);
+      pinLockTimer = setInterval(refreshPinLockBanner, 500);
+    } else if (inp) {
+      setTimeout(function () { inp.focus(); }, 30);
+    }
+  }
+
+  function requirePinThen(onSuccess) {
+    if (isPinUnlocked()) {
+      if (typeof onSuccess === 'function') onSuccess();
+      return;
+    }
+    openPinModal(onSuccess);
+  }
+
   function switchTab(tabId) {
+    if (PIN_PROTECTED_TABS[tabId] && !isPinUnlocked()) {
+      requirePinThen(function () { switchTab(tabId); });
+      return;
+    }
     state.activeTab = tabId;
     document.querySelectorAll('.tab-btn').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-tab') === tabId);
@@ -884,6 +1122,11 @@
 
   function enterApp(opts) {
     opts = opts || {};
+    const targetTab = opts.tab || 'compose';
+    if (PIN_PROTECTED_TABS[targetTab] && !isPinUnlocked()) {
+      requirePinThen(function () { enterApp(opts); });
+      return;
+    }
     const w = document.getElementById('welcomeScreen');
     const a = document.getElementById('appShell');
     if (w) w.classList.add('hidden');
@@ -891,10 +1134,11 @@
     if (opts.level) {
       state.cfg.level = opts.level;
       generateExam(true);
-    } else if (!state.currentExam && state.bank.length > 0) {
+    } else if (!state.currentExam && state.bank.length > 0 && isPinUnlocked()) {
       generateExam(true);
     }
-    if (opts.tab) switchTab(opts.tab);
+    switchTab(targetTab);
+    updateLockUI();
     renderAll();
   }
 
@@ -1010,23 +1254,26 @@
 
       const openHist = ev.target.closest('[data-open-hist]');
       if (openHist) {
-        const h = state.history[Number(openHist.getAttribute('data-open-hist'))];
-        if (!h) return;
-        const items = [];
-        (h.problemIds || []).forEach(function (id, i) {
-          const p = state.bankMap[id];
-          if (p) items.push({ problem: p, points: (h.points && h.points[i]) || 2.5 });
+        const histIdx = Number(openHist.getAttribute('data-open-hist'));
+        requirePinThen(function () {
+          const h = state.history[histIdx];
+          if (!h) return;
+          const items = [];
+          (h.problemIds || []).forEach(function (id, i) {
+            const p = state.bankMap[id];
+            if (p) items.push({ problem: p, points: (h.points && h.points[i]) || 2.5 });
+          });
+          if (!items.length) { toast('Không tìm thấy bài của đề này.'); return; }
+          const lv = M.levels[h.level] || M.levels.phuong;
+          state.currentExam = {
+            id: h.id, createdAt: h.createdAt, level: h.level, levelLabel: h.levelLabel || lv.label,
+            duration: h.duration || lv.duration, totalPoints: h.totalPoints || lv.totalPoints,
+            scaleDesc: lv.scaleDesc, items: items
+          };
+          renderAll();
+          switchTab('view');
+          toast('Đã mở lại đề từ lịch sử.');
         });
-        if (!items.length) { toast('Không tìm thấy bài của đề này.'); return; }
-        const lv = M.levels[h.level] || M.levels.phuong;
-        state.currentExam = {
-          id: h.id, createdAt: h.createdAt, level: h.level, levelLabel: h.levelLabel || lv.label,
-          duration: h.duration || lv.duration, totalPoints: h.totalPoints || lv.totalPoints,
-          scaleDesc: lv.scaleDesc, items: items
-        };
-        renderAll();
-        switchTab('view');
-        toast('Đã mở lại đề từ lịch sử.');
         return;
       }
 
@@ -1088,8 +1335,79 @@
     const topBrand = document.getElementById('topBrand');
     if (topBrand) {
       topBrand.addEventListener('click', function () {
-        document.getElementById('welcomeScreen').classList.remove('hidden');
-        document.getElementById('appShell').classList.add('hidden');
+        returnToWelcome();
+      });
+    }
+
+    // Nút Khóa lại trên thanh đầu trang & hộp nhập mã PIN
+    const btnLockPin = document.getElementById('btnLockPin');
+    if (btnLockPin) {
+      btnLockPin.addEventListener('click', function () {
+        setPinUnlocked(false);
+        returnToWelcome();
+        toast('Đã khóa lại khu vực soạn đề.');
+      });
+    }
+
+    const pinBd = document.getElementById('pinModalBackdrop');
+    const pinForm = document.getElementById('pinForm');
+    const pinInput = document.getElementById('pinInput');
+    const btnPinCancel = document.getElementById('btnPinCancel');
+    if (btnPinCancel) {
+      btnPinCancel.addEventListener('click', function () {
+        pendingPinAction = null;
+        closePinModal();
+      });
+    }
+    if (pinBd) {
+      pinBd.addEventListener('click', function (e) {
+        if (e.target === pinBd) {
+          pendingPinAction = null;
+          closePinModal();
+        }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pinBd && !pinBd.classList.contains('hidden')) {
+        pendingPinAction = null;
+        closePinModal();
+      }
+    });
+    if (pinInput) {
+      pinInput.addEventListener('input', function () {
+        const clean = this.value.replace(/\D/g, '').slice(0, 8);
+        if (this.value !== clean) this.value = clean;
+      });
+    }
+    if (pinForm) {
+      pinForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (refreshPinLockBanner()) return;
+        const pin = (pinInput ? pinInput.value : '').trim();
+        const digest = await sha256Hex(PIN_SALT + pin);
+        if (digest === PIN_HASH) {
+          setPinFails(0);
+          setPinLockUntil(0);
+          setPinUnlocked(true);
+          const action = pendingPinAction;
+          pendingPinAction = null;
+          closePinModal();
+          toast('Đã mở khóa khu vực soạn đề.');
+          if (typeof action === 'function') action();
+        } else {
+          const fails = getPinFails() + 1;
+          pendingPinAction = null;
+          closePinModal();
+          returnToWelcome();
+          if (fails >= PIN_MAX_FAILS) {
+            setPinFails(0);
+            setPinLockUntil(Date.now() + PIN_LOCK_MS);
+            toast('Mã PIN không đúng. Đã sai 5 lần liên tiếp, tạm khóa 60 giây.', true);
+          } else {
+            setPinFails(fails);
+            toast('Mã PIN không đúng (sai ' + fails + '/' + PIN_MAX_FAILS + ' lần).', true);
+          }
+        }
       });
     }
 
@@ -1312,9 +1630,17 @@
     loadStorage();
     initBankCatFilter();
     bindEvents();
+    updateLockUI();
     renderAll();
     updateEditorGutter();
   });
 
-  global.THTApp = { state: state, generateExam: generateExam, enterApp: enterApp, switchTab: switchTab };
+  global.THTApp = {
+    state: state,
+    generateExam: generateExam,
+    enterApp: enterApp,
+    switchTab: switchTab,
+    sha256Hex: sha256Hex,
+    sha256JsHex: sha256JsHex
+  };
 })(window);

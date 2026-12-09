@@ -319,7 +319,8 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Phần A.5 – Năm học mặc định 2026 - 2027 | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `2861311` | Đổi năm học mặc định thành `2026 - 2027` |
 | Phần A.6 – Lời giải từng bước + chú thích | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `4598a4e` | Thêm mục "Lời giải từng bước" cho 540/540 bài và chú thích tiếng Việt cho 220 bài thiếu + kiểm tra tự động |
 | Phần A.7 – Sửa 390px, toast & tên trường khi in | 0 | 540 | 6480/6480 test PASS, 0 lỗi | `dd0c21c` | Chống cắt cột bảng Tổng quan 390px, không chồng toast, giữ nguyên 2 dòng `TRƯỜNG TIỂU HỌC / HUỲNH NGỌC HUỆ` khi in & Word |
-| Phần A.8 – Thay cặp gần trùng SH019 & DT015 | 0 | 540 | 6480/6480 test PASS, 0 lỗi, 0 gần trùng | (A.8) | Thay `SH019` (`CHUSOKHAC0GT.PY`) và `DT015` (`DENDOCLAP.PY`) bằng thuật toán hoàn toàn mới |
+| Phần A.8 – Thay cặp gần trùng SH019 & DT015 | 0 | 540 | 6480/6480 test PASS, 0 lỗi, 0 gần trùng | `e6150d5` | Thay `SH019` (`CHUSOKHAC0GT.PY`) và `DT015` (`DENDOCLAP.PY`) bằng thuật toán hoàn toàn mới |
+| Mục 9 – Khóa mã PIN SHA-256 (8 chữ số) | 0 | 540 | Chrome `file://` PASS 8/8 mục (SHA-256 fallback, khóa 60s, Khóa lại, 390px, IndexedDB) | (Mục 9) | Khóa tab Soạn đề/Xem đề/Đáp án/Ngân hàng bằng SHA-256 (`crypto.subtle` + JS fallback), không lưu PIN rõ, khóa 60s khi sai 5 lần, nút Khóa lại |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 
