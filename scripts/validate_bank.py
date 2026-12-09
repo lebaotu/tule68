@@ -178,6 +178,131 @@ def starts_with_lowercase(sentence):
     return ch.isalpha() and ch.islower()
 
 
+def _parse_bound_num(s):
+    s = s.strip().replace(" ", "").replace(",", "").replace(".", "")
+    m = re.match(r"^10\^(\d+)$", s)
+    if m:
+        return 10 ** int(m.group(1))
+    m = re.match(r"^(\d+)\s*[x×\*]\s*10\^(\d+)$", s)
+    if m:
+        return int(m.group(1)) * (10 ** int(m.group(2)))
+    if s.isdigit():
+        return int(s)
+    return None
+
+
+def parse_upper_bounds(text):
+    """Trích các cận trên số học ghi trong ràng buộc/subtest (vd 10^6, 1 000, ...)."""
+    t = text.replace("≤", "<=").replace("≥", ">=")
+    bounds = {}
+    for m in re.finditer(
+        r"(?:[0-9\^\s]+<=?\s*)?([A-Za-z_][A-Za-z0-9_,\s\{\}\|]*?)\s*<=\s*([0-9]+(?:\s*[x×\*]\s*10\^\d+|\^\d+|\s+[0-9]{3})*)",
+        t,
+    ):
+        hi = _parse_bound_num(m.group(2))
+        if hi is None:
+            continue
+        for v in m.group(1).split(","):
+            v = v.strip().lower()
+            if v and len(v) <= 14:
+                bounds[v] = hi
+    # Bắt cụm tiếng Việt kiểu "không vượt quá 10^9", "từ 0 đến 10^9", "không quá 1000"
+    extra_vals = []
+    for m in re.finditer(
+        r"(?:không vượt quá|không quá|tối đa|đến)\s+([0-9]+(?:\s*[x×\*]\s*10\^\d+|\^\d+|\s+[0-9]{3})*)",
+        t,
+        re.I,
+    ):
+        hi = _parse_bound_num(m.group(1))
+        if hi is not None:
+            extra_vals.append(hi)
+    return bounds, extra_vals
+
+
+def check_test_bounds(p, tests):
+    """Kiểm tra mọi test nằm trong ràng buộc chung và mọi test ST1 nằm trong giới hạn ST1."""
+    errs = []
+    pid = p.get("id", "?")
+    c_str = p.get("constraints", "")
+    st1_str = p.get("subtests", ["", ""])[0]
+    c_low = c_str.lower()
+
+    # Bỏ qua kiểm tra trị số thuần cho bài đầu vào là xâu chữ số lớn / nhị phân / văn bản
+    is_digit_string = (
+        ("chữ số" in c_low and any(k in c_low for k in ("đến 200", "tối đa 100", "độ dài", "không quá 100", "không quá 200")))
+        or "nhị phân" in c_low
+        or "len(s)" in c_low
+        or "|s|" in c_low
+        or "độ dài xâu" in c_low
+        or "độ dài s" in c_low
+        or "dòng 1" in c_low and "xâu" in p.get("inputDesc", "").lower()
+    )
+    if is_digit_string:
+        return errs
+
+    g_bounds, g_extra = parse_upper_bounds(c_str)
+    s1_bounds, s1_extra = parse_upper_bounds(st1_str)
+
+    all_g = list(g_bounds.values()) + g_extra
+    g_max = max(all_g) if all_g else None
+    if re.search(r"<=\s*M\s*\*\s*N", c_str, re.I) and "m" in g_bounds and "n" in g_bounds:
+        g_max = max(g_max or 0, g_bounds["m"] * g_bounds["n"])
+    if re.search(r"<\s*A\s*\*\s*B", c_str, re.I) and "a" in g_bounds and "b" in g_bounds:
+        g_max = max(g_max or 0, g_bounds["a"] * g_bounds["b"])
+    if re.search(r"<=\s*9\s*\*\s*M", c_str, re.I) and "m" in g_bounds:
+        g_max = max(g_max or 0, 9 * g_bounds["m"])
+    if re.search(r"<=\s*3\s*\*\s*N", c_str, re.I) and "n" in g_bounds:
+        g_max = max(g_max or 0, 3 * g_bounds["n"])
+    if re.search(r"<=\s*2\s*\*\s*N", c_str, re.I) and "n" in g_bounds:
+        g_max = max(g_max or 0, 2 * g_bounds["n"])
+    if re.search(r"<\s*P1\s*\+\s*P2\s*\+\s*P3", c_str, re.I) and "p1" in g_bounds:
+        g_max = max(g_max or 0, 3 * g_bounds["p1"])
+    if "tổng các" in c_low:
+        # Bài có M <= tổng mảng w_i
+        if "n" in g_bounds and all_g:
+            g_max = max(g_max or 0, g_bounds["n"] * max(all_g))
+    if "ngày hợp lệ" in c_low:
+        g_max = max(g_max or 0, 31)
+
+    has_matrix_or_array_vals = bool(
+        re.search(r"(a_i|a_1|a_\{|w_i|p_i|x_i|s_i|t_i|b_i|c_i|v_i|h_i|phần tử|mỗi ô|mỗi thanh|mỗi món|mã thẻ|giá trị)", c_low)
+    )
+
+    for ti, t in enumerate(tests, 1):
+        inp = t["input"]
+        lines = inp.splitlines()
+        # Bỏ qua dòng toàn ký tự 0/1 dài (lưới đảo/nhị phân)
+        is_bin_grid = ("'0'" in p.get("inputDesc", "") and "'1'" in p.get("inputDesc", "")) or ("ký tự 0" in p.get("inputDesc", "").lower())
+        num_tokens = []
+        for lidx, ln in enumerate(lines):
+            st = ln.strip()
+            if lidx > 0 and is_bin_grid and re.match(r"^[01]+$", st):
+                continue
+            if re.match(r"^[01]{5,}$", st) and "nhị phân" not in c_low:
+                continue
+            for tok in re.findall(r"\b\d+\b", st):
+                num_tokens.append(int(tok))
+        if not num_tokens:
+            continue
+        mx = max(num_tokens)
+        if g_max is not None and mx > g_max:
+            errs.append(f"[{pid}] Test {ti} có giá trị {mx} vượt ràng buộc chung (max={g_max}): {c_str}")
+        if t.get("subtest") == 1 and s1_bounds:
+            s1_all = list(s1_bounds.values()) + s1_extra
+            s1_max = max(s1_all)
+            if len(num_tokens) == 1:
+                if num_tokens[0] > s1_max:
+                    errs.append(f"[{pid}] Test {ti} (ST1) giá trị {num_tokens[0]} vượt giới hạn ST1 ({s1_max}): {st1_str}")
+            elif not has_matrix_or_array_vals and set(s1_bounds.keys()) >= set(g_bounds.keys()) and g_bounds:
+                if mx > s1_max:
+                    errs.append(f"[{pid}] Test {ti} (ST1) giá trị {mx} vượt giới hạn ST1 ({s1_max}): {st1_str}")
+            elif "n" in s1_bounds and len(lines) >= 2 and lines[0].strip().isdigit():
+                n_val = int(lines[0].strip())
+                if len(lines[1].split()) == n_val and n_val > s1_bounds["n"]:
+                    errs.append(f"[{pid}] Test {ti} (ST1) N={n_val} vượt giới hạn ST1 (N<={s1_bounds['n']}): {st1_str}")
+    return errs
+
+
 def main():
     t_start = time.perf_counter()
     files, problems = load_all_problems()
@@ -343,6 +468,8 @@ def main():
         st2_n = sum(1 for t in tests if t.get("subtest") == 2)
         if st1_n < 4 or st2_n < 6:
             errors.append(f"[{pid}] Phân chia Subtest chưa chuẩn 40/60 (ST1={st1_n}, ST2={st2_n})")
+
+        errors.extend(check_test_bounds(p, tests))
 
         starter_passed_any = False
         for ti, t in enumerate(tests):
