@@ -311,7 +311,7 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 6 | 75 | 425 | 5100/5100 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `33e5184` | Nâng tổng lên 425 bài (8.2%–8.7%/dạng, 43.3% không phải 1 số) |
 | Đợt 7 | 75 | 500 | 6000/6000 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `0029bf9` | Cán mốc 500 bài gốc (8.2%–8.6%/dạng, 43.2% không phải 1 số, 78.5% NC > 10^6) |
 | Đợt 8 | 40 | 540 | 6480/6480 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `d855259` | Hoàn thiện đúng 540 bài gốc: tròn 45 bài/dạng × 12 dạng (8.3%/dạng), 179 Dễ / 180 TB / 181 NC |
-| Kiểm thử `file://` & hoàn thiện UI | 0 | 540 | 6480/6480 test PASS, Chrome `file://` PASS toàn bộ (Worker + Fallback), 0 tràn ngang 390px/768px | Đang đẩy | Tinh chỉnh SVG màn chào, kiểm thử thực tế Pyodide/Word/ZIP/PDF trên `file://` |
+| Kiểm thử `file://` & hoàn thiện UI | 0 | 540 | 6480/6480 test PASS, Chrome `file://` PASS toàn bộ (Worker + Fallback), 0 tràn ngang 390px/768px | `3ea9cac` | Tinh chỉnh SVG màn chào, bỏ lặp nhãn Subtest khi hiển thị/xuất Word, kiểm thử thực tế Pyodide/Word/ZIP/PDF trên `file://` |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 

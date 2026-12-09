@@ -26,6 +26,10 @@
     return String(rounded).replace('.', ',');
   };
 
+  THTUtils.cleanSubtest = function (s) {
+    return String(s || '').replace(/^subtest\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '').trim();
+  };
+
   THTUtils.slugAscii = function (s) {
     return String(s || '')
       .normalize('NFD')
@@ -341,8 +345,8 @@
       parts.push(wPara(wRun('Dữ liệu vào: ', { bold: true, pt: 13 }) + wRun(p.inputDesc, { pt: 13 }), { align: 'both', before: 20, after: 60 }));
       parts.push(wPara(wRun('Kết quả: ', { bold: true, pt: 13 }) + wRun(p.outputDesc, { pt: 13 }), { align: 'both', before: 20, after: 60 }));
       parts.push(wPara(wRun('Ràng buộc: ', { bold: true, pt: 13 }) + wRun(p.constraints, { pt: 13 }), { align: 'both', before: 20, after: 40 }));
-      parts.push(wPara(wRun('• Subtest 1 (40% số điểm): ' + p.subtests[0], { pt: 12.5 }), { indent: 360, before: 10, after: 20 }));
-      parts.push(wPara(wRun('• Subtest 2 (60% số điểm): ' + p.subtests[1], { pt: 12.5 }), { indent: 360, before: 10, after: 80 }));
+      parts.push(wPara(wRun('• Subtest 1 (40% số điểm): ' + THTUtils.cleanSubtest(p.subtests[0]), { pt: 12.5 }), { indent: 360, before: 10, after: 20 }));
+      parts.push(wPara(wRun('• Subtest 2 (60% số điểm): ' + THTUtils.cleanSubtest(p.subtests[1]), { pt: 12.5 }), { indent: 360, before: 10, after: 80 }));
       parts.push(wPara(wRun('Ví dụ:', { bold: true, pt: 13 }), { before: 40, after: 40, keepNext: true }));
 
       const exRows = [{
@@ -387,8 +391,8 @@
         { before: 160, after: 60, keepNext: true }
       ));
       parts.push(wPara(wRun('1. Hướng dẫn chấm theo Subtest:', { bold: true, pt: 12.5 }), { before: 20, after: 30 }));
-      parts.push(wPara(wRun('• Subtest 1 (' + THTUtils.formatPoints(s1Pts) + ' điểm – 40%): ' + p.subtests[0] + ' (4 test đầu).', { pt: 12 }), { indent: 360, before: 10, after: 20 }));
-      parts.push(wPara(wRun('• Subtest 2 (' + THTUtils.formatPoints(s2Pts) + ' điểm – 60%): ' + p.subtests[1] + ' (6 test sau).', { pt: 12 }), { indent: 360, before: 10, after: 60 }));
+      parts.push(wPara(wRun('• Subtest 1 (' + THTUtils.formatPoints(s1Pts) + ' điểm – 40%): ' + THTUtils.cleanSubtest(p.subtests[0]) + ' (4 test đầu).', { pt: 12 }), { indent: 360, before: 10, after: 20 }));
+      parts.push(wPara(wRun('• Subtest 2 (' + THTUtils.formatPoints(s2Pts) + ' điểm – 60%): ' + THTUtils.cleanSubtest(p.subtests[1]) + ' (6 test sau).', { pt: 12 }), { indent: 360, before: 10, after: 60 }));
       parts.push(wPara(wRun('2. Lời giải Python tham khảo (chuẩn tiểu học):', { bold: true, pt: 12.5 }), { before: 20, after: 40, keepNext: true }));
       parts.push(wPara(wRun(p.solution, { mono: true, pt: 10.5 }), { shading: 'F4F6FA', indent: 200, before: 40, after: 100, line: 240 }));
 

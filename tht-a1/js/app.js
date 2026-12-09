@@ -469,8 +469,8 @@
         '<p><strong>Kết quả:</strong> ' + U.esc(p.outputDesc) + '</p>' +
         '<p><strong>Ràng buộc:</strong> ' + U.esc(p.constraints) + '</p>' +
         '<ul>' +
-        '<li>Subtest 1 (40% số điểm): ' + U.esc(p.subtests[0]) + '</li>' +
-        '<li>Subtest 2 (60% số điểm): ' + U.esc(p.subtests[1]) + '</li>' +
+        '<li>Subtest 1 (40% số điểm): ' + U.esc(U.cleanSubtest(p.subtests[0])) + '</li>' +
+        '<li>Subtest 2 (60% số điểm): ' + U.esc(U.cleanSubtest(p.subtests[1])) + '</li>' +
         '</ul>' +
         '<p><strong>Ví dụ:</strong></p>' +
         '<table class="ep-table"><thead><tr><th style="width:22%">Dữ liệu vào</th><th style="width:20%">Kết quả</th><th>Giải thích</th></tr></thead><tbody>';
@@ -507,7 +507,7 @@
         '<button class="btn btn-sm" data-copy-sol="' + U.esc(p.id) + '">' + ICONS.copy + ' Sao chép mã</button>' +
         '<button class="btn btn-sm btn-mint" data-grade-id="' + U.esc(p.id) + '">' + ICONS.grade + ' Mở chấm bài</button>' +
         '</div></div>' +
-        '<p class="sub-note" style="margin:0 0 10px"><strong>Hướng dẫn chấm:</strong> Subtest 1 (' + U.formatPoints(s1Pts) + ' điểm – 40%): ' + U.esc(p.subtests[0]) + ' (4 test đầu). Subtest 2 (' + U.formatPoints(s2Pts) + ' điểm – 60%): ' + U.esc(p.subtests[1]) + ' (6 test sau). ' + (p.testGeneratorNote ? '<em>' + U.esc(p.testGeneratorNote) + '</em>' : '') + '</p>' +
+        '<p class="sub-note" style="margin:0 0 10px"><strong>Hướng dẫn chấm:</strong> Subtest 1 (' + U.formatPoints(s1Pts) + ' điểm – 40%): ' + U.esc(U.cleanSubtest(p.subtests[0])) + ' (4 test đầu). Subtest 2 (' + U.formatPoints(s2Pts) + ' điểm – 60%): ' + U.esc(U.cleanSubtest(p.subtests[1])) + ' (6 test sau). ' + (p.testGeneratorNote ? '<em>' + U.esc(p.testGeneratorNote) + '</em>' : '') + '</p>' +
         '<div class="code-box">' +
         '<div class="code-box-head"><span>Lời giải Python mẫu (chuẩn tiểu học)</span><span>' + U.esc(p.filename) + '</span></div>' +
         '<pre class="code-pre"><code>' + U.highlightPython(p.solution) + '</code></pre>' +
@@ -738,7 +738,7 @@
       '<p style="margin:0"><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</p>' +
       '<p style="margin:0"><strong>Dữ liệu vào:</strong> ' + U.esc(p.inputDesc) + '</p>' +
       '<p style="margin:0"><strong>Kết quả:</strong> ' + U.esc(p.outputDesc) + '</p>' +
-      '<p style="margin:0"><strong>Ràng buộc:</strong> ' + U.esc(p.constraints) + ' · Subtest 1 (40%): ' + U.esc(p.subtests[0]) + ' · Subtest 2 (60%): ' + U.esc(p.subtests[1]) + '</p>' +
+      '<p style="margin:0"><strong>Ràng buộc:</strong> ' + U.esc(p.constraints) + ' · Subtest 1 (40%): ' + U.esc(U.cleanSubtest(p.subtests[0])) + ' · Subtest 2 (60%): ' + U.esc(U.cleanSubtest(p.subtests[1])) + '</p>' +
       '<table class="data-table"><thead><tr><th>Ví dụ vào</th><th>Kết quả</th><th>Giải thích</th></tr></thead><tbody>' +
       p.examples.map(function (e) {
         return '<tr><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.input) + '</pre></td><td><pre style="margin:0;font-family:var(--font-mono)">' + U.esc(e.output) + '</pre></td><td>' + U.esc(e.explanation) + '</td></tr>';
