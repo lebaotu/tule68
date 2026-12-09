@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Đầu tháng ba, các bạn lớp Bốn Trường Tiểu học Hòa Phước ở huyện Hòa Vang trồng một khóm tre cảnh nơi góc sân nắng ấm. "
+            "Đầu tháng ba, các bạn lớp Bốn Trường Tiểu học Hòa Phước ở xã Hòa Vang trồng một khóm tre cảnh nơi góc sân nắng ấm. "
             "Nhờ đất màu mỡ cùng bàn tay tưới nước đều đặn mỗi sáng, thân tre vươn cao từng ngày. "
             "Cô giáo hướng dẫn cả lớp đo chiều cao ban đầu rồi ghi chép vào sổ theo dõi thiên nhiên. "
             "Vào ngày thứ tự lẻ, tre lớn thêm một khoảng cố định; còn vào ngày thứ tự chẵn, tre vươn thêm một khoảng khác. "
@@ -91,7 +91,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu mát mẻ, đội bóng rổ nhí Trường Tiểu học Trần Cao Vân ở quận Thanh Khê thi ném phạt ngoài sân. "
+            "Chiều thứ sáu mát mẻ, đội bóng rổ nhí Trường Tiểu học Trần Cao Vân ở phường Thanh Khê thi ném phạt ngoài sân. "
             "Thầy huấn luyện viên đặt luật tính điểm thưởng khuyến khích phong độ ổn định qua từng lượt ném. "
             "Cứ mỗi lần ném trúng rổ liên tiếp, điểm cộng thêm ở cú sau lại cao hơn cú trước một điểm. "
             "Khi chẳng may ném trượt, chuỗi phong độ quay về từ đầu cho lần ghi điểm kế tiếp. "
@@ -178,7 +178,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Giờ ngoại khóa tại Trường Tiểu học Võ Thị Sáu ở quận Hải Châu, An và Bình chơi trò rút thẻ số trên bàn gỗ. "
+            "Giờ ngoại khóa tại Trường Tiểu học Võ Thị Sáu ở phường Hải Châu, An và Bình chơi trò rút thẻ số trên bàn gỗ. "
             "Một hàng thẻ bìa màu ghi điểm thưởng được xếp thẳng trước mặt hai bạn. "
             "Hai người chơi luân phiên nhau, An luôn mở màn lượt đầu tiên. "
             "Mỗi lượt, người tới phiên chỉ nhìn vào hai lá thẻ ở tận cùng bên trái và bên phải hàng còn lại rồi chọn lá điểm cao hơn. "
@@ -273,7 +273,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong dự án công nghệ xanh ở Trường Tiểu học Ngô Gia Tự quận Sơn Trà, nhóm học sinh thử nghiệm chú robot dọn rác dọc tuyến đường ven biển. "
+            "Trong dự án công nghệ xanh ở Trường Tiểu học Ngô Gia Tự phường Sơn Trà, nhóm học sinh thử nghiệm chú robot dọn rác dọc tuyến đường ven biển. "
             "Con đường thẳng có nhiều điểm tập kết rác mà robot phải đi qua theo đúng thứ tự từ đầu đến cuối. "
             "Khoang chứa sau lưng robot chỉ đựng được khối lượng tối đa cố định. "
             "Mỗi khi điểm kế tiếp làm thùng không đủ chỗ, robot quay về trạm đổ sạch rồi mới gom tiếp. "
@@ -358,7 +358,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuyến tham quan trang trại tại xã Hòa Phú huyện Hòa Vang, các bạn lớp Năm được bác nuôi ong giới thiệu một thùng ong mật khỏe mạnh. "
+            "Chuyến tham quan trang trại tại xã Hòa Phú xã Hòa Vang, các bạn lớp Năm được bác nuôi ong giới thiệu một thùng ong mật khỏe mạnh. "
             "Nhờ mùa hoa rừng nở rộ quanh đồi, đàn ong sinh sản cực nhanh vào mỗi cuối tuần. "
             "Cứ hết một tuần, số ong trong đàn tăng lên đúng gấp đôi so với đầu tuần. "
             "Ngay sau đó, luôn có một lượng ong cố định tách đàn bay đi dựng tổ mới. "
@@ -433,7 +433,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": True,
         "story": (
-            "Cuối tuần bên bãi biển Non Nước quận Ngũ Hành Sơn, hai anh em An và Bình xếp sỏi trắng thành hai đống để thi tài trí tuệ. "
+            "Cuối tuần bên bãi biển Non Nước phường Ngũ Hành Sơn, hai anh em An và Bình xếp sỏi trắng thành hai đống để thi tài trí tuệ. "
             "Hai bạn luân phiên chọn đúng một đống rồi nhặt ra bao nhiêu viên tùy thích, ít nhất một viên mỗi lượt. "
             "Ai nhặt viên sỏi cuối cùng sẽ chiến thắng, và An luôn đi nước đầu tiên. "
             "Cả hai đều suy tính chặt chẽ không hề mắc sai lầm trong suốt ván đấu. "
@@ -511,7 +511,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị chào đón ngày khai giảng, Trường Tiểu học Phù Đổng ở quận Hải Châu cải tạo mảnh vườn hoa cúc hình chữ nhật nằm giữa sân trước. "
+            "Chuẩn bị chào đón ngày khai giảng, Trường Tiểu học Phù Đổng ở phường Hải Châu cải tạo mảnh vườn hoa cúc hình chữ nhật nằm giữa sân trước. "
             "Để học sinh có thể đi dạo ngắm hoa mà không giẫm lên thảm cỏ non, nhà trường lát thêm một lối đi bằng gạch đá mài chạy bao quanh trọn vẹn bên ngoài cả bốn phía mảnh vườn. "
             "Chiều rộng của lối đi được thiết kế đều nhau ở mọi cạnh cho cân đối và đẹp mắt. "
             "Thầy quản trị muốn tính chính xác diện tích phần lối đi mới xây để đặt mua đủ số gạch."
@@ -583,7 +583,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Giờ thực hành địa lý, nhóm học sinh Trường Tiểu học Phan Phu Tiên ở quận Liên Chiểu lập bản đồ lưới cho khu vườn sinh thái hình chữ nhật của trường. "
+            "Giờ thực hành địa lý, nhóm học sinh Trường Tiểu học Phan Phu Tiên ở phường Liên Chiểu lập bản đồ lưới cho khu vườn sinh thái hình chữ nhật của trường. "
             "Các hàng rào của khu vườn chạy song song với hai trục tọa độ trên giấy kẻ ô. "
             "Kiểm tra lại tờ ghi chép, bạn Minh thấy góc giấy bị nhòe mực làm mất tọa độ đúng một chiếc cọc góc. "
             "May mắn là tọa độ ba chiếc cọc góc còn lại vẫn rõ nét. "
@@ -669,7 +669,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Câu lạc bộ Khoa học Trường Tiểu học Nguyễn Văn Trỗi ở quận Liên Chiểu khảo sát mô hình địa hình đồi núi dạng lưới ô vuông. "
+            "Câu lạc bộ Khoa học Trường Tiểu học Nguyễn Văn Trỗi ở phường Liên Chiểu khảo sát mô hình địa hình đồi núi dạng lưới ô vuông. "
             "Mỗi ô trên bản đồ ghi một con số dương thể hiện độ cao trung bình của khu vực đó. "
             "Nhóm dự định đặt một trạm quan sát gió hình vuông chiếm trọn bốn ô kề nhau theo kiểu hai hàng hai cột. "
             "Trạm cần đặt tại nơi có tổng độ cao bốn ô lớn nhất để đón gió thoáng nhất. "
@@ -753,7 +753,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Tiết toán vui tại Trường Tiểu học Quang Trung ở quận Sơn Trà mở ra với trò giải mã tấm bảng ô vuông kỳ diệu. "
+            "Tiết toán vui tại Trường Tiểu học Quang Trung ở phường Sơn Trà mở ra với trò giải mã tấm bảng ô vuông kỳ diệu. "
             "Cô giáo điền vào từng ô một số tự nhiên ngay ngắn theo hàng và cột bằng nhau. "
             "Hai đội chơi cần tính riêng tổng điểm trên hai tuyến xuyên chéo của bảng: một tuyến nối góc trên trái xuống dưới phải, tuyến kia nối góc trên phải xuống dưới trái. "
             "Đội tính nhanh và đúng cả hai tổng sẽ mở được hộp quà bí mật. "
@@ -838,7 +838,7 @@ PROBLEMS = [
             "Đêm lễ hội ánh sáng dọc bờ đông sông Hàn, màn hình đèn cỡ lớn tạo thành lưới ô vuông khổng lồ với hàng tỷ bóng ban đầu cùng tắt. "
             "Kỹ sư điều khiển thực hiện liên tiếp hai lệnh đảo đèn cho hai khung hình chữ nhật theo tọa độ hàng và cột. "
             "Bóng chỉ thuộc một khung sẽ chuyển sang sáng, còn bóng ở phần chồng lấp bị đảo hai lần nên lại tắt tối. "
-            "Nhóm học sinh Trường Tiểu học Ngô Mây ở quận Sơn Trà muốn đếm nhanh số bóng sáng sau hai lệnh."
+            "Nhóm học sinh Trường Tiểu học Ngô Mây ở phường Sơn Trà muốn đếm nhanh số bóng sáng sau hai lệnh."
         ),
         "requirement": (
             "Trên lưới ô vuông vô hạn đánh số hàng và cột bằng các số nguyên dương, cho hai vùng hình chữ nhật: "
@@ -918,7 +918,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Sân vận động Hòa Xuân ở quận Cẩm Lệ chuẩn bị nâng cấp hệ thống chiếu sáng bao quanh bốn cạnh đường chạy hình chữ nhật rộng lớn. "
+            "Sân vận động Hòa Xuân ở phường Cẩm Lệ chuẩn bị nâng cấp hệ thống chiếu sáng bao quanh bốn cạnh đường chạy hình chữ nhật rộng lớn. "
             "Ban quản lý yêu cầu tại cả bốn góc sân đều phải dựng cột đèn cố định để đảm bảo ánh sáng tỏa đều. "
             "Khoảng cách dọc theo mép sân giữa hai cột đèn kề nhau bất kỳ phải bằng nhau và là một số nguyên mét lớn nhất có thể để tiết kiệm chi phí lắp đặt. "
             "Nhóm học sinh yêu thích hình học muốn tính xem cần chuẩn bị ít nhất bao nhiêu cột đèn."
@@ -996,7 +996,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hội chợ ẩm thực cuối học kỳ tại Trường Tiểu học Lê Lai ở quận Ngũ Hành Sơn bày ra một khay bánh nướng thơm lừng với độ ngon khác nhau. "
+            "Hội chợ ẩm thực cuối học kỳ tại Trường Tiểu học Lê Lai ở phường Ngũ Hành Sơn bày ra một khay bánh nướng thơm lừng với độ ngon khác nhau. "
             "Ban tổ chức muốn chia toàn bộ số bánh vào đúng hai giỏ theo số lượng định sẵn để mang tới hai gian hàng thử nghiệm trò chơi đoán điểm. "
             "Cô phụ trách đố cả lớp tìm cách phân chia sao cho sự chênh lệch tổng độ ngon giữa hai giỏ đạt mức cách biệt lớn nhất có thể. "
             "Mỗi chiếc bánh phải đặt trọn vào một trong hai giỏ và không được cắt nhỏ."
@@ -1077,7 +1077,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, bé Huy học sinh Trường Tiểu học Bế Văn Đàn ở quận Thanh Khê đập ống tiết kiệm lấy ra những đồng xu lưu niệm đủ mệnh giá để mua bộ ghép hình tặng em trai. "
+            "Sáng chủ nhật, bé Huy học sinh Trường Tiểu học Bế Văn Đàn ở phường Thanh Khê đập ống tiết kiệm lấy ra những đồng xu lưu niệm đủ mệnh giá để mua bộ ghép hình tặng em trai. "
             "Cửa hàng đồ chơi niêm yết giá bán rõ ràng và luôn trả lại tiền thừa nếu khách đưa dư. "
             "Huy muốn mang theo càng ít đồng xu càng tốt mà tổng giá trị vẫn đủ thanh toán món quà. "
             "Em hãy giúp Huy tính xem cần rút tối thiểu bao nhiêu đồng xu và sau khi trả tiền sẽ được thối lại bao nhiêu đồng."
@@ -1160,7 +1160,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trước ngày hội thi viết chữ đẹp, phòng giáo vụ Trường Tiểu học Đinh Bộ Lĩnh ở quận Thanh Khê cần in gấp nhiều tập đề luyện cho các khối lớp. "
+            "Trước ngày hội thi viết chữ đẹp, phòng giáo vụ Trường Tiểu học Đinh Bộ Lĩnh ở phường Thanh Khê cần in gấp nhiều tập đề luyện cho các khối lớp. "
             "Phòng có sẵn hai máy in tốc độ như nhau cùng khởi động từ một thời điểm. "
             "Thầy phụ trách áp dụng mẹo điều phối quen thuộc: ưu tiên lấy các tệp tốn thời gian dài nhất trước rồi giao lần lượt cho chiếc máy nào đang rảnh sớm hơn. "
             "Thầy muốn dự tính đúng thời điểm cả hai máy hoàn thành hết toàn bộ số tài liệu."
@@ -1245,7 +1245,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng phong trào trường học xanh sạch đẹp, lớp Năm Trường Tiểu học Hoàng Diệu ở quận Hải Châu chăm sóc một luống đất dài chia thành nhiều ô đều nhau trước hiên lớp. "
+            "Hưởng ứng phong trào trường học xanh sạch đẹp, lớp Năm Trường Tiểu học Hoàng Diệu ở phường Hải Châu chăm sóc một luống đất dài chia thành nhiều ô đều nhau trước hiên lớp. "
             "Một số ô trên luống đã được trồng sẵn hoa mười giờ từ tuần trước, còn lại là những ô đất trống mới xới tơi. "
             "Cô giáo dặn rằng cây hoa cần khoảng thoáng nên không được trồng hai khóm hoa ở hai ô nằm sát cạnh nhau. "
             "Cả lớp muốn tận dụng tối đa khoảng trống hiện có để trồng thêm càng nhiều khóm hoa mới càng tốt."
@@ -1326,7 +1326,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Ngày hội thể thao tại Trường Tiểu học Nguyễn Tri Phương ở quận Cẩm Lệ, thầy thể dục kẻ trên sân một hàng ô vuông chơi nhảy lò cò chiến thuật. "
+            "Ngày hội thể thao tại Trường Tiểu học Nguyễn Tri Phương ở phường Cẩm Lệ, thầy thể dục kẻ trên sân một hàng ô vuông chơi nhảy lò cò chiến thuật. "
             "Mỗi ô ghi con số cho biết sức bật tối đa người chơi có thể nhảy tiến khi đứng tại đó. "
             "Xuất phát từ ô đầu tiên, bạn nhỏ tùy ý chọn bước nhảy không vượt quá số ghi trên ô hiện tại. "
             "Nếu rơi vào ô ghi số không thì hành trình dừng hẳn. "
@@ -1573,7 +1573,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sáng thứ bảy nắng rực rỡ, gian hàng giải khát lớp Bốn Trường Tiểu học Tô Hiến Thành ở quận Sơn Trà tất bật pha nước chanh mát lạnh phục vụ ngày hội thiếu nhi. "
+            "Sáng thứ bảy nắng rực rỡ, gian hàng giải khát lớp Bốn Trường Tiểu học Tô Hiến Thành ở phường Sơn Trà tất bật pha nước chanh mát lạnh phục vụ ngày hội thiếu nhi. "
             "Cô giáo hướng dẫn công thức chuẩn để mỗi bình nước chanh đều có vị chua ngọt hài hòa từ đúng lượng đường và số quả chanh quy định. "
             "Mỗi bình pha xong sẽ được rót đều ra một số cốc cố định bán gây quỹ từ thiện. "
             "Các bạn kiểm kê lượng đường và chanh hiện có trong bếp để tính xem có thể rót tối đa bao nhiêu cốc."
@@ -1650,7 +1650,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Đầu kỳ nghỉ hè, hội phụ huynh và học sinh Trường Tiểu học Phan Đăng Lưu ở quận Hải Châu đi vui chơi tại công viên nước. "
+            "Đầu kỳ nghỉ hè, hội phụ huynh và học sinh Trường Tiểu học Phan Đăng Lưu ở phường Hải Châu đi vui chơi tại công viên nước. "
             "Quầy vé có mức giá riêng cho người lớn và trẻ em, kèm ưu đãi dành cho đoàn đông. "
             "Cứ tính gộp đủ mỗi nhóm mười thành viên trong đoàn thì công viên miễn phí một vé trẻ em, nhưng không vượt quá số bạn nhỏ có mặt. "
             "Bác trưởng đoàn muốn tính số vé trẻ em được miễn phí cùng tổng tiền phải thanh toán."
@@ -1726,7 +1726,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Bé Lan lớp Năm Trường Tiểu học Ông Ích Đường ở quận Cẩm Lệ vừa mượn ở thư viện một cuốn truyện phiêu lưu hấp dẫn. "
+            "Bé Lan lớp Năm Trường Tiểu học Ông Ích Đường ở phường Cẩm Lệ vừa mượn ở thư viện một cuốn truyện phiêu lưu hấp dẫn. "
             "Lan lập kế hoạch rèn thói quen đọc sách đều đặn mỗi tối trước khi ngủ. "
             "Ngày đầu em đọc vừa sức một số trang, những ngày kế tiếp em tăng thêm một mức cố định nhờ đọc quen tay hơn. "
             "Tuy nhiên mẹ dặn mỗi tối không được đọc vượt giới hạn tối đa để giữ mắt khỏe. "
@@ -1811,7 +1811,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Cuối học kỳ một, Câu lạc bộ Tin học Trường Tiểu học Lê Văn Tám ở quận Thanh Khê tổ chức lễ tổng kết trao thưởng thành viên tích cực. "
+            "Cuối học kỳ một, Câu lạc bộ Tin học Trường Tiểu học Lê Văn Tám ở phường Thanh Khê tổ chức lễ tổng kết trao thưởng thành viên tích cực. "
             "Ban chủ nhiệm dựa vào điểm rèn luyện tích lũy của từng học sinh để xét hai hạng huy hiệu danh dự. "
             "Bạn đạt mức điểm cao nhất nhận huy hiệu Vàng gắn hai ngôi sao, còn bạn đạt mức khá nhận huy hiệu Bạc gắn một ngôi sao. "
             "Cô phụ trách cần thống kê số bạn đạt mỗi hạng và tổng số ngôi sao phải chuẩn bị."

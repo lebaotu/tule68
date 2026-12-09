@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu cuối tuần, câu lạc bộ Toán vui Trường Tiểu học Phan Thanh ở quận Hải Châu tổ chức trò chơi rút thẻ cho hai đội Xanh và Đỏ. "
+            "Chiều thứ sáu cuối tuần, câu lạc bộ Toán vui Trường Tiểu học Phan Thanh ở phường Hải Châu tổ chức trò chơi rút thẻ cho hai đội Xanh và Đỏ. "
             "Mỗi lượt, đại diện hai đội cùng lật một lá thẻ ghi số điểm ngay trước bàn giám khảo. "
             "Đội có số lớn hơn được cộng ba điểm, còn nếu hai thẻ bằng nhau thì mỗi đội nhận một điểm. "
             "Thầy phụ trách nhờ học sinh tính tổng điểm cuối cùng của cả hai đội sau khi hết các lượt chơi."
@@ -99,7 +99,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong giờ ra chơi dưới tán phượng sân Trường Tiểu học Trần Cao Vân tại quận Thanh Khê, hai bạn An và Bình rủ nhau đấu trò kéo búa bao quen thuộc. "
+            "Trong giờ ra chơi dưới tán phượng sân Trường Tiểu học Trần Cao Vân tại phường Thanh Khê, hai bạn An và Bình rủ nhau đấu trò kéo búa bao quen thuộc. "
             "Cả lớp cùng xúm lại làm trọng tài và ghi chép ký hiệu mỗi ván bằng ba chữ cái in hoa K cho kéo, B cho búa và G cho giấy. "
             "Theo luật chơi từ xưa, kéo cắt được giấy, búa đập hỏng kéo và giấy gói gọn được búa. "
             "Sau một loạt ván đấu sôi nổi, các bạn muốn máy tính phân định xem An thắng, Bình thắng hay hai bạn hòa nhau."
@@ -354,7 +354,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết thực hành Khoa học vui tại Trường Tiểu học Lý Tự Trọng quận Hải Châu, cô giáo mang đến một cuộn giấy mỏng để minh họa sức mạnh của phép nhân đôi. "
+            "Trong tiết thực hành Khoa học vui tại Trường Tiểu học Lý Tự Trọng phường Hải Châu, cô giáo mang đến một cuộn giấy mỏng để minh họa sức mạnh của phép nhân đôi. "
             "Ban đầu tờ giấy phẳng có độ dày đo bằng đơn vị micromet rất nhỏ mà mắt thường khó nhận ra. "
             "Cô đố cả lớp rằng cứ mỗi lần gấp đôi chồng giấy lại thì bề dày lập tức tăng gấp hai lần so với ngay trước đó. "
             "Các bạn nhỏ muốn biết cần thực hiện tối thiểu bao nhiêu lần gấp để độ dày đạt tới hoặc vượt qua chiều cao mục tiêu."
@@ -425,7 +425,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Dịp Trung thu ở quận Sơn Trà, đội tình nguyện Trường Tiểu học Ngô Gia Tự chuẩn bị hai thùng kẹo lớn để chia thành các phần quà đều nhau. "
+            "Dịp Trung thu ở phường Sơn Trà, đội tình nguyện Trường Tiểu học Ngô Gia Tự chuẩn bị hai thùng kẹo lớn để chia thành các phần quà đều nhau. "
             "Do hai thùng đang chênh lệch khá nhiều nên các bạn đặt ra quy tắc san bớt thật công bằng. "
             "Mỗi bước, nhóm lấy từ thùng nhiều kẹo hơn đúng bằng số viên đang có trong thùng ít hơn để đóng gói riêng. "
             "Quá trình dừng lại ngay khi hai thùng có số kẹo bằng nhau, và cả nhóm muốn đếm trước tổng số bước."
@@ -507,7 +507,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": True,
         "story": (
-            "Cuối tuần dã ngoại gần bãi biển Non Nước ở quận Ngũ Hành Sơn, hai anh em An và Bình bày ra một đống sỏi trắng rất lớn để đấu trí. "
+            "Cuối tuần dã ngoại gần bãi biển Non Nước ở phường Ngũ Hành Sơn, hai anh em An và Bình bày ra một đống sỏi trắng rất lớn để đấu trí. "
             "Hai bạn quy định An luôn là người đi trước, đến lượt mình mỗi người được phép lấy ra tối thiểu một viên và tối đa K viên sỏi. "
             "Ai nhặt được viên sỏi cuối cùng trong đống sẽ giành phần thắng chung cuộc. "
             "Biết rằng cả An lẫn Bình đều suy nghĩ cực kỳ sắc bén và luôn chọn nước đi có lợi nhất, hãy dự đoán người chiến thắng."
@@ -578,7 +578,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong xưởng mộc mini của câu lạc bộ STEM Trường Tiểu học Phù Đổng quận Hải Châu, nhóm bạn nhỏ tìm thấy ba thanh gỗ thẳng có độ dài nguyên dương. "
+            "Trong xưởng mộc mini của câu lạc bộ STEM Trường Tiểu học Phù Đổng phường Hải Châu, nhóm bạn nhỏ tìm thấy ba thanh gỗ thẳng có độ dài nguyên dương. "
             "Các bạn muốn lắp khít đầu mút của ba thanh gỗ này lại với nhau để làm khung diều hình tam giác mang ra bãi biển thả vào chiều cuối tuần. "
             "Trước khi bắt tay vào buộc dây, cả nhóm cần kiểm tra xem ba thanh gỗ có tạo thành một tam giác thật sự hay không. "
             "Nếu ghép được, các bạn còn muốn phân loại xem đó là tam giác đều, vuông, cân hay thường."
@@ -657,7 +657,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho năm học mới, Trường Tiểu học Hoàng Văn Thụ ở quận Hải Châu cải tạo lại phòng tin học hình chữ nhật để học sinh ngồi học thật êm ái. "
+            "Chuẩn bị cho năm học mới, Trường Tiểu học Hoàng Văn Thụ ở phường Hải Châu cải tạo lại phòng tin học hình chữ nhật để học sinh ngồi học thật êm ái. "
             "Nhà trường chọn mua loại thảm xốp hình vuông có cùng kích thước cạnh để lát kín toàn bộ mặt sàn mà không để hở góc nào. "
             "Các tấm thảm phải đặt thẳng hàng song song với tường và phần dư ở sát mép tường có thể cắt gọn bỏ đi. "
             "Cô hiệu trưởng nhờ tính chính xác số tấm thảm tối thiểu cần đặt mua."
@@ -726,7 +726,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Để trang trí sân vận động chuẩn bị cho ngày hội thể thao học sinh quận Cẩm Lệ, các thầy cô đã cắm sẵn nhiều cột cờ nhỏ tại các vị trí tọa độ nguyên trên mặt sân. "
+            "Để trang trí sân vận động chuẩn bị cho ngày hội thể thao học sinh phường Cẩm Lệ, các thầy cô đã cắm sẵn nhiều cột cờ nhỏ tại các vị trí tọa độ nguyên trên mặt sân. "
             "Ban tổ chức muốn căng một dây ruy băng tạo thành khung hình chữ nhật có bốn cạnh song song với hai mép sân vuông góc nhau. "
             "Khung dây này phải bao trọn tất cả các cột cờ ở bên trong hoặc nằm ngay trên đường viền của khung. "
             "Các bạn nhỏ được giao nhiệm vụ tính diện tích nhỏ nhất có thể của khung hình chữ nhật ấy."
@@ -813,7 +813,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Giờ sinh hoạt câu lạc bộ Tin học Trường Tiểu học Núi Thành quận Hải Châu, thầy giáo chiếu một bảng ô vuông gồm M hàng và N cột. "
+            "Giờ sinh hoạt câu lạc bộ Tin học Trường Tiểu học Núi Thành phường Hải Châu, thầy giáo chiếu một bảng ô vuông gồm M hàng và N cột. "
             "Các số tự nhiên từ 1 được điền lần lượt theo hình chữ chi: hàng lẻ từ trái sang phải, còn hàng chẵn đi ngược từ phải sang trái. "
             "Thầy gọi ngẫu nhiên một ô nằm tại hàng R, cột C để kiểm tra khả năng quan sát của học sinh. "
             "Các bạn cần tìm giá trị tại ô đó và tổng tất cả các số trên hàng R."
@@ -893,7 +893,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong buổi ôn đội tuyển Tin học trẻ tại Trường Tiểu học Lê Quý Đôn quận Hải Châu, cô giáo đưa ra một sân gạch hình vuông chia thành N nhân N ô đơn vị. "
+            "Trong buổi ôn đội tuyển Tin học trẻ tại Trường Tiểu học Lê Quý Đôn phường Hải Châu, cô giáo đưa ra một sân gạch hình vuông chia thành N nhân N ô đơn vị. "
             "Lần này cô thách cả nhóm đếm tất cả các hình chữ nhật khác nhau tạo bởi các đường kẻ lưới, tính cả hình vuông. "
             "Khi kích thước sân lên đến hàng trăm triệu ô mỗi cạnh, số lượng hình chữ nhật trở nên khổng lồ. "
             "Vì vậy các bạn chỉ cần báo cáo phần dư của kết quả khi chia cho 1000000007."
@@ -962,7 +962,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Hợp tác xã rau sạch ở xã Hòa Phong huyện Hòa Vang dự định quy hoạch một mảnh vườn hình chữ nhật có diện tích chính xác bằng S mét vuông. "
+            "Hợp tác xã rau sạch ở xã Hòa Phong xã Hòa Vang dự định quy hoạch một mảnh vườn hình chữ nhật có diện tích chính xác bằng S mét vuông. "
             "Để thuận tiện lắp đặt hệ thống ống tưới nhỏ giọt, cả chiều dài lẫn chiều rộng của khu vườn đều phải là các số nguyên dương tính theo mét. "
             "Nhằm tiết kiệm tối đa chi phí mua lưới thép rào xung quanh, bác chủ nhiệm muốn chọn kích thước hai cạnh sao cho chu vi mảnh vườn là nhỏ nhất có thể. "
             "Hãy giúp các bác nông dân xác định chu vi tối ưu này."
@@ -1037,7 +1037,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Mùa hè nắng gió miền Trung bắt đầu gõ cửa, Trường Tiểu học Nguyễn Du ở quận Hải Châu lên kế hoạch trang bị điều hòa cho dãy N phòng học mới xây. "
+            "Mùa hè nắng gió miền Trung bắt đầu gõ cửa, Trường Tiểu học Nguyễn Du ở phường Hải Châu lên kế hoạch trang bị điều hòa cho dãy N phòng học mới xây. "
             "Do diện tích từng phòng khác nhau nên mỗi phòng đòi hỏi một mức công suất làm mát tối thiểu riêng biệt. "
             "Nhà cung cấp chỉ phân phối một mẫu điều hòa tiết kiệm điện có công suất cố định là C cho mỗi máy và một phòng có thể lắp nhiều máy cùng lúc. "
             "Ban giám hiệu cần tính tổng số máy ít nhất phải mua để phòng nào cũng đủ mát."
@@ -1277,7 +1277,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Để trang trí cổng trại hè ở quận Liên Chiểu, lớp 5A có N đoạn dây ruy băng đỏ với độ dài khác nhau và muốn nối thành một sợi dây duy nhất. "
+            "Để trang trí cổng trại hè ở phường Liên Chiểu, lớp 5A có N đoạn dây ruy băng đỏ với độ dài khác nhau và muốn nối thành một sợi dây duy nhất. "
             "Mỗi lần khâu nối hai đoạn dây bất kỳ, chi phí công sức bỏ ra tính bằng tổng độ dài của đúng hai đoạn đó. "
             "Đoạn mới tạo thành có độ dài bằng tổng hai đoạn cũ và tiếp tục tham gia các bước nối sau. "
             "Cả lớp muốn tìm thứ tự ghép hợp lý để tổng chi phí nối đạt nhỏ nhất."
@@ -1354,7 +1354,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong buổi giao lưu câu lạc bộ Toán nhí Trường Tiểu học Điện Biên Phủ quận Thanh Khê, thầy giáo viết lên bảng một số nguyên dương N rất lớn. "
+            "Trong buổi giao lưu câu lạc bộ Toán nhí Trường Tiểu học Điện Biên Phủ phường Thanh Khê, thầy giáo viết lên bảng một số nguyên dương N rất lớn. "
             "Nhiệm vụ của các đội là tách N thành tổng của ít nhất hai số nguyên dương sao cho tích của tất cả các số hạng đó đạt lớn nhất. "
             "Các bạn sớm nhận thấy khi N lớn thì tích thu được tăng lên cực kỳ nhanh chóng. "
             "Để dễ đối chiếu kết quả, thầy yêu cầu tính phần dư của tích lớn nhất khi chia cho 1000000007."
@@ -1434,7 +1434,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Hưởng ứng chương trình sẻ chia yêu thương tại quận Hải Châu, ba kho dự trữ gạo cộng đồng đang chứa A, B và C bao gạo thơm. "
+            "Hưởng ứng chương trình sẻ chia yêu thương tại phường Hải Châu, ba kho dự trữ gạo cộng đồng đang chứa A, B và C bao gạo thơm. "
             "Ban điều phối muốn lấy ra ít bao gạo nhất đem tặng các hộ khó khăn, sao cho số bao còn lại ở ba kho tăng dần chặt từ kho đầu đến kho cuối. "
             "Đồng thời sau khi tặng, mỗi kho vẫn phải còn giữ lại tối thiểu một bao gạo dự phòng. "
             "Hãy giúp ban điều phối xác định tổng số bao gạo ít nhất cần lấy ra."
@@ -1503,7 +1503,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối kỳ thi học sinh giỏi quận Sơn Trà tại Trường Tiểu học Hai Bà Trưng, cô chủ nhiệm cần tổng hợp điểm ba môn Toán, Tiếng Việt và Tin học. "
+            "Cuối kỳ thi học sinh giỏi phường Sơn Trà tại Trường Tiểu học Hai Bà Trưng, cô chủ nhiệm cần tổng hợp điểm ba môn Toán, Tiếng Việt và Tin học. "
             "Theo quy chế của hội đồng thi, môn Toán và Tiếng Việt đều tính hệ số hai, còn môn Tin học tính hệ số một. "
             "Để lưu kết quả dưới dạng số tự nhiên không có dấu phẩy thập phân, trường quy định nhân điểm trung bình có hệ số với mười rồi lấy phần nguyên. "
             "Em hãy viết chương trình giúp cô tính nhanh con số này."
@@ -1571,7 +1571,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị lễ bế giảng cuối năm tại Trường Tiểu học Lê Văn Tám quận Thanh Khê, ban thi đua rà soát hồ sơ trao giấy khen học sinh xuất sắc. "
+            "Chuẩn bị lễ bế giảng cuối năm tại Trường Tiểu học Lê Văn Tám phường Thanh Khê, ban thi đua rà soát hồ sơ trao giấy khen học sinh xuất sắc. "
             "Mỗi học sinh có điểm ba môn Toán, Tiếng Việt, Tin học cùng số ngày nghỉ trong cả năm. "
             "Tiêu chuẩn của nhà trường yêu cầu cả ba môn đều từ chín điểm trở lên, tổng điểm tối thiểu hai mươi tám và nghỉ không quá hai buổi. "
             "Hãy giúp cô giáo kiểm tra xem một bạn có đủ điều kiện nhận thưởng hay không."
@@ -1640,7 +1640,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Câu lạc bộ Robotics Trường Tiểu học Lương Thế Vinh quận Cẩm Lệ cần đặt may ít nhất N bộ đồng phục cho thành viên đi thi cấp thành phố. "
+            "Câu lạc bộ Robotics Trường Tiểu học Lương Thế Vinh phường Cẩm Lệ cần đặt may ít nhất N bộ đồng phục cho thành viên đi thi cấp thành phố. "
             "Xưởng may chiết khấu cả đơn hàng theo ba bậc: dưới hai mươi bộ giá P1, từ hai mươi đến bốn mươi chín bộ giá P2, từ năm mươi bộ trở lên giá P3 mỗi bộ. "
             "Thầy phụ trách thấy đôi khi đặt tròn lên mốc chiết khấu lại rẻ hơn đặt đúng số lượng. "
             "Hãy tính số tiền ít nhất để mua đủ từ N bộ trở lên."
@@ -1717,7 +1717,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Thư viện xanh của Trường Tiểu học Võ Thị Sáu quận Hải Châu lưu sổ theo dõi số lượng truyện thiếu nhi trên kệ trong suốt một đợt đọc sách kéo dài N ngày. "
+            "Thư viện xanh của Trường Tiểu học Võ Thị Sáu phường Hải Châu lưu sổ theo dõi số lượng truyện thiếu nhi trên kệ trong suốt một đợt đọc sách kéo dài N ngày. "
             "Trước khi đợt đọc sách bắt đầu, trên kệ đã xếp sẵn S cuốn truyện các loại. "
             "Mỗi ngày, cô thủ thư đều ghi lại số cuốn sách mới được bổ sung vào kho cùng số cuốn các bạn nhỏ mượn mang về nhà đọc. "
             "Cuối đợt, cô cần báo cáo số sách còn lại trên kệ sau ngày cuối cùng và mức sách tồn cao nhất từng ghi nhận vào cuối một ngày."

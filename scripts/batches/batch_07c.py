@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều chủ nhật, Minh Khang cùng nhóm bạn Trường Tiểu học Hoàng Văn Thụ quận Hải Châu ghé công viên 29 tháng 3 chơi trò bắn bóng bay. "
+            "Chiều chủ nhật, Minh Khang cùng nhóm bạn Trường Tiểu học Hoàng Văn Thụ phường Hải Châu ghé công viên 29 tháng 3 chơi trò bắn bóng bay. "
             "Cả dãy bóng nhiều màu treo thẳng hàng từ trái sang phải, trên mỗi quả đều ghi một số điểm thưởng riêng. "
             "Người chơi lần lượt bắn từng quả từ đầu hàng đến cuối hàng để tích điểm đổi quà. "
             "Luật chơi quy định quả bóng nào có điểm ghi nhỏ hơn quả liền trước sẽ bị tính khắt khe hơn. "
@@ -100,7 +100,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Tại câu lạc bộ Sáng tạo trẻ quận Thanh Khê, Bảo Trâm thử nghiệm chiếc xe robot giao hàng chạy trên đường ray thẳng. "
+            "Tại câu lạc bộ Sáng tạo trẻ phường Thanh Khê, Bảo Trâm thử nghiệm chiếc xe robot giao hàng chạy trên đường ray thẳng. "
             "Đầu ray sát tường chắn đánh dấu vạch 0, còn thân ray kéo dài về phía bên phải theo các vạch chia đều. "
             "Trước khi xe chạy, nhóm nạp sẵn danh sách lệnh đi sang trái hoặc sang phải với số bước cụ thể. "
             "Nếu xe lùi vượt qua vạch 0 thì sẽ va vào tường làm hỏng cảm biến. "
@@ -194,7 +194,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Đêm trước chuyến dã ngoại bán đảo Sơn Trà, Gia Huy học sinh Trường Tiểu học Phan Thanh quận Thanh Khê trằn trọc khó ngủ. "
+            "Đêm trước chuyến dã ngoại bán đảo Sơn Trà, Gia Huy học sinh Trường Tiểu học Phan Thanh phường Thanh Khê trằn trọc khó ngủ. "
             "Thay vì đếm cừu như mọi khi, cậu bày trò tự nhẩm lần lượt các bội liên tiếp của một số nguyên dương yêu thích. "
             "Sau mỗi bội số đọc thầm, Gia Huy ghi nhớ hết các chữ số từ 0 đến 9 vừa xuất hiện. "
             "Cậu tự hẹn khi nào gom đủ cả mười chữ số khác nhau thì sẽ đi ngủ ngay. "
@@ -363,7 +363,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong ngày hội STEM ở Trường Tiểu học Nguyễn Du quận Hải Châu, gian hàng trò chơi điện tử do học sinh khóa trên lập trình thu hút đông đảo bạn nhỏ. "
+            "Trong ngày hội STEM ở Trường Tiểu học Nguyễn Du phường Hải Châu, gian hàng trò chơi điện tử do học sinh khóa trên lập trình thu hút đông đảo bạn nhỏ. "
             "Chú thỏ bông trên màn hình xuất phát tại vạch số 0 nằm trên đường thẳng dài vô tận hai phía. "
             "Mỗi lượt bấm nút, chú thỏ nhảy quãng đường dài hơn bước ngay trước đúng một đơn vị và có thể chọn tiến hoặc lùi. "
             "Cờ chiến thắng cắm tại một vạch đích rất xa phía trước. "
@@ -539,7 +539,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng tuần lễ lớp học xanh ở Trường Tiểu học Bế Văn Đàn quận Thanh Khê, lớp 5A làm một bảng ô vuông lớn bằng bìa cứng treo cuối phòng. "
+            "Hưởng ứng tuần lễ lớp học xanh ở Trường Tiểu học Bế Văn Đàn phường Thanh Khê, lớp 5A làm một bảng ô vuông lớn bằng bìa cứng treo cuối phòng. "
             "Mỗi ô trên bảng đại diện cho một chậu cây nhỏ kèm con số điểm thi đua riêng của tổ chăm sóc. "
             "Cô giáo quyết định trao phần thưởng dựa trên tổng điểm của tất cả các chậu cây nằm dọc theo đường viền ngoài cùng của bảng. "
             "Những ô nằm tại các góc khung đương nhiên chỉ được cộng đúng một lần. "
@@ -620,7 +620,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sân cỏ nhân tạo ở Trung tâm Thể thao quận Sơn Trà đang hoàn thiện để đón giải bóng đá nhi đồng hè thành phố Đà Nẵng. "
+            "Sân cỏ nhân tạo ở Trung tâm Thể thao phường Sơn Trà đang hoàn thiện để đón giải bóng đá nhi đồng hè thành phố Đà Nẵng. "
             "Mặt sân hình chữ nhật có chiều dài lớn hơn chiều rộng và luôn là số mét chẵn để chia đôi cân xứng. "
             "Đội thi công sơn trắng bốn đường biên xung quanh sân cùng một vạch giữa sân song song với chiều rộng nhằm chia sân thành hai nửa bằng nhau. "
             "Ban quản lý cần tính tổng chiều dài các đường sơn trắng và diện tích mỗi nửa sân."
@@ -693,7 +693,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết Địa lý ở Trường Tiểu học Ngô Quyền quận Sơn Trà, lớp Khánh Linh quan sát bản đồ vùng biển miền Trung được chia thành lưới ô vuông đều đặn. "
+            "Trong tiết Địa lý ở Trường Tiểu học Ngô Quyền phường Sơn Trà, lớp Khánh Linh quan sát bản đồ vùng biển miền Trung được chia thành lưới ô vuông đều đặn. "
             "Mỗi ô trên lưới thể hiện mặt nước biển hoặc một mỏm đất nhô lên khỏi sóng. "
             "Các bạn rất thích thú với những mỏm đất nhỏ nằm đơn độc giữa biển, không chạm cạnh với bất kỳ ô đất nào ở bốn phía trên, dưới, trái, phải. "
             "Cả nhóm gọi chúng là đảo cô lập và muốn đếm thật chuẩn số lượng trên bản đồ."
@@ -786,7 +786,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Tại triển lãm toán học quận Ngũ Hành Sơn, lớp Đức Anh trưng bày một tấm bảng gỗ hình vuông gắn đầy các thẻ số từ tính. "
+            "Tại triển lãm toán học phường Ngũ Hành Sơn, lớp Đức Anh trưng bày một tấm bảng gỗ hình vuông gắn đầy các thẻ số từ tính. "
             "Nhờ trục quay phía sau, người xem có thể xoay cả tấm bảng một góc đúng chín mươi độ theo chiều kim đồng hồ để tạo bố cục mới. "
             "Ban giám khảo đố khách tham quan tính nhẩm nhanh mà không chạm tay vào trục xoay. "
             "Cần tìm tổng các số ở hàng trên cùng và tổng các số ở cột ngoài cùng bên phải sau khi bảng xoay xong."
@@ -877,7 +877,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Nhóm mỹ thuật Trường Tiểu học Lý Tự Trọng quận Hải Châu cắt sẵn nhiều tấm bìa hình vuông đủ kích cỡ để dựng mô hình dãy nhà ven sông Hàn. "
+            "Nhóm mỹ thuật Trường Tiểu học Lý Tự Trọng phường Hải Châu cắt sẵn nhiều tấm bìa hình vuông đủ kích cỡ để dựng mô hình dãy nhà ven sông Hàn. "
             "Các bạn đặt tất cả những tấm bìa này sát cạnh nhau từ trái sang phải sao cho cạnh đáy nằm thẳng hàng trên cùng một mép bàn. "
             "Hai tấm đứng liền kề ghép kín khít theo phần cạnh đứng chung giữa chúng. "
             "Để dán dây đèn trang trí dọc đường viền bên ngoài cùng, nhóm cần tính thật chuẩn tổng chiều dài đường bao của cả mô hình."
@@ -956,7 +956,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại dự án lát gạch quảng trường khu đô thị Hòa Xuân quận Cẩm Lệ, kiến trúc sư thiết kế một sân vuông cỡ lớn chia thành nhiều hàng và cột bằng nhau. "
+            "Tại dự án lát gạch quảng trường khu đô thị Hòa Xuân phường Cẩm Lệ, kiến trúc sư thiết kế một sân vuông cỡ lớn chia thành nhiều hàng và cột bằng nhau. "
             "Các hàng đánh số từ trên xuống dưới và các cột đánh số từ trái sang phải, đều bắt đầu từ 1. "
             "Đội thợ lát gạch màu xanh lam cho mọi vị trí có tổng chỉ số hàng và cột không vượt quá một ngưỡng quy định. "
             "Hãy giúp công trình tính chính xác số viên gạch xanh lam cần chuẩn bị."
@@ -1031,7 +1031,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Ở xưởng mộc truyền thống huyện Hòa Vang, chú thợ vừa xẻ xong một khối gỗ mít hình hộp chữ nhật vuông vức. "
+            "Ở xưởng mộc truyền thống xã Hòa Vang, chú thợ vừa xẻ xong một khối gỗ mít hình hộp chữ nhật vuông vức. "
             "Chú dự định cưa trọn khối gỗ thành thật nhiều khối lập phương giống hệt nhau để sơn chữ cái tặng các trường mầm non Đà Nẵng. "
             "Để không lãng phí mẩu gỗ vụn nào mà khối đồ chơi vẫn thật lớn, chú muốn chọn độ dài cạnh lập phương nguyên dương lớn nhất có thể. "
             "Em hãy tính cạnh mỗi khối lập phương và tổng số khối cắt được."
@@ -1110,7 +1110,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối đợt ôn luyện Tin học ở Trường Tiểu học Trần Cao Vân quận Thanh Khê, mỗi học sinh hoàn thành một danh sách bài tập với điểm thưởng riêng. "
+            "Cuối đợt ôn luyện Tin học ở Trường Tiểu học Trần Cao Vân phường Thanh Khê, mỗi học sinh hoàn thành một danh sách bài tập với điểm thưởng riêng. "
             "Trước khi chốt bảng tổng kết, thầy giáo phát cho mỗi em đúng hai tấm thẻ quyền năng đặc biệt. "
             "Thẻ thứ nhất cho phép nhân đôi điểm của một bài tùy chọn, thẻ thứ hai buộc bỏ qua không tính điểm của một bài khác. "
             "Bạn Nhật Minh muốn dùng hai tấm thẻ thật khéo để thu về tổng điểm lớn nhất."
@@ -1276,7 +1276,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi ngoại khóa bên suối Mơ xã Hòa Ninh huyện Hòa Vang, thầy thể dục tổ chức trò bật nhảy qua hàng phiến đá cuội xếp thẳng hàng. "
+            "Trong buổi ngoại khóa bên suối Mơ xã Hòa Ninh xã Hòa Vang, thầy thể dục tổ chức trò bật nhảy qua hàng phiến đá cuội xếp thẳng hàng. "
             "Trên mỗi phiến đá ghi rõ số phiến tối đa mà người chơi được phép nhảy tiến về phía trước trong một lần bật. "
             "Bạn Quốc Bảo đứng sẵn tại phiến đá đầu tiên và cần sang tới phiến đá cuối cùng nhanh nhất. "
             "Em hãy tính số bước bật nhảy ít nhất để Quốc Bảo hoàn thành chặng đường qua suối."
@@ -1361,7 +1361,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu, Thùy Dương và Quang Vinh trực nhật thư viện Trường Tiểu học Hòa An quận Cẩm Lệ để lau bụi chiếc giá sách dài. "
+            "Chiều thứ sáu, Thùy Dương và Quang Vinh trực nhật thư viện Trường Tiểu học Hòa An phường Cẩm Lệ để lau bụi chiếc giá sách dài. "
             "Giá sách gồm nhiều ngăn nối tiếp từ trái sang phải, mỗi ngăn xếp sẵn một lượng truyện thiếu nhi khác nhau. "
             "Hai bạn chọn một vách ngăn làm ranh giới để Thùy Dương dọn hết phần bên trái còn Quang Vinh dọn hết phần bên phải. "
             "Hai bạn muốn chọn vị trí phân chia sao cho số sách giữa hai người cân bằng nhất."
@@ -1448,7 +1448,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Cuối tuần, tiệm bánh gần cầu Trần Thị Lý quận Hải Châu nướng hai loại bánh thơm lừng giao cho các quán ven sông Hàn. "
+            "Cuối tuần, tiệm bánh gần cầu Trần Thị Lý phường Hải Châu nướng hai loại bánh thơm lừng giao cho các quán ven sông Hàn. "
             "Trong kho hiện có sẵn lượng bột mì và sữa tươi được kiểm kê chính xác. "
             "Hai công thức bánh sử dụng tỷ lệ bột và sữa khác nhau, đồng thời mỗi chiếc bán ra cũng đem về mức lãi riêng. "
             "Chủ tiệm cần tính phương án nướng số lượng nguyên cho từng loại bánh sao cho tổng tiền lãi thu được là cao nhất."
@@ -1626,7 +1626,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trước dịp Trung thu, cơ sở mỹ nghệ làng đá Non Nước quận Ngũ Hành Sơn đóng gói nhiều kiện quà giống nhau gửi bưu điện tới các tỉnh bạn. "
+            "Trước dịp Trung thu, cơ sở mỹ nghệ làng đá Non Nước phường Ngũ Hành Sơn đóng gói nhiều kiện quà giống nhau gửi bưu điện tới các tỉnh bạn. "
             "Bưu điện thu một mức cước cơ bản cố định cho từng kiện hàng. "
             "Ngoài ra, nếu giá trị khai báo của kiện hàng vượt mốc nửa triệu đồng thì phải đóng thêm phí bảo hiểm tính theo phần vượt mốc đó. "
             "Chủ cơ sở muốn biết tổng số tiền cước phải trả cho cả lô hàng hôm nay."
@@ -1701,7 +1701,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Dịp 20 tháng 11, nhóm học sinh Trường Tiểu học Võ Thị Sáu quận Liên Chiểu tụ họp nhà Thảo Vy nướng bánh quy tặng thầy cô. "
+            "Dịp 20 tháng 11, nhóm học sinh Trường Tiểu học Võ Thị Sáu phường Liên Chiểu tụ họp nhà Thảo Vy nướng bánh quy tặng thầy cô. "
             "Lò nướng gia đình nhỏ gọn nên mỗi lượt chỉ đặt vừa một khay với sức chứa bánh tối đa cố định. "
             "Mỗi lượt nướng đều tốn đúng khoảng thời gian chuẩn để bánh chín vàng đều, kể cả khi khay cuối chưa đầy. "
             "Nhóm muốn tính trước số lượt nướng ít nhất và tổng thời gian cần dùng."
@@ -1774,7 +1774,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu tháng tám, cô tổng phụ trách Trường Tiểu học Nguyễn Bỉnh Khiêm quận Liên Chiểu đến Nhà sách Đà Nẵng mua vở phát thưởng cho học sinh giỏi. "
+            "Đầu tháng tám, cô tổng phụ trách Trường Tiểu học Nguyễn Bỉnh Khiêm phường Liên Chiểu đến Nhà sách Đà Nẵng mua vở phát thưởng cho học sinh giỏi. "
             "Nhà sách đang có hai chương trình ưu đãi cho cùng loại vở nhưng khách chỉ được chọn một gói cho cả đơn hàng. "
             "Một gói giảm theo phần trăm trên tổng tiền, gói kia tặng thêm một quyển miễn phí mỗi khi mua đủ số lượng quy định. "
             "Hãy giúp cô chọn ra cách mua tiết kiệm hơn."
@@ -1856,7 +1856,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng phong trào Nuôi heo đất giúp bạn khó khăn ở Hòa Vang, các lớp của Trường Tiểu học Hải Vân quận Liên Chiểu thi đua quyên góp suốt một tháng. "
+            "Hưởng ứng phong trào Nuôi heo đất giúp bạn khó khăn ở Hòa Vang, các lớp của Trường Tiểu học Hải Vân phường Liên Chiểu thi đua quyên góp suốt một tháng. "
             "Ngày tổng kết, số tiền từng lớp gom được ghi rõ theo đơn vị nghìn đồng. "
             "Để khích lệ, nhà trường cam kết cứ lớp nào góp vượt một mức mốc quy định thì trường sẽ tài trợ thêm đúng một nửa phần vượt mốc. "
             "Hãy tính tổng số tiền toàn trường quyên góp được kể cả phần tài trợ."
@@ -1935,7 +1935,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Xưởng dệt Hòa Thọ quận Cẩm Lệ nhận đơn hàng lớn dệt vải đồng phục cho năm học mới của thành phố Đà Nẵng. "
+            "Xưởng dệt Hòa Thọ phường Cẩm Lệ nhận đơn hàng lớn dệt vải đồng phục cho năm học mới của thành phố Đà Nẵng. "
             "Trong xưởng có ba máy dệt chạy song song và độc lập với năng suất khác nhau cho từng mét vải hoàn chỉnh. "
             "Mỗi mét vải chỉ được tính khi dệt xong trọn vẹn trên một máy, không ghép các đoạn dở dang giữa các máy. "
             "Quản đốc cần tìm số giây ít nhất để cả ba máy hoàn thành đủ đơn hàng."

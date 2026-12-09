@@ -88,7 +88,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Buổi sáng trong hội khỏe Phù Đổng quận Hải Châu, hai bạn Khang và Minh tập chạy trên đường chạy thẳng tắp dọc bờ tây sông Hàn. "
+            "Buổi sáng trong hội khỏe Phù Đổng phường Hải Châu, hai bạn Khang và Minh tập chạy trên đường chạy thẳng tắp dọc bờ tây sông Hàn. "
             "Để rèn luyện sức bền theo giáo án của thầy thể dục, Khang đứng tại vạch mốc X1 còn Minh xuất phát ở vạch mốc X2 nằm phía trước. "
             "Khi tiếng còi vang lên, cả hai cùng chạy thẳng về phía trước với vận tốc không đổi mỗi phút lần lượt là V1 và V2 mét. "
             "Thầy giáo muốn ghi lại tọa độ của từng bạn và khoảng cách giữa hai bạn sau đúng K phút."
@@ -494,7 +494,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thủ công buổi chiều tại Trường Tiểu học Lý Tự Trọng quận Hải Châu, lớp 4B chuẩn bị làm bộ thẻ từ vựng tiếng Anh hình vuông để ôn bài theo nhóm. "
+            "Trong giờ thủ công buổi chiều tại Trường Tiểu học Lý Tự Trọng phường Hải Châu, lớp 4B chuẩn bị làm bộ thẻ từ vựng tiếng Anh hình vuông để ôn bài theo nhóm. "
             "Cô giáo phát cho mỗi tổ một tấm bìa cứng hình chữ nhật nguyên vẹn có chiều dài A xăng-ti-mét và chiều rộng B xăng-ti-mét. "
             "Các bạn dùng thước kẻ cắt tấm bìa theo các đường thẳng song song với mép bìa thành nhiều thẻ hình vuông cạnh K xăng-ti-mét mà không được dán ghép phần thừa lại. "
             "Em hãy giúp cả tổ tính xem cắt được tối đa bao nhiêu chiếc thẻ vuông."
@@ -566,7 +566,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Câu lạc bộ cờ vua nhí quận Sơn Trà vừa nhận bộ bàn cờ kích thước mở rộng gồm N hàng và N cột để học sinh rèn tư duy không gian. "
+            "Câu lạc bộ cờ vua nhí phường Sơn Trà vừa nhận bộ bàn cờ kích thước mở rộng gồm N hàng và N cột để học sinh rèn tư duy không gian. "
             "Trong bài tập khởi động, thầy huấn luyện viên đặt hai quân hậu lên hai ô vuông phân biệt trên bàn cờ trống. "
             "Theo luật cờ vua, quân hậu có thể đi thẳng dọc theo cả hàng ngang, cột dọc hoặc bất kỳ đường chéo nào. "
             "Các bạn nhỏ hãy kiểm tra thật nhanh xem hai quân hậu có ăn nhau được hay không."
@@ -650,7 +650,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trước ngày hội đọc sách ngoài trời tại Trường Tiểu học Nguyễn Du quận Hải Châu, thầy hiệu phó cho trải hai tấm bạt hình chữ nhật lớn lên nền sân gạch để học sinh ngồi đọc truyện. "
+            "Trước ngày hội đọc sách ngoài trời tại Trường Tiểu học Nguyễn Du phường Hải Châu, thầy hiệu phó cho trải hai tấm bạt hình chữ nhật lớn lên nền sân gạch để học sinh ngồi đọc truyện. "
             "Sân trường được đánh tọa độ theo lưới ô vuông mét với mép các tấm bạt đặt song song hai trục tọa độ. "
             "Do vị trí chọn chỗ mát gần tán phượng, hai tấm bạt có thể đặt tách rời nhau hoặc chồng lấn lên nhau một phần. "
             "Nhà trường muốn biết tổng diện tích mặt sân thực sự được ít nhất một trong hai tấm bạt che phủ."
@@ -818,7 +818,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trang trí sân khấu ngày hội Toán tuổi thơ quận Ngũ Hành Sơn, nhóm mỹ thuật Trường Tiểu học Lê Bá Trinh dựng một tấm phông nền dạng lưới gồm M hàng và N cột. "
+            "Trang trí sân khấu ngày hội Toán tuổi thơ phường Ngũ Hành Sơn, nhóm mỹ thuật Trường Tiểu học Lê Bá Trinh dựng một tấm phông nền dạng lưới gồm M hàng và N cột. "
             "Các ô vuông được sơn xen kẽ hai màu Đen và Trắng như bàn cờ vua, với ô góc trên bên trái màu Đen và hai ô kề cạnh luôn khác màu. "
             "Để gắn đèn nháy quanh mép khung, thầy phụ trách cần đếm chính xác số ô màu Đen nằm trên bốn cạnh viền ngoài cùng."
         ),
@@ -889,7 +889,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong buổi sinh hoạt câu lạc bộ Toán học Trường Tiểu học Hoàng Văn Thụ quận Liên Chiểu, cô giáo đưa ra một lưới vuông gồm N hàng và N cột các ô nhỏ bằng nhau. "
+            "Trong buổi sinh hoạt câu lạc bộ Toán học Trường Tiểu học Hoàng Văn Thụ phường Liên Chiểu, cô giáo đưa ra một lưới vuông gồm N hàng và N cột các ô nhỏ bằng nhau. "
             "Không chỉ đếm các ô đơn vị cỡ 1 x 1, cô đố cả lớp đếm tất cả hình vuông cỡ 2 x 2, 3 x 3 cho đến hình vuông lớn nhất cỡ N x N tạo bởi các đường kẻ. "
             "Do tổng số hình vuông rất lớn, cô yêu cầu chỉ lấy phần dư khi chia cho 1000000007."
         ),
@@ -955,7 +955,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối năm học, lớp 4A Trường Tiểu học Quang Trung quận Thanh Khê tổ chức trò chơi bốc thăm trúng thưởng vui vẻ cho các bạn đạt danh hiệu học sinh tiêu biểu. "
+            "Cuối năm học, lớp 4A Trường Tiểu học Quang Trung phường Thanh Khê tổ chức trò chơi bốc thăm trúng thưởng vui vẻ cho các bạn đạt danh hiệu học sinh tiêu biểu. "
             "Cô chủ nhiệm ghé một cửa hàng gần chợ Hàn có bày bán N món đồ chơi giáo dục với mức giá niêm yết rõ ràng cho từng món. "
             "Lớp cần chọn mua đúng K món đồ chơi khác nhau làm phần thưởng sao cho quỹ lớp bỏ ra số tiền ít nhất có thể. "
             "Em hãy giúp cô tính nhanh tổng số tiền tối thiểu cần chi trả."
@@ -1037,7 +1037,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Nhân dịp Tết Trung thu, chi đội Trường Tiểu học Ông Ích Khiêm quận Cẩm Lệ gom được một khoản tiền quỹ B đồng để mua quà gửi tặng các em nhỏ ở mái ấm tình thương. "
+            "Nhân dịp Tết Trung thu, chi đội Trường Tiểu học Ông Ích Khiêm phường Cẩm Lệ gom được một khoản tiền quỹ B đồng để mua quà gửi tặng các em nhỏ ở mái ấm tình thương. "
             "Gian hàng lưu niệm bày sẵn N món quà khác nhau gồm đèn ông sao, hộp bút màu, truyện tranh và gấu bông, mỗi món có một giá bán cố định và chỉ có đúng một chiếc. "
             "Các bạn muốn mang về thật nhiều món quà nhất có thể để em nhỏ nào cũng có phần, miễn là tổng tiền không vượt quá B đồng."
         ),
@@ -1205,7 +1205,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong hội thi sáng tạo kỹ thuật học sinh tiểu học quận Cẩm Lệ, đội bạn Bảo nhận N viên gạch mô hình xốp cứng để dựng một chồng gạch thẳng đứng cao nhất có thể. "
+            "Trong hội thi sáng tạo kỹ thuật học sinh tiểu học phường Cẩm Lệ, đội bạn Bảo nhận N viên gạch mô hình xốp cứng để dựng một chồng gạch thẳng đứng cao nhất có thể. "
             "Mỗi viên gạch thứ i ghi chỉ số chịu lực s_i, nghĩa là phía trên nó chỉ được đặt tối đa s_i viên gạch khác. "
             "Viên gạch ở đỉnh cao nhất tất nhiên không phải đỡ viên nào phía trên. "
             "Bảo muốn biết chồng gạch dựng được cao tối đa bao nhiêu viên và còn dư mấy viên."
@@ -1524,7 +1524,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sau đợt quyên góp sách thiếu nhi tại Trường Tiểu học Đoàn Thị Điểm quận Liên Chiểu, các bạn đóng gói những bộ truyện hay thành bưu kiện nặng W gam để gửi tặng trường kết nghĩa miền núi. "
+            "Sau đợt quyên góp sách thiếu nhi tại Trường Tiểu học Đoàn Thị Điểm phường Liên Chiểu, các bạn đóng gói những bộ truyện hay thành bưu kiện nặng W gam để gửi tặng trường kết nghĩa miền núi. "
             "Bưu điện trung tâm thành phố tính cước theo cân nặng rất rõ ràng: 500 gam đầu tiên luôn có mức phí cơ bản là P1 đồng kể cả khi gói hàng nhẹ hơn 500 gam. "
             "Nếu bưu kiện nặng quá 500 gam, cứ mỗi 100 gam tăng thêm hoặc phần lẻ chưa đủ 100 gam đều tính thêm P2 đồng."
         ),
@@ -1600,7 +1600,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho chương trình Tiếp sức đến trường tặng học sinh xã Hòa Bắc huyện Hòa Vang, toàn thể học sinh Trường Tiểu học Hai Bà Trưng quyên góp được N quyển vở ô ly và M cây bút bi mới tinh. "
+            "Chuẩn bị cho chương trình Tiếp sức đến trường tặng học sinh xã Hòa Bắc xã Hòa Vang, toàn thể học sinh Trường Tiểu học Hai Bà Trưng quyên góp được N quyển vở ô ly và M cây bút bi mới tinh. "
             "Các cô giáo thống nhất đóng tất cả thành những túi quà giống hệt nhau để trao tận tay các bạn nhỏ, mỗi túi đều chứa đúng A quyển vở và B cây bút bi. "
             "Ban tổ chức muốn tính trước số túi quà nhiều nhất đóng được cùng số vở và số bút còn dư lại."
         ),
@@ -1680,7 +1680,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Từ đầu năm học lớp 5 tại Trường Tiểu học Võ Thị Sáu quận Hải Châu, bé Thảo đặt kế hoạch nuôi một chú heo đất nhỏ để dành tiền mua bộ sách khoa học yêu thích. "
+            "Từ đầu năm học lớp 5 tại Trường Tiểu học Võ Thị Sáu phường Hải Châu, bé Thảo đặt kế hoạch nuôi một chú heo đất nhỏ để dành tiền mua bộ sách khoa học yêu thích. "
             "Tuần đầu tiên, Thảo bỏ vào heo đất đúng S đồng tiền tiết kiệm. "
             "Để rèn tính kiên trì, mỗi tuần tiếp theo em bỏ tăng thêm D đồng so với tuần ngay trước đó. "
             "Đặc biệt, cứ đến mỗi tuần thứ tư như tuần 4, tuần 8 hay tuần 12, ông bà ngoại lại thưởng thêm T đồng khích lệ cháu chăm ngoan."
@@ -1909,7 +1909,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Vườn thực nghiệm Trường Tiểu học Hòa Khương huyện Hòa Vang có một bể chứa nước tưới cây dung tích V lít đang cạn khô. "
+            "Vườn thực nghiệm Trường Tiểu học Hòa Khương xã Hòa Vang có một bể chứa nước tưới cây dung tích V lít đang cạn khô. "
             "Bác bảo vệ mở đồng thời hai máy bơm điện cấp nước vào bể ngay từ phút đầu tiên. "
             "Vòi thứ nhất chảy liên tục với lưu lượng A lít mỗi phút, còn vòi thứ hai chảy B lít mỗi phút nhưng cứ chạy đủ T phút liên tiếp thì phải nghỉ R phút rồi mới bơm tiếp. "
             "Bác bảo vệ muốn tính số phút nguyên ít nhất để bể đầy nước."

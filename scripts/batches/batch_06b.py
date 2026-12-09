@@ -223,7 +223,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sáng thứ bảy, câu lạc bộ Tiếng Anh tại Trường Tiểu học Phan Thanh ở quận Hải Châu tổ chức trò chơi đánh máy nhanh. "
+            "Sáng thứ bảy, câu lạc bộ Tiếng Anh tại Trường Tiểu học Phan Thanh ở phường Hải Châu tổ chức trò chơi đánh máy nhanh. "
             "Cô giáo phụ trách giới thiệu một kiểu câu tiếng Anh rất thú vị vì trong câu xuất hiện trọn vẹn toàn bộ bảng chữ cái Latinh. "
             "Các bạn nhỏ hào hứng tự sáng tác nhiều câu ngắn dài khác nhau rồi gõ vào máy tính để thi xem câu nào đủ chuẩn. "
             "Tuy nhiên, kiểm tra bằng mắt thường rất dễ bỏ sót một chữ cái hiếm gặp như chữ q hoặc chữ z. "
@@ -303,7 +303,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành tin học tại Trường Tiểu học Lê Quý Đôn ở quận Hải Châu, lớp Năm được giao nhiệm vụ sắp xếp kho tài liệu học tập. "
+            "Trong giờ thực hành tin học tại Trường Tiểu học Lê Quý Đôn ở phường Hải Châu, lớp Năm được giao nhiệm vụ sắp xếp kho tài liệu học tập. "
             "Trước đây các bạn đặt tên thư mục theo kiểu chữ thường nối nhau bằng dấu gạch dưới nên danh sách nhìn khá dài dòng. "
             "Thầy giáo đề nghị đổi toàn bộ sang kiểu viết liền, trong đó chữ cái mở đầu của mỗi từ được viết in hoa để dễ đọc hơn. "
             "Vì có hàng trăm mục cần chỉnh sửa, cả lớp muốn dùng Python để tự động chuyển đổi tên chính xác."
@@ -452,7 +452,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại thư viện Trường Tiểu học Hoàng Văn Thụ ở quận Hải Châu, cô thủ thư quản lý sách theo các mã chữ cái viết thường. "
+            "Tại thư viện Trường Tiểu học Hoàng Văn Thụ ở phường Hải Châu, cô thủ thư quản lý sách theo các mã chữ cái viết thường. "
             "Những cuốn sách cùng thuộc một tủ hoặc một chuyên đề thường có phần chữ mở đầu hoàn toàn giống nhau. "
             "Khi gom một chồng sách lại để dán nhãn chung cho kệ mới, cô muốn biết phần chữ mở đầu trùng khớp dài nhất của cả chồng sách gồm bao nhiêu ký tự. "
             "Nhóm trực thư viện lớp Năm nhận nhiệm vụ viết chương trình tính nhanh con số này."
@@ -632,7 +632,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trên máy tính phòng câu lạc bộ Trường Tiểu học Ngô Gia Tự ở quận Sơn Trà, bạn Khoa đang thử nghiệm một trò chơi xếp chữ vui nhộn. "
+            "Trên máy tính phòng câu lạc bộ Trường Tiểu học Ngô Gia Tự ở phường Sơn Trà, bạn Khoa đang thử nghiệm một trò chơi xếp chữ vui nhộn. "
             "Các khối chữ cái viết thường được xếp thành một hàng dài từ trái sang phải. "
             "Hễ có hai khối giống hệt nhau đứng sát cạnh nhau thì cặp đó tự động biến mất, khiến hai phần còn lại xích sát vào nhau và có thể tạo ra cặp giống nhau mới. "
             "Quá trình cứ tiếp diễn cho đến khi không còn cặp liền kề nào giống nhau nữa. "
@@ -714,7 +714,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều chủ nhật, các bạn đội mỹ thuật Trường Tiểu học Bế Văn Đàn ở quận Thanh Khê xâu một dây cờ chữ cái trang trí dọc hành lang lớp học. "
+            "Chiều chủ nhật, các bạn đội mỹ thuật Trường Tiểu học Bế Văn Đàn ở phường Thanh Khê xâu một dây cờ chữ cái trang trí dọc hành lang lớp học. "
             "Mỗi lá cờ mang một chữ cái viết thường đại diện cho một màu sơn khác nhau. "
             "Cô phụ trách muốn cắt lấy một đoạn cờ liên tiếp dài nhất có thể để treo trên bảng tin, nhưng bảng tin chỉ hợp khi đoạn cờ dùng không quá K màu chữ cái phân biệt. "
             "Dây cờ rất dài nên đếm thủ công mất nhiều thời gian. "
@@ -883,7 +883,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Bạn Lan học sinh lớp Bốn Trường Tiểu học Lương Thế Vinh ở quận Sơn Trà có thói quen ghi chép thời gian tự học mỗi tối vào cuốn sổ nhỏ. "
+            "Bạn Lan học sinh lớp Bốn Trường Tiểu học Lương Thế Vinh ở phường Sơn Trà có thói quen ghi chép thời gian tự học mỗi tối vào cuốn sổ nhỏ. "
             "Từ thứ Hai đến Chủ Nhật, mỗi ngày Lan đều ghi chính xác số phút mình đọc sách và luyện lập trình Python. "
             "Cuối tuần, mẹ muốn cùng Lan tổng kết xem cả bảy ngày vừa qua em đã chăm chỉ học được tất cả bao nhiêu giờ tròn và còn lẻ bao nhiêu phút. "
             "Em hãy viết chương trình giúp Lan quy đổi nhanh tổng thời gian cả tuần."
@@ -955,7 +955,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại phòng truyền thống Trường Tiểu học Lê Đình Chinh ở quận Hải Châu, các bạn lớp Năm đang số hóa sổ nhật ký hoạt động Đội qua nhiều năm. "
+            "Tại phòng truyền thống Trường Tiểu học Lê Đình Chinh ở phường Hải Châu, các bạn lớp Năm đang số hóa sổ nhật ký hoạt động Đội qua nhiều năm. "
             "Khi đối chiếu ảnh chụp các sự kiện, nhiều bức ảnh chỉ ghi mốc ngày tổng kết mà quên ghi ngày chuẩn bị diễn ra ngay hôm trước đó. "
             "Nếu mốc ngày rơi vào mùng một đầu tháng, đầu năm hay ngay sau cuối tháng hai của năm nhuận thì việc lùi lịch bằng tay rất dễ nhầm lẫn. "
             "Em hãy viết chương trình tự động tìm chính xác ngày hôm qua."
@@ -1124,7 +1124,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong chuyến tham quan Bảo tàng Đà Nẵng, các bạn lớp Năm Trường Tiểu học Huỳnh Ngọc Huệ ở quận Thanh Khê rất thích khu trưng bày biên niên lịch sử. "
+            "Trong chuyến tham quan Bảo tàng Đà Nẵng, các bạn lớp Năm Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê rất thích khu trưng bày biên niên lịch sử. "
             "Hướng dẫn viên đố các bạn một câu toán lịch thú vị: giữa hai mốc năm rất xa nhau, tổng cộng có chính xác bao nhiêu ngày tính trọn vẹn từ đầu năm đầu tiên đến hết năm cuối cùng. "
             "Bình thường mỗi năm có 365 ngày nhưng các năm nhuận lại có thêm ngày 29 tháng 2. "
             "Khi hai mốc năm lên tới hàng trăm triệu, em hãy viết chương trình tính thật nhanh kết quả."
@@ -1199,7 +1199,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Ở khu vườn thực nghiệm của Trường Tiểu học Điện Biên Phủ tại quận Thanh Khê, thầy phụ trách gắn một chiếc đồng hồ nhắc tưới cây tự động. "
+            "Ở khu vườn thực nghiệm của Trường Tiểu học Điện Biên Phủ tại phường Thanh Khê, thầy phụ trách gắn một chiếc đồng hồ nhắc tưới cây tự động. "
             "Mỗi ngày đồng hồ được cài đặt rung đúng ba lần vào các mốc 6 giờ đúng, 12 giờ đúng và 18 giờ đúng. "
             "Khi bắt đầu một đợt theo dõi dài nhiều giờ liên tục từ một mốc giờ phút cho trước, cả lớp muốn biết đồng hồ sẽ rung bao nhiêu lần và đợt theo dõi kết thúc vào khung giờ nào trong ngày. "
             "Em hãy viết chương trình tính nhanh cả hai thông tin ngay cả khi thời gian theo dõi kéo dài cực lớn."
@@ -1285,7 +1285,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sáng thứ hai, lớp Năm Trường Tiểu học Võ Thị Sáu ở quận Hải Châu xếp thành một hàng dọc ngay ngắn dưới sân trường để phát phiếu điểm thi đua. "
+            "Sáng thứ hai, lớp Năm Trường Tiểu học Võ Thị Sáu ở phường Hải Châu xếp thành một hàng dọc ngay ngắn dưới sân trường để phát phiếu điểm thi đua. "
             "Mỗi bạn đứng ở một vị trí đánh số lần lượt từ 1 trở đi và cầm trên tay tấm thẻ ghi số điểm của tổ mình. "
             "Cô giáo chủ nhiệm tổ chức một trò chơi nhỏ: bạn nào có số điểm ghi trên thẻ chia hết cho đúng số thứ tự vị trí đứng của mình sẽ nhận một ngôi sao khen thưởng. "
             "Em hãy đếm xem cả hàng có bao nhiêu bạn nhận được ngôi sao."
@@ -1361,7 +1361,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sau buổi thi đấu cờ vua cấp trường tại Trường Tiểu học Hai Bà Trưng ở quận Sơn Trà, ban trọng tài thu gom lại bộ thẻ đánh số bàn thi từ 1 đến N. "
+            "Sau buổi thi đấu cờ vua cấp trường tại Trường Tiểu học Hai Bà Trưng ở phường Sơn Trà, ban trọng tài thu gom lại bộ thẻ đánh số bàn thi từ 1 đến N. "
             "Do học sinh nộp thẻ lộn xộn nên các con số không còn nằm theo thứ tự tăng dần nữa. "
             "Thầy phụ trách muốn kiểm tra xem trong xấp N tấm thẻ vừa thu có đủ tất cả các số từ 1 đến N mà không bị thiếu số nào hay thừa tấm thẻ trùng số hay không. "
             "Em hãy viết chương trình giúp thầy rà soát thật nhanh."
@@ -1443,7 +1443,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Giờ ra chơi tại Trường Tiểu học Nguyễn Tri Phương ở quận Sơn Trà, lớp Bốn sắp xếp lại tủ đựng hộp màu vẽ nằm dọc theo một kệ dài. "
+            "Giờ ra chơi tại Trường Tiểu học Nguyễn Tri Phương ở phường Sơn Trà, lớp Bốn sắp xếp lại tủ đựng hộp màu vẽ nằm dọc theo một kệ dài. "
             "Mỗi ngăn trên kệ ghi số lượng bút màu bên trong; những ngăn đã dùng hết bút được ghi bằng số 0. "
             "Cô giáo dặn các bạn đẩy toàn bộ những hộp còn bút sang phía đầu kệ theo đúng thứ tự ban đầu, còn tất cả những ngăn trống ghi số 0 thì dồn hết về phía cuối kệ cho gọn gàng. "
             "Em hãy viết chương trình in ra trạng thái kệ sau khi dồn xong."
@@ -1523,7 +1523,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho hội trại hè trên bãi biển Mỹ Khê, các bạn khối Năm Trường Tiểu học Đoàn Thị Điểm ở quận Ngũ Hành Sơn tổ chức bỏ phiếu chọn mẫu áo đồng phục. "
+            "Chuẩn bị cho hội trại hè trên bãi biển Mỹ Khê, các bạn khối Năm Trường Tiểu học Đoàn Thị Điểm ở phường Ngũ Hành Sơn tổ chức bỏ phiếu chọn mẫu áo đồng phục. "
             "Mỗi học sinh viết mã số mẫu áo mình thích nhất vào một tờ phiếu bầu. "
             "Theo quy định của liên đội, một mẫu áo chỉ được chọn chính thức nếu nhận được nhiều hơn một nửa tổng số phiếu bầu. "
             "Nếu không có mẫu áo nào đạt quá bán thì lớp sẽ phải bỏ phiếu lại. "
@@ -1613,7 +1613,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Dọc con đường dẫn vào Trường Tiểu học Ông Ích Đường ở quận Cẩm Lệ có một hàng cây xanh dài được trồng thẳng tắp. "
+            "Dọc con đường dẫn vào Trường Tiểu học Ông Ích Đường ở phường Cẩm Lệ có một hàng cây xanh dài được trồng thẳng tắp. "
             "Trong giờ khoa học, các bạn học sinh đo chiều cao từng cây làm tròn theo đơn vị đề-xi-mét và ghi lại thành một dãy số. "
             "Thầy giáo muốn chọn một đoạn gồm nhiều cây đứng liền kề nhau nhất để chụp ảnh giới thiệu góc trường xanh, "
             "với điều kiện trong đoạn được chọn, cây cao nhất và cây thấp nhất không được chênh nhau quá 1 đề-xi-mét. "
@@ -1716,7 +1716,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Trong hội chợ xuân gây quỹ ủng hộ bạn nghèo tại Trường Tiểu học Trần Quang Diệu ở quận Cẩm Lệ, "
+            "Trong hội chợ xuân gây quỹ ủng hộ bạn nghèo tại Trường Tiểu học Trần Quang Diệu ở phường Cẩm Lệ, "
             "có N gian hàng xếp nối tiếp nhau dọc sân trường, mỗi gian ghi nhận số sản phẩm bán được trong ngày. "
             "Ban tổ chức thực hiện Q lượt kiểm tra nhanh, mỗi lượt hỏi tổng số sản phẩm của một đoạn các gian hàng liên tiếp từ vị trí L đến vị trí R. "
             "Để bản báo cáo cuối ngày thật gọn gàng, cô hiệu trưởng muốn biết tổng cộng kết quả của tất cả Q lượt hỏi cùng giá trị lớn nhất trong số đó."
@@ -1807,7 +1807,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, hai chị em Thảo học sinh Trường Tiểu học Mai Đăng Chơn ở quận Ngũ Hành Sơn đi tuyến xe buýt trợ giá Đà Nẵng lên trung tâm đọc sách. "
+            "Sáng chủ nhật, hai chị em Thảo học sinh Trường Tiểu học Mai Đăng Chơn ở phường Ngũ Hành Sơn đi tuyến xe buýt trợ giá Đà Nẵng lên trung tâm đọc sách. "
             "Mỗi cuộn vé xe buýt in dãy số thứ tự gồm đúng bốn chữ số từ 1000 đến 9999. "
             "Các bạn học sinh thường gọi vui một tấm vé là vé may mắn nếu tổng hai chữ số đầu tiên bằng đúng tổng hai chữ số cuối cùng. "
             "Nhìn số vé đầu và số vé cuối của một xấp vé mới, Thảo tò mò muốn biết trong xấp đó có bao nhiêu tấm vé may mắn."
@@ -1886,7 +1886,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết toán vui tại Trường Tiểu học Hòa Nhơn ở huyện Hòa Vang, cô giáo bày ra một hàng gồm N thẻ số tự nhiên trên bảng từ. "
+            "Trong tiết toán vui tại Trường Tiểu học Hòa Nhơn ở xã Hòa Vang, cô giáo bày ra một hàng gồm N thẻ số tự nhiên trên bảng từ. "
             "Cô đố cả lớp quan sát thật tinh xem có bao nhiêu nhóm gồm đúng ba thẻ đứng liền kề nhau mà khoảng cách giữa thẻ thứ nhất với thẻ thứ hai "
             "bằng đúng khoảng cách giữa thẻ thứ hai với thẻ thứ ba theo cùng chiều tăng, chiều giảm hoặc giữ nguyên. "
             "Những nhóm ba thẻ đều đặn như vậy được cô gọi là bộ ba nhịp bước đều. "
@@ -1963,7 +1963,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối tuần, câu lạc bộ Toán học Trường Tiểu học Hòa Tiến 1 ở huyện Hòa Vang bày gian hàng trò chơi mua sắm bằng xu giấy tự làm. "
+            "Cuối tuần, câu lạc bộ Toán học Trường Tiểu học Hòa Tiến 1 ở xã Hòa Vang bày gian hàng trò chơi mua sắm bằng xu giấy tự làm. "
             "Ngân hàng lớp chỉ phát hành ba loại xu có mệnh giá lần lượt là 1 nghìn, 2 nghìn và 5 nghìn đồng với số lượng thoải mái. "
             "Khi bạn Phúc muốn đổi một tờ phiếu trị giá N nghìn đồng thành các đồng xu này, em nhận ra có rất nhiều tổ hợp đồng xu khác nhau cùng tạo đúng số tiền ấy. "
             "Em hãy viết chương trình đếm tất cả các cách đổi tiền không phân biệt thứ tự đồng xu."
@@ -2037,7 +2037,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi bồi dưỡng đội tuyển Tin học trẻ tại Trường Tiểu học Kim Đồng ở quận Liên Chiểu, "
+            "Trong buổi bồi dưỡng đội tuyển Tin học trẻ tại Trường Tiểu học Kim Đồng ở phường Liên Chiểu, "
             "thầy giáo vẽ lên bảng một tháp số cân đối gọi là tam giác Pascal, trong đó mỗi số bên trong bằng tổng hai số ngay phía trên nó. "
             "Thầy bật mí rằng các con số trên hàng thứ N cho biết chính xác số cách chọn ra K bạn từ một nhóm gồm N bạn để lập đội thi. "
             "Khi N lên tới vài chục, con số trở nên rất lớn nên không thể vẽ tay hết cả tháp số. "
@@ -2112,7 +2112,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Hôm hội thi rung chuông vàng tại Trường Tiểu học Lý Công Uẩn ở quận Hải Châu, ban tổ chức chuẩn bị hai chiếc hộp lớn đựng thẻ số. "
+            "Hôm hội thi rung chuông vàng tại Trường Tiểu học Lý Công Uẩn ở phường Hải Châu, ban tổ chức chuẩn bị hai chiếc hộp lớn đựng thẻ số. "
             "Hộp thứ nhất chứa đầy đủ các thẻ đánh số nguyên liên tiếp từ 1 đến N, còn hộp thứ hai chứa các thẻ đánh số từ 1 đến M. "
             "Một cặp thẻ gồm một thẻ lấy từ hộp thứ nhất và một thẻ lấy từ hộp thứ hai được gọi là cặp ăn ý nếu tổng hai số trên thẻ chia hết cho K. "
             "Vì số lượng thẻ trong mỗi hộp có thể lên đến một tỉ, em hãy viết chương trình tính thật nhanh số cặp ăn ý."
@@ -2195,7 +2195,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong buổi sinh hoạt ngoại khóa bên bờ sông Hàn, đội tuyển Tin học Trường Tiểu học Hòa Khương ở huyện Hòa Vang thiết kế chuỗi đèn tín hiệu gồm N bóng liên tiếp. "
+            "Trong buổi sinh hoạt ngoại khóa bên bờ sông Hàn, đội tuyển Tin học Trường Tiểu học Hòa Khương ở xã Hòa Vang thiết kế chuỗi đèn tín hiệu gồm N bóng liên tiếp. "
             "Mỗi bóng đèn có thể bật một trong ba chữ cái mã màu là A, B hoặc C. "
             "Để bảng điều khiển tự kiểm tra lỗi truyền tin, người thiết kế quy định số bóng hiển thị chữ A trên toàn dải đèn bắt buộc phải là một số chẵn. "
             "Khi số bóng đèn N rất lớn, em hãy tính số kiểu chuỗi đèn hợp lệ sau khi chia lấy dư cho 1000000007."

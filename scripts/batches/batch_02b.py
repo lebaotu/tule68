@@ -49,7 +49,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu năm học mới tại Trường Tiểu học Phù Đổng ở quận Hải Châu, cô giáo phụ trách đội sao đỏ nhận được danh sách đăng ký câu lạc bộ Tin học do các bạn tự gõ trên máy tính. "
+            "Đầu năm học mới tại Trường Tiểu học Phù Đổng ở phường Hải Châu, cô giáo phụ trách đội sao đỏ nhận được danh sách đăng ký câu lạc bộ Tin học do các bạn tự gõ trên máy tính. "
             "Do nhiều bạn chưa quen bàn phím nên họ tên ghi không dấu bị lẫn lộn chữ hoa chữ thường và còn chen nhiều dấu cách thừa ở giữa. "
             "Để in thẻ thành viên cho đẹp mắt và thống nhất, lớp trưởng Minh Anh cần chỉnh sửa lại từng dòng họ tên sao cho gọn gàng, đúng quy chuẩn viết hoa chữ cái đầu mỗi tiếng."
         ),
@@ -708,7 +708,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trên góc học tập của bạn Hoàng Nam ở quận Sơn Trà có cuốn lịch để bàn ghi chép kế hoạch đọc sách suốt cả năm. "
+            "Trên góc học tập của bạn Hoàng Nam ở phường Sơn Trà có cuốn lịch để bàn ghi chép kế hoạch đọc sách suốt cả năm. "
             "Nam đặt mục tiêu mỗi ngày đọc ít nhất mười trang sách và luôn muốn biết một ngày bất kỳ trong năm là ngày thứ bao nhiêu kể từ ngày đầu năm mới mùng 1 tháng 1. "
             "Do số ngày của các tháng không giống nhau và tháng Hai thay đổi vào năm nhuận, Nam muốn viết chương trình tính thật chính xác."
         ),
@@ -777,7 +777,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại Hội khỏe Phù Đổng quận Cẩm Lệ, đội tuyển chạy tiếp sức của Trường Tiểu học Điện Biên Phủ gồm nhiều vận động viên nhí lần lượt chuyền gậy trên sân vận động. "
+            "Tại Hội khỏe Phù Đổng phường Cẩm Lệ, đội tuyển chạy tiếp sức của Trường Tiểu học Điện Biên Phủ gồm nhiều vận động viên nhí lần lượt chuyền gậy trên sân vận động. "
             "Thầy giáo thể dục bấm đồng hồ riêng từng chặng để ghi nhận thời gian chạy của mỗi bạn theo phút và giây. "
             "Sau khi lượt thi kết thúc, thầy muốn cộng dồn thành tích của cả đội rồi đổi gọn sang giờ, phút và giây để đối chiếu với thành tích của các trường bạn."
         ),
@@ -917,7 +917,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Vườn sinh học mini của Trường Tiểu học Bạch Đằng ở quận Liên Chiểu vừa gieo thử nghiệm nhiều giống cây hoa mới từ vùng đất Hòa Vang. "
+            "Vườn sinh học mini của Trường Tiểu học Bạch Đằng ở phường Liên Chiểu vừa gieo thử nghiệm nhiều giống cây hoa mới từ vùng đất Hòa Vang. "
             "Mỗi luống hoa đều có bảng ghi rõ ngày gieo hạt và số ngày K cần chăm sóc cho tới lúc thu hoạch hoặc nở rộ. "
             "Bạn Phương Uyên phụ trách theo dõi lịch tưới cây muốn nhập ngày gieo cùng số ngày K để máy tính báo ngay ngày, tháng, năm chính xác sau đúng K ngày nữa."
         ),
@@ -1664,7 +1664,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong gian hàng toán vui ở hội trại thiếu nhi quận Ngũ Hành Sơn, bạn Tường Vy nhận được K tấm thẻ nhựa in các chữ số hoàn toàn khác nhau từ 0 đến 9. "
+            "Trong gian hàng toán vui ở hội trại thiếu nhi phường Ngũ Hành Sơn, bạn Tường Vy nhận được K tấm thẻ nhựa in các chữ số hoàn toàn khác nhau từ 0 đến 9. "
             "Trò chơi yêu cầu ghép ba tấm thẻ bất kỳ thành một số tự nhiên có đúng ba chữ số sao cho ba chữ số đó đôi một khác nhau và chữ số hàng trăm phải khác 0. "
             "Vy muốn tính nhanh tổng số lượng số hợp lệ có thể lập được từ bộ thẻ được phát."
         ),

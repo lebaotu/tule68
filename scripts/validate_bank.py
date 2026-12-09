@@ -40,6 +40,7 @@ FORBIDDEN_TEMPLATES = [
 ]
 
 DRAWING_KEYWORDS = ["turtle", "scratch", "vẽ hình", "bút vẽ", "con rùa", "nhân vật di chuyển trên sân khấu"]
+OLD_ADMIN_RE = re.compile(r"\b(quận|huyện)\b", re.I)
 
 
 def load_all_problems():
@@ -248,6 +249,15 @@ def main():
         if any(kw in full_text for kw in DRAWING_KEYWORDS):
             drawing_count += 1
             errors.append(f"[{pid}] Có dấu hiệu bài vẽ hình/Scratch")
+
+        # Outdated admin unit check (Đà Nẵng bỏ cấp quận/huyện từ 01/07/2025)
+        admin_text = " ".join([
+            title, p.get("story", ""), p.get("requirement", ""),
+            p.get("inputDesc", ""), p.get("outputDesc", ""),
+            " ".join(e.get("explanation", "") for e in p.get("examples", []))
+        ])
+        if OLD_ADMIN_RE.search(admin_text):
+            errors.append(f"[{pid}] Còn dùng đơn vị hành chính cũ (quận/huyện): {OLD_ADMIN_RE.findall(admin_text)}")
 
         # Story checks
         story = p.get("story", "").strip()

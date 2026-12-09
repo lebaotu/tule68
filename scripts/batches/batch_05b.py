@@ -120,7 +120,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu học kỳ hai tại Trường Tiểu học Nguyễn Du ở quận Hải Châu, cô tổng phụ trách tổ chức giải cờ vua giao lưu giữa các lớp khối bốn và năm. "
+            "Đầu học kỳ hai tại Trường Tiểu học Nguyễn Du ở phường Hải Châu, cô tổng phụ trách tổ chức giải cờ vua giao lưu giữa các lớp khối bốn và năm. "
             "Do bảng điện tử đặt ở sân trường khá hẹp nên danh sách họ tên đầy đủ của thí sinh thường bị tràn khỏi khung hiển thị. "
             "Ban tổ chức muốn chuyển mỗi họ tên không dấu sang dạng viết tắt gọn gàng để mọi cổ động viên dễ theo dõi từng ván đấu. "
             "Em hãy viết chương trình giúp bạn Bảo Khánh tự động tạo tên viết tắt cho thí sinh."
@@ -192,7 +192,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại câu lạc bộ robot Trường Tiểu học Trần Cao Vân ở quận Thanh Khê, hai chiếc xe tự hành cùng nhận bản tin điều khiển gửi từ trạm trung tâm. "
+            "Tại câu lạc bộ robot Trường Tiểu học Trần Cao Vân ở phường Thanh Khê, hai chiếc xe tự hành cùng nhận bản tin điều khiển gửi từ trạm trung tâm. "
             "Do tín hiệu không dây đôi lúc bị nhiễu nhẹ trên sân trường nên hai chuỗi lưu trong bộ nhớ của hai xe có thể lệch nhau ở vài vị trí. "
             "Thầy phụ trách yêu cầu nhóm học sinh kiểm tra mức độ sai khác giữa hai chuỗi tín hiệu cùng độ dài để đánh giá mạch thu phát. "
             "Em hãy viết chương trình giúp nhóm đếm chính xác số vị trí khác nhau."
@@ -342,7 +342,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Ở câu lạc bộ Tiếng Anh Trường Tiểu học Ngô Gia Tự tại quận Sơn Trà, học sinh lớp năm đang thiết kế bộ thẻ mật mã cho trò chơi tìm kho báu. "
+            "Ở câu lạc bộ Tiếng Anh Trường Tiểu học Ngô Gia Tự tại phường Sơn Trà, học sinh lớp năm đang thiết kế bộ thẻ mật mã cho trò chơi tìm kho báu. "
             "Mỗi từ khóa tiếng Anh in thường sẽ được biến đổi bằng cách lược bỏ hết nguyên âm rồi đánh dấu chấm nhỏ ngay trước từng phụ âm còn giữ lại. "
             "Khi cả lớp chuẩn bị hàng trăm thẻ từ dài cho buổi sinh hoạt toàn khối, việc chép tay rất dễ nhầm sót. "
             "Em hãy viết chương trình giúp bạn Thảo Vy chuyển đổi các từ khóa."
@@ -585,7 +585,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Mỗi sáng thứ Bảy, đội tuyển Tin học trẻ của Trường Tiểu học Phù Đổng ở quận Hải Châu lại tập trung ôn luyện tại phòng máy lạnh tầng hai. "
+            "Mỗi sáng thứ Bảy, đội tuyển Tin học trẻ của Trường Tiểu học Phù Đổng ở phường Hải Châu lại tập trung ôn luyện tại phòng máy lạnh tầng hai. "
             "Giữa mỗi ca thực hành kéo dài, cô giáo luôn dành đúng 15 phút giải lao để các em đứng dậy vận động mắt và uống nước cho tỉnh táo. "
             "Cuối buổi, cô cần ghi vào sổ theo dõi tổng thời lượng ngồi lập trình thực tế sau khi trừ thời gian nghỉ giữa giờ. "
             "Em hãy viết chương trình giúp lớp trưởng tính nhanh số giờ và số phút học thực tế."
@@ -657,7 +657,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Phòng thư viện Trường Tiểu học Hoàng Văn Thụ ở quận Hải Châu thường phân loại phiếu mượn sách theo từng quý trong năm để tổng kết phong trào đọc sách toàn trường. "
+            "Phòng thư viện Trường Tiểu học Hoàng Văn Thụ ở phường Hải Châu thường phân loại phiếu mượn sách theo từng quý trong năm để tổng kết phong trào đọc sách toàn trường. "
             "Ngoài việc biết ngày mượn thuộc quý nào, cô thủ thư còn đánh dấu thêm phiếu đó rơi vào nửa đầu tháng hay nửa cuối tháng để tiện xếp lịch kiểm kê kệ sách định kỳ. "
             "Nhóm trực nhật thư viện muốn nhập nhanh tháng và ngày từ sổ ghi chép để máy tự gắn nhãn phân loại. "
             "Em hãy viết chương trình giúp các bạn thực hiện công việc này."
@@ -730,7 +730,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại hành lang khu học mới Trường Tiểu học Võ Thị Sáu ở quận Hải Châu có treo một chiếc đồng hồ điện tử hiển thị đầy đủ giờ, phút và giây dạng HH:MM:SS. "
+            "Tại hành lang khu học mới Trường Tiểu học Võ Thị Sáu ở phường Hải Châu có treo một chiếc đồng hồ điện tử hiển thị đầy đủ giờ, phút và giây dạng HH:MM:SS. "
             "Trong giờ ra chơi, bạn Minh Quân phát hiện đôi lúc tổng cả sáu chữ số sáng trên màn hình chia hết cho 9 và gọi đó là giây may mắn. "
             "Cả nhóm tò mò muốn biết trong một khoảng thời gian quan sát, đồng hồ sẽ hiển thị bao nhiêu giây may mắn như thế. "
             "Em hãy viết chương trình giúp Minh Quân đếm chính xác."
@@ -809,7 +809,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sáng Chủ Nhật cuối tháng, Trường Tiểu học Hoa Lư ở quận Thanh Khê tổ chức ngày hội kỹ năng sống gồm nhiều chuyên đề ngoại khóa nối tiếp nhau. "
+            "Sáng Chủ Nhật cuối tháng, Trường Tiểu học Hoa Lư ở phường Thanh Khê tổ chức ngày hội kỹ năng sống gồm nhiều chuyên đề ngoại khóa nối tiếp nhau. "
             "Chương trình luôn bắt đầu lúc 7 giờ 30 phút sáng và giữa hai chuyên đề liền nhau các em có khoảng nghỉ ngắn để đổi phòng. "
             "Nhà trường quy định toàn bộ hoạt động buổi sáng không được quá 11 giờ 30 phút để học sinh kịp về ăn trưa cùng gia đình. "
             "Em hãy viết chương trình xác định số chuyên đề tổ chức được và giờ kết thúc."
@@ -886,7 +886,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Đoàn học sinh năng khiếu bơi lội ở quận Sơn Trà lập kế hoạch rèn luyện thể lực liên tiếp nhiều ngày để chuẩn bị cho giải thể thao học đường Đà Nẵng. "
+            "Đoàn học sinh năng khiếu bơi lội ở phường Sơn Trà lập kế hoạch rèn luyện thể lực liên tiếp nhiều ngày để chuẩn bị cho giải thể thao học đường Đà Nẵng. "
             "Theo quy định bảo vệ sức khỏe, cứ đến ngày Chủ Nhật thì cả đội được nghỉ tập hoàn toàn để phục hồi năng lượng. "
             "Khi biết tổng số ngày tập huấn cùng thứ của ngày đầu tiên, bạn Quốc Bảo muốn tính nhanh có bao nhiêu ngày Chủ Nhật trong suốt kế hoạch dài hạn đó. "
             "Em hãy viết chương trình giúp Quốc Bảo tính toán."
@@ -1028,7 +1028,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi đồng diễn thể dục giữa giờ tại Trường Tiểu học Quang Trung ở quận Sơn Trà, học sinh xếp một hàng dài và mỗi em đeo thẻ số báo danh trên áo. "
+            "Trong buổi đồng diễn thể dục giữa giờ tại Trường Tiểu học Quang Trung ở phường Sơn Trà, học sinh xếp một hàng dài và mỗi em đeo thẻ số báo danh trên áo. "
             "Thầy thể dục muốn xem mức độ xen kẽ giữa số chẵn và số lẻ dọc hàng đứng để sắp xếp đội hình cho đều mắt. "
             "Mỗi lần có hai bạn đứng sát cạnh nhau mà số áo cùng chẵn hoặc cùng lẻ thì tính là một cặp liền kề cùng chẵn lẻ. "
             "Em hãy viết chương trình giúp thầy đếm nhanh số cặp đó."
@@ -1100,7 +1100,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng phong trào Kế hoạch nhỏ thu gom giấy vụn tại Trường Tiểu học Bế Văn Đàn ở quận Thanh Khê, chi đội lớp 5B lập bảng ghi số ki-lô-gam giấy nộp vào mỗi ngày học. "
+            "Hưởng ứng phong trào Kế hoạch nhỏ thu gom giấy vụn tại Trường Tiểu học Bế Văn Đàn ở phường Thanh Khê, chi đội lớp 5B lập bảng ghi số ki-lô-gam giấy nộp vào mỗi ngày học. "
             "Để mọi thành viên nhìn vào bảng là biết ngay tổng lượng giấy lớp đã gom được tính từ ngày đầu tiên cho đến từng ngày, bạn lớp trưởng cần tạo thêm một dòng số liệu cộng dồn. "
             "Khi đợt phát động kéo dài nhiều tuần lễ, việc cộng nhẩm từng cột dễ gây sai sót. "
             "Em hãy viết chương trình giúp bạn ấy tính nhanh dãy tổng tích lũy đó."
@@ -1174,7 +1174,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại hội chợ khoa học cuối năm của Trường Tiểu học Lương Thế Vinh ở quận Liên Chiểu, gian hàng trò chơi toán học bày ra một dãy dài các thẻ điểm số tự nhiên. "
+            "Tại hội chợ khoa học cuối năm của Trường Tiểu học Lương Thế Vinh ở phường Liên Chiểu, gian hàng trò chơi toán học bày ra một dãy dài các thẻ điểm số tự nhiên. "
             "Mỗi người chơi được quyền chọn lấy hai thẻ ở hai vị trí khác nhau trên bàn sao cho tích hai số ghi trên hai thẻ đạt giá trị lớn nhất có thể để đổi lấy phần quà đặc biệt. "
             "Lưu ý rằng trên bàn có thể có nhiều thẻ ghi cùng một con số giống nhau. "
             "Em hãy viết chương trình giúp bạn Hải Đăng tìm nhanh hai con số cần chọn."
@@ -1328,7 +1328,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Thư viện Thiếu nhi quận Ngũ Hành Sơn vừa tiếp nhận một thùng sách truyện mới và mỗi cuốn cần được dán mã số nguyên dương bắt đầu từ 1, 2, 3 tăng dần. "
+            "Thư viện Thiếu nhi phường Ngũ Hành Sơn vừa tiếp nhận một thùng sách truyện mới và mỗi cuốn cần được dán mã số nguyên dương bắt đầu từ 1, 2, 3 tăng dần. "
             "Khi kiểm tra lại danh sách mã số đã dán trên kệ, bạn Khánh Linh phát hiện có vài mã bị trùng lặp hoặc nhảy vọt lên số rất lớn khiến một số mã nhỏ bị bỏ trống. "
             "Cô thủ thư muốn cấp cho cuốn truyện tiếp theo mã số nguyên dương nhỏ nhất chưa từng xuất hiện trên kệ. "
             "Em hãy viết chương trình giúp Khánh Linh tìm nhanh mã số đó."
@@ -1405,7 +1405,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Trường Tiểu học Trần Văn Ơn ở quận Cẩm Lệ vừa tổng hợp hai danh sách mã số học sinh đăng ký câu lạc bộ Tin học sáng tạo và Mỹ thuật ứng dụng. "
+            "Trường Tiểu học Trần Văn Ơn ở phường Cẩm Lệ vừa tổng hợp hai danh sách mã số học sinh đăng ký câu lạc bộ Tin học sáng tạo và Mỹ thuật ứng dụng. "
             "Do vài em nộp phiếu nhiều lần nên mỗi danh sách có thể xuất hiện các mã số bị ghi lặp lại. "
             "Nhà trường cần biết có bao nhiêu mã số phân biệt góp mặt ở cả hai câu lạc bộ và tổng các mã số chung đó để lập bảng đối chiếu. "
             "Em hãy viết chương trình giúp ban phụ trách tính hai giá trị này."
@@ -1478,7 +1478,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi sinh hoạt câu lạc bộ Toán tuổi thơ tại Trường Tiểu học Hai Bà Trưng ở quận Sơn Trà, cô giáo chuẩn bị hai hộp thẻ bài màu xanh và vàng. "
+            "Trong buổi sinh hoạt câu lạc bộ Toán tuổi thơ tại Trường Tiểu học Hai Bà Trưng ở phường Sơn Trà, cô giáo chuẩn bị hai hộp thẻ bài màu xanh và vàng. "
             "Hộp xanh đựng các thẻ đánh số từ 1 đến A, còn hộp vàng đựng các thẻ đánh số từ 1 đến B. "
             "Mỗi lượt, học sinh rút một thẻ xanh và một thẻ vàng; cặp thẻ thắng cuộc nếu tổng hai số là một số nguyên tố. "
             "Em hãy viết chương trình giúp bạn Anh Thư đếm số cách rút cặp thẻ thắng."
@@ -1637,7 +1637,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho hội thi Rung chuông vàng cấp thành phố tại Đà Nẵng, đội tuyển mở rộng của quận Cẩm Lệ có N bạn nam và M bạn nữ cùng tham gia luyện tập. "
+            "Chuẩn bị cho hội thi Rung chuông vàng cấp thành phố tại Đà Nẵng, đội tuyển mở rộng của phường Cẩm Lệ có N bạn nam và M bạn nữ cùng tham gia luyện tập. "
             "Thầy phụ trách muốn chọn ra một nhóm đại diện gồm đúng 3 học sinh lên sân khấu giao lưu khởi động. "
             "Để đội hình giao lưu luôn sôi nổi và cân đối, thầy quy định nhóm 3 bạn được chọn phải có ít nhất một bạn nam và ít nhất một bạn nữ. "
             "Em hãy viết chương trình đếm tất cả số cách chọn nhóm hợp lệ."
@@ -1707,7 +1707,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Ở góc trò chơi dân gian của Trường Tiểu học Hòa Phước tại huyện Hòa Vang, bạn Tuấn Kiệt có một túi gồm N viên bi thủy tinh giống hệt nhau. "
+            "Ở góc trò chơi dân gian của Trường Tiểu học Hòa Phước tại xã Hòa Vang, bạn Tuấn Kiệt có một túi gồm N viên bi thủy tinh giống hệt nhau. "
             "Tuấn Kiệt muốn chia hết toàn bộ số bi này vào ba chiếc hộp màu Đỏ, Vàng và Xanh để chuẩn bị cho ba bàn thi đấu ô ăn quan. "
             "Để bàn nào cũng có đủ bi chơi ngay từ lượt đầu, mỗi chiếc hộp bắt buộc phải nhận ít nhất K viên bi. "
             "Em hãy viết chương trình giúp Tuấn Kiệt đếm xem có bao nhiêu cách phân chia số bi vào ba chiếc hộp."
@@ -1776,7 +1776,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong vòng chung kết đố vui Toán học Trường Tiểu học An Hải ở quận Sơn Trà, mỗi đội được cấp bộ thẻ số nguyên dương đánh số từ 1 đến N. "
+            "Trong vòng chung kết đố vui Toán học Trường Tiểu học An Hải ở phường Sơn Trà, mỗi đội được cấp bộ thẻ số nguyên dương đánh số từ 1 đến N. "
             "Ban giám khảo đọc một số mục tiêu S và yêu cầu các đội chọn ra ba thẻ hoàn toàn khác nhau có tổng đúng bằng S. "
             "Để tránh đếm lặp cùng một bộ ba thẻ, quy ước luôn xếp ba số theo thứ tự tăng dần từ bé đến lớn. "
             "Em hãy viết chương trình giúp bạn Thanh Trúc đếm tất cả bộ ba hợp lệ."
@@ -1851,7 +1851,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Nhóm học sinh yêu thích Tin học ở Trường Tiểu học Điện Biên Phủ tại quận Thanh Khê đang thiết kế một trò chơi ghép đôi chữ số trên máy tính bảng. "
+            "Nhóm học sinh yêu thích Tin học ở Trường Tiểu học Điện Biên Phủ tại phường Thanh Khê đang thiết kế một trò chơi ghép đôi chữ số trên máy tính bảng. "
             "Người chơi chọn hai số nguyên dương a và b từ 1 đến N sao cho a không vượt quá b để lập cặp khóa bí mật. "
             "Cặp khóa chỉ mở được cửa kho báu khi tổng a + b là số chẵn. "
             "Với giới hạn N lên tới một tỷ, em hãy viết chương trình giúp bạn Quang Minh đếm tổng số cặp khóa mở cửa."
@@ -1921,7 +1921,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Lối nhỏ dẫn vào vườn sinh học Trường Tiểu học Hồng Quang ở quận Liên Chiểu được lát bằng một hàng thẳng gồm N viên gạch vuông nối tiếp nhau. "
+            "Lối nhỏ dẫn vào vườn sinh học Trường Tiểu học Hồng Quang ở phường Liên Chiểu được lát bằng một hàng thẳng gồm N viên gạch vuông nối tiếp nhau. "
             "Thầy hiệu trưởng dự định sơn từng viên gạch bằng một trong ba màu Đỏ, Vàng hoặc Xanh để tạo điểm nhấn cho khuôn viên trường. "
             "Để lối đi trông thật hài hòa, hai viên gạch nằm sát cạnh nhau không bao giờ được sơn cùng một màu. "
             "Em hãy viết chương trình tính số cách sơn hợp lệ lấy phần dư khi chia 10^9 + 7."

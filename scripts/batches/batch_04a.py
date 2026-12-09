@@ -357,7 +357,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuẩn bị cho lễ hội công nghệ học sinh quận Hải Châu, câu lạc bộ "
+            "Chuẩn bị cho lễ hội công nghệ học sinh phường Hải Châu, câu lạc bộ "
             "Tin học Trường Tiểu học Hoàng Văn Thụ thiết kế một hệ thống phát "
             "thẻ dự thi đánh số từ 1 đến N. Ban giám khảo quy định những tấm "
             "thẻ đặc biệt phải mang số hiệu nguyên tố cùng nhau với tổng số thẻ "
@@ -444,7 +444,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Trong vòng chung kết sân chơi Tin học nhí tại quận Sơn Trà, đội "
+            "Trong vòng chung kết sân chơi Tin học nhí tại phường Sơn Trà, đội "
             "Trường Tiểu học Ngô Quyền nhận được một mật mã là số nguyên dương "
             "N rất lớn để mở kho báu mô phỏng. Để giải khóa, đội cần phân tích "
             "N thành tích các thừa số nguyên tố rồi điền hai thông số vào bảng "
@@ -773,7 +773,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Ở ngày hội đọc sách quận Thanh Khê, ban tổ chức trao tặng cho các "
+            "Ở ngày hội đọc sách phường Thanh Khê, ban tổ chức trao tặng cho các "
             "bạn nhỏ Trường Tiểu học Hai Bà Trưng những chiếc móc khóa in dãy "
             "số nguyên dương N. Để chọn ra chữ số may mắn nhất trên chiếc móc "
             "khóa, mỗi em sẽ đếm xem chữ số nào từ 0 đến 9 xuất hiện nhiều lần "
@@ -1188,7 +1188,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong phòng máy tính Trường Tiểu học Võ Thị Sáu quận Liên Chiểu, "
+            "Trong phòng máy tính Trường Tiểu học Võ Thị Sáu phường Liên Chiểu, "
             "thầy giáo hướng dẫn học sinh tạo một dãy mã khóa tự động từ hai "
             "số khởi đầu A và B. Từ số hạng thứ ba trở đi, mỗi số hạng mới "
             "được tạo bằng cách lấy số hạng đứng ngay trước nó cộng với hai "
@@ -1270,7 +1270,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sân trường Tiểu học Tôn Đức Thắng quận Cẩm Lệ có một bảng ô gạch "
+            "Sân trường Tiểu học Tôn Đức Thắng phường Cẩm Lệ có một bảng ô gạch "
             "đánh số theo từng vòng vuông đồng tâm mở rộng dần ra ngoài. Vòng 1 "
             "chính giữa chỉ có ô số 1, vòng 2 gồm 8 ô từ 2 đến 9, vòng 3 gồm "
             "16 ô từ 10 đến 25 và vòng k kết thúc tại ô (2k - 1)^2. Trong giờ "
@@ -1354,7 +1354,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại buổi tập huấn đội tuyển Tin học trẻ quận Ngũ Hành Sơn, cô "
+            "Tại buổi tập huấn đội tuyển Tin học trẻ phường Ngũ Hành Sơn, cô "
             "giáo giới thiệu một dãy số tự nhiên đặc biệt thu được khi loại bỏ "
             "toàn bộ các số chính phương như 1, 4, 9, 16 ra khỏi tập số nguyên "
             "dương. Những số còn lại xếp tăng dần tạo thành dãy vô tận bắt đầu "

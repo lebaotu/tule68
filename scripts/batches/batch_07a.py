@@ -16,7 +16,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Sáng chủ nhật, câu lạc bộ Toán vui Trường Tiểu học Hoàng Văn Thụ, "
-            "quận Hải Châu tổ chức trò chơi săn thẻ báu trong sân trường. "
+            "phường Hải Châu tổ chức trò chơi săn thẻ báu trong sân trường. "
             "Mỗi tấm thẻ nhựa gắn một mã số nguyên dương N và chỉ được xếp vào rổ "
             "vàng nếu mã số đó vừa là số nguyên tố vừa đọc xuôi ngược đều giống "
             "nhau. Bạn Bảo Khang lớp 4A vừa nhặt được một tấm thẻ dưới gốc phượng "
@@ -100,7 +100,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Để chuẩn bị trang trí hành lang chào mừng ngày hội đọc sách tại "
-            "Trường Tiểu học Nguyễn Du, quận Hải Châu, ba tổ tình nguyện cùng "
+            "Trường Tiểu học Nguyễn Du, phường Hải Châu, ba tổ tình nguyện cùng "
             "gấp các dây sao giấy có độ dài từng đoạn lần lượt là A, B và C "
             "xăng-ti-mét. Thầy phụ trách muốn cắt ba dải băng giấy dài bằng nhau "
             "sao cho chiều dài chung là nhỏ nhất và mỗi dải đều ghép vừa khít "
@@ -180,7 +180,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại phòng thực hành Tin học Trường Tiểu học Ngô Gia Tự, quận Sơn Trà, "
+            "Tại phòng thực hành Tin học Trường Tiểu học Ngô Gia Tự, phường Sơn Trà, "
             "cô giáo đang đánh số thứ tự các ô lưu trữ ảnh tư liệu từ L đến R. "
             "Để dễ phân loại nhóm ảnh gốc không bị trùng lặp định dạng, cô chọn "
             "riêng những ô có mã số tự nhiên không chia hết cho bình phương của "
@@ -346,7 +346,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Chiều thứ Sáu, lớp 5D Trường Tiểu học Lý Tự Trọng, quận Hải Châu "
+            "Chiều thứ Sáu, lớp 5D Trường Tiểu học Lý Tự Trọng, phường Hải Châu "
             "tổ chức góc học tập chia nhóm theo trò chơi giải mã viên bi số. "
             "Từ một số nguyên dương N ghi trên bảng, cô giáo yêu cầu học sinh "
             "tìm hai thông tin mật mã: thứ nhất là ước nguyên dương lớn nhất "
@@ -434,7 +434,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trên cảng cá Thọ Quang thuộc quận Sơn Trà, ba đội tàu thu gom rác "
+            "Trên cảng cá Thọ Quang thuộc phường Sơn Trà, ba đội tàu thu gom rác "
             "thải nhựa trên vịnh Đà Nẵng định kỳ tập kết hàng hóa về bến sau mỗi "
             "P, Q và R ngày tính từ ngày khởi động hệ thống. Hôm nay đã là ngày "
             "thứ A trong sổ nhật ký vận hành kéo dài nhiều năm của ban quản lý "
@@ -516,7 +516,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong kỳ thi chọn đội tuyển học sinh giỏi Tin học quận Ngũ Hành Sơn, "
+            "Trong kỳ thi chọn đội tuyển học sinh giỏi Tin học phường Ngũ Hành Sơn, "
             "cô giáo đưa ra bài toán xếp các cặp khối lập phương đánh số lên hai "
             "đĩa cân điện tử. Hai đĩa cân cần chọn hai số nguyên dương a và b có "
             "thứ tự rõ ràng giữa đĩa trái và đĩa phải sao cho tích của chúng bằng "
@@ -601,7 +601,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong giờ sinh hoạt cuối tuần tại Trường Tiểu học Lê Quý Đôn, quận "
+            "Trong giờ sinh hoạt cuối tuần tại Trường Tiểu học Lê Quý Đôn, phường "
             "Hải Châu, cô chủ nhiệm giới thiệu trò chơi biến đổi tấm thẻ số đầy "
             "bất ngờ. Bắt đầu từ một số nguyên dương N, ở mỗi lượt chơi ta thay "
             "số hiện tại bằng tổng bình phương tất cả các chữ số của nó. Nếu sau "
@@ -686,7 +686,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sáng thứ Tư, nhóm bạn lớp 4C Trường Tiểu học Võ Thị Sáu, quận Thanh "
+            "Sáng thứ Tư, nhóm bạn lớp 4C Trường Tiểu học Võ Thị Sáu, phường Thanh "
             "Khê chơi trò ghép biển số xe đồ chơi bằng các thẻ nhựa rời. Khi vô "
             "tình làm rơi chiếc biển có số nguyên dương N gồm ít nhất hai chữ số, "
             "bạn Đức Anh gắn nhầm khiến chữ số đầu tiên và chữ số cuối cùng đổi "
@@ -837,7 +837,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong giờ Mỹ thuật kết hợp Lịch sử tại Trường Tiểu học Phan Phu Tiên, "
-            "quận Liên Chiểu, các bạn nhỏ cùng thiết kế mô hình mặt đồng hồ cổ "
+            "phường Liên Chiểu, các bạn nhỏ cùng thiết kế mô hình mặt đồng hồ cổ "
             "và bảng niên đại trưng bày ở góc lớp. Cô giáo giao nhiệm vụ cho mỗi "
             "nhóm chuyển đổi một mốc số nguyên dương N thành ký hiệu chữ số La Mã "
             "chuẩn để khắc lên tấm bìa gỗ mô phỏng. Bạn Khánh Linh muốn viết một "
@@ -914,7 +914,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Chuyến tham quan cuối tuần đưa học sinh lớp 5A Trường Tiểu học "
-            "Ông Ích Đường, huyện Hòa Vang tới phòng trưng bày cổ vật châu Âu "
+            "Ông Ích Đường, xã Hòa Vang tới phòng trưng bày cổ vật châu Âu "
             "tại trung tâm thành phố Đà Nẵng. Trên nhiều khung tranh và tấm biển "
             "đồng cổ có khắc năm chế tác bằng các dãy chữ số La Mã dài khiến các "
             "bạn mất khá nhiều thời gian nhẩm tính. Bạn Trọng Nghĩa nảy ra ý tưởng "
@@ -1076,7 +1076,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong sân trường rợp bóng cây của Trường Tiểu học Đinh Bộ Lĩnh, quận "
+            "Trong sân trường rợp bóng cây của Trường Tiểu học Đinh Bộ Lĩnh, phường "
             "Thanh Khê, đội mỹ thuật nhí xếp các tấm thảm hình chữ nhật trang trí "
             "dọc hành lang thành N hàng liên tiếp. Hàng thứ 1 đặt 1 tấm dài 1 ô, "
             "hàng thứ 2 đặt 2 tấm mỗi tấm dài 3 ô, hàng thứ 3 đặt 3 tấm mỗi tấm "
@@ -1152,7 +1152,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Buổi ngoại khóa khoa học tại Trường Tiểu học Lê Lai, quận Ngũ Hành "
+            "Buổi ngoại khóa khoa học tại Trường Tiểu học Lê Lai, phường Ngũ Hành "
             "Sơn giới thiệu với học sinh dãy số Pell nổi tiếng có tốc độ tăng "
             "rất nhanh. Hai giá trị khởi đầu của dãy là P_0 = 0 và P_1 = 1, còn "
             "mọi số hạng tiếp theo đều bằng hai lần số đứng ngay trước nó cộng "
@@ -1233,7 +1233,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ ra chơi tại Trường Tiểu học Thái Phiên, quận Cẩm Lệ, "
+            "Trong giờ ra chơi tại Trường Tiểu học Thái Phiên, phường Cẩm Lệ, "
             "hai bạn Hoàng Nam và Thảo Vy bày ra trò viết dãy số bí mật lên "
             "bảng con. Trước hết hai bạn chọn tùy ý hai số nguyên dương khởi "
             "đầu là A và B. Từ số thứ ba trở đi, mỗi số mới được tạo bằng cách "
@@ -1328,7 +1328,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Tại câu lạc bộ lập trình nhí Trường Tiểu học Trần Quốc Toản, quận "
+            "Tại câu lạc bộ lập trình nhí Trường Tiểu học Trần Quốc Toản, phường "
             "Sơn Trà, thầy giáo treo một băng giấy dài liệt kê liên tiếp các số "
             "nguyên tố theo thứ tự tăng dần bắt đầu từ vị trí thứ 1 là số 2, vị "
             "trí thứ 2 là số 3, vị trí thứ 3 là số 5. Trong bài thực hành hôm "
@@ -1418,7 +1418,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Để sắp xếp kho sách điện tử tại Trường Tiểu học Lê Văn Tám, quận "
+            "Để sắp xếp kho sách điện tử tại Trường Tiểu học Lê Văn Tám, phường "
             "Thanh Khê, các em học sinh chia toàn bộ mã sách nguyên dương thành "
             "từng tầng giá theo quy luật nhân đôi sức chứa: tầng 1 chỉ có sách "
             "số 1, tầng 2 gồm các sách 2 và 3, tầng 3 gồm 4, 5, 6 và 7, cứ thế "
@@ -1580,7 +1580,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong phòng âm nhạc Trường Tiểu học Núi Thành, quận Hải Châu, cô "
+            "Trong phòng âm nhạc Trường Tiểu học Núi Thành, phường Hải Châu, cô "
             "giáo hướng dẫn các em lớp 4B luyện cảm âm trên vòng tròn bảy nốt "
             "nhạc quen thuộc xếp theo thứ tự từ 1 đến 7 là DO, RE, MI, FA, SOL, "
             "LA và SI. Ở nhịp đầu tiên, tiếng đàn vang lên nốt mang số thứ tự S; "
@@ -1655,7 +1655,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Mỗi sáng cuối tuần, bạn Tuấn Kiệt Trường Tiểu học Hoa Lư, quận "
+            "Mỗi sáng cuối tuần, bạn Tuấn Kiệt Trường Tiểu học Hoa Lư, phường "
             "Thanh Khê ngồi quan sát bảng điện tử tại trạm trung chuyển xe buýt "
             "trung tâm thành phố Đà Nẵng. Tính từ thời điểm 0 phút, tuyến xe "
             "buýt số một đều đặn xuất bến sau mỗi P phút, còn tuyến xe buýt số "
@@ -1735,7 +1735,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiếc tủ đồ dùng của lớp 5A Trường Tiểu học Kim Đồng, quận Liên "
+            "Chiếc tủ đồ dùng của lớp 5A Trường Tiểu học Kim Đồng, phường Liên "
             "Chiểu dùng ổ khóa số gồm ba bánh xe xoay tròn, mỗi bánh ghi các chữ "
             "số từ 0 đến 9. Hiện tại ổ khóa đang hiện bộ ba chữ số a, b, c. "
             "Mỗi lần xoay một bước, bánh thứ nhất tăng 1 nấc, bánh thứ hai tăng "
@@ -1811,7 +1811,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trên bàn học câu lạc bộ STEM Trường Tiểu học Huỳnh Thúc Kháng, quận "
+            "Trên bàn học câu lạc bộ STEM Trường Tiểu học Huỳnh Thúc Kháng, phường "
             "Thanh Khê, một màn hình LED một chữ số tạo ra chuỗi ánh sáng theo quy "
             "luật rất riêng. Ban đầu màn hình hiện chữ số d từ 1 đến 9; ở mỗi "
             "nhịp tiếp theo, bộ xử lý nhân chữ số đang hiện với hệ số k rồi chỉ "
@@ -1983,7 +1983,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Trong ngày hội Robocon thiếu nhi quận Cẩm Lệ, ban tổ chức lắp đặt "
+            "Trong ngày hội Robocon thiếu nhi phường Cẩm Lệ, ban tổ chức lắp đặt "
             "một đường ray tròn gồm M trạm đánh số từ 0 đến M - 1, mỗi trạm gắn "
             "thẻ điểm thưởng không âm. Chú robot của đội Trường Tiểu học Trần "
             "Đại Nghĩa bắt đầu tại trạm 0 và lập tức nhận điểm của trạm này. "

@@ -1473,7 +1473,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Khi dạo chơi qua khu công viên Thanh Niên ở quận Hải Châu, bạn Minh Anh "
+            "Khi dạo chơi qua khu công viên Thanh Niên ở phường Hải Châu, bạn Minh Anh "
             "học sinh Trường Tiểu học Trần Văn Ơn nhìn thấy một dãy ô gạch lát số theo "
             "quy luật vô cùng ngộ nghĩnh. Số 1 được khắc 1 lần, số 2 khắc liền 2 lần, "
             "số 3 khắc liền 3 lần, số 4 khắc liền 4 lần tạo thành dãy 1, 2, 2, 3, 3, 3, "
@@ -1628,7 +1628,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi thi đố vui Toán học tại nhà thi đấu quận Sơn Trà, đội của "
+            "Trong buổi thi đố vui Toán học tại nhà thi đấu phường Sơn Trà, đội của "
             "bạn Phúc Trường Tiểu học Nguyễn Tri Phương nhận một câu hỏi hóc búa về "
             "phép nhân lặp. Ban giám khảo cho hai số nguyên dương A và B rồi yêu cầu "
             "nhân số A với chính nó đúng B lần để tạo thành lũy thừa A mũ B. Không "
@@ -1798,7 +1798,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại góc trò chơi Tiếng Anh của Trường Tiểu học Hồng Quang ở quận Thanh "
+            "Tại góc trò chơi Tiếng Anh của Trường Tiểu học Hồng Quang ở phường Thanh "
             "Khê, các em học sinh tự làm một chiếc đĩa tròn ghi đủ 26 chữ cái in hoa "
             "từ A đến Z xếp nối tiếp quanh viền theo chiều kim đồng hồ, sau Z lại quay "
             "về A. Mũi tên gỗ lúc đầu đang chỉ đúng vào chữ cái C. Bạn Nhi quay đĩa "

@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành Tin học tại Trường Tiểu học Lê Quý Đôn, quận "
+            "Trong giờ thực hành Tin học tại Trường Tiểu học Lê Quý Đôn, phường "
             "Hải Châu, cô giáo giới thiệu bộ thẻ xếp khối nhựa dùng để ghép "
             "mô hình tháp vuông. Mỗi hộp lắp ghép đạt chuẩn chỉ chứa đúng một "
             "số lượng viên nhựa bằng một lũy thừa của hai như 1, 2, 4, 8 hay "
@@ -177,7 +177,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong tiết học trải nghiệm làm bánh nướng ở Trường Tiểu học Lý Tự "
-            "Trọng, quận Hải Châu, nhóm của bạn Bảo Trâm dùng hai cốc đong "
+            "Trọng, phường Hải Châu, nhóm của bạn Bảo Trâm dùng hai cốc đong "
             "nhỏ ghi vạch chia theo phân số. Lần thứ nhất Trâm múc lượng bột "
             "bằng phân số A/B túi chuẩn, lần thứ hai bạn múc thêm đúng phân số "
             "C/D túi chuẩn vào chung một bát trộn. Cô giáo yêu cầu cả nhóm ghi "
@@ -353,7 +353,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Đội tuyển Tin học trẻ Trường Tiểu học Phan Thanh ở quận Thanh Khê "
+            "Đội tuyển Tin học trẻ Trường Tiểu học Phan Thanh ở phường Thanh Khê "
             "đang luyện tập mô phỏng mật mã hộp thư điện tử. Để tạo mã kiểm "
             "chứng cho mỗi bản tin, hệ thống chọn ba số nguyên dương A, B và "
             "M rồi tính phần dư của phép tính A lũy thừa B khi chia cho M. "
@@ -441,7 +441,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Trong xưởng mộc thực hành tại quận Sơn Trà, bạn Hoàng Phúc học "
+            "Trong xưởng mộc thực hành tại phường Sơn Trà, bạn Hoàng Phúc học "
             "sinh Trường Tiểu học Ngô Quyền quan sát các khối gỗ lập phương "
             "ghép từ nhiều viên gỗ nhỏ cạnh 1 cm. Một khối lập phương hoàn "
             "chỉnh luôn cần tổng số viên gỗ bằng k^3 với k là độ dài cạnh. "
@@ -544,7 +544,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Hội thi rung chuông vàng của Trường Tiểu học Bế Văn Đàn tại quận "
+            "Hội thi rung chuông vàng của Trường Tiểu học Bế Văn Đàn tại phường "
             "Thanh Khê vừa mở vòng thi phụ với bộ thẻ số bí mật. Ban tổ chức "
             "quy ước một chiếc thẻ ghi số N được gọi là thẻ cân bằng nếu tổng "
             "các chữ số đứng ở vị trí lẻ tính từ trái sang phải đúng bằng tổng "
@@ -705,7 +705,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong buổi sinh hoạt câu lạc bộ Lập trình nhí ở Trường Tiểu học "
-            "Trần Văn Ơn, quận Hải Châu, thầy giáo hướng dẫn học sinh tìm hiểu "
+            "Trần Văn Ơn, phường Hải Châu, thầy giáo hướng dẫn học sinh tìm hiểu "
             "mã màu hiển thị trên màn hình máy tính. Mỗi chỉ số màu nguyên "
             "dương N được chuyển sang hệ đếm cơ số 16 sử dụng mười sáu ký tự "
             "từ 0 đến 9 và từ A đến F viết in hoa. Bạn Thanh Trúc lớp 5C muốn "
@@ -782,7 +782,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sáng thứ bảy, học sinh Trường Tiểu học Hải Vân ở quận Liên Chiểu "
+            "Sáng thứ bảy, học sinh Trường Tiểu học Hải Vân ở phường Liên Chiểu "
             "tập trung tham gia ngày hội giao lưu Toán tuổi thơ. Trên màn hình "
             "lớn hiện lên một số báo danh N gồm nhiều chữ số để các đội thi "
             "quan sát nhanh. Nhiệm vụ của mỗi đội là đếm xem chữ số đầu tiên "
@@ -866,7 +866,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong phòng thực hành STEM của Trường Tiểu học Hòa Khương, huyện "
+            "Trong phòng thực hành STEM của Trường Tiểu học Hòa Khương, xã "
             "Hòa Vang, các bạn học sinh chế tạo một ổ khóa số điện tử gồm đúng "
             "M bánh răng hiển thị chữ số từ 0 đến 9. Quy tắc đặt mật khẩu quy "
             "định mã khóa phải là một số tự nhiên có đủ M chữ số (chữ số đầu "
@@ -1125,7 +1125,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trên sân thể dục của Trường Tiểu học Quang Trung, quận Sơn Trà, "
+            "Trên sân thể dục của Trường Tiểu học Quang Trung, phường Sơn Trà, "
             "thầy giáo vẽ một đường thẳng gồm N ô đánh số từ 1 đến N cho trò "
             "chơi nhảy lò cò cộng điểm. Ô xuất phát mang số điểm A; từ ô thứ "
             "nhất sang ô thứ hai cộng thêm P điểm, từ ô thứ hai sang ô thứ ba "
@@ -1296,7 +1296,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Tại buổi giao lưu câu lạc bộ Toán - Tin Trường Tiểu học Ông Ích "
-            "Đường, quận Cẩm Lệ, thầy giáo đặt lên bàn dãy thẻ các số nguyên "
+            "Đường, phường Cẩm Lệ, thầy giáo đặt lên bàn dãy thẻ các số nguyên "
             "tố tăng dần 2, 3, 5, 7, 11,... Học sinh cộng dồn lần lượt từ thẻ "
             "đầu tiên để lập dãy tổng tiền tố 2, 5, 10, 17, 28, 41,... Một "
             "tổng tiền tố được tặng huy hiệu sao vàng nếu nó không vượt quá "
@@ -1386,7 +1386,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Nhân tuần lễ sáng tạo kỹ thuật tại Trường Tiểu học Thái Phiên, "
-            "quận Thanh Khê, câu lạc bộ mô hình xếp các quả cầu nhựa thành một "
+            "phường Thanh Khê, câu lạc bộ mô hình xếp các quả cầu nhựa thành một "
             "kim tự tháp tam giác cao N tầng. Tầng trên cùng đặt 1 quả cầu, "
             "tầng thứ hai đặt 1 + 2 = 3 quả cầu, tầng thứ ba đặt 1 + 2 + 3 = 6 "
             "quả cầu, và tầng thứ k có đúng S(k) = 1 + 2 + ... + k quả cầu. "
@@ -1554,7 +1554,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại hội chợ mùa xuân của Trường Tiểu học Nguyễn Phan Vinh, quận "
+            "Tại hội chợ mùa xuân của Trường Tiểu học Nguyễn Phan Vinh, phường "
             "Sơn Trà, gian hàng trò chơi có một bánh quay gỗ chia làm 8 ô đánh "
             "số từ 0 đến 7 theo chiều kim đồng hồ. Tám ô lần lượt ghi tên các "
             "phần quà: BUT, VO, THUOC, TAY, KEO, SACH, COMPA và HUY HIEU. "
@@ -1633,7 +1633,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Chuẩn bị lễ khai giảng năm học mới, thầy cô và học sinh Trường "
-            "Tiểu học Nguyễn Văn Trỗi ở quận Liên Chiểu giăng một dây cờ đuôi "
+            "Tiểu học Nguyễn Văn Trỗi ở phường Liên Chiểu giăng một dây cờ đuôi "
             "nheo thật dài ngang sân trường. Các lá cờ được đánh số từ 1 trở "
             "đi và lặp lại đều đặn theo đúng chu kỳ bốn màu: Đỏ, Vàng, Xanh, "
             "Trắng. Lớp 4A của bạn Phương Nhi được phân công kiểm tra đoạn dây "
@@ -1714,7 +1714,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong góc thí nghiệm khoa học của Trường Tiểu học Trưng Nữ Vương, "
-            "quận Hải Châu, bạn Gia Khiêm đặt song song hai chiếc đồng hồ cát "
+            "phường Hải Châu, bạn Gia Khiêm đặt song song hai chiếc đồng hồ cát "
             "loại A phút và B phút. Đúng phút thứ 0, Khiêm lật cả hai chiếc "
             "cùng lúc; cứ mỗi khi một chiếc chảy hết cát, bạn lập tức lật "
             "ngược chiếc đó để tiếp tục chạy không ngừng nghỉ. Sau đúng T phút "
@@ -1799,7 +1799,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Ở buổi ôn luyện đội tuyển Tin học Trường Tiểu học Núi Thành, quận "
+            "Ở buổi ôn luyện đội tuyển Tin học Trường Tiểu học Núi Thành, phường "
             "Hải Châu, cô giáo viết lên bảng dãy Fibonacci quen thuộc bắt đầu "
             "bằng F_1 = 1, F_2 = 1 và mỗi số tiếp theo bằng tổng hai số liền "
             "trước. Thay vì cộng toàn bộ giá trị khổng lồ của N số hạng đầu "
@@ -1973,7 +1973,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong phòng máy tính Trường Tiểu học Đoàn Thị Điểm, quận Hải "
+            "Trong phòng máy tính Trường Tiểu học Đoàn Thị Điểm, phường Hải "
             "Châu, thầy phụ trách đội tuyển đố cả nhóm một bài toán thú vị về "
             "tổng các giai thừa từ 1 đến N. Biết rằng giai thừa của số nguyên "
             "dương k bằng tích toàn bộ các số tự nhiên từ 1 đến k, nên khi N "
@@ -2049,7 +2049,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Giờ ra chơi dưới tán phượng Trường Tiểu học Tôn Đức Thắng, quận "
+            "Giờ ra chơi dưới tán phượng Trường Tiểu học Tôn Đức Thắng, phường "
             "Cẩm Lệ, bạn Hoàng Nam vẽ một vòng tròn lớn gồm N chấm đánh số từ "
             "0 đến N - 1 theo chiều kim đồng hồ. Nam tưởng tượng một chú bọ "
             "nhỏ xuất phát tại chấm 0, mỗi bước nhảy chú tiến thẳng K chấm "

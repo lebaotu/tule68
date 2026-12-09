@@ -16,7 +16,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Sáng thứ Bảy, câu lạc bộ Toán tuổi thơ Trường Tiểu học Phù Đổng, "
-            "quận Hải Châu tổ chức buổi sinh hoạt chuyên đề về các cặp thẻ số. "
+            "phường Hải Châu tổ chức buổi sinh hoạt chuyên đề về các cặp thẻ số. "
             "Cô giáo quy định một tấm thẻ mang mã số N được xếp vào nhóm nửa "
             "nguyên tố nếu mã số đó tách được thành tích của đúng hai thừa số "
             "nguyên tố, kể cả khi hai thừa số này giống nhau. Bạn Gia Huy lớp "
@@ -515,7 +515,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ học mật mã vui tại Trường Tiểu học Lý Công Uẩn, quận "
+            "Trong giờ học mật mã vui tại Trường Tiểu học Lý Công Uẩn, phường "
             "Hải Châu, cô tổng phụ trách bày ra trò chơi chuyển đổi số báo "
             "danh cho các đội thi. Với mỗi số tự nhiên N, người chơi giữ "
             "nguyên tất cả các chữ số chẵn, còn mỗi chữ số lẻ được tăng thêm "
@@ -676,7 +676,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong buổi ngoại khóa Toán học ở Trường Tiểu học Hai Bà Trưng, "
-            "quận Sơn Trà, thầy giáo giới thiệu trò chơi nén số bằng phép "
+            "phường Sơn Trà, thầy giáo giới thiệu trò chơi nén số bằng phép "
             "nhân. Bắt đầu từ một số nguyên dương N, ở mỗi lượt chơi em thay "
             "số hiện tại bằng tích tất cả các chữ số của nó. Trò chơi dừng "
             "ngay khi số trên bảng chỉ còn lại đúng một chữ số. Bạn Phương "
@@ -753,7 +753,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại câu lạc bộ Tin học Trường Tiểu học Bế Văn Đàn, quận Thanh "
+            "Tại câu lạc bộ Tin học Trường Tiểu học Bế Văn Đàn, phường Thanh "
             "Khê, các bạn nhỏ đang chế tạo một bộ đèn mã hóa dùng để truyền "
             "tin giữa hai nhóm trại. Mỗi chiếc đèn có đúng K mức tín hiệu đánh "
             "số từ 0 đến K - 1, nên mọi con số thập phân N trước khi phát đi "
@@ -993,7 +993,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thủ công ở Trường Tiểu học Bạch Đằng, quận Hải Châu, "
+            "Trong giờ thủ công ở Trường Tiểu học Bạch Đằng, phường Hải Châu, "
             "nhóm của bạn Hoài An xếp các viên sỏi trắng nhặt từ bãi biển "
             "Non Nước thành chuỗi mô hình hình ngũ giác đều lớn dần. Mô hình "
             "thứ k cần đúng k * (3 * k - 1) / 2 viên sỏi, cụ thể các mô hình "
@@ -1068,7 +1068,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Ở góc sáng tạo Toán học Trường Tiểu học Lê Lai, quận Ngũ Hành "
+            "Ở góc sáng tạo Toán học Trường Tiểu học Lê Lai, phường Ngũ Hành "
             "Sơn, thầy giáo treo một tấm bảng giới thiệu dãy số Lucas nổi "
             "tiếng bắt đầu bằng hai số 2 và 1, còn mỗi số tiếp theo bằng "
             "tổng hai số đứng ngay trước nó. Vì giá trị của dãy tăng rất "
@@ -1149,7 +1149,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Chiều thứ Năm, tại phòng máy Trường Tiểu học Huỳnh Ngọc Huệ, "
-            "quận Thanh Khê, các bạn học sinh lớp 5B lập trình mô phỏng một "
+            "phường Thanh Khê, các bạn học sinh lớp 5B lập trình mô phỏng một "
             "dãy số tự lớn dần theo quy tắc thú vị. Số đầu tiên của dãy là X, "
             "và mỗi số tiếp theo luôn được tạo bằng cách lấy số đứng ngay "
             "trước cộng thêm tổng các chữ số của chính số đó. Bạn Đức Anh "
@@ -1228,7 +1228,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Tại hội thi xếp mô hình bậc thang bằng khối gỗ ở Trường Tiểu học "
-            "Trần Văn Ơn, quận Hải Châu, mỗi đội được phát đúng N khối gỗ nhỏ "
+            "Trần Văn Ơn, phường Hải Châu, mỗi đội được phát đúng N khối gỗ nhỏ "
             "giống hệt nhau. Để chiếc cầu thang nhìn đẹp mắt, đội thi phải "
             "xếp ít nhất hai bậc, sao cho mỗi bậc cao hơn bậc liền trước đúng "
             "một khối gỗ và dùng hết toàn bộ N khối gỗ đó. Bạn Gia Khánh muốn "
@@ -1309,7 +1309,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Trong phòng thí nghiệm Tin học Trường Tiểu học Đinh Bộ Lĩnh, "
-            "quận Thanh Khê, nhóm em yêu lập trình thiết kế trò chơi nuôi cấy "
+            "phường Thanh Khê, nhóm em yêu lập trình thiết kế trò chơi nuôi cấy "
             "hạt giống ảo trên máy tính. Lúc ban đầu chậu cây có A hạt giống; "
             "sau mỗi ngày, số hạt giống mới luôn bằng gấp đôi số hạt ngày hôm "
             "trước rồi cộng thêm 1 hạt thưởng. Vì sau N ngày số hạt có thể "
@@ -1389,7 +1389,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Đội tuyển Tin học trẻ huyện Hòa Vang vừa tổ chức buổi giao lưu "
+            "Đội tuyển Tin học trẻ xã Hòa Vang vừa tổ chức buổi giao lưu "
             "giải toán tại Trường Tiểu học Hòa Khương với hai khái niệm mới "
             "rất thú vị. Với mỗi số nguyên dương X, số quá bán là số tự nhiên "
             "nhỏ nhất có hai lần giá trị không nhỏ hơn X, còn số cấp dưới là "
@@ -1479,7 +1479,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong tiết hoạt động trải nghiệm tìm hiểu Tết cổ truyền tại "
-            "Trường Tiểu học Hòa Tiến, huyện Hòa Vang, cô giáo giới thiệu "
+            "Trường Tiểu học Hòa Tiến, xã Hòa Vang, cô giáo giới thiệu "
             "vòng xoay mười hai con giáp lặp đều đặn sau mỗi chu kỳ mười hai "
             "năm. Biết năm 2020 ứng với con giáp CHUOT và tiếp nối theo đúng "
             "thứ tự CHUOT, TRAU, HO, MEO, RONG, RAN, NGUA, DE, KHI, GA, CHO, "
@@ -1636,7 +1636,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Tại buổi giao lưu câu lạc bộ Tin học Trường Tiểu học Lê Văn Tám, "
-            "quận Thanh Khê, các bạn học sinh viết ra bảng dãy số dư khi chia "
+            "phường Thanh Khê, các bạn học sinh viết ra bảng dãy số dư khi chia "
             "lần lượt các lũy thừa của hai (1, 2, 4, 8, 16) cho một số lẻ M lớn hơn hoặc "
             "bằng 3. Dãy số dư này luôn lặp lại tuần hoàn bắt đầu từ giá trị "
             "1 ngay khi gặp lại phần dư 1 lần tiếp theo. Bạn Gia Hưng muốn "
@@ -1797,7 +1797,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Để trang trí sân khấu lễ bế giảng năm học tại Trường Tiểu học "
-            "Hoàng Diệu, quận Hải Châu, lớp 5A đặt in một dải băng rôn gồm "
+            "Hoàng Diệu, phường Hải Châu, lớp 5A đặt in một dải băng rôn gồm "
             "chuỗi ký tự in hoa S. Cô chủ nhiệm yêu cầu họa tiết trên băng "
             "rôn phải có tính lặp đều, tức là toàn bộ chuỗi S phải được ghép "
             "bởi ít nhất hai bản sao liên tiếp của cùng một đoạn họa tiết ngắn "

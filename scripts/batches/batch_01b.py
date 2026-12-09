@@ -101,7 +101,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sau kỳ thi giao lưu Tin học trẻ cấp quận Thanh Khê, cô giáo Lan tập hợp bảng điểm của cả đội tuyển học sinh tiểu học vào một danh sách số tự nhiên. "
+            "Sau kỳ thi giao lưu Tin học trẻ cấp phường Thanh Khê, cô giáo Lan tập hợp bảng điểm của cả đội tuyển học sinh tiểu học vào một danh sách số tự nhiên. "
             "Để kịp báo cáo thành tích với ban giám hiệu và chuẩn bị phần thưởng cho những bạn xuất sắc nhất, cô muốn biết ngay điểm số cao nhất, điểm số thấp nhất và có bao nhiêu bạn cùng đạt mức điểm cao nhất đó. "
             "Em hãy viết chương trình giúp cô Lan thống kê thật nhanh và chính xác."
         ),
@@ -664,7 +664,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại buổi giao lưu Câu lạc bộ Toán học nhí quận Thanh Khê, cô giáo phát cho N học sinh các tấm thẻ đánh số từ 1 đến N. "
+            "Tại buổi giao lưu Câu lạc bộ Toán học nhí phường Thanh Khê, cô giáo phát cho N học sinh các tấm thẻ đánh số từ 1 đến N. "
             "Cô chọn số nguyên dương K rồi mời hai bạn khác nhau ghép cặp nếu tổng hai số thẻ của họ chia hết cho K. "
             "Hai cặp chỉ khác thứ tự đứng của cùng hai bạn chỉ tính là một cặp. "
             "Với N có thể rất lớn, em hãy tính nhanh tổng số cặp hợp lệ."
@@ -1676,7 +1676,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối tháng, gia đình bé Gia Bảo ở quận Thanh Khê nhận thông báo chỉ số nước sạch đã tiêu thụ là S mét khối. "
+            "Cuối tháng, gia đình bé Gia Bảo ở phường Thanh Khê nhận thông báo chỉ số nước sạch đã tiêu thụ là S mét khối. "
             "Công ty cấp nước Đà Nẵng tính tiền theo ba bậc thang lũy tiến để khuyến khích mọi nhà tiết kiệm: 50 mét khối đầu tiên tính đơn giá G1 đồng mỗi mét khối, 50 mét khối tiếp theo tính giá G2 đồng mỗi mét khối, và toàn bộ phần vượt quá 100 mét khối tính giá G3 đồng mỗi mét khối. "
             "Em hãy viết chương trình giúp Gia Bảo tính đúng tổng số tiền nước cả tháng."
         ),

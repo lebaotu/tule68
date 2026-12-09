@@ -424,7 +424,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Xưởng in sách giáo khoa ở quận Hải Châu đóng gói vở ô ly thành từng "
+            "Xưởng in sách giáo khoa ở phường Hải Châu đóng gói vở ô ly thành từng "
             "thùng lớn, mỗi thùng chứa đúng K quyển. Một trường tiểu học mới gửi "
             "phiếu dự trù cần khoảng N quyển cho năm học sắp tới. Để tiện cho nhà "
             "trường cân nhắc phương án đặt mua đủ số thùng nguyên, nhân viên kho "
@@ -578,7 +578,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong hội thi Rung chuông vàng cấp quận tổ chức tại Trường Tiểu học "
+            "Trong hội thi Rung chuông vàng cấp phường tổ chức tại Trường Tiểu học "
             "Ông Ích Khiêm, ban giám khảo đưa ra khái niệm số leo dốc. Một số tự "
             "nhiên có ít nhất hai chữ số được gọi là số leo dốc nếu đọc từ trái sang "
             "phải, mỗi chữ số đứng sau luôn lớn hơn hẳn chữ số đứng liền trước nó. "
@@ -1478,7 +1478,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Đội tuyển học sinh giỏi Tin học quận Sơn Trà đang tìm hiểu một bài toán "
+            "Đội tuyển học sinh giỏi Tin học phường Sơn Trà đang tìm hiểu một bài toán "
             "thú vị về phép chia nguyên. Cho kho có N viên bi thủy tinh đem chia đều "
             "thử vào i hộp với mọi số lượng hộp i lần lượt từ 1 đến N. Ở mỗi phương "
             "án chia, người ta ghi lại số bi tối đa mỗi hộp nhận được rồi cộng toàn "

@@ -16,7 +16,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sáng thứ sáu, câu lạc bộ Khí tượng nhí của Trường Tiểu học Trần Cao Vân quận Thanh Khê tổng hợp bảng đo độ ẩm không khí trong vườn trường. "
+            "Sáng thứ sáu, câu lạc bộ Khí tượng nhí của Trường Tiểu học Trần Cao Vân phường Thanh Khê tổng hợp bảng đo độ ẩm không khí trong vườn trường. "
             "Cảm biến ngoài trời đôi khi ghi nhận vài con số vọt lên quá cao hoặc tụt xuống quá thấp so với khung chuẩn mà cô giáo quy định. "
             "Trước khi vẽ biểu đồ trưng bày ở bảng tin, cả nhóm cần điều chỉnh mọi số đo lệch khung về đúng hai mốc giới hạn trên và dưới. "
             "Em hãy tính tổng các số đo sau khi chuẩn hóa cùng số lượt giá trị đã được chỉnh sửa."
@@ -181,7 +181,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Dọc đường đi bộ Bạch Đằng nhìn ra cầu Rồng, ban tổ chức Lễ hội Ánh sáng đặt một hàng trụ đèn nghệ thuật được đánh số lần lượt. "
-            "Mỗi trụ đèn có độ sáng định mức riêng ghi trong bản thiết kế của đội kỹ thuật quận Hải Châu. "
+            "Mỗi trụ đèn có độ sáng định mức riêng ghi trong bản thiết kế của đội kỹ thuật phường Hải Châu. "
             "Để tạo điểm nhấn cân đối, kỹ sư muốn chọn hai trụ đèn cách nhau tối thiểu một số vị trí quy định sao cho tổng độ sáng cao nhất. "
             "Đồng thời, báo cáo cũng cần ghi độ sáng lớn nhất của một trụ trên cả tuyến."
         ),
@@ -270,7 +270,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ sinh hoạt ngoại khóa tại Trường Tiểu học Lê Quý Đôn quận Hải Châu, thầy giáo tổ chức trò chơi ghép thẻ số may mắn cho cả lớp. "
+            "Trong giờ sinh hoạt ngoại khóa tại Trường Tiểu học Lê Quý Đôn phường Hải Châu, thầy giáo tổ chức trò chơi ghép thẻ số may mắn cho cả lớp. "
             "Mỗi học sinh giữ một tấm thẻ ghi sẵn một số tự nhiên đặt xếp hàng trên bàn giáo viên theo đúng thứ tự danh sách. "
             "Hai tấm thẻ ở hai vị trí khác nhau sẽ tạo thành một cặp ăn ý nếu tổng hai số là số lẻ và đồng thời tích hai số chia hết cho 6. "
             "Em hãy giúp lớp trưởng đếm xem có tất cả bao nhiêu cặp thẻ ăn ý như vậy."
@@ -348,7 +348,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại buổi tập huấn đội tuyển Tin học trẻ ở quận Ngũ Hành Sơn, cô giáo phát cho các bạn bộ thẻ đánh số liên tiếp từ 1 đến N. "
+            "Tại buổi tập huấn đội tuyển Tin học trẻ ở phường Ngũ Hành Sơn, cô giáo phát cho các bạn bộ thẻ đánh số liên tiếp từ 1 đến N. "
             "Mỗi tấm thẻ được xếp vào các giỏ phân loại dựa trên phần dư khi lấy số ghi trên thẻ chia cho một số nguyên dương K cho trước. "
             "Hai tấm thẻ nằm chung một giỏ sẽ tạo thành một cặp đồng dư để ghép nhóm luyện tập. "
             "Với số lượng thẻ có thể lên tới hàng tỷ, em hãy tính nhanh xem có tất cả bao nhiêu cặp thẻ đồng dư."
@@ -497,7 +497,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Chiều thứ bảy, sân Trường Tiểu học Phan Đăng Lưu quận Hải Châu rộn ràng tiếng cổ vũ cuộc thi đố vui kiến thức giữa hai đội Sao Mai và Bình Minh. "
+            "Chiều thứ bảy, sân Trường Tiểu học Phan Đăng Lưu phường Hải Châu rộn ràng tiếng cổ vũ cuộc thi đố vui kiến thức giữa hai đội Sao Mai và Bình Minh. "
             "Trận chung kết diễn ra qua đúng ba vòng thi hấp dẫn, mỗi vòng hai đội đều được ban giám khảo chấm điểm độc lập. "
             "Đội có tổng điểm ba vòng cao hơn sẽ giành cúp vô địch, còn nếu tổng điểm ngang nhau thì đội nào ghi điểm cao hơn ở vòng ba quyết định sẽ thắng. "
             "Em hãy viết chương trình công bố kết quả cuối cùng của trận đấu."
@@ -583,7 +583,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong vườn sinh thái của Trường Tiểu học Hòa Phước huyện Hòa Vang, các bạn đặt một bể chứa nước mưa để tưới rau xanh. "
+            "Trong vườn sinh thái của Trường Tiểu học Hòa Phước xã Hòa Vang, các bạn đặt một bể chứa nước mưa để tưới rau xanh. "
             "Ban đầu bể cạn hoàn toàn và bắt đầu hứng nước từ ngày thứ nhất theo lịch thời tiết đều đặn hằng tuần. "
             "Sáu ngày đầu tuần nắng ráo nên mỗi ban ngày bể hứng một lượng nước vừa phải, riêng mỗi ngày Chủ Nhật thứ bảy mưa lớn nên lượng hứng tăng vọt. "
             "Nếu bể chưa đầy ngay ban ngày thì đến đêm nước bay hơi bớt một phần cố định; hãy tìm ngày đầu tiên bể đầy."
@@ -671,7 +671,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trên bãi cát phẳng mịn ở biển Mỹ Khê quận Sơn Trà, nhóm học sinh Trường Tiểu học Ngô Mây kẻ một đường thẳng chia thành vô số vạch đều nhau. "
+            "Trên bãi cát phẳng mịn ở biển Mỹ Khê phường Sơn Trà, nhóm học sinh Trường Tiểu học Ngô Mây kẻ một đường thẳng chia thành vô số vạch đều nhau. "
             "Quân cờ gỗ xuất phát từ vạch 0 và chỉ nhảy thẳng về phía trước theo hai kiểu bước xen kẽ rất vui mắt. "
             "Ở những lượt nhảy thứ lẻ quân cờ tiến theo luật bước lẻ, còn ở các lượt thứ chẵn thì tiến theo luật bước chẵn. "
             "Các bạn muốn biết quân cờ cần ít nhất bao nhiêu lượt nhảy để chạm tới hoặc vượt qua vạch đích."
@@ -824,7 +824,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong góc vườn hình vuông lát gạch ô cờ ở Trường Tiểu học Nguyễn Du quận Cẩm Lệ, thầy phụ trách lắp một vòi phun tưới tự động ngay tại góc gốc tọa độ. "
+            "Trong góc vườn hình vuông lát gạch ô cờ ở Trường Tiểu học Nguyễn Du phường Cẩm Lệ, thầy phụ trách lắp một vòi phun tưới tự động ngay tại góc gốc tọa độ. "
             "Tia nước quay đều phủ kín một góc phần tư hình tròn có bán kính cố định tính từ vị trí đặt vòi phun. "
             "Các chậu hoa nhỏ chỉ được đặt tại những giao điểm có tọa độ nguyên không âm của lưới gạch. "
             "Em hãy đếm xem có tất cả bao nhiêu vị trí đặt chậu hoa nhận được nước tưới từ vòi phun này."
@@ -902,7 +902,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuẩn bị trang trí sân khấu hội diễn văn nghệ quận Liên Chiểu, các bạn học sinh lát một thảm gạch vuông cỡ lớn gồm nhiều ô vuông bằng nhau. "
+            "Chuẩn bị trang trí sân khấu hội diễn văn nghệ phường Liên Chiểu, các bạn học sinh lát một thảm gạch vuông cỡ lớn gồm nhiều ô vuông bằng nhau. "
             "Các ô gạch được chia thành nhiều khung viền lồng đồng tâm từ mép ngoài cùng đi dần vào chính giữa thảm. "
             "Đội mỹ thuật quyết định sơn xen kẽ hai màu sắc tươi sáng: khung ngoài cùng màu Xanh, khung kế tiếp màu Vàng, rồi lại Xanh và Vàng cho đến tận tâm. "
             "Em hãy tính tổng số ô vuông màu Xanh để đội chuẩn bị đủ lượng sơn cần thiết."
@@ -979,7 +979,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sau buổi giao lưu trò chơi dân gian ở công viên biển Đông quận Sơn Trà, Quốc Bảo mang về ba chiếc hộp gỗ đựng bi ve nhiều màu. "
+            "Sau buổi giao lưu trò chơi dân gian ở công viên biển Đông phường Sơn Trà, Quốc Bảo mang về ba chiếc hộp gỗ đựng bi ve nhiều màu. "
             "Số bi trong ba hộp đang chênh lệch rõ rệt, nhưng trong túi áo Quốc Bảo vẫn còn sẵn một số viên bi dự phòng. "
             "Cậu muốn chia hết số bi dự phòng vào ba hộp mà không lấy ra viên nào từ các hộp cũ để cả ba hộp có số bi bằng nhau. "
             "Hãy kiểm tra giúp Quốc Bảo xem mong muốn đó có thực hiện được hay không."
@@ -1059,7 +1059,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại kho dụng cụ học tập của Trường Tiểu học Lý Tự Trọng quận Hải Châu, bác bảo vệ nhờ các bạn xếp gọn một lô hộp mô hình toán học. "
+            "Tại kho dụng cụ học tập của Trường Tiểu học Lý Tự Trọng phường Hải Châu, bác bảo vệ nhờ các bạn xếp gọn một lô hộp mô hình toán học. "
             "Trong phòng có sẵn hai chiếc kệ riêng biệt để phân loại hộp theo kích cỡ chuẩn mà nhà trường quy định. "
             "Những hộp cao không vượt quá ngưỡng chuẩn được xếp chồng lên kệ thứ nhất, còn các hộp cao hơn xếp chồng lên kệ thứ hai. "
             "Bác bảo vệ cần biết chiều cao của chồng hộp trên kệ cao hơn để chừa đủ khoảng trống sát trần."
@@ -1144,7 +1144,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại xưởng thủ công mỹ nghệ gần làng đá Non Nước quận Ngũ Hành Sơn, chú Hùng còn lại ba thanh gỗ thẳng có chiều dài nguyên khá lớn. "
+            "Tại xưởng thủ công mỹ nghệ gần làng đá Non Nước phường Ngũ Hành Sơn, chú Hùng còn lại ba thanh gỗ thẳng có chiều dài nguyên khá lớn. "
             "Chú cần cưa ba thanh gỗ này thành những đoạn nhỏ đều tăm tắp có cùng chiều dài nguyên để đóng khung hàng rào cho khu tiểu cảnh mới. "
             "Tổng số đoạn gỗ thu được từ cả ba thanh phải đạt ít nhất số lượng cọc hàng rào mà khách hàng đặt mua, phần gỗ thừa ở mỗi thanh sẽ bỏ đi. "
             "Em hãy giúp chú Hùng tìm chiều dài nguyên lớn nhất có thể của mỗi đoạn gỗ."
@@ -1228,7 +1228,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Chiều cuối tuần ở câu lạc bộ Lắp ráp khối gỗ quận Cẩm Lệ, Hoàng Nam nhận một thùng lớn đựng rất nhiều khối lập phương bằng gỗ thông. "
+            "Chiều cuối tuần ở câu lạc bộ Lắp ráp khối gỗ phường Cẩm Lệ, Hoàng Nam nhận một thùng lớn đựng rất nhiều khối lập phương bằng gỗ thông. "
             "Cậu quyết định xếp một ngọn tháp hình tam giác nhiều tầng từ đỉnh xuống đáy theo quy luật tầng dưới rộng hơn tầng trên đúng một hàng khối. "
             "Cụ thể, tầng đỉnh đặt 1 khối, tầng hai xếp 3 khối, tầng ba cần 6 khối, tầng bốn cần 10 khối và cứ thế tăng dần. "
             "Em hãy tính xem Hoàng Nam xây được tối đa bao nhiêu tầng trọn vẹn và còn thừa lại bao nhiêu khối gỗ."
@@ -1311,7 +1311,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, Thanh Trúc theo mẹ đi chợ Cồn quận Hải Châu chọn mua trái cây tươi chuẩn bị cho buổi liên hoan lớp. "
+            "Sáng chủ nhật, Thanh Trúc theo mẹ đi chợ Cồn phường Hải Châu chọn mua trái cây tươi chuẩn bị cho buổi liên hoan lớp. "
             "Gian hàng của cô Lan áp dụng bảng giá rất dễ nhớ: nếu mua số lượng ít dưới 5 ki-lô-gam thì tính giá lẻ, còn mua từ 5 ki-lô-gam trở lên sẽ được hưởng giá sỉ cho toàn bộ. "
             "Hưởng ứng phong trào bảo vệ môi trường, cô Lan còn giảm thêm một khoản tiền cố định trên hóa đơn cho khách mang theo túi vải cá nhân. "
             "Em hãy tính số tiền mẹ con Thanh Trúc cần thanh toán."
@@ -1468,7 +1468,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Mùa trung thu đến gần, tiệm bánh truyền thống trên đường Lê Duẩn quận Hải Châu nhận đơn đặt hàng lớn cho các trường tiểu học. "
+            "Mùa trung thu đến gần, tiệm bánh truyền thống trên đường Lê Duẩn phường Hải Châu nhận đơn đặt hàng lớn cho các trường tiểu học. "
             "Xưởng có hai người thợ nướng bánh cùng làm việc song song ngay từ giờ đầu tiên để kịp giao hàng đúng hẹn. "
             "Người thợ thứ nhất làm nhanh nhưng cứ sau một số giờ liên tục lại cần nghỉ đúng một giờ để vệ sinh lò nướng. "
             "Người thợ thứ hai làm đều tay không nghỉ; em hãy tính số giờ nguyên ít nhất để cả hai làm đủ số bánh."
@@ -1550,7 +1550,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Trường Tiểu học Núi Thành quận Hải Châu triển khai kế hoạch tiết kiệm năng lượng dài hạn cho toàn bộ phòng học và thư viện. "
+            "Trường Tiểu học Núi Thành phường Hải Châu triển khai kế hoạch tiết kiệm năng lượng dài hạn cho toàn bộ phòng học và thư viện. "
             "Hằng tháng nhà trường được cấp một định mức điện năng hỗ trợ miễn phí, chỉ phần dùng vượt quá định mức mới phải trả tiền theo đơn giá quy định. "
             "Mỗi năm gồm đúng ba tháng nghỉ hè tiêu thụ điện ở mức thấp và chín tháng học chính khóa tiêu thụ điện ở mức cao hơn. "
             "Hãy giúp cô kế toán dự toán tổng lượng điện tiêu thụ cùng tổng tiền điện phải trả trong nhiều năm liên tiếp."

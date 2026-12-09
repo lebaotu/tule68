@@ -456,7 +456,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại hội chợ sách thiếu nhi quận Thanh Khê, ban tổ chức quy ước một mã số "
+            "Tại hội chợ sách thiếu nhi phường Thanh Khê, ban tổ chức quy ước một mã số "
             "được gọi là số may mắn nếu mọi chữ số của nó đều là chữ số 4 hoặc chữ số "
             "8. Bạn Hà nhận được một tấm thẻ ghi số nguyên dương N và được tham gia trò "
             "chơi chỉnh sửa mã số. Ở mỗi lượt bấm nút, Hà được tăng thêm 1 hoặc giảm "
@@ -784,7 +784,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi sinh hoạt câu lạc bộ Toán tuổi thơ quận Hải Châu, cô giáo giới "
+            "Trong buổi sinh hoạt câu lạc bộ Toán tuổi thơ phường Hải Châu, cô giáo giới "
             "thiệu trò chơi thu gọn số trên bảng trắng. Bắt đầu từ một số nguyên dương "
             "N, mỗi bước học sinh phải cộng tất cả các chữ số của số hiện tại để nhận "
             "được một số mới thay thế. Trò chơi lặp đi lặp lại bước cộng đó cho đến "
@@ -938,7 +938,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ sinh hoạt toán học ở lớp 4B quận Cẩm Lệ, cô giáo viết lên bảng "
+            "Trong giờ sinh hoạt toán học ở lớp 4B phường Cẩm Lệ, cô giáo viết lên bảng "
             "số hạng đầu tiên là số nguyên dương A. Quy luật tạo dãy rất đơn giản: để "
             "viết số hạng tiếp theo, học sinh lấy số hiện tại cộng thêm chính chữ số "
             "tận cùng của nó. Chẳng hạn từ số 13 ta cộng thêm 3 để được 16, rồi từ 16 "
@@ -1030,7 +1030,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trước ngày Hội khỏe Phù Đổng quận Liên Chiểu, ban tổ chức phát áo thi đấu "
+            "Trước ngày Hội khỏe Phù Đổng phường Liên Chiểu, ban tổ chức phát áo thi đấu "
             "đánh số thứ tự liên tiếp từ 1 đến N cho N vận động viên nhí. Khi diễu hành "
             "qua lễ đài, tất cả các bạn mang số áo lẻ đi thành khối bên trái, còn các "
             "bạn mang số áo chẵn đi thành khối bên phải. Bạn Quân phụ trách bảng điểm "
@@ -1190,7 +1190,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Mỗi sáng trên đường đi học qua ngã tư Điện Biên Phủ ở quận Thanh Khê, bạn "
+            "Mỗi sáng trên đường đi học qua ngã tư Điện Biên Phủ ở phường Thanh Khê, bạn "
             "Huy đều quan sát trụ đèn giao thông đổi màu rất đúng nhịp. Mỗi chu kỳ đèn "
             "bắt đầu bằng đèn Xanh sáng liên tục trong G giây, sau đó chuyển sang đèn "
             "Vàng sáng trong Y giây, tiếp theo là đèn Đỏ sáng trong R giây rồi lập tức "
@@ -1371,7 +1371,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Để trang trí sân trường cho ngày hội thiếu nhi quận Thanh Khê, các anh "
+            "Để trang trí sân trường cho ngày hội thiếu nhi phường Thanh Khê, các anh "
             "chị đoàn viên căng một dây cờ tam giác rất dài dọc khắp hành lang. Trên "
             "mỗi lá cờ in một chữ cái in hoa theo đúng mẫu chữ S lặp đi lặp lại không "
             "ngừng, ví dụ mẫu DANANG sẽ tạo ra dãy DANANGDANANGDANANG kéo dài mãi. "
@@ -1809,7 +1809,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trước trận chung kết bóng đá nhi đồng quận Hải Châu, bạn Dũng cắt sẵn một "
+            "Trước trận chung kết bóng đá nhi đồng phường Hải Châu, bạn Dũng cắt sẵn một "
             "bộ chữ cái thường rời nhau ghép thành xâu S để làm băng rôn cổ vũ. Thầy "
             "huấn luyện viên gợi ý nên sắp xếp lại toàn bộ các chữ cái hiện có của S, "
             "dùng hết không bỏ sót chữ nào, sao cho băng rôn mới là sự lặp lại liên "
