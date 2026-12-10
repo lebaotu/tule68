@@ -324,7 +324,8 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 9 (Phần B.1) | 85 | 625 | 7500/7500 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `b921063` | +85 bài gốc mới (52–53 bài/dạng, 43.2% không phải 1 số, 85.6% NC > 10^6, địa danh mới 100%) |
 | Tinh chỉnh Mục 1–5 (PIN toàn app, thương hiệu, 390px, in trang 1, đa dạng câu kết) | 0 | 625 | 7500/7500 test PASS, 0 lỗi; Chrome `file://` PASS (PIN 12/12 lối vào, 390/768/1024/1440px 2 dòng & 0 tràn, PDF Bài 1 trang 1) | `90b5a8e` | Khóa PIN mọi lối vào/7 tab; logo 68px sát góc trái + tên trường phông có chân gold `#d99a1e`; topbar 2 dòng mọi cỡ màn; đưa Bài 1 lên trang 1 khi in; viết lại 309 câu kết (`Em hãy viết chương trình`: 0/625) |
 | Đợt 10 (Phần B.2) | 85 | 710 | 8520/8520 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `a1b7516` | +85 bài gốc mới (59–60 bài/dạng, 43.4% không phải 1 số, 86.2% NC > 10^6, địa danh mới 100%) |
-| Đợt 11 (Phần B.3) | 85 | 795 | 9540/9540 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | (Đợt 11) | +85 bài gốc mới (66–67 bài/dạng, 43.5% không phải 1 số, 86.9% NC > 10^6, địa danh mới 100%) |
+| Đợt 11 (Phần B.3) | 85 | 795 | 9540/9540 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `a2edfe3` | +85 bài gốc mới (66–67 bài/dạng, 43.5% không phải 1 số, 86.9% NC > 10^6, địa danh mới 100%) |
+| Đợt 12 (Phần B.4) | 85 | 880 | 10560/10560 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | (Đợt 12) | +85 bài gốc mới (73–74 bài/dạng, 43.6% không phải 1 số, 87.5% NC > 10^6, địa danh mới 100%) |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 
