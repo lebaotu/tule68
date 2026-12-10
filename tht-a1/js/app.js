@@ -36,8 +36,8 @@
   let pinLockTimer = null;
 
   const DEFAULT_SETTINGS = {
-    orgName: 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ',
-    schoolYear: '2026 - 2027',
+    orgName: 'TRƯỜNG TH HUỲNH NGỌC HUỆ',
+    schoolYear: '2026-2027',
     durPhuong: 90,
     durThanhPho: 100,
     durTinh: 120,
@@ -87,7 +87,12 @@
   async function loadStorage() {
     try {
       const s = JSON.parse(localStorage.getItem(LS_SETTINGS) || 'null');
-      if (s && typeof s === 'object') state.settings = Object.assign({}, DEFAULT_SETTINGS, s);
+      if (s && typeof s === 'object') {
+        // Chuyển giá trị mặc định cũ sang mặc định mới
+        if (s.schoolYear === '2026 - 2027') s.schoolYear = DEFAULT_SETTINGS.schoolYear;
+        if (s.orgName === 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ') s.orgName = DEFAULT_SETTINGS.orgName;
+        state.settings = Object.assign({}, DEFAULT_SETTINGS, s);
+      }
     } catch (e) {
       toast('Cảnh báo: không đọc được cài đặt đã lưu (' + e.message + ').', true);
     }
@@ -479,14 +484,14 @@
     const st = state.settings;
     let html = '<div class="exam-paper">' +
       '<div class="ep-header">' +
-      '<div>' +
-      '<div class="ep-school">' + U.formatOrgHtml(st.orgName) + '</div>' +
-      '<div class="ep-official">ĐỀ THI CHÍNH THỨC</div>' +
+      '<div class="ep-left">' +
+      '<div class="ep-l1">' + U.esc(String(st.orgName || '').toUpperCase()) + '</div>' +
+      '<div class="ep-l2">HỘI THI TIN HỌC TRẺ</div>' +
+      '<div class="ep-l3"><u>NĂM HỌC ' + U.esc(st.schoolYear) + '</u></div>' +
+      '<div class="ep-l4">ĐỀ THI CHÍNH THỨC</div>' +
       '</div>' +
-      '<div>' +
-      '<div class="ep-org">HỘI THI TIN HỌC TRẺ ' + U.esc(ex.levelLabel.toUpperCase()) + '</div>' +
-      '<div class="ep-org">NĂM HỌC ' + U.esc(st.schoolYear) + '</div>' +
-      '<div class="ep-exam-title">ĐỀ THI BẢNG A – KHỐI TIỂU HỌC (PYTHON)</div>' +
+      '<div class="ep-right">' +
+      '<div class="ep-exam-title">ĐỀ THI BẢNG A - KHỐI TIỂU HỌC</div>' +
       '<div class="ep-time">Thời gian làm bài: ' + ex.duration + ' phút (không kể thời gian giao đề)</div>' +
       '</div></div>' +
       '<h3 style="text-align:center;margin:8px 0 6px;font-size:13pt">TỔNG QUAN ĐỀ THI</h3>' +
@@ -868,6 +873,8 @@
     const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
     setVal('setOrgName', s.orgName);
     setVal('setSchoolYear', s.schoolYear);
+    const cy = document.getElementById('cfgSchoolYear');
+    if (cy && document.activeElement !== cy) cy.value = s.schoolYear;
     setVal('setDurPhuong', s.durPhuong);
     setVal('setDurThanhPho', s.durThanhPho);
     setVal('setDurTinh', s.durTinh);
@@ -1577,6 +1584,19 @@
         saveHistory();
         renderAll();
         toast('Đã xóa toàn bộ lịch sử đề đã soạn.');
+      });
+    }
+
+    // Ô Năm học ở tab Soạn đề: sửa một chỗ, lưu localStorage, cập nhật đề đang xem
+    const cfgYear = document.getElementById('cfgSchoolYear');
+    if (cfgYear) {
+      cfgYear.value = state.settings.schoolYear;
+      cfgYear.addEventListener('input', function () {
+        state.settings.schoolYear = cfgYear.value.trim() || DEFAULT_SETTINGS.schoolYear;
+        saveSettings();
+        const sy = document.getElementById('setSchoolYear');
+        if (sy) sy.value = state.settings.schoolYear;
+        renderExamPaper();
       });
     }
 

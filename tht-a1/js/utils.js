@@ -226,6 +226,7 @@
     let rPr = '<w:rPr><w:rFonts w:ascii="' + font + '" w:hAnsi="' + font + '" w:cs="' + font + '"/>';
     if (opts.bold) rPr += '<w:b/>';
     if (opts.italic) rPr += '<w:i/>';
+    if (opts.underline) rPr += '<w:u w:val="single"/>';
     if (opts.color) rPr += '<w:color w:val="' + opts.color + '"/>';
     rPr += '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>';
     const lines = String(text == null ? '' : text).split('\n');
@@ -301,14 +302,14 @@
 
   THTUtils.buildExamDocx = function (exam, settings) {
     const parts = [];
-    const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
-    const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2026 - 2027');
-    const examHeading = 'HỘI THI TIN HỌC TRẺ ' + exam.levelLabel.toUpperCase();
+    const orgLine1 = String(settings.orgName || 'TRƯỜNG TH HUỲNH NGỌC HUỆ').toUpperCase();
+    const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2026-2027');
 
-    const orgLines = THTUtils.formatOrgLines(orgLine1);
-    const orgCellXml = orgLines.map(function (ln, i) {
-      return wPara(wRun(ln, { bold: true, pt: i === 0 && orgLines.length > 1 ? 11.5 : 12.5 }), { align: 'center', before: 0, after: 15 });
-    }).join('') + wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 11.5 }), { align: 'center', before: 30, after: 0 });
+    const orgCellXml =
+      wPara(wRun(orgLine1, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('HỘI THI TIN HỌC TRẺ', { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun(yearLine, { bold: true, underline: true, pt: 12.5 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 12.5 }), { align: 'center', before: 280, after: 0 });
 
     // Header table (borderless 2 columns)
     parts.push(wTable([
@@ -316,9 +317,7 @@
         header: false,
         cells: [
           orgCellXml,
-          wPara(wRun(examHeading, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 20 }) +
-          wPara(wRun(yearLine, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 20 }) +
-          wPara(wRun('ĐỀ THI BẢNG A – KHỐI TIỂU HỌC (PYTHON)', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }) +
+          wPara(wRun('ĐỀ THI BẢNG A - KHỐI TIỂU HỌC', { bold: true, pt: 13 }), { align: 'center', before: 20, after: 40 }) +
           wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 0 })
         ]
       }
