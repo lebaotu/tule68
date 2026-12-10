@@ -1420,6 +1420,13 @@ html[data-theme="dark"] .pin-msg {
 @media (max-width: 820px) {
   .used-chip .bar { display: none; }
 }
+/* 681–800px: topbar xuống dòng + thu khoảng cách để nhóm nút Tự động/Sáng/Tối không gây tràn ngang */
+@media (min-width: 681px) and (max-width: 800px) {
+  .topbar { flex-wrap: wrap; gap: 6px 10px; padding: 8px 14px; }
+  .topbar .brand img { width: 52px; height: 52px; }
+  .topbar .sp { flex: 1 1 0; min-width: 0; }
+  .theme-seg button { padding: 5px 8px; }
+}
 @media (max-width: 680px) {
   :root { --topbar-h: 64px; }
   .w-head { padding: 14px 16px 0; gap: 10px; }
