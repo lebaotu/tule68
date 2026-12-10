@@ -173,6 +173,24 @@
     });
   }
 
+  // Bám theo hệ thống khi đang ở chế độ Tự động: sự kiện change (kể cả Safari cũ dùng addListener),
+  // khi quay lại tab / mở lại từ bộ nhớ đệm (pageshow, visibilitychange, focus) vì iPad có thể đổi sáng/tối lúc trang đang nền.
+  function refreshAutoTheme() {
+    const pref = document.documentElement.getAttribute('data-theme-pref') || 'auto';
+    if (pref === 'auto') applyTheme('auto');
+  }
+  function watchSystemTheme() {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    try {
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', refreshAutoTheme);
+      else if (typeof mq.addListener === 'function') mq.addListener(refreshAutoTheme);
+    } catch (_) {}
+    window.addEventListener('pageshow', refreshAutoTheme);
+    window.addEventListener('focus', refreshAutoTheme);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAutoTheme(); });
+  }
+
   /* ===== TOAST (không chồng lặp, báo lỗi rõ) ===== */
   let toastTimer = null;
   function toast(msg, isError) {
@@ -988,19 +1006,14 @@
     return sha256JsHex(str);
   }
 
+  // Mở khóa chỉ lưu trong bộ nhớ của lần tải trang hiện tại: mỗi lần tải lại / mở lại trang đều phải nhập PIN.
   function isPinUnlocked() {
-    try {
-      if (sessionStorage.getItem(SS_PIN_UNLOCKED) === '1') return true;
-    } catch (_) {}
     return pinMemUnlocked;
   }
 
   function setPinUnlocked(flag) {
     pinMemUnlocked = !!flag;
-    try {
-      if (flag) sessionStorage.setItem(SS_PIN_UNLOCKED, '1');
-      else sessionStorage.removeItem(SS_PIN_UNLOCKED);
-    } catch (_) {}
+    try { sessionStorage.removeItem(SS_PIN_UNLOCKED); } catch (_) {}
     updateLockUI();
   }
 
@@ -1364,6 +1377,13 @@
         toast('Đã khóa lại khu vực soạn đề.');
       });
     }
+    // Safari/Chrome có thể khôi phục trang từ bộ nhớ đệm (Quay lại/Tiến tới): coi như tải lại, khóa và hỏi PIN lại.
+    window.addEventListener('pageshow', function (ev) {
+      if (ev && ev.persisted && isPinUnlocked()) {
+        setPinUnlocked(false);
+        returnToWelcome();
+      }
+    });
 
     const pinBd = document.getElementById('pinModalBackdrop');
     const pinForm = document.getElementById('pinForm');
