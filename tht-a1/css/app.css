@@ -1014,6 +1014,17 @@ html[data-theme="dark"] .w-title .gt {
   margin-top: 22px;
   letter-spacing: 0.04em;
 }
+.ep-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3mm;
+  margin: 8px auto 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.ep-qr { width: 2.2cm; height: 2.2cm; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ep-credit-text { font-size: 9.5pt; line-height: 1.45; text-align: left; }
 .ep-sign {
   margin-top: 16px;
   font-size: 12pt;

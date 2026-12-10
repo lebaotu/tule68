@@ -533,7 +533,7 @@
     });
 
     html += '<div class="ep-end">----- HẾT -----</div>' +
-      '<div class="ep-sign">Họ và tên thí sinh: ....................................................... &nbsp;&nbsp; SBD: ................. &nbsp;&nbsp; Phòng thi: ...........</div>' +
+      U.authorBlockHtml() +
       '</div>';
     wrap.innerHTML = html;
   }

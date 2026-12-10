@@ -41,6 +41,17 @@
     return '<span class="ep-school-name">' + THTUtils.esc(lines[0]) + '</span>';
   };
 
+  THTUtils.AUTHOR_LINES = ['Tác giả: Lê Bảo Tú', 'Chức vụ: Giáo viên Tin học', 'Đơn vị: Trường TH Huỳnh Ngọc Huệ'];
+
+  // Khối tác giả cuối đề: QR 2,2cm (base64 nhúng sẵn) + 3 dòng chữ nhỏ
+  THTUtils.authorBlockHtml = function () {
+    const src = global.THT_QR_DATA_URL || '';
+    return '<div class="ep-credit">' +
+      (src ? '<img class="ep-qr" alt="QR tác giả" src="' + src + '">' : '') +
+      '<div class="ep-credit-text">' + THTUtils.AUTHOR_LINES.map(function (l) { return '<div>' + THTUtils.esc(l) + '</div>'; }).join('') + '</div>' +
+      '</div>';
+  };
+
   THTUtils.cleanSubtest = function (s) {
     return String(s || '').replace(/^subtest\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '').trim();
   };
@@ -276,11 +287,45 @@
     return '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>' + borders + '</w:tblPr>' + grid + trXml + '</w:tbl>';
   }
 
+  function qrBytes() {
+    const b64 = String(global.THT_QR_DATA_URL || '').split(',')[1] || '';
+    const bin = atob(b64);
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+
+  // Khối tác giả cuối đề Word: bảng 2 ô không viền, căn giữa: QR 2,2cm | 3 dòng chữ nhỏ
+  function authorBlockDocx() {
+    const emu = 792000; // 2,2 cm
+    const img = global.THT_QR_DATA_URL
+      ? '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + emu + '" cy="' + emu + '"/>' +
+        '<wp:docPr id="101" name="QR tác giả" descr="QR tác giả"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="qr.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + emu + '" cy="' + emu + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+        '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'
+      : '';
+    const textXml = THTUtils.AUTHOR_LINES.map(function (l) {
+      return wPara(wRun(l, { pt: 9.5 }), { before: 0, after: 20, line: 240 });
+    }).join('');
+    const none = ['top', 'left', 'bottom', 'right'].map(function (k) { return '<w:' + k + ' w:val="none" w:sz="0" w:space="0" w:color="auto"/>'; }).join('');
+    const cell = function (w, inner, vAlign) {
+      return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/><w:vAlign w:val="' + vAlign + '"/></w:tcPr>' + inner + '</w:tc>';
+    };
+    return '<w:tbl><w:tblPr><w:tblW w:w="5200" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>' + none + '</w:tblBorders>' +
+      '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="1300"/><w:gridCol w:w="3900"/></w:tblGrid>' +
+      '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
+      cell(1300, '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr>' + img + '</w:p>', 'center') +
+      cell(3900, textXml, 'center') + '</w:tr></w:tbl>';
+  }
+
   function wrapDocx(bodyXml) {
     const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="png" ContentType="image/png"/>' +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
       '</Types>';
@@ -288,9 +333,11 @@
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
       '</Relationships>';
+    const hasQr = bodyXml.indexOf('r:embed="rId2"') >= 0 && !!global.THT_QR_DATA_URL;
     const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' +
+      (hasQr ? '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/qr.png"/>' : '') +
       '</Relationships>';
     const fld = function (instr) {
       const rp = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/></w:rPr>';
@@ -304,7 +351,7 @@
       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
       wRun('Trang ', { pt: 11 }) + fld('PAGE') + wRun('/', { pt: 11 }) + fld('NUMPAGES') + '</w:p></w:ftr>';
     const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
       '<w:body>' + bodyXml +
       '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/></w:sectPr>' +
       '</w:body></w:document>';
@@ -314,7 +361,7 @@
       { name: 'word/document.xml', data: docXml },
       { name: 'word/_rels/document.xml.rels', data: docRels },
       { name: 'word/footer1.xml', data: footerXml }
-    ]);
+    ].concat(hasQr ? [{ name: 'word/media/qr.png', data: qrBytes() }] : []));
     return new Blob([zipBlob], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   }
 
@@ -407,7 +454,8 @@
     });
 
     parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 240, after: 140 }));
-    parts.push(wPara(wRun('Họ và tên thí sinh: .......................................................   SBD: .................   Phòng thi: ...........', { italic: true, pt: 12 }), { before: 80, after: 0 }));
+    parts.push(authorBlockDocx());
+    parts.push(wPara('', { before: 0, after: 0 }));
 
     return wrapDocx(parts.join(''));
   };
