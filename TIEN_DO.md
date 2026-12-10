@@ -332,7 +332,8 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 15 | 90 | 1140 | 13680/13680 test PASS, 1795/1795 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `3c66eb5` | +90 bài gốc mới: tròn 95 bài/dạng × 12 dạng (379D/379TB/382NC, 45.4% không phải 1 số, 89.0% NC > 10^6) |
 | Đợt 16 | 90 | 1230 | 14760/14760 test PASS, 2015/2015 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `1670fe5` | +90 bài gốc mới (102–103 bài/dạng, 408D/410TB/412NC, 47.0% không phải 1 số, 89.6% NC > 10^6) |
 | Đợt 17 | 90 | 1320 | 15840/15840 test PASS, 2248/2248 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `13bebf0` | +90 bài gốc mới: tròn 110 bài/dạng × 12 dạng (440D/441TB/439NC, 48.6% không phải 1 số, 90.0% NC > 10^6) |
-| Đợt 18 | 90 | 1410 | 16920/16920 test PASS, 2451/2451 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | (Đợt 18) | +90 bài gốc mới (117–118 bài/dạng, 470D/471TB/469NC, 50.7% không phải 1 số, 90.6% NC > 10^6) |
+| Đợt 18 | 90 | 1410 | 16920/16920 test PASS, 2451/2451 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `5886631` | +90 bài gốc mới (117–118 bài/dạng, 470D/471TB/469NC, 50.7% không phải 1 số, 90.6% NC > 10^6) |
+| Đợt 19 | 90 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | (Đợt 19) | +90 bài gốc mới — cán mốc tròn 1.500 bài: 125 bài/dạng × 12 dạng, 500D/500TB/500NC, 52.7% không phải 1 số, 91.2% NC > 10^6 |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 
