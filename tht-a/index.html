@@ -45,6 +45,74 @@
     </header>
 
     <div class="w-inner">
+      <!-- Cảnh động dải trên (màn hình ngang rộng): học sinh gõ máy, máy chiếu hiện mã Python -->
+      <div class="w-scene rise" style="animation-delay:.16s" aria-hidden="true">
+        <svg class="ws-kid" viewBox="0 0 330 210" focusable="false">
+          <defs>
+            <linearGradient id="wsGlow" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#8bb5fa" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#8bb5fa" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse class="ws-shadow" cx="170" cy="203" rx="150" ry="6"/>
+          <!-- ghế -->
+          <rect class="ws-chair" x="46" y="90" width="10" height="70" rx="5"/>
+          <rect class="ws-chair" x="44" y="150" width="70" height="10" rx="5"/>
+          <rect class="ws-chair" x="52" y="160" width="7" height="40" rx="3"/>
+          <rect class="ws-chair" x="98" y="160" width="7" height="40" rx="3"/>
+          <!-- chân -->
+          <rect x="68" y="140" width="64" height="16" rx="8" fill="#1d4aa8"/>
+          <rect x="118" y="146" width="15" height="48" rx="7" fill="#1d4aa8"/>
+          <rect x="114" y="190" width="28" height="9" rx="4.5" fill="#16244a"/>
+          <!-- thân: áo trắng, khăn quàng đỏ -->
+          <rect class="ws-shirt" x="56" y="98" width="52" height="56" rx="18"/>
+          <path d="M84 100 L106 100 L98 122 Z" fill="#d4445a"/>
+          <path d="M92 101 L101 101 L86 128 L82 124 Z" fill="#b8384c"/>
+          <!-- đầu -->
+          <g class="ws-head">
+            <circle cx="88" cy="68" r="30" fill="#f7d4b3"/>
+            <path d="M58 66 C56 40 78 30 96 34 C108 36 116 44 117 54 C108 50 98 50 92 46 C88 54 76 58 66 58 C64 64 62 70 60 76 Z" fill="#2b2f45"/>
+            <circle cx="72" cy="72" r="6" fill="#f0c19c"/>
+            <g class="ws-eye"><ellipse cx="104" cy="66" rx="3.3" ry="4.3" fill="#16244a"/><circle cx="105.2" cy="64.6" r="1.1" fill="#fff"/></g>
+            <path d="M99 57 Q104 54 109 57" stroke="#2b2f45" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="104" cy="79" r="4.5" fill="#f4a0a8" opacity="0.55"/>
+            <path d="M108 80 Q113 84 116 78" stroke="#a5414f" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- bàn -->
+          <rect class="ws-desk" x="140" y="148" width="180" height="10" rx="4"/>
+          <rect class="ws-desk2" x="152" y="158" width="8" height="42" rx="3"/>
+          <rect class="ws-desk2" x="298" y="158" width="8" height="42" rx="3"/>
+          <!-- ánh sáng màn hình -->
+          <polygon points="252,86 252,140 118,92 118,56" fill="url(#wsGlow)" class="ws-glowbeam"/>
+          <!-- máy tính xách tay (nhìn nghiêng) -->
+          <rect x="170" y="141" width="92" height="7" rx="3" fill="#5a6989"/>
+          <rect x="176" y="139" width="70" height="3" rx="1.5" fill="#93a2c2"/>
+          <polygon points="254,144 262,144 278,80 270,80" fill="#31426b"/>
+          <polygon points="256,142 260,142 274,84 270,84" fill="#8bb5fa"/>
+          <!-- tay -->
+          <path d="M96 112 Q112 140 140 138 L170 138" stroke="#ffffff" stroke-width="13" fill="none" stroke-linecap="round" class="ws-sleeve"/>
+          <path d="M138 138 L172 138" stroke="#f7d4b3" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle class="ws-hand h1" cx="178" cy="136" r="6.5" fill="#f7d4b3"/>
+          <circle class="ws-hand h2" cx="196" cy="136" r="6.5" fill="#f0c19c"/>
+          <!-- hiệu ứng phím bấm -->
+          <rect class="ws-key k1" x="184" y="126" width="7" height="7" rx="2" fill="#2f6ad9"/>
+          <rect class="ws-key k2" x="206" y="126" width="7" height="7" rx="2" fill="#d99a1e"/>
+          <rect class="ws-key k3" x="226" y="126" width="7" height="7" rx="2" fill="#0f9f7b"/>
+          <rect class="ws-key k4" x="196" y="126" width="7" height="7" rx="2" fill="#d4445a"/>
+        </svg>
+        <div class="ws-link">
+          <svg viewBox="0 0 120 40" focusable="false"><path class="ws-dash" d="M4 30 C40 4 80 4 116 22"/><circle class="ws-dot" cx="116" cy="22" r="4"/></svg>
+        </div>
+        <div class="ws-proj">
+          <div class="ws-roll"></div>
+          <div class="ws-screen">
+            <div class="ws-bar"><i class="c1"></i><i class="c2"></i><i class="c3"></i><span>bai_lam.py</span></div>
+            <pre class="ws-code" id="wsCode"></pre>
+          </div>
+          <div class="ws-stand"></div>
+        </div>
+      </div>
+
       <div class="w-grid">
         <div>
           <div class="w-badge rise" style="animation-delay:.12s">
@@ -152,6 +220,15 @@
           </div>
         </div>
       </div>
+
+      <!-- Dải dưới: câu thành ngữ, ca dao, châm ngôn về tôn sư trọng đạo (tự đổi sau ~20 giây) -->
+      <figure class="w-quote rise" style="animation-delay:.55s" aria-live="polite">
+        <svg class="wq-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.3C7.6 14.9 8.3 13.6 8.4 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.3c1.4-.8 2.1-2.1 2.2-3.7H15z"/></svg>
+        <div class="wq-body" id="wqBody">
+          <blockquote class="wq-text" id="wqText">Không thầy đố mày làm nên.</blockquote>
+          <figcaption class="wq-src" id="wqSrc">Tục ngữ</figcaption>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -603,6 +680,7 @@
   <script src="js/storage.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/print.js"></script>
+  <script src="js/hero.js"></script>
   <script src="js/grader.js"></script>
   <script src="js/app.js"></script>
 </body>

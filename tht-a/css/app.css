@@ -1452,6 +1452,118 @@ html[data-theme="dark"] .pin-msg {
   .ep-table th, .ep-table td { padding: 4px 5px; }
 }
 
+
+/* ===== MÀN CHÀO: cảnh động dải trên + câu tôn sư trọng đạo dải dưới ===== */
+.w-scene { display: none; }
+@media (min-width: 1061px) and (orientation: landscape) and (min-height: 880px) {
+  .w-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(60px, 130px) minmax(0, 470px);
+    justify-content: center;
+    align-items: end;
+    gap: 6px;
+    height: clamp(140px, calc(100vh - 735px), 215px);
+    margin: 4px 0 -6px;
+  }
+}
+.ws-kid { width: 100%; height: 100%; overflow: visible; }
+.ws-shadow { fill: rgba(22, 36, 74, 0.08); }
+.ws-chair { fill: #b9780a; }
+.ws-desk { fill: #c98a4b; }
+.ws-desk2 { fill: #a86f37; }
+.ws-shirt { fill: #ffffff; stroke: #cad4e8; stroke-width: 1.5; }
+html[data-theme="dark"] .ws-shadow { fill: rgba(0, 0, 0, 0.35); }
+html[data-theme="dark"] .ws-shirt { fill: #eef2fb; stroke: #394b75; }
+html[data-theme="dark"] .ws-sleeve { stroke: #eef2fb; }
+.ws-eye { transform-box: fill-box; transform-origin: center; animation: wsBlink 4.2s infinite; }
+@keyframes wsBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.ws-head { transform-box: fill-box; transform-origin: 50% 100%; animation: wsNod 3.6s ease-in-out infinite; }
+@keyframes wsNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.2deg); } }
+.ws-hand { animation: wsTap 0.42s ease-in-out infinite alternate; }
+.ws-hand.h2 { animation-delay: -0.21s; }
+@keyframes wsTap { from { transform: translateY(-3px); } to { transform: translateY(1.5px); } }
+.ws-key { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wsKey 1.6s ease-out infinite; }
+.ws-key.k2 { animation-delay: 0.4s; }
+.ws-key.k3 { animation-delay: 0.8s; }
+.ws-key.k4 { animation-delay: 1.2s; }
+@keyframes wsKey {
+  0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.15) rotate(25deg); }
+}
+.ws-glowbeam { animation: wsGlow 2.8s ease-in-out infinite; }
+@keyframes wsGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.ws-link { align-self: center; padding-bottom: 40px; }
+.ws-link svg { width: 100%; height: auto; overflow: visible; }
+.ws-dash { fill: none; stroke: var(--pri3); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 3 9; animation: wsFlow 1.1s linear infinite; }
+.ws-dot { fill: var(--gold); }
+@keyframes wsFlow { to { stroke-dashoffset: -24; } }
+.ws-proj { position: relative; display: flex; flex-direction: column; align-items: stretch; height: 100%; min-width: 0; }
+.ws-roll {
+  height: 11px; margin: 0 -10px; border-radius: 6px;
+  background: linear-gradient(180deg, #5a6989, #31426b);
+  box-shadow: 0 2px 6px rgba(22, 36, 74, 0.25);
+}
+.ws-screen {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  background: #ffffff; border: 1px solid var(--line); border-top: 0;
+  border-radius: 0 0 var(--r1) var(--r1);
+  box-shadow: var(--sh2);
+  overflow: hidden;
+}
+html[data-theme="dark"] .ws-screen { background: #0f1a30; border-color: var(--line2); }
+.ws-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--soft); border-bottom: 1px solid var(--line); font: 600 0.72rem var(--font-head); color: var(--muted); }
+.ws-bar i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.ws-bar .c1 { background: #d4445a; } .ws-bar .c2 { background: #d99a1e; } .ws-bar .c3 { background: #0f9f7b; }
+.ws-bar span { margin-left: 6px; }
+.ws-code {
+  margin: 0; padding: 8px 12px; flex: 1; min-height: 0; overflow: hidden;
+  font: 600 clamp(0.74rem, 0.95vw, 0.9rem)/1.5 var(--font-mono);
+  color: #16244a; white-space: pre; text-align: left; background: transparent; border: 0;
+}
+html[data-theme="dark"] .ws-code { color: #e8eef9; }
+.ws-code .ln { display: inline-block; width: 1.6em; color: #93a2c2; font-weight: 500; user-select: none; }
+.ws-code .sy-k { color: #1d4aa8; } .ws-code .sy-f { color: #0f9f7b; } .ws-code .sy-s { color: #b9780a; }
+.ws-code .sy-n { color: #d4445a; } .ws-code .sy-o { color: #5a6989; }
+html[data-theme="dark"] .ws-code .sy-k { color: #8bb5fa; }
+html[data-theme="dark"] .ws-code .sy-f { color: #52deb4; }
+html[data-theme="dark"] .ws-code .sy-s { color: #f3c46b; }
+html[data-theme="dark"] .ws-code .sy-n { color: #f39aa8; }
+html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
+.ws-out { display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint); font-family: var(--font-head); font-weight: 600; }
+.ws-caret { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 1px; vertical-align: -0.18em; background: var(--pri2); animation: wsCaret 1s steps(1) infinite; }
+@keyframes wsCaret { 50% { opacity: 0; } }
+.ws-stand { position: relative; height: 16px; }
+.ws-stand::before, .ws-stand::after { content: ""; position: absolute; top: 0; width: 4px; height: 18px; background: #5a6989; border-radius: 2px; }
+.ws-stand::before { left: 22%; transform: rotate(14deg); }
+.ws-stand::after { right: 22%; transform: rotate(-14deg); }
+
+.w-quote {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; max-width: 920px; margin: 0 auto;
+  padding: 14px 22px; min-height: 76px;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  border-radius: var(--r2); box-shadow: var(--sh1);
+}
+.wq-mark { flex: none; width: 30px; height: 30px; fill: var(--gold); opacity: 0.9; }
+.wq-body { min-width: 0; transition: opacity 0.6s ease, transform 0.6s ease; }
+.wq-body.fade { opacity: 0; transform: translateY(6px); }
+.wq-text { margin: 0; font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; line-height: 1.45; color: var(--ink); }
+.wq-src { margin-top: 3px; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.wq-src::before { content: "— "; }
+@media (max-width: 680px) {
+  .w-quote { padding: 12px 14px; gap: 10px; }
+  .wq-mark { width: 22px; height: 22px; }
+  .wq-text { font-size: 0.93rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-eye, .ws-head, .ws-hand, .ws-key, .ws-glowbeam, .ws-dash, .ws-caret { animation: none !important; }
+  .ws-key { opacity: 0; }
+  .wq-body { transition: none; }
+}
+@media print { .w-scene, .w-quote { display: none !important; } }
+
 /* ===== PRINT / PDF ===== */
 /* Chế độ in luồng (dự phòng, dùng trên iPad/iPhone Safari): khi chưa dàn trang A4 (html không có .pp-ready) */
 @media print {
