@@ -1588,6 +1588,24 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
 }
 @media print { .w-scene, .w-quote { display: none !important; } }
 
+
+/* Máy tính bảng dọc (700–1060px): cảnh động lớn ở dải trên, các khối chia đều khoảng trống theo chiều dọc */
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 1060px) {
+  .w-scene.mode-ptop {
+    display: grid;
+    grid-template-columns: minmax(0, 34%) minmax(40px, 80px) minmax(0, 1fr);
+    justify-content: center;
+    align-items: end;
+    gap: 6px;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    height: clamp(170px, 22vw, 240px);
+  }
+  .w-inner { justify-content: space-evenly; }
+  .w-grid { flex: 0 0 auto; padding: 0; }
+}
+
 /* ===== PRINT / PDF ===== */
 /* Chế độ in luồng (dự phòng, dùng trên iPad/iPhone Safari): khi chưa dàn trang A4 (html không có .pp-ready) */
 @media print {

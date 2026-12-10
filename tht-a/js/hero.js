@@ -124,14 +124,14 @@
     var sc = document.querySelector('.w-scene'), inner = document.querySelector('.w-inner');
     if (!sc || !inner) return;
     var w = window.innerWidth, h = window.innerHeight, land = w > h;
-    var mode = w >= 1061 ? ((land && h >= 880) ? 'top' : 'box') : 'flow';
+    var mode = w >= 1061 ? ((land && h >= 880) ? 'top' : 'box') : (!land && w >= 700 ? 'ptop' : 'flow');
     if (sc.getAttribute('data-mode') === mode) return;
     sc.setAttribute('data-mode', mode);
-    sc.classList.remove('mode-top', 'mode-box', 'mode-flow');
+    sc.classList.remove('mode-top', 'mode-box', 'mode-flow', 'mode-ptop');
     sc.classList.add('mode-' + mode);
     var grid = inner.querySelector('.w-grid'), box = inner.querySelector('.w-hero-box');
     if (box) box.classList.toggle('has-scene', mode === 'box');
-    if (mode === 'top') inner.insertBefore(sc, grid);
+    if (mode === 'top' || mode === 'ptop') inner.insertBefore(sc, grid);
     else if (mode === 'box' && box) box.insertBefore(sc, box.querySelector('.w-stats'));
     else if (grid && grid.firstElementChild) grid.insertBefore(sc, grid.firstElementChild.nextSibling);
   }

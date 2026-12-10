@@ -419,7 +419,7 @@
     exam.items.forEach(function (item, idx) {
       const p = item.problem;
       parts.push(wPara(
-        wRun('Bài ' + (idx + 1) + '. ' + p.title.toUpperCase() + ' (' + p.filename + ') – ' + THTUtils.formatPoints(item.points) + ' điểm', { bold: true, pt: 13.5 }),
+        wRun('Bài ' + (idx + 1) + '. ' + p.title.toUpperCase(), { bold: true, pt: 13.5 }),
         { before: 180, after: 80, keepNext: true }
       ));
       parts.push(wPara(wRun(p.story, { pt: 13 }), { align: 'both', before: 20, after: 80 }));
@@ -468,7 +468,7 @@
       const s1Pts = Math.round(item.points * 40) / 100;
       const s2Pts = Math.round((item.points - s1Pts) * 100) / 100;
       parts.push(wPara(
-        wRun('Bài ' + (idx + 1) + '. ' + p.title.toUpperCase() + ' (' + p.filename + ') – ' + THTUtils.formatPoints(item.points) + ' điểm', { bold: true, pt: 13.5 }),
+        wRun('Bài ' + (idx + 1) + '. ' + p.title.toUpperCase(), { bold: true, pt: 13.5 }),
         { before: 160, after: 60, keepNext: true }
       ));
       parts.push(wPara(wRun('1. Hướng dẫn chấm theo Subtest:', { bold: true, pt: 12.5 }), { before: 20, after: 30 }));

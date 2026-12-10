@@ -532,7 +532,7 @@
     ex.items.forEach(function (it, idx) {
       const p = it.problem;
       html += '<section class="ep-prob">' +
-        '<h3 class="ep-prob-h">Bài ' + (idx + 1) + '. ' + U.esc(p.title.toUpperCase()) + ' (' + U.esc(p.filename) + ') – ' + U.formatPoints(it.points) + ' điểm</h3>' +
+        '<h3 class="ep-prob-h">Bài ' + (idx + 1) + '. ' + U.esc(p.title.toUpperCase()) + '</h3>' +
         '<p>' + U.esc(p.story) + '</p>' +
         '<p><strong>Yêu cầu:</strong> ' + U.esc(p.requirement) + '</p>' +
         '<p><strong>Dữ liệu vào:</strong> ' + U.esc(p.inputDesc) + '</p>' +
