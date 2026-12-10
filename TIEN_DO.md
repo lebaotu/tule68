@@ -3,7 +3,7 @@
 - **Tác giả:** Lê Bảo Tú – Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, Đà Nẵng
 - **Kho GitHub:** `https://github.com/lebaotu/tule68` (nhánh `main`)
 - **Thư mục ứng dụng:** `tht-a/` (chạy trực tiếp `tht-a/index.html` và tại `https://lebaotu.github.io/tule68/tht-a/`; địa chỉ cũ `tht-a1/` tự chuyển hướng)
-- **Logo trường đã tìm thấy và nhúng:** `logo-truong-huynh-ngoc-hue-tron-sach.png` → tối ưu thành `tht-a1/assets/logo-truong.png` và `assets/logo-truong.png` (320×320 PNG).
+- **Logo trường đã tìm thấy và nhúng:** `logo-truong-huynh-ngoc-hue-tron-sach.png` → tối ưu thành `tht-a/assets/logo-truong.png` và `assets/logo-truong.png` (320×320 PNG).
 
 ## 0. Tóm tắt khảo sát thư mục `THT 2026`
 
@@ -358,3 +358,14 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
   - Responsive: **0 tràn ngang** trên cả 7 tab ở màn hình điện thoại dọc **390×844** (`scrollWidth = 390`) và iPad **768×1024** (`scrollWidth = 768`).
   - Trang mục lục gốc `file:///.../index.html`: tải logo và thẻ dẫn sang `tht-a1/index.html` đầy đủ.
 - **Safari (macOS):** `safaridriver` báo máy chưa bật tùy chọn Developer → *Allow Remote Automation* nên không điều khiển tự động được từ CLI; tuy nhiên toàn bộ mã `grader.js` đã dùng `DecompressionStream('gzip')` (Safari 16.4+/iPadOS 16.4+) và đã kiểm thử thành công cơ chế dự phòng `mode="main"` khi Blob Worker bị chặn trên `file://`.
+
+## Cập nhật 10/12/2026 (theo góp ý của thầy Tú)
+
+1. **Đầu đề in A4:** tăng khoảng cách giữa khối trường ("HUỆ") và khối "ĐỀ THI CHÍNH THỨC"; khối bên phải "ĐỀ THI BẢNG A - KHỐI TIỂU HỌC" và dòng thời gian tự xuống dòng, không bị cắt (bản in và Word).
+2. **Bỏ đường dẫn web và ngày giờ ở chân trang khi in:** ứng dụng tự dàn trang A4 (`@page { margin: 0 }`, lề nằm trong trang) và tự ghi **Trang X/Y** ở góc dưới bên phải. Riêng Safari trên iPad/iPhone luôn tự in đường dẫn và ngày giờ (không tắt được bằng CSS), nên có thêm nút **Tải PDF (in từ iPad)**: tạo tệp PDF in sạch ngay trên máy, không cần mạng.
+3. **Giao diện Tự động:** mặc định theo sáng/tối của hệ thống và đổi ngay khi iPad chuyển chế độ.
+4. **Mã PIN:** hỏi lại mỗi lần tải hoặc làm mới trang (chỉ giữ trong bộ nhớ), vẫn khóa 60 giây sau 5 lần sai và có nút **Khóa lại**.
+5. **Địa chỉ mới:** `https://lebaotu.github.io/tule68/tht-a/`; địa chỉ cũ `tht-a1/` tự chuyển hướng. Dữ liệu đã lưu trên máy vẫn giữ nguyên.
+6. **Mã QR tác giả:** nhỏ (2 cm, mức sửa lỗi H, có logo trường) ở góc dưới bên phải **trang cuối**, không kèm chữ, không sinh thêm trang; quét ra 4 dòng: Tác giả, Chức vụ, Đơn vị, Website `https://thhuynhngochue.edu.vn`. Áp dụng cho bản in, Tải PDF và Word.
+7. **Màn chào:** cảnh động học sinh gõ máy và máy chiếu chạy mã Python (màn hình ngang rộng), thẻ thành ngữ, ca dao, châm ngôn về tôn sư trọng đạo tự đổi sau 20 giây.
+8. **Ngân hàng đề:** đa dạng câu kết của 170 câu chuyện (bỏ các câu khuôn mẫu), giữ nguyên yêu cầu, dữ liệu và bộ test; kiểm tra lại toàn bộ 1.500 bài: 0 lỗi.
