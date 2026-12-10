@@ -958,13 +958,13 @@ html[data-theme="dark"] .w-title .gt {
 }
 .ep-left { text-align: center; font-weight: 700; font-size: 12pt; line-height: 1.32; min-width: 0; }
 .ep-left .ep-l1 { white-space: nowrap; text-transform: uppercase; }
-.ep-left .ep-l4 { margin-top: 1.3em; }
+.ep-left .ep-l3 .ep-ul { display: inline-block; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
 .ep-right { text-align: center; padding-top: 2px; min-width: 0; }
 .ep-right .ep-exam-title { margin-bottom: 4px; }
 .ep-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 10mm;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 8mm;
   row-gap: 6px;
   text-align: center;
   margin-bottom: 14px;
@@ -976,7 +976,7 @@ html[data-theme="dark"] .w-title .gt {
 .ep-school-name { display: block; font-size: 12.5pt; white-space: nowrap; }
 .ep-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .ep-exam-title { font-weight: 700; text-transform: uppercase; font-size: 12.5pt; line-height: 1.32; white-space: normal; overflow-wrap: break-word; }
-.ep-time { font-style: italic; font-size: 11pt; line-height: 1.35; white-space: normal; }
+.ep-time { font-style: italic; font-size: 10.5pt; line-height: 1.35; white-space: nowrap; }
 .ep-official { font-weight: 700; font-size: 11.5pt; margin-top: 4px; }
 
 .ep-table {
@@ -1444,6 +1444,7 @@ html[data-theme="dark"] .pin-msg {
   .w-pill { display: none; }
   .exam-paper { padding: 12px 10px; font-size: 11pt; }
   .ep-header { grid-template-columns: 1fr; gap: 6px; }
+  .ep-time { white-space: normal; }
   .ep-school-name { font-size: 11.5pt; }
   .ep-overview { table-layout: fixed; width: 100%; font-size: 9pt; }
   .ep-overview th, .ep-overview td { padding: 4px 3px; word-break: break-word; overflow-wrap: anywhere; }
@@ -1455,17 +1456,37 @@ html[data-theme="dark"] .pin-msg {
 
 /* ===== MÀN CHÀO: cảnh động dải trên + câu tôn sư trọng đạo dải dưới ===== */
 .w-scene { display: none; }
-@media (min-width: 1061px) and (orientation: landscape) and (min-height: 880px) {
-  .w-scene {
-    display: grid;
-    grid-template-columns: minmax(0, 300px) minmax(60px, 130px) minmax(0, 470px);
-    justify-content: center;
-    align-items: end;
-    gap: 6px;
-    height: clamp(140px, calc(100vh - 735px), 215px);
-    margin: 4px 0 -6px;
-  }
+/* Chế độ do js/hero.js chọn theo kích thước màn hình: top (ngang rộng, dải trên), box (ngang vừa, thay hình thẻ bên phải), flow (dọc/điện thoại, giữa phần chữ và hình thẻ) */
+.w-scene.mode-top {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(60px, 130px) minmax(0, 470px);
+  justify-content: center;
+  align-items: end;
+  gap: 6px;
+  height: clamp(140px, calc(100vh - 735px), 215px);
+  margin: 4px 0 -6px;
 }
+.w-scene.mode-box, .w-scene.mode-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+  height: clamp(124px, 36vw, 150px);
+  margin: 14px auto 6px;
+}
+.w-scene.mode-box { margin: 0 auto 8px; height: 150px; }
+.w-scene.mode-flow { grid-area: auto; }
+.w-scene.mode-box .ws-link, .w-scene.mode-flow .ws-link { display: none; }
+.w-scene.mode-box .ws-code, .w-scene.mode-flow .ws-code { font-size: 0.64rem; line-height: 1.42; padding: 6px 8px; }
+.w-scene.mode-box .ws-bar, .w-scene.mode-flow .ws-bar { padding: 4px 8px; font-size: 0.62rem; }
+.w-scene.mode-box .ws-bar i, .w-scene.mode-flow .ws-bar i { width: 7px; height: 7px; }
+.w-scene.mode-box .ws-roll, .w-scene.mode-flow .ws-roll { height: 8px; }
+.w-scene.mode-box .ws-stand, .w-scene.mode-flow .ws-stand { height: 10px; }
+.w-scene.mode-box .ws-stand::before, .w-scene.mode-box .ws-stand::after,
+.w-scene.mode-flow .ws-stand::before, .w-scene.mode-flow .ws-stand::after { height: 12px; }
+.w-hero-box.has-scene .w-hero-svg { display: none; }
 .ws-kid { width: 100%; height: 100%; overflow: visible; }
 .ws-shadow { fill: rgba(22, 36, 74, 0.08); }
 .ws-chair { fill: #b9780a; }
@@ -1474,14 +1495,17 @@ html[data-theme="dark"] .pin-msg {
 .ws-shirt { fill: #ffffff; stroke: #cad4e8; stroke-width: 1.5; }
 html[data-theme="dark"] .ws-shadow { fill: rgba(0, 0, 0, 0.35); }
 html[data-theme="dark"] .ws-shirt { fill: #eef2fb; stroke: #394b75; }
-html[data-theme="dark"] .ws-sleeve { stroke: #eef2fb; }
+html[data-theme="dark"] .ws-arm-in { stroke: #eef2fb; }
+html[data-theme="dark"] .ws-arm-edge { stroke: #394b75; }
 .ws-eye { transform-box: fill-box; transform-origin: center; animation: wsBlink 4.2s infinite; }
 @keyframes wsBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 .ws-head { transform-box: fill-box; transform-origin: 50% 100%; animation: wsNod 3.6s ease-in-out infinite; }
 @keyframes wsNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.2deg); } }
-.ws-hand { animation: wsTap 0.42s ease-in-out infinite alternate; }
-.ws-hand.h2 { animation-delay: -0.21s; }
-@keyframes wsTap { from { transform: translateY(-3px); } to { transform: translateY(1.5px); } }
+.ws-hand { animation: wsTap 0.34s ease-in-out infinite alternate; }
+.ws-hand.h2 { animation-delay: -0.17s; }
+.ws-arm { transform-box: fill-box; transform-origin: 20% 0%; animation: wsArm 0.68s ease-in-out infinite alternate; }
+@keyframes wsArm { from { transform: rotate(-0.5deg); } to { transform: rotate(0.6deg); } }
+@keyframes wsTap { from { transform: translateY(-1.6px); } to { transform: translateY(0.8px); } }
 .ws-key { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wsKey 1.6s ease-out infinite; }
 .ws-key.k2 { animation-delay: 0.4s; }
 .ws-key.k3 { animation-delay: 0.8s; }
@@ -1558,7 +1582,7 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
   .wq-text { font-size: 0.93rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ws-eye, .ws-head, .ws-hand, .ws-key, .ws-glowbeam, .ws-dash, .ws-caret { animation: none !important; }
+  .ws-eye, .ws-head, .ws-hand, .ws-arm, .ws-key, .ws-glowbeam, .ws-dash, .ws-caret { animation: none !important; }
   .ws-key { opacity: 0; }
   .wq-body { transition: none; }
 }
@@ -1584,7 +1608,7 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
   html:not(.pp-ready) .tab-pane .ep-prob p:has(+ .ep-table-wrap) { page-break-after: avoid !important; break-after: avoid !important; }
   html:not(.pp-ready) .tab-pane .ep-table { page-break-inside: avoid !important; break-inside: avoid !important; }
   html:not(.pp-ready) .tab-pane .ep-qr-screen.no-print { display: flex !important; justify-content: flex-end; }
-  html:not(.pp-ready) .tab-pane .ep-qr-screen img { width: 20mm !important; height: 20mm !important; }
+  html:not(.pp-ready) .tab-pane .ep-qr-screen img { width: 19mm !important; height: 19mm !important; }
   html:not(.pp-ready) .tab-pane { display: none !important; }
   html:not(.pp-ready) .tab-pane.print-target { display: block !important; }
 }
@@ -1597,16 +1621,16 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
   position: relative; box-sizing: border-box; width: 210mm; height: 296mm; overflow: hidden;
   padding: 12mm 16mm 0 18mm; background: #ffffff; color: #000000;
 }
-.pp-body { box-sizing: border-box; height: 260mm; overflow: hidden; }
+.pp-body { box-sizing: border-box; height: 254mm; overflow: hidden; }
 .pp-body.exam-paper {
   max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important;
   background: #ffffff !important; color: #000000 !important; font-size: 12.5pt !important; line-height: 1.45 !important;
 }
-.pp-body .ep-header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 10mm !important; margin-bottom: 8px !important; padding-bottom: 4px !important; }
+.pp-body .ep-header { grid-template-columns: minmax(0, 1fr) max-content !important; column-gap: 8mm !important; margin-bottom: 8px !important; padding-bottom: 4px !important; }
 .pp-body .ep-left { font-size: 12pt !important; }
 .pp-body .ep-left .ep-l1 { white-space: nowrap !important; }
 .pp-body .ep-exam-title { font-size: 12.5pt !important; }
-.pp-body .ep-time { font-size: 11pt !important; }
+.pp-body .ep-time { font-size: 10.5pt !important; white-space: nowrap !important; }
 .pp-body .ep-overview { table-layout: auto !important; font-size: 12pt !important; }
 .pp-body .ep-overview th, .pp-body .ep-overview td { padding: 5px 8px !important; word-break: normal !important; overflow-wrap: break-word !important; }
 .pp-body .ep-overview code { font-size: 11pt !important; word-break: normal !important; }
@@ -1618,11 +1642,10 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
 .pp-body .ep-table { margin: 6px 0 10px; width: calc(100% - 1px); }
 .pp-body .ep-table th { background: #f3f4f6; }
 .pp-body .ep-overview { margin: 8px 0 10px; width: calc(100% - 1px); }
-.pp-foot { position: absolute; left: 18mm; right: 16mm; bottom: 0; height: 24mm; font-family: "Times New Roman", Times, serif; color: #000; }
-.pp-num { position: absolute; right: 0; bottom: 8mm; font-size: 11pt; line-height: 1; }
-.pp-has-qr .pp-num { right: 23mm; }
+.pp-foot { position: absolute; left: 18mm; right: 16mm; bottom: 0; height: 30mm; font-family: "Times New Roman", Times, serif; color: #000; }
+.pp-num { position: absolute; right: 0; bottom: 5mm; font-size: 11pt; line-height: 1; }
 .pp-qr {
-  position: absolute; right: 0; bottom: 3mm; width: 20mm; height: 20mm; display: block;
+  position: absolute; right: 0; bottom: 10.5mm; width: 19mm; height: 19mm; display: block;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 /* Đáp án in */
@@ -1640,7 +1663,7 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
 .pp-answer .code-pre { margin: 0; padding: 8px 10px; background: #fff; color: #000; font-size: 10pt; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
 /* Ảnh QR xem trước trên màn hình (khi in nằm ở chân trang cuối) */
 .ep-qr-screen { display: flex; justify-content: flex-end; margin-top: 10px; }
-.ep-qr-screen img { width: 20mm; height: 20mm; }
+.ep-qr-screen img { width: 19mm; height: 19mm; }
 @media print {
   html.pp-ready, html.pp-ready body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
   html.pp-ready body > *:not(#ppRoot) { display: none !important; }

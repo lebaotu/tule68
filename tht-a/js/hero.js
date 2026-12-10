@@ -4,7 +4,7 @@
 
   var SNIPPETS = [
     { code: 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    tong = tong + i\nprint(tong)', out: 'Nhập 5  →  15' },
-    { code: 'a, b = map(int, input().split())\nif a > b:\n    print(a)\nelse:\n    print(b)', out: 'Nhập 7 9  →  9' },
+    { code: 'a = int(input())\nb = int(input())\nif a > b:\n    print(a)\nelse:\n    print(b)', out: 'Nhập 7, 9  →  9' },
     { code: 'dem = 0\nfor so in range(1, 101):\n    if so % 3 == 0:\n        dem = dem + 1\nprint(dem)', out: 'Kết quả  →  33' },
     { code: 'n = int(input())\nwhile n > 0:\n    print(n % 10)\n    n = n // 10', out: 'Nhập 368  →  8 6 3' },
     { code: 'ten = input()\nprint("Chào bạn", ten)\nprint("Cùng học Python nhé!")', out: 'Nhập An  →  Chào bạn An' },
@@ -46,7 +46,7 @@
 
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   var KW = { 'for': 1, 'in': 1, 'if': 1, 'else': 1, 'elif': 1, 'while': 1, 'and': 1, 'or': 1, 'not': 1 };
-  var FN = { 'print': 1, 'input': 1, 'int': 1, 'range': 1, 'map': 1, 'len': 1 };
+  var FN = { 'print': 1, 'input': 1, 'int': 1, 'range': 1, 'map': 1, 'len': 1, 'max': 1 };
   // Tô màu một dòng mã (chỉ dùng cho các đoạn mẫu ở trên)
   function hl(line) {
     var out = '', re = /("[^"]*"?)|(\b\d+\b)|([A-Za-z_]\w*)|(\s+)|(.)/g, m;
@@ -119,7 +119,26 @@
   }
 
   window.THT_HERO = { quotes: QUOTES, snippets: SNIPPETS, quoteMs: QUOTE_MS };
-  function init() { startTyping(); startQuotes(); }
+  // Đặt cảnh động vào đúng chỗ theo kích thước: top / box / flow (xem css .w-scene.mode-*)
+  function placeScene() {
+    var sc = document.querySelector('.w-scene'), inner = document.querySelector('.w-inner');
+    if (!sc || !inner) return;
+    var w = window.innerWidth, h = window.innerHeight, land = w > h;
+    var mode = w >= 1061 ? ((land && h >= 880) ? 'top' : 'box') : 'flow';
+    if (sc.getAttribute('data-mode') === mode) return;
+    sc.setAttribute('data-mode', mode);
+    sc.classList.remove('mode-top', 'mode-box', 'mode-flow');
+    sc.classList.add('mode-' + mode);
+    var grid = inner.querySelector('.w-grid'), box = inner.querySelector('.w-hero-box');
+    if (box) box.classList.toggle('has-scene', mode === 'box');
+    if (mode === 'top') inner.insertBefore(sc, grid);
+    else if (mode === 'box' && box) box.insertBefore(sc, box.querySelector('.w-stats'));
+    else if (grid && grid.firstElementChild) grid.insertBefore(sc, grid.firstElementChild.nextSibling);
+  }
+  var rzT = 0;
+  window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(placeScene, 120); });
+  window.addEventListener('orientationchange', function () { setTimeout(placeScene, 200); });
+  function init() { placeScene(); startTyping(); startQuotes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

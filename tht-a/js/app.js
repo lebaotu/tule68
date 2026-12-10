@@ -506,8 +506,7 @@
       '<div class="ep-left">' +
       '<div class="ep-l1">' + U.esc(String(st.orgName || '').toUpperCase()) + '</div>' +
       '<div class="ep-l2">HỘI THI TIN HỌC TRẺ</div>' +
-      '<div class="ep-l3"><u>NĂM HỌC ' + U.esc(st.schoolYear) + '</u></div>' +
-      '<div class="ep-l4">ĐỀ THI CHÍNH THỨC</div>' +
+      '<div class="ep-l3"><span class="ep-ul">NĂM HỌC ' + U.esc(st.schoolYear) + '</span></div>' +
       '</div>' +
       '<div class="ep-right">' +
       '<div class="ep-exam-title">ĐỀ THI BẢNG A - KHỐI TIỂU HỌC</div>' +

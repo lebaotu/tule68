@@ -237,16 +237,22 @@
 
   function wPara(runsXml, opts) {
     opts = opts || {};
+    // Thứ tự phần tử theo chuẩn OOXML: keepNext, pageBreakBefore, pBdr, shd, spacing, ind, jc
     let pPr = '<w:pPr>';
-    if (opts.align) pPr += '<w:jc w:val="' + opts.align + '"/>';
+    if (opts.keepNext) pPr += '<w:keepNext/>';
+    if (opts.pageBreakBefore) pPr += '<w:pageBreakBefore/>';
+    if (opts.borderBottom) pPr += '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="' + opts.borderBottom + '" w:color="000000"/></w:pBdr>';
+    if (opts.shading) pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shading + '"/>';
     const sb = opts.before != null ? opts.before : 40;
     const sa = opts.after != null ? opts.after : 80;
     const line = opts.line != null ? opts.line : 276;
     pPr += '<w:spacing w:before="' + sb + '" w:after="' + sa + '" w:line="' + line + '" w:lineRule="auto"/>';
-    if (opts.indent) pPr += '<w:ind w:left="' + opts.indent + '"/>';
-    if (opts.shading) pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shading + '"/>';
-    if (opts.keepNext) pPr += '<w:keepNext/>';
-    if (opts.pageBreakBefore) pPr += '<w:pageBreakBefore/>';
+    if (opts.indent || opts.indentLR != null) {
+      pPr += opts.indentLR != null
+        ? '<w:ind w:left="' + opts.indentLR + '" w:right="' + opts.indentLR + '"/>'
+        : '<w:ind w:left="' + opts.indent + '"/>';
+    }
+    if (opts.align) pPr += '<w:jc w:val="' + opts.align + '"/>';
     pPr += '</w:pPr>';
     return '<w:p>' + pPr + runsXml + '</w:p>';
   }
@@ -286,7 +292,7 @@
 
   // Mã QR tác giả cho Word: ảnh nổi neo vào đoạn "HẾT" (luôn ở trang cuối), đặt ở góc phải chân trang,
   // nằm trong vùng lề dưới (không đè chữ, không đẩy sang trang mới), không kèm chữ.
-  const DOCX_QR_CM = 2.0;
+  const DOCX_QR_CM = 1.9;
   function qrAnchorRun() {
     if (!global.THT_QR_DATA_URL) return '';
     const EMU = 360000; // 1 cm
@@ -294,7 +300,7 @@
     const pageW = Math.round(21.0 * EMU), pageH = Math.round(29.7 * EMU);
     const rightMargin = Math.round(1020 / 567 * EMU);
     const x = pageW - rightMargin - size;
-    const y = pageH - Math.round(0.4 * EMU) - size;
+    const y = pageH - Math.round(1.05 * EMU) - size; // nằm trên dòng "Trang X/Y"
     return '<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="1" layoutInCell="1" allowOverlap="1">' +
       '<wp:simplePos x="0" y="0"/>' +
       '<wp:positionH relativeFrom="page"><wp:posOffset>' + x + '</wp:posOffset></wp:positionH>' +
@@ -338,13 +344,13 @@
     };
     const footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/>' +
-      (wopts.qrFooter ? '<w:ind w:right="' + Math.round((DOCX_QR_CM + 0.35) * 567) + '"/>' : '') + '</w:pPr>' +
+      '</w:pPr>' +
       wRun('Trang ', { pt: 11 }) + fld('PAGE') + wRun('/', { pt: 11 }) + fld('NUMPAGES') + '</w:p></w:ftr>';
     const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
       '<w:body>' + bodyXml +
       '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/>' +
-      (wopts.qrFooter ? '<w:pgMar w:top="1020" w:right="1020" w:bottom="1475" w:left="1248" w:header="567" w:footer="400" w:gutter="0"/>' : '<w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/>') +
+      (wopts.qrFooter ? '<w:pgMar w:top="1020" w:right="1020" w:bottom="1700" w:left="1248" w:header="567" w:footer="300" w:gutter="0"/>' : '<w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/>') +
       '</w:sectPr>' +
       '</w:body></w:document>';
     const zipBlob = THTUtils.buildZip([
@@ -365,8 +371,8 @@
     const orgCellXml =
       wPara(wRun(orgLine1, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 15 }) +
       wPara(wRun('HỘI THI TIN HỌC TRẺ', { bold: true, pt: 12 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun(yearLine, { bold: true, underline: true, pt: 12 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 12 }), { align: 'center', before: 280, after: 0 });
+      // đường kẻ dưới "NĂM HỌC ..." là viền dưới đoạn văn, cách chữ 4 pt, thu hẹp hai bên cho vừa bề rộng chữ
+      wPara(wRun(yearLine, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 0, indentLR: 780, borderBottom: 4 });
 
     // Header table (borderless 2 columns)
     parts.push(wTable([
@@ -376,10 +382,10 @@
           orgCellXml,
           wPara('', { before: 0, after: 0 }),
           wPara(wRun('ĐỀ THI BẢNG A - KHỐI TIỂU HỌC', { bold: true, pt: 12.5 }), { align: 'center', before: 20, after: 40 }) +
-          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11 }), { align: 'center', before: 0, after: 0 })
+          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 10.5 }), { align: 'center', before: 0, after: 0 })
         ]
       }
-    ], [4500, 400, 4738], true));
+    ], [4200, 200, 5238], true));
 
     parts.push(wPara(wRun('TỔNG QUAN ĐỀ THI', { bold: true, pt: 13 }), { align: 'center', before: 140, after: 80 }));
 

@@ -369,3 +369,11 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 6. **Mã QR tác giả:** nhỏ (2 cm, mức sửa lỗi H, có logo trường) ở góc dưới bên phải **trang cuối**, không kèm chữ, không sinh thêm trang; quét ra 4 dòng: Tác giả, Chức vụ, Đơn vị, Website `https://thhuynhngochue.edu.vn`. Áp dụng cho bản in, Tải PDF và Word.
 7. **Màn chào:** cảnh động học sinh gõ máy và máy chiếu chạy mã Python (màn hình ngang rộng), thẻ thành ngữ, ca dao, châm ngôn về tôn sư trọng đạo tự đổi sau 20 giây.
 8. **Ngân hàng đề:** đa dạng câu kết của 170 câu chuyện (bỏ các câu khuôn mẫu), giữ nguyên yêu cầu, dữ liệu và bộ test; kiểm tra lại toàn bộ 1.500 bài: 0 lỗi.
+
+## Cập nhật 10/12/2026 (vòng 2, sau khi thầy Tú thử trên iPad)
+
+1. **Học sinh gõ máy:** vẽ lại cánh tay ngắn, đúng tỉ lệ; bàn tay đặt sát bàn phím, chuyển động gõ nhẹ.
+2. **Cảnh động trên điện thoại, máy tính bảng dọc và iPad ngang vừa:** bản thu gọn (học sinh và màn chiếu gõ Python) nằm dưới phần chữ giới thiệu; màn hình ngang rộng vẫn dùng bản lớn ở dải trên. Hỗ trợ giao diện tối và giảm chuyển động.
+3. **Logo:** bản cắt sạch từ mép ngoài vòng xanh trở vào, nền ngoài trong suốt, bỏ viền trắng (`tht-a/assets/logo-truong.png`, bản gốc dùng lại: `/workspace/brand-qr/assets/school-logo-tron-sach.png`); cũng dùng ở giữa mã QR.
+4. **Đầu đề in A4, Tải PDF và Word:** gạch dưới "NĂM HỌC" cách chữ rõ ràng; dòng "Thời gian làm bài ... (không kể thời gian giao đề)" nằm trọn một dòng; bỏ dòng "ĐỀ THI CHÍNH THỨC".
+5. **Mã QR trang cuối:** nằm ở góc phải dưới, cao hơn dòng "Trang X/Y" (QR trên, số trang dưới) ở bản in, Tải PDF và Word.
