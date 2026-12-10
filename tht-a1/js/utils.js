@@ -282,20 +282,38 @@
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
       '</Types>';
     const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
       '</Relationships>';
+    const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' +
+      '</Relationships>';
+    const fld = function (instr) {
+      const rp = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/></w:rPr>';
+      return '<w:r>' + rp + '<w:fldChar w:fldCharType="begin"/></w:r>' +
+        '<w:r>' + rp + '<w:instrText xml:space="preserve"> ' + instr + ' </w:instrText></w:r>' +
+        '<w:r>' + rp + '<w:fldChar w:fldCharType="separate"/></w:r>' +
+        '<w:r>' + rp + '<w:t>1</w:t></w:r>' +
+        '<w:r>' + rp + '<w:fldChar w:fldCharType="end"/></w:r>';
+    };
+    const footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
+      wRun('Trang ', { pt: 11 }) + fld('PAGE') + wRun('/', { pt: 11 }) + fld('NUMPAGES') + '</w:p></w:ftr>';
     const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       '<w:body>' + bodyXml +
-      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248"/></w:sectPr>' +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/></w:sectPr>' +
       '</w:body></w:document>';
     const zipBlob = THTUtils.buildZip([
       { name: '[Content_Types].xml', data: contentTypes },
       { name: '_rels/.rels', data: rels },
-      { name: 'word/document.xml', data: docXml }
+      { name: 'word/document.xml', data: docXml },
+      { name: 'word/_rels/document.xml.rels', data: docRels },
+      { name: 'word/footer1.xml', data: footerXml }
     ]);
     return new Blob([zipBlob], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   }

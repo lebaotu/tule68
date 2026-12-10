@@ -1461,7 +1461,7 @@ html[data-theme="dark"] .pin-msg {
   .exam-paper {
     box-shadow: none !important;
     max-width: none !important;
-    padding: 0 !important;
+    padding: 8mm 0 0 0 !important;
     margin: 0 !important;
     font-size: 12.5pt !important;
   }
@@ -1474,5 +1474,19 @@ html[data-theme="dark"] .pin-msg {
   .ep-table { page-break-inside: avoid !important; break-inside: avoid !important; }
   .tab-pane { display: none !important; }
   .tab-pane.print-target { display: block !important; }
-  @page { size: A4 portrait; margin: 16mm 16mm 18mm 18mm; }
+}
+@page {
+  size: A4 portrait;
+  /* Lề trên/dưới nhỏ (<= 8mm trên) để Chrome không in đầu trang/chân trang mặc định */
+  margin: 8mm 16mm 14mm 18mm;
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right {
+    content: "Trang " counter(page) "/" counter(pages);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    color: #000;
+    vertical-align: top;
+    padding-top: 2mm;
+  }
 }

@@ -106,3 +106,13 @@ class Chrome:
 
     def close(self):
         self.proc.terminate()
+
+
+def capture_docx(c, act="dl-exam-docx", path="/tmp/exam.docx"):
+    """Bắt blob .docx khi bấm nút tải Word."""
+    c.ev("""window.__blob=null;var o=URL.createObjectURL;URL.createObjectURL=function(b){window.__blob=b;return o.call(URL,b)};""")
+    c.ev("document.querySelector('[data-act=%s]').click()" % act)
+    import time; time.sleep(1.5)
+    b64 = c.ev("""new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result.split(',')[1])};f.readAsDataURL(window.__blob)})""")
+    import base64
+    open(path, "wb").write(base64.b64decode(b64))
