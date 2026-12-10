@@ -419,7 +419,7 @@ var isNode = (typeof process !== 'undefined' && process.versions && process.vers
 var fsMod = isNode ? require('fs') : null;
 var vmMod = isNode ? require('vm') : null;
 var cryptoMod = isNode ? require('crypto') : null;
-var window = globalThis;
+globalThis.window = globalThis;
 
 function loadFile(p) {{
   if (isNode) {{
