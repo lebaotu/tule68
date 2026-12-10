@@ -41,17 +41,6 @@
     return '<span class="ep-school-name">' + THTUtils.esc(lines[0]) + '</span>';
   };
 
-  THTUtils.AUTHOR_LINES = ['Tác giả: Lê Bảo Tú', 'Chức vụ: Giáo viên Tin học', 'Đơn vị: Trường TH Huỳnh Ngọc Huệ'];
-
-  // Khối tác giả cuối đề: QR 2,2cm (base64 nhúng sẵn) + 3 dòng chữ nhỏ
-  THTUtils.authorBlockHtml = function () {
-    const src = global.THT_QR_DATA_URL || '';
-    return '<div class="ep-credit">' +
-      (src ? '<img class="ep-qr" alt="QR tác giả" src="' + src + '">' : '') +
-      '<div class="ep-credit-text">' + THTUtils.AUTHOR_LINES.map(function (l) { return '<div>' + THTUtils.esc(l) + '</div>'; }).join('') + '</div>' +
-      '</div>';
-  };
-
   THTUtils.cleanSubtest = function (s) {
     return String(s || '').replace(/^subtest\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '').trim();
   };
@@ -295,32 +284,32 @@
     return u;
   }
 
-  // Khối tác giả cuối đề Word: bảng 2 ô không viền, căn giữa: QR 2,2cm | 3 dòng chữ nhỏ
-  function authorBlockDocx() {
-    const emu = 792000; // 2,2 cm
-    const img = global.THT_QR_DATA_URL
-      ? '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + emu + '" cy="' + emu + '"/>' +
-        '<wp:docPr id="101" name="QR tác giả" descr="QR tác giả"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
-        '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="qr.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
-        '<pic:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
-        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + emu + '" cy="' + emu + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
-        '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'
-      : '';
-    const textXml = THTUtils.AUTHOR_LINES.map(function (l) {
-      return wPara(wRun(l, { pt: 9.5 }), { before: 0, after: 20, line: 240 });
-    }).join('');
-    const none = ['top', 'left', 'bottom', 'right'].map(function (k) { return '<w:' + k + ' w:val="none" w:sz="0" w:space="0" w:color="auto"/>'; }).join('');
-    const cell = function (w, inner, vAlign) {
-      return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/><w:vAlign w:val="' + vAlign + '"/></w:tcPr>' + inner + '</w:tc>';
-    };
-    return '<w:tbl><w:tblPr><w:tblW w:w="5200" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>' + none + '</w:tblBorders>' +
-      '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="1300"/><w:gridCol w:w="3900"/></w:tblGrid>' +
-      '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
-      cell(1300, '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr>' + img + '</w:p>', 'center') +
-      cell(3900, textXml, 'center') + '</w:tr></w:tbl>';
+  // Mã QR tác giả cho Word: ảnh nổi neo vào đoạn "HẾT" (luôn ở trang cuối), đặt ở góc phải chân trang,
+  // nằm trong vùng lề dưới (không đè chữ, không đẩy sang trang mới), không kèm chữ.
+  const DOCX_QR_CM = 2.0;
+  function qrAnchorRun() {
+    if (!global.THT_QR_DATA_URL) return '';
+    const EMU = 360000; // 1 cm
+    const size = Math.round(DOCX_QR_CM * EMU);
+    const pageW = Math.round(21.0 * EMU), pageH = Math.round(29.7 * EMU);
+    const rightMargin = Math.round(1020 / 567 * EMU);
+    const x = pageW - rightMargin - size;
+    const y = pageH - Math.round(0.4 * EMU) - size;
+    return '<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="1" layoutInCell="1" allowOverlap="1">' +
+      '<wp:simplePos x="0" y="0"/>' +
+      '<wp:positionH relativeFrom="page"><wp:posOffset>' + x + '</wp:posOffset></wp:positionH>' +
+      '<wp:positionV relativeFrom="page"><wp:posOffset>' + y + '</wp:posOffset></wp:positionV>' +
+      '<wp:extent cx="' + size + '" cy="' + size + '"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/>' +
+      '<wp:docPr id="101" name="QR tác giả" descr="QR tác giả"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="qr.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="rId2"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + size + '" cy="' + size + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+      '</pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>';
   }
 
-  function wrapDocx(bodyXml) {
+  function wrapDocx(bodyXml, wopts) {
+    wopts = wopts || {};
     const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
@@ -348,12 +337,15 @@
         '<w:r>' + rp + '<w:fldChar w:fldCharType="end"/></w:r>';
     };
     const footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/>' +
+      (wopts.qrFooter ? '<w:ind w:right="' + Math.round((DOCX_QR_CM + 0.35) * 567) + '"/>' : '') + '</w:pPr>' +
       wRun('Trang ', { pt: 11 }) + fld('PAGE') + wRun('/', { pt: 11 }) + fld('NUMPAGES') + '</w:p></w:ftr>';
     const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
       '<w:body>' + bodyXml +
-      '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/></w:sectPr>' +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/>' +
+      (wopts.qrFooter ? '<w:pgMar w:top="1020" w:right="1020" w:bottom="1475" w:left="1248" w:header="567" w:footer="400" w:gutter="0"/>' : '<w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/>') +
+      '</w:sectPr>' +
       '</w:body></w:document>';
     const zipBlob = THTUtils.buildZip([
       { name: '[Content_Types].xml', data: contentTypes },
@@ -371,10 +363,10 @@
     const yearLine = 'NĂM HỌC ' + (settings.schoolYear || '2026-2027');
 
     const orgCellXml =
-      wPara(wRun(orgLine1, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun('HỘI THI TIN HỌC TRẺ', { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun(yearLine, { bold: true, underline: true, pt: 12.5 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 12.5 }), { align: 'center', before: 280, after: 0 });
+      wPara(wRun(orgLine1, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('HỘI THI TIN HỌC TRẺ', { bold: true, pt: 12 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun(yearLine, { bold: true, underline: true, pt: 12 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('ĐỀ THI CHÍNH THỨC', { bold: true, pt: 12 }), { align: 'center', before: 280, after: 0 });
 
     // Header table (borderless 2 columns)
     parts.push(wTable([
@@ -382,11 +374,12 @@
         header: false,
         cells: [
           orgCellXml,
-          wPara(wRun('ĐỀ THI BẢNG A - KHỐI TIỂU HỌC', { bold: true, pt: 13 }), { align: 'center', before: 20, after: 40 }) +
-          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 0 })
+          wPara('', { before: 0, after: 0 }),
+          wPara(wRun('ĐỀ THI BẢNG A - KHỐI TIỂU HỌC', { bold: true, pt: 12.5 }), { align: 'center', before: 20, after: 40 }) +
+          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11 }), { align: 'center', before: 0, after: 0 })
         ]
       }
-    ], [4300, 5338], true));
+    ], [4500, 400, 4738], true));
 
     parts.push(wPara(wRun('TỔNG QUAN ĐỀ THI', { bold: true, pt: 13 }), { align: 'center', before: 140, after: 80 }));
 
@@ -453,11 +446,9 @@
       parts.push(wTable(exRows, [2050, 1950, 5638], false));
     });
 
-    parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 240, after: 140 }));
-    parts.push(authorBlockDocx());
-    parts.push(wPara('', { before: 0, after: 0 }));
+    parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }) + qrAnchorRun(), { align: 'center', before: 240, after: 0 }));
 
-    return wrapDocx(parts.join(''));
+    return wrapDocx(parts.join(''), { qrFooter: true });
   };
 
   THTUtils.buildAnswerDocx = function (exam, settings) {

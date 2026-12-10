@@ -956,15 +956,16 @@ html[data-theme="dark"] .w-title .gt {
 .exam-paper h1, .exam-paper h2, .exam-paper h3, .exam-paper h4 {
   font-family: var(--font-exam);
 }
-.ep-left { text-align: center; font-weight: 700; font-size: 12.5pt; line-height: 1.3; }
+.ep-left { text-align: center; font-weight: 700; font-size: 12pt; line-height: 1.32; min-width: 0; }
 .ep-left .ep-l1 { white-space: nowrap; text-transform: uppercase; }
 .ep-left .ep-l4 { margin-top: 1.3em; }
-.ep-right { text-align: center; padding-top: 2px; }
+.ep-right { text-align: center; padding-top: 2px; min-width: 0; }
 .ep-right .ep-exam-title { margin-bottom: 4px; }
 .ep-header {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 10mm;
+  row-gap: 6px;
   text-align: center;
   margin-bottom: 14px;
   padding-bottom: 6px;
@@ -974,8 +975,8 @@ html[data-theme="dark"] .w-title .gt {
 .ep-school-top { display: block; font-size: 11.5pt; letter-spacing: 0.03em; }
 .ep-school-name { display: block; font-size: 12.5pt; white-space: nowrap; }
 .ep-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.ep-exam-title { font-weight: 700; text-transform: uppercase; font-size: 13pt; }
-.ep-time { font-style: italic; font-size: 11.5pt; }
+.ep-exam-title { font-weight: 700; text-transform: uppercase; font-size: 12.5pt; line-height: 1.32; white-space: normal; overflow-wrap: break-word; }
+.ep-time { font-style: italic; font-size: 11pt; line-height: 1.35; white-space: normal; }
 .ep-official { font-weight: 700; font-size: 11.5pt; margin-top: 4px; }
 
 .ep-table {
@@ -1014,17 +1015,6 @@ html[data-theme="dark"] .w-title .gt {
   margin-top: 22px;
   letter-spacing: 0.04em;
 }
-.ep-credit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3mm;
-  margin: 8px auto 0;
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-.ep-qr { width: 2.2cm; height: 2.2cm; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.ep-credit-text { font-size: 9.5pt; line-height: 1.45; text-align: left; }
 .ep-sign {
   margin-top: 16px;
   font-size: 12pt;
@@ -1463,48 +1453,87 @@ html[data-theme="dark"] .pin-msg {
 }
 
 /* ===== PRINT / PDF ===== */
+/* Chế độ in luồng (dự phòng, dùng trên iPad/iPhone Safari): khi chưa dàn trang A4 (html không có .pp-ready) */
 @media print {
   body { background: #ffffff !important; color: #000000 !important; }
   .welcome, .topbar, .nav-wrap, .toolbar, .app-foot, .toast-wrap, .modal-backdrop, .no-print {
     display: none !important;
   }
-  .app-shell { display: block !important; }
-  .main-wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
-  .paper-stage {
-    background: #ffffff !important;
-    border: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
+  html:not(.pp-ready) .app-shell { display: block !important; }
+  html:not(.pp-ready) .main-wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  html:not(.pp-ready) .paper-stage { background: #ffffff !important; border: 0 !important; padding: 0 !important; overflow: visible !important; }
+  html:not(.pp-ready) .tab-pane .exam-paper {
+    box-shadow: none !important; max-width: none !important; padding: 0 !important; margin: 0 !important;
+    font-size: 12.5pt !important; background: #fff !important; color: #000 !important;
   }
-  .exam-paper {
-    box-shadow: none !important;
-    max-width: none !important;
-    padding: 8mm 0 0 0 !important;
-    margin: 0 !important;
-    font-size: 12.5pt !important;
-  }
-  .ep-header { grid-template-columns: 44% 56% !important; margin-bottom: 10px !important; padding-bottom: 8px !important; }
-  .ep-school-name { white-space: nowrap !important; }
-  .ep-table-wrap { overflow: visible !important; }
-  .ep-overview { margin: 8px 0 10px !important; }
-  .ep-prob { margin-top: 12px !important; page-break-inside: auto !important; break-inside: auto !important; }
-  .ep-prob-h { page-break-after: avoid !important; break-after: avoid !important; }
-  .ep-table { page-break-inside: avoid !important; break-inside: avoid !important; }
-  .tab-pane { display: none !important; }
-  .tab-pane.print-target { display: block !important; }
+  html:not(.pp-ready) .tab-pane .ep-table-wrap { overflow: visible !important; }
+  html:not(.pp-ready) .tab-pane .ep-prob { margin-top: 12px !important; page-break-inside: auto !important; break-inside: auto !important; }
+  html:not(.pp-ready) .tab-pane .ep-prob-h { page-break-after: avoid !important; break-after: avoid !important; }
+  html:not(.pp-ready) .tab-pane .ep-prob p:has(+ .ep-table-wrap) { page-break-after: avoid !important; break-after: avoid !important; }
+  html:not(.pp-ready) .tab-pane .ep-table { page-break-inside: avoid !important; break-inside: avoid !important; }
+  html:not(.pp-ready) .tab-pane .ep-qr-screen.no-print { display: flex !important; justify-content: flex-end; }
+  html:not(.pp-ready) .tab-pane .ep-qr-screen img { width: 20mm !important; height: 20mm !important; }
+  html:not(.pp-ready) .tab-pane { display: none !important; }
+  html:not(.pp-ready) .tab-pane.print-target { display: block !important; }
 }
-@page {
-  size: A4 portrait;
-  /* Lề trên/dưới nhỏ (<= 8mm trên) để Chrome không in đầu trang/chân trang mặc định */
-  margin: 8mm 16mm 14mm 18mm;
-  @bottom-left { content: none; }
-  @bottom-center { content: none; }
-  @bottom-right {
-    content: "Trang " counter(page) "/" counter(pages);
-    font-family: "Times New Roman", Times, serif;
-    font-size: 11pt;
-    color: #000;
-    vertical-align: top;
-    padding-top: 2mm;
-  }
+
+/* ===== IN THEO TRANG A4 TỰ DÀN (js/print.js) ===== */
+/* Lề trang = 0 để trình duyệt không còn chỗ in URL, ngày giờ, tiêu đề; lề thật nằm trong từng trang. */
+@page { size: A4 portrait; margin: 0; }
+.pp-root { position: absolute; left: -10000px; top: 0; width: 210mm; visibility: hidden; pointer-events: none; }
+.pp-page {
+  position: relative; box-sizing: border-box; width: 210mm; height: 296mm; overflow: hidden;
+  padding: 12mm 16mm 0 18mm; background: #ffffff; color: #000000;
+}
+.pp-body { box-sizing: border-box; height: 260mm; overflow: hidden; }
+.pp-body.exam-paper {
+  max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: #ffffff !important; color: #000000 !important; font-size: 12.5pt !important; line-height: 1.45 !important;
+}
+.pp-body .ep-header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 10mm !important; margin-bottom: 8px !important; padding-bottom: 4px !important; }
+.pp-body .ep-left { font-size: 12pt !important; }
+.pp-body .ep-left .ep-l1 { white-space: nowrap !important; }
+.pp-body .ep-exam-title { font-size: 12.5pt !important; }
+.pp-body .ep-time { font-size: 11pt !important; }
+.pp-body .ep-overview { table-layout: auto !important; font-size: 12pt !important; }
+.pp-body .ep-overview th, .pp-body .ep-overview td { padding: 5px 8px !important; word-break: normal !important; overflow-wrap: break-word !important; }
+.pp-body .ep-overview code { font-size: 11pt !important; word-break: normal !important; }
+.pp-body .ep-table { font-size: 12pt !important; }
+.pp-body .ep-table th, .pp-body .ep-table td { padding: 5px 8px !important; }
+.pp-body .pp-frag { margin-top: 0; }
+.pp-body .pp-frag.pp-first { margin-top: 12px; }
+.pp-body .ep-table-wrap { overflow: visible; }
+.pp-body .ep-table { margin: 6px 0 10px; width: calc(100% - 1px); }
+.pp-body .ep-table th { background: #f3f4f6; }
+.pp-body .ep-overview { margin: 8px 0 10px; width: calc(100% - 1px); }
+.pp-foot { position: absolute; left: 18mm; right: 16mm; bottom: 0; height: 24mm; font-family: "Times New Roman", Times, serif; color: #000; }
+.pp-num { position: absolute; right: 0; bottom: 8mm; font-size: 11pt; line-height: 1; }
+.pp-has-qr .pp-num { right: 23mm; }
+.pp-qr {
+  position: absolute; right: 0; bottom: 3mm; width: 20mm; height: 20mm; display: block;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* Đáp án in */
+.pp-body.pp-answer { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.42; color: #000; }
+.pp-ans-title { text-align: center; font-weight: 700; margin-bottom: 10px; }
+.pp-ans-org { font-size: 12.5pt; }
+.pp-ans-h { font-size: 13.5pt; margin-top: 4px; }
+.pp-ans-prob { font-size: 13pt; font-weight: 700; margin: 12px 0 6px; }
+.pp-answer .prob-fname { font-family: var(--font-mono); font-size: 10.5pt; font-weight: 600; }
+.pp-answer .sub-note { color: #000; font-size: 11.5pt; margin: 0 0 8px; }
+.pp-answer .steps-box { background: #fff; border: 1px solid #c9d3e6; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; color: #000; }
+.pp-answer .steps-box ol { margin: 4px 0 0 20px; padding: 0; }
+.pp-answer .code-box { border: 1px solid #c9d3e6; border-radius: 6px; margin: 6px 0 10px; background: #fff; overflow: hidden; }
+.pp-answer .code-box-head { display: flex; justify-content: space-between; padding: 4px 10px; background: #eef2f9; color: #16244a; font-size: 10pt; font-family: var(--font-ui); }
+.pp-answer .code-pre { margin: 0; padding: 8px 10px; background: #fff; color: #000; font-size: 10pt; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+/* Ảnh QR xem trước trên màn hình (khi in nằm ở chân trang cuối) */
+.ep-qr-screen { display: flex; justify-content: flex-end; margin-top: 10px; }
+.ep-qr-screen img { width: 20mm; height: 20mm; }
+@media print {
+  html.pp-ready, html.pp-ready body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
+  html.pp-ready body > *:not(#ppRoot) { display: none !important; }
+  html.pp-ready #ppRoot { position: static !important; left: auto !important; visibility: visible !important; width: 210mm !important; }
+  .pp-page { break-after: page; page-break-after: always; }
+  .pp-page:last-child { break-after: auto; page-break-after: auto; }
+  .ep-qr-screen { display: none !important; }
 }

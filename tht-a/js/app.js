@@ -30,6 +30,7 @@
   const PIN_LOCK_MS = 60000;
 
   let pinMemUnlocked = false;
+  let lastPrintPane = null;
   let pinMemFails = 0;
   let pinMemLockUntil = 0;
   let pendingPinAction = null;
@@ -551,7 +552,7 @@
     });
 
     html += '<div class="ep-end">----- HẾT -----</div>' +
-      U.authorBlockHtml() +
+      (global.THT_QR_DATA_URL ? '<div class="ep-qr-screen no-print" title="Khi in, mã QR nằm ở góc phải chân trang cuối"><img alt="QR tác giả" src="' + global.THT_QR_DATA_URL + '"></div>' : '') +
       '</div>';
     wrap.innerHTML = html;
   }
@@ -1171,12 +1172,29 @@
     renderAll();
   }
 
-  function printPane(paneId) {
+  // In theo trang A4 do ứng dụng tự dàn (js/print.js): không còn URL/ngày giờ của trình duyệt, tự đánh "Trang X/Y"
+  function buildPrintFor(paneId) {
     document.querySelectorAll('.tab-pane').forEach(function (p) {
       p.classList.toggle('print-target', p.id === paneId);
     });
-    window.print();
+    if (!global.THTPrint) return 0;
+    if (paneId === 'pane-answer') return global.THTPrint.build('answer', { settings: state.settings, exam: state.currentExam });
+    if (paneId === 'pane-view') return global.THTPrint.build('exam');
+    global.THTPrint.clear();
+    return 0;
   }
+
+  function printPane(paneId) {
+    const go = function () {
+      buildPrintFor(paneId);
+      lastPrintPane = paneId;
+      window.print();
+      setTimeout(function () { lastPrintPane = null; }, 1500);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go);
+    else go();
+  }
+
 
   /* ===== INIT & EVENTS ===== */
   function initBankCatFilter() {
@@ -1342,6 +1360,26 @@
           }).catch(function (err) {
             toast('Lỗi tạo tệp ZIP bộ test: ' + (err.message || String(err)), true);
           });
+        } else if (a === 'pdf-exam' || a === 'pdf-ans') {
+          if (!state.currentExam) { toast('Chưa có đề để tải PDF.', true); return; }
+          const isAns = a === 'pdf-ans';
+          const btnEl = act;
+          if (btnEl) btnEl.disabled = true;
+          toast('Đang tạo tệp PDF...');
+          Promise.resolve(isAns && typeof global.THT_ENSURE_PROBLEMS_DETAIL === 'function'
+            ? global.THT_ENSURE_PROBLEMS_DETAIL(state.currentExam.items.map(function (it) { return it.problem; }))
+            : null
+          ).then(function () {
+            if (isAns) renderAnswerKey();
+            return global.THTPrint.makePdf(isAns ? 'answer' : 'exam', { settings: state.settings, exam: state.currentExam }, function (i, n) {
+              toast('Đang tạo PDF: trang ' + i + '/' + n + '...');
+            });
+          }).then(function (blob) {
+            U.downloadBlob(blob, (isAns ? 'DapAn_HDC_THT_BangA_' : 'De_THT_BangA_') + U.slugAscii(state.currentExam.levelLabel) + '.pdf');
+            toast('Đã tải tệp PDF.');
+          }).catch(function (err) {
+            toast('Không tạo được PDF: ' + (err && err.message ? err.message : err), true);
+          }).then(function () { if (btnEl) btnEl.disabled = false; });
         } else if (a === 'print-exam') {
           printPane('pane-view');
         } else if (a === 'print-ans') {
@@ -1655,13 +1693,16 @@
       });
     }
 
-    // System theme change listener
-    if (window.matchMedia) {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-        const pref = document.documentElement.getAttribute('data-theme-pref') || 'auto';
-        if (pref === 'auto') applyTheme('auto');
-      });
-    }
+    // Chế độ Tự động: theo dõi giao diện hệ thống (sáng/tối) liên tục
+    watchSystemTheme();
+
+    // In từ menu trình duyệt (Safari: Chia sẻ > In, Ctrl/Cmd+P): dàn trang ngay trước khi in
+    window.addEventListener('beforeprint', function () {
+      if (lastPrintPane) { lastPrintPane = null; return; }
+      const active = document.querySelector('.tab-pane.on');
+      const id = active && active.id === 'pane-answer' ? 'pane-answer' : (state.currentExam ? 'pane-view' : null);
+      if (id) buildPrintFor(id);
+    });
 
     // Pyodide status listener
     G.onStatus(function (st, msg) {

@@ -8,14 +8,16 @@ Chạy: python3 scripts/make_qr.py
 import base64, io, os
 import qrcode
 from qrcode.constants import ERROR_CORRECT_H
-from PIL import Image, ImageDraw, ImageChops
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEXT = "Tác giả: Lê Bảo Tú\nChức vụ: Giáo viên Tin học\nĐơn vị: Trường TH Huỳnh Ngọc Huệ"
+TEXT = "Tác giả: Lê Bảo Tú\nChức vụ: Giáo viên Tin học\nĐơn vị: Trường TH Huỳnh Ngọc Huệ\nWebsite: https://thhuynhngochue.edu.vn"
+# Logo tròn chuẩn của trường (đã cắt sạch từ viền vào tâm, nền ngoài trong suốt)
+LOGO = os.path.join(ROOT, "scripts", "assets", "school-logo-tron.png")
 C1, C2 = (0x1d, 0x4a, 0xa8), (0x2f, 0x6a, 0xd9)
 SIZE = 720          # px ảnh cuối
 SS = 3              # siêu lấy mẫu
-QUIET = 3           # vùng yên tĩnh (mô-đun) bên trong khung
+QUIET = 3           # vùng yên tĩnh (mô-đun) bên trong khung (ngoài khung là nền giấy trắng)
 
 
 def build_matrix():
@@ -38,18 +40,8 @@ def gradient(w, h):
 
 
 def logo_circle(px):
-    """Logo cắt tròn sạch: bỏ viền ngoài (vùng trắng/trong suốt lẹm) bằng mặt nạ tròn nhỏ hơn."""
-    im = Image.open(os.path.join(ROOT, "logo-truong-huynh-ngoc-hue-tron-sach.png")).convert("RGBA")
-    w, h = im.size
-    inset = int(w * 0.025)
-    im = im.crop((inset, inset, w - inset, h - inset))
-    w, h = im.size
-    big = 4
-    mask = Image.new("L", (w * big, h * big), 0)
-    ImageDraw.Draw(mask).ellipse((int(w * big * 0.012),) * 2 + (int(w * big * 0.988),) * 2, fill=255)
-    mask = mask.resize((w, h), Image.LANCZOS)
-    alpha = ImageChops.multiply(im.getchannel("A"), mask)
-    im.putalpha(alpha)
+    """Logo tròn chuẩn (không viền trắng ngoài), thu nhỏ khử răng cưa."""
+    im = Image.open(LOGO).convert("RGBA")
     return im.resize((px, px), Image.LANCZOS)
 
 
