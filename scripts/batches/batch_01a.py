@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 1a: 25 bài gốc đầu tiên của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 1a: 25 bài gốc đầu tiên của ngân hàng Tin học trẻ Bảng A (Python)
 Thuộc 6 dạng: so-hoc, chu-so, day-so, chu-ky, xau-ky-tu, thoi-gian.
 """
 
@@ -1279,7 +1279,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Buổi chiều tại công viên 29/3, nhóm học sinh Trường Tiểu học Huỳnh Ngọc "
+            "Buổi chiều tại công viên 29/3, nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ "
             "Huệ vẽ một vòng tròn gồm M ô đánh số liên tiếp từ 1 đến M theo chiều kim "
             "đồng hồ, ngay sau ô M quay lại ô 1. Bạn Tùng đứng xuất phát tại ô số 1. "
             "Mỗi lần nhảy, nếu Tùng đang đứng ở ô mang số x thì bạn sẽ nhảy tiến thêm "
@@ -1568,10 +1568,10 @@ PROBLEMS = [
                 ),
             },
             {
-                "input": "THT_A1_5A",
+                "input": "THT_A_25A",
                 "explanation": (
-                    "Xâu THT_A1_5A gồm 5 chữ cái in hoa là T, H, T, A, A, không có "
-                    "chữ cái in thường nào và có 2 chữ số là 1, 5. Hai dấu gạch dưới "
+                    "Xâu THT_A_25A gồm 5 chữ cái in hoa là T, H, T, A, A, không có "
+                    "chữ cái in thường nào và có 2 chữ số là 2, 5. Hai dấu gạch dưới "
                     "không được đếm nên ba số cần in là 5, 0 và 2."
                 ),
             },
@@ -1600,7 +1600,7 @@ PROBLEMS = [
         ),
         "tests": [
             ("DaNang2026!", 1),
-            ("THT_A1_5A", 1),
+            ("THT_A_25A", 1),
             ("abcxyz", 1),
             ("!!!@@@", 1),
             ("HuynhNgocHue_ThanhKhe_DaNang_2026", 2),
@@ -1900,7 +1900,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tuần lễ đọc sách và kể chuyện thiếu nhi tại Trường Tiểu học Huỳnh Ngọc "
+            "Tuần lễ đọc sách và kể chuyện thiếu nhi tại Trường Tiểu học Huỳnh Ngọc Huệ "
             "Huệ khai mạc vào ngày thứ S trong tuần. Trong chương trình máy tính của "
             "ban tổ chức, các ngày trong tuần được quy ước bằng số: từ 2 đến 7 tương "
             "ứng là Thứ Hai đến Thứ Bảy, riêng số 8 biểu thị ngày Chủ Nhật. Biết rằng "

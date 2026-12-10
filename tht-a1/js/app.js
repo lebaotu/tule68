@@ -1,4 +1,4 @@
-/* ===== Ứng dụng Soạn đề Tin Học Trẻ Bảng A1 (Python Tiểu học) ===== */
+/* ===== Ứng dụng Soạn đề Tin Học Trẻ Bảng A (Python Tiểu học) ===== */
 (function (global) {
   'use strict';
 
@@ -486,7 +486,7 @@
       '<div>' +
       '<div class="ep-org">HỘI THI TIN HỌC TRẺ ' + U.esc(ex.levelLabel.toUpperCase()) + '</div>' +
       '<div class="ep-org">NĂM HỌC ' + U.esc(st.schoolYear) + '</div>' +
-      '<div class="ep-exam-title">ĐỀ THI BẢNG A1 – KHỐI TIỂU HỌC (PYTHON)</div>' +
+      '<div class="ep-exam-title">ĐỀ THI BẢNG A – KHỐI TIỂU HỌC (PYTHON)</div>' +
       '<div class="ep-time">Thời gian làm bài: ' + ex.duration + ' phút (không kể thời gian giao đề)</div>' +
       '</div></div>' +
       '<h3 style="text-align:center;margin:8px 0 6px;font-size:13pt">TỔNG QUAN ĐỀ THI</h3>' +
@@ -1300,7 +1300,7 @@
         const a = act.getAttribute('data-act');
         if (a === 'dl-exam-docx' && state.currentExam) {
           const blob = U.buildExamDocx(state.currentExam, state.settings);
-          U.downloadBlob(blob, 'De_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
+          U.downloadBlob(blob, 'De_THT_BangA_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
           toast('Đã tạo và tải tệp Word đề thi (.docx).');
         } else if (a === 'dl-ans-docx' && state.currentExam) {
           Promise.resolve(
@@ -1309,7 +1309,7 @@
               : null
           ).then(function () {
             const blob = U.buildAnswerDocx(state.currentExam, state.settings);
-            U.downloadBlob(blob, 'DapAn_HDC_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
+            U.downloadBlob(blob, 'DapAn_HDC_THT_BangA_' + U.slugAscii(state.currentExam.levelLabel) + '.docx');
             toast('Đã tạo và tải tệp Word đáp án và hướng dẫn chấm (.docx).');
           }).catch(function (err) {
             toast('Lỗi xuất Word đáp án: ' + (err.message || String(err)), true);
@@ -1317,7 +1317,7 @@
         } else if (a === 'dl-tests-zip' && state.currentExam) {
           toast('Đang tổng hợp và nén bộ test (.zip)...');
           Promise.resolve(U.buildTestsZip(state.currentExam)).then(function (blob) {
-            U.downloadBlob(blob, 'BoTest_THT_A1_' + U.slugAscii(state.currentExam.levelLabel) + '.zip');
+            U.downloadBlob(blob, 'BoTest_THT_BangA_' + U.slugAscii(state.currentExam.levelLabel) + '.zip');
             toast('Đã nén và tải bộ test (.zip).');
           }).catch(function (err) {
             toast('Lỗi tạo tệp ZIP bộ test: ' + (err.message || String(err)), true);
@@ -1505,14 +1505,14 @@
             await global.THT_ENSURE_PROBLEMS_DETAIL(state.bank);
           }
           const payload = {
-            app: 'THT-A1-Python',
+            app: 'THT-BangA-Python',
             formatVersion: 2,
             exportedAt: new Date().toISOString(),
             count: state.bank.length,
             problems: state.bank
           };
           const blob = new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8' });
-          U.downloadBlob(blob, 'ngan_hang_tht_a1_' + state.bank.length + '_bai.json');
+          U.downloadBlob(blob, 'ngan_hang_tht_bang_a_' + state.bank.length + '_bai.json');
           toast('Đã xuất ngân hàng ' + state.bank.length + ' bài (.json).');
         } catch (err) {
           toast('Lỗi xuất ngân hàng JSON: ' + (err && err.message ? err.message : String(err)), true);

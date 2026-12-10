@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ngân hàng bài Tin học trẻ Bảng A1 (Tiểu học - Python)
+Ngân hàng bài Tin học trẻ Bảng A (Tiểu học - Python)
 Đợt 7 - Phần 3 (7C): 25 bài gốc (MP037..MP042, LH036..LH042, TU036..TU041, TT036..TT041).
 """
 
@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều chủ nhật, Minh Khang cùng nhóm bạn Trường Tiểu học Hoàng Văn Thụ phường Hải Châu ghé công viên 29 tháng 3 chơi trò bắn bóng bay. "
+            "Chiều chủ nhật, Minh Khang cùng nhóm bạn Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê ghé công viên 29 tháng 3 chơi trò bắn bóng bay. "
             "Cả dãy bóng nhiều màu treo thẳng hàng từ trái sang phải, trên mỗi quả đều ghi một số điểm thưởng riêng. "
             "Người chơi lần lượt bắn từng quả từ đầu hàng đến cuối hàng để tích điểm đổi quà. "
             "Luật chơi quy định quả bóng nào có điểm ghi nhỏ hơn quả liền trước sẽ bị tính khắt khe hơn. "
@@ -194,7 +194,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Đêm trước chuyến dã ngoại bán đảo Sơn Trà, Gia Huy học sinh Trường Tiểu học Phan Thanh phường Thanh Khê trằn trọc khó ngủ. "
+            "Đêm trước chuyến dã ngoại bán đảo Sơn Trà, Gia Huy học sinh Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê trằn trọc khó ngủ. "
             "Thay vì đếm cừu như mọi khi, cậu bày trò tự nhẩm lần lượt các bội liên tiếp của một số nguyên dương yêu thích. "
             "Sau mỗi bội số đọc thầm, Gia Huy ghi nhớ hết các chữ số từ 0 đến 9 vừa xuất hiện. "
             "Cậu tự hẹn khi nào gom đủ cả mười chữ số khác nhau thì sẽ đi ngủ ngay. "
@@ -363,7 +363,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong ngày hội STEM ở Trường Tiểu học Nguyễn Du phường Hải Châu, gian hàng trò chơi điện tử do học sinh khóa trên lập trình thu hút đông đảo bạn nhỏ. "
+            "Trong ngày hội STEM ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, gian hàng trò chơi điện tử do học sinh khóa trên lập trình thu hút đông đảo bạn nhỏ. "
             "Chú thỏ bông trên màn hình xuất phát tại vạch số 0 nằm trên đường thẳng dài vô tận hai phía. "
             "Mỗi lượt bấm nút, chú thỏ nhảy quãng đường dài hơn bước ngay trước đúng một đơn vị và có thể chọn tiến hoặc lùi. "
             "Cờ chiến thắng cắm tại một vạch đích rất xa phía trước. "
@@ -539,7 +539,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng tuần lễ lớp học xanh ở Trường Tiểu học Bế Văn Đàn phường Thanh Khê, lớp 5A làm một bảng ô vuông lớn bằng bìa cứng treo cuối phòng. "
+            "Hưởng ứng tuần lễ lớp học xanh ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, lớp 5A làm một bảng ô vuông lớn bằng bìa cứng treo cuối phòng. "
             "Mỗi ô trên bảng đại diện cho một chậu cây nhỏ kèm con số điểm thi đua riêng của tổ chăm sóc. "
             "Cô giáo quyết định trao phần thưởng dựa trên tổng điểm của tất cả các chậu cây nằm dọc theo đường viền ngoài cùng của bảng. "
             "Những ô nằm tại các góc khung đương nhiên chỉ được cộng đúng một lần. "
@@ -693,7 +693,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết Địa lý ở Trường Tiểu học Ngô Quyền phường Sơn Trà, lớp Khánh Linh quan sát bản đồ vùng biển miền Trung được chia thành lưới ô vuông đều đặn. "
+            "Trong tiết Địa lý ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, lớp Khánh Linh quan sát bản đồ vùng biển miền Trung được chia thành lưới ô vuông đều đặn. "
             "Mỗi ô trên lưới thể hiện mặt nước biển hoặc một mỏm đất nhô lên khỏi sóng. "
             "Các bạn rất thích thú với những mỏm đất nhỏ nằm đơn độc giữa biển, không chạm cạnh với bất kỳ ô đất nào ở bốn phía trên, dưới, trái, phải. "
             "Cả nhóm gọi chúng là đảo cô lập và muốn đếm thật chuẩn số lượng trên bản đồ."
@@ -877,7 +877,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Nhóm mỹ thuật Trường Tiểu học Lý Tự Trọng phường Hải Châu cắt sẵn nhiều tấm bìa hình vuông đủ kích cỡ để dựng mô hình dãy nhà ven sông Hàn. "
+            "Nhóm mỹ thuật Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê cắt sẵn nhiều tấm bìa hình vuông đủ kích cỡ để dựng mô hình dãy nhà ven sông Hàn. "
             "Các bạn đặt tất cả những tấm bìa này sát cạnh nhau từ trái sang phải sao cho cạnh đáy nằm thẳng hàng trên cùng một mép bàn. "
             "Hai tấm đứng liền kề ghép kín khít theo phần cạnh đứng chung giữa chúng. "
             "Để dán dây đèn trang trí dọc đường viền bên ngoài cùng, nhóm cần tính thật chuẩn tổng chiều dài đường bao của cả mô hình."
@@ -1110,7 +1110,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối đợt ôn luyện Tin học ở Trường Tiểu học Trần Cao Vân phường Thanh Khê, mỗi học sinh hoàn thành một danh sách bài tập với điểm thưởng riêng. "
+            "Cuối đợt ôn luyện Tin học ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, mỗi học sinh hoàn thành một danh sách bài tập với điểm thưởng riêng. "
             "Trước khi chốt bảng tổng kết, thầy giáo phát cho mỗi em đúng hai tấm thẻ quyền năng đặc biệt. "
             "Thẻ thứ nhất cho phép nhân đôi điểm của một bài tùy chọn, thẻ thứ hai buộc bỏ qua không tính điểm của một bài khác. "
             "Bạn Nhật Minh muốn dùng hai tấm thẻ thật khéo để thu về tổng điểm lớn nhất."
@@ -1361,7 +1361,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu, Thùy Dương và Quang Vinh trực nhật thư viện Trường Tiểu học Hòa An phường Cẩm Lệ để lau bụi chiếc giá sách dài. "
+            "Chiều thứ sáu, Thùy Dương và Quang Vinh trực nhật thư viện Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê để lau bụi chiếc giá sách dài. "
             "Giá sách gồm nhiều ngăn nối tiếp từ trái sang phải, mỗi ngăn xếp sẵn một lượng truyện thiếu nhi khác nhau. "
             "Hai bạn chọn một vách ngăn làm ranh giới để Thùy Dương dọn hết phần bên trái còn Quang Vinh dọn hết phần bên phải. "
             "Hai bạn muốn chọn vị trí phân chia sao cho số sách giữa hai người cân bằng nhất."
@@ -1701,7 +1701,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Dịp 20 tháng 11, nhóm học sinh Trường Tiểu học Võ Thị Sáu phường Liên Chiểu tụ họp nhà Thảo Vy nướng bánh quy tặng thầy cô. "
+            "Dịp 20 tháng 11, nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê tụ họp nhà Thảo Vy nướng bánh quy tặng thầy cô. "
             "Lò nướng gia đình nhỏ gọn nên mỗi lượt chỉ đặt vừa một khay với sức chứa bánh tối đa cố định. "
             "Mỗi lượt nướng đều tốn đúng khoảng thời gian chuẩn để bánh chín vàng đều, kể cả khi khay cuối chưa đầy. "
             "Nhóm muốn tính trước số lượt nướng ít nhất và tổng thời gian cần dùng."
@@ -1774,7 +1774,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu tháng tám, cô tổng phụ trách Trường Tiểu học Nguyễn Bỉnh Khiêm phường Liên Chiểu đến Nhà sách Đà Nẵng mua vở phát thưởng cho học sinh giỏi. "
+            "Đầu tháng tám, cô tổng phụ trách Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê đến Nhà sách Đà Nẵng mua vở phát thưởng cho học sinh giỏi. "
             "Nhà sách đang có hai chương trình ưu đãi cho cùng loại vở nhưng khách chỉ được chọn một gói cho cả đơn hàng. "
             "Một gói giảm theo phần trăm trên tổng tiền, gói kia tặng thêm một quyển miễn phí mỗi khi mua đủ số lượng quy định. "
             "Hãy giúp cô chọn ra cách mua tiết kiệm hơn."
@@ -1856,7 +1856,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng phong trào Nuôi heo đất giúp bạn khó khăn ở Hòa Vang, các lớp của Trường Tiểu học Hải Vân phường Liên Chiểu thi đua quyên góp suốt một tháng. "
+            "Hưởng ứng phong trào Nuôi heo đất giúp bạn khó khăn ở Hòa Vang, các lớp của Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê thi đua quyên góp suốt một tháng. "
             "Ngày tổng kết, số tiền từng lớp gom được ghi rõ theo đơn vị nghìn đồng. "
             "Để khích lệ, nhà trường cam kết cứ lớp nào góp vượt một mức mốc quy định thì trường sẽ tài trợ thêm đúng một nửa phần vượt mốc. "
             "Hãy tính tổng số tiền toàn trường quyên góp được kể cả phần tài trợ."

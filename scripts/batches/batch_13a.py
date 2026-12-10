@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 13a: 28 bài gốc mới của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 13a: 28 bài gốc mới của ngân hàng Tin học trẻ Bảng A (Python)
 Phủ 4 nhóm: so-hoc (SH075–SH081), chu-so (CS075–CS081),
 xau-ky-tu (XK075–XK081), danh-sach (DL075–DL081).
 """
@@ -112,7 +112,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong ngày hội khoa học Trường Tiểu học Lê Lai ở phường Ngũ Hành Sơn, các bạn nhỏ "
+            "Trong ngày hội khoa học Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, các bạn nhỏ "
             "chuẩn bị N viên bi thủy tinh để chia đều vào các hộp quà lưu niệm. Vì mỗi hộp chỉ "
             "chứa được từ L đến R viên bi nên ban tổ chức chỉ chọn những cách chia mà số bi mỗi "
             "hộp là một ước nguyên dương của N thuộc đoạn [L, R]. Bạn Bảo Trâm muốn tính tổng "
@@ -276,7 +276,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Thư viện Trường Tiểu học Nguyễn Văn Trỗi ở phường Liên Chiểu vừa sắp xếp lại "
+            "Thư viện Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê vừa sắp xếp lại "
             "dãy tủ sách khoa học được đánh số liên tiếp từ 1 đến N. Thầy thủ thư giới thiệu "
             "những mã tủ rất đặc biệt gọi là số bán nguyên tố phân biệt: mỗi mã số đó viết được "
             "dưới dạng tích của đúng hai số nguyên tố khác nhau p và q. Nhóm bạn lớp Bốn tò mò "
@@ -741,7 +741,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Tại buổi giao lưu mỹ thuật và toán học của Trường Tiểu học Võ Thị Sáu ở phường "
+            "Tại buổi giao lưu mỹ thuật và toán học của Trường Tiểu học Huỳnh Ngọc Huệ ở phường "
             "An Hải, cô giáo mang đến hộp hạt cườm để các em xếp thành những hình tam giác đều "
             "có số hạt bằng 1, 3, 6, 10, 15, 21, 28, ... Mỗi học sinh rút một thẻ mang số báo danh N "
             "rồi cộng tất cả các chữ số của N lại để biết số hạt cườm mình nhận được. "
@@ -1163,7 +1163,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Ở phòng máy tính Trường Tiểu học Trần Cao Vân tại phường Thanh Khê, các bạn đội "
+            "Ở phòng máy tính Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, các bạn đội "
             "tuyển Tin học trẻ đang tìm hiểu cách biểu diễn một số nguyên dương rất lớn N trong "
             "nhiều hệ đếm khác nhau. Thầy giáo hướng dẫn hai hệ đếm quen thuộc là hệ nhị phân "
             "(cơ số 2) và hệ tam phân (cơ số 3), đồng thời yêu cầu học sinh so sánh độ dài "
@@ -1329,7 +1329,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tiết Tiếng Việt ngoại khóa tại Trường Tiểu học Hòa Xuân ở phường Hòa Xuân trở nên "
+            "Tiết Tiếng Việt ngoại khóa tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê trở nên "
             "rộn ràng hơn khi cô giáo tổ chức trò chơi săn tìm các từ đối đầu đuôi trong đoạn "
             "văn không dấu. Một từ được chấm điểm nếu chữ cái đầu tiên và chữ cái cuối cùng của "
             "từ đó giống hệt nhau, không phân biệt chữ in hoa hay chữ in thường (những từ chỉ có "
@@ -1567,7 +1567,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Nhóm biên tập báo tường của Trường Tiểu học Lương Thế Vinh tại phường Liên Chiểu "
+            "Nhóm biên tập báo tường của Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê "
             "muốn phân tích độ ngắn dài các từ trong bài cảm nghĩ về thành phố bên sông Hàn. "
             "Cô giáo hướng dẫn các em đếm xem trong bài viết có bao nhiêu loại độ dài từ khác "
             "nhau và tìm xem độ dài từ nào xuất hiện nhiều lần nhất (nếu nhiều độ dài có cùng "

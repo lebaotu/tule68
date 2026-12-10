@@ -1450,7 +1450,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Khi thiết kế tờ lịch treo tường năm Y cho phòng truyền thống Trường Tiểu học Huỳnh "
+            "Khi thiết kế tờ lịch treo tường năm Y cho phòng truyền thống Trường Tiểu học Huỳnh Ngọc Huệ "
             "Ngọc Huệ, cô văn thư đã biết ngày mùng 1 tháng 1 của năm Y rơi vào thứ W (quy ước 2 "
             "là Thứ Hai, 3 là Thứ Ba, ..., 7 là Thứ Bảy và 8 là Chủ Nhật). Cô muốn kiểm tra nhanh "
             "hai số liệu thú vị trên tờ lịch cả năm: năm Y có tổng cộng bao nhiêu ngày Chủ Nhật và "
@@ -1799,7 +1799,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Để tham gia hội diễn văn nghệ chào mừng ngày nhà giáo tại Trường Tiểu học Huỳnh Ngọc "
+            "Để tham gia hội diễn văn nghệ chào mừng ngày nhà giáo tại Trường Tiểu học Huỳnh Ngọc Huệ "
             "Huệ, lớp 5A có A bạn nam và B bạn nữ cùng đăng ký vào nhóm tam ca. Cô âm nhạc yêu cầu "
             "nhóm tam ca gồm đúng 3 bạn và phải có đủ cả nam lẫn nữ (tức là 2 nam 1 nữ hoặc 1 nam "
             "2 nữ). Biết mỗi bạn chỉ có thể xuất hiện một lần trong nhóm, hỏi cô có tất cả bao nhiêu "

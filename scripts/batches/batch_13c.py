@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 13c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 13c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Bổ sung đủ 7 bài mới cho mỗi dạng trong 4 dạng cuối:
 - luoi-hinh (LH074..LH080)
 - mo-phong  (MP074..MP080)
@@ -218,7 +218,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Ở Trường Tiểu học Trần Cao Vân tại phường Thanh Khê, ban tổ chức "
+            "Ở Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, ban tổ chức "
             "hội thu kế hoạch nhỏ xếp thùng giấy vụn của các khối thành một "
             "bảng gọn gàng gồm M hàng và N cột. Mỗi ô trên bảng ghi lại số "
             "ki-lô-gam giấy mà lớp tại vị trí đó quyên góp được trong đợt thi "
@@ -1004,7 +1004,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Hội chợ trò chơi dân gian của Trường Tiểu học Ngô Quyền ở phường "
+            "Hội chợ trò chơi dân gian của Trường Tiểu học Huỳnh Ngọc Huệ ở phường "
             "Cẩm Lệ có gian hàng ném phi tiêu xốp vào bia tròn nhiều màu. Người "
             "chơi bắt đầu từ 0 điểm và thực hiện lần lượt N lượt ném: ném trúng "
             "tâm bia mang mã 1 được cộng 10 điểm, trúng vòng ngoài mang mã 2 "
@@ -1122,7 +1122,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong phòng máy tính của Trường Tiểu học Hòa Tiến tại xã Hòa Tiến, "
+            "Trong phòng máy tính của Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, "
             "các bạn lớp 4 tập gõ mười ngón trên một trình soạn thảo đơn giản "
             "bắt đầu từ màn hình trống. Bộ ghi lịch sử bàn phím lưu lại đúng N "
             "thao tác theo thứ tự thời gian: lệnh 'A c' ghi thêm một chữ cái c "
@@ -1683,7 +1683,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Dịp hè vừa qua, ban phụ huynh Trường Tiểu học Nguyễn Văn Thoại "
+            "Dịp hè vừa qua, ban phụ huynh Trường Tiểu học Huỳnh Ngọc Huệ "
             "tại phường Ngũ Hành Sơn cùng nhau sửa sang lại bức tường hành "
             "lang cho sạch đẹp trước năm học mới. Bức tường hình chữ nhật có "
             "chiều ngang W xăng-ti-mét và chiều cao H xăng-ti-mét được dự "

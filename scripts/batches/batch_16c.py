@@ -698,7 +698,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Trong phần mềm xử lý ảnh số cơ bản của câu lạc bộ Tin học Trường Tiểu học Huỳnh Ngọc "
+            "Trong phần mềm xử lý ảnh số cơ bản của câu lạc bộ Tin học Trường Tiểu học Huỳnh Ngọc Huệ "
             "Huệ, một biểu tượng vuông được lưu thành bảng N hàng × N cột các số nguyên biểu diễn "
             "mã màu từng điểm ảnh. Khi người dùng nhấn nút 'Xoay phải', toàn bộ bảng số sẽ quay đúng "
             "90 độ theo chiều kim đồng hồ (hàng đầu tiên trở thành cột cuối cùng từ trên xuống dưới). "

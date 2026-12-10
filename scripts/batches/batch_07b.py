@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ngân hàng bài Tin học trẻ Bảng A1 (Tiểu học - Python)
+Ngân hàng bài Tin học trẻ Bảng A (Tiểu học - Python)
 Đợt 7 - Phần 2 (7B): 25 bài gốc (XK037..XK042, TG036..TG041, DL036..DL041, DT036..DT042).
 """
 
@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Chiều thứ tư tại phòng tin học Trường Tiểu học Phan Thanh phường Hải Châu, lớp 5A chơi trò ghép thẻ chữ thành vòng tròn. "
+            "Chiều thứ tư tại phòng tin học Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, lớp 5A chơi trò ghép thẻ chữ thành vòng tròn. "
             "Mỗi học sinh dán các chữ cái thường lên một dải giấy rồi nối hai đầu lại tạo thành chiếc vòng khép kín. "
             "Khi đọc chiếc vòng theo chiều kim đồng hồ từ các vị trí khác nhau, cùng một chiếc vòng sẽ cho ra nhiều chuỗi ký tự khác nhau. "
             "Minh và Thảo muốn biết dải chữ thứ nhất có thể tạo ra bằng cách xoay vòng dải chữ thứ hai không."
@@ -90,7 +90,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong buổi sinh hoạt câu lạc bộ Em yêu Tin học tại Trường Tiểu học Nguyễn Du phường Hải Châu, thầy giáo phát cho mỗi tổ một tấm thẻ ghi chuỗi mật mã chữ thường. "
+            "Trong buổi sinh hoạt câu lạc bộ Em yêu Tin học tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, thầy giáo phát cho mỗi tổ một tấm thẻ ghi chuỗi mật mã chữ thường. "
             "Theo luật chơi, mỗi chữ cái tiếng Anh mang số điểm bằng đúng vị trí của nó trong bảng chữ cái từ a đến z. "
             "Mỗi đội cần nhanh chóng cộng toàn bộ điểm của chuỗi và chỉ ra điểm số lớn nhất của một chữ cái trên thẻ. "
             "Em hãy viết chương trình giúp các bạn tính chuẩn xác hai số đó."
@@ -165,7 +165,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối tuần qua, Khôi lớp 5C Trường Tiểu học Trần Văn Ơn phường Hải Châu cùng ông nội ghé thăm bảo tàng bưu điện gần cầu sông Hàn. "
+            "Cuối tuần qua, Khôi lớp 5C Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê cùng ông nội ghé thăm bảo tàng bưu điện gần cầu sông Hàn. "
             "Khôi thích thú khi thấy chiếc điện thoại bấm phím thời xưa in sẵn ba hoặc bốn chữ cái in hoa bên cạnh từng phím số từ 2 đến 9. "
             "Ông kể xưa kia người ta hay nhớ số tổng đài bằng một từ tiếng Anh rồi đổi từng chữ cái sang phím số tương ứng. "
             "Khôi muốn viết chương trình chuyển bất kỳ chuỗi chữ in hoa nào sang dãy phím số đó."
@@ -238,7 +238,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ mỹ thuật kết hợp tin học ở Trường Tiểu học Bế Văn Đàn phường Thanh Khê, lớp 5B trang trí dải cờ giấy chữ cái treo ngang hành lang. "
+            "Trong giờ mỹ thuật kết hợp tin học ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, lớp 5B trang trí dải cờ giấy chữ cái treo ngang hành lang. "
             "Mỗi lá cờ in một chữ cái thường xếp nối tiếp thành một hàng dài rực rỡ. "
             "Cô giáo đố cả lớp đếm xem có bao nhiêu đoạn cờ liên tiếp có lá cờ đầu và lá cờ cuối cùng mang một chữ cái, tính cả đoạn chỉ gồm một lá cờ. "
             "Lan muốn lập trình đếm thật nhanh con số này cho những dải cờ rất dài."
@@ -314,7 +314,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Đội tuyển tin học Trường Tiểu học Ngô Gia Tự phường Sơn Trà tập giải mật thư thay thế chữ cái trước hội trại hè trên bán đảo Sơn Trà. "
+            "Đội tuyển tin học Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê tập giải mật thư thay thế chữ cái trước hội trại hè trên bán đảo Sơn Trà. "
             "Người mã hóa lập bảng quy ước sao cho mỗi chữ cái gốc luôn đổi sang đúng một chữ cái mật mã cố định và không có hai chữ gốc nào dùng chung một chữ mật mã. "
             "Một chữ cái vẫn được phép giữ nguyên chính nó. "
             "Cho bản gốc và bản mật mã cùng độ dài, em hãy kiểm tra xem chúng có khớp một quy tắc hợp lệ không."
@@ -403,7 +403,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật tại thư viện Khoa học Tổng hợp Đà Nẵng bên bờ sông Hàn, nhóm học sinh Trường Tiểu học Võ Thị Sáu phân tích chuỗi dữ liệu thời tiết bằng chữ cái. "
+            "Sáng chủ nhật tại thư viện Khoa học Tổng hợp Đà Nẵng bên bờ sông Hàn, nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ phân tích chuỗi dữ liệu thời tiết bằng chữ cái. "
             "Mỗi ngày được ghi bằng một ký tự thường biểu thị trạng thái bầu trời như nắng, mây hoặc mưa. "
             "Nhóm muốn tìm khoảng thời gian dài nhất mà cùng một trạng thái lặp lại liền mạch không đứt quãng. "
             "Nếu nhiều khoảng dài bằng nhau, nhóm chọn khoảng xuất hiện sớm nhất từ đầu chuỗi."
@@ -490,7 +490,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Vào sáng thứ bảy, bạn Vy lớp 4B Trường Tiểu học Lê Quý Đôn ở phường Hải Châu muốn đăng ký tham gia cả lớp vẽ tranh cầu Rồng lẫn lớp đàn piano tại Cung Thiếu nhi Đà Nẵng. "
+            "Vào sáng thứ bảy, bạn Vy lớp 4B Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê muốn đăng ký tham gia cả lớp vẽ tranh cầu Rồng lẫn lớp đàn piano tại Cung Thiếu nhi Đà Nẵng. "
             "Mỗi lớp đều ghi rõ giờ bắt đầu và giờ kết thúc theo đồng hồ 24 giờ trong cùng một ngày. "
             "Mẹ dặn Vy chỉ có thể học cả hai lớp nếu thời gian của hai lớp không bị chồng lấn lên nhau dù chỉ một phút. "
             "Nếu lớp trước vừa tan học đúng vào phút lớp sau mở cửa thì Vy vẫn kịp chạy sang phòng bên cạnh."
@@ -569,7 +569,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Mỗi dịp nghỉ hè tại sân cỏ nhân tạo gần công viên 29/3 ở phường Thanh Khê, đội bóng nhi đồng Trường Tiểu học Hoa Lư lại tổ chức lớp tập luyện rèn thể lực. "
+            "Mỗi dịp nghỉ hè tại sân cỏ nhân tạo gần công viên 29/3 ở phường Thanh Khê, đội bóng nhi đồng Trường Tiểu học Huỳnh Ngọc Huệ lại tổ chức lớp tập luyện rèn thể lực. "
             "Huấn luyện viên quy định rất dễ nhớ: trong suốt đợt tập huấn thuộc cùng một năm không nhuận, đội sẽ ra sân tập vào tất cả những ngày mang số chẵn trên tờ lịch như ngày 2, ngày 4 hay ngày 6. "
             "Biết ngày khai giảng và ngày bế giảng của khóa tập hè, đội trưởng Nam muốn đếm trước xem cả đội sẽ có tất cả bao nhiêu buổi tập."
         ),
@@ -652,7 +652,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Ở góc học tập lớp 5D Trường Tiểu học Ngô Quyền phường Sơn Trà có đặt một chiếc lịch điện tử tự động nhắc lịch trực nhật mỗi ngày. "
+            "Ở góc học tập lớp 5D Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê có đặt một chiếc lịch điện tử tự động nhắc lịch trực nhật mỗi ngày. "
             "Cuối buổi chiều, lớp trưởng thường bấm nút xem trước ngày mai để ghi danh sách bạn trực bảng lên góc phải tấm bảng xanh. "
             "Chiếc lịch thông minh không chỉ hiện ngày tháng năm của ngày kế tiếp mà còn hiện thêm một dòng thông báo đặc biệt mỗi khi ngày mai bước sang tháng mới hoặc đón chào năm mới. "
             "Em hãy lập trình mô phỏng chính xác màn hình hiển thị của chiếc lịch này."
@@ -741,7 +741,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tối thứ sáu tại khu dân cư gần bãi biển Mỹ Khê phường Ngũ Hành Sơn, bạn Phúc lớp 5A Trường Tiểu học Lê Bá Trinh chuẩn bị ôn tập trước kỳ kiểm tra cuối tháng. "
+            "Tối thứ sáu tại khu dân cư gần bãi biển Mỹ Khê phường Ngũ Hành Sơn, bạn Phúc lớp 5A Trường Tiểu học Huỳnh Ngọc Huệ chuẩn bị ôn tập trước kỳ kiểm tra cuối tháng. "
             "Trên bàn học có một danh sách nhiều phiếu bài tập nhỏ, mỗi phiếu ghi rõ số phút cần thiết để làm xong trọn vẹn. "
             "Mẹ quy định Phúc có tổng quỹ thời gian ôn bài cố định gồm một số giờ và phút trước khi đi ngủ. "
             "Phúc muốn hoàn thành được nhiều phiếu bài tập nhất có thể và đồng thời còn dư nhiều phút nghỉ ngơi nhất."
@@ -824,7 +824,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Trên tháp đồng hồ lớn gần quảng trường trung tâm phường Hải Châu, hai chiếc kim giờ và kim phút quay đều đặn không ngừng suốt ngày đêm. "
-            "Nhóm học sinh Trường Tiểu học Hoàng Văn Thụ rất tò mò muốn theo dõi những khoảnh khắc hai chiếc kim nằm chồng khít lên nhau tạo thành một đường thẳng duy nhất. "
+            "Nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ rất tò mò muốn theo dõi những khoảnh khắc hai chiếc kim nằm chồng khít lên nhau tạo thành một đường thẳng duy nhất. "
             "Các bạn bắt đầu tính từ đúng 0 giờ 0 phút của ngày thứ nhất, khi cả hai kim cùng chỉ thẳng lên số 12. "
             "Hãy giúp các bạn đếm số lần hai kim trùng nhau cho tới một thời điểm rất xa trong tương lai."
         ),
@@ -893,7 +893,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Câu lạc bộ Thiên văn nhí Trường Tiểu học Nguyễn Văn Trỗi phường Cẩm Lệ lập bảng theo dõi các kỳ nhật thực trải dài hàng trăm triệu năm theo lịch Gregory. "
+            "Câu lạc bộ Thiên văn nhí Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê lập bảng theo dõi các kỳ nhật thực trải dài hàng trăm triệu năm theo lịch Gregory. "
             "Để đo chu kỳ Trái Đất và Mặt Trăng, các bạn cần biết giữa hai mốc ngày tháng năm rất xa nhau có đúng bao nhiêu ngày cách biệt. "
             "Do số năm có thể lên tới hàng trăm triệu nên việc đếm từng ngày một sẽ không bao giờ kịp. "
             "Em hãy viết chương trình tính nhanh khoảng cách chính xác giữa hai mốc lịch ấy."
@@ -972,7 +972,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuyến dã ngoại sáng chủ nhật đưa lớp 4C Trường Tiểu học Trần Cao Vân phường Thanh Khê đến tham quan khu danh thắng Ngũ Hành Sơn. "
+            "Chuyến dã ngoại sáng chủ nhật đưa lớp 4C Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê đến tham quan khu danh thắng Ngũ Hành Sơn. "
             "Dọc lối đi ngắm cảnh có nhiều cột mốc đo độ cao ghi lại cao độ của từng điểm dừng chân nối tiếp nhau theo đúng lộ trình đoàn đi qua. "
             "Khi đi từ điểm này sang điểm liền sau, các bạn có lúc leo lên dốc, có lúc bước xuống bậc đá. "
             "Cô giáo hỏi tổng độ cao lên xuống giữa mọi cặp điểm dừng kế tiếp nhau suốt hành trình là bao nhiêu."
@@ -1046,7 +1046,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": True,
         "story": (
-            "Chiều thứ năm, đội xe đạp thiếu nhi Trường Tiểu học Nguyễn Tri Phương phường Sơn Trà đạp xe dọc con đường ven biển Hoàng Sa thoáng gió. "
+            "Chiều thứ năm, đội xe đạp thiếu nhi Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê đạp xe dọc con đường ven biển Hoàng Sa thoáng gió. "
             "Hàng cây dừa mới trồng dọc vỉa hè được gắn bảng đánh dấu khoảng cách tính từ đầu tuyến đường theo đúng thứ tự đi qua. "
             "Các bạn muốn kiểm tra xem ban quản lý công viên có đặt các tấm bảng cách đều đặn nhau từng khoảng bằng nhau (theo chiều tăng đều, giảm đều hoặc giữ nguyên) hay không. "
             "Em hãy viết chương trình kiểm tra nhanh dãy số đo đó."
@@ -1126,7 +1126,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Trong ngày hội Đọc sách mùa xuân tại Trường Tiểu học Hòa Khánh phường Liên Chiểu, học sinh quyên góp nhiều truyện tranh và sách khoa học. "
+            "Trong ngày hội Đọc sách mùa xuân tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, học sinh quyên góp nhiều truyện tranh và sách khoa học. "
             "Thư viện ghi số trang từng quyển rồi chia toàn bộ sách mới thành hai kệ theo một ngưỡng số trang chuẩn. "
             "Những cuốn mỏng hơn ngưỡng xếp lên kệ khởi động, còn những cuốn từ ngưỡng trở lên xếp lên kệ khám phá. "
             "Cô thủ thư cần thống kê số cuốn và tổng số trang kệ khởi động cùng tổng số trang kệ khám phá."
@@ -1206,7 +1206,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại hội chợ khoa học Trường Tiểu học Đoàn Thị Điểm phường Thanh Khê, nhóm bạn làm trò chơi gom viên năng lượng dọc một hàng ô vuông. "
+            "Tại hội chợ khoa học Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, nhóm bạn làm trò chơi gom viên năng lượng dọc một hàng ô vuông. "
             "Mỗi ô chứa một số tự nhiên viên năng lượng, nhưng chiếc xe đồ chơi chỉ được gom liên tiếp các ô mang số chẵn đứng sát nhau. "
             "Hễ gặp ô mang số lẻ, xe phải kết thúc lượt gom đó và bắt đầu lượt mới ở phía sau. "
             "Các bạn muốn tìm tổng năng lượng lớn nhất gom được trong một lượt duy nhất."
@@ -1286,7 +1286,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trước lễ chào cờ tại Trường Tiểu học Hai Bà Trưng phường Sơn Trà, thầy tổng phụ trách xếp hàng học sinh lớp 5 theo chiều cao tăng dần để chụp ảnh. "
+            "Trước lễ chào cờ tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, thầy tổng phụ trách xếp hàng học sinh lớp 5 theo chiều cao tăng dần để chụp ảnh. "
             "Lúc mới tập hợp, hàng đứng còn lộn xộn nên nhiều bạn cao lại đứng trước những bạn thấp hơn mình. "
             "Mỗi cặp gồm một bạn đứng trước nhưng có chiều cao lớn hơn hẳn một bạn đứng sau được thầy gọi vui là cặp ngược trật tự. "
             "Thầy đố cả lớp đếm xem hàng hiện tại có bao nhiêu cặp ngược trật tự."
@@ -1363,7 +1363,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Chi đội Trường Tiểu học Quang Trung phường Hải Châu phát động phong trào nuôi heo đất quyên góp tặng bạn vùng cao Hòa Bắc. "
+            "Chi đội Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê phát động phong trào nuôi heo đất quyên góp tặng bạn vùng cao Hòa Bắc. "
             "Mỗi ngày suốt cả học kỳ, lớp ghi vào sổ tay số nghìn đồng cả lớp góp thêm vào ống heo. "
             "Ban chỉ huy liên đội muốn vinh danh khoảng ngày liên tiếp ngắn nhất mà tổng số tiền lớp góp trong khoảng đó đạt từ mức chỉ tiêu đề ra trở lên. "
             "Nếu có nhiều khoảng ngắn bằng nhau, lớp sẽ chọn khoảng diễn ra sớm nhất trong sổ ghi chép."
@@ -1456,7 +1456,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết Toán vui cuối tuần ở Trường Tiểu học Nguyễn Đình Chiểu phường Thanh Khê, cô giáo trải lên bàn một dãy thẻ gỗ in các số nguyên dương. "
+            "Trong tiết Toán vui cuối tuần ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, cô giáo trải lên bàn một dãy thẻ gỗ in các số nguyên dương. "
             "Các bạn chơi trò ghép đôi bằng cách chọn ra hai tấm thẻ nằm ở hai vị trí khác nhau bất kỳ trong hàng. "
             "Một cặp thẻ được tính là cặp ăn ý nếu số lớn hơn chia hết cho số nhỏ hơn, kể cả trường hợp hai tấm thẻ ghi hai số bằng hệt nhau. "
             "Bạn Bảo muốn đếm xem từ dãy thẻ trên bàn có bao nhiêu cặp ăn ý như thế."
@@ -1533,7 +1533,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho hội thi Rung chuông vàng tại Trường Tiểu học Lê Văn Tám phường Thanh Khê, ban tổ chức in hàng loạt thẻ báo danh đánh số liên tiếp gồm đúng ba chữ số. "
+            "Chuẩn bị cho hội thi Rung chuông vàng tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, ban tổ chức in hàng loạt thẻ báo danh đánh số liên tiếp gồm đúng ba chữ số. "
             "Theo quy ước vui của đội cổ vũ, những tấm thẻ có tích ba chữ số là một số lẻ được gọi là thẻ năng lượng. "
             "Biết dãy thẻ phát cho khối lớp 5 chạy từ một số bắt đầu đến một số kết thúc cho trước, bạn Thư muốn đếm nhanh có bao nhiêu thẻ năng lượng trong khối mình."
         ),
@@ -1606,7 +1606,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sau cơn mưa rào buổi sáng, sân gạch chữ nhật của Trường Tiểu học Đinh Bộ Lĩnh phường Thanh Khê có một viên gạch đọng vũng nước nhỏ. "
+            "Sau cơn mưa rào buổi sáng, sân gạch chữ nhật của Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê có một viên gạch đọng vũng nước nhỏ. "
             "Một chú kiến đứng ở ô góc trên bên trái muốn tha mẩu bánh về tổ ở ô góc dưới bên phải. "
             "Chú kiến luôn đi ngắn nhất bằng cách chỉ bò sang phải hoặc xuống dưới từng ô một và tuyệt đối tránh ô có vũng nước. "
             "Em hãy đếm xem chú kiến có bao nhiêu tuyến đường khác nhau về tới tổ."
@@ -1690,7 +1690,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Nhân buổi liên hoan cuối học kỳ tại Trường Tiểu học Nguyễn Thị Minh Khai ở phường Liên Chiểu, cô giáo mang đến một hộp kẹo dẻo giống hệt nhau để chia vào các túi quà nhỏ. "
+            "Nhân buổi liên hoan cuối học kỳ tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, cô giáo mang đến một hộp kẹo dẻo giống hệt nhau để chia vào các túi quà nhỏ. "
             "Các bạn có thể gom tất cả vào một túi lớn hoặc chia thành nhiều túi nhỏ hơn miễn sao mỗi túi có ít nhất một viên kẹo. "
             "Hai cách chia chỉ đổi thứ tự đặt các túi với nhau được xem là hoàn toàn giống nhau. "
             "Em hãy tính xem với một số lượng viên kẹo cho trước, lớp có tất cả bao nhiêu cách chia khác nhau."
@@ -1767,7 +1767,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Sáng thứ bảy tại vườn ươm Trường Tiểu học Hòa Phước xã Hòa Vang, câu lạc bộ Xanh đặt một hàng dài các chậu hoa giấy dọc lối vào. "
+            "Sáng thứ bảy tại vườn ươm Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, câu lạc bộ Xanh đặt một hàng dài các chậu hoa giấy dọc lối vào. "
             "Mỗi chậu cây được đo chiều cao cẩn thận và ghi thành một dãy số tự nhiên. "
             "Nhóm trang trí muốn chọn ra đúng ba chậu giữ nguyên thứ tự đứng sao cho chậu trước thấp hơn hẳn chậu giữa, còn chậu giữa thấp hơn hẳn chậu sau. "
             "Các bạn nhờ em đếm xem có tất cả bao nhiêu cách chọn bộ ba ấy."
@@ -1848,7 +1848,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong xưởng thủ công của câu lạc bộ STEM Trường Tiểu học Lý Tự Trọng phường Hải Châu, các bạn uốn dây thép có chiều dài nguyên xăng-ti-mét thành khung tam giác treo đèn lồng. "
+            "Trong xưởng thủ công của câu lạc bộ STEM Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, các bạn uốn dây thép có chiều dài nguyên xăng-ti-mét thành khung tam giác treo đèn lồng. "
             "Mỗi khung phải có cả ba cạnh là số nguyên dương và dùng khít hết chiều dài sợi dây ban đầu. "
             "Hai khung có cùng bộ ba độ dài cạnh chỉ khác hướng đặt được xem là một mẫu duy nhất. "
             "Với sợi dây rất dài, em hãy giúp câu lạc bộ đếm nhanh số mẫu tam giác tạo được."
@@ -1920,7 +1920,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuẩn bị cho lễ hội toán học tại Cung Văn hóa Thiếu nhi Đà Nẵng, nhóm học sinh Trường Tiểu học Ông Ích Đường phường Cẩm Lệ làm bộ thẻ số từ 1 đến N. "
+            "Chuẩn bị cho lễ hội toán học tại Cung Văn hóa Thiếu nhi Đà Nẵng, nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê làm bộ thẻ số từ 1 đến N. "
             "Người chơi rút ba tấm thẻ khác nhau rồi xếp tăng dần; bộ thẻ được thưởng nếu hai khoảng cách giữa các số kề nhau bằng đúng nhau. "
             "Khi số tấm thẻ lên tới hàng trăm triệu, nhóm muốn biết có bao nhiêu bộ thẻ thưởng. "
             "Vì kết quả rất lớn nên chỉ cần in phần dư khi chia cho 1000000007."

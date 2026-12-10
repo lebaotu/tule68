@@ -904,7 +904,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Khi học đổi phân số A / B (0 < A < B) sang số thập phân ở Trường Tiểu học Huỳnh Ngọc "
+            "Khi học đổi phân số A / B (0 < A < B) sang số thập phân ở Trường Tiểu học Huỳnh Ngọc Huệ "
             "Huệ, nhiều bạn rất thích thú thấy phần thập phân sau dấu phẩy gồm hai đoạn: một đoạn đầu "
             "không lặp lại (có độ dài P >= 0) và tiếp theo là một chu kỳ lặp vô hạn (có độ dài L >= 0; "
             "nếu phân số chia hết hữu hạn thì L = 0). Ví dụ 1 / 6 = 0.1(6) có P = 1 và L = 1. Hãy tìm "

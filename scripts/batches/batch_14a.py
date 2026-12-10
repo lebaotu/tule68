@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 14a: 28 bài gốc mới của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 14a: 28 bài gốc mới của ngân hàng Tin học trẻ Bảng A (Python)
 Phủ 4 nhóm: so-hoc (SH082–SH088), chu-so (CS082–CS088),
 xau-ky-tu (XK082–XK088), danh-sach (DL082–DL088).
 """
@@ -1323,7 +1323,7 @@ PROBLEMS = [
             ("UOEIAuoeia12345" * 80, 2),
             ("BcDfGhJkLmNpQrStVwXyZ" * 60, 2),
             ("AnHai_SonTra_CamLe_2026" * 60, 2),
-            ("PythonBangA1DaNang" * 80, 2),
+            ("PythonBangADaNang" * 80, 2),
         ],
     },
 

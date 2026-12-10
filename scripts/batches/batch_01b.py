@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ngân hàng bài Tin học trẻ Bảng A1 (Tiểu học - Python)
+Ngân hàng bài Tin học trẻ Bảng A (Tiểu học - Python)
 Đợt 1 - Phần 2: 25 bài gốc (TG004, DL001..DL004, DT001..DT004, MP001..MP004,
 LH001..LH004, TU001..TU004, TT001..TT004).
 """

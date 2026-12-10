@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 10a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 10a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A (Python)
 Phủ 4 nhóm: so-hoc (SH054–SH060), chu-so (CS053–CS060),
 xau-ky-tu (XK053–XK059), danh-sach (DL053–DL059).
 """
@@ -20,7 +20,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong buổi sinh hoạt ngoại khóa tại Trường Tiểu học Phan Thanh ở phường Hải Châu, "
+            "Trong buổi sinh hoạt ngoại khóa tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "cô giáo bày ra một khay thẻ gỗ ghi các số nguyên dương lớn hơn 1 để học sinh "
             "khám phá tính chất ước số. Với mỗi tấm thẻ ghi số N, các em phải liệt kê tất cả "
             "những ước nguyên dương nhỏ hơn chính N rồi cộng chúng lại với nhau. Nếu tổng vừa "
@@ -107,7 +107,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại sân trường Tiểu học Bế Văn Đàn ở phường Thanh Khê, hai chú robot lắp ráp "
+            "Tại sân Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, hai chú robot lắp ráp "
             "của nhóm Tin học nhấp nháy đèn theo hai chu kỳ khác nhau. Chú robot xanh nhấp "
             "nháy sau mỗi A giây, còn chú robot đỏ nhấp nháy sau mỗi B giây kể từ lúc bật "
             "công tắc cùng lúc. Bạn Gia Bảo muốn tìm thời điểm đầu tiên cả hai đèn sáng đồng "
@@ -1274,7 +1274,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong giờ học tiếng Anh tại Trường Tiểu học Lê Lai ở phường Ngũ Hành Sơn, cô giáo "
+            "Trong giờ học tiếng Anh tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, cô giáo "
             "tổ chức trò chơi viết tắt biển hiệu bằng cách lược bỏ tất cả các chữ cái nguyên âm. "
             "Mỗi nhóm nhận một xâu S chỉ gồm các chữ cái Latinh không dấu (cả chữ thường và chữ hoa), "
             "rồi xóa đi mọi chữ cái a, e, i, o, u ở cả dạng thường lẫn dạng in hoa trong khi giữ "
@@ -1429,7 +1429,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Ở phòng máy tính Trường Tiểu học Nguyễn Du thuộc phường Cẩm Lệ, thầy phụ trách "
+            "Ở phòng máy tính Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, thầy phụ trách "
             "lập một mật khẩu mẫu dạng xâu chữ cái thường S để luyện kỹ năng so sánh bảng chữ cái. "
             "Một xâu được xem là sắp theo trật tự không giảm nếu mọi chữ cái đứng trước luôn nhỏ hơn "
             "hoặc bằng chữ cái đứng ngay sau nó theo thứ tự bảng chữ cái tiếng Anh từ a đến z. "
@@ -1854,7 +1854,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Dọc theo khu vườn thực nghiệm của Trường Tiểu học Hòa Tiến 1 ở xã Hòa Tiến, các lớp "
+            "Dọc theo khu vườn thực nghiệm của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, các lớp "
             "đặt N chậu rau thủy canh thẳng hàng và đánh số vị trí từ 1 đến N. Sau một tuần theo "
             "dõi, bạn Ngọc Diệp ghi lại sản lượng thu hoạch (tính bằng gam) của từng chậu thành "
             "một dãy số nguyên dương. Cô phụ trách muốn tính riêng tổng sản lượng của những chậu "

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 12c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 12c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Bổ sung đủ 7 bài mới cho mỗi dạng trong 4 dạng cuối:
 - luoi-hinh (LH067..LH073)
 - mo-phong  (MP067..MP073)
@@ -109,7 +109,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong giờ câu lạc bộ toán vui tại Trường Tiểu học Lê Độ, phường An "
+            "Trong giờ câu lạc bộ toán vui tại Trường Tiểu học Huỳnh Ngọc Huệ, phường An "
             "Hải, cô giáo phát cho mỗi tổ một bảng vuông kích thước N hàng và N "
             "cột ghi đầy các mã số trang trí. Để tạo thành tấm thảm họa tiết cân "
             "đối tuyệt đẹp, mọi ô nằm ở hàng i cột j bắt buộc phải mang cùng "
@@ -266,7 +266,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong chuyến dã ngoại tìm hiểu đồi núi gần xã Bà Nà, nhóm học sinh "
-            "Trường Tiểu học Phan Phu Tiên lập một bản đồ chia thành M hàng và "
+            "Trường Tiểu học Huỳnh Ngọc Huệ lập một bản đồ chia thành M hàng và "
             "N cột ô vuông. Mỗi ô ghi độ cao trung bình tính bằng mét của khu "
             "vực đó. Một ô được gọi là đỉnh cao khi độ cao của nó lớn hơn hẳn "
             "tất cả các ô kề chung cạnh xung quanh (2, 3 hoặc 4 ô tùy vị trí "
@@ -599,7 +599,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại phòng trưng bày khoa học Trường Tiểu học Trần Cao Vân, phường "
+            "Tại phòng trưng bày khoa học Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Thanh Khê, màn hình đèn LED gồm M hàng và N cột đang chiếu một "
             "biểu tượng số hóa. Mỗi ô trên màn hình ghi ký tự '1' nếu đèn đang "
             "bật sáng và ký tự '0' nếu đèn tắt. Để cắt gọn biểu tượng làm ảnh "
@@ -1100,7 +1100,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Giờ ra chơi sau tiết thể dục tại Trường Tiểu học Nguyễn Duy Trinh, "
+            "Giờ ra chơi sau tiết thể dục tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Ngũ Hành Sơn, lớp 5A có một bình nước chanh dung tích đúng "
             "W mi-li-lít. Bạn lớp phó chuẩn bị sẵn một hàng gồm N chiếc cốc có "
             "dung tích lần lượt là c_1, c_2, ..., c_N mi-li-lít. Nước được rót "
@@ -1343,7 +1343,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết tin học sáng nay ở Trường Tiểu học Bế Văn Đàn, phường "
+            "Trong tiết tin học sáng nay ở Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Liên Chiểu, thầy giáo hướng dẫn cả lớp cách sắp xếp nổi bọt trên "
             "một hàng gồm N thẻ số dương. Ở mỗi lượt, học sinh đi từ đầu hàng "
             "đến cuối hàng, hễ gặp hai thẻ đứng cạnh nhau mà thẻ trước lớn hơn "
@@ -1613,7 +1613,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối năm học, liên đội Trường Tiểu học Hòa Phước tổ chức cho đoàn "
+            "Cuối năm học, liên đội Trường Tiểu học Huỳnh Ngọc Huệ tổ chức cho đoàn "
             "gồm N học sinh ở xã Hòa Vang đi tham quan bảo tàng sinh vật biển. "
             "Giá niêm yết mỗi chiếc vé vào cổng là P nghìn đồng. Nhằm khuyến "
             "khích các đoàn học sinh đi đông, ban quản lý áp dụng chương trình "
@@ -1865,7 +1865,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho lễ tri ân thầy cô ở Trường Tiểu học Điện Biên Phủ, "
+            "Chuẩn bị cho lễ tri ân thầy cô ở Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Thanh Khê, ban đại diện học sinh đặt mua hai loại phần quà: "
             "A phần quà loại 1 có đơn giá P1 đồng và B phần quà loại 2 có đơn "
             "giá P2 đồng. Cửa hàng tặng kèm một phiếu ưu đãi giảm G phần trăm "
@@ -2462,7 +2462,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Liên hoan kết thúc học kỳ ở Trường Tiểu học Hai Bà Trưng, phường "
+            "Liên hoan kết thúc học kỳ ở Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "An Hải, cô giáo có một túi gồm N gói kẹo với số viên kẹo từng gói "
             "lần lượt là a_1, a_2, ..., a_N. Cô muốn chia nguyên vẹn cả N gói "
             "kẹo đó (không xé lẻ bất kỳ gói nào) cho hai tổ thi đua sao cho số "

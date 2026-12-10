@@ -170,7 +170,7 @@ def build_batch(src_path, batch_num):
 
     meta_path = os.path.join(META_DIR, f"meta_{batch_tag}.js")
     with open(meta_path, "w", encoding="utf-8") as f:
-        f.write(f"// Ngân hàng THT Bảng A1 - Metadata Đợt {batch_num} ({len(meta_list)} bài)\n")
+        f.write(f"// Ngân hàng THT Bảng A - Metadata Đợt {batch_num} ({len(meta_list)} bài)\n")
         f.write("window.THT_BANK_META_BATCHES = window.THT_BANK_META_BATCHES || [];\n")
         f.write("window.THT_BANK_META_BATCHES.push(")
         json.dump(meta_list, f, ensure_ascii=False, separators=(",", ":"))
@@ -178,7 +178,7 @@ def build_batch(src_path, batch_num):
 
     detail_path = os.path.join(DETAIL_DIR, f"detail_{batch_tag}.js")
     with open(detail_path, "w", encoding="utf-8") as f:
-        f.write(f"// Ngân hàng THT Bảng A1 - Chi tiết & Bộ test Đợt {batch_num} ({len(detail_map)} bài)\n")
+        f.write(f"// Ngân hàng THT Bảng A - Chi tiết & Bộ test Đợt {batch_num} ({len(detail_map)} bài)\n")
         f.write("window.THT_BANK_DETAIL_CHUNKS = window.THT_BANK_DETAIL_CHUNKS || {};\n")
         f.write(f'window.THT_BANK_DETAIL_CHUNKS["{batch_tag}"] = ')
         json.dump(detail_map, f, ensure_ascii=False, separators=(",", ":"))

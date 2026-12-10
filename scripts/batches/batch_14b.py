@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 14b: 29 bài gốc mới cho ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 14b: 29 bài gốc mới cho ngân hàng Tin học trẻ Bảng A (Python)
 Gồm 4 chuyên đề:
 - day-so: DS082..DS088 (7 bài)
 - chu-ky: CK081..CK088 (8 bài)
@@ -88,7 +88,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sáng thứ bảy tại xưởng thủ công Trường Tiểu học Nguyễn Du ở phường Hải Châu, "
+            "Sáng thứ bảy tại xưởng thủ công Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "câu lạc bộ STEM tổ chức ghép các khối gỗ lập phương thành tháp trưng bày. "
             "Khối đầu tiên có cạnh 1 xăng-ti-mét, khối thứ hai có cạnh 3 xăng-ti-mét, "
             "khối thứ ba có cạnh 5 xăng-ti-mét và các khối sau mang cạnh là các số lẻ tăng dần. "
@@ -234,7 +234,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ sinh hoạt Toán vui tại Trường Tiểu học Hai Bà Trưng ở phường Sơn Trà, "
+            "Trong giờ sinh hoạt Toán vui tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "thầy giáo giới thiệu trò chơi nhảy bước trên trục số bắt đầu từ vạch số 0. "
             "Ở bước thứ k, người chơi ưu tiên lùi k đơn vị nếu vị trí mới lớn hơn 0 và chưa từng ghé thăm. "
             "Nếu không lùi được, người chơi bước tiến thêm k đơn vị rồi đánh dấu lại vạch vừa dừng. "
@@ -314,7 +314,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong sân vườn Trường Tiểu học Ngô Mây ở phường An Hải, đội mỹ thuật muốn lát một khung viền hình vuông "
+            "Trong sân vườn Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, đội mỹ thuật muốn lát một khung viền hình vuông "
             "bằng đúng N viên gạch vuông kích thước bằng nhau. "
             "Khung viền được tạo thành bằng cách xếp một hình vuông lớn cạnh a viên gạch rồi khoét bỏ ở giữa "
             "một ô vuông trống cạnh b viên gạch sao cho cả hai cạnh đều là số nguyên dương và a lớn hơn b. "
@@ -647,7 +647,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tối thứ sáu tại sân khấu văn nghệ Trường Tiểu học Trần Đại Nghĩa ở phường Hòa Xuân, "
+            "Tối thứ sáu tại sân khấu văn nghệ Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "cột đèn trang trí tự động đổi lần lượt qua sáu màu quen thuộc là DO, CAM, VANG, LUC, LAM và TIM. "
             "Mỗi màu giữ sáng đúng 2 giây liên tục rồi chuyển sang màu kế tiếp, hết màu TIM lại quay về màu DO "
             "tạo thành một vòng lặp đều đặn kéo dài 12 giây. "
@@ -801,7 +801,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong phòng Tin học Trường Tiểu học Hòa Tiến ở xã Hòa Tiến, nhóm thực hành lập trình bảng đèn LED "
+            "Trong phòng Tin học Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, nhóm thực hành lập trình bảng đèn LED "
             "chạy dòng tín hiệu nhị phân vô tận. "
             "Tín hiệu lặp lại theo khuôn gồm A bit 1 nối tiếp bởi B bit 0, "
             "tạo thành chuỗi dài đánh số vị trí từ 1 trở đi. "
@@ -1122,7 +1122,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại phòng STEM Trường Tiểu học Lý Tự Trọng ở phường Thanh Khê, "
+            "Tại phòng STEM Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "máy đóng gói tự động thả lần lượt các hộp quà có khối lượng lặp theo chu kỳ P số nguyên dương "
             "c_1, c_2, ..., c_P trên băng chuyền dài. "
             "Cảm biến chỉ cân những hộp quà đứng ở vị trí lẻ như 1, 3, 5, 7 "
@@ -1212,7 +1212,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong ngày hội khoa học của Trường Tiểu học Trần Quốc Toản ở phường An Hải, "
+            "Trong ngày hội khoa học của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "câu lạc bộ Robot xây dựng một bản đồ gồm N ô số từ 1 đến N. "
             "Mỗi ô i được gắn một thẻ lệnh cố định buộc robot khi đứng ở ô i phải nhảy sang đúng ô p_i ở bước tiếp theo. "
             "Bắt đầu đặt robot tại ô S, các bạn cho máy tính mô phỏng tới K bước nhảy liên tiếp, "
@@ -1305,7 +1305,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Thứ bảy tại nhà thi đấu Trường Tiểu học Hoàng Dư Khương ở phường Cẩm Lệ, "
+            "Thứ bảy tại nhà thi đấu Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "câu lạc bộ cờ vua tổ chức ngày thi đấu giao hữu với N mốc bấm giờ diễn ra trong cùng một ngày. "
             "Các mốc thời gian được ghi lại theo đúng thứ tự không giảm từ sáng sớm cho đến chiều tối. "
             "Khoảng thời gian trống giữa hai mốc liên tiếp là lúc trọng tài sắp xếp lại bàn cờ và cho thí sinh nghỉ ngơi. "
@@ -1548,7 +1548,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong vườn rau học sinh của Trường Tiểu học Hòa Xuân ở phường Hòa Xuân, "
+            "Trong vườn rau học sinh của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "nhóm chăm sóc cây xanh tưới phân hữu cơ vào tất cả những ngày có số ngày trong tháng là số chẵn "
             "như ngày 2, ngày 4, ngày 6 cho đến cuối tháng. "
             "Cô phụ trách lập kế hoạch theo dõi mùa vụ kéo dài từ ngày D1 tháng M1 đến hết ngày D2 tháng M2 "
@@ -1954,7 +1954,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Đầu học kỳ mới tại Trường Tiểu học Đoàn Thị Điểm ở phường Thanh Khê, "
+            "Đầu học kỳ mới tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "cô giáo chủ nhiệm khảo sát sở thích thể thao của học sinh để phân chia câu lạc bộ ngoại khóa. "
             "Kết quả thu được cho biết có A bạn thích môn bóng đá, B bạn thích môn cầu lông, "
             "trong đó có C bạn thích cả hai môn cùng lúc và D bạn không thích môn nào trong hai môn ấy. "
@@ -2028,7 +2028,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu tại Trường Tiểu học Quang Trung ở phường Sơn Trà, "
+            "Chiều thứ sáu tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "các bạn nhỏ chơi trò ghép đôi thẻ số để nhận huy hiệu câu lạc bộ Toán học. "
             "Trên bàn có N tấm thẻ xếp thành hàng ngang, mỗi tấm thẻ ghi một số nguyên dương a_i. "
             "Hai tấm thẻ ở vị trí khác nhau được xem là một cặp ăn ý nếu tổng các chữ số của chúng bằng nhau. "
@@ -2113,7 +2113,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại phòng câu lạc bộ sáng tạo Trường Tiểu học Nguyễn Văn Thoại ở phường An Hải, "
+            "Tại phòng câu lạc bộ sáng tạo Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "nhóm học sinh lập trình một chú robot nhí nhảy từ bậc thang số 0 lên đúng bậc thang số N. "
             "Chú robot chỉ được cài sẵn M kiểu bước nhảy có độ dài khác nhau d_1, d_2, ..., d_M bậc. "
             "Hai hành trình được coi là khác nhau nếu trình tự chọn các bước nhảy khác nhau. "
@@ -2199,7 +2199,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết thủ công ở Trường Tiểu học Thái Thị Bôi tại phường Cẩm Lệ, "
+            "Trong tiết thủ công ở Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, "
             "cô giáo phát mỗi tổ một sợi dây kẽm dài đúng N xăng-ti-mét để uốn thành khung tam giác. "
             "Nhóm bạn Bảo An chỉ chọn uốn những tam giác không cân có ba cạnh nguyên dương khác nhau đôi một. "
             "Hai tam giác cùng bộ ba độ dài cạnh chỉ được tính là một kiểu duy nhất. "

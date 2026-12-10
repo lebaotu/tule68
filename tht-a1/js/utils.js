@@ -318,7 +318,7 @@
           orgCellXml,
           wPara(wRun(examHeading, { bold: true, pt: 12 }), { align: 'center', before: 0, after: 20 }) +
           wPara(wRun(yearLine, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 20 }) +
-          wPara(wRun('ĐỀ THI BẢNG A1 – KHỐI TIỂU HỌC (PYTHON)', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }) +
+          wPara(wRun('ĐỀ THI BẢNG A – KHỐI TIỂU HỌC (PYTHON)', { bold: true, pt: 12 }), { align: 'center', before: 20, after: 20 }) +
           wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 0 })
         ]
       }
@@ -399,7 +399,7 @@
     const parts = [];
     const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
     parts.push(wPara(wRun(orgLine1, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
-    parts.push(wPara(wRun('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A1 (' + exam.levelLabel.toUpperCase() + ')', { bold: true, pt: 13.5 }), { align: 'center', before: 40, after: 140 }));
+    parts.push(wPara(wRun('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A (' + exam.levelLabel.toUpperCase() + ')', { bold: true, pt: 13.5 }), { align: 'center', before: 40, after: 140 }));
 
     exam.items.forEach(function (item, idx) {
       const p = item.problem;

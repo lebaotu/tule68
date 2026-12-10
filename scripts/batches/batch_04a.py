@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 4a: 25 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 4a: 25 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Thuộc 4 dạng: so-hoc, chu-so, day-so, chu-ky.
 """
 
@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, câu lạc bộ Toán vui Trường Tiểu học Phù Đổng mở "
+            "Sáng chủ nhật, câu lạc bộ Toán vui Trường Tiểu học Huỳnh Ngọc Huệ mở "
             "hội thi ghép thẻ số tại sảnh Cung Thiếu nhi Đà Nẵng. Mỗi đội chơi "
             "bốc ngẫu nhiên hai tấm thẻ gỗ khắc hai số tự nhiên A và B rồi đặt "
             "lên bàn giám khảo. Hai tấm thẻ chỉ được xem là hợp cặp khi chúng "
@@ -97,7 +97,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết sinh hoạt câu lạc bộ Tin học tại Trường Tiểu học Trần Cao Vân, "
+            "Trong tiết sinh hoạt câu lạc bộ Tin học tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Thanh Khê, cô giáo giới thiệu về tích giai thừa của số nguyên dương N, "
             "được tính bằng tích mọi số nguyên dương từ 1 đến N. Khi N lớn, kết quả giai "
             "thừa của N có rất nhiều chữ số 0 ở tận cùng khiến học sinh khó quan sát. Bạn "
@@ -186,7 +186,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu, nhóm học sinh yêu toán Trường Tiểu học Phan Thanh "
+            "Chiều thứ sáu, nhóm học sinh yêu toán Trường Tiểu học Huỳnh Ngọc Huệ "
             "cùng nhau trang trí bảng tin lớp bằng hai hàng đèn led song song dọc "
             "hành lang. Cô chủ nhiệm quy ước một cặp số nguyên tố hơn kém nhau "
             "đúng hai đơn vị được gọi là cặp số nguyên tố sinh đôi. Cho trước mốc "
@@ -286,7 +286,7 @@ PROBLEMS = [
             "sông Hàn, các đầu sách truyện tranh được đánh mã số liên tiếp từ 1 "
             "đến N. Cô thủ thư giới thiệu một khái niệm số học khá thú vị: số "
             "nguyên dương k gọi là số phong phú nếu tổng toàn bộ các ước nguyên "
-            "dương nhỏ hơn k lớn hơn chính k. Bạn Thảo Vy Trường Tiểu học Huỳnh "
+            "dương nhỏ hơn k lớn hơn chính k. Bạn Thảo Vy Trường Tiểu học Huỳnh Ngọc Huệ "
             "Ngọc Huệ muốn thống kê xem trên kệ sách có bao nhiêu cuốn mang mã "
             "số phong phú. Em hãy viết mã lệnh giúp Vy đếm thật nhanh."
         ),
@@ -365,7 +365,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Chuẩn bị cho lễ hội công nghệ học sinh phường Hải Châu, câu lạc bộ "
-            "Tin học Trường Tiểu học Hoàng Văn Thụ thiết kế một hệ thống phát "
+            "Tin học Trường Tiểu học Huỳnh Ngọc Huệ thiết kế một hệ thống phát "
             "thẻ dự thi đánh số từ 1 đến N. Ban giám khảo quy định những tấm "
             "thẻ đặc biệt phải mang số hiệu nguyên tố cùng nhau với tổng số thẻ "
             "N, tức là ước chung lớn nhất giữa số thẻ và N đúng bằng một. Do số "
@@ -452,7 +452,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Trong vòng chung kết sân chơi Tin học nhí tại phường Sơn Trà, đội "
-            "Trường Tiểu học Ngô Quyền nhận được một mật mã là số nguyên dương "
+            "Trường Tiểu học Huỳnh Ngọc Huệ nhận được một mật mã là số nguyên dương "
             "N rất lớn để mở kho báu mô phỏng. Để giải khóa, đội cần phân tích "
             "N thành tích các thừa số nguyên tố rồi điền hai thông số vào bảng "
             "điều khiển: số lượng thừa số nguyên tố khác nhau và tổng toàn bộ "
@@ -628,7 +628,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tiết thực hành câu lạc bộ Robot tại Trường Tiểu học Nguyễn Du, "
+            "Trong tiết thực hành câu lạc bộ Robot tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "các bạn học sinh làm quen với dãy đèn tín hiệu chỉ có hai trạng thái "
             "tắt và bật tương ứng với chữ số 0 và chữ số 1. Để nạp mã định danh "
             "cho xe mô hình, mỗi học sinh cần đổi số thứ tự N ở hệ thập phân "
@@ -705,7 +705,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều cuối tuần, nhóm nghiên cứu nhí Trường Tiểu học Đoàn Thị Điểm "
+            "Chiều cuối tuần, nhóm nghiên cứu nhí Trường Tiểu học Huỳnh Ngọc Huệ "
             "tham quan trạm đèn biển trên bán đảo Sơn Trà và nghĩ ra trò chơi "
             "truyền tin bằng chuỗi nhấp nháy hai màu. Mỗi bản tin là một xâu "
             "chỉ gồm các ký tự 0 và 1 biểu thị một số tự nhiên viết ở hệ nhị "
@@ -781,7 +781,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Ở ngày hội đọc sách phường Thanh Khê, ban tổ chức trao tặng cho các "
-            "bạn nhỏ Trường Tiểu học Hai Bà Trưng những chiếc móc khóa in dãy "
+            "bạn nhỏ Trường Tiểu học Huỳnh Ngọc Huệ những chiếc móc khóa in dãy "
             "số nguyên dương N. Để chọn ra chữ số may mắn nhất trên chiếc móc "
             "khóa, mỗi em sẽ đếm xem chữ số nào từ 0 đến 9 xuất hiện nhiều lần "
             "nhất trong N. Trường hợp có nhiều chữ số cùng đạt số lần xuất hiện "
@@ -957,7 +957,7 @@ PROBLEMS = [
             "các biển số nhà mang số chẵn liên tiếp bắt đầu từ 2, 4, 6 cho đến "
             "không vượt quá N. Mỗi chữ số trên biển đều cần một chữ nổi bằng "
             "đồng riêng biệt nên xưởng gia công muốn dự trù tổng số chữ nổi "
-            "phải đúc. Trong giờ toán nâng cao ở Trường Tiểu học Lê Lai, thầy "
+            "phải đúc. Trong giờ toán nâng cao ở Trường Tiểu học Huỳnh Ngọc Huệ, thầy "
             "đặt bài toán mô phỏng với giới hạn N rất lớn. Em hãy tính giúp tổng "
             "số chữ số cần dùng cho toàn bộ dãy biển chẵn này."
         ),
@@ -1039,7 +1039,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong xưởng thủ công Trường Tiểu học Ông Ích Khiêm, nhóm lớp 5D "
+            "Trong xưởng thủ công Trường Tiểu học Huỳnh Ngọc Huệ, nhóm lớp 5D "
             "dựng bộ khung gỗ trang trí gồm N tấm bảng chữ nhật xếp nối tiếp "
             "nhau. Tấm đầu tiên chứa 1 hàng nhân 2 cột ô gỗ nhỏ, tấm thứ hai "
             "chứa 2 hàng nhân 3 cột, tấm thứ ba chứa 3 hàng nhân 4 cột và tiếp "
@@ -1195,7 +1195,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong phòng máy tính Trường Tiểu học Võ Thị Sáu phường Liên Chiểu, "
+            "Trong phòng máy tính Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, "
             "thầy giáo hướng dẫn học sinh tạo một dãy mã khóa tự động từ hai "
             "số khởi đầu A và B. Từ số hạng thứ ba trở đi, mỗi số hạng mới "
             "được tạo bằng cách lấy số hạng đứng ngay trước nó cộng với hai "
@@ -1277,7 +1277,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sân trường Tiểu học Tôn Đức Thắng phường Cẩm Lệ có một bảng ô gạch "
+            "Sân Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê có một bảng ô gạch "
             "đánh số theo từng vòng vuông đồng tâm mở rộng dần ra ngoài. Vòng 1 "
             "chính giữa chỉ có ô số 1, vòng 2 gồm 8 ô từ 2 đến 9, vòng 3 gồm "
             "16 ô từ 10 đến 25 và vòng k kết thúc tại ô (2k - 1)^2. Trong giờ "
@@ -1445,7 +1445,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Trong bảo tàng toán học mini của Trường Tiểu học Hồng Quang, các "
+            "Trong bảo tàng toán học mini của Trường Tiểu học Huỳnh Ngọc Huệ, các "
             "tấm thẻ phân số không rút gọn được xếp thành từng nhóm theo tổng "
             "của tử số và mẫu số tăng dần. Nhóm đầu tiên chỉ có phân số 1/1, "
             "nhóm thứ hai gồm 1/2 rồi đến 2/1, nhóm thứ ba gồm 1/3, 2/2, 3/1 "
@@ -1532,7 +1532,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Khối năm Trường Tiểu học Nguyễn Văn Trỗi tổ chức phong trào giữ "
+            "Khối năm Trường Tiểu học Huỳnh Ngọc Huệ tổ chức phong trào giữ "
             "xanh khu vườn hoa trước cổng trường bằng lịch trực nhật xoay vòng "
             "đều đặn theo từng chu kỳ năm ngày. Trong mỗi chu kỳ, lớp 5A phụ "
             "trách tưới cây vào ngày thứ nhất và ngày thứ hai, lớp 5B đảm nhận "
@@ -1609,7 +1609,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong ngày hội STEM tại Trường Tiểu học Lê Văn Tám, đội robot nhí "
+            "Trong ngày hội STEM tại Trường Tiểu học Huỳnh Ngọc Huệ, đội robot nhí "
             "đặt một mô hình sân đấu hình tròn gồm đúng mười ô đánh số tuần tự "
             "từ 0 đến 9 theo chiều kim đồng hồ. Ban đầu con robot đứng sẵn tại "
             "ô S và chưa có điểm thưởng nào. Ở mỗi bước di chuyển, robot nhảy "
@@ -1779,7 +1779,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Buổi tối cuối tuần bên cầu Rồng lung linh ánh sáng, nhóm học sinh "
-            "Trường Tiểu học Hòa Bình quan sát một vòng đèn trang trí gồm sáu "
+            "Trường Tiểu học Huỳnh Ngọc Huệ quan sát một vòng đèn trang trí gồm sáu "
             "bóng xếp thành vòng tròn đánh số từ 1 đến 6 theo chiều thuận. Lúc "
             "bắt đầu chỉ có bóng số S phát sáng. Cứ mỗi giây trôi qua, ánh sáng "
             "chuyển sang bóng khác theo quy tắc luân phiên: ở giây lẻ thì dịch "
@@ -1856,7 +1856,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong phòng thực hành Tin học Trường Tiểu học Trần Quang Diệu, "
+            "Trong phòng thực hành Tin học Trường Tiểu học Huỳnh Ngọc Huệ, "
             "nhóm học sinh lớp 5 chế tạo một đồng hồ điện tử hai chữ số chuyên "
             "hiển thị phần dư khi chia kết quả phép lũy thừa cho một trăm. Thầy "
             "giáo nhập hai số nguyên dương A và B khá lớn rồi đố cả lớp biết "
@@ -2030,7 +2030,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Khu vườn rau sạch của Trường Tiểu học Hòa Phước mới lắp đặt một "
+            "Khu vườn rau sạch của Trường Tiểu học Huỳnh Ngọc Huệ mới lắp đặt một "
             "máy bơm tưới tự động vận hành theo từng chu kỳ tuần hoàn kéo dài "
             "đúng P phút. Trong mỗi chu kỳ, máy mở van bơm nước suốt A phút "
             "đầu với lưu lượng đều đặn R lít mỗi phút, sau đó tự ngắt nghỉ suốt "

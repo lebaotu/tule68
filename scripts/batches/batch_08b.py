@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ngân hàng bài Tin học trẻ Bảng A1 (Tiểu học - Python)
+Ngân hàng bài Tin học trẻ Bảng A (Tiểu học - Python)
 Đợt 8 - Phần 2 (8B): 20 bài gốc cân bằng 45 bài/dạng cho 6 dạng cuối
 (DL043..DL045, DT043..DT045, MP043..MP045, LH043..LH045, TU042..TU045, TT042..TT045).
 """
@@ -16,7 +16,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Sáng thứ sáu, câu lạc bộ Khí tượng nhí của Trường Tiểu học Trần Cao Vân phường Thanh Khê tổng hợp bảng đo độ ẩm không khí trong vườn trường. "
+            "Sáng thứ sáu, câu lạc bộ Khí tượng nhí của Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê tổng hợp bảng đo độ ẩm không khí trong vườn trường. "
             "Cảm biến ngoài trời đôi khi ghi nhận vài con số vọt lên quá cao hoặc tụt xuống quá thấp so với khung chuẩn mà cô giáo quy định. "
             "Trước khi vẽ biểu đồ trưng bày ở bảng tin, cả nhóm cần điều chỉnh mọi số đo lệch khung về đúng hai mốc giới hạn trên và dưới. "
             "Em hãy tính tổng các số đo sau khi chuẩn hóa cùng số lượt giá trị đã được chỉnh sửa."
@@ -270,7 +270,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ sinh hoạt ngoại khóa tại Trường Tiểu học Lê Quý Đôn phường Hải Châu, thầy giáo tổ chức trò chơi ghép thẻ số may mắn cho cả lớp. "
+            "Trong giờ sinh hoạt ngoại khóa tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, thầy giáo tổ chức trò chơi ghép thẻ số may mắn cho cả lớp. "
             "Mỗi học sinh giữ một tấm thẻ ghi sẵn một số tự nhiên đặt xếp hàng trên bàn giáo viên theo đúng thứ tự danh sách. "
             "Hai tấm thẻ ở hai vị trí khác nhau sẽ tạo thành một cặp ăn ý nếu tổng hai số là số lẻ và đồng thời tích hai số chia hết cho 6. "
             "Em hãy giúp lớp trưởng đếm xem có tất cả bao nhiêu cặp thẻ ăn ý như vậy."
@@ -497,7 +497,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Chiều thứ bảy, sân Trường Tiểu học Phan Đăng Lưu phường Hải Châu rộn ràng tiếng cổ vũ cuộc thi đố vui kiến thức giữa hai đội Sao Mai và Bình Minh. "
+            "Chiều thứ bảy, sân Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê rộn ràng tiếng cổ vũ cuộc thi đố vui kiến thức giữa hai đội Sao Mai và Bình Minh. "
             "Trận chung kết diễn ra qua đúng ba vòng thi hấp dẫn, mỗi vòng hai đội đều được ban giám khảo chấm điểm độc lập. "
             "Đội có tổng điểm ba vòng cao hơn sẽ giành cúp vô địch, còn nếu tổng điểm ngang nhau thì đội nào ghi điểm cao hơn ở vòng ba quyết định sẽ thắng. "
             "Em hãy viết chương trình công bố kết quả cuối cùng của trận đấu."
@@ -583,7 +583,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong vườn sinh thái của Trường Tiểu học Hòa Phước xã Hòa Vang, các bạn đặt một bể chứa nước mưa để tưới rau xanh. "
+            "Trong vườn sinh thái của Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, các bạn đặt một bể chứa nước mưa để tưới rau xanh. "
             "Ban đầu bể cạn hoàn toàn và bắt đầu hứng nước từ ngày thứ nhất theo lịch thời tiết đều đặn hằng tuần. "
             "Sáu ngày đầu tuần nắng ráo nên mỗi ban ngày bể hứng một lượng nước vừa phải, riêng mỗi ngày Chủ Nhật thứ bảy mưa lớn nên lượng hứng tăng vọt. "
             "Nếu bể chưa đầy ngay ban ngày thì đến đêm nước bay hơi bớt một phần cố định; hãy tìm ngày đầu tiên bể đầy."
@@ -671,7 +671,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trên bãi cát phẳng mịn ở biển Mỹ Khê phường Sơn Trà, nhóm học sinh Trường Tiểu học Ngô Mây kẻ một đường thẳng chia thành vô số vạch đều nhau. "
+            "Trên bãi cát phẳng mịn ở biển Mỹ Khê phường Sơn Trà, nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ kẻ một đường thẳng chia thành vô số vạch đều nhau. "
             "Quân cờ gỗ xuất phát từ vạch 0 và chỉ nhảy thẳng về phía trước theo hai kiểu bước xen kẽ rất vui mắt. "
             "Ở những lượt nhảy thứ lẻ quân cờ tiến theo luật bước lẻ, còn ở các lượt thứ chẵn thì tiến theo luật bước chẵn. "
             "Các bạn muốn biết quân cờ cần ít nhất bao nhiêu lượt nhảy để chạm tới hoặc vượt qua vạch đích."
@@ -824,7 +824,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong góc vườn hình vuông lát gạch ô cờ ở Trường Tiểu học Nguyễn Du phường Cẩm Lệ, thầy phụ trách lắp một vòi phun tưới tự động ngay tại góc gốc tọa độ. "
+            "Trong góc vườn hình vuông lát gạch ô cờ ở Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, thầy phụ trách lắp một vòi phun tưới tự động ngay tại góc gốc tọa độ. "
             "Tia nước quay đều phủ kín một góc phần tư hình tròn có bán kính cố định tính từ vị trí đặt vòi phun. "
             "Các chậu hoa nhỏ chỉ được đặt tại những giao điểm có tọa độ nguyên không âm của lưới gạch. "
             "Em hãy đếm xem có tất cả bao nhiêu vị trí đặt chậu hoa nhận được nước tưới từ vòi phun này."
@@ -1059,7 +1059,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại kho dụng cụ học tập của Trường Tiểu học Lý Tự Trọng phường Hải Châu, bác bảo vệ nhờ các bạn xếp gọn một lô hộp mô hình toán học. "
+            "Tại kho dụng cụ học tập của Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, bác bảo vệ nhờ các bạn xếp gọn một lô hộp mô hình toán học. "
             "Trong phòng có sẵn hai chiếc kệ riêng biệt để phân loại hộp theo kích cỡ chuẩn mà nhà trường quy định. "
             "Những hộp cao không vượt quá ngưỡng chuẩn được xếp chồng lên kệ thứ nhất, còn các hộp cao hơn xếp chồng lên kệ thứ hai. "
             "Bác bảo vệ cần biết chiều cao của chồng hộp trên kệ cao hơn để chừa đủ khoảng trống sát trần."
@@ -1550,7 +1550,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Trường Tiểu học Núi Thành phường Hải Châu triển khai kế hoạch tiết kiệm năng lượng dài hạn cho toàn bộ phòng học và thư viện. "
+            "Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê triển khai kế hoạch tiết kiệm năng lượng dài hạn cho toàn bộ phòng học và thư viện. "
             "Hằng tháng nhà trường được cấp một định mức điện năng hỗ trợ miễn phí, chỉ phần dùng vượt quá định mức mới phải trả tiền theo đơn giá quy định. "
             "Mỗi năm gồm đúng ba tháng nghỉ hè tiêu thụ điện ở mức thấp và chín tháng học chính khóa tiêu thụ điện ở mức cao hơn. "
             "Hãy giúp cô kế toán dự toán tổng lượng điện tiêu thụ cùng tổng tiền điện phải trả trong nhiều năm liên tiếp."

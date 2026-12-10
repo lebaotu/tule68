@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 8a: 20 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 8a: 20 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Cân bằng đủ 45 bài/dạng cho 6 dạng đầu (so-hoc, chu-so, day-so, chu-ky,
 xau-ky-tu, thoi-gian) cùng 1 bài mở đầu danh-sach (DL042).
 """
@@ -16,7 +16,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu, lớp 5C Trường Tiểu học Phù Đổng, phường Hải Châu tổ "
+            "Chiều thứ sáu, lớp 5C Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê tổ "
             "chức làm lồng đèn giấy chuẩn bị đêm hội Trung thu bên bờ sông Hàn. "
             "Cô giáo phát cho nhóm của bạn Gia Huy A thanh tre ngắn và B mảnh giấy "
             "kiếng màu để chia đều vào các túi quà thủ công sao cho không dư thanh "
@@ -99,7 +99,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong buổi tham quan Bảo tàng Đà Nẵng cuối tuần, đội câu lạc bộ Tin "
-            "học Trường Tiểu học Trần Cao Vân, phường Thanh Khê tham gia thử thách "
+            "học Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê tham gia thử thách "
             "mở khóa hộp kho báu mô phỏng. Mật mã của hộp là một số nguyên dương "
             "nhỏ nhất có đúng K chữ số và phải chia hết đồng thời cho hai số khóa "
             "A và B ghi trên nắp hộp. Vì số chữ số K có thể lên tới mười lăm nên "
@@ -178,7 +178,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Sân trường Tiểu học Lê Quý Đôn, phường Hải Châu vừa được lát mới bằng "
+            "Sân Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê vừa được lát mới bằng "
             "N viên gạch hoa hình vuông cùng kích thước để làm khu vực trưng bày "
             "tranh vẽ thiếu nhi Đà Nẵng. Thầy hiệu trưởng muốn xếp toàn bộ N viên "
             "gạch thành một hình chữ nhật khít hoàn toàn gồm a hàng và b cột, với "
@@ -254,7 +254,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Mùa hè này, câu lạc bộ Khoa học vui Trường Tiểu học Lý Tự Trọng, phường "
+            "Mùa hè này, câu lạc bộ Khoa học vui Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Sơn Trà tổ chức chuyến dã ngoại tìm hiểu thiên nhiên gần bãi biển Mỹ Khê. "
             "Mỗi chiếc mũ tai bèo phát cho đội viên được thêu một mã số nguyên dương "
             "N phía sau vành mũ. Ban tổ chức gọi những chiếc mũ có mã số chỉ gồm "
@@ -334,7 +334,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành Toán ở Trường Tiểu học Nguyễn Văn Trỗi, phường Liên "
+            "Trong giờ thực hành Toán ở Trường Tiểu học Huỳnh Ngọc Huệ, phường Liên "
             "Chiểu, cô giáo đưa ra trò chơi vòng quay số may mắn cho cả lớp. "
             "Mỗi học sinh bốc một thẻ số tự nhiên N trong hộp gỗ và quay kim chỉ vào "
             "một hệ số nhân K có một chữ số. Sau khi tính tích của N và K, điểm số "
@@ -413,7 +413,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Thư viện Trường Tiểu học Phan Thanh, phường Hải Châu đang chuẩn bị đóng "
+            "Thư viện Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê đang chuẩn bị đóng "
             "tem mã số cho toàn bộ kho sách mới nhập về, đánh số liên tiếp từ 1 đến "
             "N không bỏ sót quyển nào. Để in sẵn đủ bộ chữ số dán gáy sách, cô thủ "
             "thư cần biết chính xác chữ số 0 sẽ xuất hiện bao nhiêu lần trên toàn bộ "
@@ -495,7 +495,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Ở khu triển lãm công nghệ thiếu nhi bên công viên 29 Tháng 3, bạn Ngọc "
-            "Hân lớp 5A Trường Tiểu học Ông Ích Khiêm, phường Thanh Khê rất thích mô "
+            "Hân lớp 5A Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê rất thích mô "
             "hình máy đếm vé thông minh. Mỗi lượt khách đi qua cổng nhận một mã vé "
             "tăng dần từ 1 đến N. Cuối ngày, màn hình máy hiển thị hai thông số kiểm "
             "tra: tổng tất cả các chữ số có mặt trên toàn bộ N tấm vé đã phát và số "
@@ -578,7 +578,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại vườn ươm sinh học của Trường Tiểu học Võ Thị Sáu, phường Hải Châu, "
+            "Tại vườn ươm sinh học của Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, "
             "bạn Hoàng Nam đang ghi chép số chồi lá trên một nhánh cây mẫu qua từng "
             "tuần. Ở tuần đầu tiên, nhánh cây có đúng A chồi lá. Từ tuần thứ hai trở "
             "đi, số chồi lá ở mỗi tuần luôn bằng hai lần số chồi lá của tuần ngay "
@@ -651,7 +651,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Câu lạc bộ Mỹ thuật Trường Tiểu học Hai Bà Trưng, phường Sơn Trà đang "
+            "Câu lạc bộ Mỹ thuật Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê đang "
             "dựng mô hình tháp gạch vuông bằng các tấm bìa cứng để trưng bày ở hội "
             "trại xuân. Tháp gồm N tầng xếp chồng lên nhau: tầng trên cùng là hình "
             "vuông cạnh 1 ô, tầng thứ hai là hình vuông cạnh 3 ô, tầng thứ ba cạnh "
@@ -796,7 +796,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Buổi tối cùng gia đình ngắm biển từ bán đảo Sơn Trà, bạn Khánh Vy lớp "
-            "4B Trường Tiểu học Nguyễn Đình Chiểu rất chăm chú quan sát ngọn hải đăng "
+            "4B Trường Tiểu học Huỳnh Ngọc Huệ rất chăm chú quan sát ngọn hải đăng "
             "phát tín hiệu ngoài khơi vịnh Đà Nẵng. Đèn hải đăng hoạt động đều đặn theo "
             "một chu kỳ lặp lại mỗi 6 giây: giây thứ 1 và giây thứ 2 đèn sáng màu trắng, "
             "giây thứ 3 chuyển sang màu xanh, giây thứ 4 và giây thứ 5 sáng màu đỏ, "
@@ -871,7 +871,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại xưởng STEM Trường Tiểu học Núi Thành, phường Hải Châu, bạn Anh Khoa "
+            "Tại xưởng STEM Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, bạn Anh Khoa "
             "lắp hai bánh răng gỗ có số răng lần lượt là A và B. Ở giây 0, răng số 1 "
             "của cả hai bánh răng cùng nằm ngay vạch đỏ. Mỗi giây sau đó, cả hai bánh "
             "răng đều nhích đúng 1 răng. Từ giây 1 đến giây T, hễ răng số 1 của bánh "
@@ -950,7 +950,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ tiếng Anh tăng cường tại Trường Tiểu học Điện Biên Phủ, phường "
+            "Trong giờ tiếng Anh tăng cường tại Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Thanh Khê, cô giáo chiếu lên bảng một câu tiếng Anh ngắn giới thiệu về "
             "ẩm thực và bãi biển Đà Nẵng. Nhiệm vụ của tổ bạn Bảo Trâm là tìm thật "
             "nhanh có bao nhiêu từ trong câu bắt đầu bằng một trong năm chữ cái nguyên "
@@ -1025,7 +1025,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trước ngày hội trại giao lưu học sinh giỏi Tin học phường Ngũ Hành Sơn, "
-            "nhóm bạn Trường Tiểu học Lê Lai thiết kế trò chơi gửi mật thư giữa các "
+            "nhóm bạn Trường Tiểu học Huỳnh Ngọc Huệ thiết kế trò chơi gửi mật thư giữa các "
             "trạm dọc theo đường ven biển. Thay vì dịch cố định một số bước như mật "
             "mã cổ điển, nhóm quy ước ký tự đứng ở vị trí thứ i (đếm từ 1) trong bản "
             "tin sẽ được dịch tiến đúng i bước theo vòng tròn bảng chữ cái từ a đến z. "
@@ -1098,7 +1098,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Hai chị em Thảo Nhi và Gia Hân ở Trường Tiểu học Bạch Đằng, phường Hải "
+            "Hai chị em Thảo Nhi và Gia Hân ở Trường Tiểu học Huỳnh Ngọc Huệ, phường Hải "
             "Châu cùng chơi trò ghép chữ bằng các miếng gỗ in chữ cái thường. "
             "Thảo Nhi đang có khay chữ cái tạo thành xâu A, còn Gia Hân có khay chữ "
             "cái tạo thành xâu B. Hai chị em muốn chọn ra cùng một tập chữ cái (được "
@@ -1185,7 +1185,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Phòng Tin học Trường Tiểu học Hòa Quý, phường Ngũ Hành Sơn vừa lắp một "
+            "Phòng Tin học Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê vừa lắp một "
             "bảng đồng hồ điện tử hiển thị giờ, phút và giây theo định dạng 24 giờ "
             "để báo giờ thi trực tuyến. Trong lúc thử nghiệm bàn phím nhập mốc hẹn "
             "giờ, bạn Tuấn Kiệt đôi khi gõ nhầm những con số vượt quá giới hạn thực "
@@ -1266,7 +1266,7 @@ PROBLEMS = [
         "story": (
             "Sáng chủ nhật, giải bơi thiếu nhi Hội khỏe Phù Đổng thành phố Đà Nẵng "
             "diễn ra sôi nổi tại Câu lạc bộ bơi lặn đường 2 Tháng 9. Bạn Đức Anh học "
-            "sinh Trường Tiểu học Hoàng Diệu tham gia nội dung tiếp sức gồm đúng ba "
+            "sinh Trường Tiểu học Huỳnh Ngọc Huệ tham gia nội dung tiếp sức gồm đúng ba "
             "chặng bơi liên tiếp. Trọng tài bấm giờ ghi lại thành tích của mỗi chặng "
             "theo số phút và số giây riêng biệt. Sau khi kết thúc đường đua, Đức Anh "
             "muốn cộng gộp cả ba chặng thành tổng số phút nguyên và số giây lẻ còn lại."
@@ -1341,7 +1341,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Đội phóng viên nhỏ của Trường Tiểu học Hòa Ninh, xã Hòa Vang đang "
+            "Đội phóng viên nhỏ của Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê đang "
             "biên tập chuyên đề lịch sử thế giới theo dương lịch hiện đại. Trong một "
             "câu đố thú vị của chuyên mục, các bạn cần thống kê từ năm A đến năm B "
             "(tính cả hai năm đầu cuối) có bao nhiêu năm vừa là năm chẵn vừa không "
@@ -1416,7 +1416,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Hệ thống chuông điện tử tự động của Trường Tiểu học Trần Quang Diệu, "
+            "Hệ thống chuông điện tử tự động của Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Cẩm Lệ được cài đặt chế độ thử nghiệm hoạt động liên tục suốt ngày "
             "đêm để kiểm tra độ bền. Chuông reo lần thứ nhất đúng vào lúc 7 giờ 0 phút "
             "của ngày thứ 1, và sau đó cứ đều đặn cách nhau đúng P phút lại reo một "

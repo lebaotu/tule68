@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 9c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 9c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Bổ sung đủ 7 bài mới cho mỗi dạng trong 4 dạng cuối:
 - luoi-hinh (LH046..LH052)
 - mo-phong  (MP046..MP052)
@@ -21,7 +21,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, câu lạc bộ Khoa học vui Trường Tiểu học Phù Đổng, "
+            "Sáng chủ nhật, câu lạc bộ Khoa học vui Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Hải Châu tổ chức buổi lắp ghép giá sách mini bằng các thanh "
             "gỗ thông tái chế. Bạn Minh Khang nhặt ra ba thanh gỗ thẳng có độ "
             "dài nguyên dương lần lượt là A, B và C mi-li-mét để đóng làm ke "
@@ -103,7 +103,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong giờ câu lạc bộ Toán tư duy ở Trường Tiểu học Nguyễn Du, "
+            "Trong giờ câu lạc bộ Toán tư duy ở Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Thanh Khê, cô giáo mang đến bộ thước mô hình nhiều đa "
             "giác lồi làm bằng mica trong suốt. Bạn Bảo Trâm rất hứng thú khi "
             "thử căng dây chỉ nối các đỉnh không kề nhau trên mỗi tấm mica để "
@@ -183,7 +183,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Để chuẩn bị cho hội chợ sách mùa hè gần cầu Rồng, đội sao đỏ "
-            "Trường Tiểu học Ngô Gia Tự, phường Sơn Trà kẻ một bảng ô vuông "
+            "Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê kẻ một bảng ô vuông "
             "kích thước N hàng và N cột trên sân gạch lát hoa. Trong mỗi ô "
             "vuông, các bạn đặt một số lượng nhãn vở nguyên dương để chia quà "
             "cho từng lớp. Ban tổ chức quyết định thu gom toàn bộ nhãn vở nằm "
@@ -320,7 +320,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Cuối tháng, lớp 5A Trường Tiểu học Lương Thế Vinh, phường An Hải "
+            "Cuối tháng, lớp 5A Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê "
             "tổng hợp bảng điểm thi đua gồm M hàng tương ứng M tổ và N cột "
             "tương ứng N tiêu chí đánh giá. Tuy nhiên, khi dán lên bảng tin dọc "
             "ở hành lang lớp học, bảng ngang lại quá rộng nên không vừa khung "
@@ -539,7 +539,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Sân trường Tiểu học Nguyễn Văn Trỗi, phường Liên Chiểu vừa lắp "
+            "Sân Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê vừa lắp "
             "đặt ba tấm lưới che nắng hình chữ nhật ở ba tầng cao khác nhau "
             "có cạnh song song với hai trục tường sân. Vào buổi trưa đứng bóng, "
             "vùng sân nằm dưới đồng thời cả ba tấm lưới là nơi mát mẻ nhất "
@@ -855,7 +855,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại phòng STEM Trường Tiểu học Hòa Tiến 1, xã Hòa Tiến, nhóm bạn "
+            "Tại phòng STEM Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, nhóm bạn "
             "Tuấn Kiệt thử nghiệm chú robot lắp ráp chạy dọc một thanh ray thẳng "
             "có đánh vạch mốc 0 ở chính giữa. Ban đầu robot đứng yên tại đúng "
             "vạch 0, sau đó lần lượt thực hiện chuỗi lệnh gồm hai ký tự L để lùi "
@@ -942,7 +942,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Thư viện xanh của Trường Tiểu học Hòa Khương, xã Hòa Vang vừa "
+            "Thư viện xanh của Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê vừa "
             "tiếp nhận một lô N cuốn truyện thiếu nhi mới, mỗi cuốn đều được "
             "dán một mã số nguyên dương riêng. Để học sinh dễ tra cứu nhanh, "
             "cô thủ thư nhờ bạn Khánh Vy tách toàn bộ lô sách sang hai ngăn "
@@ -1036,7 +1036,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong ngày hội trò chơi dân gian tại Trường Tiểu học Hòa Ninh, "
+            "Trong ngày hội trò chơi dân gian tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "xã Bà Nà, các anh chị phụ trách vẽ N ô tròn đánh số từ 1 đến N "
             "trên sân cỏ. Trong mỗi ô số i có vẽ sẵn một mũi tên chỉ thẳng "
             "tới ô số p_i. Bạn Quốc Anh đứng ở ô số 1 và liên tục nhảy theo "
@@ -1483,7 +1483,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Sáng thứ năm, thầy thể dục Trường Tiểu học Trần Quốc Toản, "
+            "Sáng thứ năm, thầy thể dục Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Sơn Trà tổ chức kiểm tra nội dung chạy bền 500 mét trên "
             "sân vận động trường. Thành tích của mỗi học sinh được bấm đồng "
             "hồ ghi lại thành số nguyên T tính bằng giây. Nhà trường quy định "
@@ -1646,7 +1646,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Khối 5 Trường Tiểu học Ngô Sĩ Liên, phường Liên Chiểu tổ chức "
+            "Khối 5 Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê tổ chức "
             "chuyến dã ngoại học tập sinh thái cho N học sinh. Công ty vận "
             "tải cung cấp hai loại xe: xe lớn chở tối đa A học sinh với giá "
             "thuê P nghìn đồng mỗi chiếc và xe nhỏ chở tối đa B học sinh với "
@@ -1988,7 +1988,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong tuần lễ đọc sách ở Trường Tiểu học Bế Văn Đàn, phường Hải "
+            "Trong tuần lễ đọc sách ở Trường Tiểu học Huỳnh Ngọc Huệ, phường Hải "
             "Châu, bạn Tường Vy tham gia N trạm trò chơi đố vui và ghi được "
             "số điểm thưởng tương ứng trên từng phiếu. Theo thể lệ bốc thăm "
             "vòng chung kết, mỗi thí sinh được chọn ra đúng 3 phiếu ở 3 trạm "
@@ -2081,7 +2081,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ bảy, nhóm học sinh Trường Tiểu học Phan Phu Tiên, "
+            "Chiều thứ bảy, nhóm học sinh Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Liên Chiểu đo chiều cao của N cây hoa giấy mới trồng dọc "
             "bờ kè công viên. Bạn Bảo Long ghi lại toàn bộ N số đo tính theo "
             "xăng-ti-mét để lập báo cáo theo dõi tốc độ sinh trưởng. Cô giáo "
@@ -2169,7 +2169,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Nhân dịp ngày Nhà giáo Việt Nam, lớp 4B Trường Tiểu học Ông Ích "
+            "Nhân dịp ngày Nhà giáo Việt Nam, lớp 4B Trường Tiểu học Huỳnh Ngọc Huệ "
             "Khiêm, phường Thanh Khê gom quỹ được M nghìn đồng để mua quà lưu "
             "niệm ở hội chợ thủ công. Gian hàng trưng bày N món quà khác nhau "
             "có giá bán lần lượt là a_i nghìn đồng. Lớp lại may mắn nhận được "
@@ -2259,7 +2259,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Thư viện Trường Tiểu học An Hải, phường An Hải cần chuyển N thùng "
+            "Thư viện Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê cần chuyển N thùng "
             "sách giáo khoa xếp thành một hàng dài vào kho mới theo đúng thứ "
             "tự từ thùng đầu tiên đến thùng cuối cùng. Thùng thứ i nặng a_i "
             "ki-lô-gam, còn chiếc xe đẩy tay mỗi chuyến chỉ chở được tổng khối "
@@ -2349,7 +2349,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong góc sáng tạo của lớp 5D Trường Tiểu học Hoa Lư, phường Sơn "
+            "Trong góc sáng tạo của lớp 5D Trường Tiểu học Huỳnh Ngọc Huệ, phường Sơn "
             "Trà, bạn Minh Nhật xếp N cột gạch đồ chơi đứng cạnh nhau với độ "
             "cao lần lượt là a_1, a_2, ..., a_N viên. Để đặt một tấm bảng gỗ "
             "phẳng lên phía trên làm mô hình sân khấu, tất cả các cột gạch bắt "
@@ -2434,7 +2434,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Đội đồng diễn thể dục của Trường Tiểu học Hòa Phước, xã Hòa Tiến "
+            "Đội đồng diễn thể dục của Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê "
             "có N học sinh với số đo cỡ chân lần lượt là a_1, ..., a_N. Phòng "
             "thiết bị hiện có sẵn đúng N đôi giày thể thao mang các kích cỡ "
             "b_1, ..., b_N. Để mọi thành viên đều chạy nhảy thoải mái nhất, "
@@ -2559,7 +2559,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Dọc hàng rào vườn trường Tiểu học Hòa Sơn, xã Bà Nà có xếp một "
+            "Dọc hàng rào vườn Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê có xếp một "
             "hàng thẳng gồm N chậu hoa cúc mâm xôi đánh số từ 1 đến N, chậu "
             "thứ i có số bông đẹp là a_i. Chuẩn bị cho lễ đón khách, thầy tổng "
             "phụ trách muốn mang một số chậu lên trang trí lễ đài nhưng phải "

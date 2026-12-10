@@ -3318,7 +3318,7 @@ PROBLEMS = [{'id': 'DS119',
   'category': 'thoi-gian',
   'outputType': 'multi_num',
   'largeLimit': False,
-  'story': 'Cổng trường Trường Tiểu học Huỳnh Ngọc Huệ gắn máy chấm công tự động ghi lại N mốc thời gian (giờ, phút, '
+  'story': 'Cổng Trường Tiểu học Huỳnh Ngọc Huệ gắn máy chấm công tự động ghi lại N mốc thời gian (giờ, phút, '
            'giây) các xe đưa đón học sinh ra vào trong cùng một ngày. Ban quản lý muốn quy đổi toàn bộ các mốc giờ về '
            'đơn vị giây tính từ 00:00:00 để thống kê nhanh: mốc sớm nhất (giây), mốc muộn nhất (giây) và khoảng thời '
            'gian kéo dài giữa chuyến sớm nhất và chuyến muộn nhất trong ngày.',

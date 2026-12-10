@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 14c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 14c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Bổ sung đủ 7 bài mới cho mỗi dạng trong 4 dạng cuối:
 - luoi-hinh (LH081..LH087)
 - mo-phong  (MP081..MP087)

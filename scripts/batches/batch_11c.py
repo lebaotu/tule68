@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 11c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 11c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Bổ sung đủ 7 bài mới cho mỗi dạng trong 4 dạng cuối:
 - luoi-hinh (LH060..LH066)
 - mo-phong  (MP060..MP066)
@@ -21,7 +21,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, câu lạc bộ khoa học nhí Trường Tiểu học Phù Đổng, "
+            "Sáng chủ nhật, câu lạc bộ khoa học nhí Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Hải Châu tổ chức trò chơi tìm kho báu trên sân gạch vuông. "
             "Thầy phụ trách vẽ một vòng tròn an toàn có tâm tại tọa độ nguyên "
             "(CX, CY) và bán kính R mét. Bé Minh Khôi cầm la bàn đi tới vị trí "
@@ -192,7 +192,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại hội chợ STEM của Trường Tiểu học Ngô Mây, phường Sơn Trà, cô "
+            "Tại hội chợ STEM của Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, cô "
             "giáo bày một bảng vuông kích thước N hàng nhân N cột chứa các thẻ "
             "điểm thưởng. Các bạn học sinh phải ghép mảnh nam châm dọc theo đường "
             "chéo phụ chạy từ góc trên bên phải xuống góc dưới bên trái của bảng "
@@ -327,7 +327,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Trong phòng máy tính Trường Tiểu học Nguyễn Tri Phương, phường An "
+            "Trong phòng máy tính Trường Tiểu học Huỳnh Ngọc Huệ, phường An "
             "Hải, nhóm thiết kế tranh điểm ảnh vừa vẽ xong một bức tranh nhỏ biểu "
             "diễn bằng bảng số gồm M hàng và N cột, mỗi số tương ứng một mã màu. "
             "Khi in thử lên giấy dán cửa kính, bạn Thảo Nguyên phát hiện hình bị "
@@ -415,7 +415,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối học kỳ một, Trường Tiểu học Thái Thị Bôi, phường Cẩm Lệ tổng "
+            "Cuối học kỳ một, Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê tổng "
             "kết phong trào thi đua đọc sách của M lớp khối năm qua N tuần học "
             "liên tiếp. Cô tổng phụ trách lập một bảng điểm gồm M hàng và N cột, "
             "trong đó mỗi ô ghi số quyển sách một lớp đọc được trong tuần tương "
@@ -511,7 +511,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Nhóm nghiên cứu rô-bốt mini Trường Tiểu học Ngô Sĩ Liên, phường "
+            "Nhóm nghiên cứu rô-bốt mini Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Liên Chiểu thiết kế một bản đồ sân tập hình chữ nhật với các điểm "
             "giao lưới có tọa độ nguyên (x, y) thỏa mãn x từ 0 đến A và y từ 0 "
             "đến B. Từ trạm sạc đặt ngay gốc tọa độ (0, 0), rô-bốt chỉ đi dọc "
@@ -598,7 +598,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Ban giám hiệu Trường Tiểu học Lê Bá Trinh, phường Ngũ Hành Sơn dự "
+            "Ban giám hiệu Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê dự "
             "kiến lát lại khoảng sân chơi hình chữ nhật kích thước M hàng nhân "
             "N cột ô gạch vuông theo họa tiết bàn cờ xen kẽ hai màu đen và trắng. "
             "Theo bản vẽ của kiến trúc sư, ô góc trên bên trái ở hàng 1 cột 1 "
@@ -863,7 +863,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Giờ ra chơi ở Trường Tiểu học Hòa Tiến 1, xã Hòa Tiến, bạn Nhật "
+            "Giờ ra chơi ở Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, bạn Nhật "
             "Minh bày trò điều khiển quân cờ trên băng giấy N ô đánh số từ 1 "
             "đến N. Quân cờ xuất phát tại ô 1 rồi nhận từng lệnh trong xâu S: "
             "chữ L lùi 1 ô nhưng chặn ở 1, chữ R tiến 1 ô nhưng chặn ở N, còn "
@@ -1059,7 +1059,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sau buổi học cờ vua ở Trường Tiểu học Nguyễn Du, phường Hải Châu, "
+            "Sau buổi học cờ vua ở Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, "
             "hai bạn An và Bình chơi trò lật thẻ số. Mỗi bạn cầm một chồng N lá "
             "thẻ xếp sẵn, ban đầu cả hai có 0 điểm. Mỗi lượt thứ i, hai bạn lật "
             "lá thứ i: ai lớn hơn cộng hiệu hai lá vào điểm của mình, còn nếu "
@@ -1197,7 +1197,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong phòng thí nghiệm vật lý vui ở Trường Tiểu học Điện Biên Phủ, "
+            "Trong phòng thí nghiệm vật lý vui ở Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Thanh Khê, thầy giáo lắp một rãnh trượt thẳng dài đúng L "
             "đơn vị có hai tấm chắn nảy đặt ở hai đầu tọa độ 0 và L. Một quả "
             "bóng nhựa nhỏ xuất phát tại mốc 0 và lăn đều sang phải với vận tốc "
@@ -1278,7 +1278,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Bạn Hoàng Phúc học sinh lớp 5D Trường Tiểu học Hai Bà Trưng, "
+            "Bạn Hoàng Phúc học sinh lớp 5D Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Sơn Trà sưu tầm một hộp gỗ chứa đúng N viên bi thủy tinh. "
             "Mỗi ngày Phúc rút bi theo quy luật tăng dần: ngày 1 lấy 1 viên, "
             "ngày 2 lấy 2 viên, ngày 3 lấy 3 viên và cứ thế tiếp diễn. Tới ngày "
@@ -1447,7 +1447,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Hội chợ xuân Trường Tiểu học Bế Văn Đàn, phường Thanh Khê năm nay "
+            "Hội chợ xuân Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê năm nay "
             "rất nhộn nhịp, lớp 5C mở gian hàng nước cam tươi gây quỹ ủng hộ "
             "thư viện xanh. Các bạn đã mua sẵn N quả cam sành mọng nước và thống "
             "nhất công thức pha chuẩn: mỗi cốc nước cam cần vắt đúng K quả cam "
@@ -1699,7 +1699,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Để quảng bá đêm văn nghệ từ thiện Trường Tiểu học Võ Thị Sáu, "
+            "Để quảng bá đêm văn nghệ từ thiện Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Ngũ Hành Sơn, ban tổ chức cần in ít nhất N tờ rơi. Tiệm in "
             "áp dụng ba mức giá trọn đơn: dưới 100 tờ giá P1 đồng mỗi tờ, từ "
             "100 đến 499 tờ giá P2 đồng mỗi tờ, từ 500 tờ trở lên giá P3 đồng "
@@ -2062,7 +2062,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong gian hàng trao đổi đồ chơi cũ tại Trường Tiểu học Phan Thanh, "
+            "Trong gian hàng trao đổi đồ chơi cũ tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Hải Châu có N món đồ chơi ghi rõ số phiếu điểm đổi quà là "
             "a_1, a_2, ..., a_N. Nhóm bạn lớp 5B dự định chọn mua đúng K món đồ "
             "bất kỳ để trưng bày trong góc sinh hoạt cuối tuần. Để dự trù ngân "
@@ -2239,7 +2239,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành lập trình tại Trường Tiểu học Lê Lai, phường "
+            "Trong giờ thực hành lập trình tại Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "An Hải, bạn Quốc Bảo thiết kế mê cung lưới kích thước M hàng nhân "
             "N cột. Mỗi ô (i, j) chứa số nguyên dương a_ij là số đồng xu vàng "
             "nhân vật nhặt được khi đi qua. Nhân vật xuất phát từ ô (1, 1) đến "
@@ -2433,7 +2433,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuyến xe chở học sinh Trường Tiểu học Lâm Quang Thự, xã Hòa Vang "
+            "Chuyến xe chở học sinh Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê "
             "đi tham quan phải qua N chặng đường dài d_1, d_2, ..., d_N ki-lô-mét. "
             "Đầu mỗi chặng thứ i có trạm nhiên liệu bán với giá p_i đồng mỗi "
             "ki-lô-mét chạy xe. Nhờ bình chứa dự phòng không giới hạn dung tích, "

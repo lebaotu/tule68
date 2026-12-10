@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 11a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 11a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A (Python)
 Phủ 4 nhóm: so-hoc (SH061–SH067), chu-so (CS061–CS067),
 xau-ky-tu (XK060–XK067), danh-sach (DL060–DL066).
 """
@@ -20,7 +20,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Giờ sinh hoạt câu lạc bộ Toán vui tại Trường Tiểu học Hoàng Văn Thụ ở phường Hải Châu "
+            "Giờ sinh hoạt câu lạc bộ Toán vui tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê "
             "mở màn bằng trò chơi xếp tháp khối gỗ theo quy tắc nhân ba. Tầng đầu tiên có đúng một "
             "khối gỗ, mỗi tầng kế tiếp có số khối gấp ba lần tầng trước tạo nên dãy 1, 3, 9 rồi 27. "
             "Cô giáo đưa cho bạn Bảo An một phiếu ghi số nguyên dương N là số khối gỗ trong hộp. "
@@ -181,7 +181,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Ở thư viện xanh của Trường Tiểu học Ngô Mây tại phường Sơn Trà, bạn Minh Triết đọc "
+            "Ở thư viện xanh của Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, bạn Minh Triết đọc "
             "cuốn sách kể về những cặp số nguyên tố sinh đôi cách nhau hai đơn vị như 3 và 5 hay "
             "11 và 13. Cậu chợt nảy ra thắc mắc ngược lại: trong các số nguyên tố từ 2 đến N, có "
             "bao nhiêu số đứng lẻ loi, nghĩa là cả p - 2 lẫn p + 2 đều không phải số nguyên tố? "
@@ -267,7 +267,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Nhân ngày hội đôi bạn cùng tiến tại Trường Tiểu học Nguyễn Thái Học ở phường An Hải, "
+            "Nhân ngày hội đôi bạn cùng tiến tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "cô phụ trách phát cho mỗi đôi bạn hai thẻ mang hai số nguyên dương phân biệt A và B. "
             "Hai số khác nhau gọi là cặp số thân thiết nếu tổng ước nguyên dương nhỏ hơn A của A "
             "bằng B, đồng thời tổng ước nguyên dương nhỏ hơn B của B cũng bằng A. Đôi bạn Thảo Nhi "
@@ -354,7 +354,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Buổi ôn luyện đội tuyển Tin học trẻ tại Trường Tiểu học Trần Nhân Tông ở phường Cẩm Lệ "
+            "Buổi ôn luyện đội tuyển Tin học trẻ tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê "
             "thêm sôi nổi khi thầy giáo giới thiệu giả thuyết Goldbach: mọi số chẵn lớn hơn 4 đều "
             "viết được thành tổng hai số nguyên tố. Khi số chẵn N có nhiều cách tách, thầy yêu cầu "
             "chọn cặp nguyên tố p <= q có tổng bằng N sao cho hiệu q - p nhỏ nhất. Bạn Quang Huy "
@@ -528,7 +528,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong chuyên đề Số học nâng cao tại Trường Tiểu học Lê Lai ở phường Ngũ Hành Sơn, "
+            "Trong chuyên đề Số học nâng cao tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "cô giáo giao cho cả lớp một thử thách thú vị về số có đúng ba ước nguyên dương. "
             "Sau ít phút suy nghĩ, bạn Khánh Linh phát hiện ra chỉ những số dạng bình phương của "
             "một số nguyên tố như 4, 9 hay 25 mới sở hữu đúng ba ước là 1, p và p^2. Bây giờ cô "
@@ -631,7 +631,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Ở góc sáng tạo của Trường Tiểu học Võ Thị Sáu tại phường Hòa Xuân, các bạn nhỏ thiết "
+            "Ở góc sáng tạo của Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, các bạn nhỏ thiết "
             "kế mã kiểm tra cho thẻ mượn sách thư viện. Mỗi thẻ ghi số nguyên dương N có từ ba chữ "
             "số trở lên, đánh vị trí từ trái sang phải bắt đầu từ 1. Thủ thư chỉ cộng những chữ số "
             "tại các vị trí chia hết cho 3 như vị trí 3 hay vị trí 6 để tạo mã rút gọn. Bạn Ngọc "
@@ -706,7 +706,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Chiều thứ Sáu ở Trường Tiểu học Hòa Phong tại xã Hòa Vang, câu lạc bộ Tin học tổ chức "
+            "Chiều thứ Sáu ở Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, câu lạc bộ Tin học tổ chức "
             "cuộc thi săn tìm những con số kỷ luật. Cô giáo định nghĩa một số nguyên dương N được "
             "gọi là số kỷ luật nếu nó không chứa chữ số 0 nào và bản thân N chia hết cho từng chữ "
             "số cấu tạo nên nó, chẳng hạn số 128 chia hết cho cả 1, 2 lẫn 8. Bạn Hoàng Nam vừa rút "
@@ -950,7 +950,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại phòng máy Trường Tiểu học Phù Đổng ở phường Hải Châu, đồng hồ đếm số phiếu dự thi "
+            "Tại phòng máy Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, đồng hồ đếm số phiếu dự thi "
             "đang dừng tại số nguyên dương N có thể tới một nghìn tỷ. Quy định vòng chung kết yêu "
             "cầu mã số may mắn tiếp theo phải lớn hơn hoặc bằng N và chỉ gồm toàn chữ số lẻ "
             "1, 3, 5, 7, 9. Đếm tăng từng đơn vị sẽ quá chậm với số lớn. Bạn Bảo Châu cần tìm ngay "
@@ -1111,7 +1111,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Ở lớp bồi dưỡng Tin học của Trường Tiểu học Hải Vân tại phường Liên Chiểu, cô giáo đưa "
+            "Ở lớp bồi dưỡng Tin học của Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, cô giáo đưa "
             "ra một hộp thẻ chữ số rất dài tạo thành số nguyên dương N có thể lên đến mười tám chữ "
             "số. Thử thách của buổi học là sắp xếp lại toàn bộ các tấm thẻ chữ số của N để ghép ra "
             "hai số nguyên mới: số lớn nhất có thể và số nhỏ nhất hợp lệ (không được đặt chữ số 0 "
@@ -1274,7 +1274,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành gõ bàn phím tại Trường Tiểu học Nguyễn Du ở phường An Hải, phím "
+            "Trong giờ thực hành gõ bàn phím tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, phím "
             "của bạn Gia Bảo bị kẹt nhẹ nên thỉnh thoảng một ký tự bị gõ lặp liền nhau. Cô giáo đo "
             "mức độ lỗi bằng cách đếm trong xâu S vừa nhập có bao nhiêu vị trí i mà ký tự tại i "
             "trùng khít với ký tự ở vị trí i + 1. Gia Bảo cần kiểm đếm chính xác số cặp ký tự liền "
@@ -1350,7 +1350,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong trò chơi ghép chữ tiếng Anh không dấu tại Trường Tiểu học Lê Quý Đôn ở phường "
+            "Trong trò chơi ghép chữ tiếng Anh không dấu tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường "
             "Cẩm Lệ, mỗi học sinh được phát đúng một bộ hai mươi sáu thẻ chữ cái thường từ a đến z, "
             "mỗi chữ cái chỉ có duy nhất một thẻ. Một từ S được gọi là từ không lặp chữ cái nếu "
             "người chơi có thể ghép đủ từ S bằng bộ thẻ đó, tức không có chữ cái nào xuất hiện từ "
@@ -1434,7 +1434,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong buổi sinh hoạt câu lạc bộ Tiếng Anh kết hợp Tin học tại Trường Tiểu học Nguyễn "
+            "Trong buổi sinh hoạt câu lạc bộ Tiếng Anh kết hợp Tin học tại Trường Tiểu học Huỳnh Ngọc Huệ "
             "Văn Trỗi ở phường Ngũ Hành Sơn, cô giáo đưa ra trò chơi biến đổi từ vựng khá lạ mắt. "
             "Với mỗi xâu chữ cái thường S, học sinh phải giữ nguyên vị trí của mọi phụ âm, nhưng "
             "đảo ngược hoàn toàn thứ tự xuất hiện của năm nguyên âm a, e, i, o, u từ đầu xâu đến "
@@ -1520,7 +1520,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại câu lạc bộ lập trình Trường Tiểu học Trần Đại Nghĩa ở phường Hòa Xuân, nhóm học "
+            "Tại câu lạc bộ lập trình Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, nhóm học "
             "sinh xây dựng công cụ tra cứu nhanh một ký tự mục tiêu C bên trong chuỗi văn bản dài S. "
             "Quy ước đánh số các ký tự trong S bắt đầu từ vị trí 1 ở ngoài cùng bên trái. Với mỗi "
             "yêu cầu tra cứu, dữ liệu luôn đảm bảo ký tự C xuất hiện ít nhất một lần trong S. "
@@ -1690,7 +1690,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành viết biểu thức số học tại Trường Tiểu học Nguyễn Bá Ngọc ở phường "
+            "Trong giờ thực hành viết biểu thức số học tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường "
             "Hải Châu, bạn Hoàng Phúc gõ nhầm làm thiếu mất một số dấu ngoặc mở hoặc ngoặc đóng "
             "trong xâu S chỉ gồm hai ký tự '(' và ')'. Một dãy ngoặc được coi là cân bằng hợp lệ khi "
             "mỗi dấu mở ngoặc đều có một dấu đóng ngoặc tương ứng đứng sau nó và không bị chéo nhau. "
@@ -1773,7 +1773,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại góc trò chơi ngôn ngữ của Trường Tiểu học Điện Biên Phủ ở phường Thanh Khê, hai "
+            "Tại góc trò chơi ngôn ngữ của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, hai "
             "bạn Bảo Ngọc và Anh Khoa mỗi người cầm một túi thẻ chữ cái thường biểu diễn bởi hai "
             "xâu A và B. Hai bạn muốn chọn ra tập chữ cái chung lớn nhất có ở cả hai túi, tính cả "
             "số lần lặp của mỗi chữ cái, rồi xếp theo thứ tự từ a đến z. Dữ liệu luôn đảm bảo có "
@@ -1866,7 +1866,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong ngày hội thu gom giấy vụn tại Trường Tiểu học Chi Lăng ở phường Sơn Trà, N giỏ "
+            "Trong ngày hội thu gom giấy vụn tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, N giỏ "
             "giấy của các tổ được xếp thành một hàng dài đánh số thứ tự từ 1 đến N. Đội sao đỏ chia "
             "công việc vận chuyển cho hai xe đẩy: xe thứ nhất gom toàn bộ các giỏ đứng ở vị trí lẻ "
             "1, 3, 5..., còn xe thứ hai gom những giỏ nằm tại vị trí chẵn 2, 4, 6.... Biết khối lượng "

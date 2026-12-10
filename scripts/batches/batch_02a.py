@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 2a: 25 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 2a: 25 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Thuộc 4 dạng: so-hoc, chu-so, day-so, chu-ky.
 """
 
@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật, câu lạc bộ Toán tuổi thơ Trường Tiểu học Phù Đổng tổ chức "
+            "Sáng chủ nhật, câu lạc bộ Toán tuổi thơ Trường Tiểu học Huỳnh Ngọc Huệ tổ chức "
             "trò chơi săn thẻ kho báu tại công viên Biển Đông. Mỗi đội nhận được một "
             "tấm thẻ gỗ khắc sẵn số tự nhiên N từ ban tổ chức. Theo thể lệ, những tấm "
             "thẻ mang số tự nhiên lớn hơn 1 mà chỉ chia hết cho 1 và chính nó sẽ mở "
@@ -99,7 +99,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Nhân dịp liên hoan tổng kết học kỳ tại Trường Tiểu học Trần Cao Vân, "
+            "Nhân dịp liên hoan tổng kết học kỳ tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "hai lớp 4A và 4B góp chung bánh quy để chia cho các đội chơi. Lớp 4A mang "
             "đến A chiếc bánh, còn lớp 4B chuẩn bị thêm B chiếc bánh cùng loại. Cô tổng "
             "phụ trách muốn chia đều toàn bộ số bánh gộp lại cho C đội sao cho mỗi đội "
@@ -265,7 +265,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Trong giờ thực hành Tin học tại Trường Tiểu học Phan Thanh, cô giáo giao "
+            "Trong giờ thực hành Tin học tại Trường Tiểu học Huỳnh Ngọc Huệ, cô giáo giao "
             "cho bạn Nam một chiếc hộp mật mã ghi số tự nhiên N ở mặt ngoài. Để mở khóa "
             "chiếc hộp này, Nam cần tách N thành tích của các số nguyên tố rồi chọn ra "
             "hai chìa khóa đặc biệt. Chìa khóa thứ nhất mang giá trị của thừa số nguyên "
@@ -439,7 +439,7 @@ PROBLEMS = [
             "N trụ đèn trang trí được đánh số liên tiếp từ 1 đến N. Trong đêm hội "
             "pháo hoa, chỉ những trụ đèn mang số thứ tự chia hết cho K mới được thắp "
             "sáng màu vàng rực rỡ. Để lập bảng thống kê năng lượng, bạn Thảo học sinh "
-            "Trường Tiểu học Lý Tự Trọng muốn cộng tất cả số thứ tự của những trụ đèn "
+            "Trường Tiểu học Huỳnh Ngọc Huệ muốn cộng tất cả số thứ tự của những trụ đèn "
             "màu vàng lại với nhau. Vì số trụ đèn có thể rất lớn, em hãy giúp Thảo "
             "tính tổng này thật nhanh nhé."
         ),
@@ -513,7 +513,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Cuối tuần qua, lớp 4C Trường Tiểu học Lê Quý Đôn đi tham quan Bảo tàng "
+            "Cuối tuần qua, lớp 4C Trường Tiểu học Huỳnh Ngọc Huệ đi tham quan Bảo tàng "
             "Đà Nẵng và được phát vé giữ đồ in mã số tự nhiên N. Trên đường về, bạn "
             "Trang phát hiện chiếc vé của mình rất đặc biệt vì đọc các chữ số từ trái "
             "sang phải hay từ phải sang trái đều cho ra đúng một số giống hệt nhau. "
@@ -667,7 +667,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi giao lưu câu lạc bộ đọc sách tại Trường Tiểu học Nguyễn Du, "
+            "Trong buổi giao lưu câu lạc bộ đọc sách tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "cô thủ thư đánh số thứ tự liên tiếp từ L đến R cho một dãy phiếu mượn "
             "truyện mới in. Bạn Mai rất thích chữ số D nên muốn tìm hiểu xem trong "
             "cả dãy phiếu từ L đến R có bao nhiêu chiếc phiếu chứa chữ số D ít nhất "
@@ -751,7 +751,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Giờ ra chơi ở sân Trường Tiểu học Ông Ích Khiêm, nhóm bạn của Khoa bày "
+            "Giờ ra chơi ở sân Trường Tiểu học Huỳnh Ngọc Huệ, nhóm bạn của Khoa bày "
             "trò ghép các thẻ chữ số bằng bìa màu thành một số tự nhiên N. Luật chơi "
             "yêu cầu người tham gia phải rút bỏ đúng một chiếc thẻ bất kỳ trong hàng "
             "mà không được đổi thứ tự các thẻ còn lại. Sau khi rút xong, những thẻ "
@@ -828,7 +828,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trên chuyến xe buýt điện đưa học sinh Trường Tiểu học Hoàng Văn Thụ đi "
+            "Trên chuyến xe buýt điện đưa học sinh Trường Tiểu học Huỳnh Ngọc Huệ đi "
             "tham quan bán đảo Sơn Trà, đồng hồ đo quãng đường đang hiển thị một số "
             "tự nhiên N. Bạn Đức ngồi ngay hàng ghế đầu rất thích thú mỗi khi các chữ "
             "số trên đồng hồ đọc xuôi hay đọc ngược đều giống hệt nhau. Đức tự hỏi "
@@ -918,7 +918,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuẩn bị cho triển lãm mỹ thuật ở Trường Tiểu học Hai Bà Trưng, bạn Vy "
+            "Chuẩn bị cho triển lãm mỹ thuật ở Trường Tiểu học Huỳnh Ngọc Huệ, bạn Vy "
             "trang trí một dải giấy dài bằng cách viết liền không cách nhau tất cả các "
             "số tự nhiên dương theo thứ tự tăng dần: 1234567891011121314... Mỗi ô nhỏ "
             "trên dải giấy chỉ ghi đúng một chữ số duy nhất, đánh vị trí từ 1 trở đi. "
@@ -1001,7 +1001,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong vườn cây xanh của Trường Tiểu học Núi Thành, bạn Bảo quan sát quy "
+            "Trong vườn cây xanh của Trường Tiểu học Huỳnh Ngọc Huệ, bạn Bảo quan sát quy "
             "luật mọc cành của một mô hình cây toán học theo dãy số Fibonacci quen "
             "thuộc. Hai số hạng đầu tiên đều bằng 1, còn từ số hạng thứ ba trở đi mỗi "
             "số bằng tổng hai số đứng ngay trước nó: 1, 1, 2, 3, 5, 8, 13, ... Khi thứ "
@@ -1081,7 +1081,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Để dự thi ngày hội STEM tại Trường Tiểu học Bạch Đằng, tổ 3 dựng một "
+            "Để dự thi ngày hội STEM tại Trường Tiểu học Huỳnh Ngọc Huệ, tổ 3 dựng một "
             "mô hình tháp gỗ gồm N tầng chồng lên nhau thật ngay ngắn. Tầng trên cùng "
             "thứ nhất là một hình vuông cạnh 1 khối lập phương gồm 1 x 1 khối gỗ. "
             "Tầng thứ hai là hình vuông gồm 2 x 2 khối gỗ, tầng thứ ba gồm 3 x 3 khối "
@@ -1153,7 +1153,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trên bức tường hành lang lớp 5D Trường Tiểu học Nguyễn Văn Trỗi, các bạn "
+            "Trên bức tường hành lang lớp 5D Trường Tiểu học Huỳnh Ngọc Huệ, các bạn "
             "dán những tấm thẻ số tự nhiên từ 1 trở đi thành một hình tam giác xếp theo "
             "từng hàng ngang từ trên xuống dưới. Hàng thứ nhất chỉ có 1 thẻ ghi số 1, "
             "hàng thứ hai có 2 thẻ ghi số 2 và 3, hàng thứ ba có 3 thẻ ghi 4, 5 và 6, "
@@ -1228,7 +1228,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong câu lạc bộ Toán vui của Trường Tiểu học Võ Thị Sáu, thầy giáo giới "
+            "Trong câu lạc bộ Toán vui của Trường Tiểu học Huỳnh Ngọc Huệ, thầy giáo giới "
             "thiệu trò chơi biến đổi con số khởi đầu từ số tự nhiên N. Ở mỗi lượt, nếu "
             "con số hiện tại là số chẵn thì người chơi chia đôi nó, còn nếu là số lẻ "
             "thì nhân lên 3 lần rồi cộng thêm 1. Trò chơi lặp lại liên tục như vậy cho "
@@ -1391,7 +1391,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Tại khu vườn trồng hoa hướng dương gần cầu Trần Thị Lý, các em học sinh "
-            "Trường Tiểu học Quang Trung chăm sóc một luống cây dài đánh số liên tiếp "
+            "Trường Tiểu học Huỳnh Ngọc Huệ chăm sóc một luống cây dài đánh số liên tiếp "
             "từ chậu L đến chậu R. Những chậu mang số thứ tự chia hết cho 3 đã được "
             "anh chị tình nguyện viên bón phân từ sáng sớm nên các em bỏ qua chúng. "
             "Cô giáo muốn tính tổng tất cả số thứ tự của những chậu cây còn lại mà "
@@ -1474,7 +1474,7 @@ PROBLEMS = [
         "largeLimit": True,
         "story": (
             "Khi dạo chơi qua khu công viên Thanh Niên ở phường Hải Châu, bạn Minh Anh "
-            "học sinh Trường Tiểu học Trần Văn Ơn nhìn thấy một dãy ô gạch lát số theo "
+            "học sinh Trường Tiểu học Huỳnh Ngọc Huệ nhìn thấy một dãy ô gạch lát số theo "
             "quy luật vô cùng ngộ nghĩnh. Số 1 được khắc 1 lần, số 2 khắc liền 2 lần, "
             "số 3 khắc liền 3 lần, số 4 khắc liền 4 lần tạo thành dãy 1, 2, 2, 3, 3, 3, "
             "4, 4, 4, 4, ... Minh Anh đố các bạn tìm ra con số nằm đúng tại ô thứ N "
@@ -1554,7 +1554,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu năm học mới ở lớp 4E Trường Tiểu học Đinh Bộ Lĩnh, tổ 1 gồm bốn bạn "
+            "Đầu năm học mới ở lớp 4E Trường Tiểu học Huỳnh Ngọc Huệ, tổ 1 gồm bốn bạn "
             "An, Bình, Chi và Dũng lập lịch trực nhật luân phiên nhau mỗi ngày một bạn. "
             "Ngày thứ nhất là phiên của An, ngày thứ hai đến lượt Bình, ngày thứ ba là "
             "Chi, ngày thứ tư là Dũng, rồi sang ngày thứ năm lại quay về An và tiếp "
@@ -1629,7 +1629,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trong buổi thi đố vui Toán học tại nhà thi đấu phường Sơn Trà, đội của "
-            "bạn Phúc Trường Tiểu học Nguyễn Tri Phương nhận một câu hỏi hóc búa về "
+            "bạn Phúc Trường Tiểu học Huỳnh Ngọc Huệ nhận một câu hỏi hóc búa về "
             "phép nhân lặp. Ban giám khảo cho hai số nguyên dương A và B rồi yêu cầu "
             "nhân số A với chính nó đúng B lần để tạo thành lũy thừa A mũ B. Không "
             "cần viết cả con số dài dằng dặc, Phúc chỉ phải báo ngay chữ số hàng đơn "
@@ -1798,7 +1798,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại góc trò chơi Tiếng Anh của Trường Tiểu học Hồng Quang ở phường Thanh "
+            "Tại góc trò chơi Tiếng Anh của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh "
             "Khê, các em học sinh tự làm một chiếc đĩa tròn ghi đủ 26 chữ cái in hoa "
             "từ A đến Z xếp nối tiếp quanh viền theo chiều kim đồng hồ, sau Z lại quay "
             "về A. Mũi tên gỗ lúc đầu đang chỉ đúng vào chữ cái C. Bạn Nhi quay đĩa "
@@ -1885,7 +1885,7 @@ PROBLEMS = [
             "phát ra các con số theo nhịp sóng lên xuống đều đặn quanh đỉnh K. Mỗi "
             "nhịp trọn vẹn gồm đúng 2K - 1 số tăng từ 1 lên K rồi hạ dần từ K - 1 về "
             "lại 1, sau đó lập tức lặp lại nhịp mới: 1, 2, ..., K, K - 1, ..., 1, 1, "
-            "2, ... Bạn Thịnh học sinh Trường Tiểu học Phan Phu Tiên muốn biết tổng "
+            "2, ... Bạn Thịnh học sinh Trường Tiểu học Huỳnh Ngọc Huệ muốn biết tổng "
             "của N con số đầu tiên mà bảng đèn phát ra là bao nhiêu."
         ),
         "requirement": (

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 12a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 12a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A (Python)
 Phủ 4 nhóm: so-hoc (SH068–SH074), chu-so (CS068–CS074),
 xau-ky-tu (XK068–XK074), danh-sach (DL067–DL074).
 """
@@ -20,7 +20,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu, câu lạc bộ Tin học Trường Tiểu học Phan Thanh tại phường Thanh Khê "
+            "Chiều thứ sáu, câu lạc bộ Tin học Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê "
             "tổ chức buổi đố vui khám phá những con số kỳ diệu trong toán học. "
             "Thầy giáo giới thiệu số nguyên tố Mersenne: vừa là số nguyên tố vừa có tổng với 1 "
             "bằng một lũy thừa đúng của hai như 3, 7, 31 hay 127. Bạn Hoàng Nam vừa bốc được "
@@ -107,7 +107,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong sân trường Trường Tiểu học Quang Trung ở phường Sơn Trà, lớp 5A đang chơi "
+            "Trong sân Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, lớp 5A đang chơi "
             "trò truy tìm mật mã khóa rương bằng kiến thức về ước số. Mỗi đội nhận được một "
             "số nguyên dương N khắc trên tấm gỗ rồi phải liệt kê tất cả các ước thực sự nhỏ hơn "
             "chính N để cộng dồn thành một tổng chung. Sau khi có tổng ấy, chữ số lớn nhất xuất hiện "
@@ -196,7 +196,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Ở góc thực hành sáng tạo Trường Tiểu học Ngô Mây thuộc phường An Hải, hai bạn Minh Trí "
+            "Ở góc thực hành sáng tạo Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, hai bạn Minh Trí "
             "và Gia Hân ghép hai thanh nẹp tre dài a và b milimét để làm khung diều giấy. "
             "Thầy phụ trách yêu cầu ước chung lớn nhất của hai độ dài đúng bằng G còn bội chung nhỏ nhất "
             "đúng bằng L sao cho khớp kích thước mẫu vẽ sẵn. Để tiết kiệm nguyên liệu tre nhất, "
@@ -285,7 +285,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong buổi ngoại khóa tại Trường Tiểu học Thái Thị Bôi thuộc phường Cẩm Lệ, "
+            "Trong buổi ngoại khóa tại Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, "
             "nhóm học sinh khối 5 đọc cuốn sách về những cặp số nguyên tố cách đều nhau. "
             "Bên cạnh cặp sinh đôi cách nhau hai đơn vị, toán học còn gọi hai số nguyên tố "
             "cách nhau đúng bốn đơn vị như (3, 7) hay (13, 17) là cặp số nguyên tố họ hàng. "
@@ -674,7 +674,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Vào giờ ra chơi ở Trường Tiểu học Nguyễn Du thuộc phường Hòa Xuân, nhóm bạn lớp 4B "
+            "Vào giờ ra chơi ở Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, nhóm bạn lớp 4B "
             "tụ tập quanh bảng tin thi đố nhanh trên các mã số thẻ thư viện. Luật chơi quy định "
             "mỗi thẻ mang một số nguyên dương N, ai đếm đúng số lượng chữ số chia hết cho 3 trong N "
             "(gồm các chữ số 0, 3, 6 và 9) sẽ được thưởng một ngôi sao giấy. Bạn Khánh Linh vừa "
@@ -751,7 +751,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong phòng thực hành Tin học Trường Tiểu học Trần Cao Vân tại phường Hải Châu, "
+            "Trong phòng thực hành Tin học Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê, "
             "cô giáo vừa đặt tên vui cho một nhóm số tự nhiên là số đầu nặng. Một số từ hai chữ số "
             "trở lên được gọi là đầu nặng nếu chữ số đứng đầu tiên bên trái lớn hơn chặt tổng của "
             "tất cả các chữ số đứng sau nó, giống như đầu tàu kéo nhẹ tênh cả đoàn toa phía sau. "
@@ -830,7 +830,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trạm quan sát thời tiết nhỏ đặt trên sân thượng Trường Tiểu học Hòa Tiến 1 ở xã Hòa Tiến "
+            "Trạm quan sát thời tiết nhỏ đặt trên sân thượng Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê "
             "lưu mã trạm đo mỗi ngày bằng hệ đếm cơ số 8 để gọn nhẹ hơn dạng nhị phân. "
             "Khi nhận một chỉ số nguyên dương N theo hệ thập phân quen thuộc, máy tính cần chuyển N "
             "sang biểu diễn hệ bát phân chỉ dùng các chữ số từ 0 đến 7 rồi gắn thêm tiền tố OCT- "
@@ -987,7 +987,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Phòng câu lạc bộ Toán học Trường Tiểu học Lê Lai thuộc phường Ngũ Hành Sơn vừa treo "
+            "Phòng câu lạc bộ Toán học Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê vừa treo "
             "tấm bảng thách đấu tuần này dành cho đội tuyển Tin học trẻ. Đề bài cho trước hai số "
             "nguyên dương A và N rồi hỏi chữ số đứng ở hàng chục của lũy thừa khổng lồ A^N, "
             "quy ước là 0 nếu giá trị lũy thừa nhỏ hơn 10. Với số mũ N có thể lên tới một nghìn tỷ, "
@@ -1255,7 +1255,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Trong giờ học Tiếng Anh vui tại Trường Tiểu học Lý Tự Trọng ở phường Hải Châu, "
+            "Trong giờ học Tiếng Anh vui tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "cô giáo thiết kế trò chơi đọc ngân dài âm thanh cho những từ tiếng Anh không dấu "
             "trên thẻ Flashcard. Quy tắc rất dễ nhớ: mỗi khi gặp nguyên âm thuộc năm chữ cái "
             "a, e, i, o, u (kể cả chữ hoa hay chữ thường), bạn phải viết lặp lại đúng chữ cái đó "
@@ -1334,7 +1334,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Buổi sinh hoạt câu lạc bộ Văn thơ nhỏ ở Trường Tiểu học Nguyễn Phan Vinh thuộc phường Sơn Trà "
+            "Buổi sinh hoạt câu lạc bộ Văn thơ nhỏ ở Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê "
             "rộn ràng tiếng cười với thử thách đặt câu nói lái đầu vần không dấu. Một câu được xem là "
             "đạt chuẩn đồng âm đầu nếu mọi từ trong câu đều khởi đầu bằng cùng một chữ cái Latinh, "
             "không phân biệt chữ in hoa hay chữ in thường như câu Mua mang mai moi. Bạn Gia Bảo vừa "
@@ -1416,7 +1416,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Nhóm phát thanh măng non Trường Tiểu học Trần Văn Dư ở phường Cẩm Lệ đang phân tích "
+            "Nhóm phát thanh măng non Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê đang phân tích "
             "những đoạn bản tin không dấu trước khi thu âm để luyện phát âm tròn vành rõ chữ. "
             "Cô giáo hướng dẫn các bạn lập bảng thống kê số lần xuất hiện của năm nguyên âm cơ bản "
             "theo đúng thứ tự bảng chữ cái a, e, i, o và u, không phân biệt chữ hoa hay chữ thường. "
@@ -1506,7 +1506,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu năm học mới, phòng máy Trường Tiểu học Bùi Thị Xuân ở phường Liên Chiểu cấp cho "
+            "Đầu năm học mới, phòng máy Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê cấp cho "
             "mỗi học sinh một mã đăng nhập thư viện số thống nhất và hoàn toàn bằng chữ thường. "
             "Từ họ tên đầy đủ không dấu của từng bạn, thầy phụ trách lấy từ cuối cùng làm phần tên "
             "chính đặt trước dấu gạch dưới, tiếp theo ghép lần lượt chữ cái đầu tiên của họ và toàn bộ "
@@ -1583,7 +1583,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Câu lạc bộ Ghép vần tại Trường Tiểu học Hòa Xuân Đông ở phường Hòa Xuân tổ chức cuộc thi "
+            "Câu lạc bộ Ghép vần tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê tổ chức cuộc thi "
             "tìm những cặp từ có phần đuôi giống nhau càng dài càng tốt. Khi so sánh hai từ không dấu "
             "A và B, ban giám khảo đối chiếu từng chữ cái từ cuối mỗi từ lùi dần về phía đầu cho tới "
             "lúc gặp hai ký tự khác nhau hoặc hết một trong hai từ. Chẳng hạn cặp từ sontra và muitra "
@@ -1753,7 +1753,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Tiết trò chơi ghép chữ tại Trường Tiểu học Hòa Vang ở xã Hòa Vang dùng một bộ thẻ gồm N "
+            "Tiết trò chơi ghép chữ tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê dùng một bộ thẻ gồm N "
             "từ chữ cái thường. Hai từ được gọi là đảo chữ của nhau nếu chỉ cần sắp xếp lại thứ tự "
             "các chữ cái của từ này là thu được đúng từ kia, chẳng hạn cặp từ cam và mac hay bộ ba "
             "tra, rat và art. Cô giáo muốn gom toàn bộ N thẻ từ vào từng giỏ sao cho các từ đảo chữ "
@@ -1867,7 +1867,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sân chơi toán học cuối tuần ở Trường Tiểu học Điện Biên Phủ thuộc phường Thanh Khê "
+            "Sân chơi toán học cuối tuần ở Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê "
             "bày một dãy gồm N tấm bìa mang các số nguyên dương a_1, a_2, ..., a_N. "
             "Mỗi tấm bìa ghi số chính phương như 1, 4, 9 hay 16 đại diện cho một mảnh ghép có thể "
             "xếp thành hình vuông hoàn chỉnh bằng các viên sỏi. Bạn Quốc Bảo được giao nhiệm vụ "
@@ -1950,7 +1950,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong hội khỏe phù đổng Trường Tiểu học Phan Đăng Lưu thuộc phường Hải Châu, "
+            "Trong hội khỏe phù đổng Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, "
             "thầy thể dục ghi lại điểm ném bóng của N vận động viên xếp theo thứ tự thi đấu "
             "từ 1 đến N. Do nhiều bạn có thể đạt cùng mức điểm thấp nhất hoặc cùng mức điểm cao nhất, "
             "ban tổ chức quy ước đánh dấu hai vị trí tiêu biểu: vị trí xuất hiện đầu tiên của số điểm "
@@ -2124,7 +2124,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Đội văn nghệ Trường Tiểu học Lê Văn Hiến tại phường Ngũ Hành Sơn xếp N giỏ hoa giấy "
+            "Đội văn nghệ Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê xếp N giỏ hoa giấy "
             "thành một hàng ngang trang trí sân khấu, giỏ thứ i đựng a_i bông hoa. "
             "Để ghép đôi các bông hoa thành từng cặp cân đối, cô tổng phụ trách cần chọn một đoạn "
             "gồm nhiều giỏ hoa liên tiếp nhất sao cho tổng số bông hoa trong đoạn đó là một số chẵn. "
@@ -2219,7 +2219,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Trên hành trình dã ngoại tìm hiểu di tích quanh phường An Hải, mỗi đội học sinh "
-            "Trường Tiểu học Tiểu La đi qua một chuỗi gồm N trạm mang các mã số A theo đúng "
+            "Trường Tiểu học Huỳnh Ngọc Huệ đi qua một chuỗi gồm N trạm mang các mã số A theo đúng "
             "thứ tự thời gian. Ban tổ chức phát sẵn một danh sách gồm M trạm bắt buộc B mà đội "
             "phải ghé qua theo đúng trình tự đã định, dù giữa hai trạm bắt buộc có thể đi qua "
             "thêm nhiều trạm khác. Khi nộp nhật ký hành trình A cho cô giáo kiểm tra, liệu đội "
@@ -2326,7 +2326,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Thư viện Trường Tiểu học Trần Quang Diệu tại phường Cẩm Lệ lưu hai tệp nhật ký quét thẻ "
+            "Thư viện Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê lưu hai tệp nhật ký quét thẻ "
             "bạn đọc trong hai tuần liên tiếp: tuần một có N lượt quét mã thẻ A và tuần hai có M lượt "
             "quét mã thẻ B. Một bạn có thể quét thẻ nhiều lần trong cùng một tuần, nhưng cô thủ thư "
             "chỉ quan tâm tới tập hợp các mã thẻ phân biệt của mỗi tuần. Cô muốn biết tổng số bạn đọc "

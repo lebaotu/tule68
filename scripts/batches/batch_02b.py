@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ngân hàng bài Tin học trẻ Bảng A1 (Tiểu học - Python)
+Ngân hàng bài Tin học trẻ Bảng A (Tiểu học - Python)
 Đợt 2 - Phần 2: 25 bài gốc (XK005..XK011, TG005..TG010, DL005..DL010, DT005..DT010).
 """
 
@@ -49,7 +49,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Đầu năm học mới tại Trường Tiểu học Phù Đổng ở phường Hải Châu, cô giáo phụ trách đội sao đỏ nhận được danh sách đăng ký câu lạc bộ Tin học do các bạn tự gõ trên máy tính. "
+            "Đầu năm học mới tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, cô giáo phụ trách đội sao đỏ nhận được danh sách đăng ký câu lạc bộ Tin học do các bạn tự gõ trên máy tính. "
             "Do nhiều bạn chưa quen bàn phím nên họ tên ghi không dấu bị lẫn lộn chữ hoa chữ thường và còn chen nhiều dấu cách thừa ở giữa. "
             "Để in thẻ thành viên cho đẹp mắt và thống nhất, lớp trưởng Minh Anh cần chỉnh sửa lại từng dòng họ tên sao cho gọn gàng, đúng quy chuẩn viết hoa chữ cái đầu mỗi tiếng."
         ),
@@ -188,7 +188,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Lớp 5B Trường Tiểu học Trần Cao Vân vừa phát động phong trào viết nhật ký không dấu về những địa điểm đẹp quanh thành phố Đà Nẵng như biển Mỹ Khê hay bán đảo Sơn Trà. "
+            "Lớp 5B Trường Tiểu học Huỳnh Ngọc Huệ vừa phát động phong trào viết nhật ký không dấu về những địa điểm đẹp quanh thành phố Đà Nẵng như biển Mỹ Khê hay bán đảo Sơn Trà. "
             "Thầy chủ nhiệm giao cho bạn Gia Huy nhiệm vụ chấm điểm khuyến khích bằng cách thống kê xem trong mỗi câu văn ngắn có bao nhiêu từ dài đạt từ mức độ dài K trở lên. "
             "Nếu đếm từng từ bằng tay trên nhiều bài nộp sẽ rất dễ sót, nên Huy nhờ em viết chương trình hỗ trợ."
         ),
@@ -261,7 +261,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Nhóm nghiên cứu nhỏ ở Trường Tiểu học Lý Tự Trọng đang thử thiết kế bảng tín hiệu màu gửi qua lại giữa hai phòng học bằng các chuỗi chữ cái thường, trong đó mỗi chữ cái đại diện cho một màu đèn. "
+            "Nhóm nghiên cứu nhỏ ở Trường Tiểu học Huỳnh Ngọc Huệ đang thử thiết kế bảng tín hiệu màu gửi qua lại giữa hai phòng học bằng các chuỗi chữ cái thường, trong đó mỗi chữ cái đại diện cho một màu đèn. "
             "Khi truyền những chuỗi dài có nhiều chữ cái giống nhau đứng sát nhau, tốc độ gửi chậm đi rõ rệt. "
             "Bạn Nhật Minh nảy ra cách viết gọn mỗi đoạn chữ cái giống hệt nhau đứng liên tiếp thành đúng ký tự đó kèm theo số lần lặp lại để tiết kiệm dung lượng."
         ),
@@ -490,7 +490,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Để chuẩn bị cho cuộc thi rung chuông vàng cấp trường tại Trường Tiểu học Ngô Gia Tự, cô tổng phụ trách mã hóa các câu hỏi bí mật thành một chuỗi dài toàn chữ cái thường. "
+            "Để chuẩn bị cho cuộc thi rung chuông vàng cấp trường tại Trường Tiểu học Huỳnh Ngọc Huệ, cô tổng phụ trách mã hóa các câu hỏi bí mật thành một chuỗi dài toàn chữ cái thường. "
             "Ban tổ chức muốn thống kê có tất cả bao nhiêu loại chữ cái khác nhau được dùng trong chuỗi, đồng thời tìm nhanh chữ cái xuất hiện đầu tiên mà chỉ có mặt đúng một lần để làm mật mã mở phong bì. "
             "Nếu mọi chữ cái trong chuỗi đều lặp lại từ hai lần trở lên thì thông báo không tìm thấy."
         ),
@@ -572,7 +572,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Trong tiết Tự nhiên và Xã hội ở Trường Tiểu học Hoàng Văn Thụ, cô giáo giới thiệu về lịch dương và giải thích vì sao tháng Hai đôi khi có 29 ngày thay vì 28 ngày. "
+            "Trong tiết Tự nhiên và Xã hội ở Trường Tiểu học Huỳnh Ngọc Huệ, cô giáo giới thiệu về lịch dương và giải thích vì sao tháng Hai đôi khi có 29 ngày thay vì 28 ngày. "
             "Bé Khánh Linh sinh đúng ngày 29 tháng 2 nên rất tò mò muốn biết những năm nào trong quá khứ lẫn tương lai có ngày sinh nhật đặc biệt này. "
             "Linh muốn viết một chương trình nhỏ nhập vào một năm bất kỳ để kiểm tra ngay xem năm đó có phải năm nhuận theo dương lịch hay không."
         ),
@@ -777,7 +777,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại Hội khỏe Phù Đổng phường Cẩm Lệ, đội tuyển chạy tiếp sức của Trường Tiểu học Điện Biên Phủ gồm nhiều vận động viên nhí lần lượt chuyền gậy trên sân vận động. "
+            "Tại Hội khỏe Phù Đổng phường Cẩm Lệ, đội tuyển chạy tiếp sức của Trường Tiểu học Huỳnh Ngọc Huệ gồm nhiều vận động viên nhí lần lượt chuyền gậy trên sân vận động. "
             "Thầy giáo thể dục bấm đồng hồ riêng từng chặng để ghi nhận thời gian chạy của mỗi bạn theo phút và giây. "
             "Sau khi lượt thi kết thúc, thầy muốn cộng dồn thành tích của cả đội rồi đổi gọn sang giờ, phút và giây để đối chiếu với thành tích của các trường bạn."
         ),
@@ -851,7 +851,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Câu lạc bộ Thiên văn nhí ở Trường Tiểu học Lê Quý Đôn đang làm dự án biên niên sử lịch mặt trời trải dài qua hàng tỷ năm giả tưởng trong tương lai. "
+            "Câu lạc bộ Thiên văn nhí ở Trường Tiểu học Huỳnh Ngọc Huệ đang làm dự án biên niên sử lịch mặt trời trải dài qua hàng tỷ năm giả tưởng trong tương lai. "
             "Nhóm của bạn Đăng Khoa muốn đếm thật nhanh xem từ năm A đến năm B theo dương lịch có tất cả bao nhiêu năm nhuận. "
             "Vì khoảng thời gian có thể kéo dài tới nghìn tỷ năm nên việc kiểm tra lần lượt từng năm một sẽ quá chậm, Khoa cần một cách tính tức thời."
         ),
@@ -917,7 +917,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Vườn sinh học mini của Trường Tiểu học Bạch Đằng ở phường Liên Chiểu vừa gieo thử nghiệm nhiều giống cây hoa mới từ vùng đất Hòa Vang. "
+            "Vườn sinh học mini của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê vừa gieo thử nghiệm nhiều giống cây hoa mới từ vùng đất Hòa Vang. "
             "Mỗi luống hoa đều có bảng ghi rõ ngày gieo hạt và số ngày K cần chăm sóc cho tới lúc thu hoạch hoặc nở rộ. "
             "Bạn Phương Uyên phụ trách theo dõi lịch tưới cây muốn nhập ngày gieo cùng số ngày K để máy tính báo ngay ngày, tháng, năm chính xác sau đúng K ngày nữa."
         ),
@@ -1001,7 +1001,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong tuần lễ thu gom giấy vụn làm Kế hoạch nhỏ ở Trường Tiểu học Nguyễn Du, mỗi lớp đều cân số lượng giấy đóng góp và ghi vào bảng tổng hợp của liên đội. "
+            "Trong tuần lễ thu gom giấy vụn làm Kế hoạch nhỏ ở Trường Tiểu học Huỳnh Ngọc Huệ, mỗi lớp đều cân số lượng giấy đóng góp và ghi vào bảng tổng hợp của liên đội. "
             "Cô phụ trách muốn tuyên dương riêng những lớp đóng góp vượt hẳn mức trung bình chung của toàn trường. "
             "Bạn Hải Đăng được giao kiểm tra danh sách số cân nặng này và cần tính thật chính xác mà không bị sai lệch do làm tròn số thập phân."
         ),
@@ -1077,7 +1077,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Cuộc thi vẽ tranh về cầu Sông Hàn và biển Đà Nẵng tại Trường Tiểu học Phan Thanh vừa khép lại với rất nhiều tác phẩm đẹp được ban giám khảo chấm điểm. "
+            "Cuộc thi vẽ tranh về cầu Sông Hàn và biển Đà Nẵng tại Trường Tiểu học Huỳnh Ngọc Huệ vừa khép lại với rất nhiều tác phẩm đẹp được ban giám khảo chấm điểm. "
             "Để công bố hai mức điểm cao nhất tương ứng với giải Nhất và giải Nhì, thầy giáo cần biết mức điểm lớn nhất và mức điểm lớn thứ hai khác hẳn mức điểm lớn nhất. "
             "Lưu ý rằng có thể nhiều bạn cùng đạt điểm cao nhất, nhưng mức điểm giải Nhì vẫn phải nhỏ hơn mức điểm giải Nhất."
         ),
@@ -1587,7 +1587,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong giờ học ngoại khóa tại Trường Tiểu học Hòa Thọ Tây, thầy giáo phát cho N bạn học sinh mỗi bạn một tấm thẻ mang một số tự nhiên. "
+            "Trong giờ học ngoại khóa tại Trường Tiểu học Huỳnh Ngọc Huệ, thầy giáo phát cho N bạn học sinh mỗi bạn một tấm thẻ mang một số tự nhiên. "
             "Hai bạn bất kỳ có thể bắt cặp với nhau để nhân hai số trên thẻ của mình lại; cặp nào tạo ra tích là một số chẵn sẽ nhận được một ngôi sao thưởng. "
             "Bạn Anh Quân muốn tính trước có bao nhiêu cặp bạn khác nhau có thể nhận ngôi sao thưởng từ danh sách thẻ số đã phát."
         ),

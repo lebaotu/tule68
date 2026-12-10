@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 9a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 9a: 29 bài gốc mới của ngân hàng Tin học trẻ Bảng A (Python)
 Phủ 4 nhóm: so-hoc (SH046–SH053), chu-so (CS046–CS052),
 xau-ky-tu (XK046–XK052), danh-sach (DL046–DL052).
 """
@@ -20,7 +20,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Sáng thứ bảy, câu lạc bộ Toán vui của Trường Tiểu học Trần Cao Vân, "
+            "Sáng thứ bảy, câu lạc bộ Toán vui của Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Thanh Khê tổ chức trò chơi mở khóa rương báu bằng thẻ số. "
             "Mỗi học sinh bốc ngẫu nhiên một tấm thẻ ghi số nguyên dương N đặt "
             "trên bàn cờ gỗ. Theo luật của anh phụ trách, chiếc rương chỉ bật mở "
@@ -749,7 +749,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Giờ ra chơi tại Trường Tiểu học Hòa Xuân, phường Hòa Xuân, nhóm bạn "
+            "Giờ ra chơi tại Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, nhóm bạn "
             "của Quỳnh Anh nghĩ ra một mật mã đơn giản để trao đổi số tủ đựng sách. "
             "Với mỗi số nguyên dương N, các bạn đọc từng chữ số từ trái sang phải "
             "rồi đổi chữ số chẵn thành chữ cái in hoa C và đổi chữ số lẻ thành chữ "
@@ -1337,7 +1337,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Chuẩn bị cho triển lãm báo tường ở Trường Tiểu học Nguyễn Du, phường "
+            "Chuẩn bị cho triển lãm báo tường ở Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Hải Châu, bạn Thanh Mai được giao trang trí các dòng khẩu hiệu cổ động. "
             "Để dòng chữ trông nổi bật trên nền giấy màu, Mai nghĩ ra kiểu trình bày "
             "mới: với từng từ viết bằng chữ thường cách nhau một dấu cách, chữ cái đầu "
@@ -1677,7 +1677,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ câu lạc bộ tiếng Anh tại Trường Tiểu học Võ Thị Sáu, phường "
+            "Trong giờ câu lạc bộ tiếng Anh tại Trường Tiểu học Huỳnh Ngọc Huệ, phường "
             "Hải Châu, cô giáo cho học sinh luyện phát âm bằng cách quan sát nhịp xen "
             "kẽ giữa nguyên âm (a, e, i, o, u) và các phụ âm còn lại trong một từ. "
             "Mỗi khi hai chữ cái đứng cạnh nhau thuộc hai loại khác nhau, nhịp đọc "

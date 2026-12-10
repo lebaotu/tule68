@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 11b: 28 bài gốc mới cho ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 11b: 28 bài gốc mới cho ngân hàng Tin học trẻ Bảng A (Python)
 Gồm 4 chuyên đề (7 bài/chuyên đề):
 - day-so: DS060..DS066
 - chu-ky: CK060..CK066
@@ -22,7 +22,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Chiều thứ năm tại thư viện Trường Tiểu học Phan Thanh ở phường Hải Châu, cô giáo tổ chức "
+            "Chiều thứ năm tại thư viện Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, cô giáo tổ chức "
             "trò chơi nhặt thẻ số cho học sinh khối năm. Trên bàn xếp ngay ngắn N tấm thẻ ghi lần lượt "
             "các số nguyên dương từ 1 đến N. Bạn Bảo Ngọc nhận thử thách lọc bỏ toàn bộ thẻ mang số "
             "chia hết cho 2 hoặc chia hết cho 3, sau đó cộng dồn giá trị của những tấm thẻ còn giữ lại. "
@@ -334,7 +334,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Ở phòng học STEM của Trường Tiểu học Ngô Quyền thuộc phường Cẩm Lệ, bạn Đức Anh được "
+            "Ở phòng học STEM của Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, bạn Đức Anh được "
             "giao bộ mô hình gồm N khối lập phương nhựa rỗng có độ dài cạnh lần lượt là 2, 4, 6, ..., 2*N "
             "xăng-ti-mét. Khi đổ nước vào từng khối để đo thể tích, tổng thể tích toàn bộ N khối lập "
             "phương chính là 2^3 + 4^3 + ... + (2*N)^3. Với giá trị N khổng lồ lên tới một nghìn tỷ, "
@@ -486,7 +486,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Trên bức tường trưng bày mô hình khoa học của Trường Tiểu học Lê Lai ở phường Ngũ Hành Sơn, "
+            "Trên bức tường trưng bày mô hình khoa học của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, "
             "các bạn lớp 5C dán các ô số nguyên dương liên tiếp bắt đầu từ 1 thành từng tầng ngang theo "
             "quy luật nhân đôi: tầng 1 có 1 ô là số 1, tầng 2 có 2 ô là 2 và 3, tầng 3 có 4 ô từ 4 đến 7, "
             "tổng quát tầng thứ k chứa đúng 2^(k-1) số từ trái sang phải. Với tấm thẻ mang số N rất lớn, "
@@ -730,7 +730,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Tại ngày hội trò chơi dân gian của Trường Tiểu học Hòa Tiến 1 ở xã Hòa Tiến, gian hàng "
+            "Tại ngày hội trò chơi dân gian của Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, gian hàng "
             "của lớp 5B đặt một chiếc bàn xoay gỗ chia đều thành M ô đánh số lần lượt từ 1 đến M theo "
             "chiều kim đồng hồ. Ban đầu mũi tên chỉ đúng vào ô S, và ở mỗi lượt quay kim tự động nhảy "
             "tiến thêm đúng K ô vòng quanh đĩa. Bạn Thanh Trúc muốn tính trước xem mũi tên sẽ dừng ở ô "
@@ -804,7 +804,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Buổi sáng mát mẻ tại Trường Tiểu học Hòa Ninh ở xã Bà Nà, nhóm học sinh yêu Toán thử viết "
+            "Buổi sáng mát mẻ tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, nhóm học sinh yêu Toán thử viết "
             "lần lượt các lũy thừa A^1, A^2, A^3, ..., A^N rồi khoanh tròn chữ số hàng đơn vị của mỗi "
             "số. Bạn Phương Nghi nhận ra dãy chữ số tận cùng này chỉ quanh quẩn tối đa bốn giá trị rồi "
             "lặp lại y hệt như cũ. Nhờ quy luật chu kỳ gọn gàng đó, tổng của tất cả N chữ số hàng đơn "
@@ -1157,7 +1157,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong phòng thực hành Tin học Trường Tiểu học Nguyễn Du ở phường An Hải, chiếc đồng hồ "
+            "Trong phòng thực hành Tin học Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, chiếc đồng hồ "
             "điện tử treo trên bảng đang hiển thị thời điểm hiện tại gồm H giờ, M phút và S giây theo "
             "định dạng 24 giờ. Để so sánh nhanh các bản ghi thời gian thi chạy trong ngày hội thể thao, "
             "bạn Khánh Ngọc cần quy đổi mốc H giờ M phút S giây này thành tổng số giây đã trôi qua kể "
@@ -1231,7 +1231,7 @@ PROBLEMS = [
         "outputType": "yes_no",
         "largeLimit": False,
         "story": (
-            "Giờ Lịch sử và Địa lý tại Trường Tiểu học Thái Thị Bôi ở phường Cẩm Lệ hôm nay giới thiệu "
+            "Giờ Lịch sử và Địa lý tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê hôm nay giới thiệu "
             "cách tính thế kỷ và quy tắc năm nhuận theo dương lịch Gregory. Cô giáo nhắc cả lớp rằng "
             "thế kỷ của năm Y được tính bằng (Y + 99) // 100, ví dụ năm 2000 thuộc thế kỷ 20 còn năm "
             "2001 đã sang thế kỷ 21. Bạn Minh Thư sưu tầm các mốc năm lịch sử và muốn kiểm tra xem một "
@@ -1307,7 +1307,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Tại cuộc thi giải toán trực tuyến ở Trường Tiểu học Bùi Thị Xuân thuộc phường Liên Chiểu, "
+            "Tại cuộc thi giải toán trực tuyến ở Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, "
             "hệ thống ghi nhận chính xác đến từng giây thời điểm nộp bài của hai bạn thí sinh trong "
             "cùng một ngày: bạn thứ nhất nộp lúc H1:M1:S1 và bạn thứ hai nộp lúc H2:M2:S2. Ban giám "
             "khảo cần so sánh hai mốc giờ này để biết bạn thứ nhất hoàn thành bài sớm hơn (TRUOC), "
@@ -1698,7 +1698,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trên chiếc hộp gỗ đựng đồ dùng học tập tại lớp 4C Trường Tiểu học Hòa Phú ở xã Bà Nà "
+            "Trên chiếc hộp gỗ đựng đồ dùng học tập tại lớp 4C Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê "
             "có gắn một ổ khóa số gồm ba bánh xe từ 100 đến 999. Bạn Quốc Bảo đặt quy ước chọn mật "
             "mã thật dễ nhớ: đó phải là số nguyên không lớn hơn N có ba chữ số tăng dần chặt từ trái "
             "sang phải, nghĩa là chữ số hàng trăm nhỏ hơn hàng chục và hàng chục nhỏ hơn hàng đơn vị. "
@@ -1776,7 +1776,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Đội văn nghệ của Trường Tiểu học Trần Cao Vân tại phường Hải Châu hiện có N bạn nam và "
+            "Đội văn nghệ của Trường Tiểu học Huỳnh Ngọc Huệ tại phường Thanh Khê hiện có N bạn nam và "
             "M bạn nữ đang tập luyện cho đêm hội Trung thu. Cô phụ trách muốn lập một tiết mục gồm "
             "đúng một cặp song ca (một bạn nam hát cùng một bạn nữ) và thêm một bạn khác làm người dẫn "
             "chương trình được chọn từ tất cả các bạn còn lại trong đội. Có bao nhiêu cách phân công "
@@ -1849,7 +1849,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Giờ Thủ công tại Trường Tiểu học Lê Văn Tám ở phường Thanh Khê, cả tổ góp lại được N "
+            "Giờ Thủ công tại Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê, cả tổ góp lại được N "
             "thanh gỗ thẳng có chiều dài lần lượt là a_1, a_2, ..., a_N để lắp khung mô hình mái nhà. "
             "Để ba thanh gỗ ghép khít thành một hình tam giác hợp lệ, tổng chiều dài hai thanh ngắn hơn "
             "phải lớn hơn chặt chiều dài thanh dài nhất. Bạn Gia Hân muốn đếm xem từ N thanh gỗ đã có "
@@ -2012,7 +2012,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Tại buổi thực hành lập trình ở Trường Tiểu học Nguyễn Văn Trỗi thuộc phường An Hải, trên "
+            "Tại buổi thực hành lập trình ở Trường Tiểu học Huỳnh Ngọc Huệ thuộc phường Thanh Khê, trên "
             "màn hình hiện ra một băng số gồm N ô liền kề chứa các số nguyên dương a_1, a_2, ..., a_N. "
             "Thầy giáo thử thách học sinh chọn một đoạn các ô đứng sát cạnh nhau từ vị trí l đến vị trí "
             "r sao cho tổng các số bên trong đoạn là một số lẻ. Với N lên tới một trăm nghìn ô số, "

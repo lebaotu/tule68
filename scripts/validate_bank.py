@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bộ kiểm tra tự động toàn diện cho ngân hàng bài Tin Học Trẻ Bảng A1 (Python).
+Bộ kiểm tra tự động toàn diện cho ngân hàng bài Tin Học Trẻ Bảng A (Python).
 Đo trực tiếp trên toàn bộ các tệp tht-a1/data/batch_*.js.
 """
 import ast
@@ -827,7 +827,7 @@ def main():
     elapsed = time.perf_counter() - t_start
 
     print("=" * 68)
-    print(f"BÁO CÁO KIỂM TRA TỰ ĐỘNG NGÂN HÀNG BÀI THT BẢNG A1 ({len(files)} đợt)")
+    print(f"BÁO CÁO KIỂM TRA TỰ ĐỘNG NGÂN HÀNG BÀI THT BẢNG A ({len(files)} đợt)")
     print("=" * 68)
     print(f"Tổng số bài gốc           : {total}")
     print(f"Theo mức độ               : Dễ={diff_counts['easy']}, Trung bình={diff_counts['medium']}, Nâng cao={diff_counts['hard']}")

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Đợt 10c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A1 (Python)
+Đợt 10c: 28 bài gốc tiếp theo của ngân hàng Tin học trẻ Bảng A (Python)
 Bổ sung đủ 7 bài mới cho mỗi dạng trong 4 dạng cuối:
 - luoi-hinh (LH053..LH059)
 - mo-phong  (MP053..MP059)
@@ -21,7 +21,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Chiều thứ sáu, nhóm mỹ thuật lớp 5A Trường Tiểu học Trần Cao Vân, "
+            "Chiều thứ sáu, nhóm mỹ thuật lớp 5A Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Thanh Khê chuẩn bị làm bảng tin góc học tập từ một tấm bìa "
             "cứng hình chữ nhật có chiều rộng W và chiều cao H xăng-ti-mét. "
             "Để chừa chỗ gắn hộp phấn ở góc trên bên phải, bạn Quỳnh Anh dùng "
@@ -189,7 +189,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Giờ ra chơi tại Trường Tiểu học Hai Bà Trưng, phường An Hải, "
+            "Giờ ra chơi tại Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê, "
             "câu lạc bộ Cờ vua tổ chức trò chơi giải mật thư trên một bảng "
             "lưới ô vuông kích thước M hàng và N cột, đánh số hàng từ 1 đến M "
             "và cột từ 1 đến N. Trên mỗi ô, ban tổ chức ghi một con số nguyên "
@@ -327,7 +327,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Vườn rau thực nghiệm sau sân Trường Tiểu học Hoàng Diệu ở phường Sơn Trà được "
+            "Vườn rau thực nghiệm sau sân Trường Tiểu học Huỳnh Ngọc Huệ ở phường Thanh Khê được "
             "chia gọn gàng thành M luống ngang và N ô dọc tạo thành bảng chữ nhật M nhân N ô đất. "
             "Mỗi ô ghi lại số cây cải xanh vừa nảy mầm sau đợt mưa xuân. Thầy giáo muốn đặt một "
             "vòi phun sương tự động tại một ô nằm hoàn toàn bên trong bảng để tưới đồng thời ô tâm "
@@ -470,7 +470,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Câu lạc bộ Tin học Trường Tiểu học Ngô Quyền, phường Cẩm Lệ đang "
+            "Câu lạc bộ Tin học Trường Tiểu học Huỳnh Ngọc Huệ, phường Thanh Khê đang "
             "xây dựng mô phỏng gương phản chiếu mặt nước sông Hàn cho ngày hội "
             "STEM cấp trường. Bức tranh điểm ảnh đơn giản được biểu diễn bằng "
             "một bảng gồm M hàng và N cột, mỗi ô lưu một mã màu là số nguyên "
@@ -965,7 +965,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Giờ sinh hoạt lớp 4B Trường Tiểu học Lê Văn Tám, phường Ngũ Hành "
+            "Giờ sinh hoạt lớp 4B Trường Tiểu học Huỳnh Ngọc Huệ, phường Ngũ Hành "
             "Sơn, hai bạn An và Bình cùng tham gia trò chơi rút thẻ bài điểm "
             "gồm N ván đấu liên tiếp. Ở ván thứ i, thẻ của An ghi số nguyên "
             "dương a_i còn thẻ của Bình ghi số nguyên dương b_i. Theo luật "
@@ -1298,7 +1298,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": False,
         "story": (
-            "Trong tiết thực hành thủ công sáng thứ tư ở Trường Tiểu học Bạch "
+            "Trong tiết thực hành thủ công sáng thứ tư ở Trường Tiểu học Huỳnh Ngọc Huệ "
             "Đằng, phường Thanh Khê, cô giáo phát cho mỗi tổ một băng giấy "
             "dài chia thành N ô bằng nhau với N là số chẵn. Trên mỗi ô lần "
             "lượt ghi các số nguyên dương a_1, a_2, ..., a_N. Khi các em gập "
@@ -1709,7 +1709,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": False,
         "story": (
-            "Hưởng ứng phong trào sống xanh của Trường Tiểu học Núi Thành tại "
+            "Hưởng ứng phong trào sống xanh của Trường Tiểu học Huỳnh Ngọc Huệ tại "
             "phường Hòa Xuân, lớp 4B tổ chức khảo sát lượng nước sinh hoạt "
             "trong tháng của từng hộ gia đình. Cô giáo đưa ra bảng định mức "
             "rất dễ nhớ cho một hộ gồm P nhân khẩu tiêu thụ W mét khối nước: "
@@ -1887,7 +1887,7 @@ PROBLEMS = [
         "largeLimit": False,
         "story": (
             "Chuẩn bị cho hội thi văn nghệ chào mừng ngày lễ lớn ở phường "
-            "Sơn Trà, đội cờ đỏ Trường Tiểu học Tiểu La nhận được N tấm vải "
+            "Sơn Trà, đội cờ đỏ Trường Tiểu học Huỳnh Ngọc Huệ nhận được N tấm vải "
             "màu cùng khổ rộng nhưng chiều dài khác nhau tính bằng xăng-ti-mét. "
             "Mỗi lá cờ tam giác cần cắt liền mảnh đúng L xăng-ti-mét chiều dài, "
             "tuyệt đối không được chắp nối những mẩu vụn từ các tấm khác nhau. "
@@ -2414,7 +2414,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sắp đến đêm hội trăng rằm tại Trường Tiểu học Võ Thị Sáu, "
+            "Sắp đến đêm hội trăng rằm tại Trường Tiểu học Huỳnh Ngọc Huệ, "
             "phường Hải Châu, lớp 5C đã đóng gói sẵn N túi kẹo nhưng số viên "
             "trong mỗi túi chưa thật đều nhau. Cô chủ nhiệm mang thêm K viên "
             "kẹo dự phòng để bạn Thanh Trúc phân bổ tùy ý vào các túi hiện "
@@ -2600,7 +2600,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Tại hội chợ xuân của Trường Tiểu học Lương Thế Vinh ở phường "
+            "Tại hội chợ xuân của Trường Tiểu học Huỳnh Ngọc Huệ ở phường "
             "Sơn Trà, ban tổ chức xếp một hàng thẳng gồm N hộp quà bí mật có "
             "ghi sẵn điểm thưởng lên tới hàng tỷ điểm. Người chơi được chọn "
             "đúng K lượt lấy quà; ở mỗi lượt chỉ được lấy hộp nằm ngoài cùng "

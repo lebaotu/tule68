@@ -1,4 +1,4 @@
-# TIẾN ĐỘ XÂY DỰNG ỨNG DỤNG SOẠN ĐỀ TIN HỌC TRẺ BẢNG A1 (PYTHON)
+# TIẾN ĐỘ XÂY DỰNG ỨNG DỤNG SOẠN ĐỀ TIN HỌC TRẺ BẢNG A (PYTHON)
 
 - **Tác giả:** Lê Bảo Tú – Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, Đà Nẵng
 - **Kho GitHub:** `https://github.com/lebaotu/tule68` (nhánh `main`)
@@ -12,7 +12,7 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 - Đã lọc bỏ hoàn toàn các bài/đề yêu cầu vẽ hình (Scratch, bút vẽ, turtle — phát hiện trong 28 tệp tham khảo) và **không** đưa dạng vẽ hình vào ứng dụng.
 
 ### 0.1. Cấu trúc đề thi chuẩn rút ra từ `THT 2026`
-1. **Quốc hiệu / Tiêu đề:** Đơn vị tổ chức, Hội thi Tin học trẻ cấp Phường/Thành phố/Tỉnh, Năm học, Bảng A/A1 – Khối Tiểu học, Thời gian làm bài (90 / 100 / 120 phút).
+1. **Quốc hiệu / Tiêu đề:** Đơn vị tổ chức, Hội thi Tin học trẻ cấp Phường/Thành phố/Tỉnh, Năm học, Bảng A – Khối Tiểu học, Thời gian làm bài (90 / 100 / 120 phút).
 2. **Bảng TỔNG QUAN ĐỀ THI:** Bài (1..4), Tên bài, Tên tệp chương trình (`TENBAI.PY` hoặc `BAI1-TENBAI.PY`), Giới hạn thời gian (1 giây/test), Điểm.
 3. **Cấu trúc từng bài:** `Bài k. TÊN BÀI (TENBAI.PY)` → Câu chuyện bối cảnh thực tế → Yêu cầu → Dữ liệu vào (stdin) → Kết quả (stdout) → Ràng buộc & Subtest (40% / 60%) → Bảng Ví dụ gồm 3 cột (Dữ liệu vào | Kết quả | Giải thích chi tiết theo số).
 4. **Đối chiếu thang điểm:**
@@ -333,7 +333,8 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 16 | 90 | 1230 | 14760/14760 test PASS, 2015/2015 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `1670fe5` | +90 bài gốc mới (102–103 bài/dạng, 408D/410TB/412NC, 47.0% không phải 1 số, 89.6% NC > 10^6) |
 | Đợt 17 | 90 | 1320 | 15840/15840 test PASS, 2248/2248 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `13bebf0` | +90 bài gốc mới: tròn 110 bài/dạng × 12 dạng (440D/441TB/439NC, 48.6% không phải 1 số, 90.0% NC > 10^6) |
 | Đợt 18 | 90 | 1410 | 16920/16920 test PASS, 2451/2451 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `5886631` | +90 bài gốc mới (117–118 bài/dạng, 470D/471TB/469NC, 50.7% không phải 1 số, 90.6% NC > 10^6) |
-| Đợt 19 | 90 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | (Đợt 19) | +90 bài gốc mới — cán mốc tròn 1.500 bài: 125 bài/dạng × 12 dạng, 500D/500TB/500NC, 52.7% không phải 1 số, 91.2% NC > 10^6 |
+| Đợt 19 | 90 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `17b3300` | +90 bài gốc mới — cán mốc tròn 1.500 bài: 125 bài/dạng × 12 dạng, 500D/500TB/500NC, 52.7% không phải 1 số, 91.2% NC > 10^6 |
+| Rà soát cuối (Mục 4–5) | 0 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi, 0 tên bảng A1 sót, 0 tên trường khác sót | (Rà soát cuối) | Đổi hiển thị "bảng A1" → "bảng A" toàn giao diện/nội dung (giữ nguyên thư mục & link `tht-a1`); thay toàn bộ 599 bài có tên trường tiểu học khác sang "Trường Tiểu học Huỳnh Ngọc Huệ" và đồng bộ test (`XK001`, `XK012`, `XK017`, `XK082`) |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 

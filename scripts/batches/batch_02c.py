@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Ngân hàng bài Tin học trẻ Bảng A1 (Tiểu học - Python)
+Ngân hàng bài Tin học trẻ Bảng A (Tiểu học - Python)
 Đợt 2 - Phần 3: 25 bài gốc (MP005..MP010, LH005..LH010, TU005..TU010, TT005..TT011).
 """
 
@@ -15,7 +15,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sáng chủ nhật đẹp trời, An cùng nhóm bạn Trường Tiểu học Lê Lai ra biển Mỹ Khê nhặt những viên sỏi tròn để chơi trò thử thách trí tuệ. "
+            "Sáng chủ nhật đẹp trời, An cùng nhóm bạn Trường Tiểu học Huỳnh Ngọc Huệ ra biển Mỹ Khê nhặt những viên sỏi tròn để chơi trò thử thách trí tuệ. "
             "Các bạn gom sỏi thành một đống lớn rồi thống nhất luật chơi qua từng lượt thật rõ ràng. "
             "Mỗi lượt, nếu đống sỏi có số viên lẻ thì An lấy ra một viên, còn nếu số viên đang chẵn thì An lấy đi đúng một nửa số sỏi hiện có. "
             "Cả nhóm tò mò muốn biết sau bao nhiêu lượt thì đống sỏi hết sạch."
@@ -175,7 +175,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Giờ sinh hoạt dưới cờ tại Trường Tiểu học Phù Đổng thật náo nhiệt khi cô tổng phụ trách tổ chức trò chơi vòng tròn truyền cờ cho N học sinh. "
+            "Giờ sinh hoạt dưới cờ tại Trường Tiểu học Huỳnh Ngọc Huệ thật náo nhiệt khi cô tổng phụ trách tổ chức trò chơi vòng tròn truyền cờ cho N học sinh. "
             "Các bạn đeo thẻ số từ 1 đến N theo chiều kim đồng hồ quanh sân trường. "
             "Bắt đầu từ bạn số 1, cả vòng đếm từ 1 đến K; bạn trúng số K sẽ bước ra ngoài cổ vũ. "
             "Lượt mới lại đếm từ 1 bắt đầu ở bạn ngay sau người vừa rời vòng cho tới khi chỉ còn một người."
@@ -331,7 +331,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Hưởng ứng phong trào phủ xanh sườn đồi bán đảo Sơn Trà, Liên đội Trường Tiểu học Ngô Gia Tự phát động chiến dịch trồng cây non dài ngày cho toàn thể học sinh và phụ huynh. "
+            "Hưởng ứng phong trào phủ xanh sườn đồi bán đảo Sơn Trà, Liên đội Trường Tiểu học Huỳnh Ngọc Huệ phát động chiến dịch trồng cây non dài ngày cho toàn thể học sinh và phụ huynh. "
             "Ngày đầu tiên ra quân, mọi người trồng được đúng A cây xanh tươi tốt. "
             "Nhờ ngày càng quen tay và có thêm nhiều lớp tham gia, mỗi ngày tiếp theo cả trường đều trồng được nhiều hơn ngày liền trước đúng D cây. "
             "Ban tổ chức đặt chỉ tiêu phải trồng đủ ít nhất M cây xanh và muốn tính trước số ngày tối thiểu để hoàn thành."
@@ -414,7 +414,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": True,
         "story": (
-            "Tại góc trò chơi dân gian Trường Tiểu học Trần Cao Vân, bé Huy mang đến chiếc khung gỗ để trưng bày bộ sưu tập bi ve đủ màu sắc. "
+            "Tại góc trò chơi dân gian Trường Tiểu học Huỳnh Ngọc Huệ, bé Huy mang đến chiếc khung gỗ để trưng bày bộ sưu tập bi ve đủ màu sắc. "
             "Huy xếp các viên bi thành từng tầng từ trên xuống dưới theo quy luật rất đẹp: tầng đầu có 1 viên, tầng hai có 3 viên, tầng ba có 5 viên, cứ mỗi tầng sau nhiều hơn tầng trên 2 viên. "
             "Với tổng cộng N viên bi, Huy muốn biết xếp được tối đa bao nhiêu tầng đầy đủ và dư bao nhiêu viên."
         ),
@@ -494,7 +494,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trong giờ thủ công buổi chiều tại Trường Tiểu học Lý Tự Trọng phường Hải Châu, lớp 4B chuẩn bị làm bộ thẻ từ vựng tiếng Anh hình vuông để ôn bài theo nhóm. "
+            "Trong giờ thủ công buổi chiều tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, lớp 4B chuẩn bị làm bộ thẻ từ vựng tiếng Anh hình vuông để ôn bài theo nhóm. "
             "Cô giáo phát cho mỗi tổ một tấm bìa cứng hình chữ nhật nguyên vẹn có chiều dài A xăng-ti-mét và chiều rộng B xăng-ti-mét. "
             "Các bạn dùng thước kẻ cắt tấm bìa theo các đường thẳng song song với mép bìa thành nhiều thẻ hình vuông cạnh K xăng-ti-mét mà không được dán ghép phần thừa lại. "
             "Em hãy giúp cả tổ tính xem cắt được tối đa bao nhiêu chiếc thẻ vuông."
@@ -650,7 +650,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Trước ngày hội đọc sách ngoài trời tại Trường Tiểu học Nguyễn Du phường Hải Châu, thầy hiệu phó cho trải hai tấm bạt hình chữ nhật lớn lên nền sân gạch để học sinh ngồi đọc truyện. "
+            "Trước ngày hội đọc sách ngoài trời tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, thầy hiệu phó cho trải hai tấm bạt hình chữ nhật lớn lên nền sân gạch để học sinh ngồi đọc truyện. "
             "Sân trường được đánh tọa độ theo lưới ô vuông mét với mép các tấm bạt đặt song song hai trục tọa độ. "
             "Do vị trí chọn chỗ mát gần tán phượng, hai tấm bạt có thể đặt tách rời nhau hoặc chồng lấn lên nhau một phần. "
             "Nhà trường muốn biết tổng diện tích mặt sân thực sự được ít nhất một trong hai tấm bạt che phủ."
@@ -818,7 +818,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trang trí sân khấu ngày hội Toán tuổi thơ phường Ngũ Hành Sơn, nhóm mỹ thuật Trường Tiểu học Lê Bá Trinh dựng một tấm phông nền dạng lưới gồm M hàng và N cột. "
+            "Trang trí sân khấu ngày hội Toán tuổi thơ phường Ngũ Hành Sơn, nhóm mỹ thuật Trường Tiểu học Huỳnh Ngọc Huệ dựng một tấm phông nền dạng lưới gồm M hàng và N cột. "
             "Các ô vuông được sơn xen kẽ hai màu Đen và Trắng như bàn cờ vua, với ô góc trên bên trái màu Đen và hai ô kề cạnh luôn khác màu. "
             "Để gắn đèn nháy quanh mép khung, thầy phụ trách cần đếm chính xác số ô màu Đen nằm trên bốn cạnh viền ngoài cùng."
         ),
@@ -889,7 +889,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Trong buổi sinh hoạt câu lạc bộ Toán học Trường Tiểu học Hoàng Văn Thụ phường Liên Chiểu, cô giáo đưa ra một lưới vuông gồm N hàng và N cột các ô nhỏ bằng nhau. "
+            "Trong buổi sinh hoạt câu lạc bộ Toán học Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, cô giáo đưa ra một lưới vuông gồm N hàng và N cột các ô nhỏ bằng nhau. "
             "Không chỉ đếm các ô đơn vị cỡ 1 x 1, cô đố cả lớp đếm tất cả hình vuông cỡ 2 x 2, 3 x 3 cho đến hình vuông lớn nhất cỡ N x N tạo bởi các đường kẻ. "
             "Do tổng số hình vuông rất lớn, cô yêu cầu chỉ lấy phần dư khi chia cho 1000000007."
         ),
@@ -955,7 +955,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Cuối năm học, lớp 4A Trường Tiểu học Quang Trung phường Thanh Khê tổ chức trò chơi bốc thăm trúng thưởng vui vẻ cho các bạn đạt danh hiệu học sinh tiêu biểu. "
+            "Cuối năm học, lớp 4A Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê tổ chức trò chơi bốc thăm trúng thưởng vui vẻ cho các bạn đạt danh hiệu học sinh tiêu biểu. "
             "Cô chủ nhiệm ghé một cửa hàng gần chợ Hàn có bày bán N món đồ chơi giáo dục với mức giá niêm yết rõ ràng cho từng món. "
             "Lớp cần chọn mua đúng K món đồ chơi khác nhau làm phần thưởng sao cho quỹ lớp bỏ ra số tiền ít nhất có thể. "
             "Em hãy giúp cô tính nhanh tổng số tiền tối thiểu cần chi trả."
@@ -1037,7 +1037,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Nhân dịp Tết Trung thu, chi đội Trường Tiểu học Ông Ích Khiêm phường Cẩm Lệ gom được một khoản tiền quỹ B đồng để mua quà gửi tặng các em nhỏ ở mái ấm tình thương. "
+            "Nhân dịp Tết Trung thu, chi đội Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê gom được một khoản tiền quỹ B đồng để mua quà gửi tặng các em nhỏ ở mái ấm tình thương. "
             "Gian hàng lưu niệm bày sẵn N món quà khác nhau gồm đèn ông sao, hộp bút màu, truyện tranh và gấu bông, mỗi món có một giá bán cố định và chỉ có đúng một chiếc. "
             "Các bạn muốn mang về thật nhiều món quà nhất có thể để em nhỏ nào cũng có phần, miễn là tổng tiền không vượt quá B đồng."
         ),
@@ -1363,7 +1363,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Chuẩn bị chuyến dã ngoại tại Hòa Phú Thành, đại diện phụ huynh Trường Tiểu học Bế Văn Đàn đi siêu thị mua ít nhất N gói sữa tươi cho học sinh. "
+            "Chuẩn bị chuyến dã ngoại tại Hòa Phú Thành, đại diện phụ huynh Trường Tiểu học Huỳnh Ngọc Huệ đi siêu thị mua ít nhất N gói sữa tươi cho học sinh. "
             "Siêu thị bán theo hai hình thức song song: mua lẻ từng gói giá P1 đồng một gói, hoặc mua nguyên lốc gồm K gói giá P2 đồng một lốc. "
             "Đôi khi mua thêm hẳn một lốc dự phòng lại tiết kiệm hơn mua lẻ số gói thiếu. "
             "Em hãy tính số tiền ít nhất để mua đủ từ N gói sữa trở lên."
@@ -1446,7 +1446,7 @@ PROBLEMS = [
         "outputType": "string",
         "largeLimit": True,
         "story": (
-            "Sáng thứ bảy, câu lạc bộ Lịch sử nhí Trường Tiểu học Phan Đăng Lưu tổ chức cho N học sinh đến tham quan Bảo tàng Đà Nẵng tìm hiểu truyền thống quê hương. "
+            "Sáng thứ bảy, câu lạc bộ Lịch sử nhí Trường Tiểu học Huỳnh Ngọc Huệ tổ chức cho N học sinh đến tham quan Bảo tàng Đà Nẵng tìm hiểu truyền thống quê hương. "
             "Giá vé vào cổng niêm yết cho mỗi học sinh là G đồng. "
             "Nhằm khuyến khích học sinh đi theo tập thể, bảo tàng áp dụng chính sách giảm 15 phần trăm trên tổng tiền vé nếu đoàn có từ 20 bạn trở lên, lấy phần nguyên của số tiền sau giảm. "
             "Thầy phụ trách mang theo M đồng và cần kiểm tra xem quỹ đã đủ mua vé chưa."
@@ -1524,7 +1524,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Sau đợt quyên góp sách thiếu nhi tại Trường Tiểu học Đoàn Thị Điểm phường Liên Chiểu, các bạn đóng gói những bộ truyện hay thành bưu kiện nặng W gam để gửi tặng trường kết nghĩa miền núi. "
+            "Sau đợt quyên góp sách thiếu nhi tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, các bạn đóng gói những bộ truyện hay thành bưu kiện nặng W gam để gửi tặng trường kết nghĩa miền núi. "
             "Bưu điện trung tâm thành phố tính cước theo cân nặng rất rõ ràng: 500 gam đầu tiên luôn có mức phí cơ bản là P1 đồng kể cả khi gói hàng nhẹ hơn 500 gam. "
             "Nếu bưu kiện nặng quá 500 gam, cứ mỗi 100 gam tăng thêm hoặc phần lẻ chưa đủ 100 gam đều tính thêm P2 đồng."
         ),
@@ -1600,7 +1600,7 @@ PROBLEMS = [
         "outputType": "multi_num",
         "largeLimit": True,
         "story": (
-            "Chuẩn bị cho chương trình Tiếp sức đến trường tặng học sinh xã Hòa Bắc xã Hòa Vang, toàn thể học sinh Trường Tiểu học Hai Bà Trưng quyên góp được N quyển vở ô ly và M cây bút bi mới tinh. "
+            "Chuẩn bị cho chương trình Tiếp sức đến trường tặng học sinh xã Hòa Bắc xã Hòa Vang, toàn thể học sinh Trường Tiểu học Huỳnh Ngọc Huệ quyên góp được N quyển vở ô ly và M cây bút bi mới tinh. "
             "Các cô giáo thống nhất đóng tất cả thành những túi quà giống hệt nhau để trao tận tay các bạn nhỏ, mỗi túi đều chứa đúng A quyển vở và B cây bút bi. "
             "Ban tổ chức muốn tính trước số túi quà nhiều nhất đóng được cùng số vở và số bút còn dư lại."
         ),
@@ -1680,7 +1680,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": False,
         "story": (
-            "Từ đầu năm học lớp 5 tại Trường Tiểu học Võ Thị Sáu phường Hải Châu, bé Thảo đặt kế hoạch nuôi một chú heo đất nhỏ để dành tiền mua bộ sách khoa học yêu thích. "
+            "Từ đầu năm học lớp 5 tại Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê, bé Thảo đặt kế hoạch nuôi một chú heo đất nhỏ để dành tiền mua bộ sách khoa học yêu thích. "
             "Tuần đầu tiên, Thảo bỏ vào heo đất đúng S đồng tiền tiết kiệm. "
             "Để rèn tính kiên trì, mỗi tuần tiếp theo em bỏ tăng thêm D đồng so với tuần ngay trước đó. "
             "Đặc biệt, cứ đến mỗi tuần thứ tư như tuần 4, tuần 8 hay tuần 12, ông bà ngoại lại thưởng thêm T đồng khích lệ cháu chăm ngoan."
@@ -1760,7 +1760,7 @@ PROBLEMS = [
         "outputType": "multi_line",
         "largeLimit": False,
         "story": (
-            "Trước kỳ giao lưu học sinh giỏi cấp thành phố, thầy chủ nhiệm đội tuyển Trường Tiểu học Núi Thành đến tiệm in đặt photo bộ đề ôn tập cho N học sinh, mỗi bạn nhận đúng P trang. "
+            "Trước kỳ giao lưu học sinh giỏi cấp thành phố, thầy chủ nhiệm đội tuyển Trường Tiểu học Huỳnh Ngọc Huệ đến tiệm in đặt photo bộ đề ôn tập cho N học sinh, mỗi bạn nhận đúng P trang. "
             "Tiệm áp dụng bảng giá lũy tiến theo tổng số trang của cả đơn hàng: 100 trang đầu giá 400 đồng mỗi trang, từ trang 101 đến trang 500 giá 350 đồng mỗi trang, từ trang 501 trở đi còn 300 đồng mỗi trang. "
             "Em hãy tính tổng số trang cần in và số tiền phải trả."
         ),
@@ -1909,7 +1909,7 @@ PROBLEMS = [
         "outputType": "number",
         "largeLimit": True,
         "story": (
-            "Vườn thực nghiệm Trường Tiểu học Hòa Khương xã Hòa Vang có một bể chứa nước tưới cây dung tích V lít đang cạn khô. "
+            "Vườn thực nghiệm Trường Tiểu học Huỳnh Ngọc Huệ phường Thanh Khê có một bể chứa nước tưới cây dung tích V lít đang cạn khô. "
             "Bác bảo vệ mở đồng thời hai máy bơm điện cấp nước vào bể ngay từ phút đầu tiên. "
             "Vòi thứ nhất chảy liên tục với lưu lượng A lít mỗi phút, còn vòi thứ hai chảy B lít mỗi phút nhưng cứ chạy đủ T phút liên tiếp thì phải nghỉ R phút rồi mới bơm tiếp. "
             "Bác bảo vệ muốn tính số phút nguyên ít nhất để bể đầy nước."
