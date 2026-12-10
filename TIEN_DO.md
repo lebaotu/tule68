@@ -335,6 +335,7 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 18 | 90 | 1410 | 16920/16920 test PASS, 2451/2451 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `5886631` | +90 bài gốc mới (117–118 bài/dạng, 470D/471TB/469NC, 50.7% không phải 1 số, 90.6% NC > 10^6) |
 | Đợt 19 | 90 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `17b3300` | +90 bài gốc mới — cán mốc tròn 1.500 bài: 125 bài/dạng × 12 dạng, 500D/500TB/500NC, 52.7% không phải 1 số, 91.2% NC > 10^6 |
 | Rà soát cuối (Mục 4–5) | 0 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi, 0 tên bảng A1 sót, 0 tên trường khác sót | (Rà soát cuối) | Đổi hiển thị "bảng A1" → "bảng A" toàn giao diện/nội dung (giữ nguyên thư mục & link `tht-a1`); thay toàn bộ 599 bài có tên trường tiểu học khác sang "Trường Tiểu học Huỳnh Ngọc Huệ" và đồng bộ test (`XK001`, `XK012`, `XK017`, `XK082`) |
+| Việc 2 – starterCode 0/10 | 0 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py, 0 lỗi; starterCode chạy trên TẤT CẢ test: 1500/1500 bài 0/10 | (xem git log) | Sửa 98 starterCode Đợt 17–19 (in `CHUA_LAM`), `validate_bank.py` kiểm tra starter trên mọi test |
 | Việc 1 – Sửa harness JS | 0 | 1500 | 18000/18000 test PASS, 2677/2677 JS=Py (0 lệch), 0 lỗi; chạy bằng jsc (máy chưa cài node) | (xem git log) | `var window = globalThis;` → `globalThis.window = globalThis;` trong `validate_bank.py` |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)

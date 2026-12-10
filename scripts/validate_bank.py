@@ -753,6 +753,7 @@ def main():
         errors.extend(check_test_bounds(p, tests))
 
         starter_passed_any = False
+        starter_pass_tests = []
         for ti, t in enumerate(tests):
             # Check no negative numbers in numeric inputs/outputs
             if otype in ("number", "multi_num"):
@@ -763,14 +764,15 @@ def main():
             if st != "OK" or norm_out(out) != norm_out(t["output"]):
                 test_failures += 1
                 errors.append(f"[{pid}] Test {ti+1} THẤT BẠI (status={st}, expected={norm_out(t['output'])!r}, got={norm_out(out)!r}, err={err})")
-            # Check starter code on first test only to ensure it doesn't auto-pass
-            if ti == 0 and starter.strip():
+            # starterCode chạy trên TẤT CẢ test: mỗi bài phải 0/10
+            if starter.strip():
                 sst, sout, _ = run_python_code(starter, t["input"])
                 if sst == "OK" and norm_out(sout) == norm_out(t["output"]):
                     starter_passed_any = True
+                    starter_pass_tests.append(ti + 1)
         if starter_passed_any:
             starter_autopass_count += 1
-            errors.append(f"[{pid}] starterCode tự ăn điểm ở Test 1!")
+            errors.append(f"[{pid}] starterCode tự ăn điểm ở Test {starter_pass_tests} (phải 0/{len(tests)})!")
 
         # Tự đối chiếu lại largeLimit và outputType từ ràng buộc và output thật
         expected_ll = infer_large_limit(p)
