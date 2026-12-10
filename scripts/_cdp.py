@@ -2,7 +2,7 @@
 import base64, json, os, socket, struct, subprocess, time, urllib.request, tempfile
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-INDEX = "file://" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tht-a1", "index.html")
+INDEX = "file://" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tht-a", "index.html")
 PIN = os.environ.get("THT_PIN", "")
 
 

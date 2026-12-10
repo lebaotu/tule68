@@ -2,7 +2,7 @@
 
 - **Tác giả:** Lê Bảo Tú – Giáo viên Tin học, Trường Tiểu học Huỳnh Ngọc Huệ, Đà Nẵng
 - **Kho GitHub:** `https://github.com/lebaotu/tule68` (nhánh `main`)
-- **Thư mục ứng dụng:** `tht-a1/` (chạy trực tiếp `tht-a1/index.html` và tại `https://lebaotu.github.io/tule68/tht-a1/`)
+- **Thư mục ứng dụng:** `tht-a/` (chạy trực tiếp `tht-a/index.html` và tại `https://lebaotu.github.io/tule68/tht-a/`; địa chỉ cũ `tht-a1/` tự chuyển hướng)
 - **Logo trường đã tìm thấy và nhúng:** `logo-truong-huynh-ngoc-hue-tron-sach.png` → tối ưu thành `tht-a1/assets/logo-truong.png` và `assets/logo-truong.png` (320×320 PNG).
 
 ## 0. Tóm tắt khảo sát thư mục `THT 2026`

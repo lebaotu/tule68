@@ -1,8 +1,8 @@
 """Tạo mã QR tác giả (chấm bo tròn xanh gradient, logo trường ở giữa) và nhúng base64.
 
 Đầu ra:
-  tht-a1/assets/qr-tac-gia.png      (ảnh QR)
-  tht-a1/js/qr_data.js              (window.THT_QR_DATA_URL = "data:image/png;base64,...")
+  tht-a/assets/qr-tac-gia.png      (ảnh QR)
+  tht-a/js/qr_data.js              (window.THT_QR_DATA_URL = "data:image/png;base64,...")
 Chạy: python3 scripts/make_qr.py
 """
 import base64, io, os
@@ -121,13 +121,13 @@ def main():
     out = out.resize((SIZE, SIZE), Image.LANCZOS)
     out = out.quantize(colors=192, method=Image.FASTOCTREE)  # PNG 8-bit cho nhẹ (alpha giữ nguyên)
 
-    os.makedirs(os.path.join(ROOT, "tht-a1", "assets"), exist_ok=True)
-    png = os.path.join(ROOT, "tht-a1", "assets", "qr-tac-gia.png")
+    os.makedirs(os.path.join(ROOT, "tht-a", "assets"), exist_ok=True)
+    png = os.path.join(ROOT, "tht-a", "assets", "qr-tac-gia.png")
     out.save(png, optimize=True)
     buf = io.BytesIO()
     out.save(buf, "PNG", optimize=True)
     b64 = base64.b64encode(buf.getvalue()).decode()
-    with open(os.path.join(ROOT, "tht-a1", "js", "qr_data.js"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "tht-a", "js", "qr_data.js"), "w", encoding="utf-8") as f:
         f.write("// Mã QR tác giả (tạo bởi scripts/make_qr.py) - nhúng base64 để chạy offline\n")
         f.write('window.THT_QR_DATA_URL = "data:image/png;base64,%s";\n' % b64)
     print("QR version", ver, "modules", n, "png bytes", len(buf.getvalue()))

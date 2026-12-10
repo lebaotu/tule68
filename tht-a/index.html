@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soạn Đề Tin Học Trẻ Bảng A (Python) – Trường Tiểu học Huỳnh Ngọc Huệ</title>
+  <meta name="author" content="Lê Bảo Tú">
+  <link rel="icon" href="assets/logo-truong.png">
+  <script>
+    (function () {
+      var t = 'auto';
+      try { t = localStorage.getItem('tht-a1-theme') || 'auto'; } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = 'auto';
+      var d = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme-pref', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ===== MÀN CHÀO ===== -->
+  <section class="welcome" id="welcomeScreen" aria-label="Màn chào">
+    <div class="aurora a1" aria-hidden="true"></div>
+    <div class="aurora a2" aria-hidden="true"></div>
+    <div class="aurora a3" aria-hidden="true"></div>
+
+    <header class="w-head rise" style="animation-delay:.05s">
+      <a class="brand brand-hero" href="../index.html" title="Về trang mục lục">
+        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
+        <div class="hnh">
+          <span class="hnh1">TRƯỜNG TIỂU HỌC</span>
+          <span class="hnh2">HUỲNH NGỌC HUỆ</span>
+        </div>
+      </a>
+      <div class="sp"></div>
+      <div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
+      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
+        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
+        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
+        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
+      </div>
+    </header>
+
+    <div class="w-inner">
+      <div class="w-grid">
+        <div>
+          <div class="w-badge rise" style="animation-delay:.12s">
+            <svg class="ic" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Hội thi Tin học trẻ · Bảng A · Lập trình Python
+          </div>
+          <h1 class="w-title rise" style="animation-delay:.20s">
+            Soạn Đề &amp; Chấm Bài
+            <span class="gt">Tin Học Trẻ Bảng A</span>
+          </h1>
+          <p class="w-desc rise" style="animation-delay:.28s">
+            Ngân hàng bài lập trình Python chuẩn tiểu học với cốt truyện gần gũi học sinh Đà Nẵng, xuất đề Word chuẩn in, bộ test phân chia Subtest 40%/60% và chấm bài Python tự động ngay trên máy.
+          </p>
+
+          <div class="w-author-card rise" style="animation-delay:.35s">
+            <div class="w-author-item">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="k">Tác giả:</span>
+              <span class="v">Lê Bảo Tú</span>
+            </div>
+            <div class="w-author-item">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <span class="k">Chức vụ:</span>
+              <span class="v">Giáo viên Tin học</span>
+            </div>
+          </div>
+
+          <div class="w-actions rise" style="animation-delay:.42s">
+            <button type="button" class="btn btn-pri btn-lg" id="btnStartApp">
+              <span>Vào soạn đề ngay</span>
+              <svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button type="button" class="btn btn-lg" id="btnQuickGrade">
+              <svg class="ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Vào chấm bài Python</span>
+            </button>
+          </div>
+
+          <div class="w-quick rise" style="animation-delay:.48s">
+            <span>Soạn nhanh:</span>
+            <button type="button" class="w-quick-btn" data-quick-level="phuong">Cấp phường (10đ)</button>
+            <button type="button" class="w-quick-btn" data-quick-level="thanhpho">Cấp thành phố (10đ)</button>
+            <button type="button" class="w-quick-btn" data-quick-level="tinh">Cấp tỉnh (100đ)</button>
+          </div>
+        </div>
+
+        <div class="w-hero-box rise" style="animation-delay:.30s">
+          <svg class="w-hero-svg" viewBox="0 0 540 410" role="img" aria-label="Minh họa tờ đề thi Python và bảng chấm Subtest">
+            <defs>
+              <linearGradient id="gPri" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1d4aa8"/>
+                <stop offset="100%" stop-color="#2f6ad9"/>
+              </linearGradient>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e7a928"/>
+                <stop offset="100%" stop-color="#d99a1e"/>
+              </linearGradient>
+            </defs>
+            <circle cx="270" cy="200" r="175" fill="none" stroke="#8aa8e6" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 10"/>
+            <!-- Back card: Python grader -->
+            <g class="flo2" transform="rotate(5 390 190)">
+              <rect x="275" y="54" width="235" height="275" rx="16" fill="#16244a" stroke="#2f6ad9" stroke-width="1.5"/>
+              <rect x="275" y="54" width="235" height="36" rx="16" fill="url(#gGold)"/>
+              <rect x="275" y="74" width="235" height="16" fill="url(#gGold)"/>
+              <text x="392" y="77" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="13" fill="#2d1e04">PYTHON 3.12 · PYODIDE</text>
+              <rect x="295" y="108" width="120" height="8" rx="4" fill="#8bb5fa"/>
+              <rect x="295" y="126" width="185" height="7" rx="3.5" fill="#c5d1ea" opacity="0.7"/>
+              <rect x="309" y="144" width="150" height="7" rx="3.5" fill="#52deb4"/>
+              <rect x="309" y="162" width="132" height="7" rx="3.5" fill="#f3c46b"/>
+              <rect x="295" y="180" width="110" height="7" rx="3.5" fill="#8bb5fa"/>
+              <rect x="295" y="214" width="195" height="38" rx="10" fill="#14362d" stroke="#0f9f7b"/>
+              <text x="392" y="238" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="12" fill="#4ad4a4">AC 10/10 · Subtest 40/60</text>
+              <rect x="295" y="266" width="90" height="24" rx="8" fill="#233763"/>
+              <text x="340" y="282" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="11" fill="#c5d1ea">ST1: 4/4</text>
+              <rect x="400" y="266" width="90" height="24" rx="8" fill="#233763"/>
+              <text x="445" y="282" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="11" fill="#c5d1ea">ST2: 6/6</text>
+            </g>
+            <!-- Front card: Exam paper -->
+            <g class="flo1" transform="rotate(-4 145 210)">
+              <rect x="32" y="64" width="232" height="296" rx="16" fill="#ffffff" stroke="#cdd8ef" stroke-width="1.5"/>
+              <rect x="32" y="64" width="232" height="44" rx="16" fill="url(#gPri)"/>
+              <rect x="32" y="92" width="232" height="16" fill="url(#gPri)"/>
+              <text x="148" y="91" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="14" fill="#ffffff">ĐỀ THI BẢNG A</text>
+              <rect x="54" y="124" width="188" height="8" rx="4" fill="#16244a" opacity="0.82"/>
+              <rect x="84" y="140" width="128" height="6" rx="3" fill="#9fb0d4"/>
+              <circle cx="62" cy="176" r="11" fill="#eaf0fc"/><text x="62" y="180" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#1d4aa8">1</text>
+              <rect x="82" y="170" width="152" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="182" width="110" height="6" rx="3" fill="#cad4e8"/>
+              <circle cx="62" cy="222" r="11" fill="#eaf0fc"/><text x="62" y="226" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#1d4aa8">2</text>
+              <rect x="82" y="216" width="144" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="228" width="124" height="6" rx="3" fill="#cad4e8"/>
+              <circle cx="62" cy="268" r="11" fill="#fff5db"/><text x="62" y="272" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#b9780a">3</text>
+              <rect x="82" y="262" width="156" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="274" width="102" height="6" rx="3" fill="#cad4e8"/>
+              <circle cx="62" cy="314" r="11" fill="#fde8ec"/><text x="62" y="318" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#d4445a">4</text>
+              <rect x="82" y="308" width="148" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="320" width="120" height="6" rx="3" fill="#cad4e8"/>
+            </g>
+          </svg>
+
+          <div class="w-stats">
+            <div class="w-stat"><b id="wStatTotal">0</b><span>Bài gốc bảng A</span></div>
+            <div class="w-stat"><b id="wStatCats">12</b><span>Dạng thuật toán</span></div>
+            <div class="w-stat"><b id="wStatHardBig">0</b><span>Bài giới hạn &gt;10^6</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ỨNG DỤNG CHÍNH ===== -->
+  <div class="app-shell hidden" id="appShell">
+    <header class="topbar">
+      <div class="brand" id="topBrand" role="button" tabindex="0" title="Về màn chào">
+        <img src="assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ">
+        <div class="hnh">
+          <span class="hnh1">TRƯỜNG TIỂU HỌC</span>
+          <span class="hnh2">HUỲNH NGỌC HUỆ</span>
+        </div>
+      </div>
+      <div class="topbar-sep" aria-hidden="true"></div>
+      <div class="topbar-title">
+        <strong>Soạn Đề Tin Học Trẻ Bảng A</strong>
+        <span>Python Tiểu học · Tác giả: Lê Bảo Tú</span>
+      </div>
+      <div class="sp"></div>
+      <div class="used-chip" title="Số bài đã dùng trong ngân hàng (chống lặp)">
+        <span id="topUsedText">Đã dùng 0/0 bài</span>
+        <span class="bar"><i id="topUsedBar" style="width:0%"></i></span>
+      </div>
+      <button type="button" class="btn btn-sm btn-lock hidden" id="btnLockPin" title="Khóa lại ứng dụng bằng mã PIN" aria-label="Khóa lại">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Khóa lại</span>
+      </button>
+      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
+        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
+        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
+        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
+      </div>
+    </header>
+
+    <nav class="nav-wrap" aria-label="Chức năng chính">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn on" data-tab="compose" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Soạn đề</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="view" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Xem đề</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="answer" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Đáp án và hướng dẫn chấm</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="grade" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Chấm bài</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="bank" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>Ngân hàng bài</span>
+          <span class="cnt" id="tabBankCnt">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="history" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Lịch sử</span>
+          <span class="cnt" id="tabHistCnt">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="settings" role="tab">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Cài đặt</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="main-wrap">
+      <!-- TAB 1: SOẠN ĐỀ -->
+      <section class="tab-pane on" id="pane-compose">
+        <div class="builder-grid">
+          <aside class="card card-lg sticky-panel">
+            <div class="card-head">
+              <h2 class="card-title">Cấu hình đề thi</h2>
+            </div>
+
+            <div class="field" style="margin-bottom:14px">
+              <label>Cấp thi và thang điểm</label>
+              <div class="level-cards">
+                <button type="button" class="level-opt on" data-level-opt="phuong">
+                  <strong>Cấp phường</strong>
+                  <span>90 phút · 2,5 × 4 = 10 điểm</span>
+                </button>
+                <button type="button" class="level-opt" data-level-opt="thanhpho">
+                  <strong>Cấp thành phố</strong>
+                  <span>100 phút · 2,5 × 4 = 10 điểm</span>
+                </button>
+                <button type="button" class="level-opt" data-level-opt="tinh">
+                  <strong>Cấp tỉnh</strong>
+                  <span>120 phút · 20 + 20 + 30 + 30 = 100 điểm</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:14px">
+              <label>Mức độ đề</label>
+              <div class="seg-row">
+                <button type="button" class="on" data-diff-opt="mix">Trộn</button>
+                <button type="button" data-diff-opt="easy">Dễ</button>
+                <button type="button" data-diff-opt="medium">Trung bình</button>
+                <button type="button" data-diff-opt="hard">Nâng cao</button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:14px">
+              <label for="cfgCount">Số bài trong đề</label>
+              <select id="cfgCount" class="select">
+                <option value="2">2 bài</option>
+                <option value="3">3 bài</option>
+                <option value="4" selected>4 bài (chuẩn Hội thi)</option>
+                <option value="5">5 bài</option>
+                <option value="6">6 bài</option>
+              </select>
+            </div>
+
+            <div class="field" style="margin-bottom:14px">
+              <label for="cfgSchoolYear">Năm học</label>
+              <input type="text" id="cfgSchoolYear" class="input" inputmode="text" maxlength="20" placeholder="2026-2027" autocomplete="off">
+            </div>
+
+            <div class="field" style="margin-bottom:16px">
+              <label>Chọn dạng bài (để mặc định Trộn tất cả)</label>
+              <div class="cat-pills" id="cfgCatPills"></div>
+            </div>
+
+            <button type="button" class="btn btn-pri btn-lg" id="btnGenerateExam" style="width:100%;margin-bottom:12px">
+              <svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span>Soạn đề mới</span>
+            </button>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
+              <span class="sub-note" id="builderUsedText">Đã dùng 0/0 bài</span>
+              <button type="button" class="btn btn-sm btn-red" id="btnResetUsed">Xóa lịch sử đã dùng</button>
+            </div>
+          </aside>
+
+          <div id="builderExamPreview"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: XEM ĐỀ -->
+      <section class="tab-pane" id="pane-view">
+        <div class="toolbar no-print">
+          <div>
+            <strong>Bản xem đề thi chuẩn in (Times New Roman)</strong>
+            <div class="sub-note">Trình bày đúng mẫu đề thi Tin học trẻ Bảng A, sẵn sàng tải Word hoặc in PDF.</div>
+            <div class="sub-note print-hint no-print">Khi in, tắt mục <strong>Đầu trang và chân trang</strong> trong hộp thoại in.</div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-pri" data-act="dl-exam-docx">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Tải Word (.docx)
+            </button>
+            <button type="button" class="btn" data-act="print-exam">
+              <svg class="ic" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              In / Lưu PDF
+            </button>
+            <button type="button" class="btn" data-act="dl-tests-zip">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+              Tải bộ test (.zip)
+            </button>
+          </div>
+        </div>
+        <div class="paper-stage">
+          <div id="examPaperContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ĐÁP ÁN & HƯỚNG DẪN CHẤM -->
+      <section class="tab-pane" id="pane-answer">
+        <div class="toolbar no-print">
+          <div>
+            <strong>Đáp án, lời giải Python chuẩn tiểu học và hướng dẫn chấm</strong>
+            <div class="sub-note">Lời giải mẫu không dùng def, import, lambda, class hay list comprehension.</div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-pri" data-act="dl-ans-docx">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Tải đáp án Word (.docx)
+            </button>
+            <button type="button" class="btn" data-act="print-ans">
+              <svg class="ic" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              In / PDF đáp án
+            </button>
+            <button type="button" class="btn" data-act="dl-tests-zip">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+              Tải bộ test (.zip)
+            </button>
+          </div>
+        </div>
+        <div id="answerKeyContainer"></div>
+      </section>
+
+      <!-- TAB 4: CHẤM BÀI -->
+      <section class="tab-pane" id="pane-grade">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="py-status" id="pyStatusBadge">
+              <span class="dot"></span>
+              <span id="pyStatusText">Python 3.12 (Pyodide) sẽ tự khởi động khi bấm Chấm bài</span>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <label class="btn btn-sm" for="studentPyFile">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Mở tệp .py của học sinh
+            </label>
+            <input type="file" id="studentPyFile" accept=".py,.txt" class="hidden">
+            <button type="button" class="btn btn-sm" id="btnLoadStarter">Nạp khung bài mẫu</button>
+          </div>
+        </div>
+
+        <div class="grader-grid">
+          <div class="card">
+            <div class="field" style="margin-bottom:12px">
+              <label for="graderProblemSelect">Chọn bài cần chấm</label>
+              <select id="graderProblemSelect" class="select"></select>
+            </div>
+            <div id="graderProblemInfo" style="margin-bottom:12px;padding:10px 12px;border-radius:var(--r1);background:var(--soft2);border:1px solid var(--line)"></div>
+
+            <div class="field" style="margin-bottom:12px">
+              <label for="studentCode">Mã nguồn Python của học sinh</label>
+              <div class="code-editor-wrap">
+                <pre class="code-gutter" id="codeGutter" aria-hidden="true">1</pre>
+                <textarea id="studentCode" class="code-textarea" spellcheck="false" placeholder="# Dán mã Python của học sinh hoặc bấm 'Nạp khung bài mẫu' / 'Mở tệp .py'..."></textarea>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-pri" id="btnGradeAll">
+                <svg class="ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Chấm toàn bộ bộ test
+              </button>
+              <button type="button" class="btn" id="btnGradeEx">Chạy thử 2 ví dụ</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Kết quả chấm theo test và Subtest</h2>
+            </div>
+            <div id="graderResults">
+              <p class="sub-note" style="margin:0">Chưa có lượt chấm nào. Chọn bài, nhập mã Python của học sinh rồi bấm "Chấm toàn bộ bộ test".</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: NGÂN HÀNG BÀI -->
+      <section class="tab-pane" id="pane-bank">
+        <div class="toolbar">
+          <div>
+            <strong>Ngân hàng bài lập trình Python Bảng A</strong>
+            <div class="sub-note" id="bankSummaryText">Đang tải ngân hàng bài...</div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btnExportBankJson">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Xuất ngân hàng (.json)
+            </button>
+            <label class="btn btn-sm" for="importBankJsonFile">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Nhập ngân hàng (.json)
+            </label>
+            <input type="file" id="importBankJsonFile" accept=".json" class="hidden">
+          </div>
+        </div>
+
+        <div class="bank-filters">
+          <input type="search" id="bankSearch" class="input" placeholder="Tìm theo tên bài, mã bài, nội dung...">
+          <select id="bankDiffFilter" class="select">
+            <option value="all">Tất cả mức độ</option>
+            <option value="easy">Dễ</option>
+            <option value="medium">Trung bình</option>
+            <option value="hard">Nâng cao</option>
+          </select>
+          <select id="bankCatFilter" class="select"></select>
+          <select id="bankOutFilter" class="select">
+            <option value="all">Tất cả kiểu kết quả</option>
+            <option value="number">Một số</option>
+            <option value="yes_no">YES / NO</option>
+            <option value="string">Xâu ký tự</option>
+            <option value="multi_num">Nhiều số trên 1 dòng</option>
+            <option value="multi_line">Nhiều dòng</option>
+          </select>
+          <select id="bankExtraFilter" class="select">
+            <option value="all">Mọi trạng thái</option>
+            <option value="unused">Chưa ra đề</option>
+            <option value="used">Đã ra đề</option>
+            <option value="big">Giới hạn lớn &gt; 10^6</option>
+          </select>
+        </div>
+
+        <div class="bank-grid" id="bankGrid"></div>
+        <div class="pager" id="bankPager"></div>
+      </section>
+
+      <!-- TAB 6: LỊCH SỬ -->
+      <section class="tab-pane" id="pane-history">
+        <div class="toolbar">
+          <div>
+            <strong>Lịch sử các đề đã soạn</strong>
+            <div class="sub-note">Lưu trên máy (localStorage), mở lại hoặc tải Word bất cứ lúc nào.</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-red" id="btnClearHistory">Xóa toàn bộ lịch sử</button>
+        </div>
+        <div class="hist-list" id="historyList"></div>
+      </section>
+
+      <!-- TAB 7: CÀI ĐẶT -->
+      <section class="tab-pane" id="pane-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Thông tin tiêu đề đề thi</h2></div>
+            <div class="field" style="margin-bottom:12px">
+              <label for="setOrgName">Đơn vị tổ chức / Tên trường (trên tờ đề)</label>
+              <input type="text" id="setOrgName" class="input">
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <label for="setSchoolYear">Năm học</label>
+              <input type="text" id="setSchoolYear" class="input">
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">
+              <div class="field">
+                <label for="setDurPhuong">Cấp phường (phút)</label>
+                <input type="number" id="setDurPhuong" class="input" min="30" max="240">
+              </div>
+              <div class="field">
+                <label for="setDurThanhPho">Thành phố (phút)</label>
+                <input type="number" id="setDurThanhPho" class="input" min="30" max="240">
+              </div>
+              <div class="field">
+                <label for="setDurTinh">Cấp tỉnh (phút)</label>
+                <input type="number" id="setDurTinh" class="input" min="30" max="240">
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:14px">
+              <label for="setTimeLimit">Giới hạn thời gian chấm mỗi test (mili giây)</label>
+              <input type="number" id="setTimeLimit" class="input" min="500" max="10000" step="100">
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-pri" id="btnSaveSettings">Lưu cài đặt</button>
+              <button type="button" class="btn" id="btnResetSettings">Khôi phục mặc định</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Giao diện &amp; Dữ liệu cục bộ</h2></div>
+            <p class="sub-note" style="margin:0 0 12px">Chế độ màu mặc định theo hệ thống (Tự động) và được ghi nhớ riêng trên trình duyệt này.</p>
+            <div style="margin-bottom:16px">
+              <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
+                <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
+                <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
+                <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
+              </div>
+            </div>
+            <div style="padding:12px;border-radius:var(--r1);background:var(--soft2);border:1px solid var(--line);margin-bottom:14px">
+              <strong style="display:block;margin-bottom:4px">Cấu trúc dữ liệu mở rộng</strong>
+              <span class="sub-note">Ngôn ngữ hiện kích hoạt: <strong>Python (Bảng A)</strong>. Mỗi bài đều gắn trường <code>language: "python"</code>, sẵn sàng mở rộng thêm ngôn ngữ khác về sau mà không phá vỡ định dạng.</span>
+            </div>
+            <button type="button" class="btn btn-red" id="btnSettingsClearUsed">Xóa bộ nhớ chống lặp (đã dùng)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-foot">
+      Trường Tiểu học Huỳnh Ngọc Huệ · Soạn Đề Tin Học Trẻ Bảng A (Python) · Tác giả: Lê Bảo Tú – Giáo viên Tin học
+    </footer>
+  </div>
+
+  <!-- MODAL CHI TIẾT BÀI -->
+  <div class="modal-backdrop hidden" id="probModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="probModalTitle">Chi tiết bài</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseProbModal">Đóng</button>
+      </div>
+      <div class="modal-body" id="probModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL NHẬP MÃ PIN -->
+  <div class="modal-backdrop hidden" id="pinModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal pin-modal">
+      <div class="modal-head">
+        <div class="pin-head-title">
+          <span class="pin-head-ic" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <div>
+            <h3 id="pinModalTitle">Xác thực mã PIN giáo viên</h3>
+            <p class="pin-sub">Nhập mã PIN 8 chữ số để mở khóa ứng dụng Soạn đề và Chấm bài.</p>
+          </div>
+        </div>
+      </div>
+      <form class="modal-body pin-form" id="pinForm" autocomplete="off">
+        <div class="field">
+          <label for="pinInput">Mã PIN (8 chữ số)</label>
+          <input type="password" id="pinInput" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••••••" autocomplete="off" spellcheck="false" required>
+        </div>
+        <div class="pin-msg hidden" id="pinMsg" role="alert"></div>
+        <div class="pin-actions">
+          <button type="button" class="btn" id="btnPinCancel">Hủy</button>
+          <button type="submit" class="btn btn-pri" id="btnPinUnlock">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+            <span>Mở khóa</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="data/bank_loader.js"></script>
+  <!-- BANK_BATCHES_START -->
+  <script src="data/meta/meta_01.js"></script>
+  <script src="data/meta/meta_02.js"></script>
+  <script src="data/meta/meta_03.js"></script>
+  <script src="data/meta/meta_04.js"></script>
+  <script src="data/meta/meta_05.js"></script>
+  <script src="data/meta/meta_06.js"></script>
+  <script src="data/meta/meta_07.js"></script>
+  <script src="data/meta/meta_08.js"></script>
+  <script src="data/meta/meta_09.js"></script>
+  <script src="data/meta/meta_10.js"></script>
+  <script src="data/meta/meta_11.js"></script>
+  <script src="data/meta/meta_12.js"></script>
+  <script src="data/meta/meta_13.js"></script>
+  <script src="data/meta/meta_14.js"></script>
+  <script src="data/meta/meta_15.js"></script>
+  <script src="data/meta/meta_16.js"></script>
+  <script src="data/meta/meta_17.js"></script>
+  <script src="data/meta/meta_18.js"></script>
+  <script src="data/meta/meta_19.js"></script>
+  <!-- BANK_BATCHES_END -->
+  <script src="js/qr_data.js"></script>
+  <script src="js/testgen.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/grader.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

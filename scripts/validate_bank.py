@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Bộ kiểm tra tự động toàn diện cho ngân hàng bài Tin Học Trẻ Bảng A (Python).
-Đo trực tiếp trên toàn bộ các tệp tht-a1/data/batch_*.js.
+Đo trực tiếp trên toàn bộ các tệp tht-a/data/batch_*.js.
 """
 import ast
 import glob
@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import testgen
 
-DATA_DIR = os.path.join(ROOT, "tht-a1", "data")
+DATA_DIR = os.path.join(ROOT, "tht-a", "data")
 META_DIR = os.path.join(DATA_DIR, "meta")
 DETAIL_DIR = os.path.join(DATA_DIR, "details")
 
@@ -371,7 +371,7 @@ def infer_output_type(p, real_outputs):
 
 
 def check_js_python_testgen_parity():
-    """So sánh đầu vào sinh bởi tht-a1/js/testgen.js (JS thật) với scripts/testgen.py (Python)."""
+    """So sánh đầu vào sinh bởi tht-a/js/testgen.js (JS thật) với scripts/testgen.py (Python)."""
     errs = []
     detail_files = sorted(glob.glob(os.path.join(DETAIL_DIR, "detail_*.js")))
     if not detail_files:
@@ -387,7 +387,7 @@ def check_js_python_testgen_parity():
         errs.append("[testgen JS/Python] Không tìm thấy runtime JS (node hoặc jsc) để đối chiếu testgen.js.")
         return errs, 0
 
-    testgen_js = os.path.join(ROOT, "tht-a1", "js", "testgen.js")
+    testgen_js = os.path.join(ROOT, "tht-a", "js", "testgen.js")
     # Thu thập kỳ vọng từ Python cho mọi test có đặc tả bộ sinh (dict)
     py_expected = {}
     for dfp in detail_files:

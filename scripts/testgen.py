@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bộ mã hóa / sinh test dài xác định (dùng chung quy ước với tht-a1/js/testgen.js).
+Bộ mã hóa / sinh test dài xác định (dùng chung quy ước với tht-a/js/testgen.js).
 Biến các test đầu vào > 600 ký tự thành đặc tả bộ sinh gọn (~60-150 byte) hoặc gzip-base64.
 """
 import base64

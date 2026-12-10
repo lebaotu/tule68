@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Biên dịch module nguồn Python (scripts/batches/batch_XX_src.py) thành hai tệp nhỏ:
-- tht-a1/data/meta/meta_XX.js   (nhẹ, nạp khi khởi động: đề bài, ví dụ, lời giải từng bước)
-- tht-a1/data/details/detail_XX.js (nạp lười khi cần: lời giải mẫu, starterCode, bộ test có sinh test dài)
+- tht-a/data/meta/meta_XX.js   (nhẹ, nạp khi khởi động: đề bài, ví dụ, lời giải từng bước)
+- tht-a/data/details/detail_XX.js (nạp lười khi cần: lời giải mẫu, starterCode, bộ test có sinh test dài)
 """
 import importlib.util
 import io
@@ -15,10 +15,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import testgen
 
-DATA_DIR = os.path.join(ROOT, "tht-a1", "data")
+DATA_DIR = os.path.join(ROOT, "tht-a", "data")
 META_DIR = os.path.join(DATA_DIR, "meta")
 DETAIL_DIR = os.path.join(DATA_DIR, "details")
-INDEX_HTML = os.path.join(ROOT, "tht-a1", "index.html")
+INDEX_HTML = os.path.join(ROOT, "tht-a", "index.html")
 
 
 def run_sol(code, stdin_text):
@@ -49,7 +49,7 @@ def update_index_html():
         flags=re.S,
     )
     open(INDEX_HTML, "w", encoding="utf-8").write(new_html)
-    print(f"Updated tht-a1/index.html with {len(metas)} meta batch scripts.")
+    print(f"Updated tht-a/index.html with {len(metas)} meta batch scripts.")
 
 
 SENT_SPLIT_RE = re.compile(r"(?<=[.?])\s+(?=[A-ZĐÀ-Ỹ])")
