@@ -9,6 +9,16 @@
     const n = cs.n;
     const out = new Array(n);
     if (k === 'arith') {
+      if (typeof cs.s === 'string' || typeof cs.d === 'string') {
+        const s = BigInt(cs.s), d = BigInt(cs.d);
+        if (d === 0n) {
+          const sv = typeof cs.s === 'string' ? cs.s : s.toString();
+          for (let i = 0; i < n; i++) out[i] = sv;
+        } else {
+          for (let i = 0; i < n; i++) out[i] = (s + BigInt(i) * d).toString();
+        }
+        return out;
+      }
       const s = cs.s, d = cs.d;
       for (let i = 0; i < n; i++) out[i] = String(s + i * d);
       return out;
@@ -19,6 +29,11 @@
       return out;
     }
     if (k === 'mod') {
+      if (typeof cs.b === 'string' || typeof cs.d === 'string' || typeof cs.m === 'string' || typeof cs.o === 'string') {
+        const b = BigInt(cs.b), d = BigInt(cs.d), m = BigInt(cs.m), o = BigInt(cs.o);
+        for (let i = 0; i < n; i++) out[i] = (((b + BigInt(i) * d) % m) + o).toString();
+        return out;
+      }
       const b = cs.b, d = cs.d, m = cs.m, o = cs.o;
       for (let i = 0; i < n; i++) out[i] = String(((b + i * d) % m) + o);
       return out;
@@ -66,8 +81,11 @@
       return out.join('\n');
     }
     if (gen === 'lcg') {
-      const n = val.n, lo = val.lo, hi = val.hi;
-      const span = hi - lo + 1;
+      const n = val.n;
+      const useBig = typeof val.lo === 'string' || typeof val.hi === 'string';
+      const lo = useBig ? BigInt(val.lo) : val.lo;
+      const hi = useBig ? BigInt(val.hi) : val.hi;
+      const span = useBig ? (hi - lo + 1n) : (hi - lo + 1);
       let a = (val.seed || 1) >>> 0;
       const nums = new Array(n);
       for (let i = 0; i < n; i++) {
@@ -75,7 +93,7 @@
         let t = Math.imul(a ^ (a >>> 15), a | 1) >>> 0;
         t = (t ^ (t + Math.imul(t ^ (t >>> 7), t | 61))) >>> 0;
         const r = ((t ^ (t >>> 14)) >>> 0);
-        nums[i] = String(lo + (r % span));
+        nums[i] = useBig ? (lo + (BigInt(r) % span)).toString() : String(lo + (r % span));
       }
       return (val.head || '') + nums.join(val.sep != null ? val.sep : ' ');
     }
@@ -117,4 +135,4 @@
   };
 
   global.THTTestGen = THTTestGen;
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

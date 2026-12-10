@@ -327,7 +327,8 @@ Tổng số tệp đã kiểm kê và đọc trong `THT 2026/`: **255 tệp** (1
 | Đợt 11 (Phần B.3) | 85 | 795 | 9540/9540 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `a2edfe3` | +85 bài gốc mới (66–67 bài/dạng, 43.5% không phải 1 số, 86.9% NC > 10^6, địa danh mới 100%) |
 | Đợt 12 (Phần B.4) | 85 | 880 | 10560/10560 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `f531e50` | +85 bài gốc mới (73–74 bài/dạng, 43.6% không phải 1 số, 87.5% NC > 10^6, địa danh mới 100%) |
 | Đợt 13 (Phần B.5) | 85 | 965 | 11580/11580 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `ae34016` | +85 bài gốc mới (80–81 bài/dạng, 43.6% không phải 1 số, 88.0% NC > 10^6, địa danh mới 100%) |
-| Đợt 14 (Phần B.6) | 85 | 1050 | 12600/12600 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | (Đợt 14) | +85 bài gốc mới — vượt mốc 1.000 bài! (87–88 bài/dạng, 349D/349TB/352NC, 43.4% không phải 1 số, 88.4% NC > 10^6) |
+| Đợt 14 (Phần B.6) | 85 | 1050 | 12600/12600 test PASS, 0 lỗi, 0 trùng AST, 0 gần trùng, 0 câu lặp | `18bc13b` | +85 bài gốc mới — vượt mốc 1.000 bài! (87–88 bài/dạng, 349D/349TB/352NC, 43.4% không phải 1 số, 88.4% NC > 10^6) |
+| Sửa trước Đợt 15 (Mục 1–3) | 0 | 1050 | 12600/12600 test PASS, 1633/1633 testgen JS=Py, 0 lỗi | (cập nhật) | Lưu hằng số lớn dạng chuỗi trong `testgen` (sửa `LH071` test 9) + đối chiếu JS/Py trong `validate_bank.py`; logo topbar 64px máy tính / 48px ở 390px, tên trường 2 dòng; `HUỲNH NGỌC HUỆ` navy (Sáng) / vàng (Tối) |
 
 ## Kết quả kiểm thử thực tế trên `file://` (Mac M4)
 

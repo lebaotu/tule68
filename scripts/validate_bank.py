@@ -5,12 +5,16 @@ Bộ kiểm tra tự động toàn diện cho ngân hàng bài Tin Học Trẻ B
 """
 import ast
 import glob
+import hashlib
 import io
 import json
 import os
 import re
+import shutil
 import signal
+import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter, defaultdict
 
@@ -366,6 +370,215 @@ def infer_output_type(p, real_outputs):
     return "string"
 
 
+def check_js_python_testgen_parity():
+    """So sánh đầu vào sinh bởi tht-a1/js/testgen.js (JS thật) với scripts/testgen.py (Python)."""
+    errs = []
+    detail_files = sorted(glob.glob(os.path.join(DETAIL_DIR, "detail_*.js")))
+    if not detail_files:
+        return errs, 0
+
+    node_bin = shutil.which("node")
+    jsc_bin = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
+    if node_bin:
+        runtime = ("node", node_bin)
+    elif os.path.exists(jsc_bin):
+        runtime = ("jsc", jsc_bin)
+    else:
+        errs.append("[testgen JS/Python] Không tìm thấy runtime JS (node hoặc jsc) để đối chiếu testgen.js.")
+        return errs, 0
+
+    testgen_js = os.path.join(ROOT, "tht-a1", "js", "testgen.js")
+    # Thu thập kỳ vọng từ Python cho mọi test có đặc tả bộ sinh (dict)
+    py_expected = {}
+    for dfp in detail_files:
+        raw_d = open(dfp, encoding="utf-8").read()
+        md = re.search(r'THT_BANK_DETAIL_CHUNKS\["(\d+)"\]\s*=\s*(\{.*\})\s*;?\s*$', raw_d, re.S)
+        if not md:
+            continue
+        dmap = json.loads(md.group(2))
+        for pid, det in dmap.items():
+            for ti, t in enumerate(det.get("tests", []), 1):
+                inp = t.get("input")
+                if isinstance(inp, dict):
+                    gen = inp.get("gen")
+                    if gen == "gz":
+                        py_expected[f"{pid}#{ti}"] = ("gz", inp.get("b64", ""))
+                    else:
+                        decoded = testgen.decode_input(inp)
+                        h = hashlib.sha256(decoded.encode("utf-8")).hexdigest()
+                        py_expected[f"{pid}#{ti}"] = ("gen", len(decoded), h)
+
+    if not py_expected:
+        return errs, 0
+
+    # Chạy JS thật (node hoặc jsc) nạp trực tiếp testgen.js và tất cả detail_*.js
+    js_files_json = json.dumps(detail_files)
+    testgen_js_json = json.dumps(testgen_js)
+    harness_js = f"""
+var isNode = (typeof process !== 'undefined' && process.versions && process.versions.node);
+var fsMod = isNode ? require('fs') : null;
+var vmMod = isNode ? require('vm') : null;
+var cryptoMod = isNode ? require('crypto') : null;
+var window = globalThis;
+
+function loadFile(p) {{
+  if (isNode) {{
+    vmMod.runInThisContext(fsMod.readFileSync(p, 'utf8'), {{ filename: p }});
+  }} else {{
+    load(p);
+  }}
+}}
+
+function sha256Hex(str) {{
+  if (isNode) {{
+    return cryptoMod.createHash('sha256').update(str, 'utf8').digest('hex');
+  }}
+  // UTF-8 encode + SHA-256 thuần JS cho jsc
+  var bytes = [];
+  for (var i = 0; i < str.length; i++) {{
+    var c = str.charCodeAt(i);
+    if (c < 128) bytes.push(c);
+    else if (c < 2048) bytes.push(192 | (c >> 6), 128 | (c & 63));
+    else if (c < 55296 || c >= 57344) bytes.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    else {{
+      i++;
+      c = 65536 + (((c & 1023) << 10) | (str.charCodeAt(i) & 1023));
+      bytes.push(240 | (c >> 18), 128 | ((c >> 12) & 63), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    }}
+  }}
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+  bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  var K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var W = new Int32Array(64);
+  for (var off = 0; off < bytes.length; off += 64) {{
+    for (var j = 0; j < 16; j++) {{
+      W[j] = (bytes[off+j*4]<<24)|(bytes[off+j*4+1]<<16)|(bytes[off+j*4+2]<<8)|bytes[off+j*4+3];
+    }}
+    for (var j = 16; j < 64; j++) {{
+      var x = W[j-15], y = W[j-2];
+      var s0 = ((x>>>7)|(x<<25)) ^ ((x>>>18)|(x<<14)) ^ (x>>>3);
+      var s1 = ((y>>>17)|(y<<15)) ^ ((y>>>19)|(y<<13)) ^ (y>>>10);
+      W[j] = (W[j-16] + s0 + W[j-7] + s1) | 0;
+    }}
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for (var j = 0; j < 64; j++) {{
+      var S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K[j] + W[j]) | 0;
+      var S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) | 0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }}
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }}
+  var hex = '';
+  for (var j = 0; j < 8; j++) hex += (H[j] >>> 0).toString(16).padStart(8, '0');
+  return hex;
+}}
+
+function hasUnsafeNumber(v) {{
+  if (typeof v === 'number') return !Number.isSafeInteger(v);
+  if (Array.isArray(v)) {{
+    for (var i = 0; i < v.length; i++) if (hasUnsafeNumber(v[i])) return true;
+  }} else if (v && typeof v === 'object') {{
+    var ks = Object.keys(v);
+    for (var i = 0; i < ks.length; i++) if (hasUnsafeNumber(v[ks[i]])) return true;
+  }}
+  return false;
+}}
+
+loadFile({testgen_js_json});
+var files = {js_files_json};
+for (var fi = 0; fi < files.length; fi++) loadFile(files[fi]);
+
+var results = {{}};
+var unsafeKeys = [];
+var chunks = window.THT_BANK_DETAIL_CHUNKS || {{}};
+var tasks = [];
+var ckeys = Object.keys(chunks);
+for (var ci = 0; ci < ckeys.length; ci++) {{
+  var dmap = chunks[ckeys[ci]];
+  var pids = Object.keys(dmap);
+  for (var pi = 0; pi < pids.length; pi++) {{
+    var pid = pids[pi];
+    var tests = dmap[pid].tests || [];
+    for (var ti = 0; ti < tests.length; ti++) {{
+      var inp = tests[ti].input;
+      if (inp && typeof inp === 'object') {{
+        var key = pid + '#' + (ti + 1);
+        if (hasUnsafeNumber(inp)) unsafeKeys.push(key);
+        if (inp.gen === 'gz') {{
+          results[key] = ['gz', String(inp.b64 || '')];
+        }} else {{
+          (function(k, spec) {{
+            tasks.push(window.THTTestGen.materializeInput(spec).then(function(txt) {{
+              results[k] = ['gen', txt.length, sha256Hex(txt)];
+            }}));
+          }})(key, inp);
+        }}
+      }}
+    }}
+  }}
+}}
+
+Promise.all(tasks).then(function() {{
+  var out = JSON.stringify({{ results: results, unsafe: unsafeKeys }});
+  if (isNode) console.log(out);
+  else print(out);
+}}).catch(function(err) {{
+  var msg = 'ERR: ' + (err && err.stack ? err.stack : String(err));
+  if (isNode) {{ console.error(msg); process.exit(1); }}
+  else {{ print(msg); quit(1); }}
+}});
+if (!isNode && typeof drainMicrotasks === 'function') drainMicrotasks();
+"""
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+        tf.write(harness_js)
+        tmp_js = tf.name
+    try:
+        proc = subprocess.run([runtime[1], tmp_js], capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            errs.append(f"[testgen JS/Python] Lỗi chạy {runtime[0]}: {proc.stderr.strip() or proc.stdout.strip()}")
+            return errs, 0
+        payload = json.loads(proc.stdout.strip())
+    except Exception as e:
+        errs.append(f"[testgen JS/Python] Ngoại lệ khi chạy {runtime[0]}: {e}")
+        return errs, 0
+    finally:
+        if os.path.exists(tmp_js):
+            os.remove(tmp_js)
+
+    js_results = payload.get("results", {})
+    for ukey in payload.get("unsafe", []):
+        errs.append(f"[{ukey}] Đặc tả testgen chứa số nguyên vượt Number.MAX_SAFE_INTEGER (cần lưu dạng chuỗi)!")
+
+    checked = 0
+    for key, py_val in py_expected.items():
+        checked += 1
+        js_val = js_results.get(key)
+        if js_val is None:
+            errs.append(f"[{key}] Thiếu kết quả đối chiếu JS testgen.js")
+            continue
+        if tuple(js_val) != py_val:
+            errs.append(f"[{key}] Input testgen JS khác Python! JS={js_val} vs Py={py_val}")
+    return errs, checked
+
+
 def main():
     t_start = time.perf_counter()
     files, problems = load_all_problems()
@@ -571,6 +784,9 @@ def main():
     dup_sentences = {s: pids for s, pids in story_sentences.items() if len(set(pids)) > 1}
     dup_algos = [pids for pids in algo_sigs.values() if len(pids) > 1]
 
+    js_py_errs, js_py_checked = check_js_python_testgen_parity()
+    errors.extend(js_py_errs)
+
     # Dò gần trùng thuật toán bằng Jaccard trên 5-gram AST đã chuẩn hóa
     near_dups = []
     pids_list = sorted(algo_norm_tokens.keys())
@@ -642,6 +858,7 @@ def main():
     print(f"Cặp gần trùng (>=88% AST) : {len(near_dups)}")
     print("-" * 68)
     print(f"Tổng test đã chạy (gồm VD): {total_tests_run}")
+    print(f"Đối chiếu testgen JS/Py   : {js_py_checked} test sinh tự động ({len(js_py_errs)} lệch)")
     print(f"Số lỗi chạy test / ví dụ  : {test_failures} (ví dụ: {example_failures})")
     print(f"Thời gian chạy kiểm tra   : {elapsed:.2f} giây")
     print("=" * 68)

@@ -7,6 +7,27 @@ import base64
 import gzip
 import re
 
+JS_MAX_SAFE_INT = 9007199254740991
+
+
+def _make_arith(n, s, d):
+    mx = max(abs(s), abs(d), abs(s + (n - 1) * d))
+    if mx > JS_MAX_SAFE_INT:
+        return {"k": "arith", "n": n, "s": str(s), "d": str(d)}
+    return {"k": "arith", "n": n, "s": s, "d": d}
+
+
+def _make_cyc_num(n, p):
+    enc = [str(x) if abs(x) > JS_MAX_SAFE_INT else x for x in p]
+    return {"k": "cyc_num", "n": n, "p": enc}
+
+
+def _make_mod(n, b, d, m, o):
+    mx = max(abs(b), abs(d), abs(m), abs(o), abs(b + (n - 1) * d))
+    if mx > JS_MAX_SAFE_INT:
+        return {"k": "mod", "n": n, "b": str(b), "d": str(d), "m": str(m), "o": str(o)}
+    return {"k": "mod", "n": n, "b": b, "d": d, "m": m, "o": o}
+
 
 def _detect_line_gen(line):
     """Nhận diện một dòng dữ liệu dài theo quy luật sinh xác định."""
@@ -30,12 +51,12 @@ def _detect_line_gen(line):
             # 2a. Hằng số hoặc cấp số cộng
             d = vals[1] - vals[0]
             if all(vals[i] - vals[i - 1] == d for i in range(2, n)):
-                return {"k": "arith", "n": n, "s": vals[0], "d": d}
+                return _make_arith(n, vals[0], d)
             # 2b. Cấp số cộng chia dư: (s + i * step) % mod + off (chỉ khi bước dương đều và wrap)
             # Kiểm tra chu kỳ ngắn <= 40 phần tử lặp lại
             for plen in range(2, min(41, n // 3 + 1)):
                 if all(vals[i] == vals[i % plen] for i in range(plen, n)):
-                    return {"k": "cyc_num", "n": n, "p": vals[:plen]}
+                    return _make_cyc_num(n, vals[:plen])
             # Kiểm tra wrap 1 điểm rơi: diff phổ biến là d1 > 0, thỉnh thoảng giảm đúng mod
             diffs = [vals[i] - vals[i - 1] for i in range(1, n)]
             pos_diffs = [x for x in diffs if x >= 0]
@@ -49,7 +70,7 @@ def _detect_line_gen(line):
                     # Xác minh khớp 100%
                     base = vals[0] - off
                     if base >= 0 and all(((base + i * step) % mod) + off == vals[i] for i in range(n)):
-                        return {"k": "mod", "n": n, "b": base, "d": step, "m": mod, "o": off}
+                        return _make_mod(n, base, step, mod, off)
     return None
 
 
@@ -104,12 +125,12 @@ def encode_input(inp_str):
                     v = cols[ci]
                     d = v[1] - v[0] if m_cnt > 1 else 0
                     if all(v[i] - v[i - 1] == d for i in range(2, m_cnt)):
-                        col_specs.append({"k": "arith", "n": m_cnt, "s": v[0], "d": d})
+                        col_specs.append(_make_arith(m_cnt, v[0], d))
                     else:
                         found = False
                         for plen in range(2, min(41, m_cnt // 3 + 1)):
                             if all(v[i] == v[i % plen] for i in range(plen, m_cnt)):
-                                col_specs.append({"k": "cyc_num", "n": m_cnt, "p": v[:plen]})
+                                col_specs.append(_make_cyc_num(m_cnt, v[:plen]))
                                 found = True
                                 break
                         if not found:
@@ -121,7 +142,7 @@ def encode_input(inp_str):
                     return spec
 
     # Fallback lossless gzip + base64
-    gz = gzip.compress(inp_str.encode("utf-8"), compresslevel=9)
+    gz = gzip.compress(inp_str.encode("utf-8"), compresslevel=9, mtime=0)
     return {"gen": "gz", "b64": base64.b64encode(gz).decode("ascii")}
 
 
@@ -129,14 +150,16 @@ def _decode_col(cs):
     k = cs["k"]
     n = cs["n"]
     if k == "arith":
-        s, d = cs["s"], cs["d"]
+        s, d = int(cs["s"]), int(cs["d"])
+        if d == 0 and isinstance(cs["s"], str):
+            return [cs["s"]] * n
         return [str(s + i * d) for i in range(n)]
     if k == "cyc_num":
         p = cs["p"]
         pl = len(p)
         return [str(p[i % pl]) for i in range(n)]
     if k == "mod":
-        b, d, m, o = cs["b"], cs["d"], cs["m"], cs["o"]
+        b, d, m, o = int(cs["b"]), int(cs["d"]), int(cs["m"]), int(cs["o"])
         return [str(((b + i * d) % m) + o) for i in range(n)]
     raise ValueError(f"Unknown col spec: {k}")
 
@@ -166,7 +189,7 @@ def decode_input(val):
     if gen == "lcg":
         # Mulberry32 deterministic PRNG (matching JS exactly)
         n = val["n"]
-        lo, hi = val["lo"], val["hi"]
+        lo, hi = int(val["lo"]), int(val["hi"])
         span = hi - lo + 1
         a = val.get("seed", 1) & 0xFFFFFFFF
         nums = []
