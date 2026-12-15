@@ -10,16 +10,27 @@ const kinds=k=>k?M1_TOPICS[k].slice(1):Object.values(M1_TOPICS).flatMap(a=>a.sli
 let bank=M1_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
 function pref(k,v){try{if(v===undefined)return localStorage.getItem('m1.'+k);localStorage.setItem('m1.'+k,v)}catch{}}
 const media=matchMedia('(prefers-color-scheme: dark)');
-const themeButtons=[...$('theme').querySelectorAll('button')];
-let theme=themeButtons.find(b=>b.textContent===pref('theme'))||themeButtons[0];
+const themeButtons=[...document.querySelectorAll('[data-theme-seg] button')];
+let theme=['Tự động','Sáng','Tối'].includes(pref('theme'))?pref('theme'):'Tự động';
 function paint(){
- document.documentElement.classList.toggle('dark',theme.textContent==='Tối'||theme.textContent==='Tự động'&&media.matches);
- for(const button of themeButtons)button.setAttribute('aria-pressed',button===theme);
+ document.documentElement.setAttribute('data-theme',theme==='Tối'||theme==='Tự động'&&media.matches?'dark':'light');
+ for(const button of themeButtons)button.setAttribute('aria-pressed',button.textContent===theme);
 }
 for(const button of themeButtons)button.onclick=()=>{
- theme=button;pref('theme',theme.textContent);paint();
+ theme=button.textContent;pref('theme',theme);paint();
 };
 media.addListener(paint);paint();
+// Số liệu và câu tôn sư trọng đạo trên màn chào.
+$('stBank').textContent=M1_BANK.length;$('stReady').textContent=M1_BANK.filter(q=>q.trangThai===states[0]).length;$('stTopics').textContent=keys.length;
+const quotes=[['Không thầy đố mày làm nên.','Tục ngữ'],['Tiên học lễ, hậu học văn.','Châm ngôn'],['Nhất tự vi sư, bán tự vi sư.','Châm ngôn'],['Kính thầy mới được làm thầy.','Tục ngữ'],['Uống nước nhớ nguồn.','Tục ngữ'],['Ăn quả nhớ kẻ trồng cây.','Tục ngữ'],['Một chữ cũng là thầy, nửa chữ cũng là thầy.','Tục ngữ'],['Cơm cha, áo mẹ, chữ thầy; gắng công mà học có ngày thành danh.','Ca dao'],['Có công mài sắt, có ngày nên kim.','Tục ngữ'],['Đi một ngày đàng, học một sàng khôn.','Tục ngữ'],['Muốn biết phải hỏi, muốn giỏi phải học.','Tục ngữ'],['Học thầy không tày học bạn.','Tục ngữ']];
+let quoteAt=Math.floor(Math.random()*quotes.length);
+function showQuote(){
+ const box=$('wqBody'),[t,s]=quotes[quoteAt++%quotes.length];
+ box.classList.add('fade');
+ setTimeout(()=>{$('wqText').textContent=t;$('wqSrc').textContent=s;box.classList.remove('fade')},600);
+}
+$('wqText').textContent=quotes[quoteAt%quotes.length][0];$('wqSrc').textContent=quotes[quoteAt++%quotes.length][1];
+const quoteTimer=setInterval(()=>{if($('welcome').hidden)clearInterval(quoteTimer);else showQuote()},15000);
 function countdown(){
  const n=getPinLockRemainingSec();
  $('pin').disabled=$('access').querySelector('button').disabled=n>0;
@@ -37,9 +48,28 @@ $('access').onsubmit=async e=>{
   else{setPinFails(n);$('notice').textContent='Mã PIN không đúng ('+n+'/5 lần).'}
   return;
  }
- setPinFails(0);setPinLockUntil(0);setPinUnlocked(true);await start();
+ setPinFails(0);setPinLockUntil(0);setPinUnlocked(true);$('pinDialog').close();await start();applyGo();
 };
 $('lock').onclick=()=>location.reload();
+// Màn chào: các nút mở hộp PIN; sau khi mở khóa mới vào app (và chạy thao tác của nút soạn nhanh).
+let pendingGo=null;
+function applyGo(){
+ const g=pendingGo;pendingGo=null;if(!g||!isPinUnlocked())return;
+ if(g.go==='bank'){tab(3);return}
+ if(g.go==='quick'){
+  $('one').value=12;$('three').value=8;$('difficulty').value=g.level||'';refresh();
+  // Mức Nâng cao không đủ câu Phần I cho đề 12 + 8: chỉ mở màn soạn đề với mức đã chọn.
+  if(g.level==='Nâng cao'){tab(0);return}
+  $('create').click();return;
+ }
+ tab(0);
+}
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{
+ pendingGo={go:b.dataset.go,level:b.dataset.level};
+ $('pin').value='';countdown();$('pinDialog').showModal();$('pin').focus();
+};
+$('pinClose').onclick=()=>$('pinDialog').close();
+$('pinDialog').addEventListener('close',()=>{$('pin').value='';if(!isPinUnlocked())pendingGo=null});
 function openStore(){
  return new Promise((ok,no)=>{
   const req=indexedDB.open('tht-m1',1);
@@ -69,7 +99,7 @@ async function start(){
 }
 function tab(i){
  screen=i;
- document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('primary',j===i));
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j===i));
  $('compose').hidden=i!==0;$('preview').hidden=i===0||i===3;$('bank').hidden=i!==3;
  if(i===3)list();
  if(i===1||i===2){

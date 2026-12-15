@@ -1,20 +1,36 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soạn Đề Tin Học Trẻ Bảng M1</title><link rel="stylesheet" href="style.css"></head>
+<html lang="vi" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soạn Đề Tin Học Trẻ Bảng M1 – Trường Tiểu học Huỳnh Ngọc Huệ</title>
+<meta name="color-scheme" content="light dark"><meta name="author" content="Lê Bảo Tú"><link rel="icon" href="../assets/logo-truong.png">
+<script>(function(){var t='Tự động';try{t=localStorage.getItem('m1.theme')||t}catch(e){}var d=t==='Tối'||(t==='Tự động'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')})()</script>
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="brand"><img src="../assets/logo-truong.png" alt="Biểu trưng trường"><strong>TRƯỜNG TIỂU HỌC<br><span>HUỲNH NGỌC HUỆ</span></strong></div>
-<div class="row"><div id="theme" role="group" aria-label="Giao diện"><button>Tự động</button><button>Sáng</button><button>Tối</button></div><button id="lock" hidden>Khóa lại</button></div></header>
-<main>
-<section id="welcome">
-<div class="intro">
-<div class="kicker">HỘI THI TIN HỌC TRẺ</div>
-<h1>Soạn Đề <br>Tin Học Trẻ<br><em>Bảng M1</em></h1>
-<div class="by">Tác giả: <b>Lê Bảo Tú</b><br>Chức vụ: <b>Giáo viên Tin học</b><span class="address">158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng</span></div>
-<form id="access"><label for="pin">Mã PIN</label><div class="row"><input id="pin" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form>
+<section class="welcome" id="welcome" aria-label="Màn chào">
+<div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div><div class="aurora a3" aria-hidden="true"></div>
+<header class="w-head rise" style="animation-delay:.05s">
+<div class="brand brand-hero"><img src="../assets/logo-truong.png" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ"><div class="hnh"><span class="hnh1">TRƯỜNG TIỂU HỌC</span><span class="hnh2">HUỲNH NGỌC HUỆ</span></div></div>
+<div class="sp"></div><div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
+<div class="theme-seg" data-theme-seg role="group" aria-label="Chế độ màu"><button type="button" aria-pressed="true">Tự động</button><button type="button" aria-pressed="false">Sáng</button><button type="button" aria-pressed="false">Tối</button></div>
+</header>
+<div class="w-inner"><div class="w-grid">
+<div class="w-copy">
+<div class="w-badge rise" style="animation-delay:.12s"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Hội thi Tin học trẻ · Bảng M1 · Toán – Logic</div>
+<h1 class="w-title rise" style="animation-delay:.18s">Soạn Đề Thi<span class="gt">Tin Học Trẻ Bảng M1</span></h1>
+<p class="w-desc rise" style="animation-delay:.24s">Ngân hàng câu hỏi toán – logic theo 15 chuyên đề, tự soạn đề trắc nghiệm và trả lời ngắn, xuất Word hoặc PDF chuẩn in ngay trên máy.</p>
+<div class="w-author-card rise" style="animation-delay:.3s"><div class="w-author-row"><span class="w-author-item"><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="k">Tác giả:</span> <span class="v">Lê Bảo Tú</span></span><span class="w-author-item"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span class="k">Chức vụ:</span> <span class="v">Giáo viên Tin học</span></span></div><span class="address">158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng</span></div>
+<div class="w-actions rise" style="animation-delay:.36s"><button type="button" class="primary btn-lg" data-go="compose">Vào soạn đề ngay <span>→</span></button><button type="button" class="btn-lg" data-go="bank">Ngân hàng câu hỏi</button></div>
+<div class="w-quick rise" style="animation-delay:.44s"><span>Soạn nhanh:</span><button type="button" class="w-quick-btn" data-go="quick" data-level="">Đề mặc định 12 + 8</button><button type="button" class="w-quick-btn" data-go="quick" data-level="Cơ bản">Mức Cơ bản</button><button type="button" class="w-quick-btn" data-go="quick" data-level="Khá">Mức Khá</button><button type="button" class="w-quick-btn" data-go="quick" data-level="Nâng cao">Mức Nâng cao</button></div>
 </div>
-<img class="scene" src="scene.svg" alt="Hai học sinh cùng giải ô số, quan sát đồng hồ và khối lập phương">
-</section>
-<div id="app" hidden>
-<nav><button class="primary">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button></nav>
+<div class="w-hero-box rise" style="animation-delay:.3s"><img class="scene" src="scene.svg" alt="Hai học sinh cùng giải ô số, quan sát đồng hồ và khối lập phương">
+<div class="w-stats"><div class="w-stat"><b id="stBank">0</b><span>Câu trong kho</span></div><div class="w-stat"><b id="stReady">0</b><span>Câu sẵn sàng</span></div><div class="w-stat"><b id="stTopics">0</b><span>Chuyên đề</span></div></div></div>
+</div>
+<figure class="w-quote rise" style="animation-delay:.55s" aria-live="polite"><svg class="wq-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.3C7.6 14.9 8.3 13.6 8.4 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.3c1.4-.8 2.1-2.1 2.2-3.7H15z"/></svg><div class="wq-body" id="wqBody"><blockquote class="wq-text" id="wqText">Không thầy đố mày làm nên.</blockquote><figcaption class="wq-src" id="wqSrc">Tục ngữ</figcaption></div></figure>
+</div></section>
+<div class="app-shell" id="app" hidden>
+<header class="topbar"><div class="brand"><img src="../assets/logo-truong.png" alt="Logo trường"><div class="hnh"><span class="hnh1">TRƯỜNG TIỂU HỌC</span><span class="hnh2">HUỲNH NGỌC HUỆ</span></div></div>
+<span class="topbar-sep"></span><div class="topbar-title"><strong>Soạn đề Tin học trẻ Bảng M1</strong><span>Toán – Logic · 15 chuyên đề</span></div><div class="sp"></div>
+<div class="theme-seg" data-theme-seg role="group" aria-label="Chế độ màu"><button type="button" aria-pressed="true">Tự động</button><button type="button" aria-pressed="false">Sáng</button><button type="button" aria-pressed="false">Tối</button></div><button id="lock" class="btn-lock" hidden title="Khóa lại ứng dụng" aria-label="Khóa lại"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Khóa lại</span></button></header>
+<nav class="nav-wrap" aria-label="Chức năng"><div class="nav-tabs"><button class="on">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button></div></nav>
+<main class="main-wrap">
 <section id="compose">
 <div class="card"><h2>Thông tin đề thi</h2><div class="fields">
 <label>Mã đề<input id="code" maxlength="12" value="001"></label><label>Năm học<input id="year" value="2026-2027" maxlength="12"></label>
@@ -33,7 +49,9 @@
 <div class="fields" id="filters"><label>Tìm kiếm<input type="search" placeholder="Nội dung, mã, nguồn…" id="search"></label>
 <label>Chuyên đề<select id="topic"></select></label><label>Dạng bài<select id="type"></select></label><label>Mức độ<select id="level"></select></label><label>Trạng thái<select id="status"></select></label></div></div>
 <div id="count"></div><div id="results"></div><button id="more">Xem thêm</button></section>
-</div></main>
+</main>
+<footer class="app-foot">Tác giả: <b>Lê Bảo Tú</b> · Chức vụ: <b>Giáo viên Tin học</b><span class="address">158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng</span></footer>
+</div>
 <dialog id="dialog"><form id="edit"><div class="bar"><h2 id="editTitle"></h2><button type="button" id="close">Đóng</button></div>
 <div class="fields"><label>Phần<select id="part"><option>I</option><option>III</option></select></label><label>Chuyên đề<select id="category"></select></label><label>Dạng bài<select id="kind"></select></label><label>Mức độ<select id="grade"></select></label></div>
 <label>Đề bài<textarea id="question" rows="4" required></textarea></label>
@@ -43,5 +61,7 @@
 <label>Chèn ảnh<input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label>
 <img id="sample" alt="Hình câu hỏi" hidden><button type="button" id="clear">Bỏ ảnh</button>
 <div class="bar"><small id="warning"></small><button class="primary">Lưu câu hỏi</button></div></form></dialog>
+<dialog id="pinDialog" aria-labelledby="pinTitle"><div class="pin-head"><span class="pin-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h2 id="pinTitle">Nhập mã PIN</h2><p class="pin-sub">Mã PIN giúp bảo vệ kho câu hỏi và đề thi.</p></div><button type="button" id="pinClose" aria-label="Đóng">Đóng</button></div>
+<form id="access"><div class="row"><input id="pin" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form></dialog>
 <script src="pin.js"></script><script src="data/bank.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="app.js"></script><script src="export.js"></script>
 </body></html>
