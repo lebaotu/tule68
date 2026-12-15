@@ -12,6 +12,9 @@ const levels = ['Cơ bản','Khá','Nâng cao'];
 const weekdays = ['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'];
 const runs = 200;
 const examples = [];
+const diversity = [];
+const expanded = new Set([23,28,34,37,39,45]);
+const groupSize = 20;
 let total = 0, figures = 0;
 
 assert.equal(topics.length,15);
@@ -24,12 +27,34 @@ function checkAnswer(s) {
 for(const [i,t] of templates.entries()){
   assert(M1_TOPICS[t.topic].slice(1).includes(t.kind));
   const answers=new Set(), positions=new Set(), texts=new Set();
+  const minimums=[];
   let longest=0;
   for(const [d,level] of levels.entries()){
+    const group=new Set();
+    let minimum=groupSize;
     for(let j=1;j<=runs;j++){
       const seed=d*runs+j;
       const q=generate(i,seed,level,'I',true);
       const short=generate(i,seed,level,'III',true);
+      if(i+1===3){
+        const [a,b]=[...short.dapAn].map(Number);
+        assert(q.loiGiai.startsWith(`Hiệu hai chữ số là ${9*(a-b)} : 9 = ${a-b}. Từ tổng và hiệu tìm được hàng chục là ${a}, hàng đơn vị là ${b}.`));
+      }
+      if(i+1===13){
+        assert.doesNotMatch(q.deBai,/giờ 0 phút/);
+        const times=[...q.deBai.matchAll(/lúc (\d+) giờ(?: (\d+) phút)?/g)];
+        assert.equal(times.length,2);
+        const [start,end]=times.map(([,h,m])=>60*Number(h)+Number(m||0));
+        assert.equal(end-start,Number(short.dapAn));
+      }
+      if(expanded.has(i+1)){
+        group.add(short.dapAn);
+        if(j%groupSize===0){
+          assert(group.size>=6,`${t.title} · ${level} · hạt ${seed-groupSize+1}–${seed} chỉ có ${group.size} đáp án`);
+          minimum=Math.min(minimum,group.size);
+          group.clear();
+        }
+      }
       const opts=Object.values(q.phuongAn);
       assert.deepEqual(Object.keys(q.phuongAn),['A','B','C','D']);
       assert.equal(new Set(opts).size,4);
@@ -56,7 +81,9 @@ for(const [i,t] of templates.entries()){
       positions.add(q.dapAn);
       total++;
     }
+    minimums.push(minimum);
   }
+  if(expanded.has(i+1))diversity.push(`| ${i+1} | ${t.title} | ${minimums.join(' | ')} |`);
   assert(answers.size>=3 && texts.size>=runs/2 && positions.size===4 && longest<runs*levels.length,t.title);
   const example=generate(i,i+1,'Cơ bản','III',true);
   examples.push(`| ${i+1} | ${t.topic} · ${t.title} | ${example.deBai} | ${example.dapAn} |`);
@@ -80,6 +107,14 @@ Mỗi mẫu đối chiếu kết quả với một cách tính thứ hai trong h
 | Mã | Chuyên đề | Số mẫu | Trường hợp đạt |
 |---|---|---:|---:|
 ${rows.join('\n')}
+
+## Độ đa dạng của sáu mẫu đã mở rộng
+
+Mỗi ô là **số đáp án khác nhau thấp nhất** trong ${runs/groupSize} nhóm, mỗi nhóm ${groupSize} hạt giống liên tiếp, không chồng lặp. Các mức lần lượt dùng hạt 1–200, 201–400 và 401–600. Cả ${diversity.length*levels.length*runs/groupSize} nhóm đều đạt ít nhất 6 đáp án khác nhau. Phép kiểm đếm giá trị đáp án, không đếm chữ cái A–D.
+
+| STT | Mẫu | Cơ bản | Khá | Nâng cao |
+|---:|---|---:|---:|---:|
+${diversity.join('\n')}
 
 ## Ví dụ từng mẫu
 

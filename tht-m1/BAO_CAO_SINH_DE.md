@@ -26,6 +26,19 @@ Mỗi mẫu đối chiếu kết quả với một cách tính thứ hai trong h
 | 14 | Trò chơi chiến lược và bất biến | 3 | 1800 |
 | 15 | Trường hợp xấu nhất, cân và tìm kiếm | 3 | 1800 |
 
+## Độ đa dạng của sáu mẫu đã mở rộng
+
+Mỗi ô là **số đáp án khác nhau thấp nhất** trong 10 nhóm, mỗi nhóm 20 hạt giống liên tiếp, không chồng lặp. Các mức lần lượt dùng hạt 1–200, 201–400 và 401–600. Cả 180 nhóm đều đạt ít nhất 6 đáp án khác nhau. Phép kiểm đếm giá trị đáp án, không đếm chữ cái A–D.
+
+| STT | Mẫu | Cơ bản | Khá | Nâng cao |
+|---:|---|---:|---:|---:|
+| 23 | Ít lần bấm nhất | 7 | 7 | 6 |
+| 28 | Đường đi trên lưới | 7 | 8 | 14 |
+| 34 | Chu vi bậc thềm | 6 | 6 | 8 |
+| 37 | Chồng khối theo tầng | 6 | 8 | 7 |
+| 39 | Sơn hai mặt | 6 | 8 | 7 |
+| 45 | Đoán số bằng câu hỏi | 6 | 6 | 6 |
+
 ## Ví dụ từng mẫu
 
 Ví dụ dùng mức Cơ bản, Phần III và hạt giống bằng số thứ tự. Có thể xem hình và thử cả hai phần trong trang **Xem trước mẫu sinh**.
@@ -44,7 +57,7 @@ Ví dụ dùng mức Cơ bản, Phần III và hạt giống bằng số thứ t
 | 10 | 04 · Hàng ghế tăng đều | Minh xếp ghế cho ngày hội. Hàng đầu có 10 ghế, mỗi hàng sau nhiều hơn hàng trước 3 ghế. Tổng cộng 9 hàng có mấy ghế? | 198 |
 | 11 | 04 · Bước nhảy tăng dần | Minh viết số đầu là 7. Để được số kế tiếp, bạn lần lượt cộng 2, 4, 6, … (mỗi lần tăng số cộng thêm 2). Số thứ 7 là bao nhiêu? | 49 |
 | 12 | 04 · Dây cờ ngày hội | Hạnh treo cờ theo nhóm lặp lại gồm 1 lá vàng rồi 3 lá xanh. Trong 44 lá đầu có mấy lá vàng? | 11 |
-| 13 | 05 · Đọc giờ vào thư viện | Buổi sáng Nam vào thư viện lúc 8 giờ 0 phút như hình. Bạn ra về lúc 8 giờ 15 phút cùng ngày. Bạn ở thư viện bao nhiêu phút? | 15 |
+| 13 | 05 · Đọc giờ vào thư viện | Buổi sáng Nam vào thư viện lúc 8 giờ như hình. Bạn ra về lúc 8 giờ 15 phút cùng ngày. Bạn ở thư viện bao nhiêu phút? | 15 |
 | 14 | 05 · Ngày sinh hoạt tiếp theo | Hôm nay là thứ Tư. Đúng 14 ngày nữa nhóm Linh sinh hoạt đọc sách. Hôm đó là ngày nào trong tuần? | thứ Tư |
 | 15 | 05 · Đồng hồ chạy chậm | Lúc 7 giờ sáng, Hà chỉnh đồng hồ đúng giờ. Cứ sau 1 giờ thực, đồng hồ chỉ chạy được 58 phút. Sau 4 giờ thực, đồng hồ chậm bao nhiêu phút? | 8 |
 | 16 | 06 · Ô đáy tháp số | Ngọc xây tháp số. Mỗi ô phía trên là tổng hai ô ngay dưới. Đỉnh là 24, đáy từ trái sang phải là 3, X, 5. Tìm X. | 8 |
@@ -54,7 +67,7 @@ Ví dụ dùng mức Cơ bản, Phần III và hạt giống bằng số thứ t
 | 20 | 07 · Mua vở theo gói | Thảo cần mua đúng 12 quyển vở. Một gói 4 quyển giá 22 nghìn đồng, mỗi quyển lẻ giá 6 nghìn đồng. Cần trả ít nhất mấy nghìn đồng? | 66 |
 | 21 | 07 · Luống rau rộng nhất | Linh dùng vừa hết 20 m dây viền một luống rau hình chữ nhật (có thể là hình vuông). Hai cạnh tính bằng mét là số nguyên dương. Diện tích lớn nhất là bao nhiêu mét vuông? | 25 |
 | 22 | 08 · Máy biến đổi số | Ngọc nhập 8 vào máy. Mỗi lượt, nếu số hiện tại chẵn thì chia đôi, nếu lẻ thì cộng 1. Sau 3 lượt được số nào? | 1 |
-| 23 | 08 · Ít lần bấm nhất | Máy của Bình hiện số 1, có hai nút cộng 1 và nhân 2. Cần ít nhất mấy lần bấm để được 6? | 3 |
+| 23 | 08 · Ít lần bấm nhất | Máy của Bình hiện số 1, có hai nút cộng 1 và nhân 2. Cần ít nhất mấy lần bấm để được 3? | 2 |
 | 24 | 08 · Chuyển đầu hàng xuống cuối | Khoa xếp 8 thẻ theo thứ tự 1 đến 8. Mỗi lượt chuyển thẻ đầu xuống cuối hàng. Sau 12 lượt, thẻ nào ở đầu? | 5 |
 | 25 | 09 · Điểm của chữ cái | Nam quy ước A = 1, B = 2, … theo thứ tự ABCDEFGHIJKL. Mã của một dãy chữ bằng tổng giá trị các chữ. Mã của EDE là bao nhiêu? | 14 |
 | 26 | 09 · Nén dãy hạt màu | Minh ghi gọn vòng hạt bằng số lượng rồi đến màu (V là vàng, X là xanh). Chẳng hạn 2V là hai hạt vàng. Dãy 4V3X1V5X có bao nhiêu hạt xanh? | 8 |
@@ -65,15 +78,15 @@ Ví dụ dùng mức Cơ bản, Phần III và hạt giống bằng số thứ t
 | 31 | 11 · Chọn màu trang trí | Phúc có 6 màu giấy và 4 kiểu hoa. Mỗi tấm thiệp có nền và viền khác màu nhau, cùng chọn từ các màu giấy, và một kiểu hoa. Có mấy kiểu thiệp? | 120 |
 | 32 | 11 · Đổi thiệp theo cặp | Nhóm Lan gồm 9 bạn. Mỗi cặp bạn đổi thiệp với nhau đúng một lần. Có tất cả bao nhiêu lượt đổi thiệp? | 36 |
 | 33 | 11 · Hai câu lạc bộ | Lớp Nam có 8 bạn thích cờ vua, 6 bạn thích vẽ, 1 bạn thích cả hai. Có mấy bạn thích ít nhất một trong hai hoạt động? | 13 |
-| 34 | 12 · Chu vi bậc thềm | Ngọc tô một hình chữ nhật rộng 5 ô, cao 2 ô rồi bỏ phần góc trên phải rộng 2 ô, cao 1 ô. Mỗi ô vuông cạnh 1 cm. Chu vi phần tô còn lại là bao nhiêu cm? | 14 |
+| 34 | 12 · Chu vi bậc thềm | Ngọc tô một hình chữ nhật rộng 7 ô, cao 2 ô rồi bỏ phần góc trên phải rộng 3 ô, cao 1 ô. Mỗi ô vuông cạnh 1 cm. Chu vi phần tô còn lại là bao nhiêu cm? | 18 |
 | 35 | 12 · Diện tích khung ảnh | An tô viền phía trong một bảng 6 hàng, 5 cột, mỗi ô vuông cạnh 1 cm. Viền rộng 1 ô dọc cả bốn cạnh. Phần tô rộng bao nhiêu xăng-ti-mét vuông? | 18 |
 | 36 | 12 · Cắt giấy thành ô vuông | Yến cắt hết tờ giấy 10 cm × 6 cm thành các hình vuông cạnh 2 cm. Mỗi nhát cắt thẳng chỉ chia một mảnh thành hai, không xếp chồng. Cần mấy nhát cắt? | 14 |
-| 37 | 13 · Chồng khối theo tầng | Minh xếp 5 tầng khối gỗ đặc. Tầng trên cùng có 1 khối, tầng thứ hai từ trên có 2 × 2 khối, cứ thế đến tầng dưới cùng có 5 × 5 khối. Có tất cả mấy khối? | 55 |
+| 37 | 13 · Chồng khối theo tầng | Minh xếp 10 tầng khối gỗ đặc. Tầng trên cùng có 1 khối, tầng thứ hai từ trên có 2 × 2 khối, cứ thế đến tầng dưới cùng có 10 × 10 khối. Có tất cả mấy khối? | 385 |
 | 38 | 13 · Nhìn kệ từ phía trước | Quân xếp các cột khối lập phương bằng nhau trên bảng. Chiều cao từng hàng từ trước ra sau là 1, 4, 4, 2 / 2, 1, 4, 2. Nhìn thẳng từ phía trước (mép dưới hình), thấy bao nhiêu mặt vuông? | 12 |
-| 39 | 13 · Sơn hai mặt | Bình sơn cả sáu mặt ngoài một khối lập phương lớn ghép kín từ các khối nhỏ giống nhau, mỗi cạnh có 6 khối. Có mấy khối nhỏ được sơn đúng hai mặt? | 48 |
+| 39 | 13 · Sơn hai mặt | Bình sơn cả sáu mặt ngoài một khối lập phương lớn ghép kín từ các khối nhỏ giống nhau, mỗi cạnh có 9 khối. Có mấy khối nhỏ được sơn đúng hai mặt? | 84 |
 | 40 | 14 · Nước đi đầu tiên | Có 16 viên sỏi. Ngọc và bạn lần lượt lấy từ 1 đến 5 viên mỗi lượt. Ai lấy viên cuối thì thắng. Ngọc đi trước, cần lấy mấy viên đầu tiên để chắc thắng? | 4 |
 | 41 | 14 · Đổi phiếu lấy hoa | Tú có 24 phiếu. Cứ 4 phiếu đổi được một bông hoa kèm một phiếu mới có thể dùng tiếp. Bạn đổi được nhiều nhất mấy bông hoa? | 7 |
 | 42 | 14 · Lật thẻ theo lượt | Ngọc đặt 14 thẻ đánh số từ 1 đến 14, mặt trắng ở trên, mặt xanh ở dưới. Bạn lật một lần các thẻ có số chia hết cho 5, sau đó lật một lần các thẻ có số chia hết cho 8. Có mấy thẻ hiện mặt xanh? | 3 |
 | 43 | 15 · Tìm bút màu trong túi | Túi có 5 bút xanh, 5 bút vàng và 2 bút đỏ. Không nhìn và không trả lại bút, Yến phải lấy ít nhất mấy bút để chắc chắn có 1 bút xanh? | 8 |
 | 44 | 15 · Chia sách vào ngăn | Trang xếp 17 quyển sách vào 3 ngăn, mỗi ngăn đều đủ rộng. Dù xếp thế nào cũng có một ngăn chứa ít nhất bao nhiêu quyển? Tìm số lớn nhất chắc chắn đúng. | 6 |
-| 45 | 15 · Đoán số bằng câu hỏi | An nghĩ một số nguyên từ 1 đến 30. Mỗi câu hỏi chỉ được trả lời có hoặc không và luôn đúng sự thật. Cần chuẩn bị ít nhất mấy câu hỏi để chắc chắn xác định được số đó? | 5 |
+| 45 | 15 · Đoán số bằng câu hỏi | An nghĩ một số nguyên từ 1 đến 458. Mỗi câu hỏi chỉ được trả lời có hoặc không và luôn đúng sự thật. Cần chuẩn bị ít nhất mấy câu hỏi để chắc chắn xác định được số đó? | 9 |

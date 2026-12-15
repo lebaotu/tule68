@@ -52,7 +52,7 @@ window.M1_GENERATORS = (() => {
   add('01',5,'Mã tủ sách',(r,d,n)=>{
     const a=r(2+d,9), b=r(1,a-1);
     return [`Mã tủ sách của ${n} có hai chữ số tổng bằng ${a+b}. Đổi chỗ hai chữ số thì số giảm ${9*(a-b)} đơn vị. Mã ban đầu là bao nhiêu?`,
-      10*a+b,`Hiệu hai chữ số là ${9*(a-b)} : 9. Dùng tổng và hiệu được hàng chục là ${a}, hàng đơn vị là ${b}.`,
+      10*a+b,`Hiệu hai chữ số là ${9*(a-b)} : 9 = ${a-b}. Từ tổng và hiệu tìm được hàng chục là ${a}, hàng đơn vị là ${b}.`,
       ()=>range(100).find(x=>Math.floor(x/10)+x%10===a+b && x-Number([...String(x)].reverse().join(''))===9*(a-b))];
   });
 
@@ -130,10 +130,11 @@ window.M1_GENERATORS = (() => {
     const hand=(angle,len)=>`<path d="M80 80V${80-len}" stroke-width="4" transform="rotate(${angle} 80 80)"/>`;
     const clock=svg(160,160,'<circle cx="80" cy="80" r="77"/>'+range(12).map(i=>
       label(80+61*Math.sin(i*Math.PI/6),80-61*Math.cos(i*Math.PI/6),i||12)).join('')+hand(30*h+m/2,34)+hand(6*m,50));
-    const end=h*60+m+t;
-    return [`Buổi sáng ${n} vào thư viện lúc ${h} giờ ${m} phút như hình. Bạn ra về lúc ${Math.floor(end/60)} giờ ${end%60} phút cùng ngày. Bạn ở thư viện bao nhiêu phút?`,
-      t,`Đổi cả hai thời điểm ra phút kể từ đầu ngày, lấy ${end} − ${h*60+m}.`,
-      ()=>{let x=0;for(let i=h*60+m;i<end;i++)x++;return x},clock,[t+5,t+10,t-5,t-10]];
+    const start=h*60+m,end=start+t;
+    const time=minutes=>Math.floor(minutes/60)+' giờ'+(minutes%60?' '+minutes%60+' phút':'');
+    return [`Buổi sáng ${n} vào thư viện lúc ${time(start)} như hình. Bạn ra về lúc ${time(end)} cùng ngày. Bạn ở thư viện bao nhiêu phút?`,
+      t,`Đổi cả hai thời điểm ra phút kể từ đầu ngày, lấy ${end} − ${start}.`,
+      ()=>{let x=0;for(let i=start;i<end;i++)x++;return x},clock,[t+5,t+10,t-5,t-10]];
   });
   add('05',2,'Ngày sinh hoạt tiếp theo',(r,d,n)=>{
     const days=['thứ Hai','thứ Ba','thứ Tư','thứ Năm','thứ Sáu','thứ Bảy','Chủ nhật'];
@@ -216,7 +217,7 @@ window.M1_GENERATORS = (() => {
       ()=>range(a+k*b+1).find(y=>reverse(y,k))];
   });
   add('08',3,'Ít lần bấm nhất',(r,d,n)=>{
-    const t=r(6,18+d*26);
+    const base=2**r(1+d,5+d), t=r(base,2*base-1);
     let x=t,k=0;
     while(x>1){x=x%2?x-1:x/2;k++}
     return [`Máy của ${n} hiện số 1, có hai nút cộng 1 và nhân 2. Cần ít nhất mấy lần bấm để được ${t}?`,
@@ -255,7 +256,7 @@ window.M1_GENERATORS = (() => {
     return ways;
   }
   add('10',2,'Đường đi trên lưới',(r,d,n)=>{
-    const w=r(2+d,4+d), h=r(2,3+d);
+    const w=r(1+d,5+d), h=r(1+d,4+d);
     const walk=(x,y)=>x&&y?walk(x-1,y)+walk(x,y-1):1;
     if(d===2){
       const u=r(1,w-1),v=r(1,h-1),blocked=(x,y)=>x===u&&y===v;
@@ -323,7 +324,7 @@ window.M1_GENERATORS = (() => {
   });
 
   add('12',1,'Chu vi bậc thềm',(r,d,n)=>{
-    const w=r(3,5+d), h=r(2,4+d), a=r(1,w-1), b=r(1,h-1);
+    const w=r(3,8+d), h=r(2,6+d), a=r(1,w-1), b=r(1,h-1);
     const inside=(x,y)=>x>=0&&x<w&&y>=0&&y<h&&(x<w-a||y>=b);
     return [`${n} tô một hình chữ nhật rộng ${w} ô, cao ${h} ô rồi bỏ phần góc trên phải rộng ${a} ô, cao ${b} ô. Mỗi ô vuông cạnh 1 cm. Chu vi phần tô còn lại là bao nhiêu cm?`,
       2*(w+h),`Hai cạnh bị mất ở góc được thay bằng hai đoạn dài bằng chúng. Chu vi vẫn là 2 × (${w} + ${h}).`,
@@ -347,7 +348,7 @@ window.M1_GENERATORS = (() => {
   });
 
   add('13',1,'Chồng khối theo tầng',(r,d,n)=>{
-    const k=r(3,5+2*d);
+    const k=r(3+d,10+2*d);
     return [`${n} xếp ${k} tầng khối gỗ đặc. Tầng trên cùng có 1 khối, tầng thứ hai từ trên có 2 × 2 khối, cứ thế đến tầng dưới cùng có ${k} × ${k} khối. Có tất cả mấy khối?`,
       sum(range(k).map(i=>(i+1)**2)),`Cộng số khối từng tầng là ${range(k).map(i=>(i+1)**2).join(' + ')}.`,
       ()=>k*(k+1)*(2*k+1)/6];
@@ -360,7 +361,7 @@ window.M1_GENERATORS = (() => {
       ()=>new Set(a.flatMap((v,i)=>range(v).map(z=>10*(i%w)+z))).size,grid(w,h,(x,y)=>height(x,h-1-y))];
   });
   add('13',4,'Sơn hai mặt',(r,d,n)=>{
-    const k=r(3,6+d*3);
+    const k=r(3+d,10+2*d);
     if(d===2){
       return [`${n} ghép kín một khối lập phương lớn từ các khối nhỏ bằng nhau, mỗi cạnh có ${k} khối. Bạn sơn mặt trên và bốn mặt bên, để nguyên mặt đáy. Có mấy khối nhỏ được sơn đúng hai mặt?`,
         4*(k-2)+4*(k-1),`Trên bốn cạnh trên bỏ cả hai góc. Trên bốn cạnh đứng chỉ bỏ góc trên vì đáy không sơn. Cộng 4 × ${k-2} và 4 × ${k-1}.`,
@@ -407,7 +408,8 @@ window.M1_GENERATORS = (() => {
       ()=>range(t+1).find(x=>sum(range(k).map(()=>x))>=t)];
   });
   add('15',5,'Đoán số bằng câu hỏi',(r,d,n)=>{
-    const t=r(9,32*2**(d*2));
+    // Chọn đều các khoảng giữa hai lũy thừa của 2 để tránh thiên về số câu hỏi lớn.
+    const lower=2**r(1+d,8+d), t=r(lower+1,2*lower);
     const depth=x=>x===1?0:1+Math.max(depth(Math.floor(x/2)),depth(Math.ceil(x/2)));
     return [`${n} nghĩ một số nguyên từ 1 đến ${t}. Mỗi câu hỏi chỉ được trả lời có hoặc không và luôn đúng sự thật. Cần chuẩn bị ít nhất mấy câu hỏi để chắc chắn xác định được số đó?`,
       Math.ceil(Math.log2(t)),`Mỗi câu hỏi chia đôi các khả năng. Cần nhân đôi từ 1 đến khi đạt ít nhất ${t}, tức ${2**Math.ceil(Math.log2(t))} khả năng.`,
