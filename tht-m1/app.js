@@ -57,9 +57,8 @@ function applyGo(){
  const g=pendingGo;pendingGo=null;if(!g||!isPinUnlocked())return;
  if(g.go==='bank'){tab(3);return}
  if(g.go==='quick'){
+  $('mode').value=g.level==='Nâng cao'?'mixed':'bank';
   $('one').value=12;$('three').value=8;$('difficulty').value=g.level||'';refresh();
-  // Mức Nâng cao không đủ câu Phần I cho đề 12 + 8: chỉ mở màn soạn đề với mức đã chọn.
-  if(g.level==='Nâng cao'){tab(0);return}
   $('create').click();return;
  }
  tab(0);
@@ -100,8 +99,9 @@ async function start(){
 function tab(i){
  screen=i;
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j===i));
- $('compose').hidden=i!==0;$('preview').hidden=i===0||i===3;$('bank').hidden=i!==3;
+ $('compose').hidden=i!==0;$('preview').hidden=i!==1&&i!==2;$('samples').hidden=i!==4;$('bank').hidden=i!==3;
  if(i===3)list();
+ if(i===4&&!sampleQuestion)showSample();
  if(i===1||i===2){
   $('title').textContent=(i===1?'Đề thi':'Hướng dẫn chấm')+(exam?' · '+exam.code:'');
   $('tools').hidden=!exam;
@@ -120,10 +120,12 @@ function shuffle(arr){
 // Cùng bài xuất hiện ở hai nguồn. Giữ cả hai trong kho để đối chiếu.
 const family=q=>({'M5-7':'M1-14','M6-III-8':'M2-19'})[q.id]||q.id;
 function ready(){
- const seen=new Set();
+ const seen=new Set(),texts=new Set();
  return bank.filter(q=>{
+  if(val('focusTopic')&&val('focusTopic')!==q.chuyenDe)return false;
   if(q.trangThai!==states[0]||val('difficulty')&&q.mucDo!==val('difficulty')||seen.has(family(q)))return false;
-  seen.add(family(q));return true;
+  if(texts.has(q.deBai))return false;
+  texts.add(q.deBai);seen.add(family(q));return true;
  });
 }
 const target=()=>[+val('one'),+val('three')];
@@ -178,14 +180,19 @@ function allocate(sets,counts){
  return best.get(n*(m+1)+m).used;
 }
 function refresh(){
- const sets=pools(),counts=[0,0];
+ const generating=val('mode')!=='bank', focus=val('focusTopic');
+ const sets=val('mode')==='generate'?keys.map(()=>[[],[]]):pools(),counts=[0,0];
  sets.forEach(([a,b],i)=>{
   counts[0]+=a.length;counts[1]+=b.length;
-  $('cap'+keys[i]).textContent='Phần I: '+a.length+' · Phần III: '+b.length;
+  const enabled=!focus||keys[i]===focus;
+  $('qty'+keys[i]).disabled=!enabled;
+  $('cap'+keys[i]).textContent=!enabled?'':val('mode')==='generate'?'Sinh cả hai phần':'Phần I: '+a.length+' · Phần III: '+b.length;
  });
  $('available').textContent='Sẵn sàng: '+counts[0]+' câu Phần I và '+counts[1]+' câu Phần III. Ưu tiên câu chưa dùng trên máy.';
+ if(generating)$('available').textContent=val('mode')==='generate'?'Sinh câu mới theo mức độ và chuyên đề.':'Kho có '+counts[0]+' câu Phần I và '+counts[1]+' câu Phần III. Ưu tiên dùng kho cho một nửa đề, sinh thêm khi thiếu.';
  if(auto){
-  const used=allocate(sets,counts);
+  const order=shuffle(keys.filter(k=>!focus||k===focus)),n=target().reduce((a,b)=>a+b);
+  const used=generating?keys.map(k=>order.includes(k)?Math.floor(n/order.length)+Number(order.indexOf(k)<n%order.length):0):allocate(sets,counts);
   keys.forEach((k,i)=>$('qty'+k).value=used[i]);
  }
  total();
@@ -193,12 +200,12 @@ function refresh(){
 $('topics').oninput=()=>{auto=false;total()};
 for(const id of ['one','three','difficulty'])$(id).oninput=refresh;
 $('even').onclick=()=>{auto=true;refresh()};
-function choose(){
- const [n,m]=target(),nums=quota(),sets=pools();
- if(!val('code')||!val('year')||!$('minutes').checkValidity()||!val('minutes'))throw Error('Kiểm tra mã đề, năm học và thời gian.');
- if(![n,m,...nums].every(x=>Number.isInteger(x)&&x>=0)||!n&&!m)throw Error('Chọn số câu nguyên không âm và ít nhất một câu.');
+fill('focusTopic',keys,true);
+$('focusTopic').onchange=$('even').onclick;
+$('mode').onchange=refresh;
+function bankParts(n,m,nums,sets){
  if([n,m].some((x,p)=>x>sets.reduce((s,t)=>s+t[p].length,0)))throw Error('Không đủ câu sẵn sàng. Hãy giảm số câu hoặc chọn mức độ Tất cả.');
- if(nums.reduce((s,x)=>s+x,0)!==n+m)throw Error('Tổng số câu theo chuyên đề chưa khớp với hai phần.');
+
  // Mỗi chuyên đề có cận dưới và cận trên cho số câu phần I.
  const take=sets.map(([a,b],i)=>{
   if(nums[i]>a.length+b.length)throw Error('Chuyên đề '+keys[i]+' không đủ câu.');
@@ -212,10 +219,18 @@ function choose(){
   take[candidates[0].i]++;left--;
  }
  if(left)throw Error('Phân bổ này không đủ câu từng phần. Hãy điều chỉnh hoặc chọn Tự phân bổ đều.');
- const parts=[0,1].map(p=>shuffle(sets.flatMap((pair,i)=>pair[p].slice(0,p?nums[i]-take[i]:take[i]))));
+ return [0,1].map(p=>shuffle(sets.flatMap((pair,i)=>pair[p].slice(0,p?nums[i]-take[i]:take[i]))));
+}
+function choose(){
+ const [n,m]=target(),nums=quota();
+ if(!val('code')||!val('year')||!$('minutes').checkValidity()||!val('minutes'))throw Error('Kiểm tra mã đề, năm học và thời gian.');
+ if(![n,m,...nums].every(x=>Number.isInteger(x)&&x>=0)||!n&&!m)throw Error('Chọn số câu nguyên không âm và ít nhất một câu.');
+ if(nums.reduce((s,x)=>s+x,0)!==n+m)throw Error('Tổng số câu theo chuyên đề chưa khớp với hai phần.');
+ const sets=val('mode')==='generate'?keys.map(()=>[[],[]]):pools();
+ const parts=val('mode')==='bank'?bankParts(n,m,nums,sets):generatedParts(n,m,nums,sets);
  const order=shuffle(letters),answers=shuffle(parts[0].map((_,i)=>order[i%4]));
  const longest=q=>!src(q.phuongAn[q.dapAn])&&letters.every(k=>k===q.dapAn||q.phuongAn[k].length<q.phuongAn[q.dapAn].length);
- if(n&&parts[0].every(longest)){
+ if(val('mode')==='bank'&&n&&parts[0].every(longest)){
   const q=sets.flatMap(t=>t[0]).find(q=>!longest(q)&&parts[0].some(x=>x.chuyenDe===q.chuyenDe));
   if(!q)throw Error('Mọi đáp án đúng đều dài nhất. Hãy đổi phân bổ hoặc bổ sung câu hỏi.');
   parts[0][parts[0].findIndex(x=>x.chuyenDe===q.chuyenDe)]=q;
@@ -226,14 +241,17 @@ function choose(){
  });
  return {parts,code:val('code'),year:val('year'),time:val('minutes')};
 }
-$('create').onclick=()=>{
+$('create').onclick=async()=>{
+ $('create').disabled=true;
  try{
-  exam=choose();
-  for(const q of exam.parts.flat())historyMap[family(q)]=(historyMap[family(q)]||0)+1;
+  const nextExam=choose(),storedIds=new Set(bank.map(q=>q.id));
+  await Promise.all(nextExam.parts.flat().filter(q=>!storedIds.has(q.id)).map(prepareFigure));
+  exam=nextExam;
+  for(const q of exam.parts.flat())if(storedIds.has(q.id))historyMap[family(q)]=(historyMap[family(q)]||0)+1;
   pref('uses',JSON.stringify(historyMap));pref('year',exam.year);
   const next=/^\d+$/.test(exam.code)?Number(exam.code)+1:Number(pref('code')||1)+1;
   pref('code',next);$('code').value=String(next).padStart(3,'0');tab(1);refresh();
- }catch(e){$('error').textContent=e.message}
+ }catch(e){$('error').textContent=e.message}finally{$('create').disabled=false}
 };
 function list(){
  const term=val('search').toLocaleLowerCase('vi');
@@ -293,4 +311,87 @@ $('file').onchange=async()=>{
   if(confirm('Thay kho hiện tại bằng '+a.length+' câu trong tệp? Nếu cần giữ kho cũ, hãy hủy và xuất kho trước.'))await save(a);
  }catch{alert('Tệp kho không hợp lệ. Dữ liệu hiện tại được giữ nguyên.')}
  $('file').value='';
+};
+
+// Chỉ lưu PNG trong kho để cả bản in và Word dùng được hình SVG ngoại tuyến.
+async function prepareFigure(q){
+ if(!q.figure)return;
+ const im=new Image();
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q.figure);
+ await im.decode();
+ const canvas=document.createElement('canvas');
+ canvas.width=im.naturalWidth*2;canvas.height=im.naturalHeight*2;
+ canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);
+ q.hinh=canvas.toDataURL();
+ delete q.figure;
+}
+const templateIds=k=>M1_GENERATORS.templates.flatMap((t,i)=>t.topic===k?[i]:[]);
+const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+function generatedParts(n,m,nums,sets){
+ const left=[n,m],parts=[[],[]],seen=new Set(),remaining=nums.slice();
+ // Dành chỗ cho câu mới ở cả hai phần, không buộc mỗi chuyên đề phải có câu kho.
+ for(const p of shuffle([0,1])){
+  const wanted=Math.floor(left[p]/2);
+  const pool=shuffle(sets.flatMap(pair=>pair[p])).sort((a,b)=>uses(a)-uses(b));
+  for(const q of pool){
+   if(parts[p].length===wanted)break;
+   const i=keys.indexOf(q.chuyenDe);
+   if(!remaining[i]||seen.has(M1_GENERATORS.identity(q)))continue;
+   parts[p].push(q);seen.add(M1_GENERATORS.identity(q));remaining[i]--;left[p]--;
+  }
+ }
+
+ remaining.forEach((size,i)=>{
+  const ids=shuffle(templateIds(keys[i]));
+  for(let j=0;j<size;j++){
+   const p=Math.random()*(left[0]+left[1])<left[0]?0:1;
+   left[p]--;
+   const level=val('difficulty')||shuffle(levels)[0];
+   let q;
+   for(let attempt=0;attempt<120;attempt++){
+    q=M1_GENERATORS.generate(ids[(j+Math.floor(attempt/10))%ids.length],seed(),level,p?'III':'I');
+    if(!seen.has(M1_GENERATORS.identity(q)))break;
+   }
+   if(seen.has(M1_GENERATORS.identity(q)))throw Error('Không còn đủ câu khác nhau. Hãy giảm số câu ở chuyên đề '+keys[i]+'.');
+   seen.add(M1_GENERATORS.identity(q));parts[p].push(q);
+  }
+ });
+ return parts.map(shuffle);
+}
+
+let sampleQuestion,sampleVersion=0;
+fill('sampleTopic',keys);fill('sampleLevel',levels);
+function updateTemplates(){
+ $('template').replaceChildren(...templateIds(val('sampleTopic')).map(i=>new Option(M1_GENERATORS.templates[i].title,i)));
+}
+updateTemplates();
+async function showSample(){
+ const version=++sampleVersion;
+ $('keep').disabled=true;$('sampleStatus').textContent='Đang sinh câu…';
+ try{
+  const q=M1_GENERATORS.generate(+val('template'),seed(),val('sampleLevel'),val('samplePart'));
+  await prepareFigure(q);
+  if(version!==sampleVersion)return;
+  sampleQuestion=q;
+  $('sampleText').textContent=q.deBai;
+  $('sampleContent').innerHTML=(q.hinh?'<img class="art" src="'+src(q.hinh)+'" alt="Hình minh họa">':'')+options(q);
+  $('sampleSolution').textContent='Đáp án: '+q.dapAn+'. '+q.loiGiai;
+  $('sampleStatus').textContent=q.dangBai;
+  $('keep').disabled=false;
+ }catch{if(version===sampleVersion)$('sampleStatus').textContent='Không tạo được câu. Hãy thử lại.'}
+}
+$('sampleTopic').onchange=()=>{updateTemplates();showSample()};
+for(const id of ['template','sampleLevel','samplePart'])$(id).onchange=showSample;
+$('reroll').onclick=showSample;
+$('keep').onclick=async()=>{
+ const q=sampleQuestion;
+ $('keep').disabled=true;
+ if(bank.some(x=>x.id===q.id||x.deBai===q.deBai)){
+  $('sampleStatus').textContent='Câu này đã có trong kho.';return;
+ }
+ const ok=await save([q,...bank]);
+ if(q===sampleQuestion){
+  $('sampleStatus').textContent=ok?'Đã lưu vào kho trên máy này.':'Chưa lưu được câu.';
+  $('keep').disabled=ok;
+ }
 };
