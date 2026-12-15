@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-palette="mac-dinh">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,14 +18,14 @@
     })();
   </script>
   <link rel="stylesheet" href="css/app.css">
+  <meta name="theme-color" content="#eef3fa">
+  <script src="../assets/dat-nan-mem.js" data-storage="tht-a1-palette"></script>
+  <link rel="stylesheet" media="screen" href="../assets/dat-nan-mem.css">
 </head>
 <body>
 
   <!-- ===== MÀN CHÀO ===== -->
   <section class="welcome" id="welcomeScreen" aria-label="Màn chào">
-    <div class="aurora a1" aria-hidden="true"></div>
-    <div class="aurora a2" aria-hidden="true"></div>
-    <div class="aurora a3" aria-hidden="true"></div>
 
     <header class="w-head rise" style="animation-delay:.05s">
       <a class="brand brand-hero" href="../index.html" title="Về trang mục lục">
@@ -37,15 +37,11 @@
       </a>
       <div class="sp"></div>
       <div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
-      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-      </div>
+      <button type="button" class="theme-cycle" aria-label="Chế độ màu"></button>
     </header>
 
     <div class="w-inner">
-      <!-- Cảnh động dải trên (màn hình ngang rộng): học sinh gõ máy, máy chiếu hiện mã Python -->
+      <!-- Cảnh minh họa dải trên (màn hình ngang rộng): học sinh gõ máy, máy chiếu hiện mã Python -->
       <div class="w-scene rise" style="animation-delay:.16s" aria-hidden="true">
         <svg class="ws-kid" viewBox="0 0 330 210" focusable="false">
           <defs>
@@ -109,7 +105,7 @@
         <div class="ws-proj">
           <div class="ws-roll"></div>
           <div class="ws-screen">
-            <div class="ws-bar"><i class="c1"></i><i class="c2"></i><i class="c3"></i><span>bai_lam.py</span></div>
+            <div class="ws-bar"><span>bai_lam.py</span></div>
             <pre class="ws-code" id="wsCode"></pre>
           </div>
           <div class="ws-stand"></div>
@@ -248,7 +244,7 @@
       <div class="topbar-sep" aria-hidden="true"></div>
       <div class="topbar-title">
         <strong>Soạn Đề Tin Học Trẻ Bảng A</strong>
-        <span>Python Tiểu học · Tác giả: Lê Bảo Tú</span>
+        <span>Python Tiểu học</span>
       </div>
       <div class="sp"></div>
       <div class="used-chip" title="Số bài đã dùng trong ngân hàng (chống lặp)">
@@ -259,11 +255,7 @@
         <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         <span>Khóa lại</span>
       </button>
-      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-      </div>
+      <button type="button" class="theme-cycle" aria-label="Chế độ màu"></button>
     </header>
 
     <nav class="nav-wrap" aria-label="Chức năng chính">
@@ -591,11 +583,7 @@
             <div class="card-head"><h2 class="card-title">Giao diện &amp; Dữ liệu cục bộ</h2></div>
             <p class="sub-note" style="margin:0 0 12px">Chế độ màu mặc định theo hệ thống (Tự động) và được ghi nhớ riêng trên trình duyệt này.</p>
             <div style="margin-bottom:16px">
-              <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-                <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-                <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-                <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-              </div>
+              <button type="button" class="theme-cycle" aria-label="Chế độ màu"></button>
             </div>
             <div style="padding:12px;border-radius:var(--r1);background:var(--soft2);border:1px solid var(--line);margin-bottom:14px">
               <strong style="display:block;margin-bottom:4px">Cấu trúc dữ liệu mở rộng</strong>
@@ -608,7 +596,7 @@
     </main>
 
     <footer class="app-foot">
-      Trường Tiểu học Huỳnh Ngọc Huệ · Soạn Đề Tin Học Trẻ Bảng A (Python) · Tác giả: Lê Bảo Tú – Giáo viên Tin học
+      Trường Tiểu học Huỳnh Ngọc Huệ · Soạn Đề Tin Học Trẻ Bảng A (Python)
     </footer>
   </div>
 

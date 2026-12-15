@@ -167,11 +167,6 @@
     const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme-pref', pref);
-    document.querySelectorAll('[data-theme-seg] button').forEach(function (btn) {
-      const on = btn.getAttribute('data-theme-pref') === pref;
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
   }
 
   // Bám theo hệ thống khi đang ở chế độ Tự động: sự kiện change (kể cả Safari cũ dùng addListener),
@@ -1209,9 +1204,9 @@
   function bindEvents() {
     // Theme buttons
     document.addEventListener('click', function (ev) {
-      const tb = ev.target.closest('[data-theme-seg] button');
+      const tb = ev.target.closest('.theme-cycle');
       if (tb) {
-        applyTheme(tb.getAttribute('data-theme-pref'));
+        applyTheme(tb.dataset.nextTheme);
         return;
       }
 

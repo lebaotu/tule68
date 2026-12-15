@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 490">
-<style>.float{animation:b 5s ease-in-out infinite}.late{animation-delay:-2s}@keyframes b{50%{transform:translateY(-9px)}}@media(prefers-reduced-motion:reduce){.float{animation:none}}</style>
 <defs>
 <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#d6f8eb"/><stop offset="1" stop-color="#90dfcd"/></linearGradient>
 <g id="face">
