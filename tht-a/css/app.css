@@ -308,7 +308,6 @@ html[data-theme="dark"] .theme-seg button.on {
 .aurora {
   position: absolute;
   border-radius: 50%;
-  filter: blur(72px);
   pointer-events: none;
   opacity: 0.8;
   animation: drift 16s ease-in-out infinite alternate;
@@ -529,8 +528,6 @@ html[data-theme="dark"] .w-title .gt {
   align-items: center;
   gap: 14px;
   background: var(--surface-glass);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid var(--line);
 }
 .topbar .brand img {
@@ -1187,7 +1184,6 @@ html[data-theme="dark"] .w-title .gt {
   inset: 0;
   z-index: 80;
   background: rgba(16, 24, 48, 0.48);
-  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1538,7 +1534,6 @@ html[data-theme="dark"] .ws-arm-edge { stroke: #394b75; }
 html[data-theme="dark"] .ws-screen { background: #0f1a30; border-color: var(--line2); }
 .ws-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--soft); border-bottom: 1px solid var(--line); font: 600 0.72rem var(--font-head); color: var(--muted); }
 .ws-bar i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.ws-bar .c1 { background: #d4445a; } .ws-bar .c2 { background: #d99a1e; } .ws-bar .c3 { background: #0f9f7b; }
 .ws-bar span { margin-left: 6px; }
 .ws-code {
   margin: 0; padding: 8px 12px; flex: 1; min-height: 0; overflow: hidden;
