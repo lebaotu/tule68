@@ -10,8 +10,16 @@ const kinds=k=>k?M1_TOPICS[k].slice(1):Object.values(M1_TOPICS).flatMap(a=>a.sli
 let bank=M1_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
 function pref(k,v){try{if(v===undefined)return localStorage.getItem('m1.'+k);localStorage.setItem('m1.'+k,v)}catch{}}
 const media=matchMedia('(prefers-color-scheme: dark)');
-function paint(){document.documentElement.classList.toggle('dark',val('theme')==='Tối'||val('theme')==='Tự động'&&media.matches)}
-$('theme').value=pref('theme')||'Tự động';$('theme').onchange=()=>{pref('theme',val('theme'));paint()};media.addListener(paint);paint();
+const themeButtons=[...$('theme').querySelectorAll('button')];
+let theme=themeButtons.find(b=>b.textContent===pref('theme'))||themeButtons[0];
+function paint(){
+ document.documentElement.classList.toggle('dark',theme.textContent==='Tối'||theme.textContent==='Tự động'&&media.matches);
+ for(const button of themeButtons)button.setAttribute('aria-pressed',button===theme);
+}
+for(const button of themeButtons)button.onclick=()=>{
+ theme=button;pref('theme',theme.textContent);paint();
+};
+media.addListener(paint);paint();
 function countdown(){
  const n=getPinLockRemainingSec();
  $('pin').disabled=$('access').querySelector('button').disabled=n>0;

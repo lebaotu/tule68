@@ -1,8 +1,86 @@
 # Báo cáo nhập câu hỏi Tin học trẻ Bảng M1
 
+## Đợt THT26 và THTMR25
+
+Đọc được **251/300 câu** từ 15 PDF. Năm tệp bị cắt, thiếu 49 câu đủ dữ kiện để nhập. Sau khi bỏ **105 lượt trùng** (100 trùng kho cũ, 5 trùng trong đợt này), đã thêm **146 câu**, gồm **13 câu Phần I** và **133 câu Phần III**. Trong đó, 141 câu có đáp án đề xuất và lời giải ở trạng thái **Cần kiểm tra đáp án**. Năm câu chưa có đủ hình để giải được đánh dấu **Cần bổ sung hình**. Không có câu mới nào ở trạng thái **Sẵn sàng**.
+
+Kho hiện có **331 câu**. Giữ nguyên 174 câu sẵn sàng từ đợt đầu. Có 152 câu cần kiểm tra đáp án (kể cả M3-7 vừa được bổ sung hình) và 5 câu cần bổ sung hình.
+
+### Kết quả theo đề
+
+Hai cột đầu về từng phần tính cả câu trùng. Các cột “Mới” và “Thiếu hình” chỉ tính những câu được thêm vào kho. Mã V2-xx-yy dùng số thứ tự đề trong bảng và số câu hiển thị trên ảnh.
+
+| STT | Đề | Đọc được | I | III | Trùng | Mới I | Mới III | Thiếu hình |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 01 | THT26 - HCM - Bán kết | 10/20 | 0 | 10 | 0 | 0 | 10 | 1 |
+| 02 | THT26 - HCM - Chung kết | 9/20 | 0 | 9 | 0 | 0 | 9 | 1 |
+| 03 | THT26 - HCM - Sơ loại | 20/20 | 0 | 20 | 0 | 0 | 20 | 0 |
+| 04 | THT26 - HCM - Tự do | 10/20 | 0 | 10 | 0 | 0 | 10 | 2 |
+| 05 | THT26 - HN - Chung kết | 20/20 | 0 | 20 | 0 | 0 | 20 | 0 |
+| 06 | THT26 - HN - Sơ khảo | 20/20 | 2 | 18 | 0 | 2 | 18 | 0 |
+| 07 | THT26 - KVMN | 12/20 | 0 | 12 | 0 | 0 | 12 | 0 |
+| 08 | THT26 - VLQG - Đợt 1 | 20/20 | 0 | 20 | 20 | 0 | 0 | 0 |
+| 09 | THT26 - VLQG - Đợt 2 | 10/20 | 0 | 10 | 0 | 0 | 10 | 1 |
+| 10 | THT26 - VLQG - Đợt 3 | 20/20 | 1 | 19 | 1 | 0 | 19 | 0 |
+| 11 | THTMR25 - Chung kết | 20/20 | 4 | 16 | 19 | 0 | 1 | 0 |
+| 12 | THTMR25 - KVMB | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 |
+| 13 | THTMR25 - KVMN | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 |
+| 14 | THTMR25 - KVMT | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 |
+| 15 | THTMR25 - Vòng loại | 20/20 | 16 | 4 | 5 | 11 | 4 | 0 |
+| | **Tổng** | **251/300** | **65** | **186** | **105** | **13** | **133** | **5** |
+
+### Các phần bị cắt
+
+Mỗi PDF có một trang ảnh. Đã kết xuất ở 150 dpi theo các dải chồng nhau 100 pt và đối chiếu với ảnh JPEG gốc rộng 621 điểm ảnh. Năm trang kết thúc ở độ cao 20.329 pt, không có trang kế tiếp. Không dùng liên kết ngoài để lấy hình hay nội dung còn thiếu.
+
+| Đề | Phần chưa nhập | Ghi chú |
+|---|---|---|
+| HCM – Bán kết | 11–20 | Câu 10 bị cắt cuối câu hỏi tiếng Anh. Quy tắc chia lưới và cách phân biệt hai phép cắt còn đủ để dịch và giải. |
+| HCM – Chung kết | 10–20 | Chỉ thấy đầu câu 10 về tám thẻ, thiếu quy tắc trả lời và yêu cầu nên không đưa vào kho. |
+| HCM – Tự do | 11–20 | Đã thấy đủ bốn ô của câu 10. |
+| THT26 – KVMN | 13–20 | Đã thấy đủ hai ô của câu 12. |
+| VLQG – Đợt 2 | 11–20 | Câu 10 đủ hai yêu cầu trong bản tiếng Anh. Cuối bản tiếng Việt bị cắt, giữ hai ô theo thứ tự câu hỏi. |
+
+### Đối chiếu nội dung
+
+- VLQG – Đợt 1 trùng nhóm M3. Câu 1–20 tương ứng các số 15, 12, 16, 5, 10, 13, 18, 4, 14, 1, 8, 6, 17, 19, 20, 11, 7, 9, 3, 2. Dùng hình thật của câu 17 để bổ sung bảng pha màu, ba ô và lời giải cho M3-7, giữ cả hai nguồn và không tạo mã mới.
+- VLQG – Đợt 3 câu 4 trùng M5-20.
+- THTMR25 – Chung kết trùng nhóm M5 ở 19 câu. Riêng câu 2 có hai số hạng cuối 999999999 và 987654321 khác với 999 và 987 ở M5-1 nên lưu riêng để đối chiếu.
+- THTMR25 – KVMB và KVMT đều trùng 20 câu nhóm M1. THTMR25 – KVMN trùng 20 câu nhóm M2. Đã so theo nội dung, hình và dữ kiện kể cả khi đổi thứ tự.
+- THTMR25 – Vòng loại câu 2, 11, 13, 14, 17 lần lượt trùng HCM – Sơ loại câu 10, 12, 19, 16, 13. Giữ dạng trả lời ngắn của lần nhập trước trong đợt này.
+
+### Hình cần bổ sung và điểm cần kiểm tra
+
+| Mã | Dữ kiện thiếu |
+|---|---|
+| V2-01-05 | Thứ tự năm chú vịt ban đầu và thứ tự màu của ba ống. |
+| V2-02-04 | Cách xếp sáu viên gạch vuông, các cạnh tiếp giáp. |
+| V2-04-04 | Kích thước lưới và vị trí các ô cấm. |
+| V2-04-06 | Số mũ và chiều cao của hai chồng mũ. |
+| V2-09-02 | Sơ đồ cập nhật vận tốc, giá trị ban đầu và điều kiện dừng. |
+
+Các câu song ngữ dùng phần tiếng Việt. Đã chuẩn hóa ký hiệu, ngắt dòng, dấu câu và một số cách diễn đạt, giữ thứ tự các ô. Khi khung TikZ không có hình nhưng chữ đủ dữ kiện, dùng phần chữ. Ảnh mới là các phần cắt từ bản gốc, không vẽ lại. Mức độ tạm xếp là Khá để rà soát cùng đáp án.
+
+- V2-03-18 ghi 16 điểm nhưng hình chỉ có 9 điểm. Đáp án đề xuất theo hình có sẵn, kèm kết quả nếu là lưới 4 × 4.
+- V2-05-12 cần thống nhất việc có dừng ngay lần đầu về đỉnh hay không. V2-06-09 cần xác nhận có được qua lại một địa điểm. V2-07-01 phụ thuộc việc cả hai kiểu lời nói có bắt buộc xuất hiện hay không.
+- V2-10-11 có dấu phẩy ở mép phải sau lệnh cuối nhìn thấy. Đáp án tạm tính theo đoạn còn đọc được. Cần đối chiếu bản đủ chiều ngang.
+
+### Kiểm thử đợt này
+
+- Đã kiểm tra cấu trúc câu hỏi, mã duy nhất, dạng bài trong 15 chuyên đề, ô trả lời và dữ liệu ảnh. Có 71 JPEG mới gồm 58 hình chính cho câu mới, 12 hình phương án và 1 hình cho M3-7. Dung lượng `data/images.js` tăng từ 8,07 lên 9,59 MiB.
+- Chromium trên máy thử từ chối điều hướng trực tiếp tới `file://` với mã `ERR_BLOCKED_BY_ADMINISTRATOR`. Chưa xác nhận được thao tác mở tệp trực tiếp. Đã thử ngoại tuyến bằng cách cấp tài nguyên từ tệp cục bộ qua trình duyệt thử nghiệm, không có yêu cầu mạng ngoài. Thử trực tiếp chức năng soạn và xuất, không dùng PIN thật.
+- Với chiều rộng 390 px, địa chỉ nằm trên một dòng và trang không tràn ngang. Đã kiểm tra chế độ theo hệ thống, lưu giao diện sau khi tải lại, phóng to và thu nhỏ trong vùng xem, căn giữa trang ở 1366 px.
+- Đã thử tạo liên tiếp 20 đề mặc định, mỗi đề đúng 12 câu Phần I và 8 câu Phần III từ các câu sẵn sàng cũ. Đã tải Word, kiểm tra cấu trúc DOCX, mở PDF và đối chiếu số trang cùng ảnh ở từng trang.
+
+Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùng nút In rồi chọn Lưu thành PDF
+
+---
+
+## Đợt đầu – số liệu trước khi bổ sung 15 đề
+
 Đã nhập **185 câu từ 7 tệp PDF**. Trong đó **174 câu sẵn sàng**, gồm 53 câu Phần I và 121 câu Phần III. Mỗi câu sẵn sàng có đáp án và lời giải ngắn. **10 câu cần kiểm tra đáp án** và **1 câu cần bổ sung hình**. Cả 11 câu này đều để trống đáp án và lời giải, không được đưa vào đề tự động.
 
-## Theo tệp nguồn
+### Theo tệp nguồn
 
 | Tệp PDF | Tổng | Phần I | Phần III | Sẵn sàng | Cần bổ sung hình | Cần kiểm tra đáp án |
 |---|---:|---:|---:|---:|---:|---:|
@@ -15,7 +93,7 @@
 | THT - Bảng M1.pdf | 20 | 12 | 8 | 18 | 0 | 2 |
 | **Tổng** | 185 | 56 | 129 | 174 | 1 | 10 |
 
-## Theo chuyên đề
+### Theo chuyên đề
 
 | Chuyên đề | Tổng | Phần I | Phần III | Sẵn sàng | Cần bổ sung hình | Cần kiểm tra đáp án |
 |---|---:|---:|---:|---:|---:|---:|
@@ -36,7 +114,7 @@
 | 15 Trường hợp xấu nhất, cân và tìm kiếm | 6 | 3 | 3 | 6 | 0 | 0 |
 | **Tổng** | 185 | 56 | 129 | 174 | 1 | 10 |
 
-## Cách nhập và đối chiếu
+### Cách nhập và đối chiếu
 
 - Số liệu tính theo từng câu ở từng nguồn. Một số bài có nhiều ý độc lập được tách theo ký hiệu a, b, c, d. Tệp của thầy Lê Bảo Tú là bản quét, số trang trong trường nguồn tính từ trang PDF đầu tiên. Các bài có năm lựa chọn được chuyển thành trả lời ngắn. Với bài cần chọn hình, học sinh ghi ký hiệu hình.
 - Đã chuẩn hóa câu chữ, ký hiệu, đơn vị và một số dữ kiện nằm trong hình để câu đứng độc lập. Mỗi câu có một chuyên đề, một dạng bài gần nhất và một mức độ do người nhập phân loại. Lời giải ngắn được biên soạn theo đáp án trong nguồn hoặc phép tính, suy luận trực tiếp từ đề.
@@ -44,7 +122,7 @@
 - Hai cặp bài giống nhau được giữ theo nguồn, gồm M1-14 với M5-7 và M2-19 với M6-III-8. Khi chọn tất cả mức độ, ứng dụng dùng 172 câu khác nhau, gồm 53 câu Phần I và 119 câu Phần III.
 - Ở đề mã 002, các câu M0-I-8, M0-III-4 và M0-III-5 được tính lại lần lượt là 55, 22 cm và 24 m². Xem lời giải trong kho. Ở M2-7, mỗi phương án trong PDF chỉ hiện sáu ô giữa của dãy tám ô. Đề đã ghi rõ phần cần đối chiếu.
 
-## Những câu chưa đưa vào đề
+### Những câu chưa đưa vào đề
 
 | Mã câu | Lý do cần xem lại |
 |---|---|
@@ -59,7 +137,7 @@
 | M6-I-12 | Sau khi di chuyển, kiến lệch 1 m ngang và 4 m dọc. Khoảng cách thẳng không khớp phương án nào. |
 | M6-III-5 | Chưa xác minh được kích thước hai cạnh hình chữ nhật chỉ từ diện tích và các đoạn ghi trên hình. |
 
-## Dùng kho và bổ sung đề mới
+### Dùng kho và bổ sung đề mới
 
 1. Giữ thư mục `tht-m1/` cạnh `assets/` của trường để dùng logo và phông chữ. Mở `tht-m1/index.html` bằng trình duyệt hỗ trợ JavaScript và nhập mã PIN đang dùng ở Bảng A.
 2. Trong **Ngân hàng câu hỏi**, chọn **Thêm câu** hoặc tìm theo mã và chọn **Sửa**. Nhập nội dung, chuyên đề, dạng, mức độ, nguồn và số câu. Chèn ảnh PNG hoặc JPEG nếu cần. Với Phần I, điền bốn phương án khác nhau và nhập chữ cái đáp án trước khi trộn.
@@ -67,7 +145,7 @@
 4. Chọn **Xuất kho** để sao lưu cả ảnh. Trên máy đích, chọn **Nhập kho** và xác nhận thay kho. Hãy xuất bản cũ trước vì thao tác này thay toàn bộ kho trên máy đích. Mã đề, năm học và lịch sử ra đề thuộc từng trình duyệt, không đi theo kho.
 5. Trong **Soạn đề**, chọn số câu, thời gian và mức độ, phân bổ số câu rồi bấm **Tạo đề thi**. Hai thẻ **Đề thi** và **Hướng dẫn chấm** có nút in, tải Word và PDF riêng.
 
-## Phạm vi kiểm thử
+### Phạm vi kiểm thử
 
 - Đã kiểm tra cấu trúc 185 câu, liên kết ảnh, phân bổ, trộn đáp án và lịch sử qua sáu đề liên tiếp. Đề mặc định có 12 câu Phần I, 8 câu Phần III và mỗi chữ A đến D đúng ba lần.
 - Đã kiểm thử Chromium khi tắt mạng, cấp tệp cục bộ trực tiếp cho các yêu cầu của trình duyệt thử nghiệm. Máy thử chặn điều hướng trực tiếp bằng giao thức file. Đã kiểm tra màn hình điện thoại và máy tính bảng bằng thay đổi kích thước cửa sổ. Chưa kiểm tra trên Safari, iPad hoặc iPhone thật.

@@ -38,9 +38,20 @@ function blockHtml(b){
 let pages=[],revision=0;
 function fit(){
  if(!pages.length||$('preview').hidden)return;
- const s=Math.min(1,$('viewer').clientWidth/$('pages').offsetWidth);
+ const ratio=$('viewer').clientWidth/$('pages').offsetWidth;
+ $('zoom').hidden=ratio>=1;
+ const zoomed=ratio<1&&$('zoom').getAttribute('aria-pressed')==='true';
+ $('viewer').classList.toggle('zoomed',zoomed);
+ const s=zoomed?1:Math.min(1,ratio);
  $('pages').style.transform='scale('+s+')';$('viewer').style.height=Math.ceil($('pages').offsetHeight*s)+'px';
 }
+$('zoom').onclick=()=>{
+ const zoomed=$('zoom').getAttribute('aria-pressed')!=='true';
+ $('zoom').setAttribute('aria-pressed',zoomed);
+ $('zoom').textContent=zoomed?'Thu nhỏ':'Phóng to';
+ $('viewer').scrollLeft=0;
+ fit();
+};
 window.addEventListener('resize',fit);
 async function renderPages(e,grading){
  const id=++revision,root=$('pages');
