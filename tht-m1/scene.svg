@@ -1,37 +1,106 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 490">
-<style>.float{animation:b 5s ease-in-out infinite}.late{animation-delay:-2s}@keyframes b{50%{transform:translateY(-9px)}}@media(prefers-reduced-motion:reduce){.float{animation:none}}</style>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 5s ease-in-out infinite }
+  .late { animation-delay: -2s }
+  .eyes { transform-origin: 0 12px; animation: blink 5.2s infinite }
+  .girl .eyes { animation-duration: 6.1s; animation-delay: -2s }
+  .boy, .girl { transform-origin: 0 57px }
+  .boy { animation: nod 6s ease-in-out infinite }
+  .girl { animation: tilt 8s ease-in-out infinite }
+  .tail { transform-origin: 66px -21px; animation: swing 4s ease-in-out -.3s infinite }
+  .pen { transform-origin: 218px 349px; animation: write 3.6s ease-in-out infinite }
+  .hour { animation: turn 720s linear infinite }
+  .minute { animation: turn 60s linear infinite }
+  .stars use { animation: twinkle 5.6s ease-in-out infinite }
+  .stars use:nth-child(2) { animation-delay: -2.8s }
+  .stars use:nth-child(3) { animation-delay: -1.4s }
+  .stars use:nth-child(4) { animation-delay: -4.2s }
+  .cube { animation: bob 5.6s ease-in-out infinite }
+  .cube.right { animation-delay: -2.8s }
+  .question { transform-origin: 84px 84px; animation: pulse 4s ease-in-out infinite }
+
+  /* Crossfade fixed dash positions over one 13-unit repeat. */
+  .trail use { animation: flow 3s linear infinite }
+  .trail use:nth-child(2) { animation-delay: -2.5s }
+  .trail use:nth-child(3) { animation-delay: -2s }
+  .trail use:nth-child(4) { animation-delay: -1.5s }
+  .trail use:nth-child(5) { animation-delay: -1s }
+  .trail use:nth-child(6) { animation-delay: -.5s }
+}
+@keyframes float { 50% { transform: translateY(-9px) } }
+@keyframes blink {
+  0%, 91%, 96%, 100% { transform: scaleY(1) }
+  93.5% { transform: scaleY(.1) }
+}
+@keyframes nod {
+  0%, 35%, 75%, 100% { transform: rotate(0) }
+  55% { transform: rotate(2deg) }
+}
+@keyframes tilt { 50% { transform: rotate(-2deg) } }
+@keyframes swing { 50% { transform: rotate(3deg) } }
+@keyframes write {
+  0%, 65%, 100% { transform: rotate(0) }
+  12%, 42% { transform: rotate(4deg) }
+  27%, 56% { transform: rotate(-3deg) }
+}
+@keyframes turn { to { transform: rotate(360deg) } }
+@keyframes twinkle { 25% { opacity: .4 } 50% { opacity: 1 } }
+@keyframes bob { 50% { transform: translateY(-5px) } }
+@keyframes pulse { 20% { transform: scale(1.055) } 40% { transform: scale(1) } }
+@keyframes flow {
+  0%, 100% { opacity: 1 }
+  16.667%, 83.333% { opacity: 0 }
+}
+</style>
 <defs>
 <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#d6f8eb"/><stop offset="1" stop-color="#90dfcd"/></linearGradient>
+<path id="neck" fill="#f7aa79" d="M-17 53h34v39h-34z"/>
+<g id="eyes" fill="#172448"><ellipse cx="-22" cy="12" rx="4" ry="7"/><ellipse cx="22" cy="12" rx="4" ry="7"/></g>
 <g id="face">
-<path fill="#f7aa79" d="M-17 53h34v39h-34z"/><ellipse rx="69" ry="66" cy="-11" fill="#192c50"/>
+<ellipse rx="69" ry="66" cy="-11" fill="#192c50"/>
 <g fill="#ffca97"><circle cx="-56" r="14" cy="12"/><circle cx="56" cy="12" r="14"/><rect x="-57" y="-56" width="114" height="121" rx="52"/></g>
 <path fill="#192c50" d="M-61 8Q-20 -4 -6 -40Q14 -12 61 -5L48 -50Q-11 -95 -56 -42Z"/>
-<g fill="#172448"><ellipse cx="-22" cy="12" rx="4" ry="7"/><ellipse cx="22" cy="12" rx="4" ry="7"/></g>
 <path d="M-10 33q10 12 20 0M-31 -4q6 -4 13 -3M18 -7q7 -1 13 3" stroke="#63352e" stroke-width="3" fill="none" stroke-linecap="round"/>
 <g fill="#fa9578"><ellipse cx="-38" cy="27" rx="10" ry="6"/><ellipse cx="38" cy="27" rx="10" ry="6"/></g></g>
 <g id="star"><path fill="#f5ad22" d="M0 -15Q2 -2 13 0Q2 2 0 15Q-2 2 -13 0Q-2 -2 0 -15"/></g>
 <g id="cube"><path fill="#578beb" d="M0 0l40 20v45L0 44Z"/><path fill="#194b9c" d="M40 20L80 0v44L40 65Z"/><path fill="#9abffa" d="M0 0l40 -20 40 20 -40 20Z"/></g>
+<path id="dashes" d="M72 246Q-3 75 181 117T399 98Q507 94 507 239" stroke="#56b6a2" fill="none" stroke-dasharray="5 8" stroke-width="3"/>
 </defs>
 <path fill="url(#bg)" d="M34 292C27 135 151 149 203 78C293 -41 513 78 492 214C481 285 564 310 496 397C420 479 54 484 34 292"/>
-<path d="M72 246Q-3 75 181 117T399 98Q507 94 507 239" stroke="#56b6a2" fill="none" stroke-dasharray="5 8" stroke-width="3"/>
-<use href="#star" x="53" y="181"/><use href="#star" x="360" y="67"/><use href="#star" x="217" y="125"/><use href="#star" x="480" y="293"/>
+<g class="trail">
+  <use href="#dashes"/>
+  <use href="#dashes" stroke-dashoffset="-2.167" opacity="0"/>
+  <use href="#dashes" stroke-dashoffset="-4.333" opacity="0"/>
+  <use href="#dashes" stroke-dashoffset="-6.5" opacity="0"/>
+  <use href="#dashes" stroke-dashoffset="-8.667" opacity="0"/>
+  <use href="#dashes" stroke-dashoffset="-10.833" opacity="0"/>
+</g>
+<g class="stars"><use href="#star" x="53" y="181"/><use href="#star" x="360" y="67"/><use href="#star" x="217" y="125"/><use href="#star" x="480" y="293"/></g>
 <g class="float"><g transform="translate(127 99) rotate(-10)">
 <circle r="62" fill="#0e8977"/><circle r="53" fill="white"/><circle r="44" fill="none" stroke="#96b9c3" stroke-width="6" stroke-dasharray="3 20"/>
-<path d="M-21 -19L0 0L26 -23" fill="none" stroke="#16244a" stroke-width="7" stroke-linecap="round"/><circle r="6" fill="#f19c22"/></g></g>
+<g fill="none" stroke="#16244a" stroke-width="7" stroke-linecap="round">
+  <path class="hour" d="M-21 -19L0 0"/>
+  <path class="minute" d="M0 0L26 -23"/>
+</g><circle r="6" fill="#f19c22"/></g></g>
 <g class="float late"><g transform="translate(403 61) rotate(9)">
-<rect width="114" height="114" rx="16" fill="white"/><path d="M57 9v96M9 57h96" stroke="#adddd5" stroke-width="3"/><rect x="61" y="61" width="46" height="46" fill="#ffcb55" rx="10"/>
-<g font-family="sans-serif" font-size="31" font-weight="bold" fill="#183461" text-anchor="middle"><text x="32" y="44">2</text><text x="82" y="44">4</text><text x="32" y="94">6</text><text x="84" y="95">?</text></g></g></g>
+<rect width="114" height="114" rx="16" fill="white"/><path d="M57 9v96M9 57h96" stroke="#adddd5" stroke-width="3"/>
+<g font-family="sans-serif" font-size="31" font-weight="bold" fill="#183461" text-anchor="middle"><text x="32" y="44">2</text><text x="82" y="44">4</text><text x="32" y="94">6</text>
+<g class="question"><rect x="61" y="61" width="46" height="46" fill="#ffcb55" rx="10"/><text x="84" y="95">?</text></g></g></g></g>
 <ellipse cx="278" cy="430" rx="241" ry="18" fill="#319c8c" opacity=".17"/>
 <path d="M73 382Q79 277 172 278Q253 279 264 382" fill="#ffc354"/><path d="M283 382Q281 281 369 282Q449 280 469 382" fill="#4078d1"/>
-<g transform="translate(171 220) rotate(11)"><use href="#face"/><path d="M-54 -37Q-91 -80 -38 -67Q-36 -95 1 -69" fill="#192c50"/>
-<g stroke="#253d68" stroke-width="4" fill="none"><circle cx="-24" cy="13" r="20"/><circle cx="24" cy="13" r="20"/><path d="M-4 11h8"/></g></g>
-<g transform="translate(363 221) rotate(-10)"><circle cx="66" cy="-21" r="27" fill="#ffbd39"/><path fill="#192c50" d="M65 -43C154 -66 100 37 140 51Q68 86 65 -43"/><use href="#face"/><path stroke="#ffbf45" stroke-width="9" d="M28 -45l17 13" stroke-linecap="round"/></g>
+<g transform="translate(171 220) rotate(11)">
+<use href="#neck"/><g class="boy"><use href="#face"/><use class="eyes" href="#eyes"/><path d="M-54 -37Q-91 -80 -38 -67Q-36 -95 1 -69" fill="#192c50"/>
+<g stroke="#253d68" stroke-width="4" fill="none"><circle cx="-24" cy="13" r="20"/><circle cx="24" cy="13" r="20"/><path d="M-4 11h8"/></g></g></g>
+<g transform="translate(363 221) rotate(-10)">
+<use href="#neck"/><g class="girl"><circle cx="66" cy="-21" r="27" fill="#ffbd39"/><path class="tail" fill="#192c50" d="M65 -43C154 -66 100 37 140 51Q68 86 65 -43"/><use href="#face"/><use class="eyes" href="#eyes"/><path stroke="#ffbf45" stroke-width="9" d="M28 -45l17 13" stroke-linecap="round"/></g></g>
 <path fill="#fff" d="M135 288l34 15 -17 19 -29 -23 12 -11M169 303l29 -18 13 12 -27 26ZM327 292l39 16 -18 19 -32 -24ZM366 308l35 -16 11 14 -31 21Z"/>
 <rect x="26" y="372" width="508" height="47" rx="20" fill="#ce8041"/><rect x="26" y="361" width="508" height="37" rx="18" fill="#ffd180"/>
 <path fill="#2257a1" d="M193 348h165l47 53q-64 -6 -123 10 -51 -17 -125 -10Z"/>
 <path fill="white" d="M193 343q57 -7 86 12 41 -23 83 -12l34 50q-62 -6 -114 9 -51 -16 -117 -9Z"/>
 <path stroke="#b5c9e0" stroke-width="3" d="M279 355l3 47m19 -39 52 -6m-52 19 60 -6m-154 -9 54 6m-60 7 61 5"/>
 <path d="M126 342Q138 375 215 357M423 340Q408 365 347 354" fill="none" stroke="#ffc292" stroke-linecap="round" stroke-width="31"/>
-<path d="M199 302l38 70" stroke="#ef8a1a" stroke-width="10" stroke-linecap="round"/><circle cx="218" cy="349" r="14" fill="#ffca97"/>
-<use href="#cube" x="48" y="328"/><use href="#cube" transform="translate(444 349) scale(.68)"/>
+<path class="pen" d="M199 302l38 70" stroke="#ef8a1a" stroke-width="10" stroke-linecap="round"/><circle cx="218" cy="349" r="14" fill="#ffca97"/>
+<use class="cube" href="#cube" x="48" y="328"/>
+<g class="cube right"><use href="#cube" transform="translate(444 349) scale(.68)"/></g>
 </svg>
