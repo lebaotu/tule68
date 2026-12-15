@@ -2,13 +2,13 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soạn Đề Tin Học Trẻ Bảng M1</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><div class="brand"><img src="../assets/logo-truong.png" alt="Biểu trưng trường"><strong>TRƯỜNG TIỂU HỌC<br><span>HUỲNH NGỌC HUỆ</span></strong></div>
-<div class="row"><select id="theme" aria-label="Giao diện"><option>Tự động</option><option>Sáng</option><option>Tối</option></select><button id="lock" hidden>Khóa lại</button></div></header>
+<div class="row"><div id="theme" role="group" aria-label="Giao diện"><button>Tự động</button><button>Sáng</button><button>Tối</button></div><button id="lock" hidden>Khóa lại</button></div></header>
 <main>
 <section id="welcome">
 <div class="intro">
 <div class="kicker">HỘI THI TIN HỌC TRẺ</div>
 <h1>Soạn Đề <br>Tin Học Trẻ<br><em>Bảng M1</em></h1>
-<div class="by">Tác giả: <b>Lê Bảo Tú</b><br>Chức vụ: <b>Giáo viên Tin học</b></div>
+<div class="by">Tác giả: <b>Lê Bảo Tú</b><br>Chức vụ: <b>Giáo viên Tin học</b><span class="address">158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng</span></div>
 <form id="access"><label for="pin">Mã PIN</label><div class="row"><input id="pin" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form>
 </div>
 <img class="scene" src="scene.svg" alt="Hai học sinh cùng giải ô số, quan sát đồng hồ và khối lập phương">
@@ -27,7 +27,7 @@
 <div id="topics"></div>
 <div class="bar"><b id="sum"></b><button class="primary" id="create">Tạo đề thi →</button></div><small id="error" role="alert"></small></div>
 </section>
-<section id="preview" hidden><div class="bar"><h2 id="title"></h2><div class="row" id="tools"><button id="print">In</button><button id="word">Tải Word</button><button class="primary" id="pdf">Tải PDF</button></div></div>
+<section id="preview" hidden><div class="bar"><h2 id="title"></h2><div class="row" id="tools"><button id="zoom" aria-controls="viewer" aria-pressed="false">Phóng to</button><button id="print">In</button><button id="word">Tải Word</button><button class="primary" id="pdf">Tải PDF</button></div></div>
 <div id="viewer"><div id="pages"></div></div></section>
 <section id="bank" hidden><div class="card"><div class="bar"><h2>Ngân hàng câu hỏi</h2><div class="row"><button id="export">Xuất kho</button><button id="import">Nhập kho</button><input type="file" accept=".json" hidden id="file"><button class="primary" id="new">+ Thêm câu</button></div></div>
 <div class="fields" id="filters"><label>Tìm kiếm<input type="search" placeholder="Nội dung, mã, nguồn…" id="search"></label>
