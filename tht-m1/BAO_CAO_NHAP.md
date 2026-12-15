@@ -2,36 +2,44 @@
 
 ## Đợt THT26 và THTMR25
 
-Đọc được **251/300 câu** từ 15 PDF. Năm tệp bị cắt, thiếu 49 câu đủ dữ kiện để nhập. Sau khi bỏ **105 lượt trùng** (100 trùng kho cũ, 5 trùng trong đợt này), đã thêm **146 câu**, gồm **13 câu Phần I** và **133 câu Phần III**. Trong đó, 141 câu có đáp án đề xuất và lời giải ở trạng thái **Cần kiểm tra đáp án**. Năm câu chưa có đủ hình để giải được đánh dấu **Cần bổ sung hình**. Không có câu mới nào ở trạng thái **Sẵn sàng**.
+Kho hiện có **330 câu**, gồm **306 câu Sẵn sàng**, **18 câu Cần kiểm tra đáp án** và **6 câu Cần bổ sung hình**.
 
-Kho hiện có **331 câu**. Giữ nguyên 174 câu sẵn sàng từ đợt đầu. Có 152 câu cần kiểm tra đáp án (kể cả M3-7 vừa được bổ sung hình) và 5 câu cần bổ sung hình.
+| Nhóm câu | Sẵn sàng | Cần kiểm tra đáp án | Cần bổ sung hình | Tổng |
+|---|---:|---:|---:|---:|
+| Mã cũ, gồm M3-7 và M5-1 đã duyệt | 176 | 9 | 0 | 185 |
+| Mã V2 còn lại sau khi gộp | 130 | 9 | 6 | 145 |
+| **Toàn kho** | **306** | **18** | **6** | **330** |
+
+Đọc được **251/300 câu** từ 15 PDF. Lần nhập đầu thêm 146 câu sau khi bỏ 105 lượt trùng. Khi rà soát, đã gộp V2-11-02 vào M5-1 và giữ cả hai nguồn. Tính đến nay có **106 lượt trùng** (101 trùng kho cũ, 5 trùng trong đợt này) và **145 câu mới** (13 câu Phần I và 132 câu Phần III).
+
+Trong 306 câu sẵn sàng có 67 câu Phần I và 239 câu Phần III. Khi chọn tất cả mức độ, ứng dụng loại hai cặp trùng từ đợt đầu, còn 304 câu khác nhau để tạo đề.
 
 ### Kết quả theo đề
 
-Hai cột đầu về từng phần tính cả câu trùng. Các cột “Mới” và “Thiếu hình” chỉ tính những câu được thêm vào kho. Mã V2-xx-yy dùng số thứ tự đề trong bảng và số câu hiển thị trên ảnh.
+Các cột I và III tính cả câu trùng. Các cột từ “Mới I” đến “Thiếu hình” chỉ tính các mã V2 còn lại sau khi gộp. Mã V2-xx-yy dùng số thứ tự đề và số câu trên ảnh.
 
-| STT | Đề | Đọc được | I | III | Trùng | Mới I | Mới III | Thiếu hình |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 01 | THT26 - HCM - Bán kết | 10/20 | 0 | 10 | 0 | 0 | 10 | 1 |
-| 02 | THT26 - HCM - Chung kết | 9/20 | 0 | 9 | 0 | 0 | 9 | 1 |
-| 03 | THT26 - HCM - Sơ loại | 20/20 | 0 | 20 | 0 | 0 | 20 | 0 |
-| 04 | THT26 - HCM - Tự do | 10/20 | 0 | 10 | 0 | 0 | 10 | 2 |
-| 05 | THT26 - HN - Chung kết | 20/20 | 0 | 20 | 0 | 0 | 20 | 0 |
-| 06 | THT26 - HN - Sơ khảo | 20/20 | 2 | 18 | 0 | 2 | 18 | 0 |
-| 07 | THT26 - KVMN | 12/20 | 0 | 12 | 0 | 0 | 12 | 0 |
-| 08 | THT26 - VLQG - Đợt 1 | 20/20 | 0 | 20 | 20 | 0 | 0 | 0 |
-| 09 | THT26 - VLQG - Đợt 2 | 10/20 | 0 | 10 | 0 | 0 | 10 | 1 |
-| 10 | THT26 - VLQG - Đợt 3 | 20/20 | 1 | 19 | 1 | 0 | 19 | 0 |
-| 11 | THTMR25 - Chung kết | 20/20 | 4 | 16 | 19 | 0 | 1 | 0 |
-| 12 | THTMR25 - KVMB | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 |
-| 13 | THTMR25 - KVMN | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 |
-| 14 | THTMR25 - KVMT | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 |
-| 15 | THTMR25 - Vòng loại | 20/20 | 16 | 4 | 5 | 11 | 4 | 0 |
-| | **Tổng** | **251/300** | **65** | **186** | **105** | **13** | **133** | **5** |
+| STT | Đề | Đọc được | I | III | Trùng | Mới I | Mới III | Sẵn sàng | Cần kiểm tra | Thiếu hình |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 01 | THT26 - HCM - Bán kết | 10/20 | 0 | 10 | 0 | 0 | 10 | 8 | 0 | 2 |
+| 02 | THT26 - HCM - Chung kết | 9/20 | 0 | 9 | 0 | 0 | 9 | 8 | 0 | 1 |
+| 03 | THT26 - HCM - Sơ loại | 20/20 | 0 | 20 | 0 | 0 | 20 | 20 | 0 | 0 |
+| 04 | THT26 - HCM - Tự do | 10/20 | 0 | 10 | 0 | 0 | 10 | 7 | 1 | 2 |
+| 05 | THT26 - HN - Chung kết | 20/20 | 0 | 20 | 0 | 0 | 20 | 18 | 2 | 0 |
+| 06 | THT26 - HN - Sơ khảo | 20/20 | 2 | 18 | 0 | 2 | 18 | 18 | 2 | 0 |
+| 07 | THT26 - KVMN | 12/20 | 0 | 12 | 0 | 0 | 12 | 9 | 3 | 0 |
+| 08 | THT26 - VLQG - Đợt 1 | 20/20 | 0 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
+| 09 | THT26 - VLQG - Đợt 2 | 10/20 | 0 | 10 | 0 | 0 | 10 | 9 | 0 | 1 |
+| 10 | THT26 - VLQG - Đợt 3 | 20/20 | 1 | 19 | 1 | 0 | 19 | 18 | 1 | 0 |
+| 11 | THTMR25 - Chung kết | 20/20 | 4 | 16 | 20 | 0 | 0 | 0 | 0 | 0 |
+| 12 | THTMR25 - KVMB | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 | 0 | 0 |
+| 13 | THTMR25 - KVMN | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 | 0 | 0 |
+| 14 | THTMR25 - KVMT | 20/20 | 14 | 6 | 20 | 0 | 0 | 0 | 0 | 0 |
+| 15 | THTMR25 - Vòng loại | 20/20 | 16 | 4 | 5 | 11 | 4 | 15 | 0 | 0 |
+| | **Tổng** | **251/300** | **65** | **186** | **106** | **13** | **132** | **130** | **9** | **6** |
 
 ### Các phần bị cắt
 
-Mỗi PDF có một trang ảnh. Đã kết xuất ở 150 dpi theo các dải chồng nhau 100 pt và đối chiếu với ảnh JPEG gốc rộng 621 điểm ảnh. Năm trang kết thúc ở độ cao 20.329 pt, không có trang kế tiếp. Không dùng liên kết ngoài để lấy hình hay nội dung còn thiếu.
+Mỗi PDF có một trang ảnh. Đã kết xuất ở 150 dpi theo các dải chồng nhau 100 pt và đối chiếu với ảnh JPEG gốc rộng 621 điểm ảnh. Năm tệp THT26 bị cắt ở độ cao **20.329 pt**, không có trang kế tiếp. **Cần chụp lại HCM Bán kết, HCM Chung kết, HCM Tự do, KVMN và VLQG Đợt 2 để bổ sung 49 câu còn thiếu.** Không dùng liên kết ngoài để lấy hình hay nội dung còn thiếu.
 
 | Đề | Phần chưa nhập | Ghi chú |
 |---|---|---|
@@ -45,7 +53,7 @@ Mỗi PDF có một trang ảnh. Đã kết xuất ở 150 dpi theo các dải c
 
 - VLQG – Đợt 1 trùng nhóm M3. Câu 1–20 tương ứng các số 15, 12, 16, 5, 10, 13, 18, 4, 14, 1, 8, 6, 17, 19, 20, 11, 7, 9, 3, 2. Dùng hình thật của câu 17 để bổ sung bảng pha màu, ba ô và lời giải cho M3-7, giữ cả hai nguồn và không tạo mã mới.
 - VLQG – Đợt 3 câu 4 trùng M5-20.
-- THTMR25 – Chung kết trùng nhóm M5 ở 19 câu. Riêng câu 2 có hai số hạng cuối 999999999 và 987654321 khác với 999 và 987 ở M5-1 nên lưu riêng để đối chiếu.
+- THTMR25 – Chung kết trùng cả 20 câu nhóm M5. Dùng bản đủ của V2-11-02 (câu 2) để sửa hai số hạng cuối của M5-1 thành 999999999 và 987654321. Hai tổng đều bằng 1 097 393 685. Chỉ giữ M5-1 ở trạng thái Sẵn sàng.
 - THTMR25 – KVMB và KVMT đều trùng 20 câu nhóm M1. THTMR25 – KVMN trùng 20 câu nhóm M2. Đã so theo nội dung, hình và dữ kiện kể cả khi đổi thứ tự.
 - THTMR25 – Vòng loại câu 2, 11, 13, 14, 17 lần lượt trùng HCM – Sơ loại câu 10, 12, 19, 16, 13. Giữ dạng trả lời ngắn của lần nhập trước trong đợt này.
 
@@ -53,6 +61,7 @@ Mỗi PDF có một trang ảnh. Đã kết xuất ở 150 dpi theo các dải c
 
 | Mã | Dữ kiện thiếu |
 |---|---|
+| V2-01-04 | Hình TikZ cho biết các ô đã đánh dấu trên bảng 8 × 8. Đã xóa đáp án 64 vì thiếu căn cứ. |
 | V2-01-05 | Thứ tự năm chú vịt ban đầu và thứ tự màu của ba ống. |
 | V2-02-04 | Cách xếp sáu viên gạch vuông, các cạnh tiếp giáp. |
 | V2-04-04 | Kích thước lưới và vị trí các ô cấm. |
@@ -61,16 +70,29 @@ Mỗi PDF có một trang ảnh. Đã kết xuất ở 150 dpi theo các dải c
 
 Các câu song ngữ dùng phần tiếng Việt. Đã chuẩn hóa ký hiệu, ngắt dòng, dấu câu và một số cách diễn đạt, giữ thứ tự các ô. Khi khung TikZ không có hình nhưng chữ đủ dữ kiện, dùng phần chữ. Ảnh mới là các phần cắt từ bản gốc, không vẽ lại. Mức độ tạm xếp là Khá để rà soát cùng đáp án.
 
-- V2-03-18 ghi 16 điểm nhưng hình chỉ có 9 điểm. Đáp án đề xuất theo hình có sẵn, kèm kết quả nếu là lưới 4 × 4.
-- V2-05-12 cần thống nhất việc có dừng ngay lần đầu về đỉnh hay không. V2-06-09 cần xác nhận có được qua lại một địa điểm. V2-07-01 phụ thuộc việc cả hai kiểu lời nói có bắt buộc xuất hiện hay không.
-- V2-10-11 có dấu phẩy ở mép phải sau lệnh cuối nhìn thấy. Đáp án tạm tính theo đoạn còn đọc được. Cần đối chiếu bản đủ chiều ngang.
+Đã sửa cách diễn đạt ở V2-02-06 và V2-02-08. V2-03-18 dùng đúng 9 điểm trên lưới 3 × 3 và có 6 hình vuông. Lời giải ghi rõ lỗi 16 điểm trong bản gốc.
+
+Chín câu V2 còn **Cần kiểm tra đáp án** có ghi chú trong lời giải. Chín mã cũ còn chờ kiểm tra là M0-I-2, M0-III-7, M1-20, M3-10, M3-14, M4-tr3-3a, M4-tr3-3b, M6-I-12 và M6-III-5.
+
+| Mã | Lý do cần kiểm tra |
+|---|---|
+| V2-04-09 | Mô phỏng cho thấy (4, 3), (1, 5) và (3, 4) đều đạt 4 điểm. Cần xem lại bảng hoặc luật. |
+| V2-05-01 | Cần thêm 14 viên nếu từng màu chia đều giữa ba bạn, 5 nếu tổng số bi của từng màu bằng nhau, 20 nếu mọi ô đều bằng nhau. |
+| V2-05-12 | Có 120 hành trình nếu được qua đỉnh giữa chừng, 40 nếu dừng ngay lần đầu trở về đỉnh. |
+| V2-06-09 | Đường ngắn nhất dài 19 km nếu được quay lại một địa điểm, 20 km nếu không. |
+| V2-06-20 | Chưa kiểm chứng các cách xếp khối. |
+| V2-07-01 | Ít nhất 1 và nhiều nhất 19 hiệp sĩ nếu phải có cả hai kiểu lời nói. Nếu không bắt buộc thì ít nhất là 0. |
+| V2-07-02 | Có 42 cách nếu phân biệt vé của Minh và Khoa, 21 nếu không. |
+| V2-07-09 | Chưa kiểm chứng cách khôi phục số chấm trên các quân đô-mi-nô. |
+| V2-10-11 | Dãy lệnh có thể bị cắt ở mép phải. Cần đối chiếu bản đủ chiều ngang. |
 
 ### Kiểm thử đợt này
 
 - Đã kiểm tra cấu trúc câu hỏi, mã duy nhất, dạng bài trong 15 chuyên đề, ô trả lời và dữ liệu ảnh. Có 71 JPEG mới gồm 58 hình chính cho câu mới, 12 hình phương án và 1 hình cho M3-7. Dung lượng `data/images.js` tăng từ 8,07 lên 9,59 MiB.
-- Chromium trên máy thử từ chối điều hướng trực tiếp tới `file://` với mã `ERR_BLOCKED_BY_ADMINISTRATOR`. Chưa xác nhận được thao tác mở tệp trực tiếp. Đã thử ngoại tuyến bằng cách cấp tài nguyên từ tệp cục bộ qua trình duyệt thử nghiệm, không có yêu cầu mạng ngoài. Thử trực tiếp chức năng soạn và xuất, không dùng PIN thật.
+- Script đã kiểm tra 129 mã trong danh sách duyệt trực tiếp trước khi gộp, đối chiếu đáp án và lời giải với bản trước. Cả 306 câu sẵn sàng đều có đáp án và lời giải. Mỗi câu Phần I có đủ bốn phương án khác nhau.
+- Mở trực tiếp `tht-m1/index.html` qua `file://` bằng Qt WebEngine, không có yêu cầu mạng ngoài. Thử 20 đề mặc định, mỗi đề gồm 12 câu Phần I và 8 câu Phần III, tất cả đều Sẵn sàng. Đã tải Word và PDF ngay trên trang mở từ tệp, kiểm tra cấu trúc DOCX và xác nhận PDF có đủ 6 trang khớp bản xem trước, mỗi trang có ảnh.
+- Chromium của máy thử chặn `file://` theo chính sách quản trị. Kiểm thử bổ sung trên Chromium ngoại tuyến bằng tài nguyên cấp từ đĩa cũng tạo được 20 đề đúng 12 + 8, tải được Word và PDF. Các bài thử gọi chức năng soạn và xuất trực tiếp với dữ liệu thử, không dùng PIN thật.
 - Với chiều rộng 390 px, địa chỉ nằm trên một dòng và trang không tràn ngang. Đã kiểm tra chế độ theo hệ thống, lưu giao diện sau khi tải lại, phóng to và thu nhỏ trong vùng xem, căn giữa trang ở 1366 px.
-- Đã thử tạo liên tiếp 20 đề mặc định, mỗi đề đúng 12 câu Phần I và 8 câu Phần III từ các câu sẵn sàng cũ. Đã tải Word, kiểm tra cấu trúc DOCX, mở PDF và đối chiếu số trang cùng ảnh ở từng trang.
 
 Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùng nút In rồi chọn Lưu thành PDF
 
@@ -122,7 +144,7 @@ Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùn
 - Hai cặp bài giống nhau được giữ theo nguồn, gồm M1-14 với M5-7 và M2-19 với M6-III-8. Khi chọn tất cả mức độ, ứng dụng dùng 172 câu khác nhau, gồm 53 câu Phần I và 119 câu Phần III.
 - Ở đề mã 002, các câu M0-I-8, M0-III-4 và M0-III-5 được tính lại lần lượt là 55, 22 cm và 24 m². Xem lời giải trong kho. Ở M2-7, mỗi phương án trong PDF chỉ hiện sáu ô giữa của dãy tám ô. Đề đã ghi rõ phần cần đối chiếu.
 
-### Những câu chưa đưa vào đề
+### Những câu chưa đưa vào đề ở đợt đầu (M3-7 và M5-1 đã được duyệt trong đợt này)
 
 | Mã câu | Lý do cần xem lại |
 |---|---|
