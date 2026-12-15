@@ -29,7 +29,7 @@
 <header class="topbar"><div class="brand"><img src="../assets/logo-truong.png" alt="Logo trường"><div class="hnh"><span class="hnh1">TRƯỜNG TIỂU HỌC</span><span class="hnh2">HUỲNH NGỌC HUỆ</span></div></div>
 <span class="topbar-sep"></span><div class="topbar-title"><strong>Soạn đề Tin học trẻ Bảng M1</strong><span>Toán – Logic · 15 chuyên đề</span></div><div class="sp"></div>
 <div class="theme-seg" data-theme-seg role="group" aria-label="Chế độ màu"><button type="button" aria-pressed="true">Tự động</button><button type="button" aria-pressed="false">Sáng</button><button type="button" aria-pressed="false">Tối</button></div><button id="lock" class="btn-lock" hidden title="Khóa lại ứng dụng" aria-label="Khóa lại"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Khóa lại</span></button></header>
-<nav class="nav-wrap" aria-label="Chức năng"><div class="nav-tabs"><button class="on">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button></div></nav>
+<nav class="nav-wrap" aria-label="Chức năng"><div class="nav-tabs"><button class="on">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button><button>Xem trước mẫu sinh</button></div></nav>
 <main class="main-wrap">
 <section id="compose">
 <div class="card"><h2>Thông tin đề thi</h2><div class="fields">
@@ -38,6 +38,8 @@
 <label>Mức độ<select id="difficulty"></select></label>
 <label>Phần I · Trắc nghiệm<input type="number" id="one" min="0" value="12"></label>
 <label>Phần III · Trả lời ngắn<input type="number" id="three" min="0" value="8"></label></div>
+<p><label>Nguồn câu hỏi<select id="mode"><option value="bank">Chỉ kho</option><option value="mixed">Kho + Sinh tự động</option><option value="generate">Chỉ sinh tự động</option></select></label></p>
+<p><label>Chuyên đề<select id="focusTopic"></select></label></p>
 <p id="available"></p></div>
 <div class="card"><div class="bar"><h2>Phân bổ chuyên đề</h2><button id="even">Tự phân bổ đều</button></div>
 <div id="topics"></div>
@@ -49,6 +51,17 @@
 <div class="fields" id="filters"><label>Tìm kiếm<input type="search" placeholder="Nội dung, mã, nguồn…" id="search"></label>
 <label>Chuyên đề<select id="topic"></select></label><label>Dạng bài<select id="type"></select></label><label>Mức độ<select id="level"></select></label><label>Trạng thái<select id="status"></select></label></div></div>
 <div id="count"></div><div id="results"></div><button id="more">Xem thêm</button></section>
+<section id="samples" hidden>
+<div class="card"><div class="bar"><h2>Xem trước mẫu sinh</h2><button id="reroll">Sinh câu khác</button></div>
+<div class="fields">
+<label>Chuyên đề<select id="sampleTopic"></select></label>
+<label>Mẫu sinh<select id="template"></select></label>
+<label>Mức độ<select id="sampleLevel"></select></label>
+<label>Phần<select id="samplePart"><option>I</option><option>III</option></select></label>
+</div></div>
+<article class="card"><p id="sampleText" class="q"></p><div id="sampleContent"></div>
+<p id="sampleSolution"></p><div class="bar"><span id="sampleStatus" role="status"></span><button class="primary" id="keep">Lưu vào kho</button></div></article>
+</section>
 </main>
 <footer class="app-foot">Tác giả: <b>Lê Bảo Tú</b> · Chức vụ: <b>Giáo viên Tin học</b><span class="address">158 Hà Huy Tập, Phường Thanh Khê, Thành phố Đà Nẵng</span></footer>
 </div>
@@ -63,5 +76,5 @@
 <div class="bar"><small id="warning"></small><button class="primary">Lưu câu hỏi</button></div></form></dialog>
 <dialog id="pinDialog" aria-labelledby="pinTitle"><div class="pin-head"><span class="pin-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h2 id="pinTitle">Nhập mã PIN</h2><p class="pin-sub">Mã PIN giúp bảo vệ kho câu hỏi và đề thi.</p></div><button type="button" id="pinClose" aria-label="Đóng">Đóng</button></div>
 <form id="access"><div class="row"><input id="pin" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form></dialog>
-<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="app.js"></script><script src="export.js"></script>
+<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/generators.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="app.js"></script><script src="export.js"></script>
 </body></html>
