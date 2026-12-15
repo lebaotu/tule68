@@ -58,23 +58,55 @@
       };
       list.append(item);
     }
-    const icons = {
-      'Tự động': '<circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/>',
-      'Sáng': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
-      'Tối': '<path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>'
-    };
-    for (const group of document.querySelectorAll('[data-theme-seg]')) {
-      for (const mode of group.querySelectorAll('button')) {
-        // M1 dùng textContent để đọc và lưu chế độ. SVG không chứa văn bản.
-        const label = mode.textContent.trim();
-        mode.title = label;
-        mode.setAttribute('aria-label', label);
-        const text = document.createElement('span');
-        text.hidden = true;
-        text.textContent = label;
-        mode.replaceChildren(text);
-        mode.insertAdjacentHTML('beforeend', `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icons[label]}</svg>`);
+    const modes = [
+      { id:'auto', label:'Tự động', icon:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/>' },
+      { id:'light', label:'Sáng', icon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' },
+      { id:'dark', label:'Tối', icon:'<path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>' }
+    ];
+    const controls = document.querySelectorAll('.theme-cycle');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function showMode(control, mode, next) {
+      if (control.dataset.mode === mode.id) return;
+      const label = `Giao diện: ${mode.label}. Bấm để chuyển sang ${next.label}`;
+      control.title = label;
+      control.setAttribute('aria-label', label);
+      control.dataset.mode = mode.id;
+      // M1 lưu nhãn tiếng Việt, Bảng A lưu mã auto/light/dark.
+      control.dataset.nextLabel = next.label;
+      control.dataset.nextTheme = next.id;
+
+      const previous = control.querySelector('svg');
+      control.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g>${mode.icon}</g></svg>`;
+      if (!previous || reduceMotion.matches || !control.animate || !control.offsetWidth) return;
+
+      // Chỉ giữ một biểu tượng cũ, kể cả khi bấm liên tục.
+      const current = control.firstElementChild;
+      control.append(previous);
+      const timing = {duration:350, easing:'cubic-bezier(.22,.7,.3,1)'};
+      // Giữ cảm giác lún khi nhấn Enter hoặc chạm rất nhanh. Bóng nằm trên lớp tĩnh.
+      const press = document.createElement('span');
+      press.className = 'theme-press';
+      control.prepend(press);
+      press.animate({opacity:[1, 0]}, timing).onfinish = () => press.remove();
+
+      const exit = previous.animate([
+        {transform:'translateX(0)', opacity:1},
+        {transform:'translateX(-24px)', opacity:0}
+      ], {...timing, fill:'forwards'});
+      exit.onfinish = () => previous.remove();
+      current.animate([
+        {transform:'translateX(24px)', opacity:0},
+        {transform:'translateX(0)', opacity:1}
+      ], timing);
+      const turns = mode.id === 'light' ? [-90, 0] : mode.id === 'dark' ? [-20, 14, -6, 0] : [-180, 0];
+      current.querySelector('g').animate(turns.map(angle => ({transform:`rotate(${angle}deg)`})), timing);
+      if (mode.id === 'light') {
+        current.querySelector('path').animate({transform:['scale(1)', 'scale(1.14)', 'scale(1)']}, timing);
       }
+    }
+
+    for (const control of controls) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'palette-button';
@@ -87,15 +119,18 @@
         dialog.showModal();
         list.querySelector('[aria-pressed=true]').focus();
       };
-      group.before(button);
+      control.before(button);
     }
     function sync() {
+      const pref = root.dataset.themePref;
+      const index = Math.max(0, modes.findIndex(mode => mode.id === pref || mode.label === pref));
+      for (const control of controls) showMode(control, modes[index], modes[(index + 1) % modes.length]);
       meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
       for (const item of list.children) {
         item.setAttribute('aria-pressed', item.dataset.choice === root.dataset.palette);
       }
     }
-    new MutationObserver(sync).observe(root, {attributeFilter:['data-theme', 'data-palette']});
+    new MutationObserver(sync).observe(root, {attributeFilter:['data-theme', 'data-theme-pref', 'data-palette']});
     sync();
   });
 })();

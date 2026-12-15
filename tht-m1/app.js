@@ -10,14 +10,14 @@ const kinds=k=>k?M1_TOPICS[k].slice(1):Object.values(M1_TOPICS).flatMap(a=>a.sli
 let bank=M1_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
 function pref(k,v){try{if(v===undefined)return localStorage.getItem('m1.'+k);localStorage.setItem('m1.'+k,v)}catch{}}
 const media=matchMedia('(prefers-color-scheme: dark)');
-const themeButtons=[...document.querySelectorAll('[data-theme-seg] button')];
+const themeButtons=[...document.querySelectorAll('.theme-cycle')];
 let theme=['Tự động','Sáng','Tối'].includes(pref('theme'))?pref('theme'):'Tự động';
 function paint(){
  document.documentElement.setAttribute('data-theme',theme==='Tối'||theme==='Tự động'&&media.matches?'dark':'light');
- for(const button of themeButtons)button.setAttribute('aria-pressed',button.textContent===theme);
+ document.documentElement.dataset.themePref=theme;
 }
 for(const button of themeButtons)button.onclick=()=>{
- theme=button.textContent;pref('theme',theme);paint();
+ theme=button.dataset.nextLabel;pref('theme',theme);paint();
 };
 media.addListener(paint);paint();
 // Số liệu và câu tôn sư trọng đạo trên màn chào.

@@ -933,7 +933,7 @@ html[data-theme="dark"] .w-title .gt {
 
 .paper-stage {
   background: var(--soft);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--r3);
   padding: 24px 16px;
   overflow-x: auto;

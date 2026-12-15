@@ -551,16 +551,18 @@ html[data-theme] button {
   box-shadow:var(--neu-out-sm); transform:none; filter:none; transition:none;
 }
 html[data-theme] button:hover { color:var(--ink); }
-.theme-seg, .seg-row { background:var(--bg); box-shadow:none; border:0; border-radius:999px; }
-.theme-seg { display:inline-flex; gap:8px; padding:0; }
-html[data-theme] .theme-seg button {
-  display:inline-flex; align-items:center; justify-content:center; flex:none; padding:0; border-radius:50%;
-  width:38px; height:38px; gap:0;
+.seg-row { background:var(--bg); box-shadow:none; border:0; border-radius:999px; }
+html[data-theme] .theme-cycle {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:38px; height:38px; padding:0; border-radius:50%; vertical-align:middle;
+  position:relative; overflow:hidden; color:var(--label); cursor:pointer;
 }
-.theme-seg svg.ic { width:20px; height:20px; }
-html[data-theme] .theme-seg button[aria-pressed=false] {
-  background:var(--bg); color:var(--label); box-shadow:var(--neu-out-sm);
+.theme-press {
+  position:absolute; inset:0; border-radius:inherit; box-shadow:var(--neu-in-sm);
+  pointer-events:none; opacity:0;
 }
+.theme-cycle svg.ic { position:absolute; width:20px; height:20px; pointer-events:none; }
+.theme-cycle :is(g,path) { transform-origin:center; transform-box:view-box; }
 html[data-theme] :is(.nav-tabs,.seg-row) button,
 html[data-theme] :is(.level-opt,.cat-pill) {
   color:var(--label); background:transparent; box-shadow:none;
