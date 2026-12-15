@@ -1,4 +1,4 @@
-/* Màn chào: máy chiếu hiển thị mã Python + câu tôn sư trọng đạo đổi sau ~20 giây. Chạy hoàn toàn offline. */
+/* Màn chào: máy chiếu gõ mã Python + câu tôn sư trọng đạo đổi sau ~20 giây. Chạy hoàn toàn offline. */
 (function () {
   'use strict';
 
@@ -59,10 +59,11 @@
     }
     return out;
   }
-  function render(el, text, out) {
+  function render(el, text, out, done) {
     var lines = text.split('\n');
     var html = lines.map(function (l, i) { return '<span class="ln">' + (i + 1) + '</span>' + hl(l); }).join('\n');
-    if (out) html += '\n<span class="ws-out">' + esc(out) + '</span>';
+    if (!done) html += '<span class="ws-caret"></span>';
+    else if (out) html += '\n<span class="ws-out">' + esc(out) + '</span><span class="ws-caret"></span>';
     el.innerHTML = html;
   }
   function welcomeVisible() {
@@ -70,16 +71,31 @@
     return w && !w.classList.contains('hidden') && w.offsetParent !== null && !document.hidden;
   }
 
-  function showSnippet() {
+  function startTyping() {
     var el = document.getElementById('wsCode');
     if (!el) return;
     var idx = Math.floor(Math.random() * SNIPPETS.length);
-    render(el, SNIPPETS[idx].code, SNIPPETS[idx].out);
-    setInterval(function () {
-      if (!welcomeVisible() || reduce.matches) return;
-      idx = (idx + 1) % SNIPPETS.length;
-      render(el, SNIPPETS[idx].code, SNIPPETS[idx].out);
-    }, QUOTE_MS);
+    if (reduce.matches) { render(el, SNIPPETS[idx].code, SNIPPETS[idx].out, true); return; }
+    var pos = 0, phase = 'type';
+    function tick() {
+      var sn = SNIPPETS[idx], delay = 70;
+      if (!welcomeVisible() || el.offsetParent === null) { setTimeout(tick, 800); return; }
+      if (phase === 'type') {
+        pos++;
+        render(el, sn.code.slice(0, pos), '', false);
+        var ch = sn.code.charAt(pos - 1);
+        delay = ch === '\n' ? 380 : ch === ' ' ? 45 : 60 + Math.random() * 70;
+        if (pos >= sn.code.length) { phase = 'show'; delay = 500; }
+      } else if (phase === 'show') {
+        render(el, sn.code, sn.out, true);
+        phase = 'clear'; delay = 3200;
+      } else {
+        idx = (idx + 1) % SNIPPETS.length; pos = 0; phase = 'type';
+        render(el, '', '', false); delay = 450;
+      }
+      setTimeout(tick, delay);
+    }
+    tick();
   }
 
   function startQuotes() {
@@ -103,7 +119,7 @@
   }
 
   window.THT_HERO = { quotes: QUOTES, snippets: SNIPPETS, quoteMs: QUOTE_MS };
-  // Đặt minh họa vào đúng chỗ theo kích thước: top / box / flow (xem css .w-scene.mode-*)
+  // Đặt cảnh động vào đúng chỗ theo kích thước: top / box / flow (xem css .w-scene.mode-*)
   function placeScene() {
     var sc = document.querySelector('.w-scene'), inner = document.querySelector('.w-inner');
     if (!sc || !inner) return;
@@ -122,7 +138,7 @@
   var rzT = 0;
   window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(placeScene, 120); });
   window.addEventListener('orientationchange', function () { setTimeout(placeScene, 200); });
-  function init() { placeScene(); showSnippet(); startQuotes(); }
+  function init() { placeScene(); startTyping(); startQuotes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
