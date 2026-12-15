@@ -48,9 +48,28 @@ $('access').onsubmit=async e=>{
   else{setPinFails(n);$('notice').textContent='Mã PIN không đúng ('+n+'/5 lần).'}
   return;
  }
- setPinFails(0);setPinLockUntil(0);setPinUnlocked(true);await start();
+ setPinFails(0);setPinLockUntil(0);setPinUnlocked(true);$('pinDialog').close();await start();applyGo();
 };
 $('lock').onclick=()=>location.reload();
+// Màn chào: các nút mở hộp PIN; sau khi mở khóa mới vào app (và chạy thao tác của nút soạn nhanh).
+let pendingGo=null;
+function applyGo(){
+ const g=pendingGo;pendingGo=null;if(!g||!isPinUnlocked())return;
+ if(g.go==='bank'){tab(3);return}
+ if(g.go==='quick'){
+  $('one').value=12;$('three').value=8;$('difficulty').value=g.level||'';refresh();
+  // Mức Nâng cao không đủ câu Phần I cho đề 12 + 8: chỉ mở màn soạn đề với mức đã chọn.
+  if(g.level==='Nâng cao'){tab(0);return}
+  $('create').click();return;
+ }
+ tab(0);
+}
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{
+ pendingGo={go:b.dataset.go,level:b.dataset.level};
+ $('pin').value='';countdown();$('pinDialog').showModal();$('pin').focus();
+};
+$('pinClose').onclick=()=>$('pinDialog').close();
+$('pinDialog').addEventListener('close',()=>{$('pin').value='';if(!isPinUnlocked())pendingGo=null});
 function openStore(){
  return new Promise((ok,no)=>{
   const req=indexedDB.open('tht-m1',1);
