@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soạn Đề Tin Học Trẻ Bảng M1</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><img src="../assets/logo-truong.png" alt="Biểu trưng trường"><strong>TRƯỜNG TIỂU HỌC<br><span>HUỲNH NGỌC HUỆ</span></strong></div>
+<div class="row"><select id="theme" aria-label="Giao diện"><option>Tự động</option><option>Sáng</option><option>Tối</option></select><button id="lock" hidden>Khóa lại</button></div></header>
+<main>
+<section id="welcome">
+<div class="intro">
+<div class="kicker">HỘI THI TIN HỌC TRẺ</div>
+<h1>Soạn Đề <br>Tin Học Trẻ<br><em>Bảng M1</em></h1>
+<div class="by">Tác giả: <b>Lê Bảo Tú</b><br>Chức vụ: <b>Giáo viên Tin học</b></div>
+<form id="access"><label for="pin">Mã PIN</label><div class="row"><input id="pin" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form>
+</div>
+<img class="scene" src="scene.svg" alt="Hai học sinh cùng giải ô số, quan sát đồng hồ và khối lập phương">
+</section>
+<div id="app" hidden>
+<nav><button class="primary">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button></nav>
+<section id="compose">
+<div class="card"><h2>Thông tin đề thi</h2><div class="fields">
+<label>Mã đề<input id="code" maxlength="12" value="001"></label><label>Năm học<input id="year" value="2026-2027" maxlength="12"></label>
+<label>Thời gian (phút)<input id="minutes" type="number" min="1" max="999" value="90"></label>
+<label>Mức độ<select id="difficulty"></select></label>
+<label>Phần I · Trắc nghiệm<input type="number" id="one" min="0" value="12"></label>
+<label>Phần III · Trả lời ngắn<input type="number" id="three" min="0" value="8"></label></div>
+<p id="available"></p></div>
+<div class="card"><div class="bar"><h2>Phân bổ chuyên đề</h2><button id="even">Tự phân bổ đều</button></div>
+<div id="topics"></div>
+<div class="bar"><b id="sum"></b><button class="primary" id="create">Tạo đề thi →</button></div><small id="error" role="alert"></small></div>
+</section>
+<section id="preview" hidden><div class="bar"><h2 id="title"></h2><div class="row" id="tools"><button id="print">In</button><button id="word">Tải Word</button><button class="primary" id="pdf">Tải PDF</button></div></div>
+<div id="viewer"><div id="pages"></div></div></section>
+<section id="bank" hidden><div class="card"><div class="bar"><h2>Ngân hàng câu hỏi</h2><div class="row"><button id="export">Xuất kho</button><button id="import">Nhập kho</button><input type="file" accept=".json" hidden id="file"><button class="primary" id="new">+ Thêm câu</button></div></div>
+<div class="fields" id="filters"><label>Tìm kiếm<input type="search" placeholder="Nội dung, mã, nguồn…" id="search"></label>
+<label>Chuyên đề<select id="topic"></select></label><label>Dạng bài<select id="type"></select></label><label>Mức độ<select id="level"></select></label><label>Trạng thái<select id="status"></select></label></div></div>
+<div id="count"></div><div id="results"></div><button id="more">Xem thêm</button></section>
+</div></main>
+<dialog id="dialog"><form id="edit"><div class="bar"><h2 id="editTitle"></h2><button type="button" id="close">Đóng</button></div>
+<div class="fields"><label>Phần<select id="part"><option>I</option><option>III</option></select></label><label>Chuyên đề<select id="category"></select></label><label>Dạng bài<select id="kind"></select></label><label>Mức độ<select id="grade"></select></label></div>
+<label>Đề bài<textarea id="question" rows="4" required></textarea></label>
+<div class="fields" id="choices"></div>
+<div class="fields"><label>Đáp án<input id="answer"></label><label>Trạng thái<select id="state"></select></label></div>
+<label>Lời giải<textarea id="solution" rows="3"></textarea></label><label>Nguồn<input id="source"></label>
+<label>Chèn ảnh<input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label>
+<img id="sample" alt="Hình câu hỏi" hidden><button type="button" id="clear">Bỏ ảnh</button>
+<div class="bar"><small id="warning"></small><button class="primary">Lưu câu hỏi</button></div></form></dialog>
+<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="app.js"></script><script src="export.js"></script>
+</body></html>
