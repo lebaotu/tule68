@@ -128,6 +128,7 @@ async function run(){
   await p.reload();await login(p);await section(p,'history');
   const edited=p.locator('.hist-item',{hasText:'Đề đã sửa và lưu'});
   await edited.locator('[data-open-hist]').click();
+  await check(p,()=>window.THTApp.state.currentExam?.code==='0312-B');
   assert.match(await p.locator('#examPaperContainer').innerText(),/<b>Nội dung mới<\/b>/);
   assert.equal(await p.locator('#examPaperContainer p b').count(),0);
   assert.match(await p.locator('#examPaperContainer sub').first().innerText(),/N/);
@@ -136,6 +137,7 @@ async function run(){
   await p.locator('[data-sample-copy]').click();await p.locator('#externalSave').click();await check(p,()=>!document.querySelector('#externalEditor').open);
   assert.equal(await p.locator('.hist-item',{hasText:'0312-SAO'}).count(),1);
   const old=p.locator('.hist-item',{hasText:'2025-2026'});await old.locator('[data-open-hist]').click();
+  await check(p,()=>window.THTApp.state.currentExam?.items[0]?.problem?.id==='SH001');
   assert.equal(await p.evaluate(()=>THTApp.state.currentExam.items[0].problem.id),'SH001');
   okay('Tạo bản sao không sửa mẫu; đề cũ vẫn mở đúng bài');
   await section(p,'history');
