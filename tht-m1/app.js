@@ -24,7 +24,7 @@ let theme=themes.includes(pref('theme'))?pref('theme'):themes[0];
 const themeIcons=[
  '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>',
  '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
- '<path d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>'
+ '<path transform="translate(-1 .4)" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>'
 ];
 function labelButton(button,label){
  button.title=label;
@@ -108,6 +108,7 @@ let pendingGo=null;
 function applyGo(){
  const g=pendingGo;pendingGo=null;if(!g||!isPinUnlocked())return;
  if(g.go==='bank'){tab(3);return}
+ if(g.go==='compose'&&exam){tab(pref('lastExamScreen')==='2'?2:1);return}
  if(g.go==='quick'){
   $('mode').value=g.level==='Nâng cao'?'mixed':'bank';
   $('one').value=12;$('three').value=8;$('difficulty').value=g.level||'';refresh();
@@ -123,9 +124,14 @@ $('pinClose').onclick=()=>$('pinDialog').close();
 $('pinDialog').addEventListener('close',()=>{$('pin').value='';if(!isPinUnlocked())pendingGo=null});
 function openStore(){
  return new Promise((ok,no)=>{
-  const req=indexedDB.open('tht-m1',1);
-  req.onupgradeneeded=()=>req.result.createObjectStore('kho');
-  req.onerror=req.onblocked=no;req.onsuccess=()=>{db=req.result;ok()};
+  const req=indexedDB.open('tht-m1',2);
+  req.onupgradeneeded=()=>{
+   const schema=req.result;
+   if(!schema.objectStoreNames.contains('kho'))schema.createObjectStore('kho');
+   if(!schema.objectStoreNames.contains('de'))schema.createObjectStore('de',{keyPath:'key'});
+   if(!schema.objectStoreNames.contains('lichSuDe'))schema.createObjectStore('lichSuDe',{keyPath:'key'});
+  };
+  req.onerror=req.onblocked=no;req.onsuccess=()=>{db=req.result;db.onversionchange=()=>{db.close();db=null};ok()};
  });
 }
 function storage(data){
@@ -143,7 +149,8 @@ async function start(){
  if(!isPinUnlocked())return;
  try{await openStore();bank=(await storage())||bank}
  catch{alert(t('Máy không cho phép dùng IndexedDB. Có thể soạn đề từ kho gốc nhưng không lưu được chỉnh sửa.'))}
- historyMap=JSON.parse(pref('uses')||'{}');
+ try{historyMap=JSON.parse(pref('uses')||'{}')||{}}catch{historyMap={}}
+ try{const last=JSON.parse(pref('lastExam')||'null');if(last&&db)exam=await examStore.get(db,last)}catch{}
  $('code').value=(pref('code')||'1').padStart(3,'0');$('year').value=pref('year')||'2026-2027';
  $('welcome').hidden=true;$('app').hidden=$('lock').hidden=false;
  refresh();
@@ -155,15 +162,18 @@ function previewLabels(){
  else if($('pages').dataset.message)$('pages').textContent=t($('pages').dataset.message);
 }
 function tab(i){
+ if(typeof resetPdf==='function')resetPdf();
  screen=i;
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('examHistory').hidden=i!==5;
+ if(i===5)loadExamHistory();
  $('compose').hidden=i!==0;$('preview').hidden=i!==1&&i!==2;$('samples').hidden=i!==4;$('bank').hidden=i!==3;
  if(i===3)list();
  if(i===4&&!sampleQuestion)showSample();
  if(i===1||i===2){
   previewLabels();
   $('tools').hidden=!exam;
-  if(exam)renderPages(exam,i===2);
+  if(exam){pref('lastExam',JSON.stringify(exam.key));pref('lastExamScreen',i);renderPages(exam,i===2)}
  }
  scrollTo(0,0);
 }
@@ -305,15 +315,84 @@ function choose(){
 $('create').onclick=async()=>{
  $('create').disabled=true;
  try{
-  const nextExam=choose(),storedIds=new Set(bank.map(q=>q.id));
+  $('duplicateExam').hidden=true;
+  const key=examKey(val('year'),val('code'));
+  if(await examStore.get(db,key)){duplicateExam(key);return}
+  const nextExam={...choose(),key,createdAt:Date.now()},storedIds=new Set(bank.map(q=>q.id));
   await Promise.all(nextExam.parts.flat().filter(q=>!storedIds.has(q.id)).map(prepareFigure));
+  nextExam.parts=nextExam.parts.map(part=>part.map(q=>({...q,hinh:src(q.hinh)||q.hinh,
+   phuongAn:Object.fromEntries(Object.entries(q.phuongAn).map(([k,v])=>[k,src(v)||v]))})));
+  try{await examStore.add(db,nextExam)}catch(err){
+   if(await examStore.get(db,key).catch(()=>null)){duplicateExam(key);return}
+   throw err;
+  }
   exam=nextExam;
   for(const q of exam.parts.flat())if(storedIds.has(q.id))historyMap[family(q)]=(historyMap[family(q)]||0)+1;
   pref('uses',JSON.stringify(historyMap));pref('year',exam.year);
   const next=/^\d+$/.test(exam.code)?Number(exam.code)+1:Number(pref('code')||1)+1;
   pref('code',next);$('code').value=String(next).padStart(3,'0');tab(1);refresh();
- }catch(e){examError=e.messageKey||['Không tạo được câu. Hãy thử lại.'];$('error').textContent=t(...examError)}finally{$('create').disabled=false}
+ }catch(e){examError=e.messageKey||['Không lưu được đề trên máy này. Đề chưa được tạo; hãy kiểm tra dung lượng hoặc thử lại.'];$('error').textContent=t(...examError)}finally{$('create').disabled=false}
 };
+function duplicateExam(key){
+ $('error').textContent='';
+ $('duplicateExam').hidden=false;
+ $('openDuplicate').onclick=()=>openArchived(key,1);
+ $('openDuplicate').focus();
+}
+for(const id of ['year','code'])$(id).addEventListener('input',()=>{$('duplicateExam').hidden=true});
+let examRows=[],pendingDelete=null;
+const historyDate=ts=>new Intl.DateTimeFormat(language==='en'?'en-GB':'vi-VN',{dateStyle:'short',timeStyle:'short'}).format(ts);
+function historyButton(label,action,kind){
+ const b=document.createElement('button');b.type='button';b.textContent=t(label);
+ if(kind)b.className=kind;b.onclick=action;return b;
+}
+function renderExamHistory(){
+ const query=val('historySearch').toUpperCase();
+ const rows=examRows.filter(row=>row.code.toUpperCase().includes(query)||row.year.toUpperCase().includes(query));
+ $('historyList').replaceChildren();
+ $('clearHistory').disabled=!examRows.length;
+ $('historyStatus').textContent=examRows.length?(rows.length?t('{0} đề đã lưu',rows.length):t('Không tìm thấy đề phù hợp.')):t('Chưa có đề nào được lưu.');
+ for(const row of rows){
+  const item=document.createElement('article'),info=document.createElement('div'),name=document.createElement('strong'),detail=document.createElement('small'),actions=document.createElement('div');
+  item.className='history-item';actions.className='row';
+  name.textContent=t('Mã đề {0}',row.code);
+  detail.textContent=t('{0} · {1} · {2} trắc nghiệm + {3} trả lời ngắn',row.year,historyDate(row.createdAt),...row.counts);
+  info.append(name,detail);
+  actions.append(historyButton('Mở đề',()=>openArchived(row.key,1)),historyButton('Hướng dẫn chấm',()=>openArchived(row.key,2)),historyButton('Xóa đề',()=>confirmHistoryDelete(row),'danger'));
+  item.append(info,actions);$('historyList').append(item);
+ }
+}
+let historyLoad=0;
+async function loadExamHistory(){
+ const version=++historyLoad;
+ try{const rows=await examStore.list(db);if(version!==historyLoad)return;examRows=rows.sort((a,b)=>b.createdAt-a.createdAt);renderExamHistory()}
+ catch{if(version!==historyLoad)return;examRows=[];renderExamHistory();$('historyStatus').textContent=t('Không đọc được lịch sử trên trình duyệt này.')}
+}
+async function openArchived(key,view){
+ try{
+  const saved=await examStore.get(db,key);
+  if(!saved){tab(5);return}
+  exam=saved;tab(view);
+ }catch{alert(t('Không đọc được lịch sử trên trình duyệt này.'))}
+}
+function confirmHistoryDelete(row){
+ pendingDelete=row?row.key:'all';
+ const dialog=$('historyConfirm');
+ $('historyConfirmText').textContent=row?t('Xóa đề {0} ({1}) và hướng dẫn chấm trên trình duyệt này? Sau đó có thể dùng lại mã đề.',row.code,row.year):t('Xóa tất cả đề và hướng dẫn chấm đã lưu trên trình duyệt này? Các tệp đã tải không bị xóa.');
+ dialog.returnValue='cancel';dialog.showModal();
+}
+$('historyConfirm').addEventListener('close',async()=>{
+ const key=pendingDelete;pendingDelete=null;
+ if(!key||$('historyConfirm').returnValue!=='delete')return;
+ try{
+  if(key==='all')await examStore.clear(db);else await examStore.remove(db,key);
+  if(key==='all'||exam&&JSON.stringify(exam.key)===JSON.stringify(key)){exam=undefined;pref('lastExam','null')}
+  await loadExamHistory();$('historyStatus').textContent=t('Đã xóa lịch sử đã chọn.');
+ }catch{alert(t('Không xóa được lịch sử.'))}
+});
+$('historySearch').oninput=renderExamHistory;
+$('clearHistory').onclick=()=>confirmHistoryDelete();
+$('resetCode').onclick=()=>{pref('code',1);$('code').value='001';$('duplicateExam').hidden=true;$('historyStatus').textContent=t('Đã đặt số thứ tự về 001. Lịch sử không thay đổi.')};
 // Giữ mã cũ khi lưu, tra ảnh và đối chiếu lịch sử.
 const displayId=id=>id.replace(/-III(?=-|$)/g,'-II');
 const sourceText=s=>s.replace(/(phần )III\b/gi,'$1II');
@@ -485,7 +564,8 @@ for(const button of languageButtons)button.onclick=()=>{
  refresh(false);
  if(examError)$('error').textContent=t(...examError);
  if(screen===3)list();
- if(screen===1||screen===2)previewLabels();
+ if(screen===5)loadExamHistory();
+ if(screen===1||screen===2){previewLabels();localizePdf()}
  if(sampleQuestion){
   $('sampleSolution').textContent=t('Đáp án:')+' '+sampleQuestion.dapAn+'. '+sampleQuestion.loiGiai;
   for(const img of $('sampleContent').querySelectorAll('img'))img.alt=t('Hình minh họa');

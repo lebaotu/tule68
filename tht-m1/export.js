@@ -94,21 +94,53 @@ async function renderPages(e,grading){
  fit();$('tools').hidden=false;
 }
 $('print').onclick=()=>window.print();
-function filename(ext){return (screen===2?'Huong-dan-cham':'De-thi')+'-M1-'+exam.code+'.'+ext}
+function filename(ext){
+ const safe=s=>String(s).replace(/[^\p{L}\p{N}._-]/gu,'_');
+ return (screen===2?'Huong-dan-cham':'De-thi')+'-M1-'+safe(exam.year)+'-'+safe(exam.code)+'-'+examStamp(exam.createdAt)+'.'+ext;
+}
+let pdfJob=0,pdfFile=null,pdfUrl=null,pdfMessage=[],pdfBusy=false;
+function localizePdf(){
+ $('pdfStatus').textContent=pdfMessage.length?t(...pdfMessage):'';
+ if(!pdfBusy)$('pdf').textContent=t('Tải PDF');
+}
+function pdfStatus(...message){
+ pdfMessage=message;localizePdf();$('pdfResult').hidden=false;
+}
+function resetPdf(){
+ pdfJob++;pdfBusy=false;pdfFile=null;
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+ pdfUrl=null;pdfMessage=[];
+ $('pdfResult').hidden=$('savePdf').hidden=$('sharePdf').hidden=true;
+ $('savePdf').removeAttribute('href');
+ $('pdf').disabled=false;localizePdf();
+}
 $('pdf').onclick=async()=>{
- const btn=$('pdf');btn.disabled=true;
+ resetPdf();
+ const job=pdfJob,selectedPages=pages.slice(),name=filename('pdf'),btn=$('pdf');
+ pdfBusy=true;btn.disabled=true;
+ pdfStatus('Đang tạo PDF…');
  try{
   const output=[];
-  for(const [i,page] of pages.entries()){
-   btn.textContent=t('Trang {0}/{1}',i+1,pages.length);
+  for(const [i,page] of selectedPages.entries()){
+   pdfStatus('Đang tạo PDF · Trang {0}/{1}',i+1,selectedPages.length);
    const canvas=await html2canvas(page.node,{scale:2.5,backgroundColor:'#fff',logging:false,windowWidth:1150,
     onclone:d=>{d.getElementById('pages').style.transform='none';d.getElementById('viewer').style.overflow='visible'}});
+   if(job!==pdfJob){canvas.width=canvas.height=0;return}
    output.push({hFrac:1,img:{w:canvas.width,h:canvas.height,bytes:dataUrlBytes(canvas.toDataURL('image/jpeg',.96))}});
    canvas.width=canvas.height=0;
   }
-  download(buildPdf(output),filename('pdf'));
- }catch{alert(t('Không tạo được PDF. Có thể dùng In và chọn lưu PDF.'))}
- finally{btn.disabled=false;btn.textContent=t('Tải PDF')}
+  pdfFile=new File([buildPdf(output)],name,{type:'application/pdf'});
+  pdfUrl=URL.createObjectURL(pdfFile);
+  $('savePdf').href=pdfUrl;$('savePdf').download=name;$('savePdf').hidden=false;
+  $('sharePdf').hidden=!(navigator.share&&navigator.canShare?.({files:[pdfFile]}));
+  pdfStatus('PDF đã sẵn sàng: {0}. Nếu iPhone mở bản xem trước, chọn Chia sẻ → Lưu vào Tệp.',name);
+ }catch{if(job===pdfJob)pdfStatus('Không tạo được PDF. Có thể dùng In và chọn lưu PDF.')}
+ finally{if(job===pdfJob){pdfBusy=false;btn.disabled=false;localizePdf()}}
+};
+$('sharePdf').onclick=async()=>{
+ if(!pdfFile)return;
+ try{await navigator.share({files:[pdfFile]})}
+ catch(e){if(e.name!=='AbortError'&&pdfFile)pdfStatus('Không chia sẻ được. Hãy thử Lưu tệp PDF.')}
 };
 // Gói ZIP lưu trực tiếp các phần XML và hình của tài liệu Word.
 function zip(files){

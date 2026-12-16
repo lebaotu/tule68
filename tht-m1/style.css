@@ -168,3 +168,16 @@ body,.app-shell,.main-wrap,#viewer,#pages,.page{margin:0!important;padding-top:0
 .main-wrap{max-width:none;padding:0}
 .page{padding-top:14mm;height:296mm!important;break-after:page}.page:last-child{break-after:auto}
 }
+
+/* Lịch sử đề và tải PDF: cùng bảng màu với trình soạn, không thêm hiệu ứng nặng. */
+#historyTab,.history-item .row button,#sharePdf,.exam-download,#resetCode{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.exam-notice{margin:10px 0;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:var(--r1);overflow-wrap:anywhere}
+#pdfStatus{flex:1 1 260px}
+.exam-download{min-height:42px;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:var(--r1);padding:8px 14px;background:var(--soft2)}
+#examHistory label{display:block;margin-top:12px;max-width:360px}
+#examHistory label input{display:block;width:100%;margin-top:4px}
+.history-item{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.history-item small{display:block;color:var(--muted)}
+.history-danger{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+#historyConfirm{width:min(460px,92vw)}
+@media print{#pdfResult,#examHistory{display:none!important}}

@@ -30,7 +30,7 @@
 <header class="topbar"><div class="brand"><img src="../assets/logo-truong.png" alt="Logo trường"><div class="hnh" lang="vi"><span class="hnh1">TRƯỜNG TIỂU HỌC</span><span class="hnh2">HUỲNH NGỌC HUỆ</span><small class="school-en" lang="en"></small></div></div>
 <span class="topbar-sep"></span><div class="topbar-title"><strong>Soạn đề Tin học trẻ Bảng M1</strong><span>Toán – Logic · 15 chuyên đề</span></div><div class="sp"></div>
 <button type="button" class="round language">VI</button><button type="button" class="round theme"></button><button id="lock" class="round" hidden title="Khoá lại" aria-label="Khoá lại"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></header>
-<nav class="nav-wrap" aria-label="Chức năng"><div class="nav-tabs"><button class="on">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button><button>Xem trước mẫu sinh</button></div></nav>
+<nav class="nav-wrap" aria-label="Chức năng"><div class="nav-tabs"><button class="on">Soạn đề</button><button>Đề thi</button><button>Hướng dẫn chấm</button><button>Ngân hàng câu hỏi</button><button>Xem trước mẫu sinh</button><button type="button" id="historyTab"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5m4-1v5l3 2"/></svg><span>Lịch sử đề</span></button></div></nav>
 <main class="main-wrap">
 <section id="compose">
 <div class="card"><h2>Thông tin đề thi</h2><div class="fields">
@@ -44,10 +44,26 @@
 <p id="available"></p></div>
 <div class="card"><div class="bar"><h2>Phân bổ chuyên đề</h2><button id="even">Tự phân bổ đều</button></div>
 <div id="topics"></div>
-<div class="bar"><b id="sum"></b><button class="primary" id="create">Tạo đề thi →</button></div><small id="error" role="alert"></small></div>
+<div class="bar"><b id="sum"></b><button class="primary" id="create">Tạo đề thi →</button></div><small id="error" role="alert"></small>
+<div id="duplicateExam" class="row exam-notice" hidden><span>Mã đề này đã được lưu trong năm học đã nhập.</span><button type="button" id="openDuplicate">Mở đề đã lưu</button></div></div>
 </section>
 <section id="preview" hidden><div class="bar"><h2 id="title"></h2><div class="row" id="tools"><button id="zoom" aria-controls="viewer" aria-pressed="false">Phóng to</button><button id="print">In</button><button id="word">Tải Word</button><button class="primary" id="pdf">Tải PDF</button></div></div>
+<div id="pdfResult" class="row exam-notice" hidden><span id="pdfStatus" role="status" aria-live="polite"></span>
+<button type="button" id="sharePdf" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Chia sẻ PDF</span></button>
+<a class="exam-download" id="savePdf" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Lưu tệp PDF</span></a></div>
 <div id="viewer"><div id="pages" lang="vi"></div></div></section>
+<section id="examHistory" hidden>
+<div class="card">
+<div class="bar"><h2>Lịch sử đề</h2><button type="button" id="resetCode"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5"/></svg><span>Đặt lại số thứ tự</span></button></div>
+<p>Lịch sử lưu trên trình duyệt này, gồm đề thi và hướng dẫn chấm. Đặt lại số thứ tự không xóa đề.</p>
+<label>Tìm mã đề hoặc năm học<input type="search" id="historySearch"></label>
+<p id="historyStatus" role="status"></p><div id="historyList"></div>
+<div class="history-danger"><button type="button" id="clearHistory" class="danger" disabled>Xóa toàn bộ lịch sử</button></div>
+</div></section>
+<dialog id="historyConfirm" aria-labelledby="historyConfirmTitle"><form method="dialog">
+<h2 id="historyConfirmTitle">Xác nhận xóa lịch sử</h2><p id="historyConfirmText"></p>
+<div class="row"><button value="cancel" autofocus>Hủy</button><button class="danger" value="delete">Xóa</button></div>
+</form></dialog>
 <section id="bank" hidden><div class="card"><div class="bar"><h2>Ngân hàng câu hỏi</h2><div class="row"><button id="export">Xuất kho</button><button id="import">Nhập kho</button><input type="file" accept=".json" hidden id="file"><button class="primary" id="new">+ Thêm câu</button></div></div>
 <div class="fields" id="filters"><label>Tìm kiếm<input type="search" placeholder="Nội dung, mã, nguồn…" id="search"></label>
 <label>Chuyên đề<select id="topic"></select></label><label>Dạng bài<select id="type"></select></label><label>Mức độ<select id="level"></select></label><label>Trạng thái<select id="status"></select></label></div></div>
@@ -77,5 +93,5 @@
 <div class="bar"><small id="warning"></small><button class="primary">Lưu câu hỏi</button></div></form></dialog>
 <dialog id="pinDialog" aria-labelledby="pinTitle"><div class="pin-head"><span class="pin-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h2 id="pinTitle">Nhập mã PIN</h2><p class="pin-sub">Mã PIN giúp bảo vệ kho câu hỏi và đề thi.</p></div><button type="button" id="pinClose" aria-label="Đóng">Đóng</button></div>
 <form id="access"><div class="row"><input id="pin" aria-label="Nhập mã PIN" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form></dialog>
-<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/generators.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="i18n.js"></script><script src="app.js"></script><script src="export.js"></script>
+<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/generators.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="i18n.js"></script><script src="history.js"></script><script src="app.js"></script><script src="export.js"></script>
 </body></html>
