@@ -11,6 +11,11 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   };
+  THTUtils.description = function (text) {
+    return THTUtils.esc(text).replace(/\b([A-Za-z])_(?:\{([A-Za-z0-9+−-]+)\}|([A-Za-z0-9]+))(?![\w{])/g,
+      (_, symbol, expr, simple) => '<i>' + symbol + '</i><sub>' + (expr || simple) + '</sub>');
+  };
+
 
   THTUtils.xmlEsc = function (s) {
     return String(s == null ? '' : s)
@@ -382,7 +387,8 @@
           orgCellXml,
           wPara('', { before: 0, after: 0 }),
           wPara(wRun('ĐỀ THI BẢNG A - KHỐI TIỂU HỌC', { bold: true, pt: 12.5 }), { align: 'center', before: 20, after: 40 }) +
-          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 10.5 }), { align: 'center', before: 0, after: 0 })
+          wPara(wRun('Thời gian làm bài: ' + exam.duration + ' phút (không kể thời gian giao đề)', { italic: true, pt: 10.5 }), { align: 'center', before: 0, after: 0 }) +
+          (exam.code ? wPara(wRun('Mã đề: ' + exam.code, { bold: true, pt: 11 }), { align: 'center', before: 20, after: 0 }) : '')
         ]
       }
     ], [4200, 200, 5238], true));
@@ -462,6 +468,8 @@
     const orgLine1 = settings.orgName || 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
     parts.push(wPara(wRun(orgLine1, { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
     parts.push(wPara(wRun('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A (' + exam.levelLabel.toUpperCase() + ')', { bold: true, pt: 13.5 }), { align: 'center', before: 40, after: 140 }));
+
+    if (exam.code) parts.push(wPara(wRun('Mã đề: ' + exam.code + ' · Năm học: ' + exam.year, { bold: true, pt: 11 }), { align: 'center' }));
 
     exam.items.forEach(function (item, idx) {
       const p = item.problem;

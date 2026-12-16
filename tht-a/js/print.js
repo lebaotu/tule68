@@ -158,6 +158,11 @@
     h.className = 'pp-ans-title';
     h.innerHTML = '<div class="pp-ans-org">' + esc(String((settings && settings.orgName) || 'TRƯỜNG TH HUỲNH NGỌC HUỆ').toUpperCase()) + '</div>' +
       '<div class="pp-ans-h">ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG A' + (exam && exam.levelLabel ? ' (' + esc(String(exam.levelLabel).toUpperCase()) + ')' : '') + '</div>';
+    if(exam?.code){
+      const info=document.createElement('div');
+      info.textContent='Mã đề: '+exam.code+' · Năm học: '+exam.year;
+      h.append(info);
+    }
     out.push(blk(h, { keepNext: true }));
     Array.prototype.forEach.call(container.querySelectorAll('article.card'), function (card) {
       const t = card.querySelector('.card-title');

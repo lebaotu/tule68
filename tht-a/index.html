@@ -37,10 +37,14 @@
       </a>
       <div class="sp"></div>
       <div class="w-pill"><span class="dot"></span>Chạy hoàn toàn trên máy, không cần mạng</div>
-      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
+      <div class="a-tools-slot" data-tools-slot>
+        <div class="a-tools" id="aTools">
+          <button type="button" class="btn round language" id="aLanguage"><span>VI</span></button>
+          <button type="button" class="btn round theme" id="aTheme" aria-label="Chế độ màu"></button>
+          <button type="button" class="btn round" id="btnLockPin" aria-label="Mở khóa">
+            <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -452,22 +456,15 @@
       <div class="topbar-sep" aria-hidden="true"></div>
       <div class="topbar-title">
         <strong>Soạn Đề Tin Học Trẻ Bảng A</strong>
-        <span>Python Tiểu học · Tác giả: Lê Bảo Tú</span>
+        <span>Tác giả: Lê Bảo Tú</span><span>Chức vụ: Giáo viên Tin học</span>
       </div>
       <div class="sp"></div>
-      <div class="used-chip" title="Số bài đã dùng trong ngân hàng (chống lặp)">
+      <div class="used-chip" title="Số bài đã dùng trong ngân hàng">
         <span id="topUsedText">Đã dùng 0/0 bài</span>
         <span class="bar"><i id="topUsedBar" style="width:0%"></i></span>
       </div>
-      <button type="button" class="btn btn-sm btn-lock hidden" id="btnLockPin" title="Khóa lại ứng dụng bằng mã PIN" aria-label="Khóa lại">
-        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Khóa lại</span>
-      </button>
-      <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-        <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-        <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-        <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-      </div>
+
+      <div class="a-tools-slot" data-tools-slot></div>
     </header>
 
     <nav class="nav-wrap" aria-label="Chức năng chính">
@@ -495,7 +492,7 @@
         </button>
         <button type="button" class="tab-btn" data-tab="history" role="tab">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
-          <span>Lịch sử</span>
+          <span>Lịch sử đề</span>
           <span class="cnt" id="tabHistCnt">0</span>
         </button>
         <button type="button" class="tab-btn" data-tab="settings" role="tab">
@@ -553,9 +550,11 @@
               </select>
             </div>
 
-            <div class="field" style="margin-bottom:14px">
+            <div class="a-code-grid"><div class="field">
               <label for="cfgSchoolYear">Năm học</label>
               <input type="text" id="cfgSchoolYear" class="input" inputmode="text" maxlength="20" placeholder="2026-2027" autocomplete="off">
+              </div>
+              <div class="field"><label for="cfgExamCode">Mã đề</label><input type="text" class="input" id="cfgExamCode" value="001" maxlength="24" autocomplete="off" spellcheck="false"></div>
             </div>
 
             <div class="field" style="margin-bottom:16px">
@@ -566,7 +565,7 @@
             <button type="button" class="btn btn-pri btn-lg" id="btnGenerateExam" style="width:100%;margin-bottom:12px">
               <svg class="ic" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               <span>Soạn đề mới</span>
-            </button>
+            </button><div id="aDuplicate" class="a-duplicate" hidden><p role="status">Mã đề này đã được lưu trong năm học đã nhập.</p><button type="button" id="aOpenDuplicate" class="btn btn-sm">Mở đề đã lưu</button></div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
               <span class="sub-note" id="builderUsedText">Đã dùng 0/0 bài</span>
@@ -744,12 +743,27 @@
 
       <!-- TAB 6: LỊCH SỬ -->
       <section class="tab-pane" id="pane-history">
-        <div class="toolbar">
-          <div>
-            <strong>Lịch sử các đề đã soạn</strong>
-            <div class="sub-note">Lưu trên máy (localStorage), mở lại hoặc tải Word bất cứ lúc nào.</div>
-          </div>
-          <button type="button" class="btn btn-sm btn-red" id="btnClearHistory">Xóa toàn bộ lịch sử</button>
+        <section class="card" id="syncCard" aria-labelledby="syncTitle">
+        <div class="bar"><h2 id="syncTitle"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg> Đồng bộ Google Drive</h2>
+        <span id="syncStatus" role="status"></span></div>
+        <div class="sync-fields">
+        <label>Địa chỉ đồng bộ<input class="input" id="syncUrl" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <div><label for="syncKey">Mã kết nối</label>
+        <div class="sync-secret"><input class="input" id="syncKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button type="button" id="syncEye" aria-label="Hiện mã kết nối"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18"/></svg></button></div></div>
+        </div>
+        <small>Giữ riêng địa chỉ và mã kết nối, không chia sẻ cho người khác.</small>
+        <p class="sub-note">Cần cập nhật Apps Script lên Code.gs phiên bản 2 trước khi đồng bộ Bảng A.</p>
+        <div class="row"><button type="button" class="btn" id="syncSave">Lưu</button><button type="button" class="btn" id="syncTest">Kiểm tra kết nối</button><button type="button" class="btn btn-pri" id="syncNow">Đồng bộ ngay</button><button type="button" class="btn btn-red" id="syncOff">Ngắt đồng bộ</button><button type="button" class="btn" id="syncCollapse" hidden>Thu gọn</button></div>
+        <div class="sync-compact" id="syncCompact" hidden>
+        <div class="sync-compact-info"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg><div class="sync-compact-text"><strong id="syncCompactTitle">Đã kết nối Google Drive</strong><span id="syncCompactStatus" role="status"></span></div></div>
+        <div class="sync-compact-actions"><button type="button" id="syncCompactNow" class="btn btn-pri">Đồng bộ ngay</button><button type="button" id="syncSettings" class="btn">Cài đặt</button></div>
+        </div>
+        </section>
+        <div class="card">
+          <div class="toolbar"><h2 class="card-title">Lịch sử đề</h2><button type="button" class="btn btn-sm btn-red" id="btnClearHistory">Xóa toàn bộ lịch sử</button></div>
+          <label for="aHistorySearch">Tìm mã đề hoặc năm học</label>
+          <input class="input" type="search" id="aHistorySearch">
         </div>
         <div class="hist-list" id="historyList"></div>
       </section>
@@ -794,13 +808,6 @@
           <div class="card">
             <div class="card-head"><h2 class="card-title">Giao diện &amp; Dữ liệu cục bộ</h2></div>
             <p class="sub-note" style="margin:0 0 12px">Chế độ màu mặc định theo hệ thống (Tự động) và được ghi nhớ riêng trên trình duyệt này.</p>
-            <div style="margin-bottom:16px">
-              <div class="theme-seg" data-theme-seg role="radiogroup" aria-label="Chế độ màu">
-                <button type="button" data-theme-pref="auto" class="on" aria-pressed="true">Tự động</button>
-                <button type="button" data-theme-pref="light" aria-pressed="false">Sáng</button>
-                <button type="button" data-theme-pref="dark" aria-pressed="false">Tối</button>
-              </div>
-            </div>
             <div style="padding:12px;border-radius:var(--r1);background:var(--soft2);border:1px solid var(--line);margin-bottom:14px">
               <strong style="display:block;margin-bottom:4px">Cấu trúc dữ liệu mở rộng</strong>
               <span class="sub-note">Ngôn ngữ hiện kích hoạt: <strong>Python (Bảng A)</strong>. Mỗi bài đều gắn trường <code>language: "python"</code>, sẵn sàng mở rộng thêm ngôn ngữ khác về sau mà không phá vỡ định dạng.</span>
@@ -812,7 +819,7 @@
     </main>
 
     <footer class="app-foot">
-      Trường Tiểu học Huỳnh Ngọc Huệ · Soạn Đề Tin Học Trẻ Bảng A (Python) · Tác giả: Lê Bảo Tú – Giáo viên Tin học
+      <div>Tác giả: Lê Bảo Tú</div><div>Chức vụ: Giáo viên Tin học</div>
     </footer>
   </div>
 
@@ -894,6 +901,11 @@
   <script src="js/print.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/grader.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/sync-ui.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
