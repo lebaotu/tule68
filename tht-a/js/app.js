@@ -178,32 +178,67 @@
   }
 
   /* ===== THEME ===== */
-  function applyTheme(pref) {
-    if (pref !== 'light' && pref !== 'dark') pref = 'auto';
+  const THEME_MODES = ['auto', 'light', 'dark'];
+  const THEME_NAMES = ['Tự động', 'Sáng', 'Tối'];
+  let themeSwap = null;
+
+  function resolvedTheme(pref) {
+    return pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      ? 'dark' : 'light';
+  }
+
+  function applyTheme(pref, animateIcon = false) {
+    if (!THEME_MODES.includes(pref)) pref = 'auto';
     try { localStorage.setItem(LS_THEME, pref); } catch (_) {}
-    const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme-pref', pref);
+    const root = document.documentElement;
+    root.dataset.theme = resolvedTheme(pref);
+    root.dataset.themePref = pref;
     const button = $('aTheme');
-    const options = ['auto', 'light', 'dark'], names = ['Tự động','Sáng','Tối'];
-    const index = options.indexOf(pref);
-    label(button, t('Giao diện: {0}. Bấm để chuyển sang {1}', t(names[index]), t(names[(index + 1) % 3])));
-    const icons = [
-      '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>',
-      '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
-      '<path d="M11.7 3a9 9 0 1 0 9.3 9.3A8 8 0 0 1 11.7 3Z"/>'
-    ];
+    const index = THEME_MODES.indexOf(pref);
+    label(button, t('Giao diện: {0}. Bấm để chuyển sang {1}', t(THEME_NAMES[index]), t(THEME_NAMES[(index + 1) % 3])));
     if (button.dataset.mode !== pref) {
-      button.innerHTML = '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24">' + icons[index] + '</svg>';
+      button.toggleAttribute('data-animate-glyph', animateIcon);
+      button.dataset.previous = button.dataset.mode;
       button.dataset.mode = pref;
     }
+  }
+
+  function switchTheme(pref) {
+    const root = document.documentElement;
+    const canMove = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (themeSwap) {
+      themeSwap.transition.skipTransition();
+      themeSwap = null;
+      root.classList.remove('a-theme-crossfade');
+    }
+    // Chỉ trộn hai ảnh chụp nếu màu thực sự đổi; không chạy chuyển cảnh khi khởi động.
+    // Trình duyệt cũ vẫn đổi màu ngay và xoay biểu tượng bằng CSS.
+    if (!canMove || root.dataset.theme === resolvedTheme(pref) || !document.startViewTransition || document.hidden) {
+      applyTheme(pref, canMove);
+      return;
+    }
+    root.classList.add('a-theme-crossfade');
+    const swap = { pref, transition: null };
+    themeSwap = swap;
+    swap.transition = document.startViewTransition(() => {
+      if (themeSwap === swap) applyTheme(pref);
+    });
+    // ready có thể bị từ chối khi người dùng bấm tiếp hoặc chuyển sang tab khác.
+    swap.transition.ready.catch(() => {});
+    const finish = () => {
+      if (themeSwap !== swap) return;
+      themeSwap = null;
+      root.classList.remove('a-theme-crossfade');
+    };
+    swap.transition.finished.then(finish, finish);
   }
 
   // Bám theo hệ thống khi đang ở chế độ Tự động: sự kiện change (kể cả Safari cũ dùng addListener),
   // khi quay lại tab / mở lại từ bộ nhớ đệm (pageshow, visibilitychange, focus) vì iPad có thể đổi sáng/tối lúc trang đang nền.
   function refreshAutoTheme() {
-    const pref = document.documentElement.getAttribute('data-theme-pref') || 'auto';
-    if (pref === 'auto') applyTheme('auto');
+    const root = document.documentElement;
+    const pref = themeSwap?.pref || root.dataset.themePref || 'auto';
+    if (pref === 'auto' && !themeSwap && root.dataset.theme !== resolvedTheme(pref)) switchTheme(pref);
   }
   function watchSystemTheme() {
     if (!window.matchMedia) return;
@@ -1319,8 +1354,8 @@
 
   function bindEvents() {
     $('aTheme').addEventListener('click',()=>{
-      const values=['auto','light','dark'];
-      applyTheme(values[(values.indexOf(document.documentElement.dataset.themePref)+1)%3]);
+      const pref = themeSwap?.pref || document.documentElement.dataset.themePref;
+      switchTheme(THEME_MODES[(THEME_MODES.indexOf(pref) + 1) % 3]);
     });
     $('aLanguage').addEventListener('click',()=>{
       toggle();applyTheme(document.documentElement.dataset.themePref);updateLockUI();

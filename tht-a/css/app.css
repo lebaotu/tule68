@@ -1738,8 +1738,44 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
 .a-tools .round svg.ic, .a-tools .round span {
   position:absolute; inset:0; margin:auto; width:21px; height:21px; line-height:21px; text-align:center;
 }
-.a-tools .theme svg { animation:a-icon-in .16s ease-out both; }
-@keyframes a-icon-in { from { opacity:.15; transform:scale(.86) } to { opacity:1; transform:scale(1) } }
+/* Cùng tâm, không trượt khỏi nút. Mỗi SVG giữ đúng 21 × 21 px. */
+#aTheme .a-theme-glyph { pointer-events:none; }
+#aTheme [data-glyph] { opacity:0; transform:rotate(-20deg); }
+#aTheme[data-previous="auto"] [data-glyph="auto"],
+#aTheme[data-previous="light"] [data-glyph="light"],
+#aTheme[data-previous="dark"] [data-glyph="dark"] { transform:rotate(20deg); }
+:root[data-theme-pref="auto"] #aTheme [data-glyph="auto"],
+:root[data-theme-pref="light"] #aTheme [data-glyph="light"],
+:root[data-theme-pref="dark"] #aTheme [data-glyph="dark"] { opacity:1; transform:none; }
+@media (prefers-reduced-motion:no-preference) {
+  #aTheme[data-animate-glyph] [data-glyph] {
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  /* Dùng độ mờ để trộn nền + chữ cùng lúc thay vì chuyển từng thuộc tính màu. */
+  :root.a-theme-crossfade .a-theme-glyph { view-transition-name:a-theme-glyph; }
+  :root.a-theme-crossfade #aTheme [data-glyph] { transition:none; }
+  :root.a-theme-crossfade::view-transition { pointer-events:none; }
+  :root.a-theme-crossfade::view-transition-group(root),
+  :root.a-theme-crossfade::view-transition-group(a-theme-glyph),
+  :root.a-theme-crossfade::view-transition-new(root) { animation:none; }
+  :root.a-theme-crossfade::view-transition-old(root) {
+    z-index:1; mix-blend-mode:normal; animation:a-theme-page-out .35s ease both;
+  }
+  :root.a-theme-crossfade::view-transition-new(root),
+  :root.a-theme-crossfade::view-transition-old(a-theme-glyph),
+  :root.a-theme-crossfade::view-transition-new(a-theme-glyph) { mix-blend-mode:normal; }
+  :root.a-theme-crossfade::view-transition-old(a-theme-glyph) { animation:a-theme-glyph-out .35s ease both; }
+  :root.a-theme-crossfade::view-transition-new(a-theme-glyph) { animation:a-theme-glyph-in .35s ease both; }
+}
+@keyframes a-theme-page-out { from { opacity:1; } to { opacity:0; } }
+@keyframes a-theme-glyph-out {
+  from { opacity:1; transform:rotate(0); }
+  to { opacity:0; transform:rotate(20deg); }
+}
+@keyframes a-theme-glyph-in {
+  from { opacity:0; transform:rotate(-20deg); }
+  to { opacity:1; transform:rotate(0); }
+}
 html[data-theme="dark"] .a-tools button.round { color:#b2ceff; box-shadow:0 0 0 2px #1b315e; }
 .a-code-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:12px; margin-bottom:14px; }
 .a-duplicate { border:1px solid #d99a1e; border-radius:var(--r1); padding:0 12px 12px; margin-bottom:12px; }
@@ -1772,8 +1808,9 @@ html[data-theme="dark"] .a-tools button.round { color:#b2ceff; box-shadow:0 0 0 
   .brand-hero .hnh2 {font-size:.94rem}
 }
 @media(prefers-reduced-motion:reduce) {
+  :root.a-theme-crossfade::view-transition { display:none; }
   .a-tools button.round:hover,.a-tools button.round:active { transform:none; }
-  .a-tools button.round,.a-tools .theme svg,.sync-compact { animation:none; transition:none; }
+  .a-tools button.round,.sync-compact { animation:none; transition:none; }
 }
 
 @font-face {
