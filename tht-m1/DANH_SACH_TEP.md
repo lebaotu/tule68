@@ -11,9 +11,9 @@ Toàn bộ 118 tệp dưới đây được thêm trong thư mục `tht-m1/`. C�
 - `tht-m1/html2canvas.min.js`
 - `tht-m1/img/M0-I-1.png`
 - `tht-m1/img/M0-I-9.png`
-- `tht-m1/img/M0-III-5.png`
-- `tht-m1/img/M0-III-6.png`
-- `tht-m1/img/M0-III-7.png`
+- [Ảnh câu M0-II-5](img/M0-III-5.png)
+- [Ảnh câu M0-II-6](img/M0-III-6.png)
+- [Ảnh câu M0-II-7](img/M0-III-7.png)
 - `tht-m1/img/M1-1.png`
 - `tht-m1/img/M1-12.png`
 - `tht-m1/img/M1-15.png`
@@ -111,9 +111,9 @@ Toàn bộ 118 tệp dưới đây được thêm trong thư mục `tht-m1/`. C�
 - `tht-m1/img/M5-8.png`
 - `tht-m1/img/M6-I-1.png`
 - `tht-m1/img/M6-I-9.png`
-- `tht-m1/img/M6-III-5.png`
-- `tht-m1/img/M6-III-6.png`
-- `tht-m1/img/M6-III-7.png`
+- [Ảnh câu M6-II-5](img/M6-III-5.png)
+- [Ảnh câu M6-II-6](img/M6-III-6.png)
+- [Ảnh câu M6-II-7](img/M6-III-7.png)
 - `tht-m1/img/qr.png`
 - `tht-m1/index.html`
 - `tht-m1/pdf.js`
