@@ -289,7 +289,52 @@ Dữ liệu vào|Input
 {0} điểm|{0} points
 Xóa bộ nhớ bài đã dùng?|Clear used-problem counts?
 Chưa nạp Python|Python not loaded
-Mã đề {0} thiếu một số bài từ ngân hàng cũ.|Exam {0} references missing problems from the old bank.`;
+Mã đề {0} thiếu một số bài từ ngân hàng cũ.|Exam {0} references missing problems from the old bank.
+Đề mẫu|Sample exam
+Đề nhập|Imported exam
+Mở đề mẫu|Open sample exam
+Tạo bản sao|Make a copy
+Đề mẫu chỉ đọc. Tạo bản sao để chỉnh sửa.|This sample is read-only. Make a copy to edit it.
+Đề nhập được lưu trên máy.|Imported exams stay on this device.
+Nhập đề từ file|Import exam from file
+Tải tệp mẫu định dạng|Download JSON template
+Lưu đề nhập|Save imported exam
+Sửa đề nhập|Edit imported exam
+Tên đề|Exam title
+Tên bài|Problem title
+Nội dung bài|Problem statement
+Thời gian làm bài (phút)|Duration (minutes)
+Bài {0}.|Problem {0}.
+Bài {0}: {1}|Problem {0}: {1}
+Ví dụ|Example
+Thêm ví dụ|Add example
+Xóa ví dụ|Remove example
+Chưa có lời giải mẫu.|No sample solution provided.
+Chưa có bộ test.|No tests provided.
+Tệp quá lớn (tối đa 2 MB).|The file is too large (maximum 2 MB).
+Tệp không phải định dạng JSON hợp lệ.|The file is not valid JSON.
+Tệp không đúng định dạng đề của Bảng A.|This is not a Division A exam file.
+Đề thiếu tên.|The exam needs a title.
+Đề chưa có bài nào.|The exam has no problems.
+Đề chỉ được có tối đa 6 bài.|An exam can contain up to 6 problems.
+Bài {0} thiếu tên bài.|Problem {0} needs a title.
+Bài {0} thiếu nội dung.|Problem {0} needs a statement.
+Điểm của bài {0} không phải là số.|The points for problem {0} must be a number.
+Điểm của bài {0} không được âm.|The points for problem {0} cannot be negative.
+Ví dụ của bài {0} không hợp lệ.|Problem {0} has an invalid example.
+Bộ test của bài {0} không hợp lệ.|Problem {0} has an invalid test.
+Năm học không hợp lệ.|Invalid school year.
+Thời gian làm bài phải từ 1 đến 999 phút.|Duration must be from 1 to 999 minutes.
+Tổng điểm không hợp lệ.|Invalid total score.
+Mã đề đã tồn tại trong năm học này. Hãy đổi mã đề.|This code already exists in this school year. Choose another code.
+Đề đã thay đổi ở thẻ khác. Hãy mở lại trước khi sửa.|The exam changed in another tab. Reopen it before editing.
+Đã lưu thay đổi đề nhập.|Changes saved to the imported exam.
+Đã nhập đề vào Lịch sử đề.|The imported exam is now in Exam history.
+2,5 × 4 = 10 điểm|2.5 × 4 = 10 points
+20 + 20 + 30 + 30 = 100 điểm|20 + 20 + 30 + 30 = 100 points
+10 điểm|10 points
+100 điểm|100 points
+Cấp trường|School level`;
  const dictionary=new Map(entries.split('\n').map(line=>line.split('|')));
  const key='tht-a1-language', textNodes=new WeakMap(), attributes=new WeakMap();
  let en=false;

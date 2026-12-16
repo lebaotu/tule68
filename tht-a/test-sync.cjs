@@ -115,3 +115,12 @@ test('Có thể hủy kết nối, không gửi yêu cầu mới',async()=>{
  await assert.rejects(client.list(),/cancelled/);
  assert.equal(f.requests.length,0);
 });
+
+test('Đề nhập cục bộ và dữ liệu đã xóa không được gửi lên Drive',async()=>{
+ const sample={...make('0312',2),key:['@de-ngoai',year,'312'],localOnly:true};
+ const f=fixture();
+ f.rows.set('local',sample);
+ await f.run();
+ assert.equal(f.remote.size,0);
+ assert.deepEqual(f.requests,['list']);
+});

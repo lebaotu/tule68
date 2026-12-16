@@ -95,6 +95,7 @@ async function syncHistory(client,store,db){
   if(!remote.has(id)||remote.get(id).updatedAt<row.updatedAt)remote.set(id,row);
  }
  for(const row of await store.list(db)){
+  if(row.localOnly)continue;
   const id=JSON.stringify(row.key),other=remote.get(id);
   if(row.missingIds?.length){remote.delete(id);continue}
   if(other&&other.updatedAt>modified(row))continue;
