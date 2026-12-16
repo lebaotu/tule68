@@ -181,3 +181,22 @@ body,.app-shell,.main-wrap,#viewer,#pages,.page{margin:0!important;padding-top:0
 .history-danger{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
 #historyConfirm{width:min(460px,92vw)}
 @media print{#pdfResult,#examHistory{display:none!important}}
+
+#syncTitle .ic{color:var(--pri);width:22px;height:22px;vertical-align:-5px;margin-right:4px}
+#syncStatus{color:var(--pri);font-size:.88rem;font-weight:600}
+#syncStatus.warn{color:var(--red)}
+.sync-fields{display:grid;grid-template-columns:3fr 2fr;column-gap:16px}
+#examHistory .sync-fields label{max-width:none}
+.sync-fields>*{min-width:0}
+.sync-secret{position:relative;margin-top:4px}
+#syncKey{padding-right:46px}
+#syncCard input{font-size:16px}
+#syncEye{position:absolute;inset:0 0 0 auto;width:44px;padding:0;background:none;border:none;box-shadow:none;transform:none}
+#syncKey[type=password]+button #eyeSlash{display:none}
+#syncCard small{color:var(--muted);margin:8px 0 16px}
+#syncCard button,#syncCard input{transition-property:transform,opacity}
+@media(max-width:680px){
+ .sync-fields{grid-template-columns:1fr}
+ #syncCard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #syncCard .row button{padding:10px 5px;line-height:1.3;height:100%}
+}
