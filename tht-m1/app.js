@@ -24,7 +24,7 @@ let theme=themes.includes(pref('theme'))?pref('theme'):themes[0];
 const themeIcons=[
  '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>',
  '<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
- '<path transform="translate(-1 .4)" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>'
+ '<path transform="translate(-3.8 3.8)" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>'
 ];
 function labelButton(button,label){
  button.title=label;
