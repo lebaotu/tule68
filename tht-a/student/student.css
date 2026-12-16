@@ -72,25 +72,89 @@ body { background-image:linear-gradient(90deg,color-mix(in srgb,var(--line) 46%,
 .intro-art { margin:0;position:relative;min-width:0;contain:layout paint;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 46% 42%,var(--soft),var(--surface) 70%);box-shadow:var(--shadow); }
 .art-head,.intro-art figcaption { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 17px;border-bottom:1px solid var(--line);color:var(--pri);font-size:.7rem;font-weight:800;letter-spacing:.07em; }
 .art-head span:first-child { display:flex;align-items:center;gap:8px; }
-.art-scene { position:relative;width:min(100%,495px);margin:2px auto -18px; }
-.art-scene img { display:block;width:100%;height:auto; }
-.art-terminal { width:min(calc(100% - 32px),390px);z-index:1;position:relative;margin:-4px auto 14px;border-radius:12px;background:#101d39;color:#e7efff;border:1px solid #4b6da3;box-shadow:0 8px 14px #111e4730; }
-.art-terminal > div { display:flex;align-items:center;gap:5px;border-bottom:1px solid #384d75;padding:6px 11px;font:.71rem ui-monospace,monospace;color:#c0d2f2; }
-.art-terminal > div i { height:6px;width:6px;border-radius:50%;background:#eeb69c; }
-.art-terminal > div i:nth-child(2) { background:#f3c75f; }.art-terminal > div i:nth-child(3) { background:#7cdac3; }
-.art-terminal > div span { margin-left:6px; }
-.art-terminal code { display:block;padding:9px 10px 11px;font:.8rem/1.45 ui-monospace,monospace;overflow-wrap:anywhere; }
-.art-terminal code b { color:#86e4cb;font-weight:600; }.art-terminal code span { color:#a7c5ff; }
 .art-cursor { display:inline-block;width:6px;height:.9em;vertical-align:middle;margin-left:4px;background:#91e9d4;animation:artCursor 1s steps(2,start) infinite; }
 @keyframes artCursor { 50% { opacity:0; } }
 .intro-art figcaption { border:0;border-top:1px solid var(--line);justify-content:center;gap:clamp(8px,3vw,26px);background:var(--soft);font-size:.73rem; }
 @media(prefers-reduced-motion:reduce){.art-cursor{animation:none;}}
-@media(max-width:900px){.entry-stage { gap:18px; }.entry-grid{grid-template-columns:minmax(0,1fr);}.entry-grid .tile{padding:13px;}.art-scene{margin-bottom:0;} }
+@media(max-width:900px){.entry-stage { gap:18px; }.entry-grid{grid-template-columns:minmax(0,1fr);}.entry-grid .tile{padding:13px;} }
 @media(max-width:695px){
  .head-inner { min-height:66px; }.brand img{width:50px;height:50px;}
  .head-tools { gap:6px; }.head-tools a{font-size:.78rem;}
  .entry-stage { grid-template-columns:minmax(0,1fr);padding-top:12px; }
  .entry-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }.entry-grid .tile button { width:100%;padding:7px; }
  .entry-grid .tile h2 { font-size:1.25rem; }.entry-grid .tile p { font-size:.88rem; }
- .index { font-size:.62rem; }.intro-art { border-radius:18px; }.art-scene { width:min(100%,380px); }
+ .index { font-size:.62rem; }.intro-art { border-radius:18px; }
+}
+
+/* Điều khiển nhỏ như Bảng A; vẫn có nhãn khi dùng bàn phím hoặc trình đọc màn hình. */
+.theme-round {
+ width:40px;height:40px;min-height:40px;border-radius:50%;position:relative;overflow:hidden;
+ padding:0;flex:none;color:var(--pri);border:1px solid transparent;
+ background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(115deg,#2355ad,#78a0ec) border-box;
+}
+.theme-round .a-theme-glyph,.theme-round svg { position:absolute;inset:0;margin:auto;width:21px;height:21px;pointer-events:none; }
+.theme-round svg { fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:rotate(-20deg); }
+.theme-round[data-previous=auto] [data-glyph=auto],.theme-round[data-previous=light] [data-glyph=light],.theme-round[data-previous=dark] [data-glyph=dark] { transform:rotate(20deg); }
+.theme-round[data-mode=auto] [data-glyph=auto],.theme-round[data-mode=light] [data-glyph=light],.theme-round[data-mode=dark] [data-glyph=dark] { opacity:1;transform:none; }
+@media(prefers-reduced-motion:no-preference){ .theme-round.theme-moving svg { transition:opacity .35s ease,transform .35s ease; } }
+
+.author-credit { list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:6px;font-size:.92rem;color:var(--muted); }
+.author-credit li { display:flex;align-items:center;gap:8px; }
+.author-credit b { color:var(--ink); }
+.author-credit svg { flex:none;width:29px;height:29px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--pri);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+
+/* Dùng cùng bảng màu cho màn chiếu và toàn bộ ô gõ thật. */
+.projector-screen,.code-stack {
+ --py-fg:#e1ecff;--py-keyword:#f6a7ef;--py-function:#8bf0d2;--py-variable:#a7c9ff;
+ --py-number:#ffd59b;--py-string:#f4d58a;--py-comment:#9eb3cf;--py-operator:#d3e2fa;
+}
+.py-keyword{color:var(--py-keyword)}.py-function{color:var(--py-function)}.py-variable{color:var(--py-variable)}
+.py-number{color:var(--py-number)}.py-string{color:var(--py-string)}.py-comment{color:var(--py-comment)}.py-operator{color:var(--py-operator)}
+.code-stack { position:relative;min-width:0;flex:1; }
+.editor .code-stack pre,.editor .code-stack textarea {
+ position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;margin:0;
+ border:0;padding:15px 12px;white-space:pre;tab-size:4;font:inherit;letter-spacing:inherit;direction:ltr;text-align:left;
+}
+.editor .code-stack pre { visibility:hidden;color:var(--py-fg);pointer-events:none;overflow:hidden; }
+.editor .code-stack.ink-ready pre {visibility:visible;}
+.editor .code-stack textarea { color:var(--py-fg);caret-color:var(--py-fg);background:transparent;overflow:auto; }
+.editor .code-stack.ink-ready textarea {color:transparent;}
+.editor .code-stack.ink-ready textarea::selection{background:#7ba3fc60;color:transparent;}
+.editor .code-stack pre,.editor .code-stack textarea { scrollbar-width:none; }
+.editor .code-stack pre::-webkit-scrollbar,.editor .code-stack textarea::-webkit-scrollbar { display:none; }
+@media(forced-colors:active){
+ .editor .code-stack pre{display:none}.editor .code-stack textarea,.editor .code-stack.ink-ready textarea{color:CanvasText;caret-color:CanvasText;background:Canvas;}
+ .editor .code-stack.ink-ready textarea::selection{color:HighlightText;background:Highlight;}
+}
+
+.projector-scene {
+ min-height:315px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+ align-items:center;gap:10px;padding:24px 17px 28px 8px;
+ background:radial-gradient(ellipse at 25% 68%,var(--soft),transparent 62%);
+}
+.solo-typist { display:block;width:100%;height:auto;align-self:end; }
+.projector { min-width:0;position:relative;align-self:center;padding-bottom:12px; }
+.projector-roller{height:9px;width:calc(100% + 8px);margin-inline:-4px;border-radius:8px;background:linear-gradient(#6680aa,#293d6a);box-shadow:0 5px 8px #0c173940;position:relative;z-index:1;}
+.projector-screen{
+ overflow:hidden;border:1px solid #5474aa;border-top:0;border-radius:0 0 10px 10px;color:var(--py-fg);
+ background:linear-gradient(140deg,#14274d,#0d1a35 90%);box-shadow:0 8px 24px #1224513b;
+}
+.projector-title{display:flex;align-items:center;gap:6px;background:#1e345d;padding:9px;color:#d6e5ff;font:700 .72rem/1.1 ui-monospace,monospace;}
+.projector-title i{width:7px;height:7px;border-radius:100%;background:#89e7cb;flex:none;}
+.projector-title b{margin-left:auto;font-size:.59rem;letter-spacing:.07em;color:#9fbcf2;}
+.projector-code{
+ min-height:12.8em;margin:0;padding:13px 8px 9px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;
+ font:clamp(.69rem,1.12vw,.86rem)/1.65 ui-monospace, "Cascadia Code", monospace;
+}
+.projector-code code{font:inherit;}
+.projector-output{visibility:hidden;min-height:2.8em;margin:0 8px 8px;padding:6px;border:1px solid #355679;border-radius:7px;background:#173753;color:#a7efdb;font-size:.68rem;overflow-wrap:anywhere;}
+.projector-output.on{visibility:visible;}
+.projector-output span{font-weight:700;margin-right:.3rem;}
+.projector-handle{position:absolute;left:calc(50% - 2px);bottom:2px;width:4px;height:11px;border-radius:3px;background:#526e99;}
+.projector-handle::after{content:"";position:absolute;left:-3px;bottom:0;width:10px;height:5px;background:#6685b9;border-radius:5px;}
+@media(max-width:695px){
+ .projector-scene {min-height:0;padding:18px 8px 17px 1px;gap:5px;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);}
+ .projector-code {font-size:clamp(.61rem,2.65vw,.76rem);padding:9px 5px 7px;}
+ .projector-title {padding:7px 6px;font-size:.63rem;}
+ .brand small{margin-bottom:2px;}
 }

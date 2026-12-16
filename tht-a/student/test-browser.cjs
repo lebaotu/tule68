@@ -36,10 +36,21 @@ async function run(){
   const popup=teacher.waitForEvent('popup');
   await teacher.locator('#welcomeScreen a[href="student/index.html"]').click();
   const welcome=await popup;
-  await welcome.waitForFunction(()=>document.querySelector('.brand img').naturalWidth>500 && document.querySelector('.art-scene img').naturalWidth>0);
+  await welcome.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>500 && document.querySelector('.solo-typist')?.naturalWidth>0);
   assert.match(welcome.url(),/\/tule68\/tht-a\/student\/index\.html$/);
   await welcome.getByRole('heading',{name:'Phòng làm bài Tin học trẻ Bảng A'}).waitFor();
   assert.equal(await welcome.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  const cycle=welcome.locator('#theme');
+  for(const [i,mode] of ['auto','light','dark','auto'].entries()){
+    assert.equal(await cycle.getAttribute('data-mode'),mode);
+    const box=await cycle.evaluate((b,mode)=>{const a=b.getBoundingClientRect(),c=b.querySelector('[data-glyph="'+mode+'"]').getBoundingClientRect();return [a.width,a.height,Math.abs(a.x+a.width/2-c.x-c.width/2),Math.abs(a.y+a.height/2-c.y-c.height/2)];},mode);
+    assert.deepEqual(box,[40,40,0,0]);
+    if(i<3)await cycle.click();
+  }
+  assert.equal(await cycle.getAttribute('data-mode'),'auto');
+  assert.match(await cycle.getAttribute('aria-label'),/Tự động/);
+  assert.match(await welcome.locator('.author-credit').innerText(),/Lê Bảo Tú[\s\S]+Giáo viên Tin học/);
+  assert.equal(await welcome.locator('#projectionInk .py-keyword').count(),3);
   if(env)await welcome.screenshot({path:path.join(env,'chao-online-1280.png'),fullPage:true});
   await welcome.close();await teacher.close();
   console.log('PASS · Từ Bảng A mở tab học sinh cùng đường dẫn; logo HNH và hoạt cảnh tải trên web');
@@ -50,6 +61,19 @@ async function run(){
   await p.goto(file);await p.locator('#demo').click();await start(p);
   await expectRun(p,'a, b = map(int, input().split())\nprint(a + b)','Đúng');
   assert.match(await p.locator('#result').innerText(),/2\/2/);
+  await expectRun(p,'def tong(a, b):\n    if b < 0:  # Số âm\n        return a - abs(b)\n    return a + b\na, b = map(int, input().split())\nprint(tong(a, b))','Đúng');
+  assert.equal(await p.locator('#codeInk .py-keyword').first().textContent(),'def');
+  assert.equal(await p.locator('#codeInk .py-comment').first().textContent(),'# Số âm');
+  const mirror=await p.evaluate(()=>[document.querySelector('#code').value,document.querySelector('#codeInk').textContent]);
+  assert.equal(mirror[0],mirror[1]);
+  const alignment=await p.evaluate(()=>['code','codeInk'].map(id=>{
+    const f=getComputedStyle(document.getElementById(id));return [f.textAlign,f.paddingLeft,f.fontSize,f.lineHeight];
+  }));
+  assert.equal(alignment[0][0],'left');assert.deepEqual(alignment[0],alignment[1]);
+  await p.locator('#code').fill('x = "<span>không phải HTML</span>"');
+  assert.equal(await p.locator('#codeInk span span').count(),0);
+  assert.match(await p.locator('#codeInk .py-string').textContent(),/<span>/);
+  await expectRun(p,'def tong(a, b):\n    if b < 0:  # Số âm\n        return a - abs(b)\n    return a + b\na, b = map(int, input().split())\nprint(tong(a, b))','Đúng');
   if(env)await p.screenshot({path:path.join(env,'phong-1280.png')});
   await expectRun(p,'print(0)','Sai kết quả');
   await expectRun(p,'while True:\n    pass','Quá thời gian');
@@ -67,13 +91,19 @@ async function run(){
 
   const o=await browser.newPage({viewport:{width:390,height:860},colorScheme:'dark'});
   await o.goto(web);
-  await o.waitForFunction(()=>document.querySelector('.brand img').naturalWidth>500 && document.querySelector('.art-scene img').naturalWidth>0);
+  await o.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>500 && document.querySelector('.solo-typist')?.naturalWidth>0);
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   if(env)await o.screenshot({path:path.join(env,'chao-online-390.png'),fullPage:true});
   await o.locator('#demo').click();await start(o);
   await expectRun(o,'a, b = map(int, input().split())\nprint(a + b)','Đúng');
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-  if(env)await o.screenshot({path:path.join(env,'phong-390.png'),fullPage:true});
+  if(env){
+    await o.screenshot({path:path.join(env,'phong-390.png'),fullPage:true});
+    await o.setViewportSize({width:1280,height:880});
+    await o.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+    await expectRun(o,'def tong(a, b):\n    if b < 0:  # Số âm\n        return a - abs(b)\n    return a + b\na, b = map(int, input().split())\nprint(tong(a, b))','Đúng');
+    await o.screenshot({path:path.join(env,'goc-code-online-1280.png')});
+  }
   await o.close();
   console.log('PASS · Cùng giao diện online HTTP, 390 px tối, chạy Python thật');
 
