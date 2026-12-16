@@ -113,3 +113,23 @@ Sửa:
 - `tht-a/index.html`, chỉ thêm thẻ script của năm đợt metadata trong khối ngân hàng.
 
 Không sửa 1.500 bài cũ, không sửa `bank_loader.js`, không sửa giao diện, không sửa `scripts/`.
+
+## Sửa lỗi sau khi rà soát PR #10
+
+1. Sinh lại test cho 33 bài: 31 bài có test trùng dữ liệu vào (DS126–DS151, LH170, LH171, TG148, TG149, TG155) và thêm LH158, LH168. LH159 cũng thuộc nhóm này nhưng đã được thay bằng bài mới ở mục 2. Mỗi bài có đúng 10 test với dữ liệu vào khác nhau, gồm test biên và test lớn; N và X/Y/R thay đổi, không còn tham số nào cố định. Đáp án được tính bằng cách chạy lời giải tham chiếu. LH170, LH171 giữ test của Subtest 1 trong giới hạn N <= 8.
+2. Thay 9 bài trùng đáp án với bài khác bằng bài mới cùng mã, cùng dạng, cùng mức độ và cùng nhóm:
+   - DT131: BỐN VẬT CÙNG MÀU
+   - DT142: SỐ BẠN DƯ NGOÀI NHÓM
+   - DT148: SỐ HỘP CHƯA CÓ QUÀ
+   - LH217: VIỀN TAM GIÁC VUÔNG CÂN
+   - LH159: ĐẾM SỐ LẺ TRÊN HÀNG
+   - LH177: ĐẾM BỘI BA TRÊN CỘT
+   - CK139: GHẾ TRỐNG SAU KHI XẾP
+   - LH137: XE ĐỨNG SÁT Ô ĐÍCH
+   - LH148: HAI TƯỢNG CÙNG MÀU Ô
+
+   Mỗi bài mới có câu chuyện 85–110 từ, nhắc tên Trường Tiểu học Huỳnh Ngọc Huệ, 10 test và 2 ví dụ có giải thích.
+3. DS152–DS176: đổi phần cuối dãy "a_1 đến a_i" và "a_1, a_2, ..., a_i" thành "a_1 đến a_N" và "a_1, a_2, ..., a_N" (76 chỗ). Giữ nguyên "phần tử a_i" vì đó là cách gọi phần tử chung.
+4. Sửa 15 tiêu đề cụt nghĩa hoặc thiếu dấu, vẫn từ 2 đến 5 từ, viết hoa, không trùng: TU187 Ô LỚN NHẤT DƯỚI X, SH131 CẶP NGUYÊN TỐ CÙNG NHAU, CK150 GHẾ TRỐNG GIỮA HAI GHẾ, TU184 SỐ Ô CHIA HẾT K, CK152 CHỮ SỐ CUỐI LŨY THỪA, DS126 TỔNG HÀNG CỘNG CHỈ SỐ, DS127 TỔNG CỘT NHÂN CHỈ SỐ, MP150 KHÔI PHỤC RỒI KIỂM TRA, CS140 VỊ TRÍ LỆCH LỚN NHẤT, TG143 PHÚT ĐẾN MỐC ĐỐI XỨNG, TG144 PHÚT TỚI MỐC CÂN CHỮ, XK140 DỊCH CHỮ A ĐẾN M, TT145 HAI CẠNH DIỆN TÍCH LỚN, TU174 GHÉP THÊM PHÍ SƠN, DS168 TỔNG HÀNG ĐƠN VỊ LẺ.
+
+Kết quả kiểm tra lại: lời giải tham chiếu khớp 5.000/5.000 test và 1.000/1.000 ví dụ của 500 bài mới. scripts/validate_bank.py: 2.000 bài, 24.000 test kể cả ví dụ, 0 lỗi. Bài có test trùng dữ liệu vào: 31 trước khi sửa, 0 sau khi sửa. Bài có tham số cố định: 25 trước khi sửa, 0 sau khi sửa. Không còn chỗ ghi cuối dãy bằng a_i. Tiêu đề sai quy tắc hoặc trùng: 0. Chạy 9 bài thay thế trên dữ liệu ngẫu nhiên và so với các bài cùng dạng hoặc cùng nhóm: không bài nào trùng đáp án. Ứng dụng mở từ bản sao thử: 2.000 bài, 0 lỗi trên console. Việc viết lại khuôn câu chuyện chung của 500 bài vẫn để lại cho lần sau.
