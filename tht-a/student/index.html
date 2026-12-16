@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>Phòng làm bài · Tin học trẻ Bảng A</title>
-<link rel="icon" href="logo-hnh.jpeg"><link rel="stylesheet" href="student.css?v=online-3">
-<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js"></script><script defer src="student.js?v=online-3"></script>
+<link rel="icon" href="logo-hnh.jpeg"><link rel="stylesheet" href="student.css?v=online-4">
+<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js"></script><script defer src="student.js?v=online-4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
@@ -26,10 +26,6 @@
           <p class="intro-tag"><span aria-hidden="true"></span> HỘI THI TIN HỌC TRẺ · BẢNG A</p>
           <h1>Phòng làm bài<br><em>Tin học trẻ Bảng A</em></h1>
           <p class="intro-lead">Đọc đề, viết Python và xem kết quả chạy ngay trên máy.</p>
-          <ul class="author-credit" aria-label="Thông tin tác giả">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span><b>Tác giả:</b> Lê Bảo Tú</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg><span><b>Chức vụ:</b> Giáo viên Tin học</span></li>
-          </ul>
         </div>
         <div class="entry-grid">
           <article class="tile"><span class="index">01 / KHÔNG TÍNH GIỜ</span><h2>Luyện tập</h2><p>Làm đề mẫu, chạy ví dụ và tự sửa bài.</p><button id="demo" class="primary">Mở đề luyện mẫu <span aria-hidden="true">›</span></button></article>
@@ -40,6 +36,10 @@
           <div class="actions"><input type="url" id="joinLink" placeholder="https://…"><button id="joinOpen" class="primary">Mở phòng thi</button></div>
           <p>Hoặc <label class="inline-file">mở tệp đề JSON thầy phát <input id="file" type="file" accept=".json,application/json"></label>.</p>
         </section>
+          <ul class="author-credit" aria-label="Thông tin tác giả">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span><b>Tác giả:</b> Lê Bảo Tú</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg><span><b>Chức vụ:</b> Giáo viên Tin học</span></li>
+          </ul>
       </section>
       <section id="gate" class="gate tile" hidden>
         <div class="eyebrow" id="gateMode"></div><h1 id="gateTitle"></h1>
@@ -82,5 +82,14 @@
   <p id="message" role="alert"></p>
 </main>
 <dialog id="confirmSubmit"><h2>Chốt bài làm?</h2><p>Sau bước này em không sửa được bài trong lần làm hiện tại.</p><form method="dialog" class="actions"><button class="soft" value="cancel" autofocus>Tiếp tục làm</button><button class="primary" value="submit">Chốt bài</button></form></dialog>
-<footer class="shell"><span>Phòng làm bài · Tin học trẻ Bảng A</span></footer>
+<footer class="shell school-note" id="schoolNote" aria-label="Lời hay mỗi ngày">
+  <figure class="school-quote">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h5v7a5 5 0 0 1-5 5v-3a2 2 0 0 0 2-2H5V8a2 2 0 0 1 1-2zm9 0h5v7a5 5 0 0 1-5 5v-3a2 2 0 0 0 2-2h-3V8a2 2 0 0 1 1-2z"/></svg>
+    <div aria-live="polite" aria-atomic="true">
+      <blockquote id="schoolSaying">Có công mài sắt, có ngày nên kim.</blockquote>
+      <figcaption id="schoolSayingType">Tục ngữ Việt Nam</figcaption>
+    </div>
+  </figure>
+  <button id="nextSchoolSaying" type="button" class="soft quote-next">Câu khác <span aria-hidden="true">›</span></button>
+</footer>
 </body></html>

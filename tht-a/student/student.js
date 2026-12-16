@@ -10,7 +10,12 @@
   const resumeKey='tht-a-student:resume:v1';
   const err=m=>{$('message').textContent=m||'';};
   const dt=n=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(n)+' (giờ Việt Nam)';
-  function setView(id){for(const view of ['lobby','gate','workspace','finished'])$(view).hidden=id!==view;$('entryStage').hidden=id!=='lobby'&&id!=='gate';}
+  function setView(id){
+    for(const view of ['lobby','gate','workspace','finished'])$(view).hidden=id!==view;
+    const entry=id==='lobby'||id==='gate';
+    $('entryStage').hidden=!entry;
+    $('schoolNote').hidden=!entry;
+  }
   function stopTimer(){if(timer)clearInterval(timer);timer=null;}
   function persist(){
     try{localStorage.setItem(key(),JSON.stringify(attempt));$('saveStatus').textContent='Đã lưu trên máy';}
@@ -246,6 +251,26 @@
     renderTheme();
   };
   media.addEventListener?.('change',renderTheme);renderTheme();
+  // Đổi câu theo ngày Việt Nam, không tự nhảy giữa lúc học sinh đang đọc.
+  const schoolSayings=[
+    ['Có công mài sắt, có ngày nên kim.','Tục ngữ Việt Nam'],
+    ['Muốn sang thì bắc cầu Kiều,\nMuốn con hay chữ thì yêu lấy thầy.','Ca dao Việt Nam'],
+    ['Mỗi lần sửa một lỗi, em lại hiểu bài thêm một chút.','Lời nhắc phòng Tin'],
+    ['Công cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.','Ca dao Việt Nam'],
+    ['Đi một ngày đàng, học một sàng khôn.','Tục ngữ Việt Nam'],
+    ['Tôn sư trọng đạo.','Thành ngữ'],
+    ['Học thầy không tày học bạn.','Tục ngữ Việt Nam'],
+    ['Bầu ơi thương lấy bí cùng,\nTuy rằng khác giống nhưng chung một giàn.','Ca dao Việt Nam'],
+    ['Uống nước nhớ nguồn.','Tục ngữ Việt Nam']
+  ];
+  let sayingIndex=Math.floor((Date.now()+7*3600000)/86400000)%schoolSayings.length;
+  function renderSchoolSaying(){
+    const [line,type]=schoolSayings[sayingIndex];
+    $('schoolSaying').textContent=line;
+    $('schoolSayingType').textContent=type;
+  }
+  renderSchoolSaying();
+  $('nextSchoolSaying').onclick=()=>{sayingIndex=(sayingIndex+1)%schoolSayings.length;renderSchoolSaying();};
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const demoCode=['def so_sanh(a, b):','    if a == b:','        print("Hai số bằng nhau")','    else:','        print(max(a, b))','','so_sanh(7, 7)'].join('\n');
   let shown=demoCode.length, stay=0;

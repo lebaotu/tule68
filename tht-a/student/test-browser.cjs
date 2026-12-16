@@ -50,6 +50,17 @@ async function run(){
   assert.equal(await cycle.getAttribute('data-mode'),'auto');
   assert.match(await cycle.getAttribute('aria-label'),/Tự động/);
   assert.match(await welcome.locator('.author-credit').innerText(),/Lê Bảo Tú[\s\S]+Giáo viên Tin học/);
+  async function checkSchoolNote(page){
+    assert.equal(await page.evaluate(()=>document.querySelector('.entry-grid').getBoundingClientRect().bottom<
+      document.querySelector('.author-credit').getBoundingClientRect().top),true);
+    const q=page.locator('#schoolSaying'), first=await q.innerText();
+    assert(first.trim());await page.locator('#nextSchoolSaying').click();
+    assert.notEqual(await q.innerText(),first);
+    for(let i=0;i<8;i++)await page.locator('#nextSchoolSaying').click();
+    assert.equal(await q.innerText(),first);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  }
+  await checkSchoolNote(welcome);
   assert.equal(await welcome.locator('#projectionInk .py-keyword').count(),3);
   if(env)await welcome.screenshot({path:path.join(env,'chao-online-1280.png'),fullPage:true});
   await welcome.close();await teacher.close();
@@ -93,8 +104,10 @@ async function run(){
   await o.goto(web);
   await o.waitForFunction(()=>document.querySelector('.brand img')?.naturalWidth>500 && document.querySelector('.solo-typist')?.naturalWidth>0);
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await checkSchoolNote(o);
   if(env)await o.screenshot({path:path.join(env,'chao-online-390.png'),fullPage:true});
   await o.locator('#demo').click();await start(o);
+  assert.equal(await o.locator('#schoolNote').isVisible(),false);
   await expectRun(o,'a, b = map(int, input().split())\nprint(a + b)','Đúng');
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   if(env){

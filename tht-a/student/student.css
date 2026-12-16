@@ -158,3 +158,23 @@ body { background-image:linear-gradient(90deg,color-mix(in srgb,var(--line) 46%,
  .projector-title {padding:7px 6px;font-size:.63rem;}
  .brand small{margin-bottom:2px;}
 }
+
+/* Hành động của học sinh đứng trước ghi công; lời hay chỉ hiện ở màn vào. */
+.entry-copy .author-credit{margin:13px 0 0;}
+footer.school-note {
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ margin-bottom:24px;padding:14px 16px;border:1px solid var(--line);border-radius:17px;
+ background:var(--surface);box-shadow:var(--shadow);
+}
+.school-quote {display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;min-width:0;margin:0;}
+.school-quote>svg{width:34px;height:34px;padding:7px;border-radius:9px;fill:var(--pri);background:var(--soft);}
+.school-quote blockquote{margin:0;color:var(--ink);font:650 clamp(1rem,2vw,1.24rem)/1.33 Baloo,system-ui;white-space:pre-line;overflow-wrap:anywhere;}
+.school-quote figcaption{margin:3px 0 0;color:var(--muted);font-size:.78rem;}
+.quote-next{min-height:36px;flex:none;gap:6px;font-size:.79rem;}
+.quote-next span{font-size:1.3rem;line-height:.75;}
+@media(max-width:510px){
+ footer.school-note{gap:9px;padding:11px 12px;}
+ .school-quote{grid-template-columns:27px minmax(0,1fr);gap:8px;}
+ .school-quote>svg{width:27px;height:27px;padding:6px;}
+ .quote-next{min-height:44px;}
+}
