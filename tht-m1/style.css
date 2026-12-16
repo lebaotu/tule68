@@ -200,3 +200,19 @@ body,.app-shell,.main-wrap,#viewer,#pages,.page{margin:0!important;padding-top:0
  #syncCard .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #syncCard .row button{padding:10px 5px;line-height:1.3;height:100%}
 }
+
+/* Khung Đồng bộ thu gọn khi đã kết nối */
+.sync-compact{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;animation:syncCompactIn .22s var(--ease) both}
+.sync-compact[hidden]{display:none!important}
+.sync-compact-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 260px}
+.sync-compact-info>.ic{flex:none;width:24px;height:24px;color:var(--pri)}
+.sync-compact-error .sync-compact-info>.ic{color:var(--red)}
+.sync-compact-text{display:flex;flex-direction:column;min-width:0}
+.sync-compact-text strong{font-family:var(--font-head);font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+#syncCompactStatus{color:var(--muted);font-size:.86rem;font-weight:600;overflow-wrap:anywhere}
+#syncCompactStatus.warn{color:var(--red)}
+.sync-compact-actions{display:flex;gap:8px;flex:none}
+#syncCard.sync-is-collapsed{padding-top:14px;padding-bottom:14px}
+@keyframes syncCompactIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:680px){.sync-compact-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.sync-compact-actions button{padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){.sync-compact{animation:none}}

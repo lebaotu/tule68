@@ -2,6 +2,9 @@
 // Dùng bản tiếng Việt làm khóa. Giá trị lưu trong kho luôn giữ nguyên.
 const translations = {
   "Đồng bộ Google Drive": "Google Drive sync",
+  "Đã kết nối Google Drive": "Connected to Google Drive",
+  "Cài đặt": "Settings",
+  "Thu gọn": "Collapse",
   "Địa chỉ đồng bộ": "Sync URL",
   "Mã kết nối": "Connection key",
   "Hiện mã kết nối": "Show connection key",
