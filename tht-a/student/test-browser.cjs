@@ -53,14 +53,24 @@ async function run(){
   async function checkSchoolNote(page){
     assert.equal(await page.evaluate(()=>document.querySelector('.entry-grid').getBoundingClientRect().bottom<
       document.querySelector('.author-credit').getBoundingClientRect().top),true);
-    const q=page.locator('#schoolSaying'), first=await q.innerText();
-    assert(first.trim());await page.locator('#nextSchoolSaying').click();
-    assert.notEqual(await q.innerText(),first);
-    for(let i=0;i<8;i++)await page.locator('#nextSchoolSaying').click();
-    assert.equal(await q.innerText(),first);
+    assert(await page.locator('#schoolSaying').innerText());
+    assert.equal(await page.locator('#nextSchoolSaying').count(),0);
+    assert.equal(await page.locator('#schoolNote').evaluate(el=>el.getBoundingClientRect().width<=490.02),true);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   }
   await checkSchoolNote(welcome);
+  assert.equal(await welcome.locator('#pauseSchoolSaying').isVisible(),false);
+  const palette=page=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--welcome-bg').trim());
+  assert.equal(await palette(welcome),await palette(teacher));
+  await cycle.click();await cycle.click();
+  await teacher.waitForFunction(()=>document.documentElement.dataset.themePref==='dark');
+  assert.equal(await palette(welcome),await palette(teacher));
+  const backdrop=await welcome.locator('#studentBackdrop').evaluate(x=>getComputedStyle(x).backgroundImage);
+  assert.equal(backdrop,await teacher.locator('#welcomeScreen').evaluate(x=>getComputedStyle(x).backgroundImage));
+  await teacher.locator('#aTheme').click();
+  await welcome.waitForFunction(()=>document.documentElement.dataset.themePref==='auto');
+  assert.equal(await palette(welcome),await palette(teacher));
+
   assert.equal(await welcome.locator('#projectionInk .py-keyword').count(),3);
   if(env)await welcome.screenshot({path:path.join(env,'chao-online-1280.png'),fullPage:true});
   await welcome.close();await teacher.close();
@@ -134,7 +144,8 @@ async function run(){
 
   const timed=await browser.newPage();
   const begins=Date.UTC(2026,11,17,1,0,0);
-  await timed.clock.install({time:new Date(begins-1000)});
+  await timed.clock.install({time:new Date(begins-31000)});
+  await timed.clock.pauseAt(new Date(begins-30000));
   const published={...draft('web-timer'),starts:begins};
   await timed.goto(web);await timed.locator('#join').click();
   await timed.locator('#joinLink').fill('https://example.invalid/student/#room='+R.encode(published));
@@ -144,13 +155,36 @@ async function run(){
   await timed.locator('#joinOpen').click();
   if(env)await timed.screenshot({path:path.join(env,'cho-mo-online.png'),fullPage:true});
   assert.equal(await timed.locator('#start').isDisabled(),true);
-  await timed.clock.fastForward(31e3);await start(timed);
+  await timed.clock.fastForward(60e3);await start(timed);
   assert.match(await timed.locator('#clock').innerText(),/00:3[01]/);
   await timed.locator('#code').fill('print(42)');await timed.clock.fastForward(31e3);
   await timed.locator('#finished').waitFor();assert.equal(await timed.locator('#workspace').isVisible(),false);
   if(env)await timed.screenshot({path:path.join(env,'phong-het-gio.png')});
   await timed.close();
   console.log('PASS · Dán link đúng Bảng A, vào muộn online vẫn kết thúc cùng giờ; màn hình kết thúc giữ nút tải');
+  const word=await browser.newPage({reducedMotion:'no-preference'});
+  const clockOrigin=new Date(2026,11,17,9,0,0);
+  await word.clock.install({time:clockOrigin});
+  await word.clock.pauseAt(new Date(clockOrigin.getTime()+1000));
+  await word.goto(web);
+  const saying=()=>word.locator('#schoolSaying').innerText();
+  const original=await saying();
+  await word.clock.fastForward(11900);
+  assert.equal(await saying(),original);
+  await word.clock.fastForward(200);
+  const second=await saying();assert.notEqual(second,original);
+  await word.locator('#pauseSchoolSaying').click();
+  await word.mouse.move(0,0);
+  await word.clock.fastForward(25000);assert.equal(await saying(),second);
+  await word.locator('#pauseSchoolSaying').click();await word.mouse.move(0,0);
+  await word.clock.fastForward(12100);assert.notEqual(await saying(),second);
+  await word.emulateMedia({reducedMotion:'reduce'});
+  await word.locator('#pauseSchoolSaying').waitFor({state:'hidden'});
+  const still=await saying();
+  await word.clock.fastForward(13000);assert.equal(await saying(),still);
+  await word.close();
+  console.log('PASS · Lời hay đổi đúng 12 giây, tạm dừng được, giảm chuyển động giữ câu tĩnh');
+
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;server.close();});

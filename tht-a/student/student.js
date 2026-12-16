@@ -15,6 +15,8 @@
     const entry=id==='lobby'||id==='gate';
     $('entryStage').hidden=!entry;
     $('schoolNote').hidden=!entry;
+    $('studentBackdrop').hidden=!entry;
+    syncSchoolCycle();
   }
   function stopTimer(){if(timer)clearInterval(timer);timer=null;}
   function persist(){
@@ -234,24 +236,25 @@
     try{const saved=JSON.parse(ev.newValue);if(saved.closed){attempt=saved;finish(saved.reason);}}catch{}
   });
   window.addEventListener('pageshow',tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
-  const modes=['auto','light','dark'], names=['Tự động','Sáng','Tối'], media=matchMedia('(prefers-color-scheme: dark)');
-  let appearance='auto';try{appearance=localStorage.getItem('tht-a-student:theme')||'auto';}catch{}
-  if(!modes.includes(appearance))appearance='auto';
+  const appTheme=window.THTAppearance, modes=appTheme.modes, names=appTheme.names;
+  let appearance=appTheme.load();
   function renderTheme(){
     const i=modes.indexOf(appearance), btn=$('theme');
-    document.documentElement.dataset.theme=appearance==='dark'||(appearance==='auto'&&media.matches)?'dark':'light';
-    if(btn.dataset.mode!==appearance){btn.dataset.previous=btn.dataset.mode;btn.dataset.mode=appearance;}
+    appTheme.paint(appearance);
+    const glyph=appTheme.glyph(appearance);
+    if(btn.dataset.mode!==glyph){btn.dataset.previous=btn.dataset.mode;btn.dataset.mode=glyph;}
     const label='Giao diện: '+names[i]+'. Bấm để chuyển sang '+names[(i+1)%3];
     btn.setAttribute('aria-label',label);btn.title=label;
   }
   $('theme').onclick=()=>{
     $('theme').classList.add('theme-moving');
-    appearance=modes[(modes.indexOf(appearance)+1)%3];
-    try{localStorage.setItem('tht-a-student:theme',appearance);}catch{}
+    appearance=modes[(modes.indexOf(appearance)+1)%modes.length];
+    appTheme.save(appearance);
     renderTheme();
   };
-  media.addEventListener?.('change',renderTheme);renderTheme();
-  // Đổi câu theo ngày Việt Nam, không tự nhảy giữa lúc học sinh đang đọc.
+  appTheme.watch(pref=>{if(appearance!==pref){appearance=pref;renderTheme();}},renderTheme);
+  renderTheme();
+
   const schoolSayings=[
     ['Có công mài sắt, có ngày nên kim.','Tục ngữ Việt Nam'],
     ['Muốn sang thì bắc cầu Kiều,\nMuốn con hay chữ thì yêu lấy thầy.','Ca dao Việt Nam'],
@@ -261,7 +264,14 @@
     ['Tôn sư trọng đạo.','Thành ngữ'],
     ['Học thầy không tày học bạn.','Tục ngữ Việt Nam'],
     ['Bầu ơi thương lấy bí cùng,\nTuy rằng khác giống nhưng chung một giàn.','Ca dao Việt Nam'],
-    ['Uống nước nhớ nguồn.','Tục ngữ Việt Nam']
+    ['Uống nước nhớ nguồn.','Tục ngữ Việt Nam'],
+    ['Ăn quả nhớ kẻ trồng cây.','Tục ngữ Việt Nam'],
+    ['Một cây làm chẳng nên non,\nBa cây chụm lại nên hòn núi cao.','Ca dao Việt Nam'],
+    ['Học ăn, học nói, học gói, học mở.','Tục ngữ Việt Nam'],
+    ['Tiên học lễ, hậu học văn.','Châm ngôn giáo dục'],
+    ['Bài khó thì chia nhỏ, làm từng bước.','Lời nhắc phòng Tin'],
+    ['Khi bạn gặp khó, hãy gợi ý thay vì làm hộ.','Lời nhắc phòng Tin'],
+    ['Một lời cảm ơn nhỏ cũng làm ngày của ai đó vui hơn.','Lời nhắc mỗi ngày']
   ];
   let sayingIndex=Math.floor((Date.now()+7*3600000)/86400000)%schoolSayings.length;
   function renderSchoolSaying(){
@@ -269,9 +279,28 @@
     $('schoolSaying').textContent=line;
     $('schoolSayingType').textContent=type;
   }
-  renderSchoolSaying();
-  $('nextSchoolSaying').onclick=()=>{sayingIndex=(sayingIndex+1)%schoolSayings.length;renderSchoolSaying();};
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let schoolTimer=null, quotePaused=false, quoteHover=false;
+  function syncSchoolCycle(){
+    clearTimeout(schoolTimer);schoolTimer=null;
+    const reduced=motion.matches;
+    const control=$('pauseSchoolSaying');
+    control.hidden=reduced;
+    control.dataset.paused=String(quotePaused);
+    const label=quotePaused?'Tiếp tục đổi lời hay':'Tạm dừng đổi lời hay';
+    control.setAttribute('aria-label',label);control.title=label;
+    if($('schoolNote').hidden||document.hidden||reduced||quoteHover||quotePaused)return;
+    schoolTimer=setTimeout(()=>{
+      sayingIndex=(sayingIndex+1)%schoolSayings.length;
+      renderSchoolSaying();syncSchoolCycle();
+    },12000);
+  }
+  $('schoolNote').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){quoteHover=true;syncSchoolCycle();}});
+  $('schoolNote').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){quoteHover=false;syncSchoolCycle();}});
+  $('pauseSchoolSaying').onclick=()=>{quotePaused=!quotePaused;syncSchoolCycle();};
+  document.addEventListener('visibilitychange',syncSchoolCycle);
+  motion.addEventListener?.('change',syncSchoolCycle);
+  renderSchoolSaying();syncSchoolCycle();
   const demoCode=['def so_sanh(a, b):','    if a == b:','        print("Hai số bằng nhau")','    else:','        print(max(a, b))','','so_sanh(7, 7)'].join('\n');
   let shown=demoCode.length, stay=0;
   function project(n){

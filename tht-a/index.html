@@ -7,17 +7,9 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Lê Bảo Tú">
   <link rel="icon" href="assets/logo-truong.png">
-  <script>
-    (function () {
-      var t = 'auto';
-      try { t = localStorage.getItem('tht-a1-theme') || 'auto'; } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'auto';
-      var d = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme-pref', t);
-    })();
-  </script>
-  <link rel="stylesheet" href="css/app.css?v=theme-motion-1">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css?v=shared-theme-1">
 </head>
 <body>
 
@@ -951,7 +943,7 @@
     <p><label for="roomLink">Link làm bài</label> <input id="roomLink" readonly style="width:min(100%,32rem)" placeholder="Chưa tạo link"></p>
     <p class="sub-note" id="roomNote" role="status"></p>
   </dialog>
-  <script src="js/app.js?v=theme-motion-1"></script>
+  <script src="js/app.js?v=shared-theme-1"></script>
   <script src="student/room.js"></script>
   <script src="student/teacher-room.js"></script>
 </body>

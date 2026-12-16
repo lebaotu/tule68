@@ -6,3 +6,5 @@
 4. Không đưa bí mật vào link/tệp đề: đề phát nằm trong dữ liệu công khai. Nút **Phát đề** chỉ lấy nội dung và ví dụ, không lấy test chấm cuối hay lời giải. Nhập mã học sinh, không nhập họ tên. Tệp bài xuất đánh dấu thời gian phía máy học sinh; không phải chứng nhận điểm hoặc giờ nộp chính thức.
 
 Tạo ZIP từ repo: `python3 tht-a/student/pack.py Phong-lam-bai-Bang-A.zip`.
+
+**Giao diện dùng chung:** Màu, nền và tiêu đề nằm ở `tht-a/css/theme.css`; lựa chọn và danh sách chế độ nằm ở `tht-a/js/theme.js`. Hai trang online cùng địa chỉ web dùng chung lựa chọn trên trình duyệt; bản mở từ tệp chỉ tùy cách trình duyệt lưu cài đặt cho từng tệp.

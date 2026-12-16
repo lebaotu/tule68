@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>Phòng làm bài · Tin học trẻ Bảng A</title>
-<link rel="icon" href="logo-hnh.jpeg"><link rel="stylesheet" href="student.css?v=online-4">
-<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js"></script><script defer src="student.js?v=online-4"></script>
+<script src="../js/theme.js"></script><link rel="stylesheet" href="../css/theme.css">
+<link rel="icon" href="logo-hnh.jpeg"><link rel="stylesheet" href="student.css?v=online-5">
+<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="python-ink.js"></script><script defer src="student.js?v=online-5"></script>
 </head>
 <body>
+<div id="studentBackdrop" class="welcome a-student-backdrop" aria-hidden="true">
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+</div>
 <a class="skip" href="#main">Đến nội dung</a>
 <header class="site-head"><div class="shell head-inner">
   <div class="brand"><img src="logo-hnh.jpeg" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ" width="63" height="63"><div><small>TRƯỜNG TIỂU HỌC</small><b>HUỲNH NGỌC HUỆ</b></div></div>
@@ -85,11 +89,14 @@
 <footer class="shell school-note" id="schoolNote" aria-label="Lời hay mỗi ngày">
   <figure class="school-quote">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h5v7a5 5 0 0 1-5 5v-3a2 2 0 0 0 2-2H5V8a2 2 0 0 1 1-2zm9 0h5v7a5 5 0 0 1-5 5v-3a2 2 0 0 0 2-2h-3V8a2 2 0 0 1 1-2z"/></svg>
-    <div aria-live="polite" aria-atomic="true">
+    <div>
       <blockquote id="schoolSaying">Có công mài sắt, có ngày nên kim.</blockquote>
       <figcaption id="schoolSayingType">Tục ngữ Việt Nam</figcaption>
     </div>
   </figure>
-  <button id="nextSchoolSaying" type="button" class="soft quote-next">Câu khác <span aria-hidden="true">›</span></button>
+  <button id="pauseSchoolSaying" type="button" class="quote-pause" aria-label="Tạm dừng đổi lời hay" title="Tạm dừng đổi lời hay">
+    <svg class="pause-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+    <svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+  </button>
 </footer>
 </body></html>
