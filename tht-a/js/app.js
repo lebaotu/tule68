@@ -25,7 +25,7 @@
   const failHistory = () => toast('Lỗi lưu lịch sử đề trên máy này.', true);
   const examProblem = id => (!external(state.currentExam)&&state.currentExam?.items.find(it => it.problem.id === id)?.problem) || state.bankMap[id];
 
-  const LS_THEME = 'tht-a1-theme';
+  const appearance = global.THTAppearance;
   const LS_USED = 'tht-a1-used-ids';
   const LS_HIST = 'tht-a1-history';
   const LS_SETTINGS = 'tht-a1-settings';
@@ -178,32 +178,25 @@
   }
 
   /* ===== THEME ===== */
-  const THEME_MODES = ['auto', 'light', 'dark'];
-  const THEME_NAMES = ['Tự động', 'Sáng', 'Tối'];
+  const THEME_MODES = appearance.modes;
+  const THEME_NAMES = appearance.names;
   let themeSwap = null;
 
-  function resolvedTheme(pref) {
-    return pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
-      ? 'dark' : 'light';
-  }
-
-  function applyTheme(pref, animateIcon = false) {
-    if (!THEME_MODES.includes(pref)) pref = 'auto';
-    try { localStorage.setItem(LS_THEME, pref); } catch (_) {}
-    const root = document.documentElement;
-    root.dataset.theme = resolvedTheme(pref);
-    root.dataset.themePref = pref;
+  function applyTheme(pref, animateIcon = false, persist = true) {
+    pref = appearance.paint(pref);
+    if (persist) appearance.save(pref);
     const button = $('aTheme');
     const index = THEME_MODES.indexOf(pref);
     label(button, t('Giao diện: {0}. Bấm để chuyển sang {1}', t(THEME_NAMES[index]), t(THEME_NAMES[(index + 1) % 3])));
-    if (button.dataset.mode !== pref) {
+    const glyph = appearance.glyph(pref);
+    if (button.dataset.mode !== glyph) {
       button.toggleAttribute('data-animate-glyph', animateIcon);
       button.dataset.previous = button.dataset.mode;
-      button.dataset.mode = pref;
+      button.dataset.mode = glyph;
     }
   }
 
-  function switchTheme(pref) {
+  function switchTheme(pref, persist = true) {
     const root = document.documentElement;
     const canMove = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (themeSwap) {
@@ -213,15 +206,15 @@
     }
     // Chỉ trộn hai ảnh chụp nếu màu thực sự đổi; không chạy chuyển cảnh khi khởi động.
     // Trình duyệt cũ vẫn đổi màu ngay và xoay biểu tượng bằng CSS.
-    if (!canMove || root.dataset.theme === resolvedTheme(pref) || !document.startViewTransition || document.hidden) {
-      applyTheme(pref, canMove);
+    if (!canMove || root.dataset.theme === appearance.resolve(pref) || !document.startViewTransition || document.hidden) {
+      applyTheme(pref, canMove, persist);
       return;
     }
     root.classList.add('a-theme-crossfade');
     const swap = { pref, transition: null };
     themeSwap = swap;
     swap.transition = document.startViewTransition(() => {
-      if (themeSwap === swap) applyTheme(pref);
+      if (themeSwap === swap) applyTheme(pref, false, persist);
     });
     // ready có thể bị từ chối khi người dùng bấm tiếp hoặc chuyển sang tab khác.
     swap.transition.ready.catch(() => {});
@@ -238,15 +231,13 @@
   function refreshAutoTheme() {
     const root = document.documentElement;
     const pref = themeSwap?.pref || root.dataset.themePref || 'auto';
-    if (pref === 'auto' && !themeSwap && root.dataset.theme !== resolvedTheme(pref)) switchTheme(pref);
+    if (pref === 'auto' && !themeSwap && root.dataset.theme !== appearance.resolve(pref)) switchTheme(pref);
   }
   function watchSystemTheme() {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    try {
-      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', refreshAutoTheme);
-      else if (typeof mq.addListener === 'function') mq.addListener(refreshAutoTheme);
-    } catch (_) {}
+    appearance.watch(pref => {
+      const current = themeSwap?.pref || document.documentElement.dataset.themePref;
+      if (pref !== current) switchTheme(pref, false);
+    }, refreshAutoTheme);
     window.addEventListener('pageshow', refreshAutoTheme);
     window.addEventListener('focus', refreshAutoTheme);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAutoTheme(); });
@@ -1841,8 +1832,7 @@
 
   let ready;
   document.addEventListener('DOMContentLoaded', function () {
-    const savedTheme = (function () { try { return localStorage.getItem(LS_THEME) || 'auto'; } catch (_) { return 'auto'; } })();
-    applyTheme(savedTheme);
+    applyTheme(appearance.load(), false, false);
     ready=loadStorage().then(openHistory).then(migrateHistory).then(reloadHistory);
     ready.catch(failHistory);
     sync.init({ db:()=>db, active:isPinUnlocked, update:async()=>{

@@ -7,17 +7,9 @@
   <meta name="color-scheme" content="light dark">
   <meta name="author" content="Lê Bảo Tú">
   <link rel="icon" href="assets/logo-truong.png">
-  <script>
-    (function () {
-      var t = 'auto';
-      try { t = localStorage.getItem('tht-a1-theme') || 'auto'; } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = 'auto';
-      var d = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme-pref', t);
-    })();
-  </script>
-  <link rel="stylesheet" href="css/app.css?v=theme-motion-1">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css?v=shared-theme-1">
 </head>
 <body>
 
@@ -362,6 +354,10 @@
               <span>Vào soạn đề ngay</span>
               <svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
+            <a class="btn btn-lg" href="student/index.html" target="_blank" rel="noopener noreferrer">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
+              <span>Phòng làm bài</span>
+            </a>
             <button type="button" class="btn btn-lg" id="btnQuickGrade">
               <svg class="ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span>Vào chấm bài Python</span>
@@ -591,6 +587,7 @@
             <div class="sub-note">Trình bày đúng mẫu đề thi Tin học trẻ Bảng A, sẵn sàng tải Word, in hoặc tải PDF. Trên iPad nên dùng <strong>Tải PDF</strong> rồi in từ tệp PDF để bản in không kèm đường dẫn web và ngày giờ.</div>
           </div>
           <div class="toolbar-group">
+            <a class="btn" href="student/index.html" target="_blank" rel="noopener noreferrer">Phòng làm bài</a>
             <button type="button" class="btn btn-pri" data-act="dl-exam-docx">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Tải Word (.docx)
@@ -603,6 +600,7 @@
               <svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9 15 12 18 15 15"/></svg>
               Tải PDF (in từ iPad)
             </button>
+            <button type="button" class="btn" id="makeStudentRoom">Phát đề cho học sinh</button>
             <button type="button" class="btn" data-act="dl-tests-zip">
               <svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
               Tải bộ test (.zip)
@@ -935,6 +933,18 @@
   <script src="js/history.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/sync-ui.js"></script>
-  <script src="js/app.js?v=theme-motion-1"></script>
+  <dialog id="studentRoomDialog" aria-labelledby="studentRoomTitle">
+    <div class="toolbar"><h2 id="studentRoomTitle">Phát đề cho học sinh</h2><form method="dialog"><button class="btn" aria-label="Đóng">Đóng</button></form></div>
+    <p>Xuất phần đề và ví dụ được công khai. Không xuất lời giải, test chấm cuối hay thông tin đồng bộ.</p>
+    <p><label for="roomMode">Chế độ</label> <select id="roomMode"><option value="practice">Luyện tập</option><option value="exam">Vào thi</option></select></p>
+    <p id="roomTiming" hidden><label for="roomMinutes">Số phút</label> <input type="number" id="roomMinutes" min="1" max="240" value="60" style="width:5rem"> <label for="roomStarts">Giờ mở đề (giờ máy thầy)</label> <input type="datetime-local" id="roomStarts"></p>
+    <p><label for="roomKey">Mã phiên</label> <input id="roomKey" readonly> <button type="button" class="btn" id="roomNewKey">Đổi mã phiên</button></p>
+    <p><button type="button" class="btn btn-pri" id="roomDownload">Tải tệp đề học sinh</button> <button type="button" class="btn" id="roomMakeLink">Tạo link làm bài</button></p>
+    <p><label for="roomLink">Link làm bài</label> <input id="roomLink" readonly style="width:min(100%,32rem)" placeholder="Chưa tạo link"></p>
+    <p class="sub-note" id="roomNote" role="status"></p>
+  </dialog>
+  <script src="js/app.js?v=shared-theme-1"></script>
+  <script src="student/room.js"></script>
+  <script src="student/teacher-room.js"></script>
 </body>
 </html>
