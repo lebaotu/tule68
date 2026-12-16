@@ -53,6 +53,18 @@
 <a class="exam-download" id="savePdf" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Lưu tệp PDF</span></a></div>
 <div id="viewer"><div id="pages" lang="vi"></div></div></section>
 <section id="examHistory" hidden>
+<section class="card" id="syncCard" aria-labelledby="syncTitle">
+<div class="bar"><h2 id="syncTitle"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg> Đồng bộ Google Drive</h2>
+<span id="syncStatus" role="status"></span></div>
+<div class="sync-fields">
+<label>Địa chỉ đồng bộ<input id="syncUrl" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
+<div><label for="syncKey">Mã kết nối</label>
+<div class="sync-secret"><input id="syncKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button type="button" id="syncEye" aria-label="Hiện mã kết nối"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18"/></svg></button></div></div>
+</div>
+<small>Giữ riêng địa chỉ và mã kết nối, không chia sẻ cho người khác.</small>
+<div class="row"><button id="syncSave">Lưu</button><button id="syncTest">Kiểm tra kết nối</button><button class="primary" id="syncNow">Đồng bộ ngay</button><button class="danger" id="syncOff">Ngắt đồng bộ</button></div>
+</section>
 <div class="card">
 <div class="bar"><h2>Lịch sử đề</h2><button type="button" id="resetCode"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5"/></svg><span>Đặt lại số thứ tự</span></button></div>
 <p>Lịch sử lưu trên trình duyệt này, gồm đề thi và hướng dẫn chấm. Đặt lại số thứ tự không xóa đề.</p>
@@ -93,5 +105,5 @@
 <div class="bar"><small id="warning"></small><button class="primary">Lưu câu hỏi</button></div></form></dialog>
 <dialog id="pinDialog" aria-labelledby="pinTitle"><div class="pin-head"><span class="pin-ico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><h2 id="pinTitle">Nhập mã PIN</h2><p class="pin-sub">Mã PIN giúp bảo vệ kho câu hỏi và đề thi.</p></div><button type="button" id="pinClose" aria-label="Đóng">Đóng</button></div>
 <form id="access"><div class="row"><input id="pin" aria-label="Nhập mã PIN" type="password" maxlength="8" required inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN"><button class="primary">Mở khóa <span>→</span></button></div><small id="notice" role="alert"></small></form></dialog>
-<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/generators.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="i18n.js"></script><script src="history.js"></script><script src="app.js"></script><script src="export.js"></script>
+<script src="pin.js"></script><script src="data/bank.js"></script><script src="data/generators.js"></script><script src="data/images.js"></script><script src="html2canvas.min.js"></script><script src="pdf.js"></script><script src="i18n.js"></script><script src="history.js"></script><script src="exam.js"></script><script src="sync.js"></script><script src="app.js"></script><script src="sync-ui.js"></script><script src="export.js"></script>
 </body></html>
