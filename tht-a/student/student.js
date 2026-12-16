@@ -1,0 +1,214 @@
+(function(){
+  'use strict';
+  const $=s=>document.getElementById(s), R=window.THTRoom;
+  const fromFile=location.protocol==='file:';
+  const q=new URLSearchParams(location.hash.slice(1));
+  let room=null, attempt=null, active=0, runId=0, busy=false, timer=null, engine=null, storeFailed=false;
+  const newAttempt=()=>({started:0,closed:0,reason:'',candidate:'',drafts:[]});
+  const key=()=> 'tht-a-student:v1:'+room.id;
+  const resumeKey='tht-a-student:resume:v1';
+  const err=m=>{$('message').textContent=m||'';};
+  const dt=n=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(n)+' (giờ Việt Nam)';
+  function setView(id){for(const view of ['lobby','gate','workspace','finished'])$(view).hidden=id!==view;}
+  function stopTimer(){if(timer)clearInterval(timer);timer=null;}
+  function persist(){
+    try{localStorage.setItem(key(),JSON.stringify(attempt));$('saveStatus').textContent='Đã lưu trên máy';}
+    catch{storeFailed=true;$('saveStatus').textContent='Không lưu được bản nháp. Hãy tải tệp bài.';}
+  }
+  function load(r){
+    room=r;active=0;busy=false;stopTimer();stopEngine();err('');storeFailed=false;
+    attempt=newAttempt();
+    try{
+      localStorage.setItem(resumeKey,JSON.stringify(r));
+      const data=JSON.parse(localStorage.getItem(key())||'null');
+      if(data&&Array.isArray(data.drafts)){
+        attempt={...attempt,started:Number(data.started)||0,closed:Number(data.closed)||0,reason:data.reason,
+          candidate:typeof data.candidate==='string'?data.candidate.slice(0,24):'',
+          drafts:data.drafts.slice(0,room.tasks.length).map(s=>typeof s==='string'?s.slice(0,32000):'')};
+      }
+    }catch{storeFailed=true;}
+    const s=R.clock(room,attempt,Date.now());
+    if(s.state==='closed'){finish(attempt.reason||'expired');return;}
+    if(s.state==='active'){workspace();return;}
+    $('gateMode').textContent=r.mode==='practice'?'LUYỆN TẬP · KHÔNG TÍNH GIỜ':'VÀO THI · '+r.minutes+' PHÚT';
+    $('gateTitle').textContent=r.title;
+    $('gateInfo').textContent=r.starts===null?'Sẵn sàng thì bấm Bắt đầu. '+(r.mode==='exam'?'Đồng hồ chạy từ lúc em bắt đầu.':''):'Giờ mở đề: '+dt(r.starts)+'.';
+    $('candidate').value=attempt.candidate;setView('gate');
+    tick();timer=setInterval(tick,250);
+  }
+  function clockText(ms){
+    const s=Math.max(0,Math.ceil(ms/1000));
+    return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  }
+  function tick(){
+    if(!room||!attempt)return;
+    const s=R.clock(room,attempt,Date.now());
+    if(s.state==='closed'){finish(attempt.reason||'expired');return;}
+    $('start').disabled=s.state==='waiting';
+    $('start').textContent=s.state==='waiting'?'Mở sau '+clockText(s.left):'Bắt đầu làm bài';
+    $('clock').textContent=s.left===null?'Không tính giờ':clockText(s.left);
+    $('clock').classList.toggle('soon',s.left!==null&&s.left<300000);
+  }
+  function syncDraft(){
+    if(!room||!attempt||$('workspace').hidden||attempt.closed)return;
+    attempt.drafts[active]=$('code').value;persist();
+  }
+  function workspace(){
+    $('roomTitle').textContent=room.title;
+    $('mode').textContent=room.mode==='exam'?'VÀO THI · '+room.minutes+' PHÚT':'LUYỆN TẬP';
+    $('roomMeta').textContent=[room.code&&'Mã đề '+room.code,'Học sinh '+attempt.candidate,room.tasks.length+' bài'].filter(Boolean).join(' · ');
+    setView('workspace');renderTask();tick();stopTimer();if(!attempt.closed)timer=setInterval(tick,250);
+  }
+  function append(p,tag,text,cl){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cl)el.className=cl;p.append(el);return el;}
+  function card(p,t,txt){if(txt){append(p,'h3',t);append(p,'p',txt);}}
+  function renderTask(){
+    const p=room.tasks[active], body=$('question');body.replaceChildren();$('tasks').replaceChildren();
+    room.tasks.forEach((task,i)=>{
+      const b=append($('tasks'),'button','Bài '+(i+1)+(attempt.drafts[i]?.trim()?' · Đã viết':''));
+      b.type='button';b.setAttribute('aria-current',String(i===active));b.title=task.title;
+      b.onclick=()=>{tick();if(attempt.closed||i===active)return;syncDraft();active=i;renderTask();};
+    });
+    append(body,'h2',p.title);append(body,'p',p.story);card(body,'Yêu cầu',p.requirement);card(body,'Dữ liệu vào',p.inputDesc);
+    card(body,'Kết quả',p.outputDesc);card(body,'Ràng buộc',p.constraints);
+    p.examples.forEach((e,i)=>{
+      const d=append(body,'details');d.open=i===0;append(d,'summary','Ví dụ '+(i+1));
+      const g=append(d,'div',undefined,'example');
+      for(const [title,val] of [['Dữ liệu vào',e.input],['Kết quả',e.output]]){const v=append(g,'div');append(v,'strong',title);append(v,'pre',val);}
+      if(e.explanation)append(d,'p',e.explanation);
+    });
+    if(room.notes.length){const d=append(body,'details');append(d,'summary','Yêu cầu chung');const ul=append(d,'ul');room.notes.forEach(n=>append(ul,'li',n));}
+    $('points').textContent=p.points+' điểm';$('filename').textContent=p.filename;
+    $('code').value=attempt.drafts[active]||'';updateLines();
+    $('run').disabled=busy||!p.examples.length;$('cases').replaceChildren();
+    $('result').textContent=p.examples.length?'Chưa chạy. Kết quả chỉ tính trên ví dụ công khai.':'Đề không cung cấp ví dụ để chạy thử.';
+    $('saveStatus').textContent=storeFailed?'Không lưu được bản nháp. Hãy tải tệp bài.':'Lưu bản nháp trên máy';
+  }
+  function updateLines(){
+    const ed=$('code'), n=ed.value.split('\n').length;
+    $('lines').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('lines').scrollTop=ed.scrollTop;
+  }
+  function stopEngine(){
+    if(engine){clearTimeout(engine.timer);engine.frame.remove();engine.reject?.(Error('Đã dừng chạy ví dụ.'));engine=null;}
+    runId++;busy=false;
+  }
+  let runtimeLoading=null;
+  function loadRuntime(){
+    if(window.__PYODIDE_OFFLINE_GZ__)return Promise.resolve(window.__PYODIDE_OFFLINE_GZ__);
+    if(!runtimeLoading)runtimeLoading=new Promise((ok,no)=>{
+      const script=document.createElement('script');script.src='../pyodide/pyodide-offline.js';
+      script.onload=()=>window.__PYODIDE_OFFLINE_GZ__?ok(window.__PYODIDE_OFFLINE_GZ__):no(Error('Gói Python không hợp lệ.'));
+      script.onerror=()=>no(Error('Thiếu gói Python trong thư mục ứng dụng. Hãy giải nén toàn bộ ZIP.'));
+      document.head.append(script);
+    }).catch(e=>{runtimeLoading=null;throw e;});
+    return runtimeLoading;
+  }
+  function runPython(code,examples){
+    if(!engine){
+      const f=document.createElement('iframe');f.hidden=true;
+      f.title='Trình thực thi Python cục bộ';f.setAttribute('sandbox','allow-scripts');
+      const code=(window.THT_GRADER_SOURCE+window.THT_ROOM_RUNNER_SRC).replace(/<\/script/gi,'<\\/script');
+      f.srcdoc=`<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><script>${code}</script>`;
+      const ready=new Promise((ok,no)=>{f.onload=ok;f.onerror=()=>no(Error('Không tải được trình chạy Python.'));});
+      document.body.append(f);engine={frame:f,ready,timer:null,reject:null};
+    }
+    const e=engine,id=++runId;
+    return new Promise((resolve,reject)=>{
+      e.reject=reject;e.id=id;e.resolve=resolve;
+      e.timer=setTimeout(()=>{if(engine===e)stopEngine();reject(Error('Trình chạy Python không phản hồi.'));},45000);
+      Promise.all([e.ready,e.hasRuntime?null:loadRuntime()]).then(([,runtime])=>{
+        if(engine!==e)return;
+        e.frame.contentWindow.postMessage({type:'tht-room-run',id,code,examples,runtime},'*');
+        e.hasRuntime=true;
+      },error=>{if(engine===e){clearTimeout(e.timer);e.reject=null;stopEngine();}reject(error);});
+    });
+  }
+  window.addEventListener('message',ev=>{
+    if(!engine||ev.source!==engine.frame.contentWindow||ev.origin!=='null')return;
+    const {type,id,results}=ev.data||{};
+    if(type==='tht-room-status'){if(busy&&!attempt?.closed)$('result').textContent='Đang nạp Python lần đầu…';return;}
+    if(type!=='tht-room-result'||id!==engine.id)return;
+    clearTimeout(engine.timer);const yes=engine.resolve,no=engine.reject;engine.reject=null;
+    if(!Array.isArray(results)){no(Error('Không chạy được Python trên trình duyệt này. Hãy thử Chrome hoặc Edge.'));return;}
+    yes(results);
+  });
+  function saveBlob(content,name,type){
+    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  $('run').onclick=async()=>{
+    tick();if(busy||!attempt||attempt.closed)return;
+    const code=$('code').value,p=room.tasks[active], selected=active,current=room;
+    if(!code.trim()){err('Em hãy viết mã Python trước khi chạy.');return;}
+    syncDraft();err('');busy=true;$('run').disabled=true;$('cases').replaceChildren();$('result').textContent='Đang chạy ví dụ…';
+    try{
+      const results=await runPython(code,p.examples);
+      tick();if(room!==current||attempt.closed||selected!==active)return;
+      const passed=results.filter(x=>x.verdict==='AC').length;
+      $('result').textContent=passed+'/'+results.length+' ví dụ đúng · Không phải điểm chấm cuối';
+      const label={AC:'Đúng',WA:'Sai kết quả',TLE:'Quá thời gian (TLE)',RE:'Lỗi khi chạy'};
+      results.forEach((x,i)=>{
+        const c=append($('cases'),'details',undefined,'case '+(x.verdict==='AC'?'pass':'fail'));
+        append(c,'summary','Ví dụ '+(i+1)+' · '+(label[x.verdict]||'Không xác định'));
+        append(c,'pre','Kết quả mong đợi:\n'+p.examples[i].output+'\n\nKết quả của em:\n'+String(x.actual||'').slice(0,3500));
+        if(x.error)append(c,'pre',String(x.error).slice(0,2300));
+      });
+    }catch(e){if(room===current&&!attempt.closed)$('result').textContent=e.message;}
+    finally{if(room===current){busy=false;$('run').disabled=attempt.closed||!room.tasks[active].examples.length;}}
+  };
+  function finish(reason){
+    if(!attempt.closed){if(reason!=='expired')syncDraft();attempt.closed=Date.now();attempt.reason=reason;persist();}
+    stopTimer();stopEngine();if($('confirmSubmit').open)$('confirmSubmit').close();
+    $('finishHeading').textContent=attempt.reason==='expired'?'Đã hết giờ làm bài':'Đã chốt bài';
+    setView('finished');$('exportFinal').focus();
+  }
+  $('start').onclick=()=>{
+    tick();if(!room||attempt.closed||$('start').disabled)return;
+    const s=$('candidate').value.trim();if(!/^[A-Za-z0-9_-]{1,24}$/.test(s)){err('Nhập mã học sinh 1–24 ký tự, chỉ dùng chữ không dấu, số, gạch ngang hoặc gạch dưới.');return;}
+    attempt.candidate=s;attempt.started=Date.now();persist();err('');workspace();$('code').focus();
+  };
+  const goBack=()=>{
+    stopTimer();stopEngine();room=null;attempt=null;
+    try{localStorage.removeItem(resumeKey);}catch{}
+    try{history.replaceState(null,'',location.href.split('#')[0]);}catch{}
+    setView('lobby');err('');
+  };
+  $('back').onclick=goBack;$('doneBack').onclick=goBack;
+  $('demo').onclick=()=>load(R.normalize({...window.THT_DEMO_ROOM,id:'demo-'+Date.now().toString(36)}));
+  $('file').onchange=async()=>{
+    const f=$('file').files[0];$('file').value='';if(!f)return;
+    try{if(f.size>R.MAX)throw Error('Tệp đề vượt 100 KB.');load(R.parse(await f.text()));}catch(e){err(e.message);}
+  };
+  $('submit').onclick=()=>{tick();if(!attempt.closed)$('confirmSubmit').showModal();};
+  $('confirmSubmit').addEventListener('close',()=>{if($('confirmSubmit').returnValue==='submit'&&attempt&&!attempt.closed)finish('submitted');});
+  $('code').addEventListener('input',()=>{tick();if(!attempt.closed){syncDraft();updateLines();}});
+  $('code').addEventListener('scroll',()=>$('lines').scrollTop=$('code').scrollTop);
+  let escapeTab=false;
+  $('code').addEventListener('keydown',e=>{
+    if(e.key==='Escape'){escapeTab=true;return;}
+    if(e.key==='Tab'&&escapeTab){escapeTab=false;return;}
+    escapeTab=false;
+    if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target;t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');syncDraft();updateLines();}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('run').click();}
+  });
+  $('downloadPy').onclick=()=>{tick();if(attempt.closed)return;syncDraft();saveBlob(attempt.drafts[active]||'',room.tasks[active].filename,'text/x-python');};
+  $('exportFinal').onclick=()=>{
+    const data={format:'tht-a-bai-lam',version:1,roomId:room.id,examCode:room.code,candidate:attempt.candidate||'A',
+      started:attempt.started||null,finished:attempt.closed,reason:attempt.reason,authority:'client',
+      answers:room.tasks.map((t,i)=>({task:i+1,filename:t.filename,code:attempt.drafts[i]||''}))};
+    saveBlob(JSON.stringify(data,null,2),'bai-lam-'+room.id.slice(0,30)+'-'+data.candidate+'.json','application/json');
+  };
+  window.addEventListener('storage',ev=>{
+    if(!room||!attempt||attempt.closed||ev.key!==key()||!ev.newValue)return;
+    try{const saved=JSON.parse(ev.newValue);if(saved.closed){attempt=saved;finish(saved.reason);}}catch{}
+  });
+  window.addEventListener('pageshow',tick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+  const modes=['auto','light','dark'], names=['Tự động','Sáng','Tối'], media=matchMedia('(prefers-color-scheme: dark)');
+  let appearance='auto';try{appearance=localStorage.getItem('tht-a-student:theme')||'auto';}catch{}
+  if(!modes.includes(appearance))appearance='auto';
+  function renderTheme(){document.documentElement.dataset.theme=appearance==='dark'||(appearance==='auto'&&media.matches)?'dark':'light';$('theme').textContent='Giao diện: '+names[modes.indexOf(appearance)];}
+  $('theme').onclick=()=>{appearance=modes[(modes.indexOf(appearance)+1)%3];try{localStorage.setItem('tht-a-student:theme',appearance);}catch{}renderTheme();};
+  media.addEventListener?.('change',renderTheme);renderTheme();
+  $('transport').textContent=fromFile?'Ngoại tuyến':'Mở qua web';$('teacherLink').hidden=fromFile;
+  if(q.has('room')){try{load(R.decode(q.get('room')));}catch(e){err(e.message);}}
+  else {try{const last=localStorage.getItem(resumeKey);if(last)load(R.parse(last));}catch{}}
+})();

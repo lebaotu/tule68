@@ -1858,3 +1858,17 @@ label[for="externalExamFile"]:has(+input:focus-visible) {outline:2px solid #d99a
 @media(max-width:540px){
   .a-external-overview th:last-child{width:16%}
 }
+
+/* Phát đề: hộp thao tác giáo viên, không đổi giao diện soạn đề hiện có. */
+#studentRoomDialog {
+  width:min(660px,calc(100% - 28px)); max-height:calc(100% - 28px);
+  padding:clamp(14px,4vw,24px); border:1px solid var(--line2); border-radius:18px;
+  background:var(--card); color:var(--ink);
+}
+#studentRoomDialog::backdrop { background:#08152eb8; }
+#studentRoomDialog label { font-weight:650; }
+#studentRoomDialog input,#studentRoomDialog select {
+  max-width:100%; min-height:40px; padding:6px 8px; border-radius:8px;
+  border:1px solid var(--line2); background:var(--card); color:var(--ink);
+}
+#studentRoomDialog p { margin:10px 0; }

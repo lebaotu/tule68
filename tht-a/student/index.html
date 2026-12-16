@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi" data-tht-student>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Phòng làm bài · Tin học trẻ Bảng A</title>
+<link rel="icon" href="../assets/logo-truong.png"><link rel="stylesheet" href="student.css">
+<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="student.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="site-head"><div class="shell head-inner">
+  <div class="brand"><img src="../assets/logo-truong.png" alt="" width="44" height="44"><div><b>HUỲNH NGỌC HUỆ</b><small>TIN HỌC TRẺ · BẢNG A</small></div></div>
+  <div class="head-tools"><a id="teacherLink" href="../" hidden>Soạn đề</a><span id="transport" class="tag"></span><button id="theme" class="soft" type="button" aria-label="Đổi giao diện">Giao diện: Tự động</button></div>
+</div></header>
+<main id="main" class="shell">
+  <section id="lobby">
+    <div class="intro"><div class="eyebrow">KHU VỰC HỌC SINH</div><h1>Phòng làm bài <em>Bảng A</em></h1><p>Đọc đề, viết Python, chạy thử và sửa bài ngay trên máy của em.</p></div>
+    <div class="entry-grid">
+      <article class="tile"><span class="index">01 / KHỞI ĐỘNG</span><h2>Luyện tập</h2><p>Không đếm giờ. Chạy các ví dụ để kiểm tra cách làm của mình.</p><button id="demo" class="primary">Mở đề luyện mẫu</button></article>
+      <article class="tile"><span class="index">02 / BUỔI BỒI DƯỠNG</span><h2>Vào thi</h2><p>Mở tệp đề giáo viên phát, hoặc mở đường link đã nhận. Thời gian do giáo viên đặt.</p><label class="file-button soft">Mở tệp đề JSON<input id="file" type="file" accept=".json,application/json"></label></article>
+    </div>
+  </section>
+  <section id="gate" class="gate tile" hidden>
+    <div class="eyebrow" id="gateMode"></div><h1 id="gateTitle"></h1><p id="gateInfo"></p>
+    <label class="candidate">Mã học sinh <span>(không nhập họ tên)</span><input id="candidate" maxlength="24" autocomplete="off" placeholder="Ví dụ: A07"></label>
+    <div class="actions"><button id="start" class="primary">Bắt đầu làm bài</button><button id="back" class="soft">Chọn đề khác</button></div>
+  </section>
+  <section id="workspace" hidden>
+    <div class="work-top"><div><div class="eyebrow" id="mode"></div><h1 id="roomTitle"></h1><div id="roomMeta" class="muted"></div></div><div class="actions"><div id="clock" class="clock" role="timer" aria-label="Thời gian còn lại"></div><button id="submit" class="primary">Chốt bài</button></div></div>
+    <nav id="tasks" aria-label="Các bài trong đề"></nav>
+    <div class="work-grid">
+      <article class="panel question"><div class="panel-top"><span>01 / ĐỀ BÀI</span><span id="points"></span></div><div class="question-body" id="question"></div></article>
+      <article class="panel editor-panel"><div class="panel-top"><span>02 / TRÌNH SOẠN PYTHON</span><span id="filename"></span></div>
+        <div class="editor"><pre id="lines" aria-hidden="true">1</pre><textarea id="code" spellcheck="false" autocapitalize="off" aria-label="Mã Python. Nhấn Escape rồi Tab để rời trình soạn." maxlength="32000"></textarea></div>
+        <div class="editor-bar"><span id="saveStatus" class="muted" role="status"></span><div class="actions"><button id="downloadPy" class="soft">Tải .py</button><button id="run" class="primary">Chạy ví dụ</button></div></div>
+        <section class="result-section"><div class="panel-top"><span>03 / KẾT QUẢ CHẠY</span><span>Ctrl + Enter</span></div><p id="result" role="status">Chưa chạy. Kết quả chỉ tính trên ví dụ công khai.</p><div id="cases"></div></section>
+      </article>
+    </div>
+  </section>
+  <section id="finished" class="tile gate" hidden><div class="eyebrow">PHÒNG LÀM BÀI · BẢNG A</div><h1 id="finishHeading">Đã chốt bài</h1><p>Phần soạn thảo đã khóa. Tải bài để gửi cho giáo viên; trang này chưa gửi bài qua mạng.</p><button id="exportFinal" class="primary">Tải bài làm (.json)</button><p class="muted">Tệp chứa mã học sinh và toàn bộ mã Python của lần làm bài này.</p><button id="doneBack" class="soft">Về phòng làm bài</button></section>
+  <p id="message" role="alert"></p>
+</main>
+<dialog id="confirmSubmit"><h2>Chốt bài làm?</h2><p>Sau bước này em không sửa được bài trong lần làm hiện tại.</p><form method="dialog" class="actions"><button class="soft" value="cancel" autofocus>Tiếp tục làm</button><button class="primary" value="submit">Chốt bài</button></form></dialog>
+<footer class="shell">Trường Tiểu học Huỳnh Ngọc Huệ <span>Phòng làm bài · Tin học trẻ Bảng A</span></footer>
+</body></html>
