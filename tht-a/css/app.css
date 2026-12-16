@@ -1487,25 +1487,52 @@ html[data-theme="dark"] .pin-msg {
 .w-scene.mode-box .ws-stand::before, .w-scene.mode-box .ws-stand::after,
 .w-scene.mode-flow .ws-stand::before, .w-scene.mode-flow .ws-stand::after { height: 12px; }
 .w-hero-box.has-scene .w-hero-svg { display: none; }
-.ws-kid { width: 100%; height: 100%; overflow: visible; }
-.ws-shadow { fill: rgba(22, 36, 74, 0.08); }
-.ws-chair { fill: #b9780a; }
-.ws-desk { fill: #c98a4b; }
-.ws-desk2 { fill: #a86f37; }
-.ws-shirt { fill: #ffffff; stroke: #cad4e8; stroke-width: 1.5; }
-html[data-theme="dark"] .ws-shadow { fill: rgba(0, 0, 0, 0.35); }
-html[data-theme="dark"] .ws-shirt { fill: #eef2fb; stroke: #394b75; }
-html[data-theme="dark"] .ws-arm-in { stroke: #eef2fb; }
-html[data-theme="dark"] .ws-arm-edge { stroke: #394b75; }
-.ws-eye { transform-box: fill-box; transform-origin: center; animation: wsBlink 4.2s infinite; }
-@keyframes wsBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-.ws-head { transform-box: fill-box; transform-origin: 50% 100%; animation: wsNod 3.6s ease-in-out infinite; }
-@keyframes wsNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.2deg); } }
-.ws-hand { animation: wsTap 0.34s ease-in-out infinite alternate; }
-.ws-hand.h2 { animation-delay: -0.17s; }
-.ws-arm { transform-box: fill-box; transform-origin: 20% 0%; animation: wsArm 0.68s ease-in-out infinite alternate; }
-@keyframes wsArm { from { transform: rotate(-0.5deg); } to { transform: rotate(0.6deg); } }
-@keyframes wsTap { from { transform: translateY(-1.6px); } to { transform: translateY(0.8px); } }
+.ws-kid {
+  width: 100%; height: 100%; overflow: visible;
+  --ws-sky: #cceaff; --ws-floor: #bdeee3; --ws-shadow: #30558b26;
+  --ws-gold: #eba126; --ws-accent: #4880d3; --ws-wood: #e89a47;
+  --ws-white: #fff; --ws-fold: #d6e5fa; --ws-red: #ff3341;
+  --ws-skin: #ffdbb4; --ws-peach: #ffcca1; --ws-tan: #ffb782;
+}
+html[data-theme="dark"] .ws-kid {
+  --ws-sky: #263767; --ws-floor: #20435a; --ws-shadow: #080e2480;
+  --ws-gold: #eab965; --ws-accent: #84b3ec; --ws-wood: #b67b46;
+  --ws-white: #c5d5ee; --ws-fold: #94acd6; --ws-red: #ea4056;
+  --ws-skin: #efbe9b; --ws-peach: #eaa881; --ws-tan: #d99171;
+}
+.ws-eye, .ws-lids { animation: wsBlink 4.2s ease-in-out infinite; transform-origin: 0 15px; }
+.ws-lids { animation-name: wsLids; }
+.ws-girl .ws-eye, .ws-girl .ws-lids { animation-duration: 5.1s; animation-delay: -1.7s; }
+@keyframes wsBlink {
+  90%, 95% { transform: scaleY(1); opacity: 1; }
+  92%, 93% { transform: scaleY(.06); opacity: 0; }
+}
+@keyframes wsLids { 91%, 94% { opacity: 0; } 92%, 93% { opacity: 1; } }
+.ws-head, .ws-tilt { transform-origin: 0 62px; animation: wsNod 4.8s ease-in-out infinite; }
+@keyframes wsNod {
+  0%, 14%, 42%, 100% { transform: rotate(0); }
+  20%, 32% { transform: translateY(4px) rotate(5deg); }
+  26%, 38% { transform: rotate(-1.5deg); }
+}
+.ws-hand { animation: wsTap .42s ease-in-out infinite; }
+.ws-hand.h2 { animation-delay: -.21s; }
+@keyframes wsTap { 50% { transform: rotate(-5deg); } }
+
+/* Chuyển thế bàn tay khi cẳng tay hạ xuống, rồi nhấc lên để khen. */
+.ws-point { transform-origin: 68px 105px; animation: wsPoint 8s cubic-bezier(.42,0,.25,1) infinite; }
+.ws-tilt { animation: wsTilt 8s ease-in-out infinite; }
+.ws-index { animation: wsIndex 8s linear infinite; }
+.ws-thumb { opacity: 0; animation: wsThumb 8s linear infinite; }
+@keyframes wsPoint {
+  0%, 23%, 56%, 94%, 100% { transform: rotate(0); }
+  7%, 60%, 87% { transform: rotate(8deg); }
+  13%, 18% { transform: rotate(-9deg); }
+  68% { transform: rotate(-49deg); }
+  72%, 81% { transform: rotate(-44deg); }
+}
+@keyframes wsTilt { 58%, 86% { transform: rotate(0); } 69%, 78% { transform: rotate(-5deg); } }
+@keyframes wsIndex { 0%, 60%, 87%, 100% { opacity: 1; } 61%, 86% { opacity: 0; } }
+@keyframes wsThumb { 60%, 87% { opacity: 0; } 61%, 86% { opacity: 1; } }
 .ws-key { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wsKey 1.6s ease-out infinite; }
 .ws-key.k2 { animation-delay: 0.4s; }
 .ws-key.k3 { animation-delay: 0.8s; }
@@ -1519,9 +1546,9 @@ html[data-theme="dark"] .ws-arm-edge { stroke: #394b75; }
 @keyframes wsGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .ws-link { align-self: center; padding-bottom: 40px; }
 .ws-link svg { width: 100%; height: auto; overflow: visible; }
-.ws-dash { fill: none; stroke: var(--pri3); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 3 9; animation: wsFlow 1.1s linear infinite; }
+.ws-dash { fill: none; stroke: var(--pri3); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 3 9; animation: wsFlow 2.4s ease-in-out infinite; }
 .ws-dot { fill: var(--gold); }
-@keyframes wsFlow { to { stroke-dashoffset: -24; } }
+@keyframes wsFlow { 50% { opacity: .48; } }
 .ws-proj { position: relative; display: flex; flex-direction: column; align-items: stretch; height: 100%; min-width: 0; }
 .ws-roll {
   height: 11px; margin: 0 -10px; border-radius: 6px;
@@ -1582,7 +1609,7 @@ html[data-theme="dark"] .ws-code .sy-o { color: #93a2c2; }
   .wq-text { font-size: 0.93rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ws-eye, .ws-head, .ws-hand, .ws-arm, .ws-key, .ws-glowbeam, .ws-dash, .ws-caret { animation: none !important; }
+  .w-scene, .w-scene * { animation: none !important; }
   .ws-key { opacity: 0; }
   .wq-body { transition: none; }
 }
