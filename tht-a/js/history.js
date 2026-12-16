@@ -11,8 +11,8 @@ function historyRequest(db,names,mode,operation){
 const modified=row=>row.updatedAt??row.createdAt;
 const historyStores=['de','lichSuDe'];
 function saveExam(tx,draft,add=false){
- const {key,code,year,level,createdAt,items,synced,missingIds}=draft;
- tx.objectStore('lichSuDe').put({key,code,year,level,createdAt,missingIds,titles:items.map(i=>i.problem.title),updatedAt:modified(draft),synced});
+ const {key,code,year,level,createdAt,items,synced,missingIds,localOnly,title,levelLabel}=draft;
+ tx.objectStore('lichSuDe').put({key,code,year,level,createdAt,missingIds,localOnly,title,levelLabel,titles:items.map(i=>i.problem.title),updatedAt:modified(draft),synced});
  const store=tx.objectStore('de');
  if(add)store.add(draft);else store.put(draft);
 }
@@ -47,13 +47,36 @@ const examStore={
   tx.objectStore('lichSuDe').put({key:['@legacy',''],migration:true});
  }),
  add:(db,draft)=>editHistory(db,draft.key,(tx,row)=>{
-  if(row?.deleted)draft.updatedAt=Math.max(draft.updatedAt,row.updatedAt+1);
-  saveExam(tx,draft,true);
+  const check=tx.objectStore('lichSuDe').get(['@de-ngoai',...draft.key]);
+  check.onsuccess=()=>{
+   if(check.result&&!check.result.deleted){tx.abort();return}
+   if(row?.deleted)draft.updatedAt=Math.max(draft.updatedAt,row.updatedAt+1);
+   saveExam(tx,draft,true);
+  };
  }),
  replace:(db,draft,expected)=>editHistory(db,draft.key,(tx,row)=>{
   if(!row||row.deleted||modified(row)!==expected){tx.abort();return}
   draft.updatedAt=Math.max(Date.now(),modified(row)+1);
   saveExam(tx,draft);
+ }),
+ // Cùng một giao dịch: không ghi đè đề đã soạn, hay phiên bản sửa ở thẻ khác.
+ saveExternal:(db,draft,previous=null)=>historyRequest(db,historyStores,'readwrite',tx=>{
+  const list=tx.objectStore('lichSuDe'), full=tx.objectStore('de');
+  const generatedKey=examKey(draft.year,draft.code);
+  const generated=list.get(generatedKey), target=list.get(draft.key);
+  const before=previous?list.get(previous.key):null;
+  const sameKey=previous&&indexedDB.cmp(previous.key,draft.key)===0;
+  const result={state:'ok'};
+  const last=before||target;
+  last.onsuccess=()=>{
+   const old=before?.result;
+   if(previous&&(!old?.localOnly||modified(old)!==previous.updatedAt)){result.state='stale';return}
+   if(generated.result&&!generated.result.deleted||target.result&&!sameKey){result.state='duplicate';return}
+   if(previous&&!sameKey){list.delete(previous.key);full.delete(previous.key)}
+   draft.updatedAt=Math.max(Date.now(),old?modified(old)+1:0);
+   saveExam(tx,draft,!sameKey);
+  };
+  return {result};
  }),
  remove:(db,key)=>historyRequest(db,historyStores,'readwrite',tx=>{
   const req=tx.objectStore('lichSuDe').openCursor(key);
@@ -62,7 +85,8 @@ const examStore={
    const cursor=req.result;
    if(!cursor)return;
    const row=cursor.value;
-   if(!row.deleted&&!row.migration)saveDeletion(tx,row,Math.max(now,modified(row)+1),false);
+   if(row.localOnly){cursor.delete();tx.objectStore('de').delete(row.key)}
+   else if(!row.deleted&&!row.migration)saveDeletion(tx,row,Math.max(now,modified(row)+1),false);
    cursor.continue();
   };
   return req;

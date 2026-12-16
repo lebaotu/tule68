@@ -761,6 +761,15 @@
         </div>
         </section>
         <div class="card">
+          <div class="toolbar-group a-external-actions">
+            <label class="btn btn-sm btn-pri" for="externalExamFile">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></svg>
+              <span>Nhập đề từ file</span>
+            </label>
+            <input class="a-file-input" type="file" id="externalExamFile" accept=".json,application/json">
+            <button type="button" id="externalTemplate" class="btn btn-sm">Tải tệp mẫu định dạng</button>
+          </div>
+          <p class="sub-note" id="externalNotice" role="status" hidden></p>
           <div class="toolbar"><h2 class="card-title">Lịch sử đề</h2><button type="button" class="btn btn-sm btn-red" id="btnClearHistory">Xóa toàn bộ lịch sử</button></div>
           <label for="aHistorySearch">Tìm mã đề hoặc năm học</label>
           <input class="input" type="search" id="aHistorySearch">
@@ -823,6 +832,17 @@
     </footer>
   </div>
 
+  <dialog class="a-external-editor" id="externalEditor" aria-labelledby="externalEditorTitle">
+    <form id="externalForm">
+      <div class="toolbar"><h2 class="card-title" id="externalEditorTitle">Sửa đề nhập</h2></div>
+      <div id="externalEditorFields"></div>
+      <p id="externalEditorError" class="sub-note" role="alert" hidden></p>
+      <div class="toolbar-group a-external-actions">
+        <button type="button" id="externalCancel" class="btn">Hủy</button>
+        <button type="submit" id="externalSave" class="btn btn-pri">Lưu đề nhập</button>
+      </div>
+    </form>
+  </dialog>
   <!-- MODAL CHI TIẾT BÀI -->
   <div class="modal-backdrop hidden" id="probModalBackdrop" role="dialog" aria-modal="true">
     <div class="modal">
@@ -903,6 +923,9 @@
   <script src="js/grader.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/exam.js"></script>
+  <script src="data/de_mau_0312.js"></script>
+  <script src="js/external-exam.js"></script>
+  <script src="js/external-ui.js"></script>
   <script src="js/history.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/sync-ui.js"></script>

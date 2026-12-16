@@ -1793,3 +1793,31 @@ html[data-theme="dark"] .a-tools button.round { color:#b2ceff; box-shadow:0 0 0 
   .w-head .a-tools {gap:5px}
   .brand-hero .hnh2 {font-size:.78rem}
 }
+
+/* Đề mẫu/đề nhập: riêng phạm vi đề ngoài, không đổi giao diện đề soạn. */
+.a-external-actions { flex-wrap:wrap; margin-top:10px; }
+.a-file-input { position:absolute; width:1px; height:1px; opacity:0; }
+label[for="externalExamFile"]:has(+input:focus-visible) {outline:2px solid #d99a1e;outline-offset:3px}
+.a-example-badge { display:inline-block; padding:2px 8px; border-radius:999px; margin-inline-end:5px; color:var(--pri); background:var(--soft2); font-weight:700; font-size:.78rem; }
+.a-external-editor { width:min(740px,calc(100% - 24px)); max-height:88vh; overflow:auto; padding:16px; border:1px solid var(--line); border-radius:var(--r2); color:var(--ink); background:var(--card); }
+.a-external-editor::backdrop {background:#10192ac2}
+.a-editor-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.a-external-editor label {display:block;margin-top:8px}
+.a-external-editor textarea {resize:vertical;min-height:56px}
+.a-external-editor .input {width:100%;min-width:0}
+.a-external-editor details { border:1px solid var(--line);border-radius:var(--r1);padding:10px;margin-top:10px }
+.a-external-editor summary { cursor:pointer;font-weight:700 }
+.a-external-editor fieldset {min-width:0; margin-top:8px; border:1px solid var(--line); border-radius:var(--r1)}
+#externalEditorError, #externalNotice[data-error="true"] {color:var(--red);font-weight:700}
+.a-original-line {white-space:pre-line;overflow-wrap:anywhere}
+.a-original-head {white-space:pre-line;overflow-wrap:anywhere;text-align:center}
+.a-external-end { text-align:center;font-weight:700 }
+.a-external-overview {table-layout:fixed;overflow-wrap:anywhere}
+.a-external-overview th:first-child {width:10%}
+.a-external-overview th:last-child {width:13%}
+.a-external-answer table{table-layout:fixed;overflow-wrap:anywhere}
+.a-external-answer pre, .exam-paper:has(.a-original-head) .ep-table pre {white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:540px){.a-editor-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+  .a-external-overview th:last-child{width:16%}
+}
