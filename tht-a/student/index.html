@@ -3,28 +3,49 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>Phòng làm bài · Tin học trẻ Bảng A</title>
-<link rel="icon" href="../assets/logo-truong.png"><link rel="stylesheet" href="student.css">
-<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="student.js"></script>
+<link rel="icon" href="logo-hnh.jpeg"><link rel="stylesheet" href="student.css?v=online-2">
+<script defer src="room.js"></script><script defer src="sample.js"></script><script defer src="../js/grader.js"></script><script defer src="runner.js"></script><script defer src="student.js?v=online-2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
 <header class="site-head"><div class="shell head-inner">
-  <div class="brand"><img src="../assets/logo-truong.png" alt="" width="44" height="44"><div><b>HUỲNH NGỌC HUỆ</b><small>TIN HỌC TRẺ · BẢNG A</small></div></div>
-  <div class="head-tools"><a id="teacherLink" href="../" hidden>Soạn đề</a><span id="transport" class="tag"></span><button id="theme" class="soft" type="button" aria-label="Đổi giao diện">Giao diện: Tự động</button></div>
+  <div class="brand"><img src="logo-hnh.jpeg" alt="Logo Trường Tiểu học Huỳnh Ngọc Huệ" width="63" height="63"><div><small>TRƯỜNG TIỂU HỌC</small><b>HUỲNH NGỌC HUỆ</b></div></div>
+  <div class="head-tools"><a id="teacherLink" href="../" hidden>Về trang Bảng A</a><span id="transport" class="tag"></span><button id="theme" class="soft" type="button" aria-label="Đổi giao diện">Giao diện: Tự động</button></div>
 </div></header>
 <main id="main" class="shell">
-  <section id="lobby">
-    <div class="intro"><div class="eyebrow">KHU VỰC HỌC SINH</div><h1>Phòng làm bài <em>Bảng A</em></h1><p>Đọc đề, viết Python, chạy thử và sửa bài ngay trên máy của em.</p></div>
-    <div class="entry-grid">
-      <article class="tile"><span class="index">01 / KHỞI ĐỘNG</span><h2>Luyện tập</h2><p>Không đếm giờ. Chạy các ví dụ để kiểm tra cách làm của mình.</p><button id="demo" class="primary">Mở đề luyện mẫu</button></article>
-      <article class="tile"><span class="index">02 / BUỔI BỒI DƯỠNG</span><h2>Vào thi</h2><p>Mở tệp đề giáo viên phát, hoặc mở đường link đã nhận. Thời gian do giáo viên đặt.</p><label class="file-button soft">Mở tệp đề JSON<input id="file" type="file" accept=".json,application/json"></label></article>
+  <div id="entryStage" class="entry-stage">
+    <div class="entry-copy">
+      <section id="lobby">
+        <div class="intro">
+          <p class="intro-tag"><span aria-hidden="true"></span> HỘI THI TIN HỌC TRẺ · BẢNG A</p>
+          <h1>Phòng làm bài<br><em>Tin học trẻ Bảng A</em></h1>
+          <p class="intro-lead">Đọc đề, viết Python và xem kết quả chạy ngay trên máy. Dành cho học sinh Trường Tiểu học Huỳnh Ngọc Huệ.</p>
+        </div>
+        <div class="entry-grid">
+          <article class="tile"><span class="index">01 / KHÔNG TÍNH GIỜ</span><h2>Luyện tập</h2><p>Làm đề mẫu, chạy ví dụ và tự sửa bài.</p><button id="demo" class="primary">Mở đề luyện mẫu <span aria-hidden="true">›</span></button></article>
+          <article class="tile"><span class="index">02 / ĐỀ GIÁO VIÊN PHÁT</span><h2>Vào thi</h2><p>Mở link thầy gửi để vào đúng phòng thi.</p><button id="join" class="soft" aria-expanded="false" aria-controls="joinPanel">Em đã có link</button></article>
+        </div>
+        <section id="joinPanel" class="join-panel tile" hidden aria-label="Mở link phòng thi">
+          <label for="joinLink">Dán link phòng thi của thầy</label>
+          <div class="actions"><input type="url" id="joinLink" placeholder="https://…"><button id="joinOpen" class="primary">Mở phòng thi</button></div>
+          <p>Hoặc <label class="inline-file">mở tệp đề JSON thầy phát <input id="file" type="file" accept=".json,application/json"></label>.</p>
+        </section>
+      </section>
+      <section id="gate" class="gate tile" hidden>
+        <div class="eyebrow" id="gateMode"></div><h1 id="gateTitle"></h1>
+        <div class="exam-facts" id="gateFacts"></div>
+        <p id="gateInfo"></p>
+        <label class="candidate">Mã học sinh <span>(không nhập họ tên)</span><input id="candidate" maxlength="24" autocomplete="off" placeholder="Ví dụ: A07"></label>
+        <div class="actions"><button id="start" class="primary">Bắt đầu làm bài</button><button id="back" class="soft">Chọn đề khác</button></div>
+      </section>
     </div>
-  </section>
-  <section id="gate" class="gate tile" hidden>
-    <div class="eyebrow" id="gateMode"></div><h1 id="gateTitle"></h1><p id="gateInfo"></p>
-    <label class="candidate">Mã học sinh <span>(không nhập họ tên)</span><input id="candidate" maxlength="24" autocomplete="off" placeholder="Ví dụ: A07"></label>
-    <div class="actions"><button id="start" class="primary">Bắt đầu làm bài</button><button id="back" class="soft">Chọn đề khác</button></div>
-  </section>
+    <figure class="intro-art" aria-label="Học sinh ngồi gõ mã Python">
+      <div class="art-head"><span><i></i> PHÒNG TIN HỌC HNH</span><span>BẢNG A · PYTHON</span></div>
+      <div class="art-scene"><img src="typing-scene.svg" alt="" width="518" height="356"></div>
+      <div class="art-terminal" aria-hidden="true"><div><i></i><i></i><i></i><span>bai_lam.py</span></div><code><span>a, b = </span><b>map</b>(int, input().split())<br><b>print</b>(a + b)<i class="art-cursor"></i></code></div>
+      <figcaption><span>01 Đọc đề</span><span>02 Viết mã</span><span>03 Chạy thử</span></figcaption>
+    </figure>
+  </div>
   <section id="workspace" hidden>
     <div class="work-top"><div><div class="eyebrow" id="mode"></div><h1 id="roomTitle"></h1><div id="roomMeta" class="muted"></div></div><div class="actions"><div id="clock" class="clock" role="timer" aria-label="Thời gian còn lại"></div><button id="submit" class="primary">Chốt bài</button></div></div>
     <nav id="tasks" aria-label="Các bài trong đề"></nav>

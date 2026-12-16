@@ -2,6 +2,7 @@
   'use strict';
   const $=s=>document.getElementById(s), R=window.THTRoom;
   const fromFile=location.protocol==='file:';
+  const runtimeUrl=new URL('../pyodide/pyodide-offline.js',location.href);
   const q=new URLSearchParams(location.hash.slice(1));
   let room=null, attempt=null, active=0, runId=0, busy=false, timer=null, engine=null, storeFailed=false;
   const newAttempt=()=>({started:0,closed:0,reason:'',candidate:'',drafts:[]});
@@ -9,7 +10,7 @@
   const resumeKey='tht-a-student:resume:v1';
   const err=m=>{$('message').textContent=m||'';};
   const dt=n=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(n)+' (giờ Việt Nam)';
-  function setView(id){for(const view of ['lobby','gate','workspace','finished'])$(view).hidden=id!==view;}
+  function setView(id){for(const view of ['lobby','gate','workspace','finished'])$(view).hidden=id!==view;$('entryStage').hidden=id!=='lobby'&&id!=='gate';}
   function stopTimer(){if(timer)clearInterval(timer);timer=null;}
   function persist(){
     try{localStorage.setItem(key(),JSON.stringify(attempt));$('saveStatus').textContent='Đã lưu trên máy';}
@@ -32,7 +33,10 @@
     if(s.state==='active'){workspace();return;}
     $('gateMode').textContent=r.mode==='practice'?'LUYỆN TẬP · KHÔNG TÍNH GIỜ':'VÀO THI · '+r.minutes+' PHÚT';
     $('gateTitle').textContent=r.title;
-    $('gateInfo').textContent=r.starts===null?'Sẵn sàng thì bấm Bắt đầu. '+(r.mode==='exam'?'Đồng hồ chạy từ lúc em bắt đầu.':''):'Giờ mở đề: '+dt(r.starts)+'.';
+    $('gateFacts').replaceChildren();
+    for(const label of [r.tasks.length+' bài',r.code?'Mã đề '+r.code:'',r.mode==='exam'?r.minutes+' phút':'Không tính giờ'])if(label)append($('gateFacts'),'span',label,'tag');
+    $('gateInfo').textContent=r.starts===null?(r.mode==='exam'?'Đồng hồ bắt đầu chạy khi em bấm Bắt đầu làm bài.':'Nhập mã học sinh để lưu bài trên máy này.')
+      :'Mở lúc '+dt(r.starts)+'; chốt lúc '+dt(r.starts+r.minutes*60000)+'. Vào muộn không được cộng thêm giờ.';
     $('candidate').value=attempt.candidate;setView('gate');
     tick();timer=setInterval(tick,250);
   }
@@ -95,9 +99,9 @@
   function loadRuntime(){
     if(window.__PYODIDE_OFFLINE_GZ__)return Promise.resolve(window.__PYODIDE_OFFLINE_GZ__);
     if(!runtimeLoading)runtimeLoading=new Promise((ok,no)=>{
-      const script=document.createElement('script');script.src='../pyodide/pyodide-offline.js';
+      const script=document.createElement('script');script.src=runtimeUrl.href;
       script.onload=()=>window.__PYODIDE_OFFLINE_GZ__?ok(window.__PYODIDE_OFFLINE_GZ__):no(Error('Gói Python không hợp lệ.'));
-      script.onerror=()=>no(Error('Thiếu gói Python trong thư mục ứng dụng. Hãy giải nén toàn bộ ZIP.'));
+      script.onerror=()=>{script.remove();no(Error(fromFile?'Không tìm được gói Python. Hãy dùng bản online hoặc kiểm tra thư mục đã giải nén.':'Không tải được Python từ trang Bảng A. Kiểm tra kết nối rồi bấm Chạy ví dụ lần nữa.'));};
       document.head.append(script);
     }).catch(e=>{runtimeLoading=null;throw e;});
     return runtimeLoading;
@@ -174,6 +178,22 @@
   };
   $('back').onclick=goBack;$('doneBack').onclick=goBack;
   $('demo').onclick=()=>load(R.normalize({...window.THT_DEMO_ROOM,id:'demo-'+Date.now().toString(36)}));
+  $('join').onclick=()=>{
+    const on=$('joinPanel').hidden;
+    $('joinPanel').hidden=!on;$('join').setAttribute('aria-expanded',String(on));err('');
+    if(on)$('joinLink').focus();
+  };
+  $('joinOpen').onclick=()=>{
+    try {
+      const u=new URL($('joinLink').value.trim(),location.href);
+      const here=new URL('./',location.href), other=new URL('./',u);
+      const data=new URLSearchParams(u.hash.slice(1)).get('room');
+      if(u.origin!==location.origin||other.pathname!==here.pathname||!data)throw Error('Dùng đúng link Phòng làm bài Bảng A do giáo viên gửi.');
+      const selected=R.decode(data);history.replaceState(null,'',u.href);load(selected);
+    }catch(e){err(e.message||'Không đọc được link phòng thi.');}
+  };
+  $('joinLink').addEventListener('keydown',e=>{if(e.key==='Enter')$('joinOpen').click();});
+
   $('file').onchange=async()=>{
     const f=$('file').files[0];$('file').value='';if(!f)return;
     try{if(f.size>R.MAX)throw Error('Tệp đề vượt 100 KB.');load(R.parse(await f.text()));}catch(e){err(e.message);}

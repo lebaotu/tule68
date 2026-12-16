@@ -6,10 +6,12 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
 const R=require('./room.js');
 const app=path.dirname(__dirname), dir=process.env.STUDENT_ZIP_DIR||app;
-const cssMime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.ttf':'font/ttf'};
+const BASE='/tule68/tht-a';
+const cssMime={'.jpeg':'image/jpeg','.svg':'image/svg+xml','.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.ttf':'font/ttf'};
 const server=http.createServer((req,res)=>{
  try{const url=new URL(req.url,'http://localhost'),name=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname;
- const p=path.resolve(app,'.'+decodeURIComponent(name));
+ if(!name.startsWith(BASE+'/'))return res.writeHead(404).end();
+ const p=path.resolve(app,'.'+decodeURIComponent(name.slice(BASE.length)));
  if(!p.startsWith(app+path.sep))return res.writeHead(404).end();
  const b=fs.readFileSync(p);res.setHeader('Content-Type',cssMime[path.extname(p)]||'application/octet-stream');res.end(b);
  }catch{res.writeHead(404).end();}
@@ -26,9 +28,21 @@ async function expectRun(p,code,needle){
 async function run(){
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
  const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined});
- const file=pathToFileURL(path.join(dir,'student/index.html')).href, web='http://127.0.0.1:'+server.address().port+'/student/';
+ const file=pathToFileURL(path.join(dir,'student/index.html')).href, web='http://127.0.0.1:'+server.address().port+BASE+'/student/';
  const env=process.env.TEST_OUTPUT;
  try{
+  const teacher=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+  await teacher.goto(new URL('../',web).href);
+  const popup=teacher.waitForEvent('popup');
+  await teacher.locator('#welcomeScreen a[href="student/index.html"]').click();
+  const welcome=await popup;
+  await welcome.waitForFunction(()=>document.querySelector('.brand img').naturalWidth>500 && document.querySelector('.art-scene img').naturalWidth>0);
+  assert.match(welcome.url(),/\/tule68\/tht-a\/student\/index\.html$/);
+  await welcome.getByRole('heading',{name:'Phòng làm bài Tin học trẻ Bảng A'}).waitFor();
+  assert.equal(await welcome.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(env)await welcome.screenshot({path:path.join(env,'chao-online-1280.png'),fullPage:true});
+  await welcome.close();await teacher.close();
+  console.log('PASS · Từ Bảng A mở tab học sinh cùng đường dẫn; logo HNH và hoạt cảnh tải trên web');
   const p=await browser.newPage({viewport:{width:1280,height:870},acceptDownloads:true});
   const errors=[],outgoing=[];
   p.on('pageerror',e=>errors.push(e.message));
@@ -52,7 +66,11 @@ async function run(){
   assert.deepEqual(errors,[]);await p.close();
 
   const o=await browser.newPage({viewport:{width:390,height:860},colorScheme:'dark'});
-  await o.goto(web);await o.locator('#demo').click();await start(o);
+  await o.goto(web);
+  await o.waitForFunction(()=>document.querySelector('.brand img').naturalWidth>500 && document.querySelector('.art-scene img').naturalWidth>0);
+  assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(env)await o.screenshot({path:path.join(env,'chao-online-390.png'),fullPage:true});
+  await o.locator('#demo').click();await start(o);
   await expectRun(o,'a, b = map(int, input().split())\nprint(a + b)','Đúng');
   assert.equal(await o.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   if(env)await o.screenshot({path:path.join(env,'phong-390.png'),fullPage:true});
@@ -61,7 +79,7 @@ async function run(){
 
   const off=await browser.newPage();
   await off.clock.install({time:new Date(2026,11,17,8,0,0)});
-  await off.goto(file);await off.locator('#file').setInputFiles({name:'de.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(draft('offline-timer')))});
+  await off.goto(file);await off.locator('#join').click();await off.locator('#file').setInputFiles({name:'de.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(draft('offline-timer')))});
   await start(off);await off.locator('#code').fill('print(42)');
   await off.clock.fastForward(31e3);await off.reload();
   assert.equal(await off.locator('#code').inputValue(),'print(42)');
@@ -75,7 +93,13 @@ async function run(){
   const begins=Date.UTC(2026,11,17,1,0,0);
   await timed.clock.install({time:new Date(begins-1000)});
   const published={...draft('web-timer'),starts:begins};
-  await timed.goto(web+'#room='+R.encode(published));
+  await timed.goto(web);await timed.locator('#join').click();
+  await timed.locator('#joinLink').fill('https://example.invalid/student/#room='+R.encode(published));
+  await timed.locator('#joinOpen').click();
+  assert.match(await timed.locator('#message').innerText(),/đúng link/);
+  await timed.locator('#joinLink').fill(web+'#room='+R.encode(published));
+  await timed.locator('#joinOpen').click();
+  if(env)await timed.screenshot({path:path.join(env,'cho-mo-online.png'),fullPage:true});
   assert.equal(await timed.locator('#start').isDisabled(),true);
   await timed.clock.fastForward(31e3);await start(timed);
   assert.match(await timed.locator('#clock').innerText(),/00:3[01]/);
@@ -83,7 +107,7 @@ async function run(){
   await timed.locator('#finished').waitFor();assert.equal(await timed.locator('#workspace').isVisible(),false);
   if(env)await timed.screenshot({path:path.join(env,'phong-het-gio.png')});
   await timed.close();
-  console.log('PASS · Link online vào muộn vẫn kết thúc cùng giờ; màn hình kết thúc giữ nút tải');
+  console.log('PASS · Dán link đúng Bảng A, vào muộn online vẫn kết thúc cùng giờ; màn hình kết thúc giữ nút tải');
  }finally{await browser.close();server.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;server.close();});

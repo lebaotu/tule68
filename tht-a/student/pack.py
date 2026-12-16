@@ -9,7 +9,7 @@ opt = a.parse_args()
 root = Path(__file__).resolve().parents[1]
 allow = (
     "student/index.html", "student/room.js", "student/sample.js", "student/student.js",
-    "student/student.css", "student/runner.js",
+    "student/student.css", "student/runner.js", "student/logo-hnh.jpeg", "student/typing-scene.svg",
     "js/grader.js", "pyodide/pyodide-offline.js", "assets/logo-truong.png",
     "assets/fonts/baloo-2.vi.ttf", "assets/fonts/Baloo2-OFL.txt", "student/HUONG-DAN.md"
 )
