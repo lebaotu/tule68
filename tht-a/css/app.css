@@ -1872,3 +1872,5 @@ label[for="externalExamFile"]:has(+input:focus-visible) {outline:2px solid #d99a
   border:1px solid var(--line2); background:var(--card); color:var(--ink);
 }
 #studentRoomDialog p { margin:10px 0; }
+
+#studentRoomDialog [hidden] { display:none!important; }
