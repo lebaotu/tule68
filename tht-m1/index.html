@@ -63,7 +63,11 @@
 <button type="button" id="syncEye" aria-label="Hiện mã kết nối"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M3 3l18 18"/></svg></button></div></div>
 </div>
 <small>Giữ riêng địa chỉ và mã kết nối, không chia sẻ cho người khác.</small>
-<div class="row"><button id="syncSave">Lưu</button><button id="syncTest">Kiểm tra kết nối</button><button class="primary" id="syncNow">Đồng bộ ngay</button><button class="danger" id="syncOff">Ngắt đồng bộ</button></div>
+<div class="row"><button id="syncSave">Lưu</button><button id="syncTest">Kiểm tra kết nối</button><button class="primary" id="syncNow">Đồng bộ ngay</button><button class="danger" id="syncOff">Ngắt đồng bộ</button><button type="button" id="syncCollapse" hidden>Thu gọn</button></div>
+<div class="sync-compact" id="syncCompact" hidden>
+<div class="sync-compact-info"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.6-9.9 7 7 0 0 1 13.4 1.1A4.5 4.5 0 0 1 18 18M9 13l3-3 3 3m-3-3v11"/></svg><div class="sync-compact-text"><strong id="syncCompactTitle">Đã kết nối Google Drive</strong><span id="syncCompactStatus" role="status"></span></div></div>
+<div class="sync-compact-actions"><button type="button" class="primary" id="syncCompactNow">Đồng bộ ngay</button><button type="button" id="syncSettings">Cài đặt</button></div>
+</div>
 </section>
 <div class="card">
 <div class="bar"><h2>Lịch sử đề</h2><button type="button" id="resetCode"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5"/></svg><span>Đặt lại số thứ tự</span></button></div>

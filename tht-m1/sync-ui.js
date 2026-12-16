@@ -1,5 +1,8 @@
 'use strict';
 let syncMessage='',syncWarning=false,syncSession=new AbortController(),syncing=false,repeatSync=false;
+// Thu gọn khung Đồng bộ: chỉ lưu một giá trị đúng/sai, không lưu địa chỉ hay mã.
+// '1' thu gọn, '0' người dùng đã mở Cài đặt (giữ mở qua lần tải lại), chưa có giá trị: tự thu gọn khi thành công.
+let syncCollapsed=pref('syncCollapsed')==='1',syncSettingsOpen=pref('syncCollapsed')==='0',syncEditing=false,syncOk=false,syncFailed=false;
 const syncConfigured=()=>validSyncUrl(pref('syncUrl'))&&!!pref('syncKey');
 function renderSync(){
  const visible=$('syncKey').type==='text';
@@ -11,9 +14,35 @@ function renderSync(){
  $('syncStatus').classList.toggle('warn',syncWarning);
  $('syncOff').disabled=!pref('syncUrl')&&!pref('syncKey');
  $('syncNow').disabled=$('syncTest').disabled=syncing;
+ renderSyncCollapse();
+}
+// Khung thu gọn khi đã lưu cài đặt, lần kiểm tra/đồng bộ gần nhất thành công, người dùng chưa mở Cài đặt và không đang sửa.
+function renderSyncCollapse(){
+ const card=$('syncCard'),configured=syncConfigured();
+ if(!configured){syncCollapsed=false;syncSettingsOpen=false;syncEditing=false}
+ const showCompact=configured&&syncCollapsed&&!syncSettingsOpen&&!syncEditing;
+ for(const el of card.children)if(el.id!=='syncCompact')el.hidden=showCompact;
+ $('syncCompact').hidden=!showCompact;
+ card.classList.toggle('sync-is-collapsed',showCompact);
+ const last=Number(pref('syncTime'));
+ const edited=val('syncUrl')!==(pref('syncUrl')||'')||val('syncKey')!==(pref('syncKey')||'');
+ $('syncCollapse').hidden=!(showCompact===false&&configured&&syncSettingsOpen&&(syncOk||!!last)&&!syncFailed&&navigator.onLine&&!edited);
+ const failed=syncFailed||!navigator.onLine;
+ $('syncCompactTitle').textContent=t(failed?'Đồng bộ Google Drive':'Đã kết nối Google Drive');
+ $('syncCompactStatus').textContent=$('syncStatus').textContent;
+ $('syncCompactStatus').classList.toggle('warn',failed);
+ $('syncCompact').classList.toggle('sync-compact-error',failed);
+ $('syncCompactNow').disabled=syncing;
+}
+function setSyncCollapsed(value){
+ syncCollapsed=value;
+ try{localStorage.setItem('m1.syncCollapsed',value?'1':'0')}catch{}
+ renderSync();
 }
 function syncStatus(message='',warning=false){
- syncMessage=message;syncWarning=warning;renderSync();
+ syncMessage=message;syncWarning=warning;
+ if(warning){syncFailed=true;syncOk=false}
+ renderSync();
 }
 function initSync(){
  syncSession.abort();syncSession=new AbortController();
@@ -21,6 +50,7 @@ function initSync(){
  $('syncUrl').value=pref('syncUrl')||'';
  $('syncKey').value=pref('syncKey')||'';
  $('syncKey').type='password';
+ syncEditing=false;syncSettingsOpen=pref('syncCollapsed')==='0';syncOk=false;syncFailed=false;
  syncStatus();
 }
 function checkSettings(){
@@ -40,16 +70,23 @@ $('syncSave').onclick=()=>{
   localStorage.setItem('m1.syncUrl',val('syncUrl'));
   localStorage.setItem('m1.syncKey',val('syncKey'));
   initSync();
+  try{localStorage.removeItem('m1.syncCollapsed')}catch{}
+  syncCollapsed=false;renderSync();
  }catch{syncStatus('Không lưu được cài đặt trên máy này.',true)}
 };
 $('syncOff').onclick=()=>{
  if(!confirm(t('Xóa địa chỉ và mã kết nối trên máy này? Lịch sử đề sẽ được giữ lại.')))return;
  try{
-  for(const name of ['syncKey','syncUrl','syncTime'])localStorage.removeItem('m1.'+name);
+  for(const name of ['syncKey','syncUrl','syncTime','syncCollapsed'])localStorage.removeItem('m1.'+name);
   initSync();
+  syncCollapsed=false;renderSync();
  }catch{syncStatus('Không lưu được cài đặt trên máy này.',true)}
 };
 $('syncTest').onclick=()=>{if(checkSettings())runSync('ping')};
+for(const id of ['syncUrl','syncKey'])$(id).addEventListener('input',()=>{syncEditing=true;renderSync()});
+$('syncSettings').onclick=()=>{syncSettingsOpen=true;syncEditing=false;setSyncCollapsed(false);$('syncUrl').focus({preventScroll:true})};
+$('syncCollapse').onclick=()=>{syncSettingsOpen=false;syncEditing=false;setSyncCollapsed(true)};
+$('syncCompactNow').onclick=()=>{if(syncConfigured())runSync()};
 $('syncNow').onclick=()=>{
  if(!checkSettings())return;
  if(val('syncUrl')!==pref('syncUrl')||val('syncKey')!==pref('syncKey')){
@@ -60,13 +97,13 @@ $('syncNow').onclick=()=>{
 window.addEventListener('storage',e=>{
  if(!$('app').hidden&&(!e.key||['m1.syncUrl','m1.syncKey'].includes(e.key)))initSync();
 });
-window.addEventListener('offline',()=>{if(syncConfigured())syncStatus('Mất mạng')});
+window.addEventListener('offline',()=>{if(syncConfigured()){syncFailed=true;syncStatus('Mất mạng')}});
 window.addEventListener('online',()=>{if(!$('app').hidden)runSync()});
 
 async function runSync(action='list',key){
  const ping=action==='ping',lookup=action==='get';
  if(!ping&&!syncConfigured())return;
- if(!navigator.onLine){syncStatus('Mất mạng');return}
+ if(!navigator.onLine){syncFailed=true;syncStatus('Mất mạng');return}
  // Gộp các yêu cầu nền, nhưng không để tra mã phải chờ cả lịch sử.
  if(!lookup&&syncing){repeatSync=true;return}
  const {signal}=syncSession;
@@ -89,7 +126,14 @@ async function runSync(action='list',key){
     }
    }
   }
-  if(!signal.aborted)syncStatus(ping||lookup?'Đã kết nối':'');
+  if(!signal.aborted){
+   if(!lookup){
+    syncOk=true;syncFailed=false;
+    // Thành công: tự thu gọn, trừ khi người dùng đang mở Cài đặt hoặc đang sửa.
+    if(syncConfigured()&&!syncSettingsOpen&&!syncEditing&&!syncCollapsed)setSyncCollapsed(true);
+   }
+   syncStatus(ping||lookup?'Đã kết nối':'');
+  }
  }catch(error){
   if(!signal.aborted)syncStatus(!navigator.onLine?'Mất mạng':error.message==='unauthorized'?'Sai mã kết nối':'Lỗi đồng bộ. Hãy thử lại.',true);
  }finally{
