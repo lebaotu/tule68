@@ -10,15 +10,15 @@ Kho hiện có **330 câu**, gồm **306 câu Sẵn sàng**, **18 câu Cần ki�
 | Mã V2 còn lại sau khi gộp | 130 | 9 | 6 | 145 |
 | **Toàn kho** | **306** | **18** | **6** | **330** |
 
-Đọc được **251/300 câu** từ 15 PDF. Lần nhập đầu thêm 146 câu sau khi bỏ 105 lượt trùng. Khi rà soát, đã gộp V2-11-02 vào M5-1 và giữ cả hai nguồn. Tính đến nay có **106 lượt trùng** (101 trùng kho cũ, 5 trùng trong đợt này) và **145 câu mới** (13 câu Phần I và 132 câu Phần III).
+Đọc được **251/300 câu** từ 15 PDF. Lần nhập đầu thêm 146 câu sau khi bỏ 105 lượt trùng. Khi rà soát, đã gộp V2-11-02 vào M5-1 và giữ cả hai nguồn. Tính đến nay có **106 lượt trùng** (101 trùng kho cũ, 5 trùng trong đợt này) và **145 câu mới** (13 câu Phần I và 132 câu Phần II).
 
-Trong 306 câu sẵn sàng có 67 câu Phần I và 239 câu Phần III. Khi chọn tất cả mức độ, ứng dụng loại hai cặp trùng từ đợt đầu, còn 304 câu khác nhau để tạo đề.
+Trong 306 câu sẵn sàng có 67 câu Phần I và 239 câu Phần II. Khi chọn tất cả mức độ, ứng dụng loại hai cặp trùng từ đợt đầu, còn 304 câu khác nhau để tạo đề.
 
 ### Kết quả theo đề
 
-Các cột I và III tính cả câu trùng. Các cột từ “Mới I” đến “Thiếu hình” chỉ tính các mã V2 còn lại sau khi gộp. Mã V2-xx-yy dùng số thứ tự đề và số câu trên ảnh.
+Các cột I và II tính cả câu trùng. Các cột từ “Mới I” đến “Thiếu hình” chỉ tính các mã V2 còn lại sau khi gộp. Mã V2-xx-yy dùng số thứ tự đề và số câu trên ảnh.
 
-| STT | Đề | Đọc được | I | III | Trùng | Mới I | Mới III | Sẵn sàng | Cần kiểm tra | Thiếu hình |
+| STT | Đề | Đọc được | I | II | Trùng | Mới I | Mới II | Sẵn sàng | Cần kiểm tra | Thiếu hình |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 01 | THT26 - HCM - Bán kết | 10/20 | 0 | 10 | 0 | 0 | 10 | 8 | 0 | 2 |
 | 02 | THT26 - HCM - Chung kết | 9/20 | 0 | 9 | 0 | 0 | 9 | 8 | 0 | 1 |
@@ -72,7 +72,7 @@ Các câu song ngữ dùng phần tiếng Việt. Đã chuẩn hóa ký hiệu, 
 
 Đã sửa cách diễn đạt ở V2-02-06 và V2-02-08. V2-03-18 dùng đúng 9 điểm trên lưới 3 × 3 và có 6 hình vuông. Lời giải ghi rõ lỗi 16 điểm trong bản gốc.
 
-Chín câu V2 còn **Cần kiểm tra đáp án** có ghi chú trong lời giải. Chín mã cũ còn chờ kiểm tra là M0-I-2, M0-III-7, M1-20, M3-10, M3-14, M4-tr3-3a, M4-tr3-3b, M6-I-12 và M6-III-5.
+Chín câu V2 còn **Cần kiểm tra đáp án** có ghi chú trong lời giải. Chín mã cũ còn chờ kiểm tra là M0-I-2, M0-II-7, M1-20, M3-10, M3-14, M4-tr3-3a, M4-tr3-3b, M6-I-12 và M6-II-5.
 
 | Mã | Lý do cần kiểm tra |
 |---|---|
@@ -90,7 +90,7 @@ Chín câu V2 còn **Cần kiểm tra đáp án** có ghi chú trong lời giả
 
 - Đã kiểm tra cấu trúc câu hỏi, mã duy nhất, dạng bài trong 15 chuyên đề, ô trả lời và dữ liệu ảnh. Có 71 JPEG mới gồm 58 hình chính cho câu mới, 12 hình phương án và 1 hình cho M3-7. Dung lượng `data/images.js` tăng từ 8,07 lên 9,59 MiB.
 - Script đã kiểm tra 129 mã trong danh sách duyệt trực tiếp trước khi gộp, đối chiếu đáp án và lời giải với bản trước. Cả 306 câu sẵn sàng đều có đáp án và lời giải. Mỗi câu Phần I có đủ bốn phương án khác nhau.
-- Mở trực tiếp `tht-m1/index.html` qua `file://` bằng Qt WebEngine, không có yêu cầu mạng ngoài. Thử 20 đề mặc định, mỗi đề gồm 12 câu Phần I và 8 câu Phần III, tất cả đều Sẵn sàng. Đã tải Word và PDF ngay trên trang mở từ tệp, kiểm tra cấu trúc DOCX và xác nhận PDF có đủ 6 trang khớp bản xem trước, mỗi trang có ảnh.
+- Mở trực tiếp `tht-m1/index.html` qua `file://` bằng Qt WebEngine, không có yêu cầu mạng ngoài. Thử 20 đề mặc định, mỗi đề gồm 12 câu Phần I và 8 câu Phần II, tất cả đều Sẵn sàng. Đã tải Word và PDF ngay trên trang mở từ tệp, kiểm tra cấu trúc DOCX và xác nhận PDF có đủ 6 trang khớp bản xem trước, mỗi trang có ảnh.
 - Chromium của máy thử chặn `file://` theo chính sách quản trị. Kiểm thử bổ sung trên Chromium ngoại tuyến bằng tài nguyên cấp từ đĩa cũng tạo được 20 đề đúng 12 + 8, tải được Word và PDF. Các bài thử gọi chức năng soạn và xuất trực tiếp với dữ liệu thử, không dùng PIN thật.
 - Với chiều rộng 390 px, địa chỉ nằm trên một dòng và trang không tràn ngang. Đã kiểm tra chế độ theo hệ thống, lưu giao diện sau khi tải lại, phóng to và thu nhỏ trong vùng xem, căn giữa trang ở 1366 px.
 
@@ -100,11 +100,11 @@ Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùn
 
 ## Đợt đầu – số liệu trước khi bổ sung 15 đề
 
-Đã nhập **185 câu từ 7 tệp PDF**. Trong đó **174 câu sẵn sàng**, gồm 53 câu Phần I và 121 câu Phần III. Mỗi câu sẵn sàng có đáp án và lời giải ngắn. **10 câu cần kiểm tra đáp án** và **1 câu cần bổ sung hình**. Cả 11 câu này đều để trống đáp án và lời giải, không được đưa vào đề tự động.
+Đã nhập **185 câu từ 7 tệp PDF**. Trong đó **174 câu sẵn sàng**, gồm 53 câu Phần I và 121 câu Phần II. Mỗi câu sẵn sàng có đáp án và lời giải ngắn. **10 câu cần kiểm tra đáp án** và **1 câu cần bổ sung hình**. Cả 11 câu này đều để trống đáp án và lời giải, không được đưa vào đề tự động.
 
 ### Theo tệp nguồn
 
-| Tệp PDF | Tổng | Phần I | Phần III | Sẵn sàng | Cần bổ sung hình | Cần kiểm tra đáp án |
+| Tệp PDF | Tổng | Phần I | Phần II | Sẵn sàng | Cần bổ sung hình | Cần kiểm tra đáp án |
 |---|---:|---:|---:|---:|---:|---:|
 | 2026 - Bảng M1 Mã đề 002 2.pdf | 20 | 12 | 8 | 18 | 0 | 2 |
 | Bảng M1 - Khu vực miền Bắc.pdf | 20 | 14 | 6 | 19 | 0 | 1 |
@@ -117,7 +117,7 @@ Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùn
 
 ### Theo chuyên đề
 
-| Chuyên đề | Tổng | Phần I | Phần III | Sẵn sàng | Cần bổ sung hình | Cần kiểm tra đáp án |
+| Chuyên đề | Tổng | Phần I | Phần II | Sẵn sàng | Cần bổ sung hình | Cần kiểm tra đáp án |
 |---|---:|---:|---:|---:|---:|---:|
 | 01 Logic và suy luận | 14 | 6 | 8 | 14 | 0 | 0 |
 | 02 Toán lời văn và sơ đồ đoạn thẳng | 23 | 5 | 18 | 23 | 0 | 0 |
@@ -141,8 +141,8 @@ Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùn
 - Số liệu tính theo từng câu ở từng nguồn. Một số bài có nhiều ý độc lập được tách theo ký hiệu a, b, c, d. Tệp của thầy Lê Bảo Tú là bản quét, số trang trong trường nguồn tính từ trang PDF đầu tiên. Các bài có năm lựa chọn được chuyển thành trả lời ngắn. Với bài cần chọn hình, học sinh ghi ký hiệu hình.
 - Đã chuẩn hóa câu chữ, ký hiệu, đơn vị và một số dữ kiện nằm trong hình để câu đứng độc lập. Mỗi câu có một chuyên đề, một dạng bài gần nhất và một mức độ do người nhập phân loại. Lời giải ngắn được biên soạn theo đáp án trong nguồn hoặc phép tính, suy luận trực tiếp từ đề.
 - Có 93 câu có hình chính. Thư mục ảnh có 105 hình câu hỏi và phương án, kèm một mã QR. Các ảnh được đóng gói thêm trong tệp dữ liệu JavaScript để xuất tài liệu khi không có mạng. Chữ và nét trong một số hình phụ thuộc độ nét bản quét.
-- Hai cặp bài giống nhau được giữ theo nguồn, gồm M1-14 với M5-7 và M2-19 với M6-III-8. Khi chọn tất cả mức độ, ứng dụng dùng 172 câu khác nhau, gồm 53 câu Phần I và 119 câu Phần III.
-- Ở đề mã 002, các câu M0-I-8, M0-III-4 và M0-III-5 được tính lại lần lượt là 55, 22 cm và 24 m². Xem lời giải trong kho. Ở M2-7, mỗi phương án trong PDF chỉ hiện sáu ô giữa của dãy tám ô. Đề đã ghi rõ phần cần đối chiếu.
+- Hai cặp bài giống nhau được giữ theo nguồn, gồm M1-14 với M5-7 và M2-19 với M6-II-8. Khi chọn tất cả mức độ, ứng dụng dùng 172 câu khác nhau, gồm 53 câu Phần I và 119 câu Phần II.
+- Ở đề mã 002, các câu M0-I-8, M0-II-4 và M0-II-5 được tính lại lần lượt là 55, 22 cm và 24 m². Xem lời giải trong kho. Ở M2-7, mỗi phương án trong PDF chỉ hiện sáu ô giữa của dãy tám ô. Đề đã ghi rõ phần cần đối chiếu.
 
 ### Những câu chưa đưa vào đề ở đợt đầu (M3-7 và M5-1 đã được duyệt trong đợt này)
 
@@ -150,14 +150,14 @@ Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùn
 |---|---|
 | M3-7 | Cần bổ sung hình. Trang 4 của PDF vòng sơ loại chỉ hiện tên tệp images/2.png thay cho bảng pha màu và các bình. Cần kiểm tra đáp án sau khi có hình. |
 | M0-I-2 | Cả giỏ 3 quả và giỏ 5 quả đều cho phép chia đều vào hai thùng. |
-| M0-III-7 | Không tìm được cách dùng năm chữ số khác nhau từ 1 đến 6 để cộng thành 145 theo mẫu. |
+| M0-II-7 | Không tìm được cách dùng năm chữ số khác nhau từ 1 đến 6 để cộng thành 145 theo mẫu. |
 | M1-20 | Chưa xác minh được số bậc thang tối đa với kích thước và diện tích trong đề. |
 | M3-10 | Chu kỳ là 36 hàng. Cần làm rõ có tính hàng đầu trong ba lần xuất hiện hay không. |
 | M3-14 | Cần xác định hai cặp số có được dùng chung một số hay không. |
 | M4-tr3-3a, M4-tr3-3b | Nếu cộng hai ô ngay dưới thì đỉnh trái lần lượt là 878 và 1152, khác số 779 và 1000 trong hình. |
 | M5-1 | Hai biểu thức kết thúc ở 999 và 987. Kết quả cộng đúng theo các số hiển thị khác đáp án nguồn. Cần xác nhận phần cuối của mỗi dãy. |
 | M6-I-12 | Sau khi di chuyển, kiến lệch 1 m ngang và 4 m dọc. Khoảng cách thẳng không khớp phương án nào. |
-| M6-III-5 | Chưa xác minh được kích thước hai cạnh hình chữ nhật chỉ từ diện tích và các đoạn ghi trên hình. |
+| M6-II-5 | Chưa xác minh được kích thước hai cạnh hình chữ nhật chỉ từ diện tích và các đoạn ghi trên hình. |
 
 ### Dùng kho và bổ sung đề mới
 
@@ -169,7 +169,7 @@ Tải PDF tạo từ ảnh trang; muốn PDF có chữ chọn được thì dùn
 
 ### Phạm vi kiểm thử
 
-- Đã kiểm tra cấu trúc 185 câu, liên kết ảnh, phân bổ, trộn đáp án và lịch sử qua sáu đề liên tiếp. Đề mặc định có 12 câu Phần I, 8 câu Phần III và mỗi chữ A đến D đúng ba lần.
+- Đã kiểm tra cấu trúc 185 câu, liên kết ảnh, phân bổ, trộn đáp án và lịch sử qua sáu đề liên tiếp. Đề mặc định có 12 câu Phần I, 8 câu Phần II và mỗi chữ A đến D đúng ba lần.
 - Đã kiểm thử Chromium khi tắt mạng, cấp tệp cục bộ trực tiếp cho các yêu cầu của trình duyệt thử nghiệm. Máy thử chặn điều hướng trực tiếp bằng giao thức file. Đã kiểm tra màn hình điện thoại và máy tính bảng bằng thay đổi kích thước cửa sổ. Chưa kiểm tra trên Safari, iPad hoặc iPhone thật.
 - Đã so sánh cơ chế băm với Bảng A, kiểm tra nhánh mở khóa bằng kết quả băm mô phỏng và xác nhận tải lại trang sẽ khóa. Không sử dụng PIN thật. Khóa trên trang tĩnh chỉ hạn chế truy cập giao diện, dữ liệu tĩnh không được mã hóa.
 - Đã kiểm tra thêm, sửa, xóa, lưu ảnh qua lần tải lại và xuất rồi nhập kho JSON. Đã xuất hai bản Word và PDF, kiểm tra dàn trang Word bằng LibreOffice, đối chiếu số trang khi in bằng Chromium. Bản thử cuối có 6 trang đề và 2 trang hướng dẫn chấm. Số trang thay đổi theo đề và phần mềm mở tệp.

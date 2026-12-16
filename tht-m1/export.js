@@ -9,19 +9,19 @@ const heading='ĐỀ THI BẢNG M1 - KHỐI TIỂU HỌC',mark='HƯỚNG DẪN C
 const nameLine='Họ và tên thí sinh: ...........................................................................   Số báo danh: ........................';
 const timeText=e=>'Thời gian làm bài: '+e.time+' phút (không kể thời gian giao đề)';
 const foot=e=>'Mã đề '+e.code+' - Đề Tin học trẻ Bảng M1';
-const section=(p,n)=>p?'PHẦN III. Câu trắc nghiệm trả lời ngắn (Học sinh viết kết quả vào chỗ chấm).':'PHẦN I. Học sinh trả lời từ câu 1 đến câu '+n+'. Mỗi câu hỏi, học sinh chỉ chọn một phương án.';
+const section=(p,n)=>p?'PHẦN II. Câu trắc nghiệm trả lời ngắn (Học sinh viết kết quả vào chỗ chấm).':'PHẦN I. Học sinh trả lời từ câu 1 đến câu '+n+'. Mỗi câu hỏi, học sinh chỉ chọn một phương án.';
 function blocks(e,grading){
  const out=[];
  if(grading){
   for(const [p,qs] of e.parts.entries()){
    for(let i=0;i<qs.length;i+=6){
     const slice=qs.slice(i,i+6);
-    out.push({title:i?'':'ĐÁP ÁN NHANH · PHẦN '+(p?'III':'I'),rows:[slice.map((_,j)=>'Câu '+(j+i+1)),slice.map(q=>q.dapAn)]});
+    out.push({title:i?'':'ĐÁP ÁN NHANH · PHẦN '+(p?'II':'I'),rows:[slice.map((_,j)=>'Câu '+(j+i+1)),slice.map(q=>q.dapAn)]});
    }
   }
  }
  for(const [p,qs] of e.parts.entries())qs.forEach((q,i)=>{
-  const title=i?'':grading?'LỜI GIẢI · PHẦN '+(p?'III':'I'):section(p,qs.length);
+  const title=i?'':grading?'LỜI GIẢI · PHẦN '+(p?'II':'I'):section(p,qs.length);
   out.push({title,label:'Câu '+(i+1)+'. ',text:grading?q.dapAn+'. '+(q.loiGiai||'Chưa có lời giải đã kiểm chứng.'):q.deBai,q:grading?null:q});
  });
  return out;
@@ -48,23 +48,27 @@ function fit(){
 $('zoom').onclick=()=>{
  const zoomed=$('zoom').getAttribute('aria-pressed')!=='true';
  $('zoom').setAttribute('aria-pressed',zoomed);
- $('zoom').textContent=zoomed?'Thu nhỏ':'Phóng to';
+ $('zoom').textContent=zoomed?t('Thu nhỏ'):t('Phóng to');
  $('viewer').scrollLeft=0;
  fit();
 };
 window.addEventListener('resize',fit);
 async function renderPages(e,grading){
  const id=++revision,root=$('pages');
- $('tools').hidden=true;root.innerHTML='Đang dàn trang…';
+ function message(key){
+  root.dataset.message=key;
+  root.textContent=t(key);
+ }
+ $('tools').hidden=true;message('Đang dàn trang…');
  const nodes=blocks(e,grading).map(b=>{
   const div=document.createElement('div');div.className='block';div.innerHTML=blockHtml(b);div.detail=b;return div;
  });
  try{
   await Promise.all(nodes.flatMap(d=>Array.from(d.querySelectorAll('img'),im=>im.decode())));
   await document.fonts.ready;
- }catch{if(id===revision)root.textContent='Không đọc được hình. Hãy kiểm tra ảnh trong kho.';return}
+ }catch{if(id===revision)message('Không đọc được hình. Hãy kiểm tra ảnh trong kho.');return}
  if(id!==revision)return;
- root.innerHTML='';pages=[];
+ delete root.dataset.message;root.innerHTML='';pages=[];
  function next(){
   const node=document.createElement('div');node.className='page';root.append(node);
   const page={node,items:[]};pages.push(page);return page;
@@ -81,7 +85,7 @@ async function renderPages(e,grading){
   }
   const over=()=>div.offsetTop+div.offsetHeight>page.node.clientHeight-100;
   if(over()){page=next();page.node.append(div)}
-  if(over()){root.textContent='Câu quá dài cho một trang A4. Vui lòng rút gọn nội dung.';return}
+  if(over()){message('Câu quá dài cho một trang A4. Vui lòng rút gọn nội dung.');return}
   page.items.push(div.detail);
  }
  $('totalPages').textContent=pad(pages.length);
@@ -96,15 +100,15 @@ $('pdf').onclick=async()=>{
  try{
   const output=[];
   for(const [i,page] of pages.entries()){
-   btn.textContent='Trang '+(i+1)+'/'+pages.length;
+   btn.textContent=t('Trang {0}/{1}',i+1,pages.length);
    const canvas=await html2canvas(page.node,{scale:2.5,backgroundColor:'#fff',logging:false,windowWidth:1150,
     onclone:d=>{d.getElementById('pages').style.transform='none';d.getElementById('viewer').style.overflow='visible'}});
    output.push({hFrac:1,img:{w:canvas.width,h:canvas.height,bytes:dataUrlBytes(canvas.toDataURL('image/jpeg',.96))}});
    canvas.width=canvas.height=0;
   }
   download(buildPdf(output),filename('pdf'));
- }catch{alert('Không tạo được PDF. Có thể dùng In và chọn lưu PDF.')}
- finally{btn.disabled=false;btn.textContent='Tải PDF'}
+ }catch{alert(t('Không tạo được PDF. Có thể dùng In và chọn lưu PDF.'))}
+ finally{btn.disabled=false;btn.textContent=t('Tải PDF')}
 };
 // Gói ZIP lưu trực tiếp các phần XML và hình của tài liệu Word.
 function zip(files){

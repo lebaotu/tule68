@@ -2,7 +2,7 @@
 
 Chạy `node tht-m1/test-generators.cjs` từ thư mục gốc để kiểm tra và tạo lại báo cáo.
 
-**Đạt 27000/27000 trường hợp** với 45 mẫu. Mỗi mẫu dùng 200 hạt giống khác nhau cho từng mức Cơ bản, Khá và Nâng cao. Mỗi trường hợp sinh cả Phần I và Phần III, tổng cộng 54000 lượt sinh. Có 5400 trường hợp kèm hình SVG.
+**Đạt 27000/27000 trường hợp** với 45 mẫu. Mỗi mẫu dùng 200 hạt giống khác nhau cho từng mức Cơ bản, Khá và Nâng cao. Mỗi trường hợp sinh cả Phần I và Phần II, tổng cộng 54000 lượt sinh. Có 5400 trường hợp kèm hình SVG.
 
 Mỗi mẫu đối chiếu kết quả với một cách tính thứ hai trong hàm kiểm tra, chẳng hạn thử từng cách ghép thẻ, tính ngược hoặc duyệt các đường đi. Script kiểm tra bốn lựa chọn phân biệt, vị trí đáp án, sự khớp nhau giữa hai phần, độ dài câu trả lời và miền giá trị (số nguyên không âm tối đa sáu chữ số hoặc tên ngày trong tuần). Script cũng kiểm tra lỗi dữ liệu, từ ngữ cần tránh và câu trùng nguyên văn với kho gốc. Các phép kiểm tự động không đánh giá được toàn bộ sắc thái tiếng Việt hay độ khó sư phạm.
 
@@ -41,7 +41,7 @@ Mỗi ô là **số đáp án khác nhau thấp nhất** trong 10 nhóm, mỗi n
 
 ## Ví dụ từng mẫu
 
-Ví dụ dùng mức Cơ bản, Phần III và hạt giống bằng số thứ tự. Có thể xem hình và thử cả hai phần trong trang **Xem trước mẫu sinh**.
+Ví dụ dùng mức Cơ bản, Phần II và hạt giống bằng số thứ tự. Có thể xem hình và thử cả hai phần trong trang **Xem trước mẫu sinh**.
 
 | STT | Mẫu | Đề bài | Đáp án |
 |---:|---|---|---|
