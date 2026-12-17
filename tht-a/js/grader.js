@@ -1,11 +1,5 @@
 /* ===== Bộ chấm Python tự động bằng Pyodide (chạy cả file:// lẫn GitHub Pages) ===== */
-(function (root, install) {
-  if (document.documentElement.hasAttribute('data-tht-student')) {
-    root.THT_GRADER_SOURCE = '(' + install.toString() + ')(window);';
-  } else {
-    install(root);
-  }
-})(window, function (global) {
+(function (global) {
   'use strict';
 
   const THTGrader = {
@@ -202,7 +196,7 @@
   function createWorkerInstance() {
     return new Promise(async function (resolve, reject) {
       try {
-        const isFile = location.protocol === 'file:' || global.THT_STUDENT_ISOLATED === true;
+        const isFile = location.protocol === 'file:';
         let offlineFiles = null;
         let baseUrl = null;
         if (isFile) {
@@ -329,8 +323,6 @@
     try {
       await createWorkerInstance();
     } catch (workerErr) {
-      // Mã học sinh chỉ chạy trong Worker của iframe cách ly; không hạ xuống luồng chính.
-      if (global.THT_STUDENT_ISOLATED === true) throw workerErr;
       try {
         await initMainThreadFallback();
       } catch (mainErr) {
@@ -471,4 +463,4 @@
   };
 
   global.THTGrader = THTGrader;
-});
+})(window);
