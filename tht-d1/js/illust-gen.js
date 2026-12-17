@@ -85,10 +85,18 @@
     '</g>';
   }
 
+  const NEW_TOPICS = {
+    'Nhịp sống trường em': 'school',
+    'Sách & Truyện tương tác': 'story',
+    'Văn hóa & Quê hương Đà Nẵng': 'danang',
+    'Thiết kế cho mọi người': 'a11y'
+  };
+
   function renderSceneSvg(exam, mode) {
     const isStart = mode === false || mode === 'start';
     const isMid = mode === 'mid';
     const isEnd = mode === true || mode === 'end';
+    const newKind = NEW_TOPICS[exam.topic] || null;
 
     const assets = global.D1_SCRATCH_ASSETS || { sprites: {}, backdrops: {} };
     const bds = (exam.backdrops && exam.backdrops.length) ? exam.backdrops : [{ name: 'Bầu trời xanh', assetKey: 'bluesky' }];
@@ -107,7 +115,15 @@
 
     // HUD variables (chuẩn màu Biến Scratch 3 #FF8C1A)
     const hudItems = [];
-    if (isDraw) {
+    if (newKind === 'story') {
+      hudItems.push({ label: 'Cảnh', val: isEnd ? bds.length : (isMid ? 2 : 1), color: '#4C97FF' });
+      hudItems.push({ label: 'Lựa chọn', val: isEnd ? 'Nhánh A' : (isMid ? 'Chọn 1/2' : 'Mở đầu'), color: '#FF8C1A' });
+      hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : (isMid ? Math.floor(targetScore / 2) : 0), color: '#0f9f7b' });
+    } else if (newKind === 'a11y') {
+      hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : (isMid ? Math.floor(targetScore / 2) : 0), color: '#FF8C1A' });
+      hudItems.push({ label: 'Phụ đề', val: 'BẬT', color: '#1d4aa8' });
+      hudItems.push({ label: 'Phím', val: '1-3 / Mũi tên', color: '#0f9f7b' });
+    } else if (isDraw) {
       hudItems.push({ label: 'Cỡ nét', val: isEnd ? 5 : (isMid ? 6 : 4), color: '#4C97FF' });
       hudItems.push({ label: 'Chế độ', val: isEnd ? 'Hoa văn' : (isMid ? 'Đang vẽ' : 'Bút vẽ'), color: '#FF8C1A' });
     } else if (isStory) {
@@ -117,7 +133,7 @@
       hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : (isMid ? Math.floor(targetScore / 2) : 0), color: '#FF8C1A' });
       if (!isQuiz) hudItems.push({ label: 'Thời gian', val: isEnd ? 0 : (isMid ? Math.floor(timeLimit / 2) : timeLimit), color: '#4C97FF' });
       if (exam.level !== 'easy') hudItems.push({ label: 'Năng lượng', val: isEnd ? Math.max(1, lives - 1) : (isStart ? lives : Math.max(2, lives - 1)), color: '#0f9f7b' });
-      if (exam.level === 'hard') hudItems.push({ label: 'Cấp độ', val: isEnd ? 3 : (isMid ? 2 : 1), color: '#d4445a' });
+      if (exam.level === 'hard') hudItems.push({ label: newKind ? 'Chặng' : 'Cấp độ', val: isEnd ? 3 : (isMid ? 2 : 1), color: '#d4445a' });
     }
 
     // Extra drawing art for draw_stage mid/end scene
@@ -137,6 +153,8 @@
     // Sprites layer
     const spriteNodes = [];
     const list = exam.sprites || [];
+    const codeNum = parseInt(String(exam.code || '1').replace(/\D+/g, ''), 10) || 1;
+    const dxShift = newKind ? (((codeNum % 5) - 2) * 14) : 0;
     list.forEach(function (sp, idx) {
       const isStartBtn = /bắt đầu/i.test(sp.name || '');
       if ((isMid || isEnd) && isStartBtn) return;
@@ -144,15 +162,19 @@
       const spSvg = spArr && spArr[0] ? spArr[0].svg : '';
       if (!spSvg) return;
 
-      let x = sp.x != null ? sp.x : 0;
+      let x = (sp.x != null ? sp.x : 0) + (idx === 1 ? dxShift : 0);
       let y = sp.y != null ? sp.y : 0;
       if (isMid) {
-        if (idx === 0) { x = ttype === 'catch' ? 20 : -20; y = ttype === 'catch' ? -120 : -40; }
-        else if (idx === 1) { x = -85; y = 55; }
-        else if (idx === 2) { x = 95; y = 70; }
-        else if (idx === 3) { x = 15; y = 25; }
+        if (idx === 0) { x = ttype === 'catch' ? 25 : -30; y = ttype === 'catch' ? -110 : -35; }
+        else if (idx === 1) { x = -95; y = 55; }
+        else if (idx === 2) { x = 105; y = 65; }
+        else if (idx === 3) { x = 10; y = 20; }
       } else if (isEnd) {
-        if (ttype === 'avoid_goal' && idx === 0 && list[1]) {
+        if (newKind) {
+          if (idx === 0) { x = isStory ? -55 : 40; y = isStory ? -60 : -70; }
+          else if (idx === 1) { x = isStory ? 85 : 120; y = isStory ? -40 : -45; }
+          else if (idx === 2) { x = -135; y = 35; }
+        } else if (ttype === 'avoid_goal' && idx === 0 && list[1]) {
           x = (list[1].x || 170) - 24;
           y = list[1].y || 0;
         } else if (ttype === 'collect' && idx === 0 && list[1]) {
@@ -172,15 +194,39 @@
       spriteNodes.push(drawSpriteAt(spSvg, x, y, sp.size || 80));
 
       if ((isMid || isEnd) && exam.level === 'hard' && idx === 1 && (ttype === 'catch' || ttype === 'collect' || ttype === 'clicker')) {
-        spriteNodes.push(drawSpriteAt(spSvg, isMid ? -145 : -125, isMid ? 95 : 45, (sp.size || 70) * 0.88));
-        spriteNodes.push(drawSpriteAt(spSvg, isMid ? 135 : 120, isMid ? 15 : 65, (sp.size || 70) * 0.88));
+        spriteNodes.push(drawSpriteAt(spSvg, isMid ? -145 : -125, isMid ? 90 : 40, (sp.size || 68) * 0.88));
+        spriteNodes.push(drawSpriteAt(spSvg, isMid ? 140 : 125, isMid ? 20 : 60, (sp.size || 68) * 0.88));
       }
     });
 
-    // Speech bubble / Mid Scratch-3 block cue / End victory banner
+    // Speech bubble / Topic cues / Mid Scratch-3 blocks / End banner
     let overlay = '';
     if (isStart) {
-      if (isQuiz) {
+      if (newKind === 'story') {
+        overlay = speechBubble(220, 46, 'Em chọn nhánh nào cho câu chuyện?') +
+          '<g>' +
+            '<rect x="52" y="302" width="176" height="34" rx="9" fill="#ffffff" stroke="#1d4aa8" stroke-width="2"/>' +
+            '<text x="140" y="323" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#16244a">[1] Chọn Nhánh A</text>' +
+            '<rect x="252" y="302" width="176" height="34" rx="9" fill="#ffffff" stroke="#d99a1e" stroke-width="2"/>' +
+            '<text x="340" y="323" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#16244a">[2] Chọn Nhánh B</text>' +
+          '</g>';
+      } else if (newKind === 'a11y') {
+        overlay = '<g>' +
+          '<rect x="22" y="298" width="136" height="38" rx="9" fill="#ffffff" stroke="#16244a" stroke-width="2"/>' +
+          '<circle cx="42" cy="317" r="9" fill="#4C97FF" stroke="#16244a" stroke-width="1.6"/>' +
+          '<text x="96" y="321" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#16244a">[1] Tròn · Đúng ✓</text>' +
+          '<rect x="172" y="298" width="136" height="38" rx="9" fill="#ffffff" stroke="#16244a" stroke-width="2"/>' +
+          '<polygon points="192,308 201,326 183,326" fill="#FF8C1A" stroke="#16244a" stroke-width="1.6"/>' +
+          '<text x="248" y="321" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#16244a">[2] Tam giác</text>' +
+          '<rect x="322" y="298" width="136" height="38" rx="9" fill="#ffffff" stroke="#16244a" stroke-width="2"/>' +
+          '<rect x="334" y="309" width="16" height="16" fill="#0f9f7b" stroke="#16244a" stroke-width="1.6"/>' +
+          '<text x="400" y="321" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#16244a">[3] Vuông · Đọc</text>' +
+        '</g>';
+      } else if (newKind === 'danang') {
+        overlay = speechBubble(240, 48, 'Đà Nẵng quê em · ' + String(exam.title || '').slice(0, 22));
+      } else if (newKind === 'school') {
+        overlay = speechBubble(240, 48, 'Nhịp sống trường em · ' + String(exam.title || '').slice(0, 20));
+      } else if (isQuiz) {
         overlay = speechBubble(225, 62, 'Chào em! Cùng trả lời câu hỏi nhé!');
       } else if (isStory) {
         overlay = speechBubble(225, 62, 'Cùng khám phá câu chuyện nào!');
@@ -188,16 +234,32 @@
         overlay = speechBubble(240, 295, 'Giữ chuột để vẽ · Phím 1-4 đổi màu');
       }
     } else if (isMid) {
+      const b1 = newKind === 'story' ? 'Khi nhận Nhánh A' : (newKind ? 'Khi nhận Sang chặng 2' : 'Khi nhận Lên cấp 2');
+      const b2 = (newKind === 'story' || newKind === 'danang') ? 'Đổi phông nền mới' : (newKind ? 'Di chuyển 10 bước' : 'Di chuyển tăng tốc');
       overlay = '<g>' +
         '<rect x="14" y="308" width="144" height="24" rx="5" fill="#FFBF00" stroke="#CC9900" stroke-width="1.5"/>' +
-        '<text x="86" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Khi nhận Lên cấp 2</text>' +
+        '<text x="86" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="bold" fill="#ffffff">' + escXml(b1) + '</text>' +
         '<rect x="166" y="308" width="144" height="24" rx="5" fill="#4C97FF" stroke="#3373CC" stroke-width="1.5"/>' +
-        '<text x="238" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Di chuyển tăng tốc</text>' +
+        '<text x="238" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="bold" fill="#ffffff">' + escXml(b2) + '</text>' +
         '<rect x="318" y="308" width="148" height="24" rx="5" fill="#FF8C1A" stroke="#DB6E00" stroke-width="1.5"/>' +
-        '<text x="392" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Thay đổi Điểm thêm 1</text>' +
+        '<text x="392" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.2" font-weight="bold" fill="#ffffff">Thay đổi Điểm thêm 1</text>' +
       '</g>';
     } else {
-      if (isDraw) {
+      if (newKind) {
+        const msg = newKind === 'story'
+          ? 'KẾT THÚC NHÁNH ĐÃ CHỌN · ĐIỂM: ' + targetScore
+          : (newKind === 'a11y'
+            ? 'HOÀN THÀNH ✓ · PHỤ ĐỀ & PHÍM RÕ (' + targetScore + ')'
+            : (newKind === 'danang'
+              ? 'KHÁM PHÁ ĐÀ NẴNG THÀNH CÔNG · ' + targetScore + ' ĐIỂM'
+              : 'HOÀN THÀNH NHỊP SỐNG TRƯỜNG EM · ' + targetScore + ' ĐIỂM'));
+        overlay = '<g>' +
+          '<rect x="46" y="296" width="388" height="42" rx="12" fill="#fff5db" stroke="#d99a1e" stroke-width="2.5"/>' +
+          '<polygon points="68,307 71,314 79,315 73,320 75,327 68,323 61,327 63,320 57,315 65,314" fill="#d99a1e"/>' +
+          '<polygon points="412,307 415,314 423,315 417,320 419,327 412,323 405,327 407,320 401,315 409,314" fill="#d99a1e"/>' +
+          '<text x="240" y="322" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#16244a">' + escXml(msg) + '</text>' +
+        '</g>';
+      } else if (isDraw) {
         overlay = '<g>' +
           '<rect x="112" y="308" width="256" height="32" rx="10" fill="#fff5db" stroke="#d99a1e" stroke-width="2"/>' +
           '<text x="240" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#16244a">Họa tiết hoàn chỉnh nhiều sắc màu</text>' +

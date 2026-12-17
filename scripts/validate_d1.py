@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm duyệt toàn bộ ngân hàng 300 đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 650 hình minh họa SVG."""
+"""Kiểm duyệt toàn bộ ngân hàng 500 đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 1.116 hình minh họa SVG."""
 import json
 import os
 import re
@@ -120,11 +120,12 @@ def main():
         print(f"LỖI ĐỌC NGÂN HÀNG: {e}")
         sys.exit(1)
 
-    if len(bank) != 300:
-        errors.append(f"Tổng số đề phải đúng 300, hiện có {len(bank)}")
+    if len(bank) != 500:
+        errors.append(f"Tổng số đề phải đúng 500, hiện có {len(bank)}")
 
     level_counts = {"easy": 0, "medium": 0, "hard": 0}
     long_counts = {"easy": 0, "medium": 0, "hard": 0}
+    topic_level_counts = {}
     seen_codes = set()
     seen_titles = set()
     seen_stories = set()
@@ -153,6 +154,9 @@ def main():
             errors.append(f"{prefix} Mức độ không hợp lệ: '{level}'")
         else:
             level_counts[level] += 1
+            tp = item.get("topic", "")
+            topic_level_counts.setdefault(tp, {"easy": 0, "medium": 0, "hard": 0})
+            topic_level_counts[tp][level] += 1
             if item.get("levelLabel") != VALID_LEVELS[level]:
                 errors.append(f"{prefix} levelLabel không khớp level: {item.get('levelLabel')}")
 
@@ -197,11 +201,12 @@ def main():
         if len(item.get("creativityCriteria", [])) < 2:
             errors.append(f"{prefix} Cần ít nhất 2 tiêu chí sáng tạo")
 
-        # 8. Kiểm tra đủ hình minh họa và tệp hình tồn tại trên đĩa
+        # 8. Kiểm tra đủ hình minh họa, tệp hình tồn tại trên đĩa và không trùng cảnh trong cùng đề
         is_long = item.get("format") == "long"
         ill = item.get("illustrations") or {}
         need_keys = ("start", "mid", "end") if (is_long and level == "hard") else ("start", "end")
         expected_illust += len(need_keys)
+        svg_blobs = {}
         for k in need_keys:
             rel = ill.get(k)
             if not rel:
@@ -216,6 +221,9 @@ def main():
                         errors.append(f"{prefix} Tệp hình minh họa không hợp lệ: {rel}")
                     else:
                         illust_count += 1
+                        svg_blobs[k] = content
+        if len(svg_blobs) == len(need_keys) and len(set(svg_blobs.values())) < len(need_keys):
+            errors.append(f"{prefix} Hình minh họa bị trùng cùng một cảnh giữa start/mid/end")
 
         # 8b. Kiểm tra đủ 8 phần đối với 150 đề dài mới (format == "long")
         if is_long:
@@ -257,15 +265,33 @@ def main():
             if st in story_low:
                 errors.append(f"{prefix} Nội dung trùng nguyên văn đề nguồn ('{st}')")
 
-    for lv, label in VALID_LEVELS.items():
-        if level_counts[lv] < 100:
-            errors.append(f"Mức '{label}' chỉ có {level_counts[lv]} đề (yêu cầu >= 100)")
-        if long_counts[lv] < 50:
-            errors.append(f"Đề dài mức '{label}' chỉ có {long_counts[lv]} đề (yêu cầu >= 50)")
+        if item.get("topic") == "Thiết kế cho mọi người":
+            low_all = normalize("\n".join(collect_strings(item)))
+            if "không dùng màu sắc làm dấu hiệu duy nhất" not in low_all:
+                errors.append(f"{prefix} Chủ đề 'Thiết kế cho mọi người' phải nêu rõ nguyên tắc không dùng màu sắc làm dấu hiệu duy nhất")
+
+    expected_levels = {"easy": 167, "medium": 167, "hard": 166}
+    for lv, exp in expected_levels.items():
+        if level_counts[lv] != exp:
+            errors.append(f"Mức '{VALID_LEVELS[lv]}' có {level_counts[lv]} đề (yêu cầu đúng {exp})")
+
+    expected_new_topics = {
+        "Nhịp sống trường em": {"easy": 17, "medium": 17, "hard": 16},
+        "Sách & Truyện tương tác": {"easy": 17, "medium": 16, "hard": 17},
+        "Văn hóa & Quê hương Đà Nẵng": {"easy": 16, "medium": 17, "hard": 17},
+        "Thiết kế cho mọi người": {"easy": 17, "medium": 17, "hard": 16},
+    }
+    for tp, exp_map in expected_new_topics.items():
+        got = topic_level_counts.get(tp, {"easy": 0, "medium": 0, "hard": 0})
+        if got != exp_map:
+            errors.append(f"Chủ đề '{tp}' có phân bổ {got}, yêu cầu {exp_map}")
+    if len(topic_level_counts) != 10:
+        errors.append(f"Phải có đúng 10 chủ đề (6 cũ + 4 mới), hiện có {len(topic_level_counts)}: {sorted(topic_level_counts.keys())}")
 
     print(
         f"Đã kiểm tra {len(bank)} đề: Dễ={level_counts['easy']}, Trung bình={level_counts['medium']}, "
-        f"Nâng cao={level_counts['hard']} (Đề dài: {sum(long_counts.values())}) | Hình minh họa hợp lệ: {illust_count}/{expected_illust}"
+        f"Nâng cao={level_counts['hard']} (Đề dài: {sum(long_counts.values())}, Chủ đề: {len(topic_level_counts)}) "
+        f"| Hình minh họa hợp lệ: {illust_count}/{expected_illust}"
     )
     if errors:
         print(f"PHÁT HIỆN {len(errors)} LỖI:")
