@@ -20,6 +20,8 @@ assert.ok(html.includes('© 2026 Lê Bảo Tú'), 'Thiếu thông báo bản quy
 assert.ok(html.includes('Scratch Foundation'), 'Thiếu tuyên bố độc lập với Scratch Foundation');
 assert.ok(html.includes('CC BY-SA 2.0'), 'Thiếu ghi công tài nguyên thư viện Scratch theo CC BY-SA 2.0');
 assert.ok(html.includes('SIL Open Font License'), 'Thiếu ghi công giấy phép phông chữ SIL OFL');
+assert.ok(html.includes('wqText') && html.includes('wqSrc'), 'Thiếu khung câu châm ngôn / ca dao trên màn chào');
+assert.ok(html.includes('#FFBF00') && html.includes('#4C97FF') && html.includes('#FF8C1A'), '3 khối lệnh sân khấu phải đúng màu Scratch 3');
 
 // 2. Nạp các mô-đun JS vào ngữ cảnh độc lập
 const context = vm.createContext({
@@ -56,15 +58,18 @@ assert.equal(context.D1Pin.PIN_SALT, 'tule68-tht-a1:');
 assert.equal(context.D1Pin.PIN_HASH, 'c290030edd0d8dfde33140c685543750438afd80d17f350665c0fd6ac9a66c56');
 assert.equal(context.D1Zip.md5Str('abc'), '900150983cd24fb0d6963f7d28e17f72');
 
-// 4. Kiểm tra ngân hàng 150 đề (50 mỗi mức), 300 hình minh họa SVG và tổng điểm = 10
+// 4. Kiểm tra ngân hàng 300 đề (100 mỗi mức, gồm 150 đề dài), 650 hình minh họa SVG và tổng điểm = 10
 const bank = context.D1_BANK;
-assert.ok(Array.isArray(bank) && bank.length >= 150, 'Ngân hàng phải có ít nhất 150 đề');
+assert.ok(Array.isArray(bank) && bank.length === 300, 'Ngân hàng phải có đúng 300 đề');
 const counts = { easy: 0, medium: 0, hard: 0 };
+const longCounts = { easy: 0, medium: 0, hard: 0 };
 const titles = new Set();
 const forbidden = /\b(game|games|hot|đập|bắn|ném|trộm|lậu)\b/i;
+let svgTotal = 0;
 
 for (const ex of bank) {
   counts[ex.level] = (counts[ex.level] || 0) + 1;
+  if (ex.format === 'long') longCounts[ex.level] = (longCounts[ex.level] || 0) + 1;
   assert.equal(ex.duration, 60);
   const words = ex.title.trim().split(/\s+/);
   assert.ok(words.length >= 2 && words.length <= 5, 'Tên đề 2-5 từ: ' + ex.title);
@@ -74,15 +79,20 @@ for (const ex of bank) {
   const total = ex.rubric.reduce((s, r) => s + Number(r.maxPoints), 0);
   assert.ok(Math.abs(total - 10) < 1e-6, 'Tổng điểm phải = 10 cho ' + ex.code);
   assert.ok(!forbidden.test(JSON.stringify(ex)), 'Chứa từ cấm trong ' + ex.code);
-  assert.ok(ex.illustrations && ex.illustrations.start && ex.illustrations.end, 'Thiếu 2 hình minh họa cho ' + ex.code);
-  const sPath = path.join(__dirname, ex.illustrations.start);
-  const ePath = path.join(__dirname, ex.illustrations.end);
-  assert.ok(fs.existsSync(sPath) && fs.readFileSync(sPath, 'utf8').includes('<svg'), 'Thiếu tệp SVG Hình 1: ' + ex.illustrations.start);
-  assert.ok(fs.existsSync(ePath) && fs.readFileSync(ePath, 'utf8').includes('<svg'), 'Thiếu tệp SVG Hình 2: ' + ex.illustrations.end);
+  assert.ok(ex.illustrations && ex.illustrations.start && ex.illustrations.end, 'Thiếu hình minh họa cho ' + ex.code);
+  const needKeys = (ex.format === 'long' && ex.level === 'hard') ? ['start', 'mid', 'end'] : ['start', 'end'];
+  for (const k of needKeys) {
+    assert.ok(ex.illustrations[k], 'Thiếu hình ' + k + ' cho ' + ex.code);
+    const p = path.join(__dirname, ex.illustrations[k]);
+    assert.ok(fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('<svg'), 'Thiếu tệp SVG: ' + ex.illustrations[k]);
+    svgTotal++;
+  }
 }
-assert.ok(counts.easy >= 50 && counts.medium >= 50 && counts.hard >= 50, 'Mỗi mức phải >= 50 đề');
+assert.ok(counts.easy === 100 && counts.medium === 100 && counts.hard === 100, 'Mỗi mức phải đúng 100 đề');
+assert.ok(longCounts.easy === 50 && longCounts.medium === 50 && longCounts.hard === 50, 'Mỗi mức phải đúng 50 đề dài');
+assert.equal(svgTotal, 650, 'Tổng số hình minh họa phải đúng 650');
 
-// 5. Sinh thử .sb3 khởi đầu, .sprite3 và .sb3 đáp án cho toàn bộ 150 đề
+// 5. Sinh thử .sb3 khởi đầu, .sprite3 và .sb3 đáp án cho toàn bộ 300 đề
 for (const ex of bank) {
   const starter = context.D1ScratchGen.buildStarterSb3Bytes(ex);
   const answer = context.D1ScratchGen.buildAnswerSb3Bytes(ex);
@@ -93,4 +103,4 @@ for (const ex of bank) {
   assert.ok(answer.length > starter.length, 'Đáp án mẫu phải chứa khối lệnh dài hơn tệp khởi đầu: ' + ex.code);
 }
 
-console.log('ĐẠT: Kiểm tra offline, PIN, giấy phép, 300 hình minh họa, ngân hàng ' + bank.length + ' đề và sinh ' + (bank.length * 3) + ' tệp Scratch (.sb3/.sprite3) không lỗi.');
+console.log('ĐẠT: Kiểm tra offline, PIN, giấy phép, ' + svgTotal + ' hình minh họa, ngân hàng ' + bank.length + ' đề và sinh ' + (bank.length * 3) + ' tệp Scratch (.sb3/.sprite3) không lỗi.');
