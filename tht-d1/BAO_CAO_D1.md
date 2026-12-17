@@ -60,11 +60,11 @@
 ### 3.2. Số trang PDF A4 thực tế và xuất Word/ZIP của 3 đề dài mới đại diện
 | Mã đề | Tên sản phẩm | Mức độ | Số trang PDF A4 | Ảnh nhúng trong Word (`.docx`) | SVG trong ZIP (`04_Minh_hoa/`) |
 |---|---|---|---:|---:|---:|
-| `D1-E51` | CHÚ MÈO DẠO CẦU RỒNG | Dễ | **3 trang** | 2 PNG (`hinh1.png`, `hinh2.png`) | 2 SVG |
-| `D1-M51` | CHUYẾN PHÀ SÔNG HÀN XANH | Trung bình | **3 trang** | 2 PNG (`hinh1.png`, `hinh2.png`) | 2 SVG |
-| `D1-H51` | CHIẾN DỊCH SÔNG HÀN XANH | Nâng cao | **3 trang** | 3 PNG (`hinh1.png`–`hinh3.png`) | 3 SVG (có bước giữa) |
+| `D1-E51` | CHÚ MÈO DẠO CẦU RỒNG | Dễ | **2 trang** (Tải PDF) | 2 PNG (`hinh1.png`, `hinh2.png`) | 2 SVG |
+| `D1-M51` | CHUYẾN PHÀ SÔNG HÀN XANH | Trung bình | **3 trang** (Tải PDF) | 2 PNG (`hinh1.png`, `hinh2.png`) | 2 SVG |
+| `D1-H51` | CHIẾN DỊCH SÔNG HÀN XANH | Nâng cao | **3 trang** (Tải PDF) | 3 PNG (`hinh1.png`–`hinh3.png`) | 3 SVG (có bước giữa) |
 
-Tất cả 3 đề dài mới đều đạt đúng khung **2 đến 4 trang A4**, rõ nét, không tràn lề, không chữ gradient hay bóng mờ.
+Tất cả 3 đề dài mới đều đạt đúng khung **2 đến 4 trang A4** bằng nút **Tải PDF (.pdf)** trực tiếp trong ứng dụng: cắt trang thông minh theo ranh giới hàng bảng/mục danh sách/tiêu đề, lề trên–dưới đồng đều trên mọi trang, giữ tỉ lệ 1:1, không cắt chữ hay hàng bảng và không sinh trang trắng thừa.
 
 ### 3.3. Kết quả thử lỗ hổng mã PIN (khi chưa mở khóa)
 Đã kiểm thử tự động 13 kịch bản truy cập trái phép trên Chrome khi ở trạng thái khóa:
