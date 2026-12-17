@@ -442,13 +442,15 @@
 
     const isDraw = exam.templateType === 'draw_stage';
     const isQuiz = exam.templateType === 'quiz';
-    const hasLives = exam.level !== 'easy' && !isDraw;
-    const hasLevel = exam.level === 'hard' && !isDraw;
+    const isStory = exam.templateType === 'story_scene';
+    const hasLives = exam.level !== 'easy' && !isDraw && !isStory;
+    const hasLevel = exam.level === 'hard' && !isDraw && !isStory;
 
     const varDefs = [
       { id: 'v_score', name: 'Điểm', val: 0, show: !isDraw },
-      { id: 'v_time', name: 'Thời gian', val: (exam.params && exam.params.timeLimit) || 45, show: !isDraw && !isQuiz }
+      { id: 'v_time', name: 'Thời gian', val: (exam.params && exam.params.timeLimit) || 45, show: !isDraw && !isQuiz && !isStory }
     ];
+    if (isStory) varDefs.push({ id: 'v_scene', name: 'Cảnh', val: 1, show: true });
     if (hasLives) varDefs.push({ id: 'v_lives', name: 'Năng lượng', val: (exam.params && exam.params.lives) || 3, show: true });
     if (hasLevel) varDefs.push({ id: 'v_level', name: 'Cấp độ', val: 1, show: true });
     if (isDraw) varDefs.push({ id: 'v_size', name: 'Cỡ nét', val: 4, show: true });
@@ -573,6 +575,69 @@
 
     // 2. Kịch bản theo từng dạng bài
     const type = exam.templateType;
+
+    if (type === 'story_scene') {
+      const active = sprites.filter(function (s) { return s !== startBtn; });
+      const sp1 = active[0];
+      const sp2 = active[1];
+      const sb1 = makeSB('st1');
+      const hat1 = useStartBtn ? sb1.whenReceive('Bắt đầu', 40, 40) : sb1.whenFlag(40, 40);
+      const steps1 = [
+        hat1,
+        sb1.show(),
+        sb1.switchBackdrop(firstBackdrop),
+        sb1.setVar('Điểm', 0),
+        sb1.setVar('Cảnh', 1),
+        sb1.goToXY(sp1.x, sp1.y),
+        sb1.sayFor('Xin chào các bạn! Cùng khám phá câu chuyện ' + exam.title + ' nhé!', 2.5),
+        sb1.moveSteps(40),
+        sb1.nextCostume(),
+        sb1.changeVar('Điểm', 2),
+        sb1.playSound('pop')
+      ];
+      if (stage.costumes.length > 1) {
+        steps1.push(
+          sb1.wait(1),
+          sb1.setVar('Cảnh', 2),
+          sb1.switchBackdrop(stage.costumes[1].name),
+          sb1.sayFor('Chúng mình đã đến cảnh tiếp theo rồi, thật là đẹp quá!', 2.5),
+          sb1.changeVar('Điểm', 3),
+          sb1.playSound('pop')
+        );
+      }
+      if (stage.costumes.length > 2) {
+        steps1.push(
+          sb1.wait(1),
+          sb1.setVar('Cảnh', 3),
+          sb1.switchBackdrop(stage.costumes[2].name),
+          sb1.sayFor('Cùng giữ gìn và lan tỏa điều tốt đẹp ở quê hương mình nhé!', 2.5),
+          sb1.changeVar('Điểm', 5)
+        );
+      }
+      steps1.push(
+        sb1.sayFor(sb1.join('Câu chuyện kết thúc! Điểm tương tác: ', sb1.varRef('Điểm')), 3),
+        sb1.broadcast('Kết thúc')
+      );
+      sb1.chain(steps1);
+      sp1.blocks = sb1.blocks;
+
+      if (sp2) {
+        const sb2 = makeSB('st2');
+        const hat2 = useStartBtn ? sb2.whenReceive('Bắt đầu', 40, 40) : sb2.whenFlag(40, 40);
+        sb2.chain([
+          hat2,
+          sb2.show(),
+          sb2.goToXY(sp2.x, sp2.y),
+          sb2.wait(2.6),
+          sb2.sayFor('Tuyệt vời lắm! Mình cùng đi tiếp thôi nào!', 2),
+          sb2.wait(1.5),
+          sb2.playSound('pop')
+        ]);
+        sb2.chain([sb2.whenClicked(380, 40), sb2.playSound('pop'), sb2.changeVar('Điểm', 1), sb2.sayFor('Cảm ơn bạn đã cổ vũ nhé!', 1.5)]);
+        sp2.blocks = sb2.blocks;
+      }
+      return;
+    }
 
     if (type === 'draw_stage') {
       const pencil = sprites[0];
