@@ -71,7 +71,7 @@
     if (ill) {
       if (ill.midSvg) {
         illustHtml =
-          '<div class="ep-illust-grid">' +
+          '<div class="ep-illust-grid ep-illust-3">' +
             '<figure class="ep-illust-fig">' +
               '<div class="ep-illust-frame">' + ill.startSvg + '</div>' +
               '<figcaption>' + esc(ill.startCaption) + '</figcaption>' +
@@ -80,8 +80,6 @@
               '<div class="ep-illust-frame">' + ill.midSvg + '</div>' +
               '<figcaption>' + esc(ill.midCaption) + '</figcaption>' +
             '</figure>' +
-          '</div>' +
-          '<div class="ep-illust-grid ep-illust-single">' +
             '<figure class="ep-illust-fig">' +
               '<div class="ep-illust-frame">' + ill.endSvg + '</div>' +
               '<figcaption>' + esc(ill.endCaption) + '</figcaption>' +
@@ -192,7 +190,7 @@
       'Học sinh không tự chép bài ra USB, thầy chép giúp.'
     ];
 
-    return headerAndMeta +
+    return '<div class="ep-long-sheet">' + headerAndMeta +
       '<div class="ep-sec-title">I. Câu chuyện mở đầu và hình minh họa sản phẩm</div>' +
       '<p class="ep-p">' + esc(exam.story) + '</p>' +
       '<p class="ep-p"><b>Tài nguyên cấp kèm:</b> Tệp dự án khởi đầu <code>' + esc(slugFile(exam.code) + '_khoi_dau.sb3') + '</code> đã bố trí sẵn sân khấu và nhân vật' +
@@ -246,7 +244,7 @@
       '</ul>' +
 
       '<div class="ep-end">----- HẾT -----</div>' +
-      '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1 (Đề dài chuẩn A4)</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+      '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1 (Đề dài chuẩn A4)</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div></div>';
   }
 
   function renderAnswerPaperHtml(exam) {

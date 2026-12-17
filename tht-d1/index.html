@@ -46,8 +46,10 @@
           <svg class="ic" data-glyph="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
         </button>
         <button type="button" class="round btn-lock" aria-label="Mở khóa mã PIN">
-          <svg class="ic icon-locked" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <svg class="ic icon-unlocked" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.6"/></svg>
+          <svg class="ic lock-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            <rect class="lock-body" x="4" y="11" width="16" height="10" rx="2"/>
+          </svg>
         </button>
       </div>
     </header>
@@ -63,7 +65,7 @@
             <span data-i18n="heroTitle1">Soạn Đề Thi</span>
             <span class="gt"><span data-i18n="heroTitle2Prefix">Tin Học Trẻ Bảng</span> <span class="d1-gold">D1</span></span>
           </h1>
-          <p class="w-desc rise" data-i18n="heroDesc">Ngân hàng 150 kịch bản sáng tạo theo 3 mức độ kèm 300 hình minh họa, tự biên tập đề thi 60 phút, sinh tệp .sb3/.sprite3 khởi đầu cùng đáp án mẫu và xuất Word/PDF chuẩn in A4 ngay trên máy.</p>
+          <p class="w-desc rise" data-i18n="heroDesc">Ngân hàng 300 kịch bản sáng tạo (gồm 150 đề dài 2–4 trang A4) theo 3 mức độ kèm 650 hình minh họa, tự biên tập đề thi 60 phút, sinh tệp .sb3/.sprite3 khởi đầu cùng đáp án mẫu và xuất Word/PDF chuẩn in A4 ngay trên máy.</p>
 
           <div class="w-author-card rise">
             <div class="w-author-row">
@@ -117,9 +119,20 @@
                 <path fill="currentColor" d="M18 28h46a10 10 0 0 0 1-20 14 14 0 0 0-27-3A11 11 0 0 0 18 28Z"/>
               </svg>
               <div class="d1-blocks-float" aria-hidden="true">
-                <span class="d1-block-pill b-event">Khi bấm lá cờ xanh</span>
-                <span class="d1-block-pill b-motion">Di chuyển 10 bước</span>
-                <span class="d1-block-pill b-sense">Thay đổi Điểm thêm 1</span>
+                <svg class="d1-sb-stack" viewBox="0 0 206 118" width="206" height="118" role="presentation">
+                  <!-- 1. Khối Sự kiện (#FFBF00 - vàng chuẩn Scratch 3, dáng hat block có mấu nối đáy) -->
+                  <path fill="#FFBF00" stroke="#CC9900" stroke-width="1.6" stroke-linejoin="round"
+                    d="M4 16 C28 1, 78 1, 102 16 H182 A5 5 0 0 1 187 21 V39 A5 5 0 0 1 182 44 H44 L40 48 H24 L20 44 H9 A5 5 0 0 1 4 39 Z"/>
+                  <text x="14" y="34" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Khi bấm lá cờ xanh</text>
+                  <!-- 2. Khối Chuyển động (#4C97FF - xanh dương chuẩn Scratch 3, có hõm trên & mấu đáy) -->
+                  <path fill="#4C97FF" stroke="#3373CC" stroke-width="1.6" stroke-linejoin="round"
+                    d="M9 45 H20 L24 49 H40 L44 45 H182 A5 5 0 0 1 187 50 V73 A5 5 0 0 1 182 78 H44 L40 82 H24 L20 78 H9 A5 5 0 0 1 4 73 V50 A5 5 0 0 1 9 45 Z"/>
+                  <text x="14" y="66" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Di chuyển 10 bước</text>
+                  <!-- 3. Khối Biến số (#FF8C1A - cam chuẩn Scratch 3, có hõm trên & mấu đáy) -->
+                  <path fill="#FF8C1A" stroke="#DB6E00" stroke-width="1.6" stroke-linejoin="round"
+                    d="M9 79 H20 L24 83 H40 L44 79 H197 A5 5 0 0 1 202 84 V107 A5 5 0 0 1 197 112 H44 L40 116 H24 L20 112 H9 A5 5 0 0 1 4 107 V84 A5 5 0 0 1 9 79 Z"/>
+                  <text x="14" y="100" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">Thay đổi Điểm thêm 1</text>
+                </svg>
               </div>
               <svg class="d1-star-prop" viewBox="0 0 36 36" aria-hidden="true">
                 <polygon fill="currentColor" stroke="#b47206" stroke-width="2" points="18 3 22.4 12.2 32.5 13.6 25.1 20.6 26.9 30.6 18 25.8 9.1 30.6 10.9 20.6 3.5 13.6 13.6 12.2 18 3"/>
@@ -132,12 +145,21 @@
           </div>
 
           <div class="w-stats">
-            <div class="w-stat"><b id="statBankCount">150</b><span data-i18n="statBank">Kịch bản D1</span></div>
-            <div class="w-stat"><b id="statIllustCount">300</b><span data-i18n="statLevels">Hình minh họa</span></div>
+            <div class="w-stat"><b id="statBankCount">300</b><span data-i18n="statBank">Kịch bản D1</span></div>
+            <div class="w-stat"><b id="statIllustCount">650</b><span data-i18n="statLevels">Hình minh họa</span></div>
             <div class="w-stat"><b>100%</b><span data-i18n="statOffline">Chạy ngoại tuyến</span></div>
           </div>
         </div>
       </div>
+
+      <!-- Khung câu châm ngôn, ca dao về tôn sư trọng đạo & tinh thần học tập -->
+      <figure class="w-quote rise" aria-live="polite">
+        <svg class="wq-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.8-1.3C7.6 14.9 8.3 13.6 8.4 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.8-1.3c1.4-.8 2.1-2.1 2.2-3.7H15z"/></svg>
+        <div class="wq-body" id="wqBody">
+          <blockquote class="wq-text" id="wqText">Không thầy đố mày làm nên.</blockquote>
+          <figcaption class="wq-src" id="wqSrc">Tục ngữ</figcaption>
+        </div>
+      </figure>
     </div>
     <div class="w-foot-bar">
       <button type="button" class="foot-link-btn btn-open-license" data-i18n="licenseBtn">Giấy phép và ghi công</button>
@@ -170,8 +192,10 @@
           <svg class="ic" data-glyph="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9.1 9.1 0 1 0 11 11A8 8 0 0 1 10 3Z"/></svg>
         </button>
         <button type="button" class="round btn-lock" aria-label="Mở khóa mã PIN">
-          <svg class="ic icon-locked" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <svg class="ic icon-unlocked" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.6"/></svg>
+          <svg class="ic lock-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            <rect class="lock-body" x="4" y="11" width="16" height="10" rx="2"/>
+          </svg>
         </button>
       </div>
     </header>
@@ -303,23 +327,30 @@
         </div>
       </section>
 
-      <!-- TAB 2: NGÂN HÀNG ĐỀ (Công khai, không cần PIN để xem đề mẫu) -->
+      <!-- TAB 2: NGÂN HÀNG ĐỀ (Bảo vệ bằng mã PIN) -->
       <section class="tab-pane" id="pane-bank" hidden>
         <div class="card card-hero">
           <div class="bar" style="margin-bottom:12px">
             <h2>Ngân hàng kịch bản Tin học trẻ Bảng D1</h2>
-            <span id="bankCountBadge" class="pill pill-medium">150 đề</span>
+            <span id="bankCountBadge" class="pill pill-medium">300 đề</span>
           </div>
-          <div class="grid-3">
+          <div class="grid-4">
             <label class="fld">Tìm kiếm
               <input type="search" id="bankSearch" placeholder="Tên đề, mã đề, nhân vật, chủ đề…">
             </label>
             <label class="fld">Lọc theo mức độ
               <select id="bankLevelFilter">
                 <option value="all">Tất cả mức độ</option>
-                <option value="easy">Dễ (50 đề)</option>
-                <option value="medium">Trung bình (50 đề)</option>
-                <option value="hard">Nâng cao (50 đề)</option>
+                <option value="easy">Dễ (100 đề)</option>
+                <option value="medium">Trung bình (100 đề)</option>
+                <option value="hard">Nâng cao (100 đề)</option>
+              </select>
+            </label>
+            <label class="fld">Lọc theo dạng đề
+              <select id="bankFormatFilter">
+                <option value="all">Tất cả dạng đề (300)</option>
+                <option value="long">Đề dài (2 đến 4 trang)</option>
+                <option value="standard">Đề chuẩn gọn</option>
               </select>
             </label>
             <label class="fld">Lọc theo chủ đề
