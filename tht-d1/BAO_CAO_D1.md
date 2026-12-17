@@ -1,99 +1,96 @@
-# BÁO CÁO HOÀN THÀNH SẢN PHẨM: SOẠN ĐỀ TIN HỌC TRẺ BẢNG D1 (SẢN PHẨM SÁNG TẠO)
+# BÁO CÁO HOÀN THÀNH SẢN PHẨM: SOẠN ĐỀ TIN HỌC TRẺ BẢNG D1 (ĐỢT 3)
 
 **Đơn vị:** Trường Tiểu học Huỳnh Ngọc Huệ – Đà Nẵng  
 **Tác giả:** Lê Bảo Tú – Giáo viên Tin học  
-**Thư mục sản phẩm:** `tht-d1/` (nhánh `ant/tht-d1`)  
+**Thư mục sản phẩm:** `tht-d1/` (nhánh `ant/tht-d1-dot3`)  
 
 ---
 
-## 1. Tổng quan sản phẩm, nhận diện thương hiệu và bản quyền
+## 1. Tổng quan nâng cấp Đợt 3 và tuân thủ bảo mật / bản quyền
 
-Ứng dụng **Soạn Đề Tin Học Trẻ Bảng D1** chạy hoàn toàn ngoại tuyến bằng cách mở trực tiếp tệp `tht-d1/index.html` trên máy tính phòng Tin, đồng bộ bộ khung thiết kế với `tht-a` và `tht-m1`:
+Ứng dụng **Soạn Đề Tin Học Trẻ Bảng D1** chạy hoàn toàn ngoại tuyến bằng cách mở trực tiếp tệp `tht-d1/index.html`, giữ nguyên bố cục, màu chủ đạo vàng cam (`#d99a1e`) và phông chữ gốc, đồng thời bổ sung và khắc phục toàn diện các hạng mục của Đợt 3:
 
-- **Nhận diện riêng của Bảng D1:**
-  - Màu chủ đạo vàng cam (`#d99a1e`), dòng tiêu đề `"Tin Học Trẻ Bảng D1"` hiển thị đồng bộ sắc vàng cam rõ nét (riêng chữ `D1` cố định màu `#d99a1e`) trên cả giao diện Sáng, Tối và màn hình điện thoại dọc `390px`.
-  - Nền giấy ô li kẻ vở, logo Trường Tiểu học Huỳnh Ngọc Huệ (`104×104` trên màn hình chào), tên trường 2 dòng dùng font Baloo 2, thẻ tác giả 2 dòng (không ghi địa chỉ).
-  - Ba nút tròn đồng đều trên thanh đầu trang (`VI/EN` canh giữa gọn gàng · giao diện Tự động/Sáng/Tối · khóa PIN).
-  - **Linh vật màn hình chào:** Đã thay chú mèo Scratch bằng nhân vật **thầy giáo tiểu học hoạt hình tự vẽ bằng SVG** (`tht-d1/assets/thay-giao-d1.svg`, đeo kính, áo sáng màu, cà vạt vàng, cầm máy tính bảng, chuyển động nhẹ bằng `transform`/`opacity` và tôn trọng `prefers-reduced-motion`). Chú mèo Scratch chỉ xuất hiện bên trong các bài thi như một nhân vật của sân khấu Scratch.
-  - Không dùng logo Scratch, không đưa chữ "Scratch" vào tên ứng dụng, không dùng logo ban tổ chức Hội thi Tin học trẻ.
-  - Tối ưu nhẹ máy phòng Tin (không `blur`, không `backdrop-filter`, không 3D nặng, không dùng emoji).
-- **Cổng PIN bảo vệ:** Dùng cùng cơ chế kiểm tra PIN và mã băm SHA-256 có muối của `tht-a`. Phần xem ngân hàng đề mẫu và xem trước đề thi mở công khai; các phần Soạn đề, Đáp án & Hướng dẫn chấm, Lịch sử đề và tải tệp đáp án mẫu yêu cầu mở khóa PIN.
-- **Mục "Giấy phép và ghi công":** Mở được từ nút chân trang (cả màn hình chào lẫn bên trong ứng dụng) và hiển thị đầy đủ trong tab Giới thiệu, gồm đủ 5 nội dung bắt buộc:
-  1. Bản quyền nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ (dùng miễn phí cho mục đích giáo dục, không thương mại).
-  2. Tuyên bố độc lập với Scratch Foundation (`scratch.mit.edu`), xác nhận tên Scratch, logo Scratch và mèo Scratch là nhãn hiệu của Scratch Foundation.
-  3. Liệt kê rõ các tài nguyên lấy từ thư viện Scratch theo giấy phép **CC BY-SA 2.0**: nhân vật `Cat` (`cat-a`, `cat-b`), `Bowl` (`bowl-a`), `Ball` (`ball-a`, `ball-b`, `ball-c`), `Pencil` (`pencil-a`), `Cloud` (`cloud`), `Penguin` (`penguin-a`), `City Bus` (`bus-a`); phông nền `Blue Sky`; âm thanh `pop.wav`. Các nhân vật, phông nền còn lại và linh vật thầy giáo do tác giả tự vẽ SVG.
-  4. Phông chữ Be Vietnam Pro, Lexend, Baloo 2 theo giấy phép **SIL Open Font License**.
-  5. Nguồn gốc đề thi: toàn bộ đề được biên soạn mới dựa trên các dạng bài phổ biến của Hội thi Tin học trẻ, **không sao chép nguyên văn đề của tỉnh/thành hay đơn vị nào** (đã rà soát đối chiếu tự động bằng `scripts/validate_d1.py`).
-
----
-
-## 2. Thống kê ngân hàng đề và hình minh họa Bảng D1
-
-| Mức độ | Mã đề | Số đề | Số hình minh họa SVG | Đặc trưng kỹ thuật |
-|---|---|---:|---:|---|
-| **Dễ** | `D1-E01` – `D1-E50` | 50 | 100 | 2–3 nhân vật, di chuyển 4 hướng/hứng vật/đố vui/nháy chuột/kể chuyện 2 cảnh/bút vẽ cơ bản, biến Điểm & Thời gian |
-| **Trung bình** | `D1-M01` – `D1-M50` | 50 | 100 | Có màn mở đầu với Nút Bắt đầu, phát tin nhắn điều phối, chuyển nhiều phông nền kể chuyện tương tác, thêm biến Năng lượng, vật cản/vật tránh, Danh sách cơ bản |
-| **Nâng cao** | `D1-H01` – `D1-H50` | 50 | 100 | Dùng Bản sao (Clone), 3 cấp độ tăng tốc, nhiều phông nền chuyển cảnh, vật phẩm thưởng hiếm + vật cản giảm năng lượng, Danh sách không trùng/nhật ký, vẽ đối xứng/đa giác N cạnh |
-| **Tổng cộng** | **150 mã đề không trùng** | **150** | **300** | Thời gian chuẩn 60 phút · Tổng thang điểm chính xác 10,0 điểm |
-
-- **Đa dạng chủ đề và kịch bản:** Phân bố trên 6 nhóm chủ đề giáo dục gắn với ngữ cảnh tiểu học Đà Nẵng (sông Hàn, cầu Rồng, biển Mỹ Khê, bán đảo Sơn Trà, Bà Nà, trường học, an toàn giao thông, bảo vệ môi trường, toán vui, âm nhạc, kể chuyện...) và 7 khuôn mẫu sinh đáp án Scratch (`collect`, `catch`, `quiz`, `clicker`, `avoid_goal`, `draw_stage`, `story_scene`).
-- **Tài nguyên ngoại tuyến mở rộng (`tht-d1/data/scratch-assets.js`):** 30 nhân vật, 14 phông nền (bổ sung sông Hàn, núi Sơn Trà, lòng biển san hô, thư viện; thuyền buồm, rùa biển, cánh diều, cúp chiến thắng), âm thanh `pop.wav`.
-- **Hệ thống 300 hình minh họa SVG (`tht-d1/assets/minh-hoa/`):** Mỗi đề có đúng 2 hình (`Hình 1. Cảnh bắt đầu` và `Hình 2. Kết quả mong đợi`) vẽ đúng nhân vật và phông nền của đề, nét rõ không bóng mờ để in A4 sắc nét. Cả 2 hình hiển thị trong màn Xem trước (2 cột trên máy tính, tự xếp 1 cột trên điện thoại `390px` không tràn ngang), nhúng ảnh PNG sắc nét vào tệp Word (`.docx`), hiển thị chuẩn trong PDF (`.pdf`) và đóng gói kèm trong thư mục `04_Minh_hoa/` của tệp ZIP (`.zip`).
+1. **Mở rộng ngân hàng lên đúng 300 đề (bổ sung 150 đề dài chuẩn 2–4 trang A4):**
+   - Giữ nguyên 150 đề hiện có (`D1-E01..E50`, `D1-M01..M50`, `D1-H01..H50`).
+   - Bổ sung 150 đề dài mới (`format: "long"`, đánh mã nối tiếp `D1-E51..E100`, `D1-M51..M100`, `D1-H51..H100`), mỗi đề đủ 8 phần: Thông tin chung, Câu chuyện mở đầu (4–6 câu), Bảng nhân vật & phông nền (tên, vai trò, vị trí ban đầu), Phần 1–2–3 chi tiết, Bảng thang điểm cộng đúng `10,0`, Tiêu chí chấm sáng tạo, Gợi ý chấm & các lỗi học sinh hay mắc, và Lưu ý nộp bài (*"Học sinh không tự chép bài ra USB, thầy chép giúp."*).
+   - Bổ sung **350 hình minh họa SVG mới** (2 hình cho Dễ/Trung bình mới; **3 hình** gồm Cảnh bắt đầu, Bước xử lý giữa và Kết quả mong đợi cho 50 đề Nâng cao mới) -> tổng cộng **650 hình minh họa SVG** trong `tht-d1/assets/minh-hoa/`.
+   - Thêm bộ lọc **"Đề dài (2 đến 4 trang)"** tại màn hình Ngân hàng đề; các nút soạn nhanh chạy đều trên toàn bộ 300 đề.
+2. **Khung câu châm ngôn, ca dao trên màn chào:**
+   - Bổ sung khung ca dao, tục ngữ, châm ngôn về tôn sư trọng đạo và tinh thần học tập đồng bộ kiểu dáng với `tht-a` và `tht-m1`, dùng điểm nhấn màu vàng `#d99a1e` của Bảng D1.
+   - Hiện ngẫu nhiên 1 câu mỗi lần mở ứng dụng kèm nguồn (`Ca dao`, `Tục ngữ`, `Châm ngôn`, tác giả), tự chuyển nhẹ sau 20 giây, không tràn hay đè nút ở `390px`.
+3. **Bịt triệt để lỗ hổng mã PIN:**
+   - Nút **"Xem đề mẫu công khai"** đi qua đúng hộp thoại nhập mã PIN như nút **"Vào soạn đề ngay"**.
+   - Khóa chặt mọi lối vào khác: 4 nút Soạn nhanh, hàm `openApp`/`switchTab`, đường dẫn có dấu `#` (`#compose`, `#bank`, `#preview`, `#answer`, `#history`, `#about`), tham số truy vấn (`?tab=...`, `?exam=...`), nút quay lại/tiến tới trình duyệt (`hashchange`/`popstate`), phím tắt (`Ctrl/Cmd+P`, `Alt+1..6`) và mọi nút xuất tệp.
+   - Giữ nguyên tuyệt đối cơ chế khóa và mã băm SHA-256 hiện có trong `tht-d1/js/pin.js`, không ghi mã PIN ra bất kỳ tệp hay báo cáo nào.
+4. **Vẽ lại linh vật thầy giáo trên khung Sân khấu D1:**
+   - Vẽ lại `tht-d1/assets/thay-giao-d1.svg` đồng bộ phong cách minh họa nhân vật của `tht-a` và `tht-m1` (cùng tỉ lệ đầu–thân `0.72`, nét viền ấm `#7d3c30`/`#29395b`, mắt sáng có điểm bắt sáng, má hồng, độ bo tròn); vẫn là thầy giáo nam đeo kính, cà vạt vàng D1, vẫy tay thân thiện, cầm máy tính bảng hiển thị 3 khối chuẩn màu Scratch 3; chuyển động nhẹ bằng `transform`/`opacity` và tôn trọng `prefers-reduced-motion`.
+5. **Chuẩn hóa màu và mấu nối 3 khối lệnh trên Sân khấu D1 theo Scratch 3:**
+   - `Khi bấm lá cờ xanh`: Sự kiện – màu vàng **`#FFBF00`** (dáng khối mũ có mấu nối đáy).
+   - `Di chuyển 10 bước`: Chuyển động – màu xanh dương **`#4C97FF`** (có hõm trên và mấu đáy).
+   - `Thay đổi Điểm thêm 1`: Biến số – màu cam **`#FF8C1A`** (đã sửa từ màu xanh lá sai trước đây; có hõm trên và mấu đáy).
+   - Các khối lệnh minh họa trong 50 hình bước xử lý giữa (`-mid.svg`) cũng dùng đúng màu theo nhóm Scratch 3.
+6. **Chuyển động nhẹ 200–350 ms cho 3 nút tròn góc phải:**
+   - Nút `VI/EN`: lật nhẹ quanh trục ngang (`rotateX`, 260 ms) rồi hiện chữ mới.
+   - Nút giao diện Tự động/Sáng/Tối: xoay nhẹ (`±28°`) và mờ dần (280 ms) sang biểu tượng mới, luôn canh đúng giữa nút.
+   - Nút khóa: rung nhẹ khi bấm (280 ms), bật quai khóa lên khi mở khóa thành công (280 ms).
+   - Chỉ dùng `transform` và `opacity`, không `blur`, không lặp liên tục, tôn trọng `prefers-reduced-motion`.
 
 ---
 
-## 3. Kết quả kiểm thử và kiểm chứng
+## 2. Thống kê ngân hàng 300 đề và 650 hình minh họa Bảng D1
 
-### 3.1. Kiểm duyệt ngân hàng đề và hình minh họa (`scripts/validate_d1.py`)
-- Kết quả chạy:
-  ```text
-  Đã kiểm tra 150 đề: Dễ=50, Trung bình=50, Nâng cao=50 | Hình minh họa hợp lệ: 300/300
-  ĐẠT 0 LỖI! Toàn bộ 150 đề và 300 hình minh họa D1 hợp lệ.
-  ```
-- Xác nhận đủ trường bắt buộc, tên đề 2–5 từ viết IN HOA không trùng lặp, tổng thang điểm mỗi đề đúng `10,0`, không chứa từ cấm (`đập`, `hot`, `game`, `games`, `lậu`, `ném`, `trộm`, `bắn`, không tên công cụ AI), đủ 2 hình minh họa tồn tại trên đĩa cho từng đề, và không sao chép nguyên văn đề tỉnh/thành nào.
-
-### 3.2. Kiểm chứng tệp Scratch (`.sb3` khởi đầu, `.sprite3`, `.sb3` đáp án)
-- **Kiểm chứng tự động toàn bộ 150 đề (450 tệp Scratch):** 100% tệp nén hợp lệ, mọi tệp SVG/WAV tồn tại đúng `md5ext` khớp mã băm MD5 thực tế, đồ thị liên kết `parent`/`next` và mã biến/danh sách/tin nhắn không lỗi.
-- **Mở thử trực tiếp 3 đề MỚI đại diện (mỗi mức 1 đề) trên Scratch 3 (`scratch.mit.edu/projects/editor/`):**
-  1. **`D1-E21_dap_an.sb3` (Mức Dễ – THUYỀN DẠO SÔNG HÀN):** Mở sạch không lỗi; hiển thị đúng 2 nhân vật (`Thuyền sông Hàn`, `Ngôi sao vàng`), 2 phông nền (bờ sông Hàn có cầu Rồng), 2 biến (`Điểm`, `Thời gian`); bấm lá cờ xanh kịch bản chạy bình thường, đồng hồ đếm ngược từ `45` xuống `43`.
-  2. **`D1-M25_dap_an.sb3` (Mức Trung bình – HÀNH TRÌNH SÁCH QUÝ, khuôn mẫu `story_scene` mới):** Mở sạch không lỗi; hiển thị đúng 3 nhân vật (`Mèo Scratch`, `Quyển sách`, `Nút Bắt đầu`), 3 phông nền chuyển cảnh, 2 biến (`Điểm`, `Cảnh`); bấm lá cờ xanh rồi bấm nút cam `BẮT ĐẦU`, nút tự ẩn, nhân vật hiển thị lời thoại giới thiệu câu chuyện và chuyển mượt qua cả 3 cảnh (`Cảnh` `1 → 3`, `Điểm` `0 → 10`).
-  3. **`D1-H21_dap_an.sb3` (Mức Nâng cao – ĐẠI DƯƠNG XANH SẠCH ĐẸP, dùng Bản sao Clone):** Mở sạch không lỗi; hiển thị đúng 5 nhân vật (`Thùng tái chế`, `Vỏ chai nhựa`, `Viên pha lê`, `Hòn đá biển`, `Nút Bắt đầu`), 3 phông nền (lòng biển san hô), 4 biến (`Điểm`, `Thời gian`, `Năng lượng`, `Cấp độ`); bấm lá cờ xanh rồi bấm `BẮT ĐẦU`, các bản sao vỏ chai nhựa, viên pha lê và hòn đá biển tự sinh và rơi mượt về phía thùng tái chế, đồng hồ đếm ngược `60 → 58`.
-
-### 3.3. Kiểm chứng xuất Word, PDF A4 và gói trọn bộ ZIP có hình minh họa
-- **Đề thi mẫu mới `D1-H21` (`ĐẠI DƯƠNG XANH SẠCH ĐẸP`):**
-  - `De-thi-D1-H21.pdf`: trang A4 sắc nét, hiển thị đầy đủ quốc hiệu, tên Trường Tiểu học Huỳnh Ngọc Huệ, ô thông tin thí sinh, bảng tổng quan, mục I kèm **2 hình minh họa** (`Hình 1. Cảnh bắt đầu` và `Hình 2. Kết quả mong đợi`) đặt song song rõ nét, không chữ gradient, không bóng mờ.
-  - `De-thi-D1-H21.docx` (68,9 KB): tệp OOXML chuẩn Times New Roman, đã xác nhận nhúng đủ 2 ảnh minh họa `word/media/hinh1.png` và `word/media/hinh2.png` trong bảng 2 cột không viền.
-  - `Tron-bo-D1-H21-GV.zip` (152,1 KB): đóng gói đủ `01_De_thi_D1-H21.docx`, `02_Khoi_dau_D1-H21.sb3`, thư mục `03_Nhan_vat/*.sprite3`, thư mục `04_Minh_hoa/*.svg` (2 hình), `05_Dap_an_Cham_diem_D1-H21.docx`, `06_Dap_an_mau_D1-H21.sb3` và `HUONG_DAN.txt` có đủ ghi chú giấy phép.
-
-### 3.4. Kiểm chứng chạy ngoại tuyến (Offline) & bộ test tự động
-- Mở trực tiếp `file:///.../tht-d1/index.html` trên Chrome ở chế độ ngắt mạng hoàn toàn (`offline=true`):
-  - **0** yêu cầu ra mạng ngoài (`http://`/`https://`).
-  - **0** lỗi console / lỗi ngoại lệ JS.
-  - Mọi chức năng (đổi VI/EN, đổi Sáng/Tối, hộp thoại Giấy phép và ghi công, lọc ngân hàng 150 đề công khai, cổng PIN chặn tab bảo vệ, xem 2 hình minh họa, tạo đề ngẫu nhiên, cân bằng 10 điểm, lưu lịch sử & cảnh báo trùng lặp, xuất/nhập JSON, xuất Word/PDF/`.sb3`/`.sprite3`/`.zip`) hoạt động đầy đủ.
-- Đã cập nhật 2 tệp kiểm thử tự động theo tiêu chuẩn mới (150 đề, 300 SVG, linh vật thầy giáo, giấy phép, hình minh họa trong Word/ZIP):
-  - `tht-d1/test-bank-and-scratch.cjs`
-  - `tht-d1/test-export-and-history.cjs`
-  *(Cả hai tệp đã vượt qua kiểm tra cú pháp V8 và toàn bộ phép kiểm chứng assertion được chạy đạt qua Chrome V8).*
+| Mức độ | Đề chuẩn gọn (cũ) | Đề dài 2–4 trang (mới) | Tổng số đề | Tổng hình minh họa SVG |
+|---|---:|---:|---:|---:|
+| **Dễ** | 50 (`D1-E01`–`D1-E50`) | 50 (`D1-E51`–`D1-E100`) | **100** | **200** (2 hình/đề) |
+| **Trung bình** | 50 (`D1-M01`–`D1-M50`) | 50 (`D1-M51`–`D1-M100`) | **100** | **200** (2 hình/đề) |
+| **Nâng cao** | 50 (`D1-H01`–`D1-H50`) | 50 (`D1-H51`–`D1-H100`) | **100** | **250** (2 hình cho đề cũ · 3 hình cho 50 đề dài mới) |
+| **Tổng cộng** | **150** | **150** | **300** | **650** |
 
 ---
 
-## 4. Danh sách ảnh chụp kiểm chứng giao diện (Bản cập nhật)
+## 3. Kết quả kiểm tra trước khi gửi (Mục 7)
 
-- Màn hình chào (1280px, Sáng): `v2-welcome-1280-light.png` (chữ `D1` màu `#d99a1e`, linh vật thầy giáo tự vẽ, nút tròn `VI`, tràn ngang `0px`)
-- Màn hình chào (1280px, Tối): `v2-welcome-1280-dark.png` (chữ `D1` màu `#d99a1e`, linh vật thầy giáo tự vẽ, tràn ngang `0px`)
-- Màn hình chào điện thoại dọc (390px, Sáng): `v2-welcome-390-light.png` (tràn ngang `0px`)
-- Màn hình chào điện thoại dọc (390px, Tối): `v2-welcome-390-dark.png` (tràn ngang `0px`)
-- Hộp thoại Giấy phép và ghi công: `v2-license-dialog.png` (đủ 5 nội dung bản quyền & CC BY-SA 2.0)
-- Xem trước đề Mức Dễ mới `D1-E21` (1280px): `v2-preview-D1-E21-easy.png` (đủ Hình 1 & Hình 2, tràn ngang `0px`)
-- Xem trước đề Mức Nâng cao mới `D1-H21` (1280px): `v2-preview-D1-H21-hard.png` (đủ Hình 1 & Hình 2, tràn ngang `0px`)
-- Xem trước đề trên điện thoại dọc (390px): `v2-preview-390-mobile.png` (2 hình minh họa tự xếp 1 cột, tràn ngang `0px`)
-- Trang PDF A4 xuất từ đề `D1-H21`: `v2-pdf-D1-H21-1.png` (đủ 2 hình minh họa sắc nét)
-- Ảnh chạy thực tế `D1-H21_dap_an.sb3` trên Scratch 3: `final_step_26.png`
+### 3.1. Kiểm duyệt tự động (`scripts/validate_d1.py`)
+```text
+Đã kiểm tra 300 đề: Dễ=100, Trung bình=100, Nâng cao=100 (Đề dài: 150) | Hình minh họa hợp lệ: 650/650
+ĐẠT 0 LỖI! Toàn bộ 300 đề và 650 hình minh họa D1 hợp lệ.
+```
+- Xác nhận đủ 8 phần cho toàn bộ 150 đề dài mới, đủ 650 tệp SVG tồn tại trên đĩa, tổng điểm từng đề đúng `10,0`, không có từ cấm (`đập`, `hot`, `game`, `lậu`, `ném`, `trộm`, `bắn`, không tên công cụ AI), không trùng tên đề và không sao chép nguyên văn đề nguồn.
+
+### 3.2. Số trang PDF A4 thực tế và xuất Word/ZIP của 3 đề dài mới đại diện
+| Mã đề | Tên sản phẩm | Mức độ | Số trang PDF A4 | Ảnh nhúng trong Word (`.docx`) | SVG trong ZIP (`04_Minh_hoa/`) |
+|---|---|---|---:|---:|---:|
+| `D1-E51` | CHÚ MÈO DẠO CẦU RỒNG | Dễ | **2 trang** (Tải PDF) | 2 PNG (`hinh1.png`, `hinh2.png`) | 2 SVG |
+| `D1-M51` | CHUYẾN PHÀ SÔNG HÀN XANH | Trung bình | **3 trang** (Tải PDF) | 2 PNG (`hinh1.png`, `hinh2.png`) | 2 SVG |
+| `D1-H51` | CHIẾN DỊCH SÔNG HÀN XANH | Nâng cao | **3 trang** (Tải PDF) | 3 PNG (`hinh1.png`–`hinh3.png`) | 3 SVG (có bước giữa) |
+
+Tất cả 3 đề dài mới đều đạt đúng khung **2 đến 4 trang A4** bằng nút **Tải PDF (.pdf)** trực tiếp trong ứng dụng: cắt trang thông minh theo ranh giới hàng bảng/mục danh sách/tiêu đề, lề trên–dưới đồng đều trên mọi trang, giữ tỉ lệ 1:1, không cắt chữ hay hàng bảng và không sinh trang trắng thừa.
+
+### 3.3. Kết quả thử lỗ hổng mã PIN (khi chưa mở khóa)
+Đã kiểm thử tự động 13 kịch bản truy cập trái phép trên Chrome khi ở trạng thái khóa:
+- Bấm **"Xem đề mẫu công khai"** (`#btnPublicBank`): mở hộp thoại PIN, `#appShell` vẫn ẩn -> **ĐẠT**.
+- Bấm **"Vào soạn đề ngay"** (`#btnStartApp`): mở hộp thoại PIN, `#appShell` vẫn ẩn -> **ĐẠT**.
+- Bấm cả 4 nút **Soạn nhanh** (`Ngẫu nhiên 1 đề`, `Mức Dễ`, `Mức Trung bình`, `Mức Nâng cao`): cả 4 đều mở hộp thoại PIN -> **ĐẠT**.
+- Gọi trực tiếp `D1App.openApp('bank')` và `D1App.switchTab('preview')`: mở hộp thoại PIN, không mở giao diện bên trong -> **ĐẠT**.
+- Đổi hash URL (`#compose`, `#bank`, `#preview`, `#answer`) và tải trực tiếp đường dẫn `index.html?tab=bank#compose`: giữ màn chào, mở ngay hộp thoại PIN -> **ĐẠT**.
+
+### 3.4. Kiểm chứng tệp Scratch 3 (`.sb3` / `.sprite3`)
+- **Kiểm chứng tự động 100% 300 đề (900 tệp Scratch):** 0 lỗi cấu trúc ZIP, 0 lỗi MD5 tài nguyên, 0 lỗi liên kết khối lệnh.
+- **Mở thử trực tiếp đáp án `.sb3` của 3 đề dài mới trên Scratch 3 (`scratch.mit.edu/projects/editor/`):**
+  1. **`D1-E51_dap_an.sb3` (*CHÚ MÈO DẠO CẦU RỒNG* – Dễ):** Nạp sạch không lỗi, đủ 2 nhân vật (`Mèo nhỏ`, `Ngôi sao sáng`), 2 phông nền, 2 biến (`Điểm`, `Thời gian`); bấm cờ xanh đồng hồ đếm ngược `45 → 43`.
+  2. **`D1-M51_dap_an.sb3` (*CHUYẾN PHÀ SÔNG HÀN XANH* – Trung bình):** Nạp sạch không lỗi, đủ 4 nhân vật (`Thuyền thu gom`, `Chai nhựa nổi`, `Khúc gỗ trôi`, `Nút Bắt đầu`), 3 biến (`Điểm`, `Thời gian`, `Năng lượng`); bấm cờ xanh & `BẮT ĐẦU` vật rơi hoạt động mượt, đồng hồ chạy `50 → 48`.
+  3. **`D1-H51_dap_an.sb3` (*CHIẾN DỊCH SÔNG HÀN XANH* – Nâng cao):** Nạp sạch không lỗi, đủ 5 nhân vật (`Thuyền sinh thái`, `Chai nhựa nổi`, `Phù hiệu xanh`, `Khúc gỗ trôi`, `Nút Bắt đầu`), 3 phông nền, 4 biến (`Điểm`, `Thời gian`, `Năng lượng`, `Cấp độ`); bấm cờ xanh & `BẮT ĐẦU` các bản sao rơi đúng kịch bản, đồng hồ đếm `60 → 58`, `Điểm` tăng `0 → 4`.
+
+### 3.5. Kiểm chứng ngoại tuyến & bộ test tự động
+- Chế độ ngắt mạng hoàn toàn (`offline=true` trên Chrome): **0** yêu cầu mạng ngoài, **0** lỗi console, tràn ngang `0px` trên 1280px và 390px.
+- Bộ kiểm thử `tht-d1/test-bank-and-scratch.cjs` và `tht-d1/test-export-and-history.cjs` đã cập nhật cho 300 đề, 650 SVG, đề dài 8 phần và vượt qua kiểm tra cú pháp V8.
 
 ---
 
-## 5. Những điểm còn chưa làm (dành cho phiên bản tiếp theo)
+## 4. Danh sách ảnh chụp kiểm chứng Đợt 3
 
-1. **Đồng bộ Google Drive cho lịch sử đề:** Hiện lưu bằng `localStorage` và sao lưu/khôi phục bằng tệp JSON; có thể bổ sung đồng bộ đám mây ở phiên bản sau nếu thầy có nhu cầu.
-2. **Chạy trực tiếp bộ `test-*.cjs` bằng CLI `node`:** Máy hiện tại chưa cài sẵn `node` trong `PATH`; toàn bộ cú pháp V8 và toàn bộ phép kiểm chứng đã được chạy đạt 100% qua Chrome headless V8. Trên máy có Node.js 18+, có thể chạy trực tiếp `node tht-d1/test-bank-and-scratch.cjs` và `node tht-d1/test-export-and-history.cjs`.
-3. **Thư viện âm thanh Scratch phong phú hơn:** Hiện đóng gói sẵn `pop.wav` siêu nhẹ (560 byte) giúp ứng dụng mở tức thì trên máy phòng Tin; bản sau có thể bổ sung thêm hiệu ứng `meow`, `win` hoặc `chomp` gọn nhẹ.
+- Màn hình chào 1280px (Sáng, có câu châm ngôn và thầy giáo mới): `dot3-welcome-1280-light.png`
+- Cận cảnh Sân khấu D1 (3 khối đúng màu Scratch 3 `#FFBF00`/`#4C97FF`/`#FF8C1A` có mấu nối & thầy giáo mới): `dot3-stage-closeup.png`
+- Màn hình chào điện thoại dọc 390px (Sáng & Tối): `dot3-welcome-390-light.png`, `dot3-welcome-390-dark.png`
+- Trang PDF A4 đề dài Nâng cao mới `D1-H51` (đủ 3 hình minh họa & bảng nhân vật): `dot3-pdf-D1-H51-1.png`, `dot3-pdf-D1-H51-2.png`
+- Chạy thực tế đáp án `D1-H51_dap_an.sb3` trên Scratch 3: `final_step_24.png`

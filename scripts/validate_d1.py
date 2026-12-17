@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm duyệt toàn bộ ngân hàng đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 300 hình minh họa SVG."""
+"""Kiểm duyệt toàn bộ ngân hàng 300 đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 650 hình minh họa SVG."""
 import json
 import os
 import re
@@ -120,14 +120,16 @@ def main():
         print(f"LỖI ĐỌC NGÂN HÀNG: {e}")
         sys.exit(1)
 
-    if len(bank) < 150:
-        errors.append(f"Tổng số đề phải >= 150, hiện có {len(bank)}")
+    if len(bank) != 300:
+        errors.append(f"Tổng số đề phải đúng 300, hiện có {len(bank)}")
 
     level_counts = {"easy": 0, "medium": 0, "hard": 0}
+    long_counts = {"easy": 0, "medium": 0, "hard": 0}
     seen_codes = set()
     seen_titles = set()
     seen_stories = set()
     illust_count = 0
+    expected_illust = 0
 
     for idx, item in enumerate(bank, 1):
         prefix = f"[{idx}:{item.get('code', '?')}]"
@@ -195,9 +197,12 @@ def main():
         if len(item.get("creativityCriteria", [])) < 2:
             errors.append(f"{prefix} Cần ít nhất 2 tiêu chí sáng tạo")
 
-        # 8. Kiểm tra đủ 2 hình minh họa và tệp hình tồn tại trên đĩa
+        # 8. Kiểm tra đủ hình minh họa và tệp hình tồn tại trên đĩa
+        is_long = item.get("format") == "long"
         ill = item.get("illustrations") or {}
-        for k in ("start", "end"):
+        need_keys = ("start", "mid", "end") if (is_long and level == "hard") else ("start", "end")
+        expected_illust += len(need_keys)
+        for k in need_keys:
             rel = ill.get(k)
             if not rel:
                 errors.append(f"{prefix} Thiếu đường dẫn hình minh họa '{k}'")
@@ -212,8 +217,26 @@ def main():
                     else:
                         illust_count += 1
 
-        # 9. Không trùng cốt truyện nội bộ
-        story_key = normalize(str(item.get("story", "")))[:85]
+        # 8b. Kiểm tra đủ 8 phần đối với 150 đề dài mới (format == "long")
+        if is_long:
+            if level in long_counts:
+                long_counts[level] += 1
+            sents = [s for s in re.split(r"[.!?]+", str(item.get("story", ""))) if s.strip()]
+            if len(sents) < 4:
+                errors.append(f"{prefix} Đề dài cần câu chuyện mở đầu 4–6 câu (hiện có {len(sents)} câu)")
+            for sp in item.get("sprites", []):
+                if not sp.get("initialPos"):
+                    errors.append(f"{prefix} Nhân vật '{sp.get('name')}' thiếu trường initialPos (vị trí ban đầu)")
+            if len(item.get("part3", [])) < 3:
+                errors.append(f"{prefix} Đề dài thiếu Phần 3 (sáng tạo) với ít nhất 3 yêu cầu")
+            if len(item.get("commonErrors", [])) < 4:
+                errors.append(f"{prefix} Đề dài thiếu phần các lỗi học sinh hay mắc (commonErrors >= 4)")
+            sub_notes = item.get("submissionNotes", [])
+            if len(sub_notes) < 3 or not any("không tự chép bài ra usb" in n.lower() for n in sub_notes):
+                errors.append(f"{prefix} Đề dài thiếu Lưu ý nộp bài hoặc thiếu câu 'Học sinh không tự chép bài ra USB, thầy chép giúp.'")
+
+        # 9. Không trùng cốt truyện nội bộ (kiểm tra trên toàn bộ câu chuyện để tránh trùng tiền tố)
+        story_key = normalize(str(item.get("story", "")))
         if story_key in seen_stories:
             errors.append(f"{prefix} Câu chuyện mở đầu trùng lặp")
         seen_stories.add(story_key)
@@ -235,12 +258,14 @@ def main():
                 errors.append(f"{prefix} Nội dung trùng nguyên văn đề nguồn ('{st}')")
 
     for lv, label in VALID_LEVELS.items():
-        if level_counts[lv] < 50:
-            errors.append(f"Mức '{label}' chỉ có {level_counts[lv]} đề (yêu cầu >= 50)")
+        if level_counts[lv] < 100:
+            errors.append(f"Mức '{label}' chỉ có {level_counts[lv]} đề (yêu cầu >= 100)")
+        if long_counts[lv] < 50:
+            errors.append(f"Đề dài mức '{label}' chỉ có {long_counts[lv]} đề (yêu cầu >= 50)")
 
     print(
         f"Đã kiểm tra {len(bank)} đề: Dễ={level_counts['easy']}, Trung bình={level_counts['medium']}, "
-        f"Nâng cao={level_counts['hard']} | Hình minh họa hợp lệ: {illust_count}/{len(bank)*2}"
+        f"Nâng cao={level_counts['hard']} (Đề dài: {sum(long_counts.values())}) | Hình minh họa hợp lệ: {illust_count}/{expected_illust}"
     )
     if errors:
         print(f"PHÁT HIỆN {len(errors)} LỖI:")
@@ -248,7 +273,7 @@ def main():
             print("  -", e)
         sys.exit(1)
     else:
-        print("ĐẠT 0 LỖI! Toàn bộ 150 đề và 300 hình minh họa D1 hợp lệ.")
+        print(f"ĐẠT 0 LỖI! Toàn bộ {len(bank)} đề và {illust_count} hình minh họa D1 hợp lệ.")
 
 
 if __name__ == "__main__":

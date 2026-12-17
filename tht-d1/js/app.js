@@ -59,9 +59,76 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, 3200);
   }
 
+  const QUOTES = [
+    ['Không thầy đố mày làm nên.', 'Tục ngữ'],
+    ['Muốn sang thì bắc cầu Kiều, muốn con hay chữ thì yêu lấy thầy.', 'Ca dao'],
+    ['Nhất tự vi sư, bán tự vi sư.', 'Châm ngôn'],
+    ['Một chữ cũng là thầy, nửa chữ cũng là thầy.', 'Tục ngữ'],
+    ['Tiên học lễ, hậu học văn.', 'Châm ngôn'],
+    ['Uống nước nhớ nguồn.', 'Tục ngữ'],
+    ['Ăn quả nhớ kẻ trồng cây.', 'Tục ngữ'],
+    ['Học, học nữa, học mãi.', 'V. I. Lê-nin'],
+    ['Vì lợi ích mười năm thì phải trồng cây, vì lợi ích trăm năm thì phải trồng người.', 'Chủ tịch Hồ Chí Minh'],
+    ['Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ một phần lớn ở công học tập của các em.', 'Chủ tịch Hồ Chí Minh, Thư gửi học sinh (1945)'],
+    ['Không có việc gì khó, chỉ sợ lòng không bền; đào núi và lấp biển, quyết chí ắt làm nên.', 'Chủ tịch Hồ Chí Minh'],
+    ['Hiền tài là nguyên khí của quốc gia.', 'Thân Nhân Trung'],
+    ['Học thầy không tày học bạn.', 'Tục ngữ'],
+    ['Có công mài sắt, có ngày nên kim.', 'Tục ngữ'],
+    ['Mồng một Tết cha, mồng hai Tết mẹ, mồng ba Tết thầy.', 'Tục ngữ'],
+    ['Kính thầy mới được làm thầy.', 'Tục ngữ'],
+    ['Cơm cha, áo mẹ, chữ thầy; gắng công mà học có ngày thành danh.', 'Ca dao'],
+    ['Ngọc không mài không sáng, người không học không biết đạo.', 'Châm ngôn'],
+    ['Người không học như ngọc không mài.', 'Châm ngôn'],
+    ['Học ăn, học nói, học gói, học mở.', 'Tục ngữ'],
+    ['Đi một ngày đàng, học một sàng khôn.', 'Tục ngữ'],
+    ['Muốn biết phải hỏi, muốn giỏi phải học.', 'Tục ngữ'],
+    ['Dốt đến đâu học lâu cũng biết.', 'Tục ngữ'],
+    ['Gần mực thì đen, gần đèn thì rạng.', 'Tục ngữ'],
+    ['Một kho vàng không bằng một nang chữ.', 'Tục ngữ'],
+    ['Ăn vóc, học hay.', 'Thành ngữ'],
+    ['Học một biết mười.', 'Thành ngữ']
+  ];
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function startQuotes() {
+    const box = $('wqBody');
+    const tx = $('wqText');
+    const src = $('wqSrc');
+    if (!box || !tx || !src) return;
+    const order = QUOTES.map(function (_, i) { return i; });
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    let k = 0;
+    function show(n) {
+      const q = QUOTES[order[n % order.length]];
+      tx.textContent = q[0];
+      src.textContent = q[1];
+    }
+    show(k);
+    setInterval(function () {
+      const w = $('welcomeScreen');
+      if (!w || w.hidden || document.hidden) return;
+      k++;
+      if (prefersReducedMotion()) { show(k); return; }
+      box.classList.add('fade');
+      setTimeout(function () {
+        show(k);
+        box.classList.remove('fade');
+      }, 600);
+    }, 20000);
+  }
+
   /* ===== THEME ===== */
   function applyTheme(pref) {
     if (pref !== 'light' && pref !== 'dark') pref = 'auto';
+    const prev = state.themePref;
     state.themePref = pref;
     try { localStorage.setItem(LS_THEME, pref); } catch (_) {}
     const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -70,6 +137,7 @@
     const titleKey = pref === 'auto' ? 'themeAuto' : (pref === 'light' ? 'themeLight' : 'themeDark');
     const titleText = global.D1I18n ? global.D1I18n.t(titleKey) : titleKey;
     document.querySelectorAll('.theme-btn').forEach(function (btn) {
+      if (prev && prev !== pref) btn.setAttribute('data-previous', prev);
       btn.setAttribute('data-mode', pref);
       btn.setAttribute('title', titleText);
       btn.setAttribute('aria-label', titleText);
@@ -81,23 +149,33 @@
     applyTheme(order[(order.indexOf(state.themePref) + 1) % order.length]);
   }
 
-  /* ===== PIN ===== */
+  /* ===== PIN & BẢO VỆ TOÀN BỘ LỐI VÀO ===== */
+  function isUnlocked() {
+    return !!(global.D1Pin && global.D1Pin.isUnlocked());
+  }
+
+  function shakeLockButtons() {
+    if (prefersReducedMotion()) return;
+    document.querySelectorAll('.btn-lock').forEach(function (btn) {
+      btn.classList.remove('is-shaking');
+      void btn.offsetWidth;
+      btn.classList.add('is-shaking');
+      setTimeout(function () { btn.classList.remove('is-shaking'); }, 300);
+    });
+  }
+
   function updateLockUI() {
-    const unlocked = !!(global.D1Pin && global.D1Pin.isUnlocked());
+    const unlocked = isUnlocked();
     const tip = global.D1I18n ? global.D1I18n.t(unlocked ? 'lockUnlocked' : 'lockLocked') : '';
     document.querySelectorAll('.btn-lock').forEach(function (btn) {
       btn.classList.toggle('unlocked', unlocked);
       btn.setAttribute('title', tip);
       btn.setAttribute('aria-label', tip);
-      const icL = btn.querySelector('.icon-locked');
-      const icU = btn.querySelector('.icon-unlocked');
-      if (icL) icL.hidden = unlocked;
-      if (icU) icU.hidden = !unlocked;
     });
   }
 
   function requirePin(onSuccess) {
-    if (global.D1Pin && global.D1Pin.isUnlocked()) {
+    if (isUnlocked()) {
       onSuccess();
       return;
     }
@@ -107,18 +185,29 @@
     const notice = $('pinNotice');
     if (notice) notice.textContent = '';
     if (inp) inp.value = '';
-    if (dlg && typeof dlg.showModal === 'function') {
+    if (dlg && !dlg.open && typeof dlg.showModal === 'function') {
       dlg.showModal();
       if (inp) setTimeout(function () { inp.focus(); }, 40);
+    } else if (inp) {
+      inp.focus();
     }
   }
 
   function openApp(tabName) {
+    const target = tabName || 'bank';
+    if (!isUnlocked()) {
+      showWelcome();
+      requirePin(function () {
+        updateLockUI();
+        openApp(target);
+      });
+      return;
+    }
     const w = $('welcomeScreen');
     const a = $('appShell');
     if (w) w.hidden = true;
     if (a) a.hidden = false;
-    switchTab(tabName || 'bank');
+    switchTab(target);
   }
 
   function showWelcome() {
@@ -128,20 +217,69 @@
     if (w) w.hidden = false;
   }
 
+  const VALID_TABS = { compose: true, bank: true, preview: true, answer: true, history: true, about: true };
+
   function switchTab(tab) {
-    const protectedTabs = { compose: true, answer: true, history: true };
-    if (protectedTabs[tab] && !(global.D1Pin && global.D1Pin.isUnlocked())) {
-      requirePin(function () { switchTab(tab); });
+    const target = VALID_TABS[tab] ? tab : 'bank';
+    if (!isUnlocked()) {
+      showWelcome();
+      requirePin(function () {
+        updateLockUI();
+        openApp(target);
+      });
       return;
     }
-    state.activeTab = tab;
+    state.activeTab = target;
     document.querySelectorAll('#navTabs button[data-tab]').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-tab') === tab);
+      b.classList.toggle('on', b.getAttribute('data-tab') === target);
     });
     document.querySelectorAll('.tab-pane').forEach(function (pane) {
-      pane.hidden = pane.id !== 'pane-' + tab;
+      pane.hidden = pane.id !== 'pane-' + target;
     });
-    renderTab(tab);
+    try {
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState({ tab: target }, '', '#' + target);
+      }
+    } catch (_) {}
+    renderTab(target);
+  }
+
+  function parseProtectedRouteFromUrl() {
+    const rawHash = String(window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+    const params = new URLSearchParams(window.location.search || '');
+    const qTab = String(params.get('tab') || params.get('view') || params.get('open') || '').trim().toLowerCase();
+    const qCode = String(params.get('exam') || params.get('code') || '').trim();
+    const qLevel = String(params.get('level') || '').trim().toLowerCase();
+    if (rawHash && rawHash !== 'welcome') {
+      return { tab: VALID_TABS[rawHash] ? rawHash : 'compose', code: qCode, level: qLevel };
+    }
+    if (qTab || qCode || qLevel) {
+      return { tab: VALID_TABS[qTab] ? qTab : 'compose', code: qCode, level: qLevel };
+    }
+    return null;
+  }
+
+  function enforceRouteGuard() {
+    const route = parseProtectedRouteFromUrl();
+    if (!route) {
+      if (!isUnlocked()) showWelcome();
+      return;
+    }
+    if (!isUnlocked()) {
+      showWelcome();
+      requirePin(function () {
+        updateLockUI();
+        if (route.code) {
+          const found = bank().find(function (x) { return x.code.toLowerCase() === route.code.toLowerCase(); });
+          if (found) loadExamIntoForm(found);
+        } else if (route.level && ['easy', 'medium', 'hard', 'all'].indexOf(route.level) >= 0) {
+          loadExamIntoForm(pickRandomExam(route.level, 'all'));
+        }
+        openApp(route.tab);
+      });
+    } else {
+      openApp(route.tab);
+    }
   }
 
   /* ===== NGÂN HÀNG ĐỀ (CÔNG KHAI) ===== */
@@ -174,10 +312,13 @@
     if (!listEl) return;
     const q = ($('bankSearch') ? $('bankSearch').value : '').trim().toLowerCase();
     const lv = $('bankLevelFilter') ? $('bankLevelFilter').value : 'all';
+    const fmt = $('bankFormatFilter') ? $('bankFormatFilter').value : 'all';
     const tp = $('bankTopicFilter') ? $('bankTopicFilter').value : 'all';
 
     const items = bank().filter(function (item) {
       if (lv !== 'all' && item.level !== lv) return false;
+      if (fmt === 'long' && item.format !== 'long') return false;
+      if (fmt === 'standard' && item.format === 'long') return false;
       if (tp !== 'all' && item.topic !== tp) return false;
       if (q) {
         const hay = (item.code + ' ' + item.title + ' ' + item.topic + ' ' + item.story + ' ' +
@@ -197,10 +338,12 @@
 
     listEl.innerHTML = items.map(function (item) {
       const spNames = (item.sprites || []).map(function (s) { return s.name; }).join(', ');
+      const longBadge = item.format === 'long' ? '<span class="pill pill-long">Đề dài 2–4 trang</span>' : '';
       return '<article class="bank-item">' +
         '<div class="row">' +
           '<span class="pill pill-code">' + item.code + '</span>' +
           '<span class="pill ' + levelBadgeClass(item.level) + '">' + item.levelLabel + '</span>' +
+          longBadge +
           '<span class="pill pill-topic">' + item.topic + '</span>' +
         '</div>' +
         '<h3>' + item.title + '</h3>' +
@@ -483,7 +626,14 @@
     const countEl = $('statBankCount');
     if (countEl && bank().length) countEl.textContent = String(bank().length);
     const illCountEl = $('statIllustCount');
-    if (illCountEl && bank().length) illCountEl.textContent = String(bank().length * 2);
+    if (illCountEl && bank().length) {
+      const totalIll = bank().reduce(function (acc, item) {
+        return acc + ((item.illustrations && item.illustrations.mid) ? 3 : 2);
+      }, 0);
+      illCountEl.textContent = String(totalIll);
+    }
+
+    startQuotes();
 
     // Hộp thoại Giấy phép và ghi công
     document.querySelectorAll('.btn-open-license').forEach(function (btn) {
@@ -502,24 +652,39 @@
     if (bank().length) loadExamIntoForm(bank()[0]);
     refreshScenarioSelect();
 
-    // Theme, Lang, Lock
+    // Theme, Lang (lật nhẹ trục ngang 260ms), Lock (rung nhẹ + bật quai khóa 280ms)
     document.querySelectorAll('.theme-btn').forEach(function (btn) { btn.addEventListener('click', cycleTheme); });
     document.querySelectorAll('.btn-lang').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (global.D1I18n) global.D1I18n.toggleLang();
-        applyTheme(state.themePref);
-        updateLockUI();
+        if (prefersReducedMotion()) {
+          if (global.D1I18n) global.D1I18n.toggleLang();
+          applyTheme(state.themePref);
+          updateLockUI();
+          return;
+        }
+        const btns = document.querySelectorAll('.btn-lang');
+        btns.forEach(function (b) { b.classList.add('is-flipping'); });
+        setTimeout(function () {
+          if (global.D1I18n) global.D1I18n.toggleLang();
+          applyTheme(state.themePref);
+          updateLockUI();
+          btns.forEach(function (b) { b.classList.remove('is-flipping'); });
+        }, 135);
       });
     });
     document.querySelectorAll('.btn-lock').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (global.D1Pin && global.D1Pin.isUnlocked()) {
+        shakeLockButtons();
+        if (isUnlocked()) {
           global.D1Pin.setUnlocked(false);
           updateLockUI();
+          showWelcome();
+          try {
+            if (window.history && typeof window.history.replaceState === 'function') {
+              window.history.replaceState(null, '', '#welcome');
+            }
+          } catch (_) {}
           showToast('Đã khóa chế độ giáo viên.');
-          if (state.activeTab === 'compose' || state.activeTab === 'answer' || state.activeTab === 'history') {
-            switchTab('bank');
-          }
         } else {
           requirePin(function () {
             updateLockUI();
@@ -529,14 +694,16 @@
       });
     });
 
-    // Welcome CTA
+    // Welcome CTA — MỌI lối vào (kể cả Xem đề mẫu công khai & Soạn nhanh) đều qua mã PIN
     if ($('btnStartApp')) {
       $('btnStartApp').addEventListener('click', function () {
         requirePin(function () { updateLockUI(); openApp('compose'); });
       });
     }
     if ($('btnPublicBank')) {
-      $('btnPublicBank').addEventListener('click', function () { openApp('bank'); });
+      $('btnPublicBank').addEventListener('click', function () {
+        requirePin(function () { updateLockUI(); openApp('bank'); });
+      });
     }
     document.querySelectorAll('.w-quick-btn[data-quick-level]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -552,8 +719,34 @@
     });
 
     if ($('btnBackWelcome')) {
-      $('btnBackWelcome').addEventListener('click', function (e) { e.preventDefault(); showWelcome(); });
+      $('btnBackWelcome').addEventListener('click', function (e) {
+        e.preventDefault();
+        showWelcome();
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', '#welcome');
+          }
+        } catch (_) {}
+      });
     }
+
+    // Chặn toàn bộ lối vào qua URL hash, query param, nút Back/Forward trình duyệt và phím tắt khi chưa mở khóa
+    window.addEventListener('hashchange', enforceRouteGuard);
+    window.addEventListener('popstate', enforceRouteGuard);
+    document.addEventListener('keydown', function (e) {
+      if (isUnlocked()) return;
+      const k = String(e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === 'p') {
+        e.preventDefault();
+        requirePin(function () { updateLockUI(); openApp('preview'); });
+      } else if (e.altKey && ['1', '2', '3', '4', '5', '6'].indexOf(k) >= 0) {
+        e.preventDefault();
+        const tabs = ['compose', 'bank', 'preview', 'answer', 'history', 'about'];
+        const t = tabs[Number(k) - 1] || 'compose';
+        requirePin(function () { updateLockUI(); openApp(t); });
+      }
+    });
+    enforceRouteGuard();
 
     // Navigation tabs
     document.querySelectorAll('#navTabs button[data-tab]').forEach(function (btn) {
@@ -589,7 +782,7 @@
     }
 
     // Bank filters & delegation
-    ['bankSearch', 'bankLevelFilter', 'bankTopicFilter'].forEach(function (id) {
+    ['bankSearch', 'bankLevelFilter', 'bankFormatFilter', 'bankTopicFilter'].forEach(function (id) {
       const el = $(id);
       if (el) el.addEventListener(id === 'bankSearch' ? 'input' : 'change', renderBankList);
     });
@@ -697,94 +890,108 @@
       });
     }
 
-    // Export Exam actions
-    if ($('btnPrintExam')) $('btnPrintExam').addEventListener('click', function () { printPane('pane-preview'); });
+    // Export Exam actions (đều kiểm tra PIN trước khi thực thi)
+    if ($('btnPrintExam')) $('btnPrintExam').addEventListener('click', function () { requirePin(function () { printPane('pane-preview'); }); });
     if ($('btnDlExamDocx')) {
-      $('btnDlExamDocx').addEventListener('click', async function () {
-        const slug = global.D1Export.slugFile(state.currentExam.code);
-        setStatus('exportStatusBar', 'Đang tạo tệp Word kèm 2 hình minh họa…');
-        const blob = await global.D1Export.buildExamDocxAsync(state.currentExam);
-        global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.docx');
-        setStatus('exportStatusBar', 'Đã tải tệp Word đề thi kèm 2 hình minh họa: De-thi-D1-' + slug + '.docx');
+      $('btnDlExamDocx').addEventListener('click', function () {
+        requirePin(async function () {
+          const slug = global.D1Export.slugFile(state.currentExam.code);
+          setStatus('exportStatusBar', 'Đang tạo tệp Word kèm hình minh họa…');
+          const blob = await global.D1Export.buildExamDocxAsync(state.currentExam);
+          global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.docx');
+          setStatus('exportStatusBar', 'Đã tải tệp Word đề thi kèm hình minh họa: De-thi-D1-' + slug + '.docx');
+        });
       });
     }
     if ($('btnDlExamPdf')) {
-      $('btnDlExamPdf').addEventListener('click', async function () {
-        try {
-          setStatus('exportStatusBar', 'Đang tạo tệp PDF khổ A4…');
-          const slug = global.D1Export.slugFile(state.currentExam.code);
-          const blob = await global.D1Export.renderElementToPdfBlob($('examPaperSheet'));
-          global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.pdf');
-          setStatus('exportStatusBar', 'Đã tải PDF đề thi A4: De-thi-D1-' + slug + '.pdf');
-        } catch (err) {
-          setStatus('exportStatusBar', 'Không tạo được PDF tự động. Thầy có thể bấm "In đề" và chọn Lưu dưới dạng PDF.', true);
-        }
+      $('btnDlExamPdf').addEventListener('click', function () {
+        requirePin(async function () {
+          try {
+            setStatus('exportStatusBar', 'Đang tạo tệp PDF khổ A4…');
+            const slug = global.D1Export.slugFile(state.currentExam.code);
+            const blob = await global.D1Export.renderElementToPdfBlob($('examPaperSheet'));
+            global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.pdf');
+            setStatus('exportStatusBar', 'Đã tải PDF đề thi A4: De-thi-D1-' + slug + '.pdf');
+          } catch (err) {
+            setStatus('exportStatusBar', 'Không tạo được PDF tự động. Thầy có thể bấm "In đề" và chọn Lưu dưới dạng PDF.', true);
+          }
+        });
       });
     }
     if ($('btnDlStarterSb3')) {
       $('btnDlStarterSb3').addEventListener('click', function () {
-        const slug = global.D1Export.slugFile(state.currentExam.code);
-        global.D1Zip.downloadBlob(global.D1ScratchGen.buildStarterSb3(state.currentExam), slug + '_khoi_dau.sb3');
-        setStatus('exportStatusBar', 'Đã tải tệp Scratch 3 khởi đầu: ' + slug + '_khoi_dau.sb3');
+        requirePin(function () {
+          const slug = global.D1Export.slugFile(state.currentExam.code);
+          global.D1Zip.downloadBlob(global.D1ScratchGen.buildStarterSb3(state.currentExam), slug + '_khoi_dau.sb3');
+          setStatus('exportStatusBar', 'Đã tải tệp Scratch 3 khởi đầu: ' + slug + '_khoi_dau.sb3');
+        });
       });
     }
     if ($('btnDlSprites')) {
       $('btnDlSprites').addEventListener('click', function () {
-        const slug = global.D1Export.slugFile(state.currentExam.code);
-        const sp3List = (state.currentExam.sprites || []).filter(function (s) { return s.needSprite3; });
-        if (sp3List.length === 1) {
-          const sp = sp3List[0];
-          const fn = global.D1Export.slugFile(sp.name) + '.sprite3';
-          global.D1Zip.downloadBlob(global.D1ScratchGen.buildSprite3(sp), fn);
-          setStatus('exportStatusBar', 'Đã tải tệp nhân vật: ' + fn);
-        } else {
-          const bytes = global.D1Export.buildSpritesZipBytes(state.currentExam);
-          global.D1Zip.downloadBlob(new Blob([bytes], { type: 'application/zip' }), slug + '_nhan_vat_sprite3.zip');
-          setStatus('exportStatusBar', 'Đã tải gói các tệp nhân vật .sprite3: ' + slug + '_nhan_vat_sprite3.zip');
-        }
+        requirePin(function () {
+          const slug = global.D1Export.slugFile(state.currentExam.code);
+          const sp3List = (state.currentExam.sprites || []).filter(function (s) { return s.needSprite3; });
+          if (sp3List.length === 1) {
+            const sp = sp3List[0];
+            const fn = global.D1Export.slugFile(sp.name) + '.sprite3';
+            global.D1Zip.downloadBlob(global.D1ScratchGen.buildSprite3(sp), fn);
+            setStatus('exportStatusBar', 'Đã tải tệp nhân vật: ' + fn);
+          } else {
+            const bytes = global.D1Export.buildSpritesZipBytes(state.currentExam);
+            global.D1Zip.downloadBlob(new Blob([bytes], { type: 'application/zip' }), slug + '_nhan_vat_sprite3.zip');
+            setStatus('exportStatusBar', 'Đã tải gói các tệp nhân vật .sprite3: ' + slug + '_nhan_vat_sprite3.zip');
+          }
+        });
       });
     }
     if ($('btnDlFullZip')) {
-      $('btnDlFullZip').addEventListener('click', async function () {
-        const unlocked = !!(global.D1Pin && global.D1Pin.isUnlocked());
-        const slug = global.D1Export.slugFile(state.currentExam.code);
-        setStatus('exportStatusBar', 'Đang đóng gói trọn bộ đề thi, hình minh họa và tệp Scratch…');
-        const blob = await global.D1Export.buildFullPackageZipAsync(state.currentExam, unlocked);
-        const fn = 'Tron-bo-D1-' + slug + (unlocked ? '-GV' : '-HS') + '.zip';
-        global.D1Zip.downloadBlob(blob, fn);
-        setStatus('exportStatusBar', unlocked
-          ? 'Đã tải trọn bộ giáo viên (Đề Word kèm hình + .sb3 khởi đầu + .sprite3 + Minh họa SVG + Đáp án Word + .sb3 đáp án): ' + fn
-          : 'Đã tải bộ học sinh (Đề Word kèm hình + .sb3 khởi đầu + .sprite3 + Minh họa SVG). Để kèm đáp án, thầy mở khóa PIN trước nhé!');
+      $('btnDlFullZip').addEventListener('click', function () {
+        requirePin(async function () {
+          const unlocked = isUnlocked();
+          const slug = global.D1Export.slugFile(state.currentExam.code);
+          setStatus('exportStatusBar', 'Đang đóng gói trọn bộ đề thi, hình minh họa và tệp Scratch…');
+          const blob = await global.D1Export.buildFullPackageZipAsync(state.currentExam, unlocked);
+          const fn = 'Tron-bo-D1-' + slug + (unlocked ? '-GV' : '-HS') + '.zip';
+          global.D1Zip.downloadBlob(blob, fn);
+          setStatus('exportStatusBar', 'Đã tải trọn bộ giáo viên (Đề Word kèm hình + .sb3 khởi đầu + .sprite3 + Minh họa SVG + Đáp án Word + .sb3 đáp án): ' + fn);
+        });
       });
     }
 
     // Export Answer actions (PIN protected tab)
-    if ($('btnPrintAnswer')) $('btnPrintAnswer').addEventListener('click', function () { printPane('pane-answer'); });
+    if ($('btnPrintAnswer')) $('btnPrintAnswer').addEventListener('click', function () { requirePin(function () { printPane('pane-answer'); }); });
     if ($('btnDlAnsDocx')) {
       $('btnDlAnsDocx').addEventListener('click', function () {
-        const slug = global.D1Export.slugFile(state.currentExam.code);
-        global.D1Zip.downloadBlob(global.D1Export.buildAnswerDocx(state.currentExam), 'Dap-an-D1-' + slug + '.docx');
-        setStatus('answerStatusBar', 'Đã tải tệp Word đáp án & hướng dẫn chấm: Dap-an-D1-' + slug + '.docx');
+        requirePin(function () {
+          const slug = global.D1Export.slugFile(state.currentExam.code);
+          global.D1Zip.downloadBlob(global.D1Export.buildAnswerDocx(state.currentExam), 'Dap-an-D1-' + slug + '.docx');
+          setStatus('answerStatusBar', 'Đã tải tệp Word đáp án & hướng dẫn chấm: Dap-an-D1-' + slug + '.docx');
+        });
       });
     }
     if ($('btnDlAnsPdf')) {
-      $('btnDlAnsPdf').addEventListener('click', async function () {
-        try {
-          setStatus('answerStatusBar', 'Đang tạo tệp PDF đáp án khổ A4…');
-          const slug = global.D1Export.slugFile(state.currentExam.code);
-          const blob = await global.D1Export.renderElementToPdfBlob($('answerPaperSheet'));
-          global.D1Zip.downloadBlob(blob, 'Dap-an-D1-' + slug + '.pdf');
-          setStatus('answerStatusBar', 'Đã tải PDF đáp án A4: Dap-an-D1-' + slug + '.pdf');
-        } catch (err) {
-          setStatus('answerStatusBar', 'Không tạo được PDF tự động. Thầy có thể bấm "In đáp án" và chọn Lưu PDF.', true);
-        }
+      $('btnDlAnsPdf').addEventListener('click', function () {
+        requirePin(async function () {
+          try {
+            setStatus('answerStatusBar', 'Đang tạo tệp PDF đáp án khổ A4…');
+            const slug = global.D1Export.slugFile(state.currentExam.code);
+            const blob = await global.D1Export.renderElementToPdfBlob($('answerPaperSheet'));
+            global.D1Zip.downloadBlob(blob, 'Dap-an-D1-' + slug + '.pdf');
+            setStatus('answerStatusBar', 'Đã tải PDF đáp án A4: Dap-an-D1-' + slug + '.pdf');
+          } catch (err) {
+            setStatus('answerStatusBar', 'Không tạo được PDF tự động. Thầy có thể bấm "In đáp án" và chọn Lưu PDF.', true);
+          }
+        });
       });
     }
     if ($('btnDlAnswerSb3')) {
       $('btnDlAnswerSb3').addEventListener('click', function () {
-        const slug = global.D1Export.slugFile(state.currentExam.code);
-        global.D1Zip.downloadBlob(global.D1ScratchGen.buildAnswerSb3(state.currentExam), slug + '_dap_an.sb3');
-        setStatus('answerStatusBar', 'Đã tải tệp Scratch 3 đáp án mẫu: ' + slug + '_dap_an.sb3');
+        requirePin(function () {
+          const slug = global.D1Export.slugFile(state.currentExam.code);
+          global.D1Zip.downloadBlob(global.D1ScratchGen.buildAnswerSb3(state.currentExam), slug + '_dap_an.sb3');
+          setStatus('answerStatusBar', 'Đã tải tệp Scratch 3 đáp án mẫu: ' + slug + '_dap_an.sb3');
+        });
       });
     }
 

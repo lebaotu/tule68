@@ -85,10 +85,14 @@
     '</g>';
   }
 
-  function renderSceneSvg(exam, isEnd) {
+  function renderSceneSvg(exam, mode) {
+    const isStart = mode === false || mode === 'start';
+    const isMid = mode === 'mid';
+    const isEnd = mode === true || mode === 'end';
+
     const assets = global.D1_SCRATCH_ASSETS || { sprites: {}, backdrops: {} };
     const bds = (exam.backdrops && exam.backdrops.length) ? exam.backdrops : [{ name: 'Bầu trời xanh', assetKey: 'bluesky' }];
-    const bdChoice = isEnd ? bds[bds.length - 1] : bds[0];
+    const bdChoice = isStart ? bds[0] : (isMid ? (bds[1] || bds[0]) : bds[bds.length - 1]);
     const bdAsset = assets.backdrops[bdChoice.assetKey] || assets.backdrops.bluesky;
     const bdParsed = stripSvgWrapper(bdAsset ? bdAsset.svg : '<svg viewBox="0 0 480 360"><rect width="480" height="360" fill="#eef6ff"/></svg>');
 
@@ -101,27 +105,28 @@
     const isQuiz = ttype === 'quiz';
     const isStory = ttype === 'story_scene';
 
-    // HUD variables
+    // HUD variables (chuẩn màu Biến Scratch 3 #FF8C1A)
     const hudItems = [];
     if (isDraw) {
-      hudItems.push({ label: 'Cỡ nét', val: isEnd ? 5 : 4, color: '#1d4aa8' });
-      hudItems.push({ label: 'Chế độ', val: isEnd ? 'Hoa văn' : 'Bút vẽ', color: '#d99a1e' });
+      hudItems.push({ label: 'Cỡ nét', val: isEnd ? 5 : (isMid ? 6 : 4), color: '#4C97FF' });
+      hudItems.push({ label: 'Chế độ', val: isEnd ? 'Hoa văn' : (isMid ? 'Đang vẽ' : 'Bút vẽ'), color: '#FF8C1A' });
     } else if (isStory) {
-      hudItems.push({ label: 'Cảnh', val: isEnd ? bds.length : 1, color: '#1d4aa8' });
-      hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : 0, color: '#d99a1e' });
+      hudItems.push({ label: 'Cảnh', val: isEnd ? bds.length : (isMid ? 2 : 1), color: '#4C97FF' });
+      hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : (isMid ? Math.floor(targetScore / 2) : 0), color: '#FF8C1A' });
     } else {
-      hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : 0, color: '#d99a1e' });
-      if (!isQuiz) hudItems.push({ label: 'Thời gian', val: isEnd ? 0 : timeLimit, color: '#1d4aa8' });
-      if (exam.level !== 'easy') hudItems.push({ label: 'Năng lượng', val: isEnd ? Math.max(1, lives - 1) : lives, color: '#0f9f7b' });
-      if (exam.level === 'hard') hudItems.push({ label: 'Cấp độ', val: isEnd ? 3 : 1, color: '#d4445a' });
+      hudItems.push({ label: 'Điểm', val: isEnd ? targetScore : (isMid ? Math.floor(targetScore / 2) : 0), color: '#FF8C1A' });
+      if (!isQuiz) hudItems.push({ label: 'Thời gian', val: isEnd ? 0 : (isMid ? Math.floor(timeLimit / 2) : timeLimit), color: '#4C97FF' });
+      if (exam.level !== 'easy') hudItems.push({ label: 'Năng lượng', val: isEnd ? Math.max(1, lives - 1) : (isStart ? lives : Math.max(2, lives - 1)), color: '#0f9f7b' });
+      if (exam.level === 'hard') hudItems.push({ label: 'Cấp độ', val: isEnd ? 3 : (isMid ? 2 : 1), color: '#d4445a' });
     }
 
-    // Extra drawing art for draw_stage end scene
+    // Extra drawing art for draw_stage mid/end scene
     let extraArt = '';
-    if (isDraw && isEnd) {
+    if (isDraw && (isMid || isEnd)) {
       const petals = [];
-      const cols = ['#d4445a', '#d99a1e', '#0f9f7b', '#1d4aa8', '#8e24aa', '#29b6f6'];
-      for (let i = 0; i < 12; i++) {
+      const cols = ['#d4445a', '#FF8C1A', '#0f9f7b', '#4C97FF', '#9966FF', '#FFBF00'];
+      const cnt = isMid ? 6 : 12;
+      for (let i = 0; i < cnt; i++) {
         const ang = i * 30;
         const c = cols[i % cols.length];
         petals.push('<rect x="240" y="135" width="56" height="56" fill="none" stroke="' + c + '" stroke-width="2.6" transform="rotate(' + ang + ' 240 190)"/>');
@@ -134,14 +139,19 @@
     const list = exam.sprites || [];
     list.forEach(function (sp, idx) {
       const isStartBtn = /bắt đầu/i.test(sp.name || '');
-      if (isEnd && isStartBtn) return; // Ẩn nút Bắt đầu khi đang/kết thúc màn chơi
+      if ((isMid || isEnd) && isStartBtn) return;
       const spArr = assets.sprites[sp.assetKey] || assets.sprites.cat;
       const spSvg = spArr && spArr[0] ? spArr[0].svg : '';
       if (!spSvg) return;
 
       let x = sp.x != null ? sp.x : 0;
       let y = sp.y != null ? sp.y : 0;
-      if (isEnd) {
+      if (isMid) {
+        if (idx === 0) { x = ttype === 'catch' ? 20 : -20; y = ttype === 'catch' ? -120 : -40; }
+        else if (idx === 1) { x = -85; y = 55; }
+        else if (idx === 2) { x = 95; y = 70; }
+        else if (idx === 3) { x = 15; y = 25; }
+      } else if (isEnd) {
         if (ttype === 'avoid_goal' && idx === 0 && list[1]) {
           x = (list[1].x || 170) - 24;
           y = list[1].y || 0;
@@ -161,16 +171,15 @@
       }
       spriteNodes.push(drawSpriteAt(spSvg, x, y, sp.size || 80));
 
-      // Nhân bản minh họa cho mức Nâng cao ở Hình 2
-      if (isEnd && exam.level === 'hard' && idx === 1 && (ttype === 'catch' || ttype === 'collect')) {
-        spriteNodes.push(drawSpriteAt(spSvg, -125, 45, (sp.size || 75) * 0.9));
-        spriteNodes.push(drawSpriteAt(spSvg, 120, 65, (sp.size || 75) * 0.9));
+      if ((isMid || isEnd) && exam.level === 'hard' && idx === 1 && (ttype === 'catch' || ttype === 'collect' || ttype === 'clicker')) {
+        spriteNodes.push(drawSpriteAt(spSvg, isMid ? -145 : -125, isMid ? 95 : 45, (sp.size || 70) * 0.88));
+        spriteNodes.push(drawSpriteAt(spSvg, isMid ? 135 : 120, isMid ? 15 : 65, (sp.size || 70) * 0.88));
       }
     });
 
-    // Speech bubble / End victory banner
+    // Speech bubble / Mid Scratch-3 block cue / End victory banner
     let overlay = '';
-    if (!isEnd) {
+    if (isStart) {
       if (isQuiz) {
         overlay = speechBubble(225, 62, 'Chào em! Cùng trả lời câu hỏi nhé!');
       } else if (isStory) {
@@ -178,6 +187,15 @@
       } else if (isDraw) {
         overlay = speechBubble(240, 295, 'Giữ chuột để vẽ · Phím 1-4 đổi màu');
       }
+    } else if (isMid) {
+      overlay = '<g>' +
+        '<rect x="14" y="308" width="144" height="24" rx="5" fill="#FFBF00" stroke="#CC9900" stroke-width="1.5"/>' +
+        '<text x="86" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Khi nhận Lên cấp 2</text>' +
+        '<rect x="166" y="308" width="144" height="24" rx="5" fill="#4C97FF" stroke="#3373CC" stroke-width="1.5"/>' +
+        '<text x="238" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Di chuyển tăng tốc</text>' +
+        '<rect x="318" y="308" width="148" height="24" rx="5" fill="#FF8C1A" stroke="#DB6E00" stroke-width="1.5"/>' +
+        '<text x="392" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Thay đổi Điểm thêm 1</text>' +
+      '</g>';
     } else {
       if (isDraw) {
         overlay = '<g>' +
@@ -242,8 +260,9 @@
   }
 
   global.D1Illust = {
-    renderStartSvg: function (exam) { return renderSceneSvg(exam, false); },
-    renderEndSvg: function (exam) { return renderSceneSvg(exam, true); },
+    renderStartSvg: function (exam) { return renderSceneSvg(exam, 'start'); },
+    renderMidSvg: function (exam) { return renderSceneSvg(exam, 'mid'); },
+    renderEndSvg: function (exam) { return renderSceneSvg(exam, 'end'); },
     svgToDataUrl: svgToDataUrl,
     svgToPngBytes: svgToPngBytes
   };

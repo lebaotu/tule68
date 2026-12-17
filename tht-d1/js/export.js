@@ -35,23 +35,31 @@
     return (exam.rubric || []).reduce(function (acc, r) { return acc + Number(r.maxPoints || 0); }, 0);
   }
 
+  function hasMidIllustration(exam) {
+    return !!(exam && ((exam.illustrations && exam.illustrations.mid) || (exam.format === 'long' && exam.level === 'hard')));
+  }
+
   function getIllustrationSvgs(exam) {
     if (global.D1Illust) {
+      const withMid = hasMidIllustration(exam);
       return {
         startSvg: global.D1Illust.renderStartSvg(exam),
+        midSvg: withMid && typeof global.D1Illust.renderMidSvg === 'function' ? global.D1Illust.renderMidSvg(exam) : null,
         endSvg: global.D1Illust.renderEndSvg(exam),
         startCaption: (exam.illustrations && exam.illustrations.startCaption) || 'Hình 1. Cảnh bắt đầu',
-        endCaption: (exam.illustrations && exam.illustrations.endCaption) || 'Hình 2. Kết quả mong đợi'
+        midCaption: (exam.illustrations && exam.illustrations.midCaption) || 'Hình 2. Bước xử lý giữa (Cấp độ 2 & nhân bản)',
+        endCaption: (exam.illustrations && exam.illustrations.endCaption) || (withMid ? 'Hình 3. Kết quả mong đợi' : 'Hình 2. Kết quả mong đợi')
       };
     }
     return null;
   }
 
-  /* ===== 1. DÀN TRANG XEM TRƯỚC & IN A4 (HTML KÈM 2 HÌNH MINH HỌA SVG) ===== */
+  /* ===== 1. DÀN TRANG XEM TRƯỚC & IN A4 (HTML KÈM 2–3 HÌNH MINH HỌA SVG) ===== */
   function renderExamPaperHtml(exam) {
     const year = exam.year || '2026-2027';
     const contest = exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
     const totalPts = fmtPt(sumRubric(exam));
+    const isLong = exam.format === 'long';
     const sprite3List = (exam.sprites || []).filter(function (s) { return s.needSprite3; });
     const spritesLine = (exam.sprites || []).map(function (s) {
       return '<b>' + esc(s.name) + '</b> (' + esc(s.role || 'nhân vật') + ')';
@@ -59,20 +67,40 @@
     const backdropsLine = (exam.backdrops || []).map(function (b) { return esc(b.name); }).join(', ');
 
     const ill = getIllustrationSvgs(exam);
-    const illustHtml = ill ? (
-      '<div class="ep-illust-grid">' +
-        '<figure class="ep-illust-fig">' +
-          '<div class="ep-illust-frame">' + ill.startSvg + '</div>' +
-          '<figcaption>' + esc(ill.startCaption) + '</figcaption>' +
-        '</figure>' +
-        '<figure class="ep-illust-fig">' +
-          '<div class="ep-illust-frame">' + ill.endSvg + '</div>' +
-          '<figcaption>' + esc(ill.endCaption) + '</figcaption>' +
-        '</figure>' +
-      '</div>'
-    ) : '';
+    let illustHtml = '';
+    if (ill) {
+      if (ill.midSvg) {
+        illustHtml =
+          '<div class="ep-illust-grid ep-illust-3">' +
+            '<figure class="ep-illust-fig">' +
+              '<div class="ep-illust-frame">' + ill.startSvg + '</div>' +
+              '<figcaption>' + esc(ill.startCaption) + '</figcaption>' +
+            '</figure>' +
+            '<figure class="ep-illust-fig">' +
+              '<div class="ep-illust-frame">' + ill.midSvg + '</div>' +
+              '<figcaption>' + esc(ill.midCaption) + '</figcaption>' +
+            '</figure>' +
+            '<figure class="ep-illust-fig">' +
+              '<div class="ep-illust-frame">' + ill.endSvg + '</div>' +
+              '<figcaption>' + esc(ill.endCaption) + '</figcaption>' +
+            '</figure>' +
+          '</div>';
+      } else {
+        illustHtml =
+          '<div class="ep-illust-grid">' +
+            '<figure class="ep-illust-fig">' +
+              '<div class="ep-illust-frame">' + ill.startSvg + '</div>' +
+              '<figcaption>' + esc(ill.startCaption) + '</figcaption>' +
+            '</figure>' +
+            '<figure class="ep-illust-fig">' +
+              '<div class="ep-illust-frame">' + ill.endSvg + '</div>' +
+              '<figcaption>' + esc(ill.endCaption) + '</figcaption>' +
+            '</figure>' +
+          '</div>';
+      }
+    }
 
-    return '' +
+    const headerAndMeta = '' +
       '<div class="ep-top">' +
         '<div class="ep-top-left">' +
           '<b>TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ</b>' +
@@ -104,34 +132,119 @@
           '<td class="ep-center">' + esc(exam.topic || '') + '</td>' +
           '<td class="ep-center"><b>' + totalPts + '</b></td>' +
         '</tr></tbody>' +
-      '</table>' +
+      '</table>';
 
-      '<div class="ep-sec-title">I. Giới thiệu kịch bản và hình minh họa sản phẩm</div>' +
+    if (!isLong) {
+      return headerAndMeta +
+        '<div class="ep-sec-title">I. Giới thiệu kịch bản và hình minh họa sản phẩm</div>' +
+        '<p class="ep-p">' + esc(exam.story) + '</p>' +
+        '<p class="ep-p"><b>Phông nền sân khấu:</b> ' + backdropsLine + '.</p>' +
+        '<p class="ep-p"><b>Các nhân vật sử dụng:</b> ' + spritesLine + '.</p>' +
+        '<p class="ep-p"><b>Tài nguyên cấp kèm:</b> Tệp dự án khởi đầu <code>' + esc(slugFile(exam.code) + '_khoi_dau.sb3') + '</code> đã bố trí sẵn sân khấu và nhân vật' +
+          (sprite3List.length ? ' cùng các tệp nhân vật rời <code>.sprite3</code> (' + sprite3List.map(function (s) { return esc(s.name); }).join(', ') + ') để em chủ động nạp vào dự án.' : '.') +
+        '</p>' +
+        illustHtml +
+
+        '<div class="ep-sec-title">II. Phần 1 – Kịch bản cơ bản (Bắt buộc)</div>' +
+        '<ol class="ep-list">' +
+          (exam.part1 || []).map(function (req) { return '<li>' + esc(req) + '</li>'; }).join('') +
+        '</ol>' +
+
+        '<div class="ep-sec-title">III. Phần 2 – Mở rộng sáng tạo</div>' +
+        '<p class="ep-p">Sau khi hoàn thành tốt Phần 1, em có thể sáng tạo thêm các tính năng sau (hoặc ý tưởng giáo dục phù hợp của riêng em):</p>' +
+        '<ul class="ep-list">' +
+          (exam.part2 || []).map(function (ext) { return '<li>' + esc(ext) + '</li>'; }).join('') +
+        '</ul>' +
+
+        '<div class="ep-sec-title">IV. Quy định nộp bài</div>' +
+        '<p class="ep-p">- Em lập trình trên phần mềm lập trình kéo thả Scratch 3, chạy thử kỹ để chương trình hoạt động ổn định, không lỗi khối lệnh.</p>' +
+        '<p class="ep-p">- Lưu bài thi với đúng tên tệp <b>' + esc(exam.submitFile || 'D1.sb3') + '</b> vào thư mục theo hướng dẫn của giám thị.</p>' +
+
+        '<div class="ep-end">----- HẾT -----</div>' +
+        '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+    }
+
+    // Đề dài đầy đủ 8 phần (2–4 trang A4)
+    const castRows = (exam.sprites || []).map(function (s, idx) {
+      return '<tr>' +
+        '<td class="ep-center">' + (idx + 1) + '</td>' +
+        '<td><b>' + esc(s.name) + '</b><br><span style="font-size:10.5pt">(Nhân vật)</span></td>' +
+        '<td>' + esc(s.role || '') + '</td>' +
+        '<td>' + esc(s.initialPos || ('Tọa độ x = ' + (s.x || 0) + ', y = ' + (s.y || 0) + '; kích thước ' + (s.size || 80) + '%')) + '</td>' +
+      '</tr>';
+    }).concat((exam.backdrops || []).map(function (b, idx) {
+      return '<tr>' +
+        '<td class="ep-center">' + ((exam.sprites || []).length + idx + 1) + '</td>' +
+        '<td><b>' + esc(b.name) + '</b><br><span style="font-size:10.5pt">(Phông nền)</span></td>' +
+        '<td>' + esc(b.role || 'Phông nền sân khấu') + '</td>' +
+        '<td>' + (idx === 0 ? 'Hiển thị đầu tiên khi bấm lá cờ xanh' : 'Chuyển cảnh tự động theo tiến trình kịch bản') + '</td>' +
+      '</tr>';
+    })).join('');
+
+    const rubricRows = (exam.rubric || []).map(function (r, idx) {
+      return '<tr><td class="ep-center">' + (idx + 1) + '</td><td>' + esc(r.criteria) + '</td><td class="ep-center"><b>' + fmtPt(r.maxPoints) + '</b></td></tr>';
+    }).join('');
+
+    const subNotes = (exam.submissionNotes && exam.submissionNotes.length) ? exam.submissionNotes : [
+      'Lưu bài thi với đúng tên tệp ' + (exam.submitFile || 'D1.sb3') + ' vào thư mục quy định trên máy tính.',
+      'Học sinh không tự chép bài ra USB, thầy chép giúp.'
+    ];
+
+    return '<div class="ep-long-sheet">' + headerAndMeta +
+      '<div class="ep-sec-title">I. Câu chuyện mở đầu và hình minh họa sản phẩm</div>' +
       '<p class="ep-p">' + esc(exam.story) + '</p>' +
-      '<p class="ep-p"><b>Phông nền sân khấu:</b> ' + backdropsLine + '.</p>' +
-      '<p class="ep-p"><b>Các nhân vật sử dụng:</b> ' + spritesLine + '.</p>' +
       '<p class="ep-p"><b>Tài nguyên cấp kèm:</b> Tệp dự án khởi đầu <code>' + esc(slugFile(exam.code) + '_khoi_dau.sb3') + '</code> đã bố trí sẵn sân khấu và nhân vật' +
         (sprite3List.length ? ' cùng các tệp nhân vật rời <code>.sprite3</code> (' + sprite3List.map(function (s) { return esc(s.name); }).join(', ') + ') để em chủ động nạp vào dự án.' : '.') +
       '</p>' +
       illustHtml +
 
-      '<div class="ep-sec-title">II. Phần 1 – Kịch bản cơ bản (Bắt buộc)</div>' +
+      '<div class="ep-sec-title">II. Bảng nhân vật và phông nền</div>' +
+      '<table class="ep-table">' +
+        '<thead><tr><th style="width:7%">TT</th><th style="width:24%">Tên nhân vật / Phông nền</th><th style="width:37%">Vai trò trong kịch bản</th><th style="width:32%">Vị trí ban đầu &amp; trạng thái</th></tr></thead>' +
+        '<tbody>' + castRows + '</tbody>' +
+      '</table>' +
+
+      '<div class="ep-sec-title">III. Yêu cầu lập trình chi tiết</div>' +
+      '<p class="ep-p"><b>1. Phần 1 – Yêu cầu cơ bản (Bắt buộc):</b></p>' +
       '<ol class="ep-list">' +
         (exam.part1 || []).map(function (req) { return '<li>' + esc(req) + '</li>'; }).join('') +
       '</ol>' +
+      '<p class="ep-p"><b>2. Phần 2 – Yêu cầu mở rộng:</b></p>' +
+      '<ol class="ep-list">' +
+        (exam.part2 || []).map(function (req) { return '<li>' + esc(req) + '</li>'; }).join('') +
+      '</ol>' +
+      '<p class="ep-p"><b>3. Phần 3 – Yêu cầu sáng tạo:</b></p>' +
+      '<ol class="ep-list">' +
+        (exam.part3 || []).map(function (req) { return '<li>' + esc(req) + '</li>'; }).join('') +
+      '</ol>' +
 
-      '<div class="ep-sec-title">III. Phần 2 – Mở rộng sáng tạo</div>' +
-      '<p class="ep-p">Sau khi hoàn thành tốt Phần 1, em có thể sáng tạo thêm các tính năng sau (hoặc ý tưởng giáo dục phù hợp của riêng em):</p>' +
+      '<div class="ep-sec-title">IV. Bảng thang điểm chi tiết (Thang 10,0 điểm)</div>' +
+      '<table class="ep-table">' +
+        '<thead><tr><th style="width:8%">TT</th><th style="width:78%">Nội dung yêu cầu đánh giá</th><th style="width:14%">Điểm</th></tr></thead>' +
+        '<tbody>' + rubricRows +
+          '<tr><td colspan="2" class="ep-center"><b>TỔNG CỘNG</b></td><td class="ep-center"><b>' + totalPts + '</b></td></tr>' +
+        '</tbody>' +
+      '</table>' +
+
+      '<div class="ep-sec-title">V. Tiêu chí chấm điểm sáng tạo</div>' +
       '<ul class="ep-list">' +
-        (exam.part2 || []).map(function (ext) { return '<li>' + esc(ext) + '</li>'; }).join('') +
+        (exam.creativityCriteria || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') +
       '</ul>' +
 
-      '<div class="ep-sec-title">IV. Quy định nộp bài</div>' +
-      '<p class="ep-p">- Em lập trình trên phần mềm lập trình kéo thả Scratch 3, chạy thử kỹ để chương trình hoạt động ổn định, không lỗi khối lệnh.</p>' +
-      '<p class="ep-p">- Lưu bài thi với đúng tên tệp <b>' + esc(exam.submitFile || 'D1.sb3') + '</b> vào thư mục theo hướng dẫn của giám thị.</p>' +
+      '<div class="ep-sec-title">VI. Gợi ý chấm và các lỗi học sinh hay mắc</div>' +
+      '<p class="ep-p"><b>Gợi ý chấm bài:</b> ' + esc(exam.answerGuide || '') + '</p>' +
+      '<p class="ep-p"><b>Các lỗi học sinh hay mắc cần lưu ý:</b></p>' +
+      '<ul class="ep-list">' +
+        (exam.commonErrors || []).map(function (err) { return '<li>' + esc(err) + '</li>'; }).join('') +
+      '</ul>' +
+
+      '<div class="ep-sec-title">VII. Lưu ý khi nộp bài</div>' +
+      '<ul class="ep-list">' +
+        subNotes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
+      '</ul>' +
 
       '<div class="ep-end">----- HẾT -----</div>' +
-      '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+      '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1 (Đề dài chuẩn A4)</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div></div>';
   }
 
   function renderAnswerPaperHtml(exam) {
@@ -333,14 +446,32 @@
 
     if (pngPair && pngPair.startBytes && pngPair.endBytes) {
       mediaEntries.push(
-        { rId: 'rId2', file: 'hinh1.png', ext: 'png', data: pngPair.startBytes },
-        { rId: 'rId3', file: 'hinh2.png', ext: 'png', data: pngPair.endBytes }
+        { rId: 'rId2', file: 'hinh1.png', ext: 'png', data: pngPair.startBytes }
       );
+      if (pngPair.midBytes) {
+        mediaEntries.push(
+          { rId: 'rId3', file: 'hinh2.png', ext: 'png', data: pngPair.midBytes },
+          { rId: 'rId4', file: 'hinh3.png', ext: 'png', data: pngPair.endBytes }
+        );
+      } else {
+        mediaEntries.push(
+          { rId: 'rId3', file: 'hinh2.png', ext: 'png', data: pngPair.endBytes }
+        );
+      }
     } else if (ill) {
       mediaEntries.push(
-        { rId: 'rId2', file: 'hinh1.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.startSvg) },
-        { rId: 'rId3', file: 'hinh2.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.endSvg) }
+        { rId: 'rId2', file: 'hinh1.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.startSvg) }
       );
+      if (ill.midSvg) {
+        mediaEntries.push(
+          { rId: 'rId3', file: 'hinh2.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.midSvg) },
+          { rId: 'rId4', file: 'hinh3.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.endSvg) }
+        );
+      } else {
+        mediaEntries.push(
+          { rId: 'rId3', file: 'hinh2.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.endSvg) }
+        );
+      }
     }
 
     const leftCell =
@@ -384,12 +515,30 @@
       }
     ], [700, 3900, 1700, 2238, 1100], false));
 
-    parts.push(wPara(wRun('I. GIỚI THIỆU KỊCH BẢN VÀ HÌNH MINH HỌA SẢN PHẨM', { bold: true, pt: 13 }), { before: 120, after: 45, keepNext: true }));
+    const isLong = exam.format === 'long';
+    parts.push(wPara(wRun(isLong ? 'I. CÂU CHUYỆN MỞ ĐẦU VÀ HÌNH MINH HỌA SẢN PHẨM' : 'I. GIỚI THIỆU KỊCH BẢN VÀ HÌNH MINH HỌA SẢN PHẨM', { bold: true, pt: 13 }), { before: 120, after: 45, keepNext: true }));
     parts.push(wPara(wRun(exam.story, { pt: 12.5 }), { align: 'both' }));
-    parts.push(wPara(wRun('Phông nền sân khấu: ', { bold: true, pt: 12.5 }) + wRun((exam.backdrops || []).map(function (b) { return b.name; }).join(', ') + '.', { pt: 12.5 }), { align: 'both' }));
-    parts.push(wPara(wRun('Các nhân vật sử dụng: ', { bold: true, pt: 12.5 }) + wRun((exam.sprites || []).map(function (s) { return s.name + ' (' + (s.role || 'nhân vật') + ')'; }).join('; ') + '.', { pt: 12.5 }), { align: 'both' }));
+    if (!isLong) {
+      parts.push(wPara(wRun('Phông nền sân khấu: ', { bold: true, pt: 12.5 }) + wRun((exam.backdrops || []).map(function (b) { return b.name; }).join(', ') + '.', { pt: 12.5 }), { align: 'both' }));
+      parts.push(wPara(wRun('Các nhân vật sử dụng: ', { bold: true, pt: 12.5 }) + wRun((exam.sprites || []).map(function (s) { return s.name + ' (' + (s.role || 'nhân vật') + ')'; }).join('; ') + '.', { pt: 12.5 }), { align: 'both' }));
+    }
 
-    if (mediaEntries.length === 2) {
+    if (mediaEntries.length === 3) {
+      const cap1 = (ill && ill.startCaption) || 'Hình 1. Cảnh bắt đầu';
+      const cap2 = (ill && ill.midCaption) || 'Hình 2. Bước xử lý giữa';
+      const cap3 = (ill && ill.endCaption) || 'Hình 3. Kết quả mong đợi';
+      parts.push(wTable([{
+        header: false,
+        cells: [
+          wPara(wInlineImageRun('rId2', 11, 'Hinh 1', 7.6, 5.7), { align: 'center', before: 20, after: 30 }) +
+          wPara(wRun(cap1, { italic: true, pt: 11 }), { align: 'center', before: 0, after: 20 }),
+          wPara(wInlineImageRun('rId3', 12, 'Hinh 2', 7.6, 5.7), { align: 'center', before: 20, after: 30 }) +
+          wPara(wRun(cap2, { italic: true, pt: 11 }), { align: 'center', before: 0, after: 20 })
+        ]
+      }], [4819, 4819], true));
+      parts.push(wPara(wInlineImageRun('rId4', 13, 'Hinh 3', 8.2, 6.15), { align: 'center', before: 40, after: 25 }));
+      parts.push(wPara(wRun(cap3, { italic: true, pt: 11 }), { align: 'center', before: 0, after: 40 }));
+    } else if (mediaEntries.length === 2) {
       const cap1 = (ill && ill.startCaption) || 'Hình 1. Cảnh bắt đầu';
       const cap2 = (ill && ill.endCaption) || 'Hình 2. Kết quả mong đợi';
       parts.push(wTable([{
@@ -403,21 +552,119 @@
       }], [4819, 4819], true));
     }
 
-    parts.push(wPara(wRun('II. PHẦN 1 – KỊCH BẢN CƠ BẢN (BẮT BUỘC)', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
+    if (!isLong) {
+      parts.push(wPara(wRun('II. PHẦN 1 – KỊCH BẢN CƠ BẢN (BẮT BUỘC)', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
+      (exam.part1 || []).forEach(function (req, idx) {
+        parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 40 }));
+      });
+
+      parts.push(wPara(wRun('III. PHẦN 2 – MỞ RỘNG SÁNG TẠO', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
+      parts.push(wPara(wRun('Sau khi hoàn thành Phần 1, em có thể mở rộng thêm các tính năng gợi ý sau:', { italic: true, pt: 12.5 }), { before: 10, after: 35 }));
+      (exam.part2 || []).forEach(function (ext) {
+        parts.push(wPara(wRun('• ' + ext, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 40 }));
+      });
+
+      parts.push(wPara(wRun('IV. QUY ĐỊNH NỘP BÀI', { bold: true, pt: 13 }), { before: 110, after: 35, keepNext: true }));
+      parts.push(wPara(wRun('• Em lập trình trên phần mềm Scratch 3, kiểm tra chạy thử không lỗi và lưu đúng tên tệp ' + (exam.submitFile || 'D1.sb3') + '.', { pt: 12.5 }), { indent: 260 }));
+      parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 140, after: 0 }));
+      return wrapDocxBytes(parts.join(''), mediaEntries);
+    }
+
+    // Đề dài chuẩn A4 (8 phần đầy đủ)
+    parts.push(wPara(wRun('II. BẢNG NHÂN VẬT VÀ PHÔNG NỀN', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
+    const castW = [{
+      header: true,
+      cells: [
+        wPara(wRun('TT', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Tên nhân vật / Phông nền', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Vai trò', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Vị trí ban đầu', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 })
+      ]
+    }];
+    (exam.sprites || []).forEach(function (s, idx) {
+      castW.push({
+        header: false,
+        cells: [
+          wPara(wRun(String(idx + 1), { pt: 11 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(s.name + ' (Nhân vật)', { bold: true, pt: 11 }), { before: 20, after: 20 }),
+          wPara(wRun(s.role || '', { pt: 11 }), { before: 20, after: 20 }),
+          wPara(wRun(s.initialPos || ('x=' + (s.x || 0) + ', y=' + (s.y || 0)), { pt: 10.5 }), { before: 20, after: 20 })
+        ]
+      });
+    });
+    (exam.backdrops || []).forEach(function (b, idx) {
+      castW.push({
+        header: false,
+        cells: [
+          wPara(wRun(String((exam.sprites || []).length + idx + 1), { pt: 11 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(b.name + ' (Phông nền)', { bold: true, pt: 11 }), { before: 20, after: 20 }),
+          wPara(wRun(b.role || 'Phông nền sân khấu', { pt: 11 }), { before: 20, after: 20 }),
+          wPara(wRun(idx === 0 ? 'Hiển thị đầu tiên khi bấm lá cờ xanh' : 'Chuyển cảnh tự động theo kịch bản', { pt: 10.5 }), { before: 20, after: 20 })
+        ]
+      });
+    });
+    parts.push(wTable(castW, [650, 2350, 3538, 3100], false));
+
+    parts.push(wPara(wRun('III. YÊU CẦU LẬP TRÌNH CHI TIẾT', { bold: true, pt: 13 }), { before: 120, after: 40, keepNext: true }));
+    parts.push(wPara(wRun('1. Phần 1 – Yêu cầu cơ bản (Bắt buộc):', { bold: true, pt: 12.5 }), { before: 40, after: 30, keepNext: true }));
     (exam.part1 || []).forEach(function (req, idx) {
-      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 40 }));
+      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12 }), { indent: 240, align: 'both', before: 20, after: 35 }));
+    });
+    parts.push(wPara(wRun('2. Phần 2 – Yêu cầu mở rộng:', { bold: true, pt: 12.5 }), { before: 60, after: 30, keepNext: true }));
+    (exam.part2 || []).forEach(function (req, idx) {
+      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12 }), { indent: 240, align: 'both', before: 20, after: 35 }));
+    });
+    parts.push(wPara(wRun('3. Phần 3 – Yêu cầu sáng tạo:', { bold: true, pt: 12.5 }), { before: 60, after: 30, keepNext: true }));
+    (exam.part3 || []).forEach(function (req, idx) {
+      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12 }), { indent: 240, align: 'both', before: 20, after: 35 }));
     });
 
-    parts.push(wPara(wRun('III. PHẦN 2 – MỞ RỘNG SÁNG TẠO', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
-    parts.push(wPara(wRun('Sau khi hoàn thành Phần 1, em có thể mở rộng thêm các tính năng gợi ý sau:', { italic: true, pt: 12.5 }), { before: 10, after: 35 }));
-    (exam.part2 || []).forEach(function (ext) {
-      parts.push(wPara(wRun('• ' + ext, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 40 }));
+    parts.push(wPara(wRun('IV. BẢNG THANG ĐIỂM CHI TIẾT (THANG 10,0 ĐIỂM)', { bold: true, pt: 13 }), { before: 120, after: 45, keepNext: true }));
+    const rubW = [{
+      header: true,
+      cells: [
+        wPara(wRun('TT', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Nội dung yêu cầu đánh giá', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Điểm', { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 })
+      ]
+    }];
+    (exam.rubric || []).forEach(function (r, idx) {
+      rubW.push({
+        header: false,
+        cells: [
+          wPara(wRun(String(idx + 1), { pt: 11 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(r.criteria, { pt: 11 }), { before: 20, after: 20 }),
+          wPara(wRun(fmtPt(r.maxPoints), { bold: true, pt: 11 }), { align: 'center', before: 20, after: 20 })
+        ]
+      });
+    });
+    rubW.push({
+      header: false,
+      cells: [
+        wPara(wRun('', { pt: 11 }), { align: 'center' }),
+        wPara(wRun('TỔNG CỘNG', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun(totalPts, { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 })
+      ]
+    });
+    parts.push(wTable(rubW, [700, 7638, 1300], false));
+
+    parts.push(wPara(wRun('V. TIÊU CHÍ CHẤM ĐIỂM SÁNG TẠO', { bold: true, pt: 13 }), { before: 110, after: 40, keepNext: true }));
+    (exam.creativityCriteria || []).forEach(function (c) {
+      parts.push(wPara(wRun('• ' + c, { pt: 12 }), { indent: 240, align: 'both', before: 15, after: 30 }));
     });
 
-    parts.push(wPara(wRun('IV. QUY ĐỊNH NỘP BÀI', { bold: true, pt: 13 }), { before: 110, after: 35, keepNext: true }));
-    parts.push(wPara(wRun('• Em lập trình trên phần mềm Scratch 3, kiểm tra chạy thử không lỗi và lưu đúng tên tệp ' + (exam.submitFile || 'D1.sb3') + '.', { pt: 12.5 }), { indent: 260 }));
+    parts.push(wPara(wRun('VI. GỢI Ý CHẤM VÀ CÁC LỖI HỌC SINH HAY MẮC', { bold: true, pt: 13 }), { before: 110, after: 40, keepNext: true }));
+    parts.push(wPara(wRun('Gợi ý chấm: ', { bold: true, pt: 12 }) + wRun(exam.answerGuide || '', { pt: 12 }), { align: 'both', before: 15, after: 35 }));
+    (exam.commonErrors || []).forEach(function (er) {
+      parts.push(wPara(wRun('• ' + er, { pt: 12 }), { indent: 240, align: 'both', before: 15, after: 30 }));
+    });
+
+    parts.push(wPara(wRun('VII. LƯU Ý KHI NỘP BÀI', { bold: true, pt: 13 }), { before: 110, after: 40, keepNext: true }));
+    (exam.submissionNotes || []).forEach(function (n) {
+      parts.push(wPara(wRun('• ' + n, { pt: 12 }), { indent: 240, align: 'both', before: 15, after: 30 }));
+    });
+
     parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 140, after: 0 }));
-
     return wrapDocxBytes(parts.join(''), mediaEntries);
   }
 
@@ -426,8 +673,9 @@
     if (!ill || !global.D1Illust || typeof global.D1Illust.svgToPngBytes !== 'function') return null;
     try {
       const startBytes = await global.D1Illust.svgToPngBytes(ill.startSvg, 480, 360);
+      const midBytes = ill.midSvg ? await global.D1Illust.svgToPngBytes(ill.midSvg, 480, 360) : null;
       const endBytes = await global.D1Illust.svgToPngBytes(ill.endSvg, 480, 360);
-      return { startBytes: startBytes, endBytes: endBytes };
+      return { startBytes: startBytes, midBytes: midBytes, endBytes: endBytes };
     } catch (_) {
       return null;
     }
@@ -512,6 +760,8 @@
       push('\nendobj\n');
     }
     const W = 595.28, H = 841.89;
+    const marginY = 28;
+    const usableH = H - marginY * 2;
     push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
     let n = 3;
     const kids = [];
@@ -525,8 +775,13 @@
     obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>');
     pageObjs.forEach(function (o) {
       const pg = o.pg, ids = o.ids;
-      const ih = H * pg.hFrac;
-      const cs = 'q ' + W.toFixed(2) + ' 0 0 ' + ih.toFixed(2) + ' 0 ' + (H - ih).toFixed(2) + ' cm /Im0 Do Q\n';
+      const rawH = usableH * pg.hFrac;
+      const fitScale = rawH > usableH ? (usableH / rawH) : 1;
+      const drawW = W * fitScale;
+      const drawH = rawH * fitScale;
+      const xPos = (W - drawW) / 2;
+      const yPos = H - marginY - drawH;
+      const cs = 'q ' + drawW.toFixed(2) + ' 0 0 ' + drawH.toFixed(2) + ' ' + xPos.toFixed(2) + ' ' + yPos.toFixed(2) + ' cm /Im0 Do Q\n';
       obj(ids.page, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 ' + ids.img + ' 0 R >> >> /Contents ' + ids.content + ' 0 R >>');
       obj(ids.content, '<< /Length ' + enc.encode(cs).length + ' >>', enc.encode(cs));
       obj(ids.img, '<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.bytes.length + ' >>', pg.bytes);
@@ -538,45 +793,137 @@
     return new Blob(chunks, { type: 'application/pdf' });
   }
 
+  function sliceHasInk(ctx, w, h) {
+    if (w <= 0 || h <= 0) return false;
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const step = Math.max(4, Math.floor(data.length / 24000) * 4);
+    let nonWhite = 0;
+    for (let i = 0; i < data.length; i += step) {
+      if (data[i] < 246 || data[i + 1] < 246 || data[i + 2] < 246) {
+        nonWhite++;
+        if (nonWhite >= 12) return true;
+      }
+    }
+    return false;
+  }
+
   async function renderElementToPdfBlob(el) {
     if (typeof global.html2canvas !== 'function') {
       throw new Error('Không tìm thấy thư viện html2canvas.');
     }
-    const canvas = await global.html2canvas(el, {
-      scale: 2,
-      backgroundColor: '#ffffff',
-      logging: false,
-      windowWidth: 960
-    });
+
+    // Đo vị trí các khối không được cắt ngang (hàng bảng, mục danh sách, đoạn văn, tiêu đề, khung hình)
+    const origPadTop = el.style.paddingTop;
+    const origPadBot = el.style.paddingBottom;
+    const origBorder = el.style.border;
+    const origShadow = el.style.boxShadow;
+    el.style.paddingTop = '0px';
+    el.style.paddingBottom = '0px';
+    el.style.border = 'none';
+    el.style.boxShadow = 'none';
+
+    let canvas;
+    let blocks = [];
+    try {
+      const rootRect = el.getBoundingClientRect();
+      const rootH = Math.max(1, el.scrollHeight || rootRect.height);
+      const nodes = el.querySelectorAll('.ep-top, .ep-exam-title, .ep-exam-sub, .ep-student-box, .ep-sec-title, .ep-p, .ep-illust-grid, .ep-list > li, .ep-table tr, .ep-end, .ep-foot-note');
+      nodes.forEach(function (nd) {
+        const r = nd.getBoundingClientRect();
+        if (r.height < 2) return;
+        const top = Math.max(0, r.top - rootRect.top);
+        const bottom = Math.max(top, r.bottom - rootRect.top);
+        const isHeading = nd.classList.contains('ep-sec-title') ||
+          (nd.classList.contains('ep-p') && nd.children.length === 1 && nd.firstElementChild.tagName === 'B' && r.height < 36);
+        blocks.push({ top: top, bottom: bottom, isHeading: isHeading });
+      });
+
+      canvas = await global.html2canvas(el, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        logging: false,
+        windowWidth: 960
+      });
+
+      const scaleY = canvas.height / rootH;
+      blocks = blocks.map(function (b) {
+        return {
+          top: Math.max(0, Math.floor(b.top * scaleY)),
+          bottom: Math.min(canvas.height, Math.ceil(b.bottom * scaleY)),
+          isHeading: b.isHeading
+        };
+      }).sort(function (a, b) { return a.top - b.top; });
+    } finally {
+      el.style.paddingTop = origPadTop;
+      el.style.paddingBottom = origPadBot;
+      el.style.border = origBorder;
+      el.style.boxShadow = origShadow;
+    }
+
     const pageW = canvas.width;
-    const pageH = Math.round(pageW * 297 / 210);
+    const W = 595.28, H = 841.89, marginY = 28;
+    const maxSliceH = Math.floor(pageW * ((H - marginY * 2) / W));
     const totalH = canvas.height;
     const pageImgs = [];
 
-    if (totalH <= pageH * 1.04) {
-      const bytes = dataUrlBytes(canvas.toDataURL('image/jpeg', 0.94));
-      pageImgs.push({ w: canvas.width, h: canvas.height, hFrac: Math.min(1, totalH / pageH), bytes: bytes });
-    } else {
-      let y = 0;
-      while (y < totalH) {
-        const sliceH = Math.min(pageH, totalH - y);
-        const sub = document.createElement('canvas');
-        sub.width = pageW;
-        sub.height = sliceH;
-        const ctx = sub.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, pageW, sliceH);
-        ctx.drawImage(canvas, 0, y, pageW, sliceH, 0, 0, pageW, sliceH);
+    // Tính điểm cắt trang thông minh: không cắt ngang chữ, hàng bảng, hình minh họa, không bỏ rơi tiêu đề hay dòng HẾT ở cuối trang
+    let curY = 0;
+    while (curY < totalH - 6) {
+      let limitY = Math.min(totalH, curY + maxSliceH);
+      let cutY = limitY;
+
+      // Nếu phần còn lại chỉ nhỉnh hơn 1 trang một chút (<= 10%, ví dụ 2 dòng cuối hoặc ----- HẾT -----), gộp gọn giữ đúng tỉ lệ 1:1
+      if (totalH - curY <= Math.round(maxSliceH * 1.10)) {
+        cutY = totalH;
+      } else if (limitY < totalH) {
+        let bestCut = limitY;
+        // 1. Tránh cắt ngang bất kỳ khối nguyên vẹn nào (tr, li, p, illust-grid...)
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          if (b.top < bestCut && b.bottom > bestCut && b.top > curY + Math.floor(maxSliceH * 0.22)) {
+            bestCut = Math.max(curY + 40, b.top - 4);
+          }
+        }
+        // 2. Tránh để tiêu đề mục mồ côi ở cuối trang
+        let changed = true;
+        while (changed) {
+          changed = false;
+          for (let i = blocks.length - 1; i >= 0; i--) {
+            const b = blocks[i];
+            if (b.top >= curY && b.bottom <= bestCut + 4) {
+              if (b.isHeading && b.top > curY + Math.floor(maxSliceH * 0.22)) {
+                bestCut = Math.max(curY + 40, b.top - 4);
+                changed = true;
+              }
+              break;
+            }
+          }
+        }
+        cutY = bestCut;
+      }
+
+      const sliceH = Math.max(1, cutY - curY);
+      const sub = document.createElement('canvas');
+      sub.width = pageW;
+      sub.height = sliceH;
+      const ctx = sub.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pageW, sliceH);
+      ctx.drawImage(canvas, 0, curY, pageW, sliceH, 0, 0, pageW, sliceH);
+
+      if (sliceHasInk(ctx, pageW, sliceH)) {
         pageImgs.push({
           w: pageW,
           h: sliceH,
-          hFrac: sliceH / pageH,
+          hFrac: sliceH / maxSliceH,
           bytes: dataUrlBytes(sub.toDataURL('image/jpeg', 0.94))
         });
-        sub.width = sub.height = 0;
-        y += sliceH;
       }
+      sub.width = sub.height = 0;
+      if (cutY <= curY) break;
+      curY = cutY;
     }
+
     canvas.width = canvas.height = 0;
     return buildPdfBlob(pageImgs);
   }
@@ -601,10 +948,13 @@
     });
 
     if (ill) {
-      entries.push(
-        { name: '04_Minh_hoa/' + slug + '_hinh1_bat_dau.svg', data: ill.startSvg },
-        { name: '04_Minh_hoa/' + slug + '_hinh2_ket_qua.svg', data: ill.endSvg }
-      );
+      entries.push({ name: '04_Minh_hoa/' + slug + '_hinh1_bat_dau.svg', data: ill.startSvg });
+      if (ill.midSvg) {
+        entries.push({ name: '04_Minh_hoa/' + slug + '_hinh2_buoc_giua.svg', data: ill.midSvg });
+        entries.push({ name: '04_Minh_hoa/' + slug + '_hinh3_ket_qua.svg', data: ill.endSvg });
+      } else {
+        entries.push({ name: '04_Minh_hoa/' + slug + '_hinh2_ket_qua.svg', data: ill.endSvg });
+      }
     }
 
     if (includeAnswer) {
