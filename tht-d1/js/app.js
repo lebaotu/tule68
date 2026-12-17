@@ -482,6 +482,21 @@
 
     const countEl = $('statBankCount');
     if (countEl && bank().length) countEl.textContent = String(bank().length);
+    const illCountEl = $('statIllustCount');
+    if (illCountEl && bank().length) illCountEl.textContent = String(bank().length * 2);
+
+    // Hộp thoại Giấy phép và ghi công
+    document.querySelectorAll('.btn-open-license').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const dlg = $('licenseDialog');
+        if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      });
+    });
+    if ($('licenseClose')) {
+      $('licenseClose').addEventListener('click', function () {
+        if ($('licenseDialog')) $('licenseDialog').close();
+      });
+    }
 
     populateTopicSelects();
     if (bank().length) loadExamIntoForm(bank()[0]);
@@ -685,10 +700,12 @@
     // Export Exam actions
     if ($('btnPrintExam')) $('btnPrintExam').addEventListener('click', function () { printPane('pane-preview'); });
     if ($('btnDlExamDocx')) {
-      $('btnDlExamDocx').addEventListener('click', function () {
+      $('btnDlExamDocx').addEventListener('click', async function () {
         const slug = global.D1Export.slugFile(state.currentExam.code);
-        global.D1Zip.downloadBlob(global.D1Export.buildExamDocx(state.currentExam), 'De-thi-D1-' + slug + '.docx');
-        setStatus('exportStatusBar', 'Đã tải tệp Word đề thi: De-thi-D1-' + slug + '.docx');
+        setStatus('exportStatusBar', 'Đang tạo tệp Word kèm 2 hình minh họa…');
+        const blob = await global.D1Export.buildExamDocxAsync(state.currentExam);
+        global.D1Zip.downloadBlob(blob, 'De-thi-D1-' + slug + '.docx');
+        setStatus('exportStatusBar', 'Đã tải tệp Word đề thi kèm 2 hình minh họa: De-thi-D1-' + slug + '.docx');
       });
     }
     if ($('btnDlExamPdf')) {
@@ -728,15 +745,16 @@
       });
     }
     if ($('btnDlFullZip')) {
-      $('btnDlFullZip').addEventListener('click', function () {
+      $('btnDlFullZip').addEventListener('click', async function () {
         const unlocked = !!(global.D1Pin && global.D1Pin.isUnlocked());
         const slug = global.D1Export.slugFile(state.currentExam.code);
-        const blob = global.D1Export.buildFullPackageZip(state.currentExam, unlocked);
+        setStatus('exportStatusBar', 'Đang đóng gói trọn bộ đề thi, hình minh họa và tệp Scratch…');
+        const blob = await global.D1Export.buildFullPackageZipAsync(state.currentExam, unlocked);
         const fn = 'Tron-bo-D1-' + slug + (unlocked ? '-GV' : '-HS') + '.zip';
         global.D1Zip.downloadBlob(blob, fn);
         setStatus('exportStatusBar', unlocked
-          ? 'Đã tải trọn bộ giáo viên (Đề Word + .sb3 khởi đầu + .sprite3 + Đáp án Word + .sb3 đáp án): ' + fn
-          : 'Đã tải bộ học sinh (Đề Word + .sb3 khởi đầu + .sprite3). Để kèm đáp án, thầy mở khóa PIN trước nhé!');
+          ? 'Đã tải trọn bộ giáo viên (Đề Word kèm hình + .sb3 khởi đầu + .sprite3 + Minh họa SVG + Đáp án Word + .sb3 đáp án): ' + fn
+          : 'Đã tải bộ học sinh (Đề Word kèm hình + .sb3 khởi đầu + .sprite3 + Minh họa SVG). Để kèm đáp án, thầy mở khóa PIN trước nhé!');
       });
     }
 
