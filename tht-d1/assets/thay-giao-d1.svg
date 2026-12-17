@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="200" viewBox="0 0 180 200">
+  <!-- Thầy giáo Tin học hoạt hình tự vẽ SVG (© 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ) -->
+  <!-- Bóng đất nhẹ màu đồng nhất -->
+  <ellipse cx="90" cy="188" rx="48" ry="8" fill="#cbd8ee"/>
+
+  <!-- Thân áo sơ mi xanh nhạt & cà vạt vàng cam D1 -->
+  <path d="M46 182 C48 134 62 118 90 118 C118 118 132 134 134 182 Z" fill="#e8f1ff" stroke="#16244a" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Cổ áo sơ mi -->
+  <polygon points="75,118 90,134 80,140 68,125" fill="#ffffff" stroke="#16244a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="105,118 90,134 100,140 112,125" fill="#ffffff" stroke="#16244a" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Cà vạt màu vàng nhấn #d99a1e -->
+  <polygon points="85,132 95,132 98,176 90,183 82,176" fill="#d99a1e" stroke="#996306" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="86,129 94,129 93,137 87,137" fill="#b47206"/>
+
+  <!-- Cổ -->
+  <rect x="81" y="102" width="18" height="20" rx="6" fill="#ffcca8" stroke="#8a4b32" stroke-width="2.4"/>
+
+  <!-- Tai -->
+  <circle cx="53" cy="70" r="8.5" fill="#ffcca8" stroke="#8a4b32" stroke-width="2.4"/>
+  <circle cx="127" cy="70" r="8.5" fill="#ffcca8" stroke="#8a4b32" stroke-width="2.4"/>
+
+  <!-- Khuôn mặt -->
+  <path d="M55 62 C55 34 70 24 90 24 C110 24 125 34 125 62 C125 90 111 106 90 106 C69 106 55 90 55 62 Z" fill="#ffd6b8" stroke="#8a4b32" stroke-width="2.6"/>
+
+  <!-- Tóc nam gọn gàng -->
+  <path d="M53 60 C50 32 66 16 92 16 C115 16 130 30 127 60 C123 44 114 38 102 39 C92 40 84 35 76 32 C68 38 58 44 53 60 Z" fill="#1e2b4d" stroke="#16244a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M68 27 Q86 22 104 29" fill="none" stroke="#42588c" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Chân mày thân thiện -->
+  <path d="M66 55 Q74 51 82 55" fill="none" stroke="#1e2b4d" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M98 55 Q106 51 114 55" fill="none" stroke="#1e2b4d" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Đôi mắt vui vẻ -->
+  <circle cx="74" cy="68" r="4.2" fill="#16244a"/>
+  <circle cx="106" cy="68" r="4.2" fill="#16244a"/>
+  <circle cx="72.5" cy="66.5" r="1.4" fill="#ffffff"/>
+  <circle cx="104.5" cy="66.5" r="1.4" fill="#ffffff"/>
+
+  <!-- Kính đeo mắt thầy giáo -->
+  <rect x="61" y="59" width="25" height="18" rx="6" fill="none" stroke="#1d4aa8" stroke-width="2.8"/>
+  <rect x="94" y="59" width="25" height="18" rx="6" fill="none" stroke="#1d4aa8" stroke-width="2.8"/>
+  <line x1="86" y1="67" x2="94" y2="67" stroke="#1d4aa8" stroke-width="2.8"/>
+  <line x1="55" y1="66" x2="61" y2="66" stroke="#1d4aa8" stroke-width="2.4"/>
+  <line x1="119" y1="66" x2="125" y2="66" stroke="#1d4aa8" stroke-width="2.4"/>
+
+  <!-- Má hồng & nụ cười ấm áp -->
+  <ellipse cx="66" cy="81" rx="5.5" ry="3" fill="#f7a8a8"/>
+  <ellipse cx="114" cy="81" rx="5.5" ry="3" fill="#f7a8a8"/>
+  <path d="M88 73 Q90 77 92 73" fill="none" stroke="#b56c4c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M78 85 Q90 96 102 85" fill="none" stroke="#8a3b32" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Tay trái vẫy chào nhẹ -->
+  <path d="M49 144 C35 138 28 124 31 112" fill="none" stroke="#e8f1ff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M49 144 C35 138 28 124 31 112" fill="none" stroke="#16244a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="31" cy="107" r="9.5" fill="#ffd6b8" stroke="#8a4b32" stroke-width="2.4"/>
+
+  <!-- Máy tính bảng cầm tay phải (hiện khối lệnh sắc màu) -->
+  <g transform="translate(106,120) rotate(-6)">
+    <rect x="0" y="0" width="56" height="44" rx="7" fill="#16244a" stroke="#0f1729" stroke-width="2.5"/>
+    <rect x="4" y="4" width="48" height="36" rx="4" fill="#ffffff"/>
+    <rect x="8" y="9" width="26" height="6" rx="3" fill="#d99a1e"/>
+    <rect x="12" y="18" width="30" height="6" rx="3" fill="#2f6ad9"/>
+    <rect x="12" y="27" width="24" height="6" rx="3" fill="#0f9f7b"/>
+    <circle cx="44" cy="14" r="3.5" fill="#d99a1e"/>
+  </g>
+  <!-- Bàn tay cầm máy tính bảng -->
+  <circle cx="112" cy="156" r="8.5" fill="#ffd6b8" stroke="#8a4b32" stroke-width="2.4"/>
+  <circle cx="152" cy="150" r="8.5" fill="#ffd6b8" stroke="#8a4b32" stroke-width="2.4"/>
+</svg>

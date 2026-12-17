@@ -1,4 +1,4 @@
-/* ===== Xuất đề thi & đáp án Bảng D1: HTML A4, Word (.docx), PDF (.pdf), và gói trọn bộ (.zip) =====
+/* ===== Xuất đề thi & đáp án Bảng D1: HTML A4, Word (.docx kèm 2 hình minh họa), PDF (.pdf), và gói trọn bộ (.zip) =====
  * Tiêu chuẩn bản in: khổ A4, không chữ gradient, không độ trong suốt, không bóng mờ.
  */
 (function (global) {
@@ -35,7 +35,19 @@
     return (exam.rubric || []).reduce(function (acc, r) { return acc + Number(r.maxPoints || 0); }, 0);
   }
 
-  /* ===== 1. DÀN TRANG XEM TRƯỚC & IN A4 (HTML) ===== */
+  function getIllustrationSvgs(exam) {
+    if (global.D1Illust) {
+      return {
+        startSvg: global.D1Illust.renderStartSvg(exam),
+        endSvg: global.D1Illust.renderEndSvg(exam),
+        startCaption: (exam.illustrations && exam.illustrations.startCaption) || 'Hình 1. Cảnh bắt đầu',
+        endCaption: (exam.illustrations && exam.illustrations.endCaption) || 'Hình 2. Kết quả mong đợi'
+      };
+    }
+    return null;
+  }
+
+  /* ===== 1. DÀN TRANG XEM TRƯỚC & IN A4 (HTML KÈM 2 HÌNH MINH HỌA SVG) ===== */
   function renderExamPaperHtml(exam) {
     const year = exam.year || '2026-2027';
     const contest = exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
@@ -45,6 +57,20 @@
       return '<b>' + esc(s.name) + '</b> (' + esc(s.role || 'nhân vật') + ')';
     }).join('; ');
     const backdropsLine = (exam.backdrops || []).map(function (b) { return esc(b.name); }).join(', ');
+
+    const ill = getIllustrationSvgs(exam);
+    const illustHtml = ill ? (
+      '<div class="ep-illust-grid">' +
+        '<figure class="ep-illust-fig">' +
+          '<div class="ep-illust-frame">' + ill.startSvg + '</div>' +
+          '<figcaption>' + esc(ill.startCaption) + '</figcaption>' +
+        '</figure>' +
+        '<figure class="ep-illust-fig">' +
+          '<div class="ep-illust-frame">' + ill.endSvg + '</div>' +
+          '<figcaption>' + esc(ill.endCaption) + '</figcaption>' +
+        '</figure>' +
+      '</div>'
+    ) : '';
 
     return '' +
       '<div class="ep-top">' +
@@ -80,13 +106,14 @@
         '</tr></tbody>' +
       '</table>' +
 
-      '<div class="ep-sec-title">I. Giới thiệu kịch bản và tài nguyên ban đầu</div>' +
+      '<div class="ep-sec-title">I. Giới thiệu kịch bản và hình minh họa sản phẩm</div>' +
       '<p class="ep-p">' + esc(exam.story) + '</p>' +
       '<p class="ep-p"><b>Phông nền sân khấu:</b> ' + backdropsLine + '.</p>' +
       '<p class="ep-p"><b>Các nhân vật sử dụng:</b> ' + spritesLine + '.</p>' +
       '<p class="ep-p"><b>Tài nguyên cấp kèm:</b> Tệp dự án khởi đầu <code>' + esc(slugFile(exam.code) + '_khoi_dau.sb3') + '</code> đã bố trí sẵn sân khấu và nhân vật' +
         (sprite3List.length ? ' cùng các tệp nhân vật rời <code>.sprite3</code> (' + sprite3List.map(function (s) { return esc(s.name); }).join(', ') + ') để em chủ động nạp vào dự án.' : '.') +
       '</p>' +
+      illustHtml +
 
       '<div class="ep-sec-title">II. Phần 1 – Kịch bản cơ bản (Bắt buộc)</div>' +
       '<ol class="ep-list">' +
@@ -100,7 +127,7 @@
       '</ul>' +
 
       '<div class="ep-sec-title">IV. Quy định nộp bài</div>' +
-      '<p class="ep-p">- Em lập trình bằng phần mềm Scratch 3, chạy thử kỹ để chương trình hoạt động ổn định, không lỗi khối lệnh.</p>' +
+      '<p class="ep-p">- Em lập trình trên phần mềm lập trình kéo thả Scratch 3, chạy thử kỹ để chương trình hoạt động ổn định, không lỗi khối lệnh.</p>' +
       '<p class="ep-p">- Lưu bài thi với đúng tên tệp <b>' + esc(exam.submitFile || 'D1.sb3') + '</b> vào thư mục theo hướng dẫn của giám thị.</p>' +
 
       '<div class="ep-end">----- HẾT -----</div>' +
@@ -145,7 +172,7 @@
         (exam.creativityCriteria || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') +
       '</ul>' +
 
-      '<div class="ep-sec-title">3. Gợi ý khối lệnh Scratch &amp; Đáp án mẫu (.sb3)</div>' +
+      '<div class="ep-sec-title">3. Gợi ý khối lệnh &amp; Đáp án mẫu (.sb3)</div>' +
       '<p class="ep-p">' + esc(exam.answerGuide || '') + '</p>' +
       '<p class="ep-p"><b>Tệp đáp án mẫu đính kèm:</b> <code>' + esc(slugFile(exam.code) + '_dap_an.sb3') + '</code> (giáo viên có thể mở trực tiếp trên Scratch 3 để đối chiếu cách vận hành).</p>' +
       '<p class="ep-p"><b>Lưu ý khi chấm bài:</b> Học sinh có thể dùng cách lập trình khác đáp án mẫu (như đổi tên biến, tự thiết kế thêm trang phục hoặc âm thanh) nhưng vẫn đảm bảo đủ chức năng, chạy ổn định không lỗi thì cho điểm tối đa tương ứng.</p>' +
@@ -153,7 +180,7 @@
       '<div class="ep-foot-note"><span>Hướng dẫn chấm Bảng D1 · Tác giả: Lê Bảo Tú</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
   }
 
-  /* ===== 2. XUẤT WORD (.DOCX OOXML THẬT – TIMES NEW ROMAN, A4, KHÔNG GRADIENT/BÓNG MỜ) ===== */
+  /* ===== 2. XUẤT WORD (.DOCX OOXML THẬT – KÈM 2 HÌNH MINH HỌA RÕ NÉT) ===== */
   function wRun(text, opts) {
     opts = opts || {};
     const font = opts.mono ? 'Consolas' : 'Times New Roman';
@@ -192,6 +219,26 @@
     return '<w:p>' + pPr + runsXml + '</w:p>';
   }
 
+  function wInlineImageRun(rId, docPrId, name, cxCm, cyCm) {
+    const EMU = 360000;
+    const cx = Math.round(cxCm * EMU);
+    const cy = Math.round(cyCm * EMU);
+    return '<w:r><w:drawing>' +
+      '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+        '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+        '<wp:docPr id="' + docPrId + '" name="' + xmlEsc(name) + '"/>' +
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+          '<pic:pic>' +
+            '<pic:nvPicPr><pic:cNvPr id="' + docPrId + '" name="' + xmlEsc(name) + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+            '<pic:blipFill><a:blip r:embed="' + rId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+            '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+          '</pic:pic>' +
+        '</a:graphicData></a:graphic>' +
+      '</wp:inline>' +
+    '</w:drawing></w:r>';
+  }
+
   function wTable(rows, colWidths, borderless) {
     const bVal = borderless ? 'none' : 'single';
     const bSz = borderless ? '0' : '6';
@@ -217,11 +264,16 @@
     return '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>' + borders + '</w:tblPr>' + grid + trXml + '</w:tbl>';
   }
 
-  function wrapDocxBytes(bodyXml) {
+  function wrapDocxBytes(bodyXml, mediaEntries) {
+    mediaEntries = mediaEntries || [];
+    const hasPng = mediaEntries.some(function (m) { return m.ext === 'png'; });
+    const hasSvg = mediaEntries.some(function (m) { return m.ext === 'svg'; });
     const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
+      (hasPng ? '<Default Extension="png" ContentType="image/png"/>' : '') +
+      (hasSvg ? '<Default Extension="svg" ContentType="image/svg+xml"/>' : '') +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
       '</Types>';
@@ -229,9 +281,13 @@
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
       '</Relationships>';
+    const extraRels = mediaEntries.map(function (m) {
+      return '<Relationship Id="' + m.rId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + m.file + '"/>';
+    }).join('');
     const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' +
+      extraRels +
       '</Relationships>';
     const fld = function (instr) {
       const rp = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/></w:rPr>';
@@ -245,43 +301,64 @@
       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
       wRun('Trang ', { pt: 11 }) + fld('PAGE') + wRun('/', { pt: 11 }) + fld('NUMPAGES') + '</w:p></w:ftr>';
     const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
       '<w:body>' + bodyXml +
       '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/>' +
       '<w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/>' +
       '</w:sectPr></w:body></w:document>';
 
-    return global.D1Zip.buildZipBytes([
+    const zipEntries = [
       { name: '[Content_Types].xml', data: contentTypes },
       { name: '_rels/.rels', data: rels },
       { name: 'word/document.xml', data: docXml },
       { name: 'word/_rels/document.xml.rels', data: docRels },
       { name: 'word/footer1.xml', data: footerXml }
-    ]);
+    ].concat(mediaEntries.map(function (m) {
+      return { name: 'word/media/' + m.file, data: m.data };
+    }));
+    return global.D1Zip.buildZipBytes(zipEntries);
   }
 
-  function buildExamDocxBytes(exam) {
+  function buildExamDocxBytes(exam, pngPair) {
     const parts = [];
     const year = exam.year || '2026-2027';
     const contest = (exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG').toUpperCase();
     const totalPts = fmtPt(sumRubric(exam));
+    const ill = getIllustrationSvgs(exam);
+    const mediaEntries = [];
+
+    if (pngPair && pngPair.startBytes && pngPair.endBytes) {
+      mediaEntries.push(
+        { rId: 'rId2', file: 'hinh1.png', ext: 'png', data: pngPair.startBytes },
+        { rId: 'rId3', file: 'hinh2.png', ext: 'png', data: pngPair.endBytes }
+      );
+    } else if (ill) {
+      mediaEntries.push(
+        { rId: 'rId2', file: 'hinh1.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.startSvg) },
+        { rId: 'rId3', file: 'hinh2.svg', ext: 'svg', data: global.D1Zip.utf8Encode(ill.endSvg) }
+      );
+    }
 
     const leftCell =
-      wPara(wRun('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ', { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun(contest, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun('NĂM HỌC ' + year, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 0, indentLR: 680, borderBottom: true });
+      wPara(wRun('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ', { bold: true, pt: 11 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun(contest, { bold: true, pt: 11 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('NĂM HỌC ' + year, { bold: true, pt: 11 }), { align: 'center', before: 0, after: 0, indentLR: 680, borderBottom: true });
 
     const rightCell =
-      wPara(wRun('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 15 }) +
-      wPara(wRun('Độc lập - Tự do - Hạnh phúc', { bold: true, pt: 12 }), { align: 'center', before: 0, after: 0, indentLR: 820, borderBottom: true });
+      wPara(wRun('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, pt: 11 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('Độc lập - Tự do - Hạnh phúc', { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 0, indentLR: 820, borderBottom: true });
 
-    parts.push(wTable([{ header: false, cells: [leftCell, rightCell] }], [4600, 5038], true));
-    parts.push(wPara(wRun('ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC', { bold: true, pt: 14 }), { align: 'center', before: 140, after: 40 }));
-    parts.push(wPara(wRun('Mã đề: ' + (exam.code || 'D1-001') + '  ·  Mức độ: ' + (exam.levelLabel || 'Dễ') + '  ·  Thời gian làm bài: ' + (exam.duration || 60) + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 90 }));
+    parts.push(wTable([{ header: false, cells: [leftCell, rightCell] }], [4700, 4938], true));
+    parts.push(wPara(wRun('ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC', { bold: true, pt: 14 }), { align: 'center', before: 130, after: 35 }));
+    parts.push(wPara(wRun('Mã đề: ' + (exam.code || 'D1-001') + '  ·  Mức độ: ' + (exam.levelLabel || 'Dễ') + '  ·  Thời gian làm bài: ' + (exam.duration || 60) + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 80 }));
 
     parts.push(wPara(
       wRun('Họ và tên thí sinh: ....................................................................... Lớp: .................\nSố báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........', { pt: 11.5 }),
-      { boxBorder: true, before: 40, after: 120, line: 300 }
+      { boxBorder: true, before: 30, after: 100, line: 290 }
     ));
 
     parts.push(wTable([
@@ -307,27 +384,60 @@
       }
     ], [700, 3900, 1700, 2238, 1100], false));
 
-    parts.push(wPara(wRun('I. GIỚI THIỆU KỊCH BẢN VÀ TÀI NGUYÊN BAN ĐẦU', { bold: true, pt: 13 }), { before: 140, after: 50, keepNext: true }));
-    parts.push(wPara(wRun(exam.story, { pt: 13 }), { align: 'both' }));
+    parts.push(wPara(wRun('I. GIỚI THIỆU KỊCH BẢN VÀ HÌNH MINH HỌA SẢN PHẨM', { bold: true, pt: 13 }), { before: 120, after: 45, keepNext: true }));
+    parts.push(wPara(wRun(exam.story, { pt: 12.5 }), { align: 'both' }));
     parts.push(wPara(wRun('Phông nền sân khấu: ', { bold: true, pt: 12.5 }) + wRun((exam.backdrops || []).map(function (b) { return b.name; }).join(', ') + '.', { pt: 12.5 }), { align: 'both' }));
     parts.push(wPara(wRun('Các nhân vật sử dụng: ', { bold: true, pt: 12.5 }) + wRun((exam.sprites || []).map(function (s) { return s.name + ' (' + (s.role || 'nhân vật') + ')'; }).join('; ') + '.', { pt: 12.5 }), { align: 'both' }));
 
-    parts.push(wPara(wRun('II. PHẦN 1 – KỊCH BẢN CƠ BẢN (BẮT BUỘC)', { bold: true, pt: 13 }), { before: 120, after: 50, keepNext: true }));
+    if (mediaEntries.length === 2) {
+      const cap1 = (ill && ill.startCaption) || 'Hình 1. Cảnh bắt đầu';
+      const cap2 = (ill && ill.endCaption) || 'Hình 2. Kết quả mong đợi';
+      parts.push(wTable([{
+        header: false,
+        cells: [
+          wPara(wInlineImageRun('rId2', 11, 'Hinh 1', 7.6, 5.7), { align: 'center', before: 20, after: 30 }) +
+          wPara(wRun(cap1, { italic: true, pt: 11 }), { align: 'center', before: 0, after: 20 }),
+          wPara(wInlineImageRun('rId3', 12, 'Hinh 2', 7.6, 5.7), { align: 'center', before: 20, after: 30 }) +
+          wPara(wRun(cap2, { italic: true, pt: 11 }), { align: 'center', before: 0, after: 20 })
+        ]
+      }], [4819, 4819], true));
+    }
+
+    parts.push(wPara(wRun('II. PHẦN 1 – KỊCH BẢN CƠ BẢN (BẮT BUỘC)', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
     (exam.part1 || []).forEach(function (req, idx) {
-      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 45 }));
+      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 40 }));
     });
 
-    parts.push(wPara(wRun('III. PHẦN 2 – MỞ RỘNG SÁNG TẠO', { bold: true, pt: 13 }), { before: 120, after: 50, keepNext: true }));
-    parts.push(wPara(wRun('Sau khi hoàn thành Phần 1, em có thể mở rộng thêm các tính năng gợi ý sau:', { italic: true, pt: 12.5 }), { before: 10, after: 40 }));
+    parts.push(wPara(wRun('III. PHẦN 2 – MỞ RỘNG SÁNG TẠO', { bold: true, pt: 13 }), { before: 110, after: 45, keepNext: true }));
+    parts.push(wPara(wRun('Sau khi hoàn thành Phần 1, em có thể mở rộng thêm các tính năng gợi ý sau:', { italic: true, pt: 12.5 }), { before: 10, after: 35 }));
     (exam.part2 || []).forEach(function (ext) {
-      parts.push(wPara(wRun('• ' + ext, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 45 }));
+      parts.push(wPara(wRun('• ' + ext, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 40 }));
     });
 
-    parts.push(wPara(wRun('IV. QUY ĐỊNH NỘP BÀI', { bold: true, pt: 13 }), { before: 120, after: 40, keepNext: true }));
-    parts.push(wPara(wRun('• Em lập trình trên Scratch 3, kiểm tra chạy thử không lỗi và lưu đúng tên tệp ' + (exam.submitFile || 'D1.sb3') + '.', { pt: 12.5 }), { indent: 260 }));
-    parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 160, after: 0 }));
+    parts.push(wPara(wRun('IV. QUY ĐỊNH NỘP BÀI', { bold: true, pt: 13 }), { before: 110, after: 35, keepNext: true }));
+    parts.push(wPara(wRun('• Em lập trình trên phần mềm Scratch 3, kiểm tra chạy thử không lỗi và lưu đúng tên tệp ' + (exam.submitFile || 'D1.sb3') + '.', { pt: 12.5 }), { indent: 260 }));
+    parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 140, after: 0 }));
 
-    return wrapDocxBytes(parts.join(''));
+    return wrapDocxBytes(parts.join(''), mediaEntries);
+  }
+
+  async function rasterizeIllustrationPair(exam) {
+    const ill = getIllustrationSvgs(exam);
+    if (!ill || !global.D1Illust || typeof global.D1Illust.svgToPngBytes !== 'function') return null;
+    try {
+      const startBytes = await global.D1Illust.svgToPngBytes(ill.startSvg, 480, 360);
+      const endBytes = await global.D1Illust.svgToPngBytes(ill.endSvg, 480, 360);
+      return { startBytes: startBytes, endBytes: endBytes };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function buildExamDocxAsync(exam) {
+    const pair = await rasterizeIllustrationPair(exam);
+    return new Blob([buildExamDocxBytes(exam, pair)], {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    });
   }
 
   function buildAnswerDocxBytes(exam) {
@@ -376,7 +486,7 @@
       parts.push(wPara(wRun('• ' + c, { pt: 12.5 }), { indent: 260, align: 'both' }));
     });
 
-    parts.push(wPara(wRun('3. GỢI Ý KỊCH BẢN SCRATCH VÀ ĐÁP ÁN MẪU (.SB3)', { bold: true, pt: 13 }), { before: 140, after: 50, keepNext: true }));
+    parts.push(wPara(wRun('3. GỢI Ý KỊCH BẢN VÀ ĐÁP ÁN MẪU (.SB3)', { bold: true, pt: 13 }), { before: 140, after: 50, keepNext: true }));
     parts.push(wPara(wRun(exam.answerGuide || '', { pt: 12.5 }), { align: 'both' }));
     parts.push(wPara(wRun('Lưu ý: Tệp đáp án mẫu ' + slugFile(exam.code) + '_dap_an.sb3 đi kèm trong bộ xuất. Thí sinh có thể lập trình theo hướng khác nhưng chạy đúng và đủ chức năng vẫn đạt điểm tối đa.', { italic: true, pt: 12 }), { align: 'both', before: 60 }));
 
@@ -471,11 +581,12 @@
     return buildPdfBlob(pageImgs);
   }
 
-  /* ===== 4. TẢI TRỌN BỘ (.ZIP) ===== */
-  function buildFullPackageZipBytes(exam, includeAnswer) {
+  /* ===== 4. TẢI TRỌN BỘ (.ZIP KÈM 2 HÌNH MINH HỌA) ===== */
+  function buildFullPackageZipBytes(exam, includeAnswer, pngPair) {
     const slug = slugFile(exam.code || 'D1');
+    const ill = getIllustrationSvgs(exam);
     const entries = [
-      { name: '01_De_thi_' + slug + '.docx', data: buildExamDocxBytes(exam) },
+      { name: '01_De_thi_' + slug + '.docx', data: buildExamDocxBytes(exam, pngPair) },
       { name: '02_Khoi_dau_' + slug + '.sb3', data: global.D1ScratchGen.buildStarterSb3Bytes(exam) }
     ];
 
@@ -489,34 +600,48 @@
       });
     });
 
+    if (ill) {
+      entries.push(
+        { name: '04_Minh_hoa/' + slug + '_hinh1_bat_dau.svg', data: ill.startSvg },
+        { name: '04_Minh_hoa/' + slug + '_hinh2_ket_qua.svg', data: ill.endSvg }
+      );
+    }
+
     if (includeAnswer) {
       entries.push(
-        { name: '04_Dap_an_Cham_diem_' + slug + '.docx', data: buildAnswerDocxBytes(exam) },
-        { name: '05_Dap_an_mau_' + slug + '.sb3', data: global.D1ScratchGen.buildAnswerSb3Bytes(exam) }
+        { name: '05_Dap_an_Cham_diem_' + slug + '.docx', data: buildAnswerDocxBytes(exam) },
+        { name: '06_Dap_an_mau_' + slug + '.sb3', data: global.D1ScratchGen.buildAnswerSb3Bytes(exam) }
       );
     }
 
     const readme = [
       'BỘ ĐỀ THI TIN HỌC TRẺ BẢNG D1 – TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ',
-      'Tác giả: Lê Bảo Tú – Giáo viên Tin học',
+      'Nội dung đề và ứng dụng: © 2026 Lê Bảo Tú, Trường Tiểu học Huỳnh Ngọc Huệ. Dùng miễn phí cho mục đích giáo dục, không thương mại.',
       '',
       'Mã đề: ' + (exam.code || 'D1-001'),
       'Tên đề: ' + (exam.title || ''),
       'Mức độ: ' + (exam.levelLabel || '') + ' | Thời gian: ' + (exam.duration || 60) + ' phút',
       '',
       'Danh sách tệp trong gói:',
-      '- 01_De_thi_' + slug + '.docx : Đề thi khổ A4 (Word)',
-      '- 02_Khoi_dau_' + slug + '.sb3 : Tệp Scratch 3 khởi đầu cho học sinh (đã đặt sẵn sân khấu & nhân vật)',
+      '- 01_De_thi_' + slug + '.docx : Đề thi khổ A4 kèm 2 hình minh họa (Word)',
+      '- 02_Khoi_dau_' + slug + '.sb3 : Tệp dự án khởi đầu cho học sinh (đã đặt sẵn sân khấu & nhân vật)',
       '- 03_Nhan_vat/*.sprite3 : Các tệp nhân vật rời để học sinh nạp thêm',
-      includeAnswer ? ('- 04_Dap_an_Cham_diem_' + slug + '.docx : Bảng chấm điểm 10 điểm và hướng dẫn chấm') : '',
-      includeAnswer ? ('- 05_Dap_an_mau_' + slug + '.sb3 : Tệp đáp án mẫu hoàn chỉnh mở bằng Scratch 3') : '',
+      '- 04_Minh_hoa/*.svg : 2 hình minh họa (Cảnh bắt đầu và Kết quả mong đợi)',
+      includeAnswer ? ('- 05_Dap_an_Cham_diem_' + slug + '.docx : Bảng chấm điểm 10 điểm và hướng dẫn chấm') : '',
+      includeAnswer ? ('- 06_Dap_an_mau_' + slug + '.sb3 : Tệp đáp án mẫu hoàn chỉnh mở bằng Scratch 3') : '',
       '',
-      'Ghi chú bản quyền tài nguyên:',
-      'Nhân vật và hình ảnh lấy từ thư viện Scratch của Scratch Foundation (giấy phép CC BY-SA 2.0).'
+      'Giấy phép và ghi công:',
+      '- Scratch là dự án của Scratch Foundation (scratch.mit.edu). Ứng dụng này không liên kết và không được Scratch Foundation bảo trợ.',
+      '- Nhân vật, phông nền và âm thanh lấy từ thư viện Scratch theo giấy phép CC BY-SA 2.0.'
     ].filter(Boolean).join('\n');
 
     entries.push({ name: 'HUONG_DAN.txt', data: readme });
     return global.D1Zip.buildZipBytes(entries);
+  }
+
+  async function buildFullPackageZipAsync(exam, includeAnswer) {
+    const pair = await rasterizeIllustrationPair(exam);
+    return new Blob([buildFullPackageZipBytes(exam, includeAnswer, pair)], { type: 'application/zip' });
   }
 
   function buildSpritesZipBytes(exam) {
@@ -538,6 +663,7 @@
     renderExamPaperHtml: renderExamPaperHtml,
     renderAnswerPaperHtml: renderAnswerPaperHtml,
     buildExamDocxBytes: buildExamDocxBytes,
+    buildExamDocxAsync: buildExamDocxAsync,
     buildAnswerDocxBytes: buildAnswerDocxBytes,
     buildExamDocx: function (exam) {
       return new Blob([buildExamDocxBytes(exam)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
@@ -547,6 +673,7 @@
     },
     renderElementToPdfBlob: renderElementToPdfBlob,
     buildFullPackageZipBytes: buildFullPackageZipBytes,
+    buildFullPackageZipAsync: buildFullPackageZipAsync,
     buildFullPackageZip: function (exam, includeAnswer) {
       return new Blob([buildFullPackageZipBytes(exam, includeAnswer)], { type: 'application/zip' });
     },

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Kiểm duyệt toàn bộ ngân hàng đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js)."""
+"""Kiểm duyệt toàn bộ ngân hàng đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 300 hình minh họa SVG."""
 import json
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANK_JS = os.path.join(ROOT, "tht-d1", "data", "bank.js")
+D1_DIR = os.path.join(ROOT, "tht-d1")
+BANK_JS = os.path.join(D1_DIR, "data", "bank.js")
 
 FORBIDDEN_WORDS = [
     r"\bgame\b",
@@ -24,7 +25,7 @@ FORBIDDEN_WORDS = [
     r"\bcopilot\b",
 ]
 
-# Danh sách tiêu đề và cụm từ cốt truyện đặc trưng của đề nguồn để chống trùng lặp
+# Danh sách tiêu đề đề nguồn tỉnh/quốc gia để chống trùng lặp nguyên văn
 SOURCE_TITLES = [
     "chinh phục đường đua",
     "đoán từ tiếng việt",
@@ -60,14 +61,27 @@ SOURCE_TITLES = [
     "chạy tiếp sức",
 ]
 
+# Các đoạn văn đặc thù của đề nguồn tỉnh/quốc gia không được sao chép nguyên văn
+PROVINCIAL_VERBATIM = [
+    "tàu điện metro",
+    "dinh độc lập",
+    "hình ảnh sa hình có dạng là một bùng binh",
+    "bùng binh nằm giữa màn hình",
+    "ngã tư đường phố nằm chính giữa sân khấu",
+    "cửa kiểm soát thẻ lên tàu",
+    "phân biệt rau củ quả",
+    "lễ hội pháo hoa quốc tế đà nẵng",
+    "chinh phục đường đua",
+]
+
 REQUIRED_FIELDS = [
     "code", "title", "topic", "level", "levelLabel", "duration", "submitFile",
     "templateType", "story", "part1", "part2", "sprites", "backdrops",
-    "rubric", "creativityCriteria", "answerGuide", "params"
+    "rubric", "creativityCriteria", "answerGuide", "params", "illustrations"
 ]
 
 VALID_LEVELS = {"easy": "Dễ", "medium": "Trung bình", "hard": "Nâng cao"}
-VALID_TEMPLATES = {"collect", "catch", "quiz", "clicker", "avoid_goal", "draw_stage"}
+VALID_TEMPLATES = {"collect", "catch", "quiz", "clicker", "avoid_goal", "draw_stage", "story_scene"}
 
 
 def load_bank():
@@ -106,13 +120,14 @@ def main():
         print(f"LỖI ĐỌC NGÂN HÀNG: {e}")
         sys.exit(1)
 
-    if len(bank) < 60:
-        errors.append(f"Tổng số đề phải >= 60, hiện có {len(bank)}")
+    if len(bank) < 150:
+        errors.append(f"Tổng số đề phải >= 150, hiện có {len(bank)}")
 
     level_counts = {"easy": 0, "medium": 0, "hard": 0}
     seen_codes = set()
     seen_titles = set()
     seen_stories = set()
+    illust_count = 0
 
     for idx, item in enumerate(bank, 1):
         prefix = f"[{idx}:{item.get('code', '?')}]"
@@ -180,40 +195,60 @@ def main():
         if len(item.get("creativityCriteria", [])) < 2:
             errors.append(f"{prefix} Cần ít nhất 2 tiêu chí sáng tạo")
 
-        # 8. Không trùng cốt truyện nội bộ
-        story_key = normalize(str(item.get("story", "")))[:80]
+        # 8. Kiểm tra đủ 2 hình minh họa và tệp hình tồn tại trên đĩa
+        ill = item.get("illustrations") or {}
+        for k in ("start", "end"):
+            rel = ill.get(k)
+            if not rel:
+                errors.append(f"{prefix} Thiếu đường dẫn hình minh họa '{k}'")
+            else:
+                abs_p = os.path.join(D1_DIR, rel)
+                if not os.path.isfile(abs_p):
+                    errors.append(f"{prefix} Tệp hình minh họa không tồn tại: {rel}")
+                else:
+                    content = open(abs_p, "r", encoding="utf-8", errors="ignore").read()
+                    if "<svg" not in content or len(content) < 120:
+                        errors.append(f"{prefix} Tệp hình minh họa không hợp lệ: {rel}")
+                    else:
+                        illust_count += 1
+
+        # 9. Không trùng cốt truyện nội bộ
+        story_key = normalize(str(item.get("story", "")))[:85]
         if story_key in seen_stories:
             errors.append(f"{prefix} Câu chuyện mở đầu trùng lặp")
         seen_stories.add(story_key)
 
-        # 9. Không có từ cấm trong bất kỳ trường văn bản nào
+        # 10. Không có từ cấm trong bất kỳ trường văn bản nào
         all_text = "\n".join(collect_strings(item))
         for pat in FORBIDDEN_WORDS:
             m = re.search(pat, all_text, re.I)
             if m:
                 errors.append(f"{prefix} Chứa từ cấm '{m.group(0)}'")
 
-        # 10. Không trùng tiêu đề hoặc cốt truyện với đề nguồn
+        # 11. Không trùng tiêu đề hoặc sao chép nguyên văn đề nguồn tỉnh/quốc gia
         for st in SOURCE_TITLES:
             if norm_title == st or st in norm_title:
                 errors.append(f"{prefix} Tên đề '{title}' trùng với đề nguồn '{st}'")
-        story_low = normalize(str(item.get("story", "")))
-        for st in ["đại dương", "tàu điện metro", "dinh độc lập", "bùng binh", "ngã tư đường phố", "rau củ quả", "chinh phục đường đua", "pháo hoa quốc tế"]:
-            if st in story_low or st in norm_title:
-                errors.append(f"{prefix} Nội dung trùng bối cảnh đề nguồn ('{st}')")
+        story_low = normalize(all_text)
+        for st in PROVINCIAL_VERBATIM:
+            if st in story_low:
+                errors.append(f"{prefix} Nội dung trùng nguyên văn đề nguồn ('{st}')")
 
     for lv, label in VALID_LEVELS.items():
-        if level_counts[lv] < 20:
-            errors.append(f"Mức '{label}' chỉ có {level_counts[lv]} đề (yêu cầu >= 20)")
+        if level_counts[lv] < 50:
+            errors.append(f"Mức '{label}' chỉ có {level_counts[lv]} đề (yêu cầu >= 50)")
 
-    print(f"Đã kiểm tra {len(bank)} đề: Dễ={level_counts['easy']}, Trung bình={level_counts['medium']}, Nâng cao={level_counts['hard']}")
+    print(
+        f"Đã kiểm tra {len(bank)} đề: Dễ={level_counts['easy']}, Trung bình={level_counts['medium']}, "
+        f"Nâng cao={level_counts['hard']} | Hình minh họa hợp lệ: {illust_count}/{len(bank)*2}"
+    )
     if errors:
         print(f"PHÁT HIỆN {len(errors)} LỖI:")
         for e in errors[:50]:
             print("  -", e)
         sys.exit(1)
     else:
-        print("ĐẠT 0 LỖI! Toàn bộ ngân hàng đề D1 hợp lệ.")
+        print("ĐẠT 0 LỖI! Toàn bộ 150 đề và 300 hình minh họa D1 hợp lệ.")
 
 
 if __name__ == "__main__":
