@@ -1,1 +1,555 @@
-/* Placeholder for js/export.js */
+/* ===== Xuất đề thi & đáp án Bảng D1: HTML A4, Word (.docx), PDF (.pdf), và gói trọn bộ (.zip) =====
+ * Tiêu chuẩn bản in: khổ A4, không chữ gradient, không độ trong suốt, không bóng mờ.
+ */
+(function (global) {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function xmlEsc(s) {
+    return esc(s).replace(/'/g, '&apos;');
+  }
+
+  function fmtPt(n) {
+    const v = Math.round(Number(n || 0) * 100) / 100;
+    return v.toFixed(v % 1 === 0 ? 1 : (Math.round(v * 10) === v * 10 ? 1 : 2)).replace('.', ',');
+  }
+
+  function slugFile(s) {
+    return String(s || 'D1')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'D')
+      .replace(/[^a-zA-Z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 48) || 'D1';
+  }
+
+  function sumRubric(exam) {
+    return (exam.rubric || []).reduce(function (acc, r) { return acc + Number(r.maxPoints || 0); }, 0);
+  }
+
+  /* ===== 1. DÀN TRANG XEM TRƯỚC & IN A4 (HTML) ===== */
+  function renderExamPaperHtml(exam) {
+    const year = exam.year || '2026-2027';
+    const contest = exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
+    const totalPts = fmtPt(sumRubric(exam));
+    const sprite3List = (exam.sprites || []).filter(function (s) { return s.needSprite3; });
+    const spritesLine = (exam.sprites || []).map(function (s) {
+      return '<b>' + esc(s.name) + '</b> (' + esc(s.role || 'nhân vật') + ')';
+    }).join('; ');
+    const backdropsLine = (exam.backdrops || []).map(function (b) { return esc(b.name); }).join(', ');
+
+    return '' +
+      '<div class="ep-top">' +
+        '<div class="ep-top-left">' +
+          '<b>TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ</b>' +
+          '<b>' + esc(contest.toUpperCase()) + '</b>' +
+          '<b>NĂM HỌC ' + esc(year) + '</b>' +
+          '<div class="ep-top-line"></div>' +
+        '</div>' +
+        '<div class="ep-top-right">' +
+          '<b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b>' +
+          '<b>Độc lập - Tự do - Hạnh phúc</b>' +
+          '<div class="ep-top-line"></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ep-exam-title">ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC</div>' +
+      '<div class="ep-exam-sub">Mã đề: <b>' + esc(exam.code || 'D1-001') + '</b> · Mức độ: <b>' + esc(exam.levelLabel || 'Dễ') + '</b> · Thời gian làm bài: <b>' + esc(exam.duration || 60) + ' phút</b> (không kể thời gian phát đề và sao chép tài nguyên)</div>' +
+
+      '<div class="ep-student-box">' +
+        'Họ và tên thí sinh: ....................................................................... Lớp: ................<br>' +
+        'Số báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........' +
+      '</div>' +
+
+      '<table class="ep-table">' +
+        '<thead><tr><th style="width:9%">TT</th><th style="width:45%">Tên sản phẩm</th><th style="width:20%">Tệp kết quả</th><th style="width:14%">Chủ đề</th><th style="width:12%">Điểm</th></tr></thead>' +
+        '<tbody><tr>' +
+          '<td class="ep-center">1</td>' +
+          '<td><b>' + esc(exam.title) + '</b></td>' +
+          '<td class="ep-center"><code>' + esc(exam.submitFile || 'D1.sb3') + '</code></td>' +
+          '<td class="ep-center">' + esc(exam.topic || '') + '</td>' +
+          '<td class="ep-center"><b>' + totalPts + '</b></td>' +
+        '</tr></tbody>' +
+      '</table>' +
+
+      '<div class="ep-sec-title">I. Giới thiệu kịch bản và tài nguyên ban đầu</div>' +
+      '<p class="ep-p">' + esc(exam.story) + '</p>' +
+      '<p class="ep-p"><b>Phông nền sân khấu:</b> ' + backdropsLine + '.</p>' +
+      '<p class="ep-p"><b>Các nhân vật sử dụng:</b> ' + spritesLine + '.</p>' +
+      '<p class="ep-p"><b>Tài nguyên cấp kèm:</b> Tệp dự án khởi đầu <code>' + esc(slugFile(exam.code) + '_khoi_dau.sb3') + '</code> đã bố trí sẵn sân khấu và nhân vật' +
+        (sprite3List.length ? ' cùng các tệp nhân vật rời <code>.sprite3</code> (' + sprite3List.map(function (s) { return esc(s.name); }).join(', ') + ') để em chủ động nạp vào dự án.' : '.') +
+      '</p>' +
+
+      '<div class="ep-sec-title">II. Phần 1 – Kịch bản cơ bản (Bắt buộc)</div>' +
+      '<ol class="ep-list">' +
+        (exam.part1 || []).map(function (req) { return '<li>' + esc(req) + '</li>'; }).join('') +
+      '</ol>' +
+
+      '<div class="ep-sec-title">III. Phần 2 – Mở rộng sáng tạo</div>' +
+      '<p class="ep-p">Sau khi hoàn thành tốt Phần 1, em có thể sáng tạo thêm các tính năng sau (hoặc ý tưởng giáo dục phù hợp của riêng em):</p>' +
+      '<ul class="ep-list">' +
+        (exam.part2 || []).map(function (ext) { return '<li>' + esc(ext) + '</li>'; }).join('') +
+      '</ul>' +
+
+      '<div class="ep-sec-title">IV. Quy định nộp bài</div>' +
+      '<p class="ep-p">- Em lập trình bằng phần mềm Scratch 3, chạy thử kỹ để chương trình hoạt động ổn định, không lỗi khối lệnh.</p>' +
+      '<p class="ep-p">- Lưu bài thi với đúng tên tệp <b>' + esc(exam.submitFile || 'D1.sb3') + '</b> vào thư mục theo hướng dẫn của giám thị.</p>' +
+
+      '<div class="ep-end">----- HẾT -----</div>' +
+      '<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Đề thi Bảng D1</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+  }
+
+  function renderAnswerPaperHtml(exam) {
+    const year = exam.year || '2026-2027';
+    const totalPts = fmtPt(sumRubric(exam));
+    const rows = (exam.rubric || []).map(function (r, idx) {
+      return '<tr><td class="ep-center">' + (idx + 1) + '</td><td>' + esc(r.criteria) + '</td><td class="ep-center"><b>' + fmtPt(r.maxPoints) + '</b></td><td class="ep-center"></td></tr>';
+    }).join('');
+
+    return '' +
+      '<div class="ep-top">' +
+        '<div class="ep-top-left">' +
+          '<b>TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ</b>' +
+          '<b>HỘI THI TIN HỌC TRẺ BẢNG D1</b>' +
+          '<b>NĂM HỌC ' + esc(year) + '</b>' +
+          '<div class="ep-top-line"></div>' +
+        '</div>' +
+        '<div class="ep-top-right">' +
+          '<b>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</b>' +
+          '<b>(Tài liệu dành cho giám khảo)</b>' +
+          '<div class="ep-top-line"></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="ep-exam-title">' + esc(exam.title) + '</div>' +
+      '<div class="ep-exam-sub">Mã đề: <b>' + esc(exam.code || 'D1-001') + '</b> · Mức độ: <b>' + esc(exam.levelLabel || 'Dễ') + '</b> · Thời gian: <b>' + esc(exam.duration || 60) + ' phút</b> · Tổng điểm: <b>' + totalPts + ' điểm</b></div>' +
+
+      '<div class="ep-sec-title">1. Bảng tiêu chí chấm điểm (Thang 10,0 điểm)</div>' +
+      '<table class="ep-table">' +
+        '<thead><tr><th style="width:9%">TT</th><th style="width:63%">Nội dung yêu cầu đánh giá</th><th style="width:14%">Điểm tối đa</th><th style="width:14%">Điểm đạt</th></tr></thead>' +
+        '<tbody>' + rows +
+          '<tr><td colspan="2" class="ep-center"><b>TỔNG CỘNG</b></td><td class="ep-center"><b>' + totalPts + '</b></td><td></td></tr>' +
+        '</tbody>' +
+      '</table>' +
+
+      '<div class="ep-sec-title">2. Tiêu chí chấm điểm sáng tạo</div>' +
+      '<ul class="ep-list">' +
+        (exam.creativityCriteria || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') +
+      '</ul>' +
+
+      '<div class="ep-sec-title">3. Gợi ý khối lệnh Scratch &amp; Đáp án mẫu (.sb3)</div>' +
+      '<p class="ep-p">' + esc(exam.answerGuide || '') + '</p>' +
+      '<p class="ep-p"><b>Tệp đáp án mẫu đính kèm:</b> <code>' + esc(slugFile(exam.code) + '_dap_an.sb3') + '</code> (giáo viên có thể mở trực tiếp trên Scratch 3 để đối chiếu cách vận hành).</p>' +
+      '<p class="ep-p"><b>Lưu ý khi chấm bài:</b> Học sinh có thể dùng cách lập trình khác đáp án mẫu (như đổi tên biến, tự thiết kế thêm trang phục hoặc âm thanh) nhưng vẫn đảm bảo đủ chức năng, chạy ổn định không lỗi thì cho điểm tối đa tương ứng.</p>' +
+
+      '<div class="ep-foot-note"><span>Hướng dẫn chấm Bảng D1 · Tác giả: Lê Bảo Tú</span><span>Mã đề: ' + esc(exam.code || 'D1-001') + '</span></div>';
+  }
+
+  /* ===== 2. XUẤT WORD (.DOCX OOXML THẬT – TIMES NEW ROMAN, A4, KHÔNG GRADIENT/BÓNG MỜ) ===== */
+  function wRun(text, opts) {
+    opts = opts || {};
+    const font = opts.mono ? 'Consolas' : 'Times New Roman';
+    const sz = (opts.pt || 13) * 2;
+    let rPr = '<w:rPr><w:rFonts w:ascii="' + font + '" w:hAnsi="' + font + '" w:cs="' + font + '"/>';
+    if (opts.bold) rPr += '<w:b/>';
+    if (opts.italic) rPr += '<w:i/>';
+    if (opts.underline) rPr += '<w:u w:val="single"/>';
+    rPr += '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>';
+    return String(text == null ? '' : text).split('\n').map(function (ln, idx) {
+      return '<w:r>' + rPr + (idx > 0 ? '<w:br/>' : '') + '<w:t xml:space="preserve">' + xmlEsc(ln) + '</w:t></w:r>';
+    }).join('');
+  }
+
+  function wPara(runsXml, opts) {
+    opts = opts || {};
+    let pPr = '<w:pPr>';
+    if (opts.keepNext) pPr += '<w:keepNext/>';
+    if (opts.borderBottom) pPr += '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="111111"/></w:pBdr>';
+    if (opts.boxBorder) {
+      pPr += '<w:pBdr>' +
+        '<w:top w:val="single" w:sz="6" w:space="4" w:color="111111"/>' +
+        '<w:bottom w:val="single" w:sz="6" w:space="4" w:color="111111"/>' +
+        '<w:left w:val="single" w:sz="6" w:space="8" w:color="111111"/>' +
+        '<w:right w:val="single" w:sz="6" w:space="8" w:color="111111"/>' +
+      '</w:pBdr>';
+    }
+    const sb = opts.before != null ? opts.before : 35;
+    const sa = opts.after != null ? opts.after : 70;
+    const line = opts.line != null ? opts.line : 270;
+    pPr += '<w:spacing w:before="' + sb + '" w:after="' + sa + '" w:line="' + line + '" w:lineRule="auto"/>';
+    if (opts.indentLR != null) pPr += '<w:ind w:left="' + opts.indentLR + '" w:right="' + opts.indentLR + '"/>';
+    else if (opts.indent) pPr += '<w:ind w:left="' + opts.indent + '"/>';
+    if (opts.align) pPr += '<w:jc w:val="' + opts.align + '"/>';
+    pPr += '</w:pPr>';
+    return '<w:p>' + pPr + runsXml + '</w:p>';
+  }
+
+  function wTable(rows, colWidths, borderless) {
+    const bVal = borderless ? 'none' : 'single';
+    const bSz = borderless ? '0' : '6';
+    const borders = '<w:tblBorders>' +
+      '<w:top w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="222222"/>' +
+      '<w:left w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="222222"/>' +
+      '<w:bottom w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="222222"/>' +
+      '<w:right w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="222222"/>' +
+      '<w:insideH w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="222222"/>' +
+      '<w:insideV w:val="' + bVal + '" w:sz="' + bSz + '" w:space="0" w:color="222222"/>' +
+      '</w:tblBorders>';
+    const grid = '<w:tblGrid>' + colWidths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>';
+    const trXml = rows.map(function (row) {
+      const cells = row.cells.map(function (cell, ci) {
+        const w = colWidths[ci] || 2000;
+        const shd = row.header ? '<w:shd w:val="clear" w:color="auto" w:fill="EDF2F7"/>' : '';
+        return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + shd +
+          '<w:tcMar><w:top w:w="65" w:type="dxa"/><w:bottom w:w="65" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tcMar>' +
+          '</w:tcPr>' + cell + '</w:tc>';
+      }).join('');
+      return '<w:tr>' + (row.header ? '<w:trPr><w:tblHeader/></w:trPr>' : '') + cells + '</w:tr>';
+    }).join('');
+    return '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>' + borders + '</w:tblPr>' + grid + trXml + '</w:tbl>';
+  }
+
+  function wrapDocxBytes(bodyXml) {
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
+      '</Types>';
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>';
+    const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' +
+      '</Relationships>';
+    const fld = function (instr) {
+      const rp = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/></w:rPr>';
+      return '<w:r>' + rp + '<w:fldChar w:fldCharType="begin"/></w:r>' +
+        '<w:r>' + rp + '<w:instrText xml:space="preserve"> ' + instr + ' </w:instrText></w:r>' +
+        '<w:r>' + rp + '<w:fldChar w:fldCharType="separate"/></w:r>' +
+        '<w:r>' + rp + '<w:t>1</w:t></w:r>' +
+        '<w:r>' + rp + '<w:fldChar w:fldCharType="end"/></w:r>';
+    };
+    const footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
+      wRun('Trang ', { pt: 11 }) + fld('PAGE') + wRun('/', { pt: 11 }) + fld('NUMPAGES') + '</w:p></w:ftr>';
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<w:body>' + bodyXml +
+      '<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1248" w:header="567" w:footer="450" w:gutter="0"/>' +
+      '</w:sectPr></w:body></w:document>';
+
+    return global.D1Zip.buildZipBytes([
+      { name: '[Content_Types].xml', data: contentTypes },
+      { name: '_rels/.rels', data: rels },
+      { name: 'word/document.xml', data: docXml },
+      { name: 'word/_rels/document.xml.rels', data: docRels },
+      { name: 'word/footer1.xml', data: footerXml }
+    ]);
+  }
+
+  function buildExamDocxBytes(exam) {
+    const parts = [];
+    const year = exam.year || '2026-2027';
+    const contest = (exam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG').toUpperCase();
+    const totalPts = fmtPt(sumRubric(exam));
+
+    const leftCell =
+      wPara(wRun('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ', { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun(contest, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('NĂM HỌC ' + year, { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 0, indentLR: 680, borderBottom: true });
+
+    const rightCell =
+      wPara(wRun('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { bold: true, pt: 11.5 }), { align: 'center', before: 0, after: 15 }) +
+      wPara(wRun('Độc lập - Tự do - Hạnh phúc', { bold: true, pt: 12 }), { align: 'center', before: 0, after: 0, indentLR: 820, borderBottom: true });
+
+    parts.push(wTable([{ header: false, cells: [leftCell, rightCell] }], [4600, 5038], true));
+    parts.push(wPara(wRun('ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC', { bold: true, pt: 14 }), { align: 'center', before: 140, after: 40 }));
+    parts.push(wPara(wRun('Mã đề: ' + (exam.code || 'D1-001') + '  ·  Mức độ: ' + (exam.levelLabel || 'Dễ') + '  ·  Thời gian làm bài: ' + (exam.duration || 60) + ' phút (không kể thời gian giao đề)', { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 90 }));
+
+    parts.push(wPara(
+      wRun('Họ và tên thí sinh: ....................................................................... Lớp: .................\nSố báo danh: ............................... Phòng thi: .................... Ngày thi: ....../....../...........', { pt: 11.5 }),
+      { boxBorder: true, before: 40, after: 120, line: 300 }
+    ));
+
+    parts.push(wTable([
+      {
+        header: true,
+        cells: [
+          wPara(wRun('TT', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('Tên sản phẩm', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('Tệp kết quả', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('Chủ đề', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('Điểm', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 })
+        ]
+      },
+      {
+        header: false,
+        cells: [
+          wPara(wRun('1', { pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(exam.title, { bold: true, pt: 11.5 }), { before: 20, after: 20 }),
+          wPara(wRun(exam.submitFile || 'D1.sb3', { mono: true, pt: 11 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(exam.topic || '', { pt: 11 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(totalPts, { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 })
+        ]
+      }
+    ], [700, 3900, 1700, 2238, 1100], false));
+
+    parts.push(wPara(wRun('I. GIỚI THIỆU KỊCH BẢN VÀ TÀI NGUYÊN BAN ĐẦU', { bold: true, pt: 13 }), { before: 140, after: 50, keepNext: true }));
+    parts.push(wPara(wRun(exam.story, { pt: 13 }), { align: 'both' }));
+    parts.push(wPara(wRun('Phông nền sân khấu: ', { bold: true, pt: 12.5 }) + wRun((exam.backdrops || []).map(function (b) { return b.name; }).join(', ') + '.', { pt: 12.5 }), { align: 'both' }));
+    parts.push(wPara(wRun('Các nhân vật sử dụng: ', { bold: true, pt: 12.5 }) + wRun((exam.sprites || []).map(function (s) { return s.name + ' (' + (s.role || 'nhân vật') + ')'; }).join('; ') + '.', { pt: 12.5 }), { align: 'both' }));
+
+    parts.push(wPara(wRun('II. PHẦN 1 – KỊCH BẢN CƠ BẢN (BẮT BUỘC)', { bold: true, pt: 13 }), { before: 120, after: 50, keepNext: true }));
+    (exam.part1 || []).forEach(function (req, idx) {
+      parts.push(wPara(wRun((idx + 1) + '. ' + req, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 45 }));
+    });
+
+    parts.push(wPara(wRun('III. PHẦN 2 – MỞ RỘNG SÁNG TẠO', { bold: true, pt: 13 }), { before: 120, after: 50, keepNext: true }));
+    parts.push(wPara(wRun('Sau khi hoàn thành Phần 1, em có thể mở rộng thêm các tính năng gợi ý sau:', { italic: true, pt: 12.5 }), { before: 10, after: 40 }));
+    (exam.part2 || []).forEach(function (ext) {
+      parts.push(wPara(wRun('• ' + ext, { pt: 12.5 }), { indent: 260, align: 'both', before: 20, after: 45 }));
+    });
+
+    parts.push(wPara(wRun('IV. QUY ĐỊNH NỘP BÀI', { bold: true, pt: 13 }), { before: 120, after: 40, keepNext: true }));
+    parts.push(wPara(wRun('• Em lập trình trên Scratch 3, kiểm tra chạy thử không lỗi và lưu đúng tên tệp ' + (exam.submitFile || 'D1.sb3') + '.', { pt: 12.5 }), { indent: 260 }));
+    parts.push(wPara(wRun('----- HẾT -----', { bold: true, pt: 13 }), { align: 'center', before: 160, after: 0 }));
+
+    return wrapDocxBytes(parts.join(''));
+  }
+
+  function buildAnswerDocxBytes(exam) {
+    const parts = [];
+    const year = exam.year || '2026-2027';
+    const totalPts = fmtPt(sumRubric(exam));
+
+    parts.push(wPara(wRun('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ', { bold: true, pt: 12.5 }), { align: 'center', before: 0, after: 20 }));
+    parts.push(wPara(wRun('ĐÁP ÁN MẪU VÀ HƯỚNG DẪN CHẤM – TIN HỌC TRẺ BẢNG D1', { bold: true, pt: 13.5 }), { align: 'center', before: 20, after: 40 }));
+    parts.push(wPara(wRun(exam.title + ' · Mã đề: ' + (exam.code || 'D1-001') + ' · Mức độ: ' + (exam.levelLabel || 'Dễ') + ' · Năm học: ' + year, { italic: true, pt: 11.5 }), { align: 'center', before: 0, after: 100 }));
+
+    parts.push(wPara(wRun('1. BẢNG TIÊU CHÍ CHẤM ĐIỂM (THANG 10,0 ĐIỂM)', { bold: true, pt: 13 }), { before: 80, after: 60, keepNext: true }));
+    const rows = [{
+      header: true,
+      cells: [
+        wPara(wRun('TT', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Nội dung tiêu chí đánh giá', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Điểm tối đa', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+        wPara(wRun('Điểm đạt', { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 })
+      ]
+    }];
+    (exam.rubric || []).forEach(function (r, idx) {
+      rows.push({
+        header: false,
+        cells: [
+          wPara(wRun(String(idx + 1), { pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun(r.criteria, { pt: 11.5 }), { before: 20, after: 20 }),
+          wPara(wRun(fmtPt(r.maxPoints), { bold: true, pt: 11.5 }), { align: 'center', before: 20, after: 20 }),
+          wPara(wRun('', { pt: 11.5 }), { align: 'center', before: 20, after: 20 })
+        ]
+      });
+    });
+    rows.push({
+      header: false,
+      cells: [
+        wPara(wRun('', { pt: 11.5 }), { align: 'center' }),
+        wPara(wRun('TỔNG CỘNG', { bold: true, pt: 12 }), { align: 'center', before: 25, after: 25 }),
+        wPara(wRun(totalPts, { bold: true, pt: 12 }), { align: 'center', before: 25, after: 25 }),
+        wPara(wRun('', { pt: 11.5 }), { align: 'center' })
+      ]
+    });
+    parts.push(wTable(rows, [750, 6288, 1300, 1300], false));
+
+    parts.push(wPara(wRun('2. TIÊU CHÍ CHẤM ĐIỂM SÁNG TẠO', { bold: true, pt: 13 }), { before: 140, after: 50, keepNext: true }));
+    (exam.creativityCriteria || []).forEach(function (c) {
+      parts.push(wPara(wRun('• ' + c, { pt: 12.5 }), { indent: 260, align: 'both' }));
+    });
+
+    parts.push(wPara(wRun('3. GỢI Ý KỊCH BẢN SCRATCH VÀ ĐÁP ÁN MẪU (.SB3)', { bold: true, pt: 13 }), { before: 140, after: 50, keepNext: true }));
+    parts.push(wPara(wRun(exam.answerGuide || '', { pt: 12.5 }), { align: 'both' }));
+    parts.push(wPara(wRun('Lưu ý: Tệp đáp án mẫu ' + slugFile(exam.code) + '_dap_an.sb3 đi kèm trong bộ xuất. Thí sinh có thể lập trình theo hướng khác nhưng chạy đúng và đủ chức năng vẫn đạt điểm tối đa.', { italic: true, pt: 12 }), { align: 'both', before: 60 }));
+
+    return wrapDocxBytes(parts.join(''));
+  }
+
+  /* ===== 3. XUẤT PDF A4 TRỰC TIẾP TRONG TRÌNH DUYỆT (HTML2CANVAS + PDF-1.4 TỐI GIẢN) ===== */
+  function dataUrlBytes(url) {
+    const b64 = String(url || '').split(',')[1] || '';
+    return global.D1Zip.base64ToBytes(b64);
+  }
+
+  function buildPdfBlob(pageImgs) {
+    const enc = new TextEncoder();
+    const chunks = [];
+    let len = 0;
+    const offs = [];
+    function push(x) { const b = typeof x === 'string' ? enc.encode(x) : x; chunks.push(b); len += b.length; }
+    function obj(n, body, stream) {
+      offs[n] = len;
+      push(n + ' 0 obj\n' + body);
+      if (stream) { push('\nstream\n'); push(stream); push('\nendstream'); }
+      push('\nendobj\n');
+    }
+    const W = 595.28, H = 841.89;
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    let n = 3;
+    const kids = [];
+    const pageObjs = [];
+    pageImgs.forEach(function (pg) {
+      const ids = { page: n++, content: n++, img: n++ };
+      kids.push(ids.page + ' 0 R');
+      pageObjs.push({ pg: pg, ids: ids });
+    });
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>');
+    pageObjs.forEach(function (o) {
+      const pg = o.pg, ids = o.ids;
+      const ih = H * pg.hFrac;
+      const cs = 'q ' + W.toFixed(2) + ' 0 0 ' + ih.toFixed(2) + ' 0 ' + (H - ih).toFixed(2) + ' cm /Im0 Do Q\n';
+      obj(ids.page, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 ' + ids.img + ' 0 R >> >> /Contents ' + ids.content + ' 0 R >>');
+      obj(ids.content, '<< /Length ' + enc.encode(cs).length + ' >>', enc.encode(cs));
+      obj(ids.img, '<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.bytes.length + ' >>', pg.bytes);
+    });
+    const xref = len;
+    let x = 'xref\n0 ' + n + '\n0000000000 65535 f \n';
+    for (let i = 1; i < n; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    push(x + 'trailer\n<< /Size ' + n + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  async function renderElementToPdfBlob(el) {
+    if (typeof global.html2canvas !== 'function') {
+      throw new Error('Không tìm thấy thư viện html2canvas.');
+    }
+    const canvas = await global.html2canvas(el, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      logging: false,
+      windowWidth: 960
+    });
+    const pageW = canvas.width;
+    const pageH = Math.round(pageW * 297 / 210);
+    const totalH = canvas.height;
+    const pageImgs = [];
+
+    if (totalH <= pageH * 1.04) {
+      const bytes = dataUrlBytes(canvas.toDataURL('image/jpeg', 0.94));
+      pageImgs.push({ w: canvas.width, h: canvas.height, hFrac: Math.min(1, totalH / pageH), bytes: bytes });
+    } else {
+      let y = 0;
+      while (y < totalH) {
+        const sliceH = Math.min(pageH, totalH - y);
+        const sub = document.createElement('canvas');
+        sub.width = pageW;
+        sub.height = sliceH;
+        const ctx = sub.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, pageW, sliceH);
+        ctx.drawImage(canvas, 0, y, pageW, sliceH, 0, 0, pageW, sliceH);
+        pageImgs.push({
+          w: pageW,
+          h: sliceH,
+          hFrac: sliceH / pageH,
+          bytes: dataUrlBytes(sub.toDataURL('image/jpeg', 0.94))
+        });
+        sub.width = sub.height = 0;
+        y += sliceH;
+      }
+    }
+    canvas.width = canvas.height = 0;
+    return buildPdfBlob(pageImgs);
+  }
+
+  /* ===== 4. TẢI TRỌN BỘ (.ZIP) ===== */
+  function buildFullPackageZipBytes(exam, includeAnswer) {
+    const slug = slugFile(exam.code || 'D1');
+    const entries = [
+      { name: '01_De_thi_' + slug + '.docx', data: buildExamDocxBytes(exam) },
+      { name: '02_Khoi_dau_' + slug + '.sb3', data: global.D1ScratchGen.buildStarterSb3Bytes(exam) }
+    ];
+
+    const sp3List = (exam.sprites || []).filter(function (s) { return s.needSprite3; });
+    const exportSprites = sp3List.length ? sp3List : (exam.sprites || []).slice(0, 2);
+    exportSprites.forEach(function (sp, idx) {
+      const spSlug = slugFile(sp.name || ('nhanvat_' + (idx + 1)));
+      entries.push({
+        name: '03_Nhan_vat/' + spSlug + '.sprite3',
+        data: global.D1ScratchGen.buildSprite3Bytes(sp)
+      });
+    });
+
+    if (includeAnswer) {
+      entries.push(
+        { name: '04_Dap_an_Cham_diem_' + slug + '.docx', data: buildAnswerDocxBytes(exam) },
+        { name: '05_Dap_an_mau_' + slug + '.sb3', data: global.D1ScratchGen.buildAnswerSb3Bytes(exam) }
+      );
+    }
+
+    const readme = [
+      'BỘ ĐỀ THI TIN HỌC TRẺ BẢNG D1 – TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ',
+      'Tác giả: Lê Bảo Tú – Giáo viên Tin học',
+      '',
+      'Mã đề: ' + (exam.code || 'D1-001'),
+      'Tên đề: ' + (exam.title || ''),
+      'Mức độ: ' + (exam.levelLabel || '') + ' | Thời gian: ' + (exam.duration || 60) + ' phút',
+      '',
+      'Danh sách tệp trong gói:',
+      '- 01_De_thi_' + slug + '.docx : Đề thi khổ A4 (Word)',
+      '- 02_Khoi_dau_' + slug + '.sb3 : Tệp Scratch 3 khởi đầu cho học sinh (đã đặt sẵn sân khấu & nhân vật)',
+      '- 03_Nhan_vat/*.sprite3 : Các tệp nhân vật rời để học sinh nạp thêm',
+      includeAnswer ? ('- 04_Dap_an_Cham_diem_' + slug + '.docx : Bảng chấm điểm 10 điểm và hướng dẫn chấm') : '',
+      includeAnswer ? ('- 05_Dap_an_mau_' + slug + '.sb3 : Tệp đáp án mẫu hoàn chỉnh mở bằng Scratch 3') : '',
+      '',
+      'Ghi chú bản quyền tài nguyên:',
+      'Nhân vật và hình ảnh lấy từ thư viện Scratch của Scratch Foundation (giấy phép CC BY-SA 2.0).'
+    ].filter(Boolean).join('\n');
+
+    entries.push({ name: 'HUONG_DAN.txt', data: readme });
+    return global.D1Zip.buildZipBytes(entries);
+  }
+
+  function buildSpritesZipBytes(exam) {
+    const sp3List = (exam.sprites || []).filter(function (s) { return s.needSprite3; });
+    const list = sp3List.length ? sp3List : (exam.sprites || []);
+    const entries = list.map(function (sp, idx) {
+      return {
+        name: slugFile(sp.name || ('nhan_vat_' + (idx + 1))) + '.sprite3',
+        data: global.D1ScratchGen.buildSprite3Bytes(sp)
+      };
+    });
+    return global.D1Zip.buildZipBytes(entries);
+  }
+
+  global.D1Export = {
+    slugFile: slugFile,
+    fmtPt: fmtPt,
+    sumRubric: sumRubric,
+    renderExamPaperHtml: renderExamPaperHtml,
+    renderAnswerPaperHtml: renderAnswerPaperHtml,
+    buildExamDocxBytes: buildExamDocxBytes,
+    buildAnswerDocxBytes: buildAnswerDocxBytes,
+    buildExamDocx: function (exam) {
+      return new Blob([buildExamDocxBytes(exam)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    },
+    buildAnswerDocx: function (exam) {
+      return new Blob([buildAnswerDocxBytes(exam)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    },
+    renderElementToPdfBlob: renderElementToPdfBlob,
+    buildFullPackageZipBytes: buildFullPackageZipBytes,
+    buildFullPackageZip: function (exam, includeAnswer) {
+      return new Blob([buildFullPackageZipBytes(exam, includeAnswer)], { type: 'application/zip' });
+    },
+    buildSpritesZipBytes: buildSpritesZipBytes
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
