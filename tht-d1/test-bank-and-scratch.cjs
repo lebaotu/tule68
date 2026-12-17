@@ -13,8 +13,13 @@ assert.ok(!/https?:\/\//i.test(html), 'index.html không được tải tài ngu
 assert.ok(!/https?:\/\//i.test(css), 'css/app.css không được tải tài nguyên từ mạng');
 assert.ok(!/backdrop-filter/i.test(css), 'css/app.css không dùng backdrop-filter');
 assert.ok(!/blur\s*\(/i.test(css), 'css/app.css không dùng blur()');
-assert.ok(html.includes('Nhân vật và hình ảnh lấy từ thư viện Scratch của Scratch Foundation (giấy phép CC BY-SA 2.0)'),
-  'Thiếu dòng ghi nguồn bản quyền thư viện Scratch trong trang Giới thiệu');
+assert.ok(html.includes('assets/thay-giao-d1.svg'), 'Màn hình chào phải dùng linh vật thầy giáo tự vẽ');
+assert.ok(!html.includes('scratch-cat.svg'), 'Không dùng mèo Scratch làm linh vật trên màn hình chào');
+assert.ok(html.includes('Giấy phép và ghi công'), 'Thiếu mục Giấy phép và ghi công');
+assert.ok(html.includes('© 2026 Lê Bảo Tú'), 'Thiếu thông báo bản quyền tác giả');
+assert.ok(html.includes('Scratch Foundation'), 'Thiếu tuyên bố độc lập với Scratch Foundation');
+assert.ok(html.includes('CC BY-SA 2.0'), 'Thiếu ghi công tài nguyên thư viện Scratch theo CC BY-SA 2.0');
+assert.ok(html.includes('SIL Open Font License'), 'Thiếu ghi công giấy phép phông chữ SIL OFL');
 
 // 2. Nạp các mô-đun JS vào ngữ cảnh độc lập
 const context = vm.createContext({
@@ -51,9 +56,9 @@ assert.equal(context.D1Pin.PIN_SALT, 'tule68-tht-a1:');
 assert.equal(context.D1Pin.PIN_HASH, 'c290030edd0d8dfde33140c685543750438afd80d17f350665c0fd6ac9a66c56');
 assert.equal(context.D1Zip.md5Str('abc'), '900150983cd24fb0d6963f7d28e17f72');
 
-// 4. Kiểm tra ngân hàng 60 đề (20 mỗi mức) và tổng điểm = 10
+// 4. Kiểm tra ngân hàng 150 đề (50 mỗi mức), 300 hình minh họa SVG và tổng điểm = 10
 const bank = context.D1_BANK;
-assert.ok(Array.isArray(bank) && bank.length >= 60, 'Ngân hàng phải có ít nhất 60 đề');
+assert.ok(Array.isArray(bank) && bank.length >= 150, 'Ngân hàng phải có ít nhất 150 đề');
 const counts = { easy: 0, medium: 0, hard: 0 };
 const titles = new Set();
 const forbidden = /\b(game|games|hot|đập|bắn|ném|trộm|lậu)\b/i;
@@ -69,10 +74,15 @@ for (const ex of bank) {
   const total = ex.rubric.reduce((s, r) => s + Number(r.maxPoints), 0);
   assert.ok(Math.abs(total - 10) < 1e-6, 'Tổng điểm phải = 10 cho ' + ex.code);
   assert.ok(!forbidden.test(JSON.stringify(ex)), 'Chứa từ cấm trong ' + ex.code);
+  assert.ok(ex.illustrations && ex.illustrations.start && ex.illustrations.end, 'Thiếu 2 hình minh họa cho ' + ex.code);
+  const sPath = path.join(__dirname, ex.illustrations.start);
+  const ePath = path.join(__dirname, ex.illustrations.end);
+  assert.ok(fs.existsSync(sPath) && fs.readFileSync(sPath, 'utf8').includes('<svg'), 'Thiếu tệp SVG Hình 1: ' + ex.illustrations.start);
+  assert.ok(fs.existsSync(ePath) && fs.readFileSync(ePath, 'utf8').includes('<svg'), 'Thiếu tệp SVG Hình 2: ' + ex.illustrations.end);
 }
-assert.ok(counts.easy >= 20 && counts.medium >= 20 && counts.hard >= 20, 'Mỗi mức phải >= 20 đề');
+assert.ok(counts.easy >= 50 && counts.medium >= 50 && counts.hard >= 50, 'Mỗi mức phải >= 50 đề');
 
-// 5. Sinh thử .sb3 khởi đầu, .sprite3 và .sb3 đáp án cho toàn bộ 60 đề
+// 5. Sinh thử .sb3 khởi đầu, .sprite3 và .sb3 đáp án cho toàn bộ 150 đề
 for (const ex of bank) {
   const starter = context.D1ScratchGen.buildStarterSb3Bytes(ex);
   const answer = context.D1ScratchGen.buildAnswerSb3Bytes(ex);
@@ -83,4 +93,4 @@ for (const ex of bank) {
   assert.ok(answer.length > starter.length, 'Đáp án mẫu phải chứa khối lệnh dài hơn tệp khởi đầu: ' + ex.code);
 }
 
-console.log('ĐẠT: Kiểm tra offline, PIN, ngân hàng ' + bank.length + ' đề và sinh 180 tệp Scratch (.sb3/.sprite3) không lỗi.');
+console.log('ĐẠT: Kiểm tra offline, PIN, giấy phép, 300 hình minh họa, ngân hàng ' + bank.length + ' đề và sinh ' + (bank.length * 3) + ' tệp Scratch (.sb3/.sprite3) không lỗi.');

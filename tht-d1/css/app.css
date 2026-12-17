@@ -73,7 +73,7 @@
   --d1-soft: #fff5db;
   --d1-tint: #fff9eb;
   --grad: linear-gradient(115deg, #c67b08, #e59d1c);
-  --grad-text: linear-gradient(105deg, #b86d06 0%, #d99a1e 52%, #1d4aa8 100%);
+  --grad-text: linear-gradient(105deg, #b47206 0%, #d99a1e 58%, #e5a928 100%);
   --glow: rgba(217, 154, 30, 0.28);
 
   --r1: 10px;
@@ -141,7 +141,7 @@ html[data-theme="dark"] {
   --d1-soft: #342914;
   --d1-tint: #262015;
   --grad: linear-gradient(115deg, #b87308, #d99a1e);
-  --grad-text: linear-gradient(105deg, #f4cc72 0%, #eab950 55%, #8bb5fa 100%);
+  --grad-text: linear-gradient(105deg, #f5cd70 0%, #eab950 55%, #d99a1e 100%);
   --glow: rgba(0, 0, 0, 0.35);
 
   --sh1: 0 1px 2px rgba(0, 0, 0, 0.26), 0 3px 10px rgba(0, 0, 0, 0.22);
