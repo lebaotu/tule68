@@ -667,10 +667,7 @@
     if (!control) return;
     const is120 = value === '120';
     control.value = is120 ? '120' : '60';
-    $('composeLayout').classList.toggle('compose-layout-120', is120);
-    $('pane-compose').querySelectorAll('[data-compose-60]').forEach(function (el) { el.hidden = is120; });
-    $('composeCatalog120').hidden = !is120;
-    if (is120 && isUnlocked() && global.D1Exam120UI) global.D1Exam120UI.render();
+    if (global.D1Exam120UI) global.D1Exam120UI.setMode(is120 && isUnlocked());
   }
 
   function renderTab(tab) {

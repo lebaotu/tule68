@@ -17,7 +17,7 @@
       document.documentElement.setAttribute('data-theme-pref', pref);
     })();
   </script>
-  <link rel="stylesheet" href="css/app.css?v=d1-duration">
+  <link rel="stylesheet" href="css/app.css?v=d1-compose-parity">
 </head>
 <body>
 
@@ -269,7 +269,7 @@
             </div>
             <div class="grid-2" style="margin-bottom:12px">
               <label class="fld"><span data-i18n="fldDuration">Thời gian (phút)</span>
-                <select id="edDuration" aria-controls="composeCatalog120">
+                <select id="edDuration">
                   <option value="60" data-120="min60">60 phút</option>
                   <option value="120" data-120="min120">120 phút</option>
                 </select>
@@ -286,34 +286,6 @@
               <button type="button" class="btn-primary" id="btnApplyCompose" style="flex:1" data-i18n="btnApplyCompose">Xem đề &amp; Xuất tệp</button>
               <button type="button" id="btnSaveHistory" data-i18n="btnSaveHistory">Lưu lịch sử</button>
             </div>
-            <section id="composeCatalog120" aria-labelledby="d120Title" hidden>
-              <h2 id="d120Title" data-120="heading">Đề 120 phút</h2>
-              <p class="d120-lead" data-120="lead">Chọn đề để xem PDF A4 hoặc tải gói Scratch. Tệp nộp: D1.sb3.</p>
-              <div class="d120-filters">
-                <label class="fld"><span data-120="search">Tìm mã hoặc tên đề</span>
-                  <input id="d120Search" type="search" maxlength="100" autocomplete="off" placeholder="Ví dụ: H134" data-120-placeholder="example">
-                </label>
-                <label class="fld"><span data-120="level">Mức độ</span>
-                  <select id="d120Level">
-                    <option value="" data-120="allLevels">Tất cả mức độ</option>
-                    <option value="easy" lang="vi">Dễ (167)</option>
-                    <option value="medium" lang="vi">Trung bình (167)</option>
-                    <option value="hard" lang="vi">Nâng cao (166)</option>
-                  </select>
-                </label>
-                <label class="fld"><span data-120="track">Chủ đề</span>
-                  <select id="d120Track"><option value="" data-120="allTracks">Tất cả chủ đề</option></select>
-                </label>
-                <button type="button" class="btn-primary" id="d120Random" data-120="random">Chọn ngẫu nhiên</button>
-              </div>
-              <p id="d120Count" role="status" class="d120-status"></p>
-              <div class="d120-list" id="d120List"></div>
-              <div class="d120-paging" id="d120Paging" hidden>
-                <button type="button" id="d120Prev" data-120="prev">Trang trước</button>
-                <span id="d120Page"></span>
-                <button type="button" id="d120Next" data-120="next">Trang sau</button>
-              </div>
-            </section>
           </div>
 
           <div class="card card-hero" data-compose-60>
@@ -559,8 +531,8 @@
   <script src="js/illust-gen.js"></script>
   <script src="js/history.js"></script>
   <script src="js/export.js"></script>
-  <script src="data/bank-120.js"></script>
-  <script src="js/exam-120.js?v=d1-duration"></script>
-  <script src="js/app.js?v=d1-duration"></script>
+  <script src="data/bank-120.js?v=d1-compose-parity"></script>
+  <script src="js/exam-120.js?v=d1-compose-parity"></script>
+  <script src="js/app.js?v=d1-compose-parity"></script>
 </body>
 </html>
