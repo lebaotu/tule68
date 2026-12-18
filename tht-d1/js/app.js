@@ -219,7 +219,7 @@
     if (w) w.hidden = false;
   }
 
-  const VALID_TABS = { compose: true, bank: true, preview: true, answer: true, history: true, about: true };
+  const VALID_TABS = { compose: true, 'de-120': true, bank: true, preview: true, answer: true, history: true, about: true };
 
   function switchTab(tab) {
     const target = VALID_TABS[tab] ? tab : 'bank';
@@ -660,7 +660,8 @@
   }
 
   function renderTab(tab) {
-    if (tab === 'bank') renderBankList();
+    if (tab === 'de-120' && global.D1Exam120UI) global.D1Exam120UI.render();
+    else if (tab === 'bank') renderBankList();
     else if (tab === 'compose') {
       if (!state.currentExam && bank().length) loadExamIntoForm(bank()[0]);
       refreshScenarioSelect();
@@ -668,6 +669,12 @@
     } else if (tab === 'preview') renderPreviewPaper();
     else if (tab === 'answer') renderAnswerPaper();
     else if (tab === 'history') renderHistoryList();
+  }
+
+  function updateTotalBankCount() {
+    const countEl = $('statBankCount');
+    const extra = Array.isArray(global.D1Exam120) ? global.D1Exam120.length : 0;
+    if (countEl && bank().length) countEl.textContent = (bank().length + extra).toLocaleString(isEn() ? 'en-US' : 'vi-VN');
   }
 
   function printPane(paneId) {
@@ -702,8 +709,7 @@
     if (global.D1I18n) global.D1I18n.applyDom();
     updateLockUI();
 
-    const countEl = $('statBankCount');
-    if (countEl && bank().length) countEl.textContent = String(bank().length);
+    updateTotalBankCount();
     const illCountEl = $('statIllustCount');
     if (illCountEl && bank().length) {
       const totalIll = bank().reduce(function (acc, item) {
@@ -750,6 +756,8 @@
             illEl.textContent = totIll.toLocaleString(isEn() ? 'en-US' : 'vi-VN');
           }
           if (state.activeTab === 'preview') renderPreviewPaper();
+          updateTotalBankCount();
+          if (global.D1Exam120UI) global.D1Exam120UI.render();
         }
         if (prefersReducedMotion()) {
           if (global.D1I18n) global.D1I18n.toggleLang();
@@ -793,6 +801,21 @@
         requirePin(function () { updateLockUI(); openApp('compose'); });
       });
     }
+    if ($('btnStart120')) {
+      $('btnStart120').addEventListener('click', function () {
+        requirePin(function () { updateLockUI(); openApp('de-120'); });
+      });
+    }
+    document.querySelectorAll('[data-exam-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.getAttribute('aria-pressed') !== 'true') {
+          switchTab(btn.getAttribute('data-exam-mode'));
+          const target = document.querySelector('.tab-pane:not([hidden]) .exam-mode [aria-pressed="true"]');
+          if (target) target.focus();
+        }
+      });
+    });
+    if (global.D1Exam120UI) global.D1Exam120UI.init();
     if ($('btnPublicBank')) {
       $('btnPublicBank').addEventListener('click', function () {
         requirePin(function () { updateLockUI(); openApp('bank'); });
