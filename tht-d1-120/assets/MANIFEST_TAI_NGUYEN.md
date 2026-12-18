@@ -103,3 +103,58 @@ Toàn bộ nhân vật, phông nền và âm thanh dưới đây được tự t
 | `D120-BG36` | `bg-coastal-village` | Phông nền (SVG gốc) | Làng biển & đảo san hô miền Trung |
 | `D120-BG37` | `bg-school-mystery` | Phông nền (SVG gốc) | Góc trường học kỳ thú & bí mật thư viện |
 | `D120-BG38` | `bg-festival-night` | Phông nền (SVG gốc) | Đêm hội đèn lồng và làng nghề truyền thống |
+
+## Bổ sung tài nguyên Đợt 2 (Lô 6–10: 250 đề mở rộng 5 dòng nội dung)
+
+| Mã tài nguyên | Khóa | Loại | Mô tả |
+|---|---|---|---|
+| `D120-SP61` | `sp-rail-switch` | Nhân vật (2 trang phục SVG gốc) | Xe Ray Tự Động đổi ghi giao thông (2 trạng thái) |
+| `D120-SP62` | `sp-dock-arm` | Nhân vật (2 trang phục SVG gốc) | Cánh Tay Cẩu Cảng xếp container (2 trạng thái) |
+| `D120-SP63` | `sp-charge-bot` | Nhân vật (2 trang phục SVG gốc) | Robot Trạm Sạc luân phiên cổng điện (2 trạng thái) |
+| `D120-SP64` | `sp-parcel-sorter` | Nhân vật (2 trang phục SVG gốc) | Băng Chuyền Chia Kiện đa cửa (2 trạng thái) |
+| `D120-SP65` | `sp-rescue-rover` | Nhân vật (2 trang phục SVG gốc) | Xe Cứu Hộ Địa Hình vượt dốc (2 trạng thái) |
+| `D120-SP66` | `sp-lock-bridge` | Nhân vật (2 trang phục SVG gốc) | Cầu Quay Điều Phối tàu và xe (2 trạng thái) |
+| `D120-SP67` | `sp-frac-owl` | Nhân vật (2 trang phục SVG gốc) | Cú Phân Số dạy quy đồng và rút gọn (2 trạng thái) |
+| `D120-SP68` | `sp-logic-cube` | Nhân vật (2 trang phục SVG gốc) | Khối Tư Duy giải mã quy luật dãy số (2 trạng thái) |
+| `D120-SP69` | `sp-clock-tutor` | Nhân vật (2 trang phục SVG gốc) | Đồng Hồ Học Giờ luyện cộng trừ thời gian (2 trạng thái) |
+| `D120-SP70` | `sp-map-compass` | Nhân vật (2 trang phục SVG gốc) | La Bàn Địa Lý đọc phương hướng và tỉ lệ (2 trạng thái) |
+| `D120-SP71` | `sp-grammar-bird` | Nhân vật (2 trang phục SVG gốc) | Chim Chính Tả phân biệt dấu thanh và từ loại (2 trạng thái) |
+| `D120-SP72` | `sp-code-crab` | Nhân vật (2 trang phục SVG gốc) | Cua Lập Trình giải mê cung thuật toán nhí (2 trạng thái) |
+| `D120-SP73` | `sp-scale-judge` | Nhân vật (2 trang phục SVG gốc) | Cân Trọng Số chấm điểm đa tiêu chí (2 trạng thái) |
+| `D120-SP74` | `sp-trend-radar` | Nhân vật (2 trang phục SVG gốc) | Ra-đa Xu Hướng phát hiện tăng giảm liên tiếp (2 trạng thái) |
+| `D120-SP75` | `sp-quota-keeper` | Nhân vật (2 trang phục SVG gốc) | Thủ Kho Hạn Mức kiểm soát định suất chia đều (2 trạng thái) |
+| `D120-SP76` | `sp-rank-trophy` | Nhân vật (2 trang phục SVG gốc) | Bảng Xếp Hạng xử lý đồng hạng và tie-break (2 trạng thái) |
+| `D120-SP77` | `sp-audit-shield` | Nhân vật (2 trang phục SVG gốc) | Khiên Kiểm Toán phát hiện bản ghi lỗi dữ liệu (2 trạng thái) |
+| `D120-SP78` | `sp-route-planner` | Nhân vật (2 trang phục SVG gốc) | Bảng Chọn Tuyến tối ưu chi phí và thời gian (2 trạng thái) |
+| `D120-SP79` | `sp-lens-optic` | Nhân vật (2 trang phục SVG gốc) | Thấu Kính Quang Học tạo ảnh thật và ảnh ảo (2 trạng thái) |
+| `D120-SP80` | `sp-spring-scale` | Nhân vật (2 trang phục SVG gốc) | Lực Kế Lò Xo đo độ dãn đàn hồi (2 trạng thái) |
+| `D120-SP81` | `sp-leaf-cell` | Nhân vật (2 trang phục SVG gốc) | Tế Bào Lá mô phỏng thoát hơi nước và khí khổng (2 trạng thái) |
+| `D120-SP82` | `sp-seismic-box` | Nhân vật (2 trang phục SVG gốc) | Địa Chấn Kế đo rung chấn và cảnh báo sóng thần (2 trạng thái) |
+| `D120-SP83` | `sp-solar-orbit` | Nhân vật (2 trang phục SVG gốc) | Mô Hình Quỹ Đạo mô phỏng ngày đêm và bốn mùa (2 trạng thái) |
+| `D120-SP84` | `sp-chem-flask` | Nhân vật (2 trang phục SVG gốc) | Bình Cầu Pha Chế mô phỏng độ tan và kết tủa (2 trạng thái) |
+| `D120-SP85` | `sp-post-pigeon` | Nhân vật (2 trang phục SVG gốc) | Bồ Câu Đưa Thư mang tin qua các chặng truyện (2 trạng thái) |
+| `D120-SP86` | `sp-clay-artisan` | Nhân vật (2 trang phục SVG gốc) | Nghệ Nhân Gốm Thanh Hà giữ lửa lò nung (2 trạng thái) |
+| `D120-SP87` | `sp-forest-deer` | Nhân vật (2 trang phục SVG gốc) | Sao La Rừng Xanh dẫn đường bảo tồn thiên nhiên (2 trạng thái) |
+| `D120-SP88` | `sp-stage-puppet` | Nhân vật (2 trang phục SVG gốc) | Rối Nước Nhí diễn tích cổ theo lựa chọn khán giả (2 trạng thái) |
+| `D120-SP89` | `sp-star-navigator` | Nhân vật (2 trang phục SVG gốc) | Thủy Thủ Nhí định vị sao Bắc Đẩu trên biển (2 trạng thái) |
+| `D120-SP90` | `sp-time-keeper` | Nhân vật (2 trang phục SVG gốc) | Người Giữ Sổ Ký Ức ghép chương truyện phân nhánh (2 trạng thái) |
+| `D120-BG39` | `bg-rail-junction` | Phông nền (SVG gốc) | Ngã ba đường ray và trạm đổi ghi tự động |
+| `D120-BG40` | `bg-harbor-crane` | Phông nền (SVG gốc) | Cầu cảng container và bãi xếp lớp |
+| `D120-BG41` | `bg-charge-bay` | Phông nền (SVG gốc) | Trạm sạc nhanh luân phiên cho đội xe điện |
+| `D120-BG42` | `bg-rescue-terrain` | Phông nền (SVG gốc) | Bản đồ cứu hộ địa hình đa tuyến và chướng ngại |
+| `D120-BG43` | `bg-fraction-studio` | Phông nền (SVG gốc) | Góc học Phân số và Quy đồng trực quan |
+| `D120-BG44` | `bg-clock-academy` | Phông nền (SVG gốc) | Phòng thực hành Giờ phút và Lịch biểu |
+| `D120-BG45` | `bg-atlas-room` | Phông nền (SVG gốc) | Phòng Bản đồ Địa lý và Phương hướng |
+| `D120-BG46` | `bg-algo-maze` | Phông nền (SVG gốc) | Bảng thực hành Thuật toán & Quy luật logic |
+| `D120-BG47` | `bg-weighted-matrix` | Phông nền (SVG gốc) | Bảng chấm điểm đa tiêu chí có trọng số |
+| `D120-BG48` | `bg-trend-console` | Phông nền (SVG gốc) | Trung tâm theo dõi xu hướng và chuỗi biến động |
+| `D120-BG49` | `bg-audit-desk` | Phông nền (SVG gốc) | Bàn kiểm tra tính hợp lệ và đối chiếu sổ liệu |
+| `D120-BG50` | `bg-route-decision` | Phông nền (SVG gốc) | Bảng ra quyết định chọn tuyến tối ưu đa mục tiêu |
+| `D120-BG51` | `bg-optics-bench` | Phông nền (SVG gốc) | Bàn thí nghiệm Quang học và Thấu kính |
+| `D120-BG52` | `bg-mechanics-rig` | Phông nền (SVG gốc) | Giá thí nghiệm Cơ học đàn hồi và Áp suất |
+| `D120-BG53` | `bg-astro-dome` | Phông nền (SVG gốc) | Đài Thiên văn mô phỏng Quỹ đạo và Nhật thực |
+| `D120-BG54` | `bg-solution-lab` | Phông nền (SVG gốc) | Phòng thí nghiệm Dung dịch, Độ tan và Sinh thái |
+| `D120-BG55` | `bg-pottery-village` | Phông nền (SVG gốc) | Làng gốm Thanh Hà ven sông Thu Bồn |
+| `D120-BG56` | `bg-rainforest-trail` | Phông nền (SVG gốc) | Đường mòn rừng nguyên sinh bảo tồn sao la |
+| `D120-BG57` | `bg-water-puppet` | Phông nền (SVG gốc) | Thủy đình rối nước dân gian tương tác |
+| `D120-BG58` | `bg-lighthouse-bay` | Phông nền (SVG gốc) | Vịnh hải đăng cổ và hành trình vượt sóng đêm |
