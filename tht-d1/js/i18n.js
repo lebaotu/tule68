@@ -11,7 +11,7 @@
       badge: 'Hội thi Tin học trẻ · Bảng D1 · Sản phẩm sáng tạo',
       heroTitle1: 'Soạn Đề Thi',
       heroTitle2Prefix: 'Tin Học Trẻ Bảng',
-      heroDesc: 'Ngân hàng 300 kịch bản sáng tạo (gồm 150 đề dài 2–4 trang A4) theo 3 mức độ kèm 650 hình minh họa, tự biên tập đề thi 60 phút, sinh tệp .sb3/.sprite3 khởi đầu cùng đáp án mẫu và xuất Word/PDF chuẩn in A4 ngay trên máy.',
+      heroDesc: 'Ngân hàng 500 kịch bản sáng tạo thuộc 10 chủ đề (gồm 350 đề dài 2–4 trang A4) theo 3 mức độ kèm 1.116 hình minh họa, tự biên tập đề thi 60 phút, sinh tệp .sb3/.sprite3 khởi đầu cùng đáp án mẫu và xuất Word/PDF chuẩn in A4 ngay trên máy.',
       authorLabel: 'Tác giả:',
       authorName: 'Lê Bảo Tú',
       roleLabel: 'Chức vụ:',
@@ -60,7 +60,7 @@
       badge: 'Young Informatics Contest · Division D1 · Creative Projects',
       heroTitle1: 'Exam Builder',
       heroTitle2Prefix: 'Division',
-      heroDesc: 'A bank of 300 creative scenarios (including 150 full 2–4 page A4 exams) across 3 levels with 650 illustrations. Customize 60-minute exams, generate starter .sb3/.sprite3 and sample solutions, and export print-ready A4 Word/PDF offline.',
+      heroDesc: 'A bank of 500 creative scenarios across 10 topics (including 350 full 2–4 page A4 exams) and 3 levels with 1,116 illustrations. Customize 60-minute exams, generate starter .sb3/.sprite3 and sample solutions, and export print-ready A4 Word/PDF offline.',
       authorLabel: 'Author:',
       authorName: 'Lê Bảo Tú',
       roleLabel: 'Position:',
@@ -104,6 +104,31 @@
       licenseBtn: 'License & Attribution'
     }
   };
+
+  const TOPIC_EN = {
+    'Học tập & Đố vui': 'Learning & Quizzes',
+    'Môi trường & Thiên nhiên': 'Environment & Nature',
+    'An toàn & Kỹ năng sống': 'Safety & Life Skills',
+    'Khoa học & Vũ trụ': 'Science & Space',
+    'Nghệ thuật & Âm nhạc': 'Arts & Music',
+    'Thể thao & Khám phá': 'Sports & Exploration',
+    'Nhịp sống trường em': 'School Life',
+    'Sách & Truyện tương tác': 'Interactive Books & Stories',
+    'Văn hóa & Quê hương Đà Nẵng': 'Da Nang Culture & Heritage',
+    'Thiết kế cho mọi người': 'Design for Everyone'
+  };
+
+  function topicLabel(topicVi) {
+    if (currentLang === 'en' && TOPIC_EN[topicVi]) return TOPIC_EN[topicVi];
+    return topicVi;
+  }
+
+  function levelLabel(lv) {
+    if (lv === 'easy') return t('levelEasy');
+    if (lv === 'medium') return t('levelMedium');
+    if (lv === 'hard') return t('levelHard');
+    return lv;
+  }
 
   let currentLang = 'vi';
   try {
@@ -151,6 +176,8 @@
     setLang: setLang,
     toggleLang: toggleLang,
     t: t,
+    topicLabel: topicLabel,
+    levelLabel: levelLabel,
     applyDom: applyDom
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -283,22 +283,84 @@
   }
 
   /* ===== NGÂN HÀNG ĐỀ (CÔNG KHAI) ===== */
+  const TOPIC_ORDER = [
+    'Học tập & Đố vui',
+    'Môi trường & Thiên nhiên',
+    'An toàn & Kỹ năng sống',
+    'Khoa học & Vũ trụ',
+    'Nghệ thuật & Âm nhạc',
+    'Thể thao & Khám phá',
+    'Nhịp sống trường em',
+    'Sách & Truyện tương tác',
+    'Văn hóa & Quê hương Đà Nẵng',
+    'Thiết kế cho mọi người'
+  ];
+
   function uniqueTopics() {
-    const set = new Set();
-    bank().forEach(function (item) { if (item.topic) set.add(item.topic); });
-    return Array.from(set);
+    const present = new Set();
+    bank().forEach(function (item) { if (item.topic) present.add(item.topic); });
+    const ordered = TOPIC_ORDER.filter(function (tp) { return present.has(tp); });
+    present.forEach(function (tp) {
+      if (ordered.indexOf(tp) < 0) ordered.push(tp);
+    });
+    return ordered;
   }
 
   function populateTopicSelects() {
     const topics = uniqueTopics();
+    const isEn = !!(global.D1I18n && global.D1I18n.getLang() === 'en');
+    const allTopicsTxt = global.D1I18n ? global.D1I18n.t('allTopics') : 'Tất cả chủ đề';
+    const countsByTopic = {};
+    let nEasy = 0, nMed = 0, nHard = 0, nLong = 0;
+    bank().forEach(function (item) {
+      countsByTopic[item.topic] = (countsByTopic[item.topic] || 0) + 1;
+      if (item.level === 'easy') nEasy++;
+      else if (item.level === 'medium') nMed++;
+      else if (item.level === 'hard') nHard++;
+      if (item.format === 'long') nLong++;
+    });
+    const nStd = bank().length - nLong;
+
     ['cfgTopic', 'bankTopicFilter'].forEach(function (id) {
       const sel = $(id);
       if (!sel) return;
-      sel.innerHTML = '<option value="all">Tất cả chủ đề</option>' +
+      const prev = sel.value || 'all';
+      sel.innerHTML = '<option value="all">' + allTopicsTxt + ' (' + topics.length + ')</option>' +
         topics.map(function (tp) {
-          return '<option value="' + tp.replace(/"/g, '&quot;') + '">' + tp + '</option>';
+          const lbl = global.D1I18n && global.D1I18n.topicLabel ? global.D1I18n.topicLabel(tp) : tp;
+          return '<option value="' + tp.replace(/"/g, '&quot;') + '">' + lbl + ' (' + (countsByTopic[tp] || 0) + ')</option>';
         }).join('');
+      sel.value = (prev === 'all' || topics.indexOf(prev) >= 0) ? prev : 'all';
     });
+
+    const lvSel = $('bankLevelFilter');
+    if (lvSel) {
+      const prevLv = lvSel.value || 'all';
+      const allLvTxt = global.D1I18n ? global.D1I18n.t('allLevels') : 'Tất cả mức độ';
+      const eLbl = global.D1I18n ? global.D1I18n.t('levelEasy') : 'Dễ';
+      const mLbl = global.D1I18n ? global.D1I18n.t('levelMedium') : 'Trung bình';
+      const hLbl = global.D1I18n ? global.D1I18n.t('levelHard') : 'Nâng cao';
+      const unit = isEn ? 'exams' : 'đề';
+      lvSel.innerHTML =
+        '<option value="all">' + allLvTxt + '</option>' +
+        '<option value="easy">' + eLbl + ' (' + nEasy + ' ' + unit + ')</option>' +
+        '<option value="medium">' + mLbl + ' (' + nMed + ' ' + unit + ')</option>' +
+        '<option value="hard">' + hLbl + ' (' + nHard + ' ' + unit + ')</option>';
+      lvSel.value = prevLv;
+    }
+
+    const fmtSel = $('bankFormatFilter');
+    if (fmtSel) {
+      const prevFmt = fmtSel.value || 'all';
+      fmtSel.innerHTML = isEn
+        ? '<option value="all">All formats (' + bank().length + ')</option>' +
+          '<option value="long">Long exams (2–4 pages · ' + nLong + ')</option>' +
+          '<option value="standard">Standard exams (' + nStd + ')</option>'
+        : '<option value="all">Tất cả dạng đề (' + bank().length + ')</option>' +
+          '<option value="long">Đề dài (2 đến 4 trang · ' + nLong + ')</option>' +
+          '<option value="standard">Đề chuẩn gọn (' + nStd + ')</option>';
+      fmtSel.value = prevFmt;
+    }
   }
 
   function levelBadgeClass(level) {
@@ -339,12 +401,14 @@
     listEl.innerHTML = items.map(function (item) {
       const spNames = (item.sprites || []).map(function (s) { return s.name; }).join(', ');
       const longBadge = item.format === 'long' ? '<span class="pill pill-long">Đề dài 2–4 trang</span>' : '';
+      const topicTxt = global.D1I18n && global.D1I18n.topicLabel ? global.D1I18n.topicLabel(item.topic) : item.topic;
+      const lvTxt = global.D1I18n && global.D1I18n.levelLabel ? global.D1I18n.levelLabel(item.level) : item.levelLabel;
       return '<article class="bank-item">' +
         '<div class="row">' +
           '<span class="pill pill-code">' + item.code + '</span>' +
-          '<span class="pill ' + levelBadgeClass(item.level) + '">' + item.levelLabel + '</span>' +
+          '<span class="pill ' + levelBadgeClass(item.level) + '">' + lvTxt + '</span>' +
           longBadge +
-          '<span class="pill pill-topic">' + item.topic + '</span>' +
+          '<span class="pill pill-topic">' + topicTxt + '</span>' +
         '</div>' +
         '<h3>' + item.title + '</h3>' +
         '<p class="story-snippet">' + item.story + '</p>' +
@@ -656,18 +720,23 @@
     document.querySelectorAll('.theme-btn').forEach(function (btn) { btn.addEventListener('click', cycleTheme); });
     document.querySelectorAll('.btn-lang').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (prefersReducedMotion()) {
-          if (global.D1I18n) global.D1I18n.toggleLang();
+        function afterToggle() {
           applyTheme(state.themePref);
           updateLockUI();
+          populateTopicSelects();
+          refreshScenarioSelect();
+          renderBankList();
+        }
+        if (prefersReducedMotion()) {
+          if (global.D1I18n) global.D1I18n.toggleLang();
+          afterToggle();
           return;
         }
         const btns = document.querySelectorAll('.btn-lang');
         btns.forEach(function (b) { b.classList.add('is-flipping'); });
         setTimeout(function () {
           if (global.D1I18n) global.D1I18n.toggleLang();
-          applyTheme(state.themePref);
-          updateLockUI();
+          afterToggle();
           btns.forEach(function (b) { b.classList.remove('is-flipping'); });
         }, 135);
       });

@@ -39,8 +39,10 @@ for (const file of ['js/zip.js', 'data/scratch-assets.js', 'data/bank.js', 'js/i
   vm.runInContext(read(file), context);
 }
 
-const sample = context.D1_BANK.find((x) => x.code === 'D1-H51');
-assert.ok(sample && sample.format === 'long', 'Phải có đề dài Nâng cao mới D1-H51');
+const sample = context.D1_BANK.find((x) => x.code === 'D1-H152');
+assert.ok(sample && sample.format === 'long' && sample.topic === 'Thiết kế cho mọi người', 'Phải có đề dài Nâng cao đợt 4 D1-H152');
+const oldSample = context.D1_BANK.find((x) => x.code === 'D1-H51');
+assert.ok(oldSample && oldSample.format === 'long', 'Phải giữ nguyên đề dài Nâng cao cũ D1-H51');
 
 // 1. Kiểm tra dàn trang HTML A4 cho đề dài Nâng cao (có đủ 3 hình minh họa và 8 phần) và đáp án riêng
 const examHtml = context.D1Export.renderExamPaperHtml(sample);
@@ -56,6 +58,7 @@ assert.ok(examHtml.includes('Phần 1 – Yêu cầu cơ bản'));
 assert.ok(examHtml.includes('Phần 2 – Yêu cầu mở rộng'));
 assert.ok(examHtml.includes('Phần 3 – Yêu cầu sáng tạo'));
 assert.ok(examHtml.includes('Học sinh không tự chép bài ra USB, thầy chép giúp.'), 'Đề dài phải có lưu ý nộp bài chuẩn');
+assert.ok(examHtml.toLowerCase().includes('không dùng màu sắc làm dấu hiệu duy nhất'), 'Đề Thiết kế cho mọi người phải nêu rõ không dùng màu sắc làm dấu hiệu duy nhất');
 
 const ansHtml = context.D1Export.renderAnswerPaperHtml(sample);
 assert.ok(ansHtml.includes('ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM'));
