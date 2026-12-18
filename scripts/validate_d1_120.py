@@ -137,22 +137,35 @@ def main():
     if len(old_codes) != 750:
         errors.append(f"Kho cũ phải giữ nguyên 750 đề, hiện thấy {len(old_codes)}")
 
-    # 2. Load 15 sample exams
-    exams_path = BASE / "data" / "exams_15.json"
-    if not exams_path.exists():
+    # 2. Load 15 approved sample exams + Lô 1 (47 Robot & điều phối) = 62 exams
+    exams_15_path = BASE / "data" / "exams_15.json"
+    exams_lo1_path = BASE / "data" / "exams_lo1_robot_47.json"
+    if not exams_15_path.exists():
         print("FAIL: thiếu tht-d1-120/data/exams_15.json")
         sys.exit(1)
-    exams = json.loads(exams_path.read_text(encoding="utf-8"))
-    if len(exams) != 15:
-        errors.append(f"Bước mẫu phải có đúng 15 đề, hiện có {len(exams)}")
+    exams_15 = json.loads(exams_15_path.read_text(encoding="utf-8"))
+    if len(exams_15) != 15:
+        errors.append(f"Gói mẫu đã duyệt phải giữ nguyên 15 đề, hiện có {len(exams_15)}")
 
-    # 3. Check distribution (5 tracks × 3 levels, both styles)
+    exams = list(exams_15)
+    has_lo1 = exams_lo1_path.exists()
+    if has_lo1:
+        exams_lo1 = json.loads(exams_lo1_path.read_text(encoding="utf-8"))
+        if len(exams_lo1) != 47:
+            errors.append(f"Lô 1 (Robot & điều phối) phải có đúng 47 đề mới, hiện có {len(exams_lo1)}")
+        exams.extend(exams_lo1)
+
+    # 3. Check distribution
     track_lvl = Counter((e["track"], e["level"]) for e in exams)
     styles = Counter(e["style"] for e in exams)
     for tr in EXPECTED_TRACKS:
-        for lv in ("easy", "medium", "hard"):
-            if track_lvl[(tr, lv)] != 1:
-                errors.append(f"Phân bổ sai ở ({tr}, {lv}): {track_lvl[(tr, lv)]} != 1")
+        if has_lo1 and tr == "Robot & điều phối":
+            expected_counts = {"easy": 17, "medium": 17, "hard": 16}
+        else:
+            expected_counts = {"easy": 1, "medium": 1, "hard": 1}
+        for lv, exp_n in expected_counts.items():
+            if track_lvl[(tr, lv)] != exp_n:
+                errors.append(f"Phân bổ sai ở ({tr}, {lv}): {track_lvl[(tr, lv)]} != {exp_n}")
     if styles["thanh_khe"] < 5 or styles["da_nang"] < 5:
         errors.append(f"Cần đủ cả 2 cấu trúc Thanh Khê và TP Đà Nẵng, hiện có: {dict(styles)}")
 
@@ -285,11 +298,13 @@ def main():
             if m:
                 errors.append(f"Phát hiện từ cấm '{m.group(0)}' trong {p.relative_to(ROOT)}")
 
-    print("=== KẾT QUẢ KIỂM ĐỊNH GÓI 15 ĐỀ MẪU D1-120 ===")
-    print(f"Tổng số đề mẫu      : {len(exams)} (5 dòng × 3 mức)")
+    pg_dist = Counter(page_counts.values())
+    print("=== KẾT QUẢ KIỂM ĐỊNH KHO D1-120 ===")
+    print(f"Tổng số đề          : {len(exams)} (15 mẫu + {len(exams) - 15} đề Lô 1)")
+    print(f"Dòng Robot & ĐP     : Dễ={track_lvl[('Robot & điều phối', 'easy')]}, TB={track_lvl[('Robot & điều phối', 'medium')]}, NC={track_lvl[('Robot & điều phối', 'hard')]} (tổng {sum(track_lvl[('Robot & điều phối', l)] for l in ('easy','medium','hard'))})")
     print(f"Cấu trúc đề         : Thanh Khê = {styles['thanh_khe']}, TP Đà Nẵng = {styles['da_nang']}")
     print(f"Kho 750 đề cũ       : {len(old_codes)} đề (0 trùng mã, 0 trùng tên)")
-    print(f"Số trang 15 tệp PDF : {page_counts}")
+    print(f"Phân bố trang PDF   : {dict(sorted(pg_dist.items()))} (tất cả trong 2–4 trang)")
     if errors:
         print(f"TỔNG LỖI: {len(errors)}")
         for err in errors:

@@ -44,3 +44,41 @@ Toàn bộ nhân vật, phông nền và âm thanh dưới đây được tự t
 | Mã tài nguyên | Tệp | Mô tả |
 |---|---|---|
 | `D120-SND01` | `chime.wav` | Âm thanh báo hiệu 2 nốt Đô-Mi tổng hợp 16-bit PCM nguyên bản |
+
+## 4. Tài nguyên bổ sung Lô 1 (Robot & điều phối — 18 nhân vật + 10 phông nền)
+
+### Nhân vật SVG bổ sung (`D120-SP19` .. `D120-SP36`)
+| Mã tài nguyên | Khóa | Mô tả | Tệp SVG gốc |
+|---|---|---|---|
+| `D120-SP19` | `sp-bookbot` | Robot xe đẩy thư viện (2 trạng thái: sẵn tải / đầy kệ) | `assets/sprites/bookbot-ok.svg`, `assets/sprites/bookbot-full.svg` |
+| `D120-SP20` | `sp-mailcart` | Xe bưu phẩm khuôn viên (2 trạng thái: thường / hỏa tốc) | `assets/sprites/mailcart-ok.svg`, `assets/sprites/mailcart-urgent.svg` |
+| `D120-SP21` | `sp-medbot` | Robot khay y tế học đường (2 trạng thái: chuẩn / ưu tiên) | `assets/sprites/medbot-ok.svg`, `assets/sprites/medbot-urgent.svg` |
+| `D120-SP22` | `sp-waterbot` | Robot tưới cây vườn trường (2 trạng thái: đủ nước / dự phòng thấp) | `assets/sprites/waterbot-ok.svg`, `assets/sprites/waterbot-low.svg` |
+| `D120-SP23` | `sp-shuttlebus` | Xe buýt học sinh điện (2 trạng thái: đón khách / đủ chỗ) | `assets/sprites/shuttle-ok.svg`, `assets/sprites/shuttle-full.svg` |
+| `D120-SP24` | `sp-crane` | Cần trục cầu cảng mini (2 trạng thái: móc rỗng / mang kiện) | `assets/sprites/crane-ok.svg`, `assets/sprites/crane-load.svg` |
+| `D120-SP25` | `sp-ferry` | Phà sông Hàn tự hành (2 trạng thái: cập bến / qua sông) | `assets/sprites/ferry-ok.svg`, `assets/sprites/ferry-go.svg` |
+| `D120-SP26` | `sp-recyclebot` | Robot phân loại rác xanh (2 trạng thái: thùng rỗng / đầy tải) | `assets/sprites/recycle-ok.svg`, `assets/sprites/recycle-full.svg` |
+| `D120-SP27` | `sp-drone-parcel` | Thiết bị giao hàng dây cáp (2 trạng thái: bay thường / chuyển hướng) | `assets/sprites/cable-ok.svg`, `assets/sprites/cable-alt.svg` |
+| `D120-SP28` | `sp-gatebot` | Rô-bốt gác cổng barie (2 trạng thái: làn mở / chặn quá tải) | `assets/sprites/gatebot-open.svg`, `assets/sprites/gatebot-stop.svg` |
+| `D120-SP29` | `sp-labcart` | Xe mẫu thí nghiệm STEM (2 trạng thái: an toàn / cần xả tải) | `assets/sprites/labcart-ok.svg`, `assets/sprites/labcart-warn.svg` |
+| `D120-SP30` | `sp-printbot` | Robot chuyển phiếu bài tập (2 trạng thái: đủ giấy / nạp giấy) | `assets/sprites/printbot-ok.svg`, `assets/sprites/printbot-low.svg` |
+| `D120-SP31` | `sp-lockerbot` | Robot tủ gửi đồ thông minh (2 trạng thái: còn ngăn / hết ngăn) | `assets/sprites/locker-ok.svg`, `assets/sprites/locker-full.svg` |
+| `D120-SP32` | `sp-forklift` | Xe nâng kho dụng cụ thể thao (2 trạng thái: bình thường / quá tải) | `assets/sprites/forklift-ok.svg`, `assets/sprites/forklift-max.svg` |
+| `D120-SP33` | `sp-sweeper` | Robot quét sân trường (2 trạng thái: đang quét / đổ thùng) | `assets/sprites/sweeper-ok.svg`, `assets/sprites/sweeper-full.svg` |
+| `D120-SP34` | `sp-elevator` | Thang tời sách liên tầng (2 trạng thái: sẵn tải / vượt tải) | `assets/sprites/elev-ok.svg`, `assets/sprites/elev-max.svg` |
+| `D120-SP35` | `sp-dispatch-hub` | Rô-bốt trung tâm điều phối làn (2 trạng thái: 1 làn / bật dự phòng) | `assets/sprites/hub-normal.svg`, `assets/sprites/hub-backup.svg` |
+| `D120-SP36` | `sp-traffic-guide` | Rô-bốt chỉ dẫn lối vòng (2 trạng thái: đường thẳng / đường vòng) | `assets/sprites/guide-direct.svg`, `assets/sprites/guide-detour.svg` |
+
+### Phông nền SVG bổ sung (`D120-BG13` .. `D120-BG22`)
+| Mã tài nguyên | Khóa | Mô tả | Tệp SVG gốc |
+|---|---|---|---|
+| `D120-BG13` | `bg-library-lanes` | Sơ đồ 3 quầy thư viện & hành lang xe sách | `assets/backdrops/bg-library-lanes.svg` |
+| `D120-BG14` | `bg-schedule-board` | Bảng điều phối lịch hẹn 3 khung giờ | `assets/backdrops/bg-schedule-board.svg` |
+| `D120-BG15` | `bg-port-dock` | Bến cảng container & ray cần trục mini | `assets/backdrops/bg-port-dock.svg` |
+| `D120-BG16` | `bg-queue-lanes` | Sân điều phối 2 làn phục vụ & khu hàng chờ FIFO | `assets/backdrops/bg-queue-lanes.svg` |
+| `D120-BG17` | `bg-campus-corridor` | Hành lang trường học có tuyến thẳng và tuyến vòng tránh kẹt | `assets/backdrops/bg-campus-corridor.svg` |
+| `D120-BG18` | `bg-garden-zones` | Vườn thực nghiệm 3 luống cây & bồn nước dự phòng | `assets/backdrops/bg-garden-zones.svg` |
+| `D120-BG19` | `bg-clinic-wings` | Khu y tế học đường: Phòng Khẩn, Phòng Khám & Kho vật tư | `assets/backdrops/bg-clinic-wings.svg` |
+| `D120-BG20` | `bg-river-piers` | Hai bờ sông & bến phà điều phối chuyến | `assets/backdrops/bg-river-piers.svg` |
+| `D120-BG21` | `bg-smart-depot` | Trạm kho thông minh hai khoang & cân tải trọng | `assets/backdrops/bg-smart-depot.svg` |
+| `D120-BG22` | `bg-overflow-hub` | Trung tâm điều phối có làn chính & làn dự phòng tự động | `assets/backdrops/bg-overflow-hub.svg` |
