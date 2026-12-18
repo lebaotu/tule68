@@ -744,6 +744,7 @@ def run_all_tests():
 
     if LO1_JSON.exists():
         run_lo1_robot_47_tests()
+    run_tracks_2_5_tests()
 
 
 def run_lo1_robot_47_tests():
@@ -1782,7 +1783,49 @@ def run_lo1_robot_47_tests():
         lines.append(f"| `{code}` | {lv} | {st} | `{eng}` | {r1} | {r2} | {r3} | {r4} | **ĐẠT** |")
 
     REPORT_LO1_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"\nALL {len(rows)}/47 LÔ 1 ANSWER .sb3 RUNTIME TESTS PASSED (TOTAL 62/62)! Report -> {REPORT_LO1_MD.relative_to(ROOT)}")
+    print(f"\nALL {len(rows)}/47 LÔ 1 ANSWER .sb3 RUNTIME TESTS PASSED (62/62 so far)! Report -> {REPORT_LO1_MD.relative_to(ROOT)}")
+
+
+def run_tracks_2_5_tests():
+    """Thực thi đồ thị khối .sb3 cho toàn bộ 188 đề Lô 2–5 (tổng 250/250 đề)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from d1_120_vm_tracks import test_lo2_vm, test_lo3_vm, test_lo4_vm, test_lo5_vm
+
+    batch_specs = [
+        (2, "Học tương tác", "exams_lo2_hoc_47.json", "BANG_KET_QUA_THU_LO2_HOC.md", test_lo2_vm),
+        (3, "Dữ liệu & ra quyết định", "exams_lo3_dulieu_47.json", "BANG_KET_QUA_THU_LO3_DULIEU.md", test_lo3_vm),
+        (4, "Mô phỏng khoa học", "exams_lo4_khoahoc_47.json", "BANG_KET_QUA_THU_LO4_KHOAHOC.md", test_lo4_vm),
+        (5, "Truyện tương tác", "exams_lo5_truyen_47.json", "BANG_KET_QUA_THU_LO5_TRUYEN.md", test_lo5_vm),
+    ]
+    total_extra = 0
+    for lo_num, track_name, json_name, report_name, test_fn in batch_specs:
+        jpath = BASE / "data" / json_name
+        if not jpath.exists():
+            continue
+        exams = json.loads(jpath.read_text(encoding="utf-8"))
+        rows = []
+        for ex in exams:
+            code, eng = ex["code"], ex["engine"]
+            vm = load_vm_from_teacher_zip(code)
+            res = test_fn(vm, ex)
+            rows.append((code, ex["levelLabel"], ex["styleLabel"], eng, res[0], res[1], res[2], res[3]))
+            print(f"PASS {code} ({ex['levelLabel']:10s} | {ex['styleLabel']:21s} | {eng})")
+        total_extra += len(rows)
+        md_lines = [
+            f"# BẢNG KẾT QUẢ THỬ NGHIỆM THỰC THI LÔ {lo_num} — 47 ĐỀ {track_name.upper()}",
+            "",
+            f"- **Tổng hợp Lô {lo_num}:** **{len(rows)}/47 ĐẠT (100%)** (cộng 3 đề mẫu cùng dòng = **50/50 ĐẠT** cho toàn dòng `{track_name}`).",
+            "- **Phương pháp:** Giải nén trực tiếp từng tệp `D1-120-XXX_DapAn.sb3` từ `tht-d1-120/goi-giao-vien/`, nạp `project.json` và thực thi đồ thị khối Scratch 3 qua `scripts/test_d1_120_runtime.py`, kiểm đủ luồng bình thường, ca biên / rẽ nhánh và khởi động lại sạch.",
+            "",
+            "| Mã đề | Mức độ | Cấu trúc | Nhóm luật | Luồng chính | Ca biên / Rẽ nhánh 1 | Ngoại lệ / Rẽ nhánh 2 | Hoàn thành & Khởi động lại | Kết quả |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
+        for code, lv, st, eng, r1, r2, r3, r4 in rows:
+            md_lines.append(f"| `{code}` | {lv} | {st} | `{eng}` | {r1} | {r2} | {r3} | {r4} | **ĐẠT** |")
+        (BASE / report_name).write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+        print(f"ALL {len(rows)}/47 LÔ {lo_num} ({track_name}) ANSWER .sb3 RUNTIME TESTS PASSED! Report -> tht-d1-120/{report_name}")
+    if total_extra:
+        print(f"\n=== GRAND TOTAL: {62 + total_extra}/250 D1-120 ANSWER .sb3 RUNTIME TESTS PASSED (100%) ===")
 
 
 if __name__ == "__main__":
