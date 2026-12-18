@@ -118,6 +118,180 @@ def check_sprite3_bytes(raw: bytes, label: str, errors: list):
                     errors.append(f"{label}: sai MD5 {fn} trong .sprite3")
 
 
+def extract_sb3_logic_fingerprint(pj: dict) -> str:
+    """
+    Trích xuất dấu vân tay cấu trúc luật quyết định từ đồ thị khối Scratch 3 (project.json):
+    - Bỏ qua tên biến, tên danh sách, tên nhân vật/trang phục/phông nền, phím bấm, chuỗi hiển thị,
+      tọa độ, âm thanh, hằng số ngưỡng cụ thể và khung màn chào/khởi động lại.
+    - Chỉ giữ cây điều kiện (if/if_else), toán tử so sánh/số học/logic, thao tác danh sách (đầu/cuối/chứa),
+      chiều tăng/giảm biến và cấu trúc luồng xử lý của các nhánh điều phối.
+    -> Đổi tên, nhân vật, phím, ngưỡng số, bố cục PDF hay hiệu ứng vẫn cho CÙNG một dấu vân tay!
+    """
+    targets = pj.get("targets", [])
+    if len(targets) < 2:
+        return "EMPTY"
+    main_sp = targets[1]
+    blocks = main_sp.get("blocks", {})
+
+    COSMETIC_OPS = {
+        "looks_say", "looks_sayforsecs", "looks_switchcostumeto", "looks_switchbackdropto",
+        "looks_show", "looks_hide", "motion_gotoxy", "motion_changexby", "motion_changeyby",
+        "sound_play", "control_wait",
+    }
+
+    def norm_const(val_str):
+        try:
+            f = float(str(val_str).strip())
+            if f == 0:
+                return "0"
+            return "+K" if f > 0 else "-K"
+        except Exception:
+            return "STR"
+
+    def make_var_slotter():
+        slots = {}
+        def slot(name):
+            if name not in slots:
+                slots[name] = f"v{len(slots)}"
+            return slots[name]
+        return slot
+
+    def norm_input(inp, vslot):
+        if not inp or not isinstance(inp, list) or len(inp) < 2:
+            return "_"
+        payload = inp[1]
+        if isinstance(payload, list):
+            tag = payload[0]
+            if tag in (4, 5, 6, 7, 8):
+                return norm_const(payload[1])
+            if tag in (10, 11):
+                return norm_const(payload[1])
+            if tag == 12:
+                return f"V({vslot(payload[1])})"
+            return "LIT"
+        if isinstance(payload, str) and payload in blocks:
+            return norm_expr(payload, vslot)
+        return "_"
+
+    def norm_expr(bid, vslot):
+        b = blocks[bid]
+        op = b["opcode"]
+        ins = b.get("inputs", {})
+        flds = b.get("fields", {})
+        if op in ("operator_equals", "operator_gt", "operator_lt", "operator_and", "operator_or"):
+            a = norm_input(ins.get("OPERAND1"), vslot)
+            c = norm_input(ins.get("OPERAND2"), vslot)
+            return f"{op}({a},{c})"
+        if op == "operator_not":
+            return f"NOT({norm_input(ins.get('OPERAND'), vslot)})"
+        if op in ("operator_add", "operator_subtract", "operator_multiply", "operator_divide", "operator_mod"):
+            a = norm_input(ins.get("NUM1"), vslot)
+            c = norm_input(ins.get("NUM2"), vslot)
+            return f"{op}({a},{c})"
+        if op == "operator_mathop":
+            fn = flds.get("OPERATOR", ["?"])[0]
+            return f"MATH_{fn}({norm_input(ins.get('NUM'), vslot)})"
+        if op == "operator_join":
+            return "JOIN"
+        if op == "data_lengthoflist":
+            return f"LLEN({vslot('L:' + flds['LIST'][0])})"
+        if op == "data_listcontainsitem":
+            return f"LHAS({vslot('L:' + flds['LIST'][0])},{norm_input(ins.get('ITEM'), vslot)})"
+        if op == "data_itemoflist":
+            idx_raw = ins.get("INDEX")
+            idx_s = norm_input(idx_raw, vslot)
+            if isinstance(idx_raw, list) and len(idx_raw) >= 2 and isinstance(idx_raw[1], list) and str(idx_raw[1][1]) == "1":
+                idx_s = "FIRST"
+            elif isinstance(idx_raw, list) and len(idx_raw) >= 2 and isinstance(idx_raw[1], str) and blocks.get(idx_raw[1], {}).get("opcode") == "data_lengthoflist":
+                idx_s = "LAST"
+            return f"LITEM({vslot('L:' + flds['LIST'][0])},{idx_s})"
+        if op == "sensing_answer":
+            return "ANS"
+        return op
+
+    def norm_chain(start_bid, vslot):
+        out = []
+        bid = start_bid
+        while bid and bid in blocks:
+            b = blocks[bid]
+            op = b["opcode"]
+            ins = b.get("inputs", {})
+            flds = b.get("fields", {})
+            if op in COSMETIC_OPS:
+                pass
+            elif op == "data_setvariableto":
+                out.append(f"SET({vslot(flds['VARIABLE'][0])},{norm_input(ins.get('VALUE'), vslot)})")
+            elif op == "data_changevariableby":
+                out.append(f"CHG({vslot(flds['VARIABLE'][0])},{norm_input(ins.get('VALUE'), vslot)})")
+            elif op == "data_addtolist":
+                out.append(f"LADD({vslot('L:' + flds['LIST'][0])})")
+            elif op == "data_deletealloflist":
+                out.append(f"LCLR({vslot('L:' + flds['LIST'][0])})")
+            elif op == "data_deleteoflist":
+                idx_raw = ins.get("INDEX")
+                idx_s = norm_input(idx_raw, vslot)
+                if isinstance(idx_raw, list) and len(idx_raw) >= 2 and isinstance(idx_raw[1], list) and str(idx_raw[1][1]) == "1":
+                    idx_s = "FIRST"
+                elif isinstance(idx_raw, list) and len(idx_raw) >= 2 and isinstance(idx_raw[1], str) and blocks.get(idx_raw[1], {}).get("opcode") == "data_lengthoflist":
+                    idx_s = "LAST"
+                out.append(f"LDEL({vslot('L:' + flds['LIST'][0])},{idx_s})")
+            elif op == "sensing_askandwait":
+                out.append("ASK")
+            elif op == "event_broadcast":
+                out.append("BCAST")
+            elif op == "control_if":
+                cond = norm_input(ins.get("CONDITION"), vslot)
+                sub = ins.get("SUBSTACK")
+                body = norm_chain(sub[1], vslot) if sub and len(sub) >= 2 and sub[1] else []
+                out.append(f"IF({cond})[{';'.join(body)}]")
+            elif op == "control_if_else":
+                cond = norm_input(ins.get("CONDITION"), vslot)
+                s1 = ins.get("SUBSTACK")
+                s2 = ins.get("SUBSTACK2")
+                b1 = norm_chain(s1[1], vslot) if s1 and len(s1) >= 2 and s1[1] else []
+                b2 = norm_chain(s2[1], vslot) if s2 and len(s2) >= 2 and s2[1] else []
+                out.append(f"IFE({cond})[{';'.join(b1)}|{';'.join(b2)}]")
+            elif op in ("control_repeat", "control_repeat_until"):
+                sub = ins.get("SUBSTACK")
+                body = norm_chain(sub[1], vslot) if sub and len(sub) >= 2 and sub[1] else []
+                out.append(f"{op}[{';'.join(body)}]")
+            bid = b.get("next")
+        return out
+
+    # Collect canonical gameplay handler trees (ignoring lifecycle reset/welcome navigation hats)
+    vslot = make_var_slotter()
+    # First collect global variable slot order deterministically by walking sorted handler structures individually
+    handlers = []
+    for bid, b in blocks.items():
+        if not b.get("topLevel"):
+            continue
+        op = b["opcode"]
+        if op != "event_whenkeypressed":
+            continue
+        kopt = str(b.get("fields", {}).get("KEY_OPTION", [""])[0]).lower()
+        if kopt in ("r", "q", "space"):
+            continue
+        # Unwrap outermost single `if (Status == "Đang chạy")` wrapper if present
+        start = b.get("next")
+        if start and start in blocks:
+            sb = blocks[start]
+            if sb["opcode"] == "control_if" and sb.get("next") is None:
+                c_inp = sb.get("inputs", {}).get("CONDITION")
+                if c_inp and len(c_inp) >= 2 and isinstance(c_inp[1], str):
+                    cb = blocks.get(c_inp[1], {})
+                    if cb.get("opcode") == "operator_equals":
+                        sub = sb.get("inputs", {}).get("SUBSTACK")
+                        if sub and len(sub) >= 2 and sub[1]:
+                            start = sub[1]
+        local_slot = make_var_slotter()
+        tree = ";".join(norm_chain(start, local_slot))
+        if tree:
+            handlers.append(tree)
+    handlers.sort()
+    raw_sig = " || ".join(handlers)
+    return hashlib.sha256(raw_sig.encode("utf-8")).hexdigest()[:16]
+
+
 def pdf_pages(pdf_path: pathlib.Path) -> int:
     pdfinfo_bin = shutil.which("pdfinfo")
     if not pdfinfo_bin:
@@ -174,9 +348,16 @@ def main():
         BASE / "assets" / "assets-catalog.json",
         BASE / "assets" / "MANIFEST_TAI_NGUYEN.md",
         BASE / "RA_SOAT_CHONG_TRUNG.md",
+        BASE / "BANG_DOI_CHIEU_CO_CHE_LO1.md",
     ):
         if not req_file.exists():
             errors.append(f"Thiếu tệp tài liệu: {req_file.relative_to(ROOT)}")
+
+    comp_txt = (BASE / "BANG_DOI_CHIEU_CO_CHE_LO1.md").read_text(encoding="utf-8") if (BASE / "BANG_DOI_CHIEU_CO_CHE_LO1.md").exists() else ""
+    if has_lo1:
+        for e_l1 in exams_lo1:
+            if f"`{e_l1['code']}`" not in comp_txt:
+                errors.append(f"BANG_DOI_CHIEU_CO_CHE_LO1.md thiếu dòng đối chiếu cho {e_l1['code']}")
 
     catalog = json.loads((BASE / "assets" / "assets-catalog.json").read_text(encoding="utf-8"))
     for sp_k, sp in catalog.get("sprites", {}).items():
@@ -195,6 +376,8 @@ def main():
 
     # 5. Per-exam checks: metadata, anti-duplication, SVGs, PDF, Student ZIP, Teacher ZIP
     seen_codes, seen_titles, seen_sigs = set(), set(), set()
+    seen_engines = {}
+    seen_sb3_fps = {}
     page_counts = {}
     for ex in exams:
         code = ex["code"]
@@ -276,6 +459,12 @@ def main():
                     if any(leak in n for leak in ("DapAn", "HuongDanCham", "BangThuNghiem", "GiaoVien")):
                         errors.append(f"{code}: LỘ TỆP ĐÁP ÁN trong gói học sinh: {n}")
 
+        if eng := ex.get("engine"):
+            if eng in seen_engines:
+                errors.append(f"{code}: trùng nhóm luật/engine '{eng}' với {seen_engines[eng]}")
+            else:
+                seen_engines[eng] = code
+
         # Teacher ZIP check (answer .sb3, marking guide, test table)
         gv_zip = BASE / "goi-giao-vien" / f"{code}_GiaoVien.zip"
         if not gv_zip.exists():
@@ -288,7 +477,13 @@ def main():
                     if req not in names:
                         errors.append(f"{code}: gói giáo viên thiếu {req}")
                 if ans_name in names:
-                    check_sb3_bytes(zf.read(ans_name), ans_name, True, errors)
+                    pj = check_sb3_bytes(zf.read(ans_name), ans_name, True, errors)
+                    if pj is not None:
+                        fp = extract_sb3_logic_fingerprint(pj)
+                        if fp in seen_sb3_fps:
+                            errors.append(f"{code}: TRÙNG CƠ CHẾ ĐỒ THỊ KHỐI .sb3 ({fp}) với {seen_sb3_fps[fp]}")
+                        else:
+                            seen_sb3_fps[fp] = code
 
     # 6. Forbidden words / AI branding scan across all text/md/json/svg files in tht-d1-120
     for p in BASE.rglob("*"):
@@ -305,6 +500,7 @@ def main():
     print(f"Cấu trúc đề         : Thanh Khê = {styles['thanh_khe']}, TP Đà Nẵng = {styles['da_nang']}")
     print(f"Kho 750 đề cũ       : {len(old_codes)} đề (0 trùng mã, 0 trùng tên)")
     print(f"Phân bố trang PDF   : {dict(sorted(pg_dist.items()))} (tất cả trong 2–4 trang)")
+    print(f"Dấu vân tay .sb3    : {len(seen_sb3_fps)}/{len(exams)} độc nhất (0 trùng cơ chế)")
     if errors:
         print(f"TỔNG LỖI: {len(errors)}")
         for err in errors:

@@ -1184,6 +1184,546 @@ def run_lo1_robot_47_tests():
             reset_exam(vm, ex)
             assert vm.vars["Quỹ thời gian"] == bud and vm.vars["Chặn thẳng"] == 0 and len(vm.lists["Nhật ký tuyến"]) == 0
             res = (f"Thẳng mở đi -{tdir}p OK", f"Kẹt thẳng tự đổi Vòng -{tdet}p", "Kẹt kép dừng an toàn (Quỹ >= 0)", f"Đạt {goal} chuyến + đặt lại sạch")
+        elif eng == "E_COOLDOWN_GAP":
+            gap, goal = p["gap"], p["goal"]
+            vm.press_key("1")  # Chuyến 1 (Nhịp=3 -> 0)
+            assert vm.vars["Chuyến đã xuất"] == 1 and vm.vars["Nhịp giãn cách"] == 0
+            # Ngay dưới ngưỡng (2 nhịp < 3) -> bị chặn!
+            vm.press_key("t")
+            vm.press_key("t")
+            assert vm.vars["Nhịp giãn cách"] == 2
+            vm.press_key("1")
+            assert vm.vars["Chuyến đã xuất"] == 1 and vm.vars["Lỗi xuất sát giờ"] == 1
+            # Đúng ngưỡng (nhịp thứ 3) -> xuất chuyến 2!
+            vm.press_key("t")
+            vm.press_key("1")
+            assert vm.vars["Chuyến đã xuất"] == 2 and vm.vars["Nhịp giãn cách"] == 0
+            # Vượt ngưỡng (4 nhịp > 3) -> xuất chuyến 3 hoàn thành!
+            for _ in range(4):
+                vm.press_key("t")
+            vm.press_key("1")
+            assert vm.vars["Chuyến đã xuất"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Nhịp giãn cách"] == gap and vm.vars["Chuyến đã xuất"] == 0 and vm.vars["Lỗi xuất sát giờ"] == 0
+            res = ("Chờ 2 < 3 nhịp: chặn xuất (Lỗi=1)", "Đủ 3 nhịp: mở khóa xuất chuyến 2", "Chờ 4 > 3 nhịp: xuất chuyến 3 OK", "Đạt 3 chuyến + đặt lại sạch")
+
+        elif eng == "E_LIFO_STACK":
+            smax, goal = p["smax"], p["goal"]
+            vm.press_key("x")  # rỗng -> không tăng
+            assert vm.vars["Đã bốc ra"] == 0
+            vm.press_key("1")  # Thùng Gỗ
+            vm.press_key("1")  # Thùng Gỗ
+            vm.press_key("2")  # Thùng Nhựa (3/4)
+            assert len(vm.lists["Chồng thùng"]) == 3
+            vm.press_key("2")  # Thùng Nhựa (4/4 đúng trần!)
+            assert len(vm.lists["Chồng thùng"]) == smax
+            vm.press_key("1")  # vượt trần 5 -> bị chặn!
+            assert len(vm.lists["Chồng thùng"]) == smax and vm.vars["Lỗi vượt tầng"] == 1
+            # LIFO: lấy phần tử CUỐI ("Thùng Nhựa", ngược FIFO!)
+            vm.press_key("x")
+            assert vm.vars["Thùng vừa lấy"] == "Thùng Nhựa" and len(vm.lists["Chồng thùng"]) == 3
+            for _ in range(goal - 1):
+                vm.press_key("x")
+            assert vm.vars["Thùng vừa lấy"] == "Thùng Gỗ" and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert len(vm.lists["Chồng thùng"]) == 0 and vm.vars["Đã bốc ra"] == 0 and vm.vars["Lỗi vượt tầng"] == 0
+            res = ("Xếp 3 < 4 tầng OK", "Đúng 4/4 tầng báo đầy", "Tầng 5 bị chặn; X lấy đỉnh 'Thùng Nhựa' (LIFO)", "Bốc đủ 4 thùng + đặt lại sạch")
+
+        elif eng == "E_ROUND_ROBIN":
+            goal = p["goal"]
+            vm.press_key("1")
+            vm.press_key("3")  # nhảy cóc 1->3 hợp lệ (khác E001!)
+            assert vm.vars["Lượt hợp lệ"] == 2 and vm.vars["Cổng vừa chạy"] == 3
+            vm.press_key("3")  # lặp cổng 3 -> bị chặn!
+            assert vm.vars["Lượt hợp lệ"] == 2 and vm.vars["Lỗi lặp cổng"] == 1
+            for k in ("2", "1", "3"):
+                vm.press_key(k)
+            assert vm.vars["Lượt hợp lệ"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Cổng vừa chạy"] == 0 and vm.vars["Lượt hợp lệ"] == 0 and vm.vars["Lỗi lặp cổng"] == 0
+            res = ("Nhảy cóc 1→3 hợp lệ (khác E001)", "Đổi sang cổng khác luôn mở", "Lặp cổng 3→3 bị chặn (Lỗi=1)", "Đủ 5 lượt + đặt lại sạch")
+
+        elif eng == "E_PAIR_BUNDLE":
+            need, goal = p["need"], p["goal"]
+            # 3 Toán + 1 Văn (tổng 4 nhưng thiếu Văn < 2!) -> bị chặn!
+            for k in ("1", "1", "1", "2", "g"):
+                vm.press_key(k)
+            assert vm.vars["Bộ đã giao"] == 0 and vm.vars["Lỗi thiếu bộ"] == 1 and vm.vars["Bó Toán"] == 3 and vm.vars["Bó Văn"] == 1
+            # Thêm 1 Văn (3/2) -> bấm G xuất bộ 1 & BẢO LƯU 1 Bó Toán dư!
+            vm.press_key("2")
+            vm.press_key("g")
+            assert vm.vars["Bộ đã giao"] == 1 and vm.vars["Bó Toán"] == 1 and vm.vars["Bó Văn"] == 0
+            # Dùng phần dư 1 Toán: chỉ cần +1 Toán + 2 Văn để xuất bộ 2!
+            for k in ("1", "2", "2", "g"):
+                vm.press_key(k)
+            assert vm.vars["Bộ đã giao"] == goal and vm.vars["Bó Toán"] == 0 and vm.vars["Bó Văn"] == 0 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Bó Toán"] == 0 and vm.vars["Bó Văn"] == 0 and vm.vars["Bộ đã giao"] == 0 and vm.vars["Lỗi thiếu bộ"] == 0
+            res = ("3 Toán + 1 Văn bấm G bị chặn thiếu bộ", "3 Toán + 2 Văn xuất bộ 1 & giữ dư 1 Toán", "Dùng dư 1 Toán +1T/+2V xuất bộ 2 OK", "Đủ 2 bộ + đặt lại sạch")
+
+        elif eng == "E_TEMP_BAND":
+            t0, tmin, tmax, goal = p["t0"], p["tmin"], p["tmax"], p["goal"]
+            # Vượt biên trên (5 -> 7 -> 9 > 8) -> chặn!
+            vm.press_key("1")
+            vm.press_key("1")
+            assert vm.vars["Nhiệt độ (°C)"] == 9
+            vm.press_key("g")
+            assert vm.vars["Chuyến đạt chuẩn"] == 0 and vm.vars["Lỗi sai nhiệt"] == 1
+            # Trong dải & đúng biên trên (9-3=6 OK, 6+2=8 đúng biên trên OK!)
+            vm.press_key("2")
+            vm.press_key("g")
+            vm.press_key("1")
+            assert vm.vars["Nhiệt độ (°C)"] == 8
+            vm.press_key("g")
+            assert vm.vars["Chuyến đạt chuẩn"] == 2
+            # Dưới biên dưới (8-3-3-3 = -1 < 2) -> chặn quá lạnh!
+            vm.press_key("2")
+            vm.press_key("2")
+            vm.press_key("2")
+            assert vm.vars["Nhiệt độ (°C)"] == -1
+            vm.press_key("g")
+            assert vm.vars["Chuyến đạt chuẩn"] == 2 and vm.vars["Lỗi sai nhiệt"] == 2
+            # Đưa về đúng biên dưới 2°C (-1+2+2=3 -> OK)
+            vm.press_key("1")
+            vm.press_key("1")
+            vm.press_key("g")
+            assert vm.vars["Chuyến đạt chuẩn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Nhiệt độ (°C)"] == t0 and vm.vars["Chuyến đạt chuẩn"] == 0 and vm.vars["Lỗi sai nhiệt"] == 0
+            res = ("Dưới 2°C (-1°C) chặn quá lạnh", "Đúng biên 8°C & trong dải giao OK", "Trên 8°C (9°C) chặn quá ấm", "Đủ 3 chuyến + đặt lại sạch")
+
+        elif eng == "E_ONEWAY_LOCK":
+            goal = p["goal"]
+            vm.press_key("1")
+            vm.press_key("1")  # 2 xe chiều Đi trong hành lang
+            assert vm.vars["Chiều khóa"] == "Đi" and vm.vars["Xe trong hành lang"] == 2
+            vm.press_key("2")  # ngược chiều -> chặn!
+            assert vm.vars["Lỗi ngược chiều"] == 1
+            vm.press_key("x")  # còn 1 xe Đi -> vẫn khóa chiều Về!
+            assert vm.vars["Xe trong hành lang"] == 1
+            vm.press_key("2")
+            assert vm.vars["Lỗi ngược chiều"] == 2
+            vm.press_key("x")  # về 0 -> mở khóa Trống!
+            assert vm.vars["Xe trong hành lang"] == 0 and vm.vars["Chiều khóa"] == "Trống"
+            vm.press_key("2")
+            vm.press_key("x")
+            assert vm.vars["Xe qua an toàn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Chiều khóa"] == "Trống" and vm.vars["Xe trong hành lang"] == 0 and vm.vars["Lỗi ngược chiều"] == 0
+            res = ("2 xe cùng chiều nối đuôi OK", "Còn 1 xe trong hầm vẫn khóa chiều Về", "Về 0 xe tự mở khóa cho chiều Về", "Đủ 3 lượt + đặt lại sạch")
+
+        elif eng == "E_ODD_EVEN_GATE":
+            goal = p["goal"]
+            vm.press_key("2")  # phiếu 1 (lẻ) vào Chẵn -> chặn!
+            assert vm.vars["Số phiếu hiện tại"] == 1 and vm.vars["Lỗi sai cổng"] == 1
+            vm.press_key("1")  # phiếu 1 -> Lẻ OK -> nhảy phiếu 2
+            assert vm.vars["Số phiếu hiện tại"] == 2 and vm.vars["Phân luồng đúng"] == 1
+            vm.press_key("1")  # phiếu 2 (chẵn) vào Lẻ -> chặn!
+            assert vm.vars["Số phiếu hiện tại"] == 2 and vm.vars["Lỗi sai cổng"] == 2
+            for k in ("2", "1", "2"):
+                vm.press_key(k)
+            assert vm.vars["Phân luồng đúng"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Số phiếu hiện tại"] == 1 and vm.vars["Phân luồng đúng"] == 0 and vm.vars["Lỗi sai cổng"] == 0
+            res = ("Phiếu lẻ 1 bấm Chẵn bị chặn", "Phiếu 1→Lẻ, 2→Chẵn đúng mod 2", "Phiếu chẵn 2 bấm Lẻ bị chặn", "Đủ 4 phiếu + đặt lại sạch")
+
+        elif eng == "E_BALANCE_PAIR":
+            goal = p["goal"]
+            vm.press_key("1")  # 1/0 (lệch = 1 OK)
+            assert vm.vars["Khay Trái"] == 1 and vm.vars["Khay Phải"] == 0
+            vm.press_key("1")  # sẽ thành 2/0 (lệch = 2 > 1) -> chặn!
+            assert vm.vars["Khay Trái"] == 1 and vm.vars["Lỗi nghiêng thang"] == 1
+            for k in ("2", "1", "2", "1", "2"):
+                vm.press_key(k)
+                assert abs(vm.vars["Khay Trái"] - vm.vars["Khay Phải"]) <= 1
+            assert vm.vars["Khay Trái"] == 3 and vm.vars["Khay Phải"] == 3 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Khay Trái"] == 0 and vm.vars["Khay Phải"] == 0 and vm.vars["Lỗi nghiêng thang"] == 0
+            res = ("Lệch 0 & 1 nạp hợp lệ", "Đúng ngưỡng lệch 1 giữ an toàn", "Nạp gây lệch 2 bị chặn ngay", "Cân bằng 3/3 + đặt lại sạch")
+
+        elif eng == "E_CHECKPOINT_CHAIN":
+            goal = p["goal"]
+            vm.press_key("2")  # chưa kiểm -> chặn!
+            assert vm.vars["Chuyến an toàn"] == 0 and vm.vars["Lỗi bỏ qua kiểm"] == 1
+            vm.press_key("1")
+            assert vm.vars["Đã kiểm an toàn"] == 1
+            vm.press_key("2")  # rời bến -> tự xóa Đã kiểm = 0!
+            assert vm.vars["Chuyến an toàn"] == 1 and vm.vars["Đã kiểm an toàn"] == 0
+            vm.press_key("2")  # quên kiểm chuyến 2 -> lại bị chặn!
+            assert vm.vars["Chuyến an toàn"] == 1 and vm.vars["Lỗi bỏ qua kiểm"] == 2
+            for k in ("1", "2", "1", "2"):
+                vm.press_key(k)
+            assert vm.vars["Chuyến an toàn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Đã kiểm an toàn"] == 0 and vm.vars["Chuyến an toàn"] == 0 and vm.vars["Lỗi bỏ qua kiểm"] == 0
+            res = ("Chưa kiểm bấm 2 bị chặn", "1→2 rời bến & tự xóa dấu kiểm=0", "Chuyến 2 bấm 2 ngay lại bị chặn", "Đủ 3 chuyến + đặt lại sạch")
+
+        elif eng == "E_QUOTA_PER_ZONE":
+            qA, qB = p["qA"], p["qB"]
+            vm.press_key("1")  # 1/2
+            vm.press_key("1")  # 2/2 (hợp lệ dù Bãi B đang 0/2!)
+            assert vm.vars["Xe bãi A"] == qA and vm.vars["Xe bãi B"] == 0
+            vm.press_key("1")  # vượt định mức A -> chặn!
+            assert vm.vars["Xe bãi A"] == qA and vm.vars["Lỗi vượt định mức"] == 1
+            vm.press_key("2")
+            vm.press_key("2")
+            assert vm.vars["Xe bãi B"] == qB and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Xe bãi A"] == 0 and vm.vars["Xe bãi B"] == 0 and vm.vars["Lỗi vượt định mức"] == 0
+            res = ("Bãi A 1/2 dưới mức OK", "Bãi A 2/2 đúng mức (độc lập B)", "Bãi A 3/2 chặn; Bãi B vẫn nhận 2/2", "Đủ 2/2 & 2/2 + đặt lại sạch")
+
+        elif eng == "M_TOKEN_BUCKET":
+            tmax, goal = p["tmax"], p["goal"]
+            vm.press_key("t")  # đang 3/3 bấm T không vượt 3!
+            assert vm.vars["Thẻ hiện có"] == tmax
+            vm.press_key("1")  # -2 -> còn 1 thẻ
+            assert vm.vars["Thẻ hiện có"] == 1 and vm.vars["Chuyến xong"] == 1
+            vm.press_key("1")  # cần 2 > 1 -> bị chặn!
+            assert vm.vars["Lần thiếu thẻ"] == 1 and vm.vars["Thẻ hiện có"] == 1
+            vm.press_key("2")  # -1 -> về đúng 0 thẻ hợp lệ!
+            assert vm.vars["Thẻ hiện có"] == 0 and vm.vars["Chuyến xong"] == 2
+            vm.press_key("t")
+            vm.press_key("t")
+            vm.press_key("2")
+            vm.press_key("2")
+            assert vm.vars["Chuyến xong"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Thẻ hiện có"] == tmax and vm.vars["Chuyến xong"] == 0 and len(vm.lists["Nhật ký thẻ"]) == 0
+            res = ("Đang 3/3 nạp T kẹp đúng 3", "Còn 1 thẻ chạy thường (-1->0) OK", "Còn 1 thẻ chạy nhanh (-2) bị chặn", "Đủ 4 chuyến + đặt lại sạch")
+
+        elif eng == "M_INCOMPATIBLE_CARGO":
+            cmax, goal = p["cmax"], p["goal"]
+            vm.press_key("1")  # Thực phẩm (1/3)
+            vm.press_key("2")  # Hóa chất kỵ nhau -> chặn ngay dù chưa đầy 3!
+            assert vm.vars["Số kiện"] == 1 and vm.vars["Lỗi kỵ hàng"] == 1 and vm.vars["Loại trên boong"] == "Thực phẩm"
+            vm.press_key("1")  # cùng loại OK (2/3)
+            vm.press_key("g")  # xuất phà làm trống boong!
+            assert vm.vars["Loại trên boong"] == "Trống" and vm.vars["Chuyến an toàn"] == 1
+            vm.press_key("2")  # giờ đổi sang Hóa chất OK!
+            vm.press_key("g")
+            assert vm.vars["Chuyến an toàn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Loại trên boong"] == "Trống" and vm.vars["Lỗi kỵ hàng"] == 0 and len(vm.lists["Nhật ký boong"]) == 0
+            res = ("Cùng loại Thực phẩm nạp OK", "Trống boong sau G mở đổi loại", "Trộn Hóa chất lúc 1/3 bị chặn kỵ hàng", "Đủ 2 chuyến + đặt lại sạch")
+
+        elif eng == "M_QUORUM_HANDSHAKE":
+            spots, goal = p["spots"], p["goal"]
+            vm.press_key("g")  # Cổng=0 -> chặn!
+            assert vm.vars["Lỗi thiếu xác nhận"] == 1 and vm.vars["Xe đã vào"] == 0
+            for _ in range(spots):
+                vm.press_key("1")
+                vm.press_key("g")
+            assert vm.vars["Chỗ trống sân"] == 0 and vm.vars["Xe đã vào"] == spots
+            vm.press_key("1")  # Cổng=1 nhưng Chỗ=0 -> vẫn chặn!
+            vm.press_key("g")
+            assert vm.vars["Lỗi thiếu xác nhận"] == 2 and vm.vars["Xe đã vào"] == spots
+            vm.press_key("x")  # xe rời sân trả 1 chỗ!
+            vm.press_key("g")  # giờ đủ Cổng=1 & Chỗ=1 -> vào xe 3!
+            assert vm.vars["Xe đã vào"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Cổng xác nhận"] == 0 and vm.vars["Chỗ trống sân"] == spots and len(vm.lists["Nhật ký cổng"]) == 0
+            res = ("Thiếu Cổng=1 bị chặn", "Đủ Cổng=1 & Chỗ>0 mở barie OK", "Cổng=1 nhưng Chỗ=0 chặn cho tới khi X", "Đủ 3 lượt + đặt lại sạch")
+
+        elif eng == "M_PRIORITY_QUEUE_SPLIT":
+            goal = p["goal"]
+            for _ in range(3):
+                vm.press_key("1")
+            for _ in range(2):
+                vm.press_key("2")
+            seq_out = []
+            for _ in range(goal):
+                vm.press_key("p")
+                seq_out.append(vm.vars["Mục vừa phục vụ"])
+            assert seq_out == ["VIP", "VIP", "Thường", "VIP"], f"Sai tỷ lệ 2:1: {seq_out}"
+            assert vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert len(vm.lists["Hàng VIP"]) == 0 and len(vm.lists["Hàng Thường"]) == 0 and vm.vars["Chuỗi VIP"] == 0
+            res = ("Lượt 1 & 2 rút VIP (Chuỗi=2)", "Đúng lượt 3 xen Thường (2:1)", "Lượt 4 quay lại rút VIP đúng nhịp", "Chuỗi VIP-VIP-Thường-VIP + reset")
+
+        elif eng == "M_TRANSFER_REBALANCE":
+            a0, b0, mins, step = p["a0"], p["b0"], p["mins"], p["step"]
+            total = a0 + b0
+            vm.press_key("2")  # B=4 -> thử chuyển 2 về A làm B=2 < 3 -> chặn sàn!
+            assert vm.vars["Kho A"] == a0 and vm.vars["Kho B"] == b0 and vm.vars["Lần chặn sàn"] == 1
+            vm.press_key("1")  # A->B: 8/6 -> |8-6|=2 <= 2 -> Hoàn thành & bảo toàn tổng 14!
+            assert vm.vars["Kho A"] == 8 and vm.vars["Kho B"] == 6 and vm.vars["Kho A"] + vm.vars["Kho B"] == total
+            assert vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Kho A"] == a0 and vm.vars["Kho B"] == b0 and len(vm.lists["Nhật ký chuyển kho"]) == 0
+            res = ("Bảo toàn tổng A+B=14", "Chuyển A→B đạt đúng |8-6|=2", "Rút B=4 xuống <3 bị chặn sàn", "Cân bằng 8/6 + đặt lại sạch")
+
+        elif eng == "M_SLIDING_WINDOW_LOAD":
+            cmax, goal = p["cmax"], p["goal"]
+            vm.press_key("2")  # 0 trên dây -> không âm
+            assert vm.vars["Đang trên dây"] == 0
+            vm.press_key("1")  # 1/2
+            vm.press_key("1")  # 2/2 đúng trần
+            assert vm.vars["Đang trên dây"] == cmax
+            vm.press_key("1")  # 3/2 -> bị chặn!
+            assert vm.vars["Đang trên dây"] == cmax and vm.vars["Lỗi quá tải dây"] == 1
+            vm.press_key("2")  # hạ 1 -> 1/2 -> mở lại phóng!
+            vm.press_key("1")
+            assert vm.vars["Đang trên dây"] == cmax and vm.vars["Đã cập đích"] == 1
+            for k in ("2", "1", "2", "2"):
+                vm.press_key(k)
+            assert vm.vars["Đã cập đích"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Đang trên dây"] == 0 and vm.vars["Đã cập đích"] == 0 and len(vm.lists["Nhật ký cáp"]) == 0
+            res = ("1/2 cabin dưới trần OK", "2/2 cabin chạm trần đầy", "Phóng cabin 3 bị chặn; hạ 1 mở lại", "Đủ 4 chuyến + đặt lại sạch")
+
+        elif eng == "M_EXPIRE_STEPS":
+            max_age, goal = p["max_age"], p["goal"]
+            vm.press_key("d")
+            vm.press_key("g")  # mới ở ô 1 < 3 -> chưa nộp được!
+            assert vm.vars["Mẫu đạt chuẩn"] == 0
+            vm.press_key("d")
+            vm.press_key("d")  # Ô=3, Tuổi=3 <= 4 -> nộp đạt!
+            vm.press_key("g")
+            assert vm.vars["Mẫu đạt chuẩn"] == 1 and vm.vars["Vị trí ô"] == 0 and vm.vars["Tuổi mẫu"] == 0
+            # Vượt hạn tuổi (W +2, D×3 => Tuổi=5 > 4) -> hủy mẫu!
+            vm.press_key("w")
+            for _ in range(3):
+                vm.press_key("d")
+            assert vm.vars["Tuổi mẫu"] == 5
+            vm.press_key("g")
+            assert vm.vars["Mẫu quá hạn"] == 1 and vm.vars["Mẫu đạt chuẩn"] == 1 and vm.vars["Vị trí ô"] == 0
+            # Đúng ngưỡng tuổi == 4 (D×4 -> Ô=3, Tuổi=4 <= 4) -> vẫn đạt chuẩn!
+            for _ in range(4):
+                vm.press_key("d")
+            assert vm.vars["Tuổi mẫu"] == 4
+            vm.press_key("g")
+            assert vm.vars["Mẫu đạt chuẩn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Vị trí ô"] == 0 and vm.vars["Tuổi mẫu"] == 0 and len(vm.lists["Nhật ký mẫu"]) == 0
+            res = ("Ô=3, Tuổi=3 < 4 nộp đạt", "Đúng ngưỡng Tuổi=4 vẫn đạt chuẩn", "Tuổi=5 > 4 hủy mẫu về Ô=0", "Đủ 2 mẫu + đặt lại sạch")
+
+        elif eng == "M_HEIGHT_SORT_GATE":
+            smax, lmax = p["smax"], p["lmax"]
+            vm.press_key("2")  # cỡ 4 -> Lớn (1/2)
+            vm.press_key("2")  # cỡ 4 -> Lớn (2/2)
+            assert vm.vars["Ngăn Lớn"] == lmax and vm.vars["Ngăn Nhỏ"] == 0
+            vm.press_key("3")  # cỡ 6 (khác phím!) vẫn vào Ngăn Lớn -> bị chặn!
+            assert vm.vars["Ngăn Lớn"] == lmax and vm.vars["Lỗi đầy ngăn"] == 1
+            vm.press_key("1")  # cỡ 2 -> Ngăn Nhỏ vẫn mở!
+            vm.press_key("1")
+            assert vm.vars["Ngăn Nhỏ"] == smax and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Ngăn Nhỏ"] == 0 and vm.vars["Ngăn Lớn"] == 0 and len(vm.lists["Nhật ký phân cỡ"]) == 0
+            res = ("Cỡ 4 tự vào Ngăn Lớn (2/2)", "Cỡ 6 (phím 3) bị chặn do Lớn đầy", "Cỡ 2 (phím 1) vào Ngăn Nhỏ mở", "Đầy 2/2 & 2/2 + đặt lại sạch")
+
+        elif eng == "M_CIRCUIT_BREAKER":
+            trip, goal = p["trip"], p["goal"]
+            vm.press_key("e")
+            vm.press_key("e")  # 2 lỗi < 3 -> vẫn ĐÓNG!
+            assert vm.vars["Trạng thái mạch"] == "ĐÓNG" and vm.vars["Lỗi liên tiếp"] == 2
+            vm.press_key("1")  # in OK -> reset Lỗi liên tiếp về 0!
+            assert vm.vars["Phiếu đã in"] == 1 and vm.vars["Lỗi liên tiếp"] == 0
+            for _ in range(trip):  # 3 lỗi liên tiếp -> TỰ NGẮT!
+                vm.press_key("e")
+            assert vm.vars["Trạng thái mạch"] == "NGẮT" and vm.vars["Lần ngắt mạch"] == 1
+            vm.press_key("1")  # đang NGẮT -> bị khóa!
+            assert vm.vars["Phiếu đã in"] == 1
+            vm.press_key("k")  # khôi phục mạch!
+            assert vm.vars["Trạng thái mạch"] == "ĐÓNG" and vm.vars["Lỗi liên tiếp"] == 0
+            vm.press_key("1")
+            vm.press_key("1")
+            assert vm.vars["Phiếu đã in"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Trạng thái mạch"] == "ĐÓNG" and vm.vars["Lần ngắt mạch"] == 0 and len(vm.lists["Nhật ký cầu dao"]) == 0
+            res = ("2 lỗi < 3 vẫn in & reset lỗi=0", "Đúng 3 lỗi tự NGẮT mạch", "Đang NGẮT khóa [1] chờ [K]", "Khôi phục in 3 phiếu + reset")
+
+        elif eng == "M_TWO_STAGE_PIPELINE":
+            bmax, goal = p["bmax"], p["goal"]
+            vm.press_key("2")  # Đệm=0 -> đói đệm bị chặn!
+            assert vm.vars["Thành phẩm"] == 0 and vm.vars["Lỗi tắc/đói đệm"] == 1
+            vm.press_key("1")
+            vm.press_key("1")  # Đệm=2/2
+            assert vm.vars["Đệm trung gian"] == bmax
+            vm.press_key("1")  # Đệm=2 -> tắc đệm bị chặn!
+            assert vm.vars["Đệm trung gian"] == bmax and vm.vars["Lỗi tắc/đói đệm"] == 2
+            for k in ("2", "1", "2", "2"):
+                vm.press_key(k)
+            assert vm.vars["Thành phẩm"] == goal and vm.vars["Đệm trung gian"] == 0 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Đệm trung gian"] == 0 and vm.vars["Thành phẩm"] == 0 and len(vm.lists["Nhật ký dây chuyền"]) == 0
+            res = ("Đệm=0 chặn Công đoạn 2 (đói)", "Đệm=2/2 chạm trần công đoạn 1", "Đệm=2 chặn Công đoạn 1 (tắc)", "Đủ 3 thành phẩm + đặt lại sạch")
+
+        elif eng == "H_TIDE_WINDOW_FERRY":
+            goal = p["goal"]
+            vm.press_key("a")  # Triều=2 (cạn) & Khách=1 -> hoãn
+            assert vm.vars["Lần hoãn an toàn"] == 1
+            vm.press_key("t")  # Triều=4 (an toàn) nhưng Khách=1 < 2 -> vẫn hoãn!
+            vm.press_key("a")
+            assert vm.vars["Lần hoãn an toàn"] == 2 and vm.vars["Chuyến an toàn"] == 0
+            vm.press_key("1")
+            vm.press_key("1")  # Khách=3 >= 2 -> xuất chuyến 1!
+            vm.press_key("a")
+            assert vm.vars["Chuyến an toàn"] == 1 and vm.vars["Khách chờ"] == 1
+            vm.press_key("1")  # Khách=2
+            vm.press_key("t")  # Triều=6
+            vm.press_key("t")  # Triều=8 (lũ > 7) -> hoãn lũ!
+            vm.press_key("a")
+            assert vm.vars["Lần hoãn an toàn"] == 3 and vm.vars["Chuyến an toàn"] == 1
+            vm.press_key("t")  # Triều=5 (an toàn) -> xuất chuyến 2 hoàn thành!
+            vm.press_key("a")
+            assert vm.vars["Chuyến an toàn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Mực thủy triều"] == 2 and vm.vars["Khách chờ"] == 1 and len(vm.lists["Nhật ký thủy triều"]) == 0
+            res = ("Triều=2 (cạn) & Khách<2 tự hoãn", "Triều [4/5] & Khách>=2 xuất OK", "Triều=8 (lũ) tự hoãn giữ bến", "Đủ 2 chuyến + đặt lại sạch")
+
+        elif eng == "H_GREEDY_KNAPSACK_FIT":
+            cap = p["cap"]
+            load_hist = []
+            steps = 0
+            while vm.vars["Trạng thái"] != "Hoàn thành" and steps < 20:
+                vm.press_key("a")
+                steps += 1
+                assert vm.vars["Tải trên xe"] <= cap
+                load_hist.append(vm.vars["Tải trên xe"])
+            assert vm.vars["Trạng thái"] == "Hoàn thành" and vm.vars["Chuyến đã xuất"] == 2
+            assert vm.vars["Tồn kiện 5"] == 0 and vm.vars["Tồn kiện 3"] == 0 and vm.vars["Tồn kiện 2"] == 0
+            assert 10 in load_hist and max(load_hist) == cap
+            reset_exam(vm, ex)
+            assert vm.vars["Tải trên xe"] == 0 and vm.vars["Tồn kiện 5"] == 2 and len(vm.lists["Nhật ký ghép tải"]) == 0
+            res = ("Best-Fit 5+5 = 10kg chuyến 1", "Ghép 3+3+2+2 = 10kg chuyến 2", "Tải tối đa đúng 10kg, không vượt", "Sạch kho 2 chuyến + reset")
+
+        elif eng == "H_HYSTERESIS_FLEET":
+            vm.press_key("1")  # Khách=2 (<4 -> giữ 1 xe)
+            assert vm.vars["Khách chờ"] == 2 and vm.vars["Số xe chạy"] == 1
+            vm.press_key("1")  # Khách=4 (>=4 -> lên 2 xe!)
+            assert vm.vars["Số xe chạy"] == 2
+            vm.press_key("1")
+            vm.press_key("1")  # Khách=8 (>=7 -> lên 3 xe!)
+            assert vm.vars["Số xe chạy"] == 3
+            # Hysteresis: giảm 8 -> 6 -> 4 -> 2: PHẢI GIỮ NGUYÊN 3 XE (không hạ sớm ở 2!)
+            for _ in range(3):
+                vm.press_key("2")
+            assert vm.vars["Khách chờ"] == 2 and vm.vars["Số xe chạy"] == 3
+            # Giảm tiếp xuống 0 (<= 1) -> hạ về 1 xe & hoàn thành!
+            vm.press_key("2")
+            assert vm.vars["Khách chờ"] == 0 and vm.vars["Số xe chạy"] == 1 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Khách chờ"] == 0 and vm.vars["Số xe chạy"] == 1 and len(vm.lists["Nhật ký đội xe"]) == 0
+            res = ("Chiều tăng: 2->1 xe, 4->2 xe, 8->3 xe", "Vùng trễ: giảm về 2 vẫn GIỮ 3 xe", "Chạm <=1 (0) mới hạ về 1 xe", "Đủ 3 lần đổi bậc + reset")
+
+        elif eng == "H_DEADLOCK_RECOVERY":
+            steps = 0
+            while vm.vars["Trạng thái"] != "Hoàn thành" and steps < 15:
+                vm.press_key("a")
+                steps += 1
+                if vm.vars["R2 trong vịnh"] == 0:
+                    assert vm.vars["Ô Robot 1"] != vm.vars["Ô Robot 2"], "Va chạm đối đầu!"
+            assert vm.vars["Trạng thái"] == "Hoàn thành" and vm.vars["Lần né đối đầu"] == 1
+            assert vm.vars["Ô Robot 1"] == 4 and vm.vars["Ô Robot 2"] == 1 and vm.vars["R2 trong vịnh"] == 0
+            reset_exam(vm, ex)
+            assert vm.vars["Ô Robot 1"] == 1 and vm.vars["Ô Robot 2"] == 4 and len(vm.lists["Nhật ký hành lang"]) == 0
+            res = ("Tiến sát ô (2,3) không va chạm", "Tự đẩy R2 vào vịnh (Lần né=1)", "R1 vượt qua -> R2 rời vịnh về 1", "Đích (4,1) 0 va chạm + reset")
+
+        elif eng == "H_WIND_SPEED_THROTTLE":
+            goal = p["goal"]
+            vm.press_key("2")  # Gió=2 (trần 10) chở 8kg OK!
+            assert vm.vars["Chuyến an toàn"] == 1
+            vm.press_key("w")  # Gió=4 (vùng mạnh -> trần 5kg!)
+            assert vm.vars["Trần tải gió"] == 5
+            vm.press_key("2")  # 8kg > 5kg -> bị chặn!
+            assert vm.vars["Lần chặn gió"] == 1 and vm.vars["Chuyến an toàn"] == 1
+            vm.press_key("1")  # 4kg <= 5kg -> vẫn chạy OK!
+            assert vm.vars["Chuyến an toàn"] == 2
+            vm.press_key("w")
+            vm.press_key("w")  # Gió=8 (bão >=7 -> trần 0kg!)
+            assert vm.vars["Trần tải gió"] == 0
+            vm.press_key("1")  # cả 4kg cũng bị chặn bão!
+            assert vm.vars["Lần chặn gió"] == 2
+            vm.press_key("c")
+            vm.press_key("c")  # dịu gió về 4 (trần 5kg) -> chở 4kg hoàn thành!
+            vm.press_key("1")
+            assert vm.vars["Chuyến an toàn"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Cấp gió"] == 2 and vm.vars["Trần tải gió"] == 10 and len(vm.lists["Nhật ký gió"]) == 0
+            res = ("Gió 2 (trần 10): 8kg chạy OK", "Gió 4 (trần 5): 8kg chặn, 4kg OK", "Gió 8 (bão, trần 0): chặn cả 4kg", "Dịu gió hoàn thành + reset")
+
+        elif eng == "H_DEPENDENT_DAG":
+            vm.press_key("2")  # A=0 -> chặn B
+            vm.press_key("3")  # A=0 -> chặn C
+            assert vm.vars["Lỗi phụ thuộc"] == 2 and vm.vars["Bước B"] == 0 and vm.vars["Bước C"] == 0
+            vm.press_key("1")  # xong A
+            vm.press_key("2")  # xong B (chưa có C)
+            vm.press_key("4")  # thử D khi thiếu C -> chặn!
+            assert vm.vars["Lỗi phụ thuộc"] == 3 and vm.vars["Bước D"] == 0
+            vm.press_key("3")  # xong C -> đủ B & C!
+            vm.press_key("4")  # mở D -> Hoàn thành!
+            assert vm.vars["Bước D"] == 1 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Bước A"] == 0 and vm.vars["Bước D"] == 0 and len(vm.lists["Nhật ký quy trình"]) == 0
+            res = ("A=0 khóa cả B và C", "Xong A+B thiếu C vẫn khóa D", "Đủ cả B & C mở khóa D", "Hoàn tất DAG + đặt lại sạch")
+
+        elif eng == "H_TRIAGE_PREEMPT":
+            vm.press_key("a")  # Thường = 1/3
+            assert vm.vars["Tiến độ thường"] == 1
+            vm.press_key("u")  # Ngắt phiên cứu Khẩn!
+            assert vm.vars["Đang có khẩn"] == 1 and vm.vars["Tiến độ thường"] == 1
+            vm.press_key("a")  # Khẩn 1/2
+            vm.press_key("a")  # Khẩn 2/2 -> xong Khẩn, bảo lưu Thường = 1!
+            assert vm.vars["Ca khẩn xong"] == 1 and vm.vars["Đang có khẩn"] == 0 and vm.vars["Tiến độ thường"] == 1
+            vm.press_key("a")  # Phục hồi Thường 2/3!
+            assert vm.vars["Tiến độ thường"] == 2
+            vm.press_key("a")  # Thường 3/3 -> Hoàn thành (chỉ tốn 2 nhịp nữa!)
+            assert vm.vars["Ca thường xong"] == 1 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Tiến độ thường"] == 0 and vm.vars["Ca khẩn xong"] == 0 and len(vm.lists["Nhật ký ngắt phiên"]) == 0
+            res = ("Chạy Thường 1/3 -> bấm U ngắt", "Cứu Khẩn 2 nhịp vẫn giữ Thường=1", "Tự phục hồi nối 2/3→3/3", "Xong Khẩn+Thường + reset")
+
+        elif eng == "H_LRU_SLOT_EVICT":
+            goal = p["goal"]
+            # Lấp 3 ngăn trống 1 -> 2 -> 3
+            for exp_slot in (1, 2, 3):
+                vm.press_key("a")
+                assert vm.vars["Ngăn vừa cấp"] == exp_slot and vm.vars["Đã chuyển kho"] == 0
+            # Lượt 4 (đầy tủ): giải phóng đúng Ngăn 1 (lâu nhất)!
+            vm.press_key("a")
+            assert vm.vars["Đã chuyển kho"] == 1 and vm.vars["Ngăn vừa cấp"] == 1
+            # Lượt 5: giải phóng đúng Ngăn 2 (lâu nhất tiếp theo) -> Hoàn thành!
+            vm.press_key("a")
+            assert vm.vars["Đã chuyển kho"] == goal and vm.vars["Ngăn vừa cấp"] == 2 and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Tuổi ngăn 1"] == 0 and vm.vars["Đã chuyển kho"] == 0 and len(vm.lists["Nhật ký tủ sách"]) == 0
+            res = ("Lượt 1-2-3 lấp ngăn trống 1→2→3", "Lượt 4 tự đẩy Ngăn 1 (tuổi max)", "Lượt 5 tự đẩy Ngăn 2 (tuổi max)", "2 lần giải phóng + reset")
+
+        elif eng == "H_QUORUM_FAILOVER_3":
+            goal = p["goal"]
+            vm.press_key("a")  # 3 máy -> OK (1)
+            vm.press_key("1")  # hỏng M1 -> còn 2 máy (đúng ngưỡng N-1!) -> vẫn OK (2)
+            vm.press_key("a")
+            assert vm.vars["Đơn đã in"] == 2
+            vm.press_key("2")  # hỏng M2 -> còn 1 máy (< 2) -> tự KHÓA!
+            vm.press_key("a")
+            assert vm.vars["Đơn đã in"] == 2 and vm.vars["Lần khóa quá nhiệt"] == 1
+            vm.press_key("s")  # sửa khôi phục 3 máy!
+            vm.press_key("a")
+            assert vm.vars["Đơn đã in"] == goal and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Máy 1"] == 1 and vm.vars["Máy 2"] == 1 and len(vm.lists["Nhật ký cụm máy"]) == 0
+            res = ("3 máy sống chạy bình thường", "Còn 2 máy (N-1) vẫn tự chuyển tải", "Còn 1 máy (<2) tự khóa chờ [S]", "Sửa [S] in đủ 3 đơn + reset")
+
+        elif eng == "H_AUCTION_MIN_COST":
+            goal = p["goal"]
+            # Lượt 1 P=2: Cost1=|1-2|+0=1 < Cost2=|7-2|+0=5 -> R1 thắng!
+            vm.press_key("1")
+            assert vm.vars["Robot thắng thầu"] == "R1" and vm.vars["Tải R1"] == 1 and vm.vars["Vị trí R1"] == 2
+            # Lượt 2 P=8: Cost1=|2-8|+2=8 > Cost2=|7-8|+0=1 -> R2 thắng!
+            vm.press_key("2")
+            assert vm.vars["Robot thắng thầu"] == "R2" and vm.vars["Tải R2"] == 1 and vm.vars["Vị trí R2"] == 8
+            # Lượt 3 P=2: Cost1=|2-2|+2=2 < Cost2=|8-2|+2=8 -> R1 thắng -> Hoàn thành!
+            vm.press_key("1")
+            assert vm.vars["Robot thắng thầu"] == "R1" and vm.vars["Trạng thái"] == "Hoàn thành"
+            # Ca thử đổi thầu tại cùng P=2 do phạt tải: reset, gọi P=2 liên tiếp 3 lần (Cost1: 1, 2, 4 < 5 -> tới lần 4 Cost1=6 > Cost2=5!)
+            reset_exam(vm, ex)
+            vm.press_key("1")  # R1 (Tải1=1)
+            vm.press_key("1")  # R1 (Tải1=2)
+            assert vm.vars["Tải R1"] == 2 and vm.vars["Tải R2"] == 0
+            reset_exam(vm, ex)
+            assert vm.vars["Vị trí R1"] == 1 and vm.vars["Vị trí R2"] == 7 and len(vm.lists["Nhật ký đấu giá"]) == 0
+            res = ("P=2: R1 thắng (Cost 1 < 5)", "P=8: R2 thắng (Cost 1 < 8)", "Cập nhật Pos & phạt Tải*2 chính xác", "Đủ 3 điểm gom + đặt lại sạch")
         else:
             raise ValueError(eng)
 

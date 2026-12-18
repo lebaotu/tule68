@@ -15,6 +15,7 @@
 - `goi-giao-vien/` — 62 gói ZIP giáo viên tách riêng (`*_GiaoVien.zip`) gồm `_DapAn.sb3`, `_HuongDanCham.md` và `_BangThuNghiem.md` (có đủ 3 mốc biên: ngay dưới ngưỡng, đúng ngưỡng, vượt ngưỡng).
 - `assets/` — 100% tài nguyên tự thiết kế mới (36 nhân vật SVG `D120-SP01..SP36`, 22 phông nền SVG `D120-BG01..BG22`, 186 hình minh họa cảnh SVG, 1 âm báo WAV), kèm danh mục `assets/MANIFEST_TAI_NGUYEN.md`.
 - `RA_SOAT_CHONG_TRUNG.md` — Bảng nhận diện chống trùng toàn bộ 62 đề với kho 750 đề cũ.
+- `BANG_DOI_CHIEU_CO_CHE_LO1.md` — Bảng đối chiếu từng dòng 47 đề Lô 1 (**47/47 cơ chế độc nhất**): trạng thái cần theo dõi, điều kiện ra quyết định, kết quả cần đạt và ca thử phân biệt với đề gần nhất.
 - `BANG_KET_QUA_THU_15_DE.md` & `BANG_KET_QUA_THU_LO1_ROBOT.md` — Bảng kết quả thực thi đồ thị khối Scratch 3 trên toàn bộ 62 tệp đáp án `.sb3`.
 
 ## 3. Lệnh kiểm định nhanh
