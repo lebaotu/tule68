@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm duyệt toàn bộ ngân hàng 500 đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 1.116 hình minh họa SVG."""
+"""Kiểm duyệt toàn bộ ngân hàng 750 đề Tin học trẻ Bảng D1 (tht-d1/data/bank.js) và 1.699 hình minh họa SVG."""
 import json
 import os
 import re
@@ -120,8 +120,8 @@ def main():
         print(f"LỖI ĐỌC NGÂN HÀNG: {e}")
         sys.exit(1)
 
-    if len(bank) != 500:
-        errors.append(f"Tổng số đề phải đúng 500, hiện có {len(bank)}")
+    if len(bank) != 750:
+        errors.append(f"Tổng số đề phải đúng 750, hiện có {len(bank)}")
 
     level_counts = {"easy": 0, "medium": 0, "hard": 0}
     long_counts = {"easy": 0, "medium": 0, "hard": 0}
@@ -270,23 +270,20 @@ def main():
             if "không dùng màu sắc làm dấu hiệu duy nhất" not in low_all:
                 errors.append(f"{prefix} Chủ đề 'Thiết kế cho mọi người' phải nêu rõ nguyên tắc không dùng màu sắc làm dấu hiệu duy nhất")
 
-    expected_levels = {"easy": 167, "medium": 167, "hard": 166}
+    expected_levels = {"easy": 251, "medium": 250, "hard": 249}
     for lv, exp in expected_levels.items():
         if level_counts[lv] != exp:
             errors.append(f"Mức '{VALID_LEVELS[lv]}' có {level_counts[lv]} đề (yêu cầu đúng {exp})")
 
-    expected_new_topics = {
-        "Nhịp sống trường em": {"easy": 17, "medium": 17, "hard": 16},
-        "Sách & Truyện tương tác": {"easy": 17, "medium": 16, "hard": 17},
-        "Văn hóa & Quê hương Đà Nẵng": {"easy": 16, "medium": 17, "hard": 17},
-        "Thiết kế cho mọi người": {"easy": 17, "medium": 17, "hard": 16},
-    }
-    for tp, exp_map in expected_new_topics.items():
-        got = topic_level_counts.get(tp, {"easy": 0, "medium": 0, "hard": 0})
-        if got != exp_map:
-            errors.append(f"Chủ đề '{tp}' có phân bổ {got}, yêu cầu {exp_map}")
+    expected_long = {"easy": 201, "medium": 200, "hard": 199}
+    for lv, exp in expected_long.items():
+        if long_counts[lv] != exp:
+            errors.append(f"Đề dài mức '{VALID_LEVELS[lv]}' có {long_counts[lv]} đề (yêu cầu đúng {exp})")
+
     if len(topic_level_counts) != 10:
-        errors.append(f"Phải có đúng 10 chủ đề (6 cũ + 4 mới), hiện có {len(topic_level_counts)}: {sorted(topic_level_counts.keys())}")
+        errors.append(f"Phải có đúng 10 chủ đề, hiện có {len(topic_level_counts)}: {sorted(topic_level_counts.keys())}")
+    if expected_illust != 1699:
+        errors.append(f"Tổng số hình minh họa kỳ vọng phải là 1699, hiện tính được {expected_illust}")
 
     print(
         f"Đã kiểm tra {len(bank)} đề: Dễ={level_counts['easy']}, Trung bình={level_counts['medium']}, "

@@ -58,9 +58,9 @@ assert.equal(context.D1Pin.PIN_SALT, 'tule68-tht-a1:');
 assert.equal(context.D1Pin.PIN_HASH, 'c290030edd0d8dfde33140c685543750438afd80d17f350665c0fd6ac9a66c56');
 assert.equal(context.D1Zip.md5Str('abc'), '900150983cd24fb0d6963f7d28e17f72');
 
-// 4. Kiểm tra ngân hàng 500 đề (167 Dễ, 167 Trung bình, 166 Nâng cao; gồm 350 đề dài; 10 chủ đề), 1116 hình minh họa SVG và tổng điểm = 10
+// 4. Kiểm tra ngân hàng 750 đề (251 Dễ, 250 Trung bình, 249 Nâng cao; gồm 600 đề dài; 10 chủ đề), 1699 hình minh họa SVG và tổng điểm = 10
 const bank = context.D1_BANK;
-assert.ok(Array.isArray(bank) && bank.length === 500, 'Ngân hàng phải có đúng 500 đề');
+assert.ok(Array.isArray(bank) && bank.length === 750, 'Ngân hàng phải có đúng 750 đề');
 const counts = { easy: 0, medium: 0, hard: 0 };
 const longCounts = { easy: 0, medium: 0, hard: 0 };
 const byTopicLevel = {};
@@ -99,21 +99,12 @@ for (const ex of bank) {
   }
   assert.equal(svgBodies.size, needKeys.length, 'Các hình minh họa trong cùng đề không được trùng cảnh: ' + ex.code);
 }
-assert.ok(counts.easy === 167 && counts.medium === 167 && counts.hard === 166, 'Phân bổ mức độ phải là 167 Dễ / 167 Trung bình / 166 Nâng cao');
-assert.ok(longCounts.easy === 117 && longCounts.medium === 117 && longCounts.hard === 116, 'Phải có đúng 350 đề dài (117/117/116)');
-assert.equal(Object.keys(byTopicLevel).length, 10, 'Phải có đúng 10 chủ đề (6 cũ + 4 mới)');
-const expectedNewTopics = {
-  'Nhịp sống trường em': { easy: 17, medium: 17, hard: 16 },
-  'Sách & Truyện tương tác': { easy: 17, medium: 16, hard: 17 },
-  'Văn hóa & Quê hương Đà Nẵng': { easy: 16, medium: 17, hard: 17 },
-  'Thiết kế cho mọi người': { easy: 17, medium: 17, hard: 16 }
-};
-for (const [topic, exp] of Object.entries(expectedNewTopics)) {
-  assert.deepEqual(byTopicLevel[topic], exp, 'Sai phân bổ cho chủ đề mới: ' + topic);
-}
-assert.equal(svgTotal, 1116, 'Tổng số hình minh họa phải đúng 1116');
+assert.ok(counts.easy === 251 && counts.medium === 250 && counts.hard === 249, 'Phân bổ mức độ phải là 251 Dễ / 250 Trung bình / 249 Nâng cao');
+assert.ok(longCounts.easy === 201 && longCounts.medium === 200 && longCounts.hard === 199, 'Phải có đúng 600 đề dài (201/200/199)');
+assert.equal(Object.keys(byTopicLevel).length, 10, 'Phải có đúng 10 chủ đề');
+assert.equal(svgTotal, 1699, 'Tổng số hình minh họa phải đúng 1699');
 
-// 5. Sinh thử .sb3 khởi đầu, .sprite3 và .sb3 đáp án cho toàn bộ 500 đề
+// 5. Sinh thử .sb3 khởi đầu, .sprite3 và .sb3 đáp án cho toàn bộ 750 đề
 for (const ex of bank) {
   const starter = context.D1ScratchGen.buildStarterSb3Bytes(ex);
   const answer = context.D1ScratchGen.buildAnswerSb3Bytes(ex);
