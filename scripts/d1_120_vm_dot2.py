@@ -1458,10 +1458,26 @@ def test_lo9_vm(vm, ex):
         return ("Ấm 6A + Bếp 6A = 12A -> Đứt cầu chì", "Chặn thay cầu chì khi vẫn >10A", "Giảm còn 8A (Ấm+Quạt) -> Thay OK", "Cầu chì + reset")
 
     if eng == "L9_H_LENS_IMAGE_EQUATION":
-        vm.press_key("g"); vm.press_key("1"); vm.press_key("g"); vm.press_key("1"); vm.press_key("g"); vm.press_key("1"); vm.press_key("g")
-        assert len(vm.lists["Chế độ đã gặp"]) == 4 and vm.vars["Trạng thái"] == "Hoàn thành"
-        _reset_lo9(vm, ex); assert len(vm.lists["Chế độ đã gặp"]) == 0
-        return ("d=5->Ảo, d=10->Vô cực", "d=15->Thật lớn, d=20->Thật bằng", "Ghi đủ 4 chế độ không trùng", "5 vùng thấu kính + reset")
+        modes = ["Ảnh ảo phóng đại", "Ảnh ở vô cực", "Ảnh thật phóng đại",
+                 "Ảnh thật bằng vật", "Ảnh thật thu nhỏ"]
+        for i, mode in enumerate(modes[:4]):
+            if i:
+                vm.press_key("1")
+            vm.press_key("g")
+            assert vm.vars["Vị trí d (cm)"] == 5 + i * 5
+            assert vm.lists["Chế độ đã gặp"] == modes[:i + 1]
+            assert vm.vars["Trạng thái"] == "Đang chạy"
+        vm.press_key("g")
+        assert vm.lists["Chế độ đã gặp"] == modes[:4]
+        assert vm.vars["Trạng thái"] == "Đang chạy"
+        vm.press_key("1"); vm.press_key("g")
+        assert vm.vars["Vị trí d (cm)"] == 25
+        assert vm.lists["Chế độ đã gặp"] == modes
+        assert vm.vars["Trạng thái"] == "Hoàn thành"
+        _reset_lo9(vm, ex)
+        assert vm.vars["Vị trí d (cm)"] == 5 and len(vm.lists["Chế độ đã gặp"]) == 0
+        return ("d=5→Ảo, d=10→Vô cực", "d=15→Thật lớn, d=20→Bằng vật; đo lặp vẫn 4",
+                "d=25→Thật thu nhỏ; đủ 5 mới hoàn thành", "Đặt lại về d=5, danh sách rỗng")
 
     if eng == "L9_H_HOOKE_PLASTIC_HYSTERESIS":
         vm.press_key("1"); vm.press_key("1"); vm.press_key("2"); vm.press_key("2")  # 0->4->0: đàn hồi sạch!

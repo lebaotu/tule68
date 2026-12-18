@@ -6592,15 +6592,15 @@
     "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
     "engine": "L9_H_LENS_IMAGE_EQUATION",
     "params": {},
-    "signature": "KHẢO SÁT NĂM VÙNG TẠO ẢNH THẤU KÍNH HỘI TỤ — Bàn quang học khảo sát đầy đủ 5 vùng tạo ảnh của thấu kính hội tụ tiêu cự f = 10 cm (2f = 20 cm) khi dịch vật [1] +5 cm / [2] -5 cm trong đoạn 5..25 cm. Quy ước đơn giản hóa: chọn bước nhảy 5 cm để đi chính xác qua 5 chế độ kinh điển (d<10 Ảnh ảo phóng đại, d=10 Vô cực, 10<d<20 Ảnh thật phóng đại, d=20 Ảnh thật bằng vật, d>20 Ảnh thật thu nhỏ) và ghi đủ 4 chế độ khác nhau vào DS! | f=10, 2f=20 · [1] +5cm · [2] -5cm (5..25) · [G] Ghi đủ 4 chế độ ảnh khác nhau | 1/2 chỉnh ±5cm; G phân 5 nhánh quanh f=10 & 2f=20 lưu DS không trùng tới 4 | Thu đủ 4 chế độ tạo ảnh thấu kính hội tụ",
+    "signature": "KHẢO SÁT NĂM VÙNG TẠO ẢNH THẤU KÍNH HỘI TỤ — Bàn quang học khảo sát đầy đủ 5 vùng tạo ảnh của thấu kính hội tụ tiêu cự f = 10 cm (2f = 20 cm) khi dịch vật [1] +5 cm / [2] -5 cm trong đoạn 5..25 cm. Quy ước đơn giản hóa: chọn bước nhảy 5 cm để đi chính xác qua 5 chế độ kinh điển (d<10 Ảnh ảo phóng đại, d=10 Vô cực, 10<d<20 Ảnh thật phóng đại, d=20 Ảnh thật bằng vật, d>20 Ảnh thật thu nhỏ) và ghi đủ 5 chế độ khác nhau vào DS! | f=10, 2f=20 · [1] +5cm · [2] -5cm (5..25) · [G] Ghi đủ 5 chế độ ảnh khác nhau | 1/2 chỉnh ±5cm; G phân 5 nhánh quanh f=10 & 2f=20 lưu DS không trùng tới 5 | Thu đủ 5 chế độ tạo ảnh thấu kính hội tụ",
     "closestOld750": [
       "D1-120-E135",
       "SOI ẢNH QUA KÍNH LÚP VÀ THẤU KÍNH HỘI TỤ",
-      "E135 chỉ tách 3 vùng quanh f=10; H134 mở rộng đầy đủ 5 vùng quang học gồm mốc 2f=20 cm và lưu danh mục 4 chế độ chống trùng."
+      "E135 chỉ tách 3 vùng quanh f=10; H134 mở rộng đầy đủ 5 vùng quang học gồm mốc 2f=20 cm và lưu danh mục 5 chế độ chống trùng."
     ],
-    "diagramNote": "f=10, 2f=20 · [1] +5cm · [2] -5cm (5..25) · [G] Ghi đủ 4 chế độ ảnh khác nhau",
+    "diagramNote": "f=10, 2f=20 · [1] +5cm · [2] -5cm (5..25) · [G] Ghi đủ 5 chế độ ảnh khác nhau",
     "midBanner": "Phân loại 5 miền quang học thấu kính hội tụ (f & 2f) và...",
-    "endBanner": "HOÀN THÀNH KHẢO SÁT 4 CHẾ ĐỘ TẠO ẢNH THẤU KÍNH",
+    "endBanner": "HOÀN THÀNH KHẢO SÁT 5 CHẾ ĐỘ TẠO ẢNH THẤU KÍNH",
     "hudStart": [
       [
         "Vị trí d",
@@ -6614,7 +6614,7 @@
       ],
       [
         "DS đã gặp",
-        "0 / 4",
+        "0 / 5",
         "#FF8C1A"
       ]
     ],
@@ -6626,7 +6626,7 @@
       ],
       [
         "DS đã gặp",
-        "3 / 4 chế độ",
+        "3 / 5 chế độ",
         "#FF8C1A"
       ],
       [
@@ -6638,17 +6638,17 @@
     "hudEnd": [
       [
         "Vị trí d",
-        "20 cm (=2f)",
+        "25 cm (>2f)",
         "#0f9f7b"
       ],
       [
         "Chế độ",
-        "Thật bằng vật!",
+        "Thật thu nhỏ!",
         "#0f9f7b"
       ],
       [
         "DS đã gặp",
-        "4 / 4 xong!",
+        "5 / 5 xong!",
         "#0f9f7b"
       ]
     ],
@@ -6699,10 +6699,10 @@
     ],
     "teamSplit": {
       "A": "Thiết kế sân khấu (sơ đồ khu vực + nhân vật 2 trang phục), phản hồi trực quan và cập nhật thông báo trạng thái.",
-      "B": "Lập trình luật chính (1/2 chỉnh ±5cm; G phân 5 nhánh quanh f=10 & 2f=20 lưu DS không trùng tới 4), kiểm soát đầy đủ các tình huống biên/rẽ nhánh và đặt lại sạch bằng lá cờ xanh hoặc phím R.",
+      "B": "Lập trình luật chính (1/2 chỉnh ±5cm; G phân 5 nhánh quanh f=10 & 2f=20 lưu DS không trùng tới 5), kiểm soát đầy đủ các tình huống biên/rẽ nhánh và đặt lại sạch bằng lá cờ xanh hoặc phím R.",
       "merge": "Xuất nhân vật phụ (.sprite3) nhập vào tệp chung D1.sb3 trong 20 phút cuối, rà trùng tên biến/thông điệp và chạy thử đủ các ca biên cùng đặt lại sạch."
     },
-    "context": "Bàn quang học khảo sát đầy đủ 5 vùng tạo ảnh của thấu kính hội tụ tiêu cự f = 10 cm (2f = 20 cm) khi dịch vật [1] +5 cm / [2] -5 cm trong đoạn 5..25 cm. Quy ước đơn giản hóa: chọn bước nhảy 5 cm để đi chính xác qua 5 chế độ kinh điển (d<10 Ảnh ảo phóng đại, d=10 Vô cực, 10<d<20 Ảnh thật phóng đại, d=20 Ảnh thật bằng vật, d>20 Ảnh thật thu nhỏ) và ghi đủ 4 chế độ khác nhau vào DS!",
+    "context": "Bàn quang học khảo sát đầy đủ 5 vùng tạo ảnh của thấu kính hội tụ tiêu cự f = 10 cm (2f = 20 cm) khi dịch vật [1] +5 cm / [2] -5 cm trong đoạn 5..25 cm. Quy ước đơn giản hóa: chọn bước nhảy 5 cm để đi chính xác qua 5 chế độ kinh điển (d<10 Ảnh ảo phóng đại, d=10 Vô cực, 10<d<20 Ảnh thật phóng đại, d=20 Ảnh thật bằng vật, d>20 Ảnh thật thu nhỏ) và ghi đủ 5 chế độ khác nhau vào DS!",
     "rubric": [
       [
         "Sơ đồ sân khấu, nhân vật 2 trang phục rõ nét",
@@ -6732,9 +6732,14 @@
         "DS có `Ảnh ảo phóng đại`, `Ảnh ở vô cực`"
       ],
       [
-        "Đo tiếp 15 & 20 cm đủ 4 chế độ",
+        "Đo tiếp tại 15 và 20 cm",
         "Bấm `1`, `G`, `1`, `G`",
-        "Thêm `Thật phóng đại`, `Thật bằng vật -> Xong`"
+        "Thêm `Ảnh thật phóng đại` và `Ảnh thật bằng vật`; có 4 chế độ, chưa hoàn thành"
+      ],
+      [
+        "Đo lặp và đo vùng thứ năm",
+        "Bấm `G` lần nữa tại 20 cm; sau đó bấm `1`, `G` tại 25 cm",
+        "Đo lặp giữ 4 chế độ. Ghi thêm `Ảnh thật thu nhỏ`; đủ 5, chuyển `Hoàn thành`"
       ],
       [
         "Đặt lại sạch",
@@ -6743,15 +6748,15 @@
       ]
     ],
     "mechAudit": {
-      "state": "Vị trí d (5..25), Chế độ ảnh (5 vùng), DS Chế độ đã gặp (4)",
-      "rule": "1/2 chỉnh ±5cm; G phân 5 nhánh quanh f=10 & 2f=20 lưu DS không trùng tới 4",
-      "goal": "Thu đủ 4 chế độ tạo ảnh thấu kính hội tụ",
+      "state": "Vị trí d (5..25), Chế độ ảnh (5 vùng), DS Chế độ đã gặp (5)",
+      "rule": "1/2 chỉnh ±5cm; G phân 5 nhánh quanh f=10 & 2f=20 lưu DS không trùng tới 5",
+      "goal": "Thu đủ 5 chế độ tạo ảnh thấu kính hội tụ",
       "diff": "So với M134 (Kính lọc màu): H134 khảo sát quang hình học đa miền theo phương trình thấu kính mỏng."
     },
     "rules": [
       "Khởi tạo Vị trí d = 5, Chế độ ảnh = 'Chưa đo' và DS Chế độ đã gặp rỗng.",
       "Phím 1 dịch +5 cm (<=25); phím 2 dịch -5 cm (>=5).",
-      "Phím G phân đủ 5 vùng: d<10 'Ảnh ảo phóng đại'; d==10 'Ảnh ở vô cực'; d<20 'Ảnh thật phóng đại'; d==20 'Ảnh thật bằng vật'; d>20 'Ảnh thật thu nhỏ', lưu không trùng vào DS. Đủ 4 chế độ chuyển Hoàn thành."
+      "Phím G phân đủ 5 vùng: d<10 'Ảnh ảo phóng đại'; d==10 'Ảnh ở vô cực'; d<20 'Ảnh thật phóng đại'; d==20 'Ảnh thật bằng vật'; d>20 'Ảnh thật thu nhỏ', lưu không trùng vào DS. Đủ 5 chế độ chuyển Hoàn thành."
     ],
     "timedEvents": [
       "Phân loại 5 miền quang học thấu kính hội tụ (f & 2f) và lưu danh sách không trùng"
@@ -6759,7 +6764,7 @@
     "exceptions": [
       "Hai mốc biên đặc biệt d = f = 10 cm (vô cực) và d = 2f = 20 cm (ảnh thật bằng đúng vật) phải được phân tách rõ khỏi các khoảng lân cận!"
     ],
-    "measurable": "Đo tại d=5, 10, 15, 20 bằng chuỗi G -> 1 -> G -> 1 -> G -> 1 -> G (DS dài 4 -> Hoàn thành) và reset R.",
+    "measurable": "Đo tại d = 5, 10, 15, 20 và 25 cm. Bấm G tại mỗi mốc; chỉ hoàn thành sau khi ghi đủ 5 chế độ khác nhau. Đo lặp không tăng số chế độ; R đặt lại.",
     "illustrations": {
       "fig1": "assets/minh-hoa/D1-120-H134-1.svg",
       "fig2": "assets/minh-hoa/D1-120-H134-2.svg",

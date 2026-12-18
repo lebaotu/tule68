@@ -38,7 +38,7 @@
 | `D1-120-M148` | Trung bình | Kiểu TP Đà Nẵng | `L9_M_SALINITY_FREEZE_POINT` | 0 muối (0°C) tại -4°C -> Đóng băng | 3 muối hạ điểm đông -6°C -> Tan chảy | Chứng minh tác dụng rải muối | Đông đặc + reset |
 | `D1-120-M149` | Trung bình | Kiểu phường Thanh Khê | `L9_M_WIND_TURBINE_CUTOFF` | Gió 10 -> phát 20 kW | Gió >=20 tự Phanh bão về 0 kW | Bảo vệ tua-bin khỏi gãy cánh | Tua-bin gió + reset |
 | `D1-120-M150` | Trung bình | Kiểu TP Đà Nẵng | `L9_M_CIRCUIT_SHORT_FUSE` | Ấm 6A + Bếp 6A = 12A -> Đứt cầu chì | Chặn thay cầu chì khi vẫn >10A | Giảm còn 8A (Ấm+Quạt) -> Thay OK | Cầu chì + reset |
-| `D1-120-H134` | Nâng cao | Kiểu phường Thanh Khê | `L9_H_LENS_IMAGE_EQUATION` | d=5->Ảo, d=10->Vô cực | d=15->Thật lớn, d=20->Thật bằng | Ghi đủ 4 chế độ không trùng | 5 vùng thấu kính + reset |
+| `D1-120-H134` | Nâng cao | Kiểu phường Thanh Khê | `L9_H_LENS_IMAGE_EQUATION` | d=5→Ảo, d=10→Vô cực | d=15→Thật lớn, d=20→Bằng vật; đo lặp vẫn 4 | d=25→Thật thu nhỏ; đủ 5 mới hoàn thành | Đặt lại về d=5, danh sách rỗng |
 | `D1-120-H135` | Nâng cao | Kiểu TP Đà Nẵng | `L9_H_HOOKE_PLASTIC_HYSTERESIS` | Kéo 4N rồi thả về đúng 0 cm | Kéo 6N (>4N) gây Biến dạng dư 2 cm | Thả về 0N lò xo vẫn dài dư 2 cm | Đàn hồi-Dẻo + reset |
 | `D1-120-H136` | Nâng cao | Kiểu phường Thanh Khê | `L9_H_PHOTOSYNTHESIS_LIMITING` | Tăng Sáng lên 8 nhưng Nước=2 -> Oxy vẫn 2 | Tăng Nước lên 6 -> Oxy nhảy lên 6 | Chẩn đoán chuẩn Yếu tố kìm hãm | Liebig + reset |
 | `D1-120-H137` | Nâng cao | Kiểu TP Đà Nẵng | `L9_H_CORAL_BLEACHING_RECOVERY` | 32°C làm san hô tụt 40 (Tẩy trắng) | Hạ xuống 28°C trước khi về 0 | 2 tháng phục hồi lên 80 khỏe mạnh | San hô + reset |
