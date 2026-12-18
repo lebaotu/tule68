@@ -75,8 +75,8 @@
   }
 
   function speechBubble(x, y, text) {
-    const t = String(text || '').slice(0, 38);
-    const w = Math.max(120, Math.min(250, t.length * 6.4 + 22));
+    const t = String(text || '').slice(0, 48);
+    const w = Math.max(140, Math.min(380, t.length * 6.5 + 24));
     const bx = Math.max(12, Math.min(468 - w, x - w / 2));
     const by = Math.max(38, Math.min(290, y));
     return '<g>' +
@@ -223,9 +223,9 @@
           '<text x="400" y="321" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#16244a">[3] Vuông · Đọc</text>' +
         '</g>';
       } else if (newKind === 'danang') {
-        overlay = speechBubble(240, 48, 'Đà Nẵng quê em · ' + String(exam.title || '').slice(0, 22));
+        overlay = speechBubble(240, 48, 'Đà Nẵng · ' + String(exam.title || ''));
       } else if (newKind === 'school') {
-        overlay = speechBubble(240, 48, 'Nhịp sống trường em · ' + String(exam.title || '').slice(0, 20));
+        overlay = speechBubble(240, 48, 'Trường em · ' + String(exam.title || ''));
       } else if (isQuiz) {
         overlay = speechBubble(225, 62, 'Chào em! Cùng trả lời câu hỏi nhé!');
       } else if (isStory) {

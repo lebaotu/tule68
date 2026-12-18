@@ -11250,7 +11250,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất buổi trực nhật 15 phút đầu giờ tại lớp học.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Lớp học tinh tươm\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -11378,7 +11378,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất góc mượn đồ dùng học tập chung của lớp.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Tủ đồ ngăn nắp\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -11506,7 +11506,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ sinh hoạt dưới cờ sáng thứ Hai.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bảng thi đua tuần\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -11634,7 +11634,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất công trình măng non góc xanh hành lang lớp học.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Chậu cây tươi tốt\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -11772,7 +11772,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ tan học buổi chiều trước cổng trường.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Vỉa hè thông thoáng\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -11900,7 +11900,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ chuẩn bị ăn trưa bán trú cùng cô bảo mẫu.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Phòng ăn gọn gàng\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12028,7 +12028,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ tự trang trí thời khóa biểu tuần mới.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc học tập đẹp\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12156,7 +12156,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất ngày hội Kế hoạch nhỏ thu gom giấy vụn toàn trường.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Điểm cân giấy xanh\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12284,7 +12284,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ chuyển tiết khi tổ trực nhật giúp cô giáo chuẩn bị bảng.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Lớp sẵn sàng học\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12412,7 +12412,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất buổi kiểm kê tủ sách lớp vào chiều thứ Sáu.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc đọc chăm ngoan\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12540,7 +12540,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất tiết Giáo dục thể chất vui nhộn ngoài sân trường.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc dụng cụ gọn\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12668,7 +12668,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ thể dục giữa giờ theo nhịp trống toàn trường.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Đội hình đều đẹp\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12796,7 +12796,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất giờ nghỉ trưa bán trú tại phòng học.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Hành lang sạch đẹp\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -12924,7 +12924,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất tiết Mỹ thuật khi bạn bên cạnh quên mang bút chì.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Giờ học vui vẻ\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13052,7 +13052,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất 5 phút cuối buổi khi lớp kiểm tra thiết bị điện trước khi về.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Hành lang tắt đèn\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13190,7 +13190,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất cuối tiết Toán khi tổ trưởng thu vở nộp lên bàn thầy.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc chấm bài gọn\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13318,7 +13318,7 @@
     "part3": [
       "Thêm bảng tổng kết thi đua tổ hoặc lời khen của thầy cô dành cho lớp sau khi hoàn tất buổi sinh hoạt cuối tuần trang trí góc bảng tin của tổ.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bảng tin lớp học\" phù hợp chủ đề Nhịp sống trường em.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13446,7 +13446,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Thảm hoa rực rỡ\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13574,7 +13574,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Thế giới kỳ diệu\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13702,7 +13702,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc chơi chung vui\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13830,7 +13830,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Luống hoa khát nước\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -13958,7 +13958,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Tổ mật ấm áp\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14086,7 +14086,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bức tranh hoàn chỉnh\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14214,7 +14214,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Rạn san hô rực rỡ\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14342,7 +14342,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bình minh rực rỡ\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14470,7 +14470,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Tầng trời rộng mở\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14598,7 +14598,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Sân khấu phá cỗ\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14726,7 +14726,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Cây non xanh tươi\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14854,7 +14854,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Ngôi nhà biển êm\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -14982,7 +14982,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Sân chơi thân thiện\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15110,7 +15110,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Sân trường rộn ràng\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15238,7 +15238,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Buổi hòa tấu vui\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15366,7 +15366,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Khu vườn tràn tiếng hát\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15494,7 +15494,7 @@
     "part3": [
       "Bổ sung nút 'Đọc lại từ đầu' và trang giới thiệu tác giả nhí kèm danh mục các nhánh kết thúc đã mở khóa.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Giờ ra chơi ấm áp\" phù hợp chủ đề Sách & Truyện tương tác.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15622,7 +15622,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của cầu Rồng bắc qua sông Hàn Đà Nẵng với dáng rồng hướng ra biển Đông và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Cầu Rồng lung linh\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15750,7 +15750,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của cầu Sông Hàn – cây cầu quay nổi tiếng nối quận Hải Châu và quận Sơn Trà và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bờ Đông – Tây nối nhịp\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -15878,7 +15878,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của danh thắng Ngũ Hành Sơn gồm năm ngọn núi Kim, Mộc, Thủy, Hỏa, Thổ và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bờ biển Non Nước\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16006,7 +16006,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của làng nghề điêu khắc đá mỹ nghệ Non Nước truyền thống dưới chân Ngũ Hành Sơn và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Gian trưng bày làng nghề\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16134,7 +16134,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của làng nghề dệt chiếu truyền thống Cẩm Nê thuộc xã Hòa Tiến, huyện Hòa Vang và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Chiếc chiếu hoa hoàn chỉnh\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16262,7 +16262,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của làng nghề bánh tráng Túy Loan lâu đời tại xã Hòa Phong, huyện Hòa Vang và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Mâm đặc sản quê hương\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16390,7 +16390,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của làng nghề nước mắm Nam Ô tại quận Liên Chiểu – di sản văn hóa phi vật thể quốc gia và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Xưởng ủ mắm truyền thống\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16518,7 +16518,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của Bảo tàng Điêu khắc Chăm Đà Nẵng nằm bên bờ sông Hàn tại quận Hải Châu và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bờ sông Hàn Hải Châu\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16646,7 +16646,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của Thành Điện Hải – di tích quốc gia đặc biệt tại quận Hải Châu gắn với Nguyễn Tri Phương và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Phòng truyền thống\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16774,7 +16774,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của bán đảo Sơn Trà – lá phổi xanh Đà Nẵng, nơi sinh sống của voọc chà vá chân nâu và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Khu bảo tồn thiên nhiên\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -16902,7 +16902,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của bãi biển Mỹ Khê nổi tiếng cát trắng nắng vàng của thành phố Đà Nẵng và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Làn nước biển trong\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17030,7 +17030,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của cầu Trần Thị Lý mang dáng cánh buồm căng gió vươn ra biển Đông và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Mặt nước sông Hàn\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17168,7 +17168,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của đèo Hải Vân hùng vĩ là ranh giới tự nhiên giữa thành phố Đà Nẵng và Huế và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Hải Vân Quan lộng gió\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17296,7 +17296,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của Chợ Hàn – ngôi chợ lâu đời gần sông Hàn nổi tiếng với đặc sản Đà Nẵng và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Gian hàng đặc sản Đà Nẵng\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17424,7 +17424,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của nghệ thuật Bài Chòi miền Trung – di sản văn hóa phi vật thể của nhân loại và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bờ sông Hàn cuối tuần\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17552,7 +17552,7 @@
     "part3": [
       "Trang trí thêm chi tiết biểu trưng của dòng sông Cu Đê hiền hòa chảy qua vùng sinh thái Hòa Vang – Liên Chiểu và thêm nút 'Thông tin quê hương' hiển thị nhanh lời giới thiệu ngắn.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Thượng nguồn Hòa Bắc\" phù hợp chủ đề Văn hóa & Quê hương Đà Nẵng.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17680,7 +17680,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Lối qua đường an toàn\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17808,7 +17808,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc đọc dễ nhìn\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -17936,7 +17936,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Lớp học cho mọi người\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18064,7 +18064,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc thực hành hòa nhập\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18192,7 +18192,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Sân trường thân thiện\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18320,7 +18320,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Buổi diễn hòa nhập\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18448,7 +18448,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Phòng thư viện dễ tìm\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18576,7 +18576,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc vẽ cho mọi người\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18704,7 +18704,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bảng hoàn thành giờ\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18842,7 +18842,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Lối đi rộng rãi\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -18970,7 +18970,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Góc học vui hòa nhập\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -19098,7 +19098,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bảng khen nỗ lực\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -19226,7 +19226,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Lớp học đoàn kết\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -19354,7 +19354,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bảng thực đơn dễ hiểu\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -19482,7 +19482,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Khung cửa nhìn cây xanh\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -19610,7 +19610,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bàn đọc thoải mái\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
@@ -19738,7 +19738,7 @@
     "part3": [
       "Bổ sung phím tắt chuyển nhanh chế độ 'Chữ lớn / Tốc độ êm' và lời hướng dẫn mở đầu đọc chậm giúp mọi đối tượng đều dễ làm quen.",
       "Tự vẽ thêm 1 chi tiết trang trí trên phông nền \"Bảng kết quả dễ đọc\" phù hợp chủ đề Thiết kế cho mọi người.",
-      "Thêm phím phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
+      "Thêm phím tắt R (hoặc nút Chơi lại) để bắt đầu lượt mới nhanh chóng mà không cần bấm lại lá cờ xanh."
     ],
     "rubric": [
       {
