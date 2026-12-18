@@ -74,7 +74,24 @@
 
 ---
 
-## 4. Hạng mục chưa kiểm tra trực tiếp (ghi nhận minh bạch)
+## 4. Cập nhật rà soát PR #27 (hình D1-M189, 25 đề Sách & Truyện tương tác, bảng thang điểm)
 
-- **Chạy trực tiếp bằng lệnh `node`:** Máy hiện tại chưa cài lệnh `node` trong `PATH`, nên 2 tệp `.cjs` đã được kiểm cú pháp và chạy toàn bộ khẳng định tương đương bằng Chrome Headless V8 ngoại tuyến thay vì chạy `node tht-d1/test-*.cjs`.
-- **Kiểm thủ công từng PDF / `.sb3` trên cả 250 đề mới:** Đã kiểm tự động 100% cấu trúc cho 750 đề / 2.250 tệp Scratch / 1.699 hình SVG; xuất PDF trực quan và mở chạy thực tế trên trình soạn thảo Scratch 3 được thực hiện trên 3 đề đại diện đủ 3 mức (`D1-E168`, `D1-M189`, `D1-H202`) đúng yêu cầu kiểm tra.
+1. **Sửa 2 hình minh họa và chú thích `D1-M189` (*NHƯỜNG LÀN XE CẤP CỨU*):**
+   - `tht-d1/assets/minh-hoa/D1-M189-1.svg` & `tht-d1/js/illust-gen.js`: vẽ riêng xe cấp cứu `115` có chữ thập đỏ và đèn ưu tiên trên đại lộ hai làn có vạch phân làn đứt đoạn (`LÀN 1 · ƯU TIÊN →`, `LÀN 2 · NHƯỜNG ĐƯỜNG →`) cùng xe phía trước đang tấp gọn nhường đường; chú thích *"Hình 1. Cảnh bắt đầu – Xe cấp cứu trên đường hai làn"*.
+   - `tht-d1/assets/minh-hoa/D1-M189-2.svg` & `tht-d1/js/illust-gen.js`: vẽ tòa nhà **BỆNH VIỆN** (`CỔNG CẤP CỨU` + chữ thập đỏ) và xe cấp cứu `115` tới nơi an toàn; chú thích *"Hình 2. Kết quả mong đợi – Xe cấp cứu tới bệnh viện"*.
+   - Xuất lại PDF A4 `D1-M189`: **3 trang**, hình rõ nét, chú thích khớp hình, không trang trắng, bảng thang điểm hiển thị đầy đủ (đồng thời phát hiện và sửa khóa `criterion` → `criteria` trên 1.667 mục thang điểm của 250 đề mới và bổ sung kiểm tra bắt buộc vào `scripts/validate_d1.py`).
+2. **Nâng cấp kịch bản đáp án `.sb3` cho đủ 25 đề mới thuộc chủ đề *Sách & Truyện tương tác* (`tht-d1/js/scratch-gen.js`):**
+   - **8 đề Dễ (`D1-E216`–`D1-E223`) & 9 đề Trung bình (`D1-M214`–`D1-M222`):** chờ người chơi chọn phím `1`/`2` qua 2 chặng (`control_repeat_until`), cập nhật biến riêng của từng đề (`Phút trân trọng`, `Điểm tình bạn`, `Độ sáng đèn` + phát tin `Đèn sáng rực`, `Mảnh ký ức`, `Khung giờ`, `Dũng cảm`, `Bài học quê hương`, `Chặng bay`, `Pin còn lại`) và rẽ nhánh `control_if_else` cho **2 phản hồi cuối và 2 giá trị `Kết thúc đã chọn` khác nhau rõ rệt** khi đạt mục tiêu (`>= 10` / `>= 16`) so với khi chưa đạt mục tiêu.
+   - **8 đề Nâng cao (`D1-H213`–`D1-H220`):** rà riêng từng đề với 3 nhánh phím `1`/`2`/`3`, danh sách Scratch và biến riêng từng kịch bản, **mỗi đề có ít nhất 3 kết thúc riêng biệt** (tổng 62 kết thúc không trùng lặp trên cả 25 đề):
+     - `D1-H213`: biến `Lòng tốt` & `Trí tuệ`, danh sách `Nhật ký hành trình` → 3 kết thúc (*Ánh sáng sẻ chia*, *Trí tuệ thắp lửa*, *Hòa điệu rừng đêm*).
+     - `D1-H214`: biến `Độ bền giấy` & `Bạn đồng hành`, danh sách `Nhật ký hải trình` → 3 kết thúc (*Cập bến đảo ngọc*, *Gặp tàu lớn giữa khơi*, *Trở về bến quê bình yên*).
+     - `D1-H215`: chọn 1 trong 3 thế giới sách (*Thiên văn* / *Cổ tích* / *Lịch sử*) + mini giải đố `askAndWait`, danh sách `Mảnh cảm hứng` → 3 kết thúc tác giả & 3 kết thúc tập sự riêng.
+     - `D1-H216`: danh sách `Đầu mối` chống trùng (`listContains`), biến `Số đầu mối` → 3 kết thúc (*Đồng hồ reo vang đón lễ hội*, *Đồng hồ chạy lại nhịp chậm*, *Cần tìm thêm đầu mối xưởng cổ*).
+     - `D1-H217`: 3 miền đất (`Sườn đồi nắng` / `Ven suối mát` / `Bồn hoa sân trường`) + biến `Sức sống mầm cây`, danh sách `Nhật ký gieo mầm` → 3 kết thúc hoa riêng + nhánh nhắc chăm lại khi thiếu sức sống.
+     - `D1-H218`: 3 chủ đề trò chuyện + phát tin `Đổi thời gian` + danh sách `Ký ức` → 3 kết thúc (*Ngôi trường hạnh phúc tương lai*, *Dòng sông xanh nối bốn thế hệ*, *Làng nghề truyền thống vươn xa*).
+     - `D1-H219`: tự chọn thứ tự 3 địa điểm, chống trùng bằng `listContains` trên danh sách `Âm thanh đã thu` → 3 kết thúc theo `Số âm thanh đã tìm` (3/2/1).
+     - `D1-H220`: kết hợp `Tinh thần đồng đội` + `Độ xanh khu vườn` + danh sách `Kế hoạch nhóm 5A` → 3 kết thúc xếp loại (*Huy hiệu Vàng*, *Huy hiệu Bạc*, *Vườn mới nảy mầm — cần thêm chung tay*).
+3. **Hạng mục bị chặn bởi môi trường (cần ghi nhận minh bạch):**
+   - **Chạy trực tiếp 2 tệp test Node (`node tht-d1/test-bank-and-scratch.cjs` và `node tht-d1/test-export-and-history.cjs`):** Máy hiện chưa cài `node` trong hệ thống; đã cập nhật đầy đủ các khẳng định mới (bao gồm `D1-M189` và 25 đề *Sách & Truyện tương tác*) vào 2 tệp `.cjs` và kiểm cú pháp + chạy toàn bộ khẳng định tương đương trên V8 của Chrome Headless ngoại tuyến (`0` lỗi).
+   - **Chạy thử trực tiếp các nhánh kết quả trên Scratch 3 qua trình duyệt:** Tác vụ trình duyệt chưa kết nối được Chrome DevTools do thiếu `DevToolsActivePort` (Chrome chưa mở hoặc chưa bật remote debugging tại `chrome://inspect/#remote-debugging`); 4 tệp `.sb3` đại diện (`D1-E216`, `D1-M214`, `D1-H213`, `D1-H219`) đã kiểm sâu cấu trúc ZIP/MD5/khối lệnh `0` lỗi và sẵn sàng chạy thử ngay khi bật kết nối Chrome.
+

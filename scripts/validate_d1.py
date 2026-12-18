@@ -188,6 +188,8 @@ def main():
             for r in rubric:
                 if float(r.get("maxPoints", 0)) <= 0:
                     errors.append(f"{prefix} Mục chấm có điểm <= 0: {r}")
+                if not str(r.get("criteria", "")).strip():
+                    errors.append(f"{prefix} Mục chấm thiếu nội dung 'criteria': {r}")
 
         # 7. Kiểm tra cấu trúc danh sách
         if len(item.get("part1", [])) < 3:

@@ -70756,32 +70756,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân khấu nhà rông\", \"Bản làng lễ hội\") và vị trí ban đầu rõ ràng cho Thanh đàn tre, Hiệu ứng phách sáng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân khấu nhà rông\", \"Bản làng lễ hội\") và vị trí ban đầu rõ ràng cho Thanh đàn tre, Hiệu ứng phách sáng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thanh đàn tre mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thanh đàn tre mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Hiệu ứng phách sáng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Hiệu ứng phách sáng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bản làng lễ hội\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bản làng lễ hội\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -70876,32 +70876,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Phòng tập nhạc sáng\", \"Sân khấu đồng diễn\") và vị trí ban đầu rõ ràng cho Trống gõ phách, Nốt nhịp mạnh",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Phòng tập nhạc sáng\", \"Sân khấu đồng diễn\") và vị trí ban đầu rõ ràng cho Trống gõ phách, Nốt nhịp mạnh"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Trống gõ phách mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Trống gõ phách mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Nốt nhịp mạnh (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Nốt nhịp mạnh (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân khấu đồng diễn\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân khấu đồng diễn\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -70996,32 +70996,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Hiên lớp nhiều gió\", \"Buổi chiều trong trẻo\") và vị trí ban đầu rõ ràng cho Khung treo chuông, Ống chuông gió",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Hiên lớp nhiều gió\", \"Buổi chiều trong trẻo\") và vị trí ban đầu rõ ràng cho Khung treo chuông, Ống chuông gió"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Khung treo chuông mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Khung treo chuông mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ống chuông gió (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ống chuông gió (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Buổi chiều trong trẻo\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Buổi chiều trong trẻo\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71116,32 +71116,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân đình rợp bóng\", \"Chiều quê rộn ràng\") và vị trí ban đầu rõ ràng cho Mõ tre mộc, Nhịp vỗ tay vàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân đình rợp bóng\", \"Chiều quê rộn ràng\") và vị trí ban đầu rõ ràng cho Mõ tre mộc, Nhịp vỗ tay vàng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Mõ tre mộc mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Mõ tre mộc mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Nhịp vỗ tay vàng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Nhịp vỗ tay vàng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Chiều quê rộn ràng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Chiều quê rộn ràng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71236,32 +71236,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Mái hiên ngày mưa\", \"Sau cơn mưa tạnh\") và vị trí ban đầu rõ ràng cho Phím đàn giọt mưa, Giọt mưa âm thanh",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Mái hiên ngày mưa\", \"Sau cơn mưa tạnh\") và vị trí ban đầu rõ ràng cho Phím đàn giọt mưa, Giọt mưa âm thanh"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Phím đàn giọt mưa mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Phím đàn giọt mưa mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Giọt mưa âm thanh (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Giọt mưa âm thanh (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sau cơn mưa tạnh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sau cơn mưa tạnh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71356,32 +71356,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn thủ công lớp em\", \"Dòng suối thả thuyền\") và vị trí ban đầu rõ ràng cho Bàn tay gấp giấy, Chiếc thuyền giấy",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn thủ công lớp em\", \"Dòng suối thả thuyền\") và vị trí ban đầu rõ ràng cho Bàn tay gấp giấy, Chiếc thuyền giấy"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bàn tay gấp giấy mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bàn tay gấp giấy mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chiếc thuyền giấy (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chiếc thuyền giấy (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Dòng suối thả thuyền\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Dòng suối thả thuyền\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71476,32 +71476,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bảng vẽ tọa độ trắng\", \"Đồi gió chong chóng\") và vị trí ban đầu rõ ràng cho Bút kẻ thủ công, Mẫu chong chóng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bảng vẽ tọa độ trắng\", \"Đồi gió chong chóng\") và vị trí ban đầu rõ ràng cho Bút kẻ thủ công, Mẫu chong chóng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bút kẻ thủ công mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bút kẻ thủ công mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Mẫu chong chóng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Mẫu chong chóng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đồi gió chong chóng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đồi gió chong chóng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71596,32 +71596,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Xưởng làm nón quê\", \"Gian trưng bày nón\") và vị trí ban đầu rõ ràng cho Cọ vẽ họa tiết, Hoa sen viền nón",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Xưởng làm nón quê\", \"Gian trưng bày nón\") và vị trí ban đầu rõ ràng cho Cọ vẽ họa tiết, Hoa sen viền nón"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cọ vẽ họa tiết mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cọ vẽ họa tiết mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Hoa sen viền nón (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Hoa sen viền nón (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Gian trưng bày nón\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Gian trưng bày nón\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71716,32 +71716,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Góc sáng tạo giấy màu\", \"Bảng trưng bày thiệp\") và vị trí ban đầu rõ ràng cho Họa tiết giấy cắt, Khung thiệp chúc mừng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Góc sáng tạo giấy màu\", \"Bảng trưng bày thiệp\") và vị trí ban đầu rõ ràng cho Họa tiết giấy cắt, Khung thiệp chúc mừng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Họa tiết giấy cắt mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Họa tiết giấy cắt mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Khung thiệp chúc mừng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Khung thiệp chúc mừng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng trưng bày thiệp\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng trưng bày thiệp\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71836,32 +71836,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn gỗ ghép hình\", \"Góc triển lãm hình học\") và vị trí ban đầu rõ ràng cho Mảnh ghép tam giác, Khung mẫu con cá",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn gỗ ghép hình\", \"Góc triển lãm hình học\") và vị trí ban đầu rõ ràng cho Mảnh ghép tam giác, Khung mẫu con cá"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Mảnh ghép tam giác mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Mảnh ghép tam giác mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Khung mẫu con cá (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Khung mẫu con cá (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc triển lãm hình học\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc triển lãm hình học\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -71956,32 +71956,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Phòng đọc mật mã\", \"Khu vườn kho báu\") và vị trí ban đầu rõ ràng cho Thám tử Mèo Nhí, Phong bì mật thư",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Phòng đọc mật mã\", \"Khu vườn kho báu\") và vị trí ban đầu rõ ràng cho Thám tử Mèo Nhí, Phong bì mật thư"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thám tử Mèo Nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thám tử Mèo Nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Phong bì mật thư (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Phong bì mật thư (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khu vườn kho báu\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khu vườn kho báu\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72098,32 +72098,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bản đồ ô vuông 4x4\", \"Cổng khu vườn bí mật\") và vị trí ban đầu rõ ràng cho Rô-bốt dò tọa độ, Chìa khóa đồng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bản đồ ô vuông 4x4\", \"Cổng khu vườn bí mật\") và vị trí ban đầu rõ ràng cho Rô-bốt dò tọa độ, Chìa khóa đồng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Rô-bốt dò tọa độ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Rô-bốt dò tọa độ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chìa khóa đồng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chìa khóa đồng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Cổng khu vườn bí mật\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Cổng khu vườn bí mật\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72218,32 +72218,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bảng đen câu đố\", \"Bục vinh danh thám tử\") và vị trí ban đầu rõ ràng cho Sổ tay mật mã, Huy hiệu giải mã",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bảng đen câu đố\", \"Bục vinh danh thám tử\") và vị trí ban đầu rõ ràng cho Sổ tay mật mã, Huy hiệu giải mã"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Sổ tay mật mã mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Sổ tay mật mã mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Huy hiệu giải mã (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Huy hiệu giải mã (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bục vinh danh thám tử\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bục vinh danh thám tử\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72360,32 +72360,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Thảo nguyên bản đồ\", \"Đỉnh đồi kho báu\") và vị trí ban đầu rõ ràng cho Nhà thám hiểm nhỏ, Rương mật thư",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Thảo nguyên bản đồ\", \"Đỉnh đồi kho báu\") và vị trí ban đầu rõ ràng cho Nhà thám hiểm nhỏ, Rương mật thư"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Nhà thám hiểm nhỏ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Nhà thám hiểm nhỏ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Rương mật thư (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Rương mật thư (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đỉnh đồi kho báu\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đỉnh đồi kho báu\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72480,32 +72480,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Trạm tín hiệu đêm\", \"Đài liên lạc sáng\") và vị trí ban đầu rõ ràng cho Đèn phát tín hiệu, Ký hiệu chấm gạch",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Trạm tín hiệu đêm\", \"Đài liên lạc sáng\") và vị trí ban đầu rõ ràng cho Đèn phát tín hiệu, Ký hiệu chấm gạch"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Đèn phát tín hiệu mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Đèn phát tín hiệu mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ký hiệu chấm gạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ký hiệu chấm gạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đài liên lạc sáng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đài liên lạc sáng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72600,32 +72600,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Lớp học đồng hồ\", \"Sân trường giờ tan học\") và vị trí ban đầu rõ ràng cho Bạn Mèo xem giờ, Mặt đồng hồ mẫu",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Lớp học đồng hồ\", \"Sân trường giờ tan học\") và vị trí ban đầu rõ ràng cho Bạn Mèo xem giờ, Mặt đồng hồ mẫu"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bạn Mèo xem giờ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bạn Mèo xem giờ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Mặt đồng hồ mẫu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Mặt đồng hồ mẫu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường giờ tan học\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường giờ tan học\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72742,32 +72742,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bảng thước kẻ học toán\", \"Góc học tập gọn gàng\") và vị trí ban đầu rõ ràng cho Thước kẻ biết nói, Thẻ đơn vị đo",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bảng thước kẻ học toán\", \"Góc học tập gọn gàng\") và vị trí ban đầu rõ ràng cho Thước kẻ biết nói, Thẻ đơn vị đo"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thước kẻ biết nói mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thước kẻ biết nói mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thẻ đơn vị đo (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thẻ đơn vị đo (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc học tập gọn gàng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc học tập gọn gàng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -72884,32 +72884,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Kệ sách Tiếng Việt\", \"Bảng vàng chính tả\") và vị trí ban đầu rõ ràng cho Từ điển mini, Thẻ từ cần điền",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Kệ sách Tiếng Việt\", \"Bảng vàng chính tả\") và vị trí ban đầu rõ ràng cho Từ điển mini, Thẻ từ cần điền"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Từ điển mini mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Từ điển mini mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thẻ từ cần điền (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thẻ từ cần điền (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng vàng chính tả\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng vàng chính tả\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73004,32 +73004,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Quầy sách mini\", \"Hội chợ sách lớp em\") và vị trí ban đầu rõ ràng cho Trợ lý thu ngân nhí, Cuốn truyện nhỏ",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Quầy sách mini\", \"Hội chợ sách lớp em\") và vị trí ban đầu rõ ràng cho Trợ lý thu ngân nhí, Cuốn truyện nhỏ"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Trợ lý thu ngân nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Trợ lý thu ngân nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cuốn truyện nhỏ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cuốn truyện nhỏ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Hội chợ sách lớp em\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Hội chợ sách lớp em\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73146,32 +73146,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bảng từ vựng xanh\", \"Khu vườn ngôn từ\") và vị trí ban đầu rõ ràng cho Bướm tìm từ vựng, Thẻ từ trái nghĩa",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bảng từ vựng xanh\", \"Khu vườn ngôn từ\") và vị trí ban đầu rõ ràng cho Bướm tìm từ vựng, Thẻ từ trái nghĩa"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bướm tìm từ vựng mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bướm tìm từ vựng mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thẻ từ trái nghĩa (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thẻ từ trái nghĩa (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khu vườn ngôn từ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khu vườn ngôn từ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73266,32 +73266,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Vạch kẻ qua đường\", \"Cổng trường an toàn\") và vị trí ban đầu rõ ràng cho Bạn nhỏ đi bộ, Lề đường bên kia",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Vạch kẻ qua đường\", \"Cổng trường an toàn\") và vị trí ban đầu rõ ràng cho Bạn nhỏ đi bộ, Lề đường bên kia"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bạn nhỏ đi bộ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bạn nhỏ đi bộ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Lề đường bên kia (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Lề đường bên kia (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Cổng trường an toàn\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Cổng trường an toàn\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73386,32 +73386,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân đón học sinh\", \"Tuyến đường an toàn\") và vị trí ban đầu rõ ràng cho Xe đạp điện nhỏ, Mũ bảo hiểm cài quai",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân đón học sinh\", \"Tuyến đường an toàn\") và vị trí ban đầu rõ ràng cho Xe đạp điện nhỏ, Mũ bảo hiểm cài quai"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Xe đạp điện nhỏ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Xe đạp điện nhỏ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Mũ bảo hiểm cài quai (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Mũ bảo hiểm cài quai (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tuyến đường an toàn\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tuyến đường an toàn\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73506,32 +73506,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Tuyến phố học đường\", \"Góc tuyên truyền an toàn\") và vị trí ban đầu rõ ràng cho Cảnh sát nhí Rô-bốt, Biển báo giao thông",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Tuyến phố học đường\", \"Góc tuyên truyền an toàn\") và vị trí ban đầu rõ ràng cho Cảnh sát nhí Rô-bốt, Biển báo giao thông"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cảnh sát nhí Rô-bốt mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cảnh sát nhí Rô-bốt mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Biển báo giao thông (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Biển báo giao thông (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc tuyên truyền an toàn\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc tuyên truyền an toàn\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73648,32 +73648,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Đường ven công viên\", \"Bãi giữ xe trường\") và vị trí ban đầu rõ ràng cho Xe đạp học sinh, Điểm đỗ xe đúng làn",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Đường ven công viên\", \"Bãi giữ xe trường\") và vị trí ban đầu rõ ràng cho Xe đạp học sinh, Điểm đỗ xe đúng làn"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Xe đạp học sinh mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Xe đạp học sinh mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Điểm đỗ xe đúng làn (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Điểm đỗ xe đúng làn (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bãi giữ xe trường\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bãi giữ xe trường\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73768,32 +73768,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Đường ngang dân sinh\", \"Tuyến đường thông thoáng\") và vị trí ban đầu rõ ràng cho Thanh chắn tự động, Đoàn tàu đang tới",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Đường ngang dân sinh\", \"Tuyến đường thông thoáng\") và vị trí ban đầu rõ ràng cho Thanh chắn tự động, Đoàn tàu đang tới"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thanh chắn tự động mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thanh chắn tự động mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Đoàn tàu đang tới (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Đoàn tàu đang tới (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tuyến đường thông thoáng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tuyến đường thông thoáng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -73888,32 +73888,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Nhà xe trường học\", \"Sân trường ngăn nắp\") và vị trí ban đầu rõ ràng cho Xe đạp vào bãi, Ô đỗ xe trống",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Nhà xe trường học\", \"Sân trường ngăn nắp\") và vị trí ban đầu rõ ràng cho Xe đạp vào bãi, Ô đỗ xe trống"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Xe đạp vào bãi mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Xe đạp vào bãi mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ô đỗ xe trống (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ô đỗ xe trống (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường ngăn nắp\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường ngăn nắp\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74008,32 +74008,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Lối sang đường công viên\", \"Tuyến phố văn minh\") và vị trí ban đầu rõ ràng cho Xe buýt thân thiện, Bác lớn tuổi sang đường",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Lối sang đường công viên\", \"Tuyến phố văn minh\") và vị trí ban đầu rõ ràng cho Xe buýt thân thiện, Bác lớn tuổi sang đường"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Xe buýt thân thiện mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Xe buýt thân thiện mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Bác lớn tuổi sang đường (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Bác lớn tuổi sang đường (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tuyến phố văn minh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tuyến phố văn minh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74128,32 +74128,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Con đường lúc chạng vạng\", \"Phố sáng an toàn\") và vị trí ban đầu rõ ràng cho Đèn phản quang xe, Biển báo chiều tối",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Con đường lúc chạng vạng\", \"Phố sáng an toàn\") và vị trí ban đầu rõ ràng cho Đèn phản quang xe, Biển báo chiều tối"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Đèn phản quang xe mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Đèn phản quang xe mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Biển báo chiều tối (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Biển báo chiều tối (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Phố sáng an toàn\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Phố sáng an toàn\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74248,32 +74248,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Khu vực cổng trường\", \"Đoạn đường êm ả\") và vị trí ban đầu rõ ràng cho Tình nguyện viên nhí, Cọc tiêu an toàn",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Khu vực cổng trường\", \"Đoạn đường êm ả\") và vị trí ban đầu rõ ràng cho Tình nguyện viên nhí, Cọc tiêu an toàn"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Tình nguyện viên nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Tình nguyện viên nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cọc tiêu an toàn (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cọc tiêu an toàn (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đoạn đường êm ả\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đoạn đường êm ả\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74368,32 +74368,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Chậu đất ẩm ban công\", \"Vườn đậu vươn cao\") và vị trí ban đầu rõ ràng cho Mầm đậu nhỏ, Bình tưới nắng mưa",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Chậu đất ẩm ban công\", \"Vườn đậu vươn cao\") và vị trí ban đầu rõ ràng cho Mầm đậu nhỏ, Bình tưới nắng mưa"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Mầm đậu nhỏ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Mầm đậu nhỏ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Bình tưới nắng mưa (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Bình tưới nắng mưa (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vườn đậu vươn cao\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vườn đậu vươn cao\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74488,32 +74488,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Mái hiên vườn rau\", \"Luống rau xanh tốt\") và vị trí ban đầu rõ ràng cho Bể chứa nước mưa, Giọt mưa sạch",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Mái hiên vườn rau\", \"Luống rau xanh tốt\") và vị trí ban đầu rõ ràng cho Bể chứa nước mưa, Giọt mưa sạch"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bể chứa nước mưa mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bể chứa nước mưa mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Giọt mưa sạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Giọt mưa sạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Luống rau xanh tốt\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Luống rau xanh tốt\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74608,32 +74608,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Góc vườn nhiều lá khô\", \"Thùng ủ phân hữu cơ\") và vị trí ban đầu rõ ràng cho Thùng ủ lá hữu cơ, Lá cây rụng khô",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Góc vườn nhiều lá khô\", \"Thùng ủ phân hữu cơ\") và vị trí ban đầu rõ ràng cho Thùng ủ lá hữu cơ, Lá cây rụng khô"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thùng ủ lá hữu cơ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thùng ủ lá hữu cơ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Lá cây rụng khô (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Lá cây rụng khô (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Thùng ủ phân hữu cơ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Thùng ủ phân hữu cơ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74728,32 +74728,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Vườn lan ngoài trời\", \"Vườn lan sau mưa\") và vị trí ban đầu rõ ràng cho Mây báo thời tiết, Giỏ hoa lan tím",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Vườn lan ngoài trời\", \"Vườn lan sau mưa\") và vị trí ban đầu rõ ràng cho Mây báo thời tiết, Giỏ hoa lan tím"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Mây báo thời tiết mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Mây báo thời tiết mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Giỏ hoa lan tím (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Giỏ hoa lan tím (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vườn lan sau mưa\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vườn lan sau mưa\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74848,32 +74848,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Trạm khí tượng mini\", \"Bầu trời quang đãng\") và vị trí ban đầu rõ ràng cho Cột nhiệt kế vui, Thẻ thời tiết ngày",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Trạm khí tượng mini\", \"Bầu trời quang đãng\") và vị trí ban đầu rõ ràng cho Cột nhiệt kế vui, Thẻ thời tiết ngày"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cột nhiệt kế vui mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cột nhiệt kế vui mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thẻ thời tiết ngày (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thẻ thời tiết ngày (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bầu trời quang đãng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bầu trời quang đãng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -74990,32 +74990,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bờ cát Liên Chiểu\", \"Rặng phi lao xanh\") và vị trí ban đầu rõ ràng cho Cây phi lao non, Gáo nước tưới cát",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bờ cát Liên Chiểu\", \"Rặng phi lao xanh\") và vị trí ban đầu rõ ràng cho Cây phi lao non, Gáo nước tưới cát"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cây phi lao non mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cây phi lao non mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Gáo nước tưới cát (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Gáo nước tưới cát (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Rặng phi lao xanh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Rặng phi lao xanh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75110,32 +75110,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Trạm xanh Phạm Văn Đồng\", \"Vườn cây quà tặng\") và vị trí ban đầu rõ ràng cho Trạm thu gom chai, Chai nhựa bãi biển",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Trạm xanh Phạm Văn Đồng\", \"Vườn cây quà tặng\") và vị trí ban đầu rõ ràng cho Trạm thu gom chai, Chai nhựa bãi biển"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Trạm thu gom chai mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Trạm thu gom chai mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chai nhựa bãi biển (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chai nhựa bãi biển (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vườn cây quà tặng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vườn cây quà tặng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75230,32 +75230,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Vùng biển ven Sơn Trà\", \"Bờ biển bình yên\") và vị trí ban đầu rõ ràng cho Rùa biển nhỏ, Lưới cũ mắc san hô",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Vùng biển ven Sơn Trà\", \"Bờ biển bình yên\") và vị trí ban đầu rõ ràng cho Rùa biển nhỏ, Lưới cũ mắc san hô"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Rùa biển nhỏ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Rùa biển nhỏ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Lưới cũ mắc san hô (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Lưới cũ mắc san hô (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bờ biển bình yên\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bờ biển bình yên\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75350,32 +75350,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Ghềnh đá ven biển\", \"Nước biển trong xanh\") và vị trí ban đầu rõ ràng cho Cua đá Ghềnh Bàng, Túi rác trôi dạt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Ghềnh đá ven biển\", \"Nước biển trong xanh\") và vị trí ban đầu rõ ràng cho Cua đá Ghềnh Bàng, Túi rác trôi dạt"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cua đá Ghềnh Bàng mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cua đá Ghềnh Bàng mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Túi rác trôi dạt (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Túi rác trôi dạt (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Nước biển trong xanh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Nước biển trong xanh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75470,32 +75470,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Đáy vịnh Đà Nẵng\", \"Vịnh biển rực nắng\") và vị trí ban đầu rõ ràng cho Cá con vùng vịnh, Bụi cỏ biển non",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Đáy vịnh Đà Nẵng\", \"Vịnh biển rực nắng\") và vị trí ban đầu rõ ràng cho Cá con vùng vịnh, Bụi cỏ biển non"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cá con vùng vịnh mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cá con vùng vịnh mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Bụi cỏ biển non (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Bụi cỏ biển non (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vịnh biển rực nắng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vịnh biển rực nắng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75590,32 +75590,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bể nước thí nghiệm\", \"Phòng khoa học vui\") và vị trí ban đầu rõ ràng cho Đồ vật thí nghiệm, Bể nước trong suốt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bể nước thí nghiệm\", \"Phòng khoa học vui\") và vị trí ban đầu rõ ràng cho Đồ vật thí nghiệm, Bể nước trong suốt"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Đồ vật thí nghiệm mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Đồ vật thí nghiệm mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Bể nước trong suốt (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Bể nước trong suốt (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Phòng khoa học vui\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Phòng khoa học vui\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75732,32 +75732,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn thí nghiệm điện\", \"Góc sáng chế STEM\") và vị trí ban đầu rõ ràng cho Bóng đèn mini, Công tắc đóng mạch",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn thí nghiệm điện\", \"Góc sáng chế STEM\") và vị trí ban đầu rõ ràng cho Bóng đèn mini, Công tắc đóng mạch"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bóng đèn mini mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bóng đèn mini mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Công tắc đóng mạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Công tắc đóng mạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc sáng chế STEM\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc sáng chế STEM\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75852,32 +75852,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn thử từ tính\", \"Bảng kết quả thí nghiệm\") và vị trí ban đầu rõ ràng cho Thanh nam châm đỏ, Chiếc kẹp giấy sắt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn thử từ tính\", \"Bảng kết quả thí nghiệm\") và vị trí ban đầu rõ ràng cho Thanh nam châm đỏ, Chiếc kẹp giấy sắt"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thanh nam châm đỏ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thanh nam châm đỏ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chiếc kẹp giấy sắt (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chiếc kẹp giấy sắt (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng kết quả thí nghiệm\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng kết quả thí nghiệm\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -75972,32 +75972,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Xưởng pha màu khoa học\", \"Bảng sắc cầu vồng\") và vị trí ban đầu rõ ràng cho Cốc pha màu trong, Giọt màu cơ bản",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Xưởng pha màu khoa học\", \"Bảng sắc cầu vồng\") và vị trí ban đầu rõ ràng cho Cốc pha màu trong, Giọt màu cơ bản"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cốc pha màu trong mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cốc pha màu trong mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Giọt màu cơ bản (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Giọt màu cơ bản (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng sắc cầu vồng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bảng sắc cầu vồng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76092,32 +76092,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Không gian Hệ Mặt Trời\", \"Trái Đất xanh tươi\") và vị trí ban đầu rõ ràng cho Quả địa cầu nhỏ, Ánh sáng Mặt Trời",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Không gian Hệ Mặt Trời\", \"Trái Đất xanh tươi\") và vị trí ban đầu rõ ràng cho Quả địa cầu nhỏ, Ánh sáng Mặt Trời"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Quả địa cầu nhỏ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Quả địa cầu nhỏ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ánh sáng Mặt Trời (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ánh sáng Mặt Trời (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Trái Đất xanh tươi\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Trái Đất xanh tươi\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76212,32 +76212,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Đồi quạt gió xanh\", \"Ngôi nhà sáng đèn\") và vị trí ban đầu rõ ràng cho Luồng gió tự nhiên, Đèn năng lượng gió",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Đồi quạt gió xanh\", \"Ngôi nhà sáng đèn\") và vị trí ban đầu rõ ràng cho Luồng gió tự nhiên, Đèn năng lượng gió"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Luồng gió tự nhiên mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Luồng gió tự nhiên mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Đèn năng lượng gió (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Đèn năng lượng gió (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Ngôi nhà sáng đèn\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Ngôi nhà sáng đèn\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76332,32 +76332,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Phòng thí nghiệm quang học\", \"Cầu vồng sau lăng kính\") và vị trí ban đầu rõ ràng cho Khối lăng kính trong, Tia sáng trắng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Phòng thí nghiệm quang học\", \"Cầu vồng sau lăng kính\") và vị trí ban đầu rõ ràng cho Khối lăng kính trong, Tia sáng trắng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Khối lăng kính trong mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Khối lăng kính trong mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Tia sáng trắng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Tia sáng trắng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Cầu vồng sau lăng kính\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Cầu vồng sau lăng kính\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76452,32 +76452,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bình lọc nước 3 tầng\", \"Ly nước trong veo\") và vị trí ban đầu rõ ràng cho Giọt nước cần lọc, Cột lọc sỏi cát than",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bình lọc nước 3 tầng\", \"Ly nước trong veo\") và vị trí ban đầu rõ ràng cho Giọt nước cần lọc, Cột lọc sỏi cát than"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Giọt nước cần lọc mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Giọt nước cần lọc mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cột lọc sỏi cát than (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cột lọc sỏi cát than (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Ly nước trong veo\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Ly nước trong veo\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76572,32 +76572,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn cân hai đĩa\", \"Góc đo khối lượng\") và vị trí ban đầu rõ ràng cho Đĩa cân thăng bằng, Quả táo thí nghiệm",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn cân hai đĩa\", \"Góc đo khối lượng\") và vị trí ban đầu rõ ràng cho Đĩa cân thăng bằng, Quả táo thí nghiệm"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Đĩa cân thăng bằng mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Đĩa cân thăng bằng mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Quả táo thí nghiệm (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Quả táo thí nghiệm (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc đo khối lượng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc đo khối lượng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76714,32 +76714,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Cánh đồng kê chín vàng\", \"Tổ ấm trên cành xoan\") và vị trí ban đầu rõ ràng cho Chú Sẻ Nâu, Bông kê vàng ươm",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Cánh đồng kê chín vàng\", \"Tổ ấm trên cành xoan\") và vị trí ban đầu rõ ràng cho Chú Sẻ Nâu, Bông kê vàng ươm"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Chú Sẻ Nâu mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Chú Sẻ Nâu mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Bông kê vàng ươm (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Bông kê vàng ươm (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tổ ấm trên cành xoan\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Tổ ấm trên cành xoan\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76834,32 +76834,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Con đường bất chợt mưa\", \"Nắng lên rực rỡ\") và vị trí ban đầu rõ ràng cho Bé Mèo cầm ô, Đám mây mưa rào",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Con đường bất chợt mưa\", \"Nắng lên rực rỡ\") và vị trí ban đầu rõ ràng cho Bé Mèo cầm ô, Đám mây mưa rào"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bé Mèo cầm ô mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bé Mèo cầm ô mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Đám mây mưa rào (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Đám mây mưa rào (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Nắng lên rực rỡ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Nắng lên rực rỡ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -76954,32 +76954,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Khu rừng lá đỏ thu\", \"Hốc cây ấm áp\") và vị trí ban đầu rõ ràng cho Chú Sóc Chăm Chỉ, Giỏ hạt dẻ thơm",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Khu rừng lá đỏ thu\", \"Hốc cây ấm áp\") và vị trí ban đầu rõ ràng cho Chú Sóc Chăm Chỉ, Giỏ hạt dẻ thơm"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Chú Sóc Chăm Chỉ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Chú Sóc Chăm Chỉ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Giỏ hạt dẻ thơm (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Giỏ hạt dẻ thơm (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Hốc cây ấm áp\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Hốc cây ấm áp\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77074,32 +77074,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Thung lũng đom đóm\", \"Ga bình minh xanh\") và vị trí ban đầu rõ ràng cho Đom đóm dẫn đường, Đoàn tàu ánh sáng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Thung lũng đom đóm\", \"Ga bình minh xanh\") và vị trí ban đầu rõ ràng cho Đom đóm dẫn đường, Đoàn tàu ánh sáng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Đom đóm dẫn đường mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Đom đóm dẫn đường mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Đoàn tàu ánh sáng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Đoàn tàu ánh sáng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Ga bình minh xanh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Ga bình minh xanh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77194,32 +77194,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bờ biển nắng sớm\", \"Vỏ trai lấp lánh\") và vị trí ban đầu rõ ràng cho Hạt cát nhỏ kiên trì, Cô Trai Biển hiền",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bờ biển nắng sớm\", \"Vỏ trai lấp lánh\") và vị trí ban đầu rõ ràng cho Hạt cát nhỏ kiên trì, Cô Trai Biển hiền"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Hạt cát nhỏ kiên trì mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Hạt cát nhỏ kiên trì mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cô Trai Biển hiền (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cô Trai Biển hiền (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vỏ trai lấp lánh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vỏ trai lấp lánh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77314,32 +77314,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Mặt bàn học gọn gàng\", \"Giá sách kỳ thú\") và vị trí ban đầu rõ ràng cho Chiếc kẹp giấy bạc, Quyển vở vẽ tranh",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Mặt bàn học gọn gàng\", \"Giá sách kỳ thú\") và vị trí ban đầu rõ ràng cho Chiếc kẹp giấy bạc, Quyển vở vẽ tranh"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Chiếc kẹp giấy bạc mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Chiếc kẹp giấy bạc mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Quyển vở vẽ tranh (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Quyển vở vẽ tranh (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Giá sách kỳ thú\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Giá sách kỳ thú\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77434,32 +77434,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bụi cỏ đêm trăng\", \"Sân khấu côn trùng\") và vị trí ban đầu rõ ràng cho Bác Dế Mèn kéo vĩ, Cô Ve Sầu ca hát",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bụi cỏ đêm trăng\", \"Sân khấu côn trùng\") và vị trí ban đầu rõ ràng cho Bác Dế Mèn kéo vĩ, Cô Ve Sầu ca hát"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bác Dế Mèn kéo vĩ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bác Dế Mèn kéo vĩ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cô Ve Sầu ca hát (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cô Ve Sầu ca hát (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân khấu côn trùng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân khấu côn trùng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77554,32 +77554,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Cây cầu gỗ qua suối\", \"Bên kia bờ hoa nở\") và vị trí ban đầu rõ ràng cho Bạn nhỏ qua cầu, Cành hoa ven suối",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Cây cầu gỗ qua suối\", \"Bên kia bờ hoa nở\") và vị trí ban đầu rõ ràng cho Bạn nhỏ qua cầu, Cành hoa ven suối"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bạn nhỏ qua cầu mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bạn nhỏ qua cầu mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cành hoa ven suối (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cành hoa ven suối (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bên kia bờ hoa nở\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bên kia bờ hoa nở\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77674,32 +77674,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bãi biển Thanh Khê\", \"Đoàn thuyền ra khơi\") và vị trí ban đầu rõ ràng cho Thuyền lễ hội biển, Cờ hội ngũ sắc",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bãi biển Thanh Khê\", \"Đoàn thuyền ra khơi\") và vị trí ban đầu rõ ràng cho Thuyền lễ hội biển, Cờ hội ngũ sắc"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thuyền lễ hội biển mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thuyền lễ hội biển mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cờ hội ngũ sắc (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cờ hội ngũ sắc (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đoàn thuyền ra khơi\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đoàn thuyền ra khơi\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77794,32 +77794,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân trường hội xuân\", \"Mâm bánh Tết ấm áp\") và vị trí ban đầu rõ ràng cho Lá dong xanh mướt, Chiếc bánh chưng vuông",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân trường hội xuân\", \"Mâm bánh Tết ấm áp\") và vị trí ban đầu rõ ràng cho Lá dong xanh mướt, Chiếc bánh chưng vuông"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Lá dong xanh mướt mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Lá dong xanh mướt mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chiếc bánh chưng vuông (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chiếc bánh chưng vuông (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Mâm bánh Tết ấm áp\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Mâm bánh Tết ấm áp\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -77914,32 +77914,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân gạch kẻ ô dân gian\", \"Góc chơi tuổi thơ\") và vị trí ban đầu rõ ràng cho Viên sỏi ô ăn quan, Ô quan hai đầu",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân gạch kẻ ô dân gian\", \"Góc chơi tuổi thơ\") và vị trí ban đầu rõ ràng cho Viên sỏi ô ăn quan, Ô quan hai đầu"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Viên sỏi ô ăn quan mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Viên sỏi ô ăn quan mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ô quan hai đầu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ô quan hai đầu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc chơi tuổi thơ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc chơi tuổi thơ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78034,32 +78034,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Phố đèn lồng đêm rằm\", \"Sân hội Trung thu\") và vị trí ban đầu rõ ràng cho Bé rước đèn ông sao, Đèn lồng giấy kính",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Phố đèn lồng đêm rằm\", \"Sân hội Trung thu\") và vị trí ban đầu rõ ràng cho Bé rước đèn ông sao, Đèn lồng giấy kính"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bé rước đèn ông sao mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bé rước đèn ông sao mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Đèn lồng giấy kính (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Đèn lồng giấy kính (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân hội Trung thu\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân hội Trung thu\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78154,32 +78154,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân đình ngày mùng Một\", \"Sân trường rộn rã xuân\") và vị trí ban đầu rõ ràng cho Trống hội khai xuân, Đầu lân rực rỡ",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân đình ngày mùng Một\", \"Sân trường rộn rã xuân\") và vị trí ban đầu rõ ràng cho Trống hội khai xuân, Đầu lân rực rỡ"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Trống hội khai xuân mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Trống hội khai xuân mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Đầu lân rực rỡ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Đầu lân rực rỡ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường rộn rã xuân\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường rộn rã xuân\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78274,32 +78274,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Đình cổ làng Túy Loan\", \"Sông Túy Loan xanh\") và vị trí ban đầu rõ ràng cho Hướng dẫn viên nhí, Trống đình ngày hội",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Đình cổ làng Túy Loan\", \"Sông Túy Loan xanh\") và vị trí ban đầu rõ ràng cho Hướng dẫn viên nhí, Trống đình ngày hội"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Hướng dẫn viên nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Hướng dẫn viên nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Trống đình ngày hội (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Trống đình ngày hội (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sông Túy Loan xanh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sông Túy Loan xanh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78394,32 +78394,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Chợ xuân ven sông\", \"Góc nhà đón Tết\") và vị trí ban đầu rõ ràng cho Giỏ mây đi chợ Tết, Cành mai vàng tươi",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Chợ xuân ven sông\", \"Góc nhà đón Tết\") và vị trí ban đầu rõ ràng cho Giỏ mây đi chợ Tết, Cành mai vàng tươi"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Giỏ mây đi chợ Tết mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Giỏ mây đi chợ Tết mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cành mai vàng tươi (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cành mai vàng tươi (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc nhà đón Tết\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc nhà đón Tết\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78514,32 +78514,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bến sông đêm hội\", \"Dòng sông ánh sao\") và vị trí ban đầu rõ ràng cho Thuyền thả hoa đăng, Hoa đăng giấy sáng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bến sông đêm hội\", \"Dòng sông ánh sao\") và vị trí ban đầu rõ ràng cho Thuyền thả hoa đăng, Hoa đăng giấy sáng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thuyền thả hoa đăng mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thuyền thả hoa đăng mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Hoa đăng giấy sáng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Hoa đăng giấy sáng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Dòng sông ánh sao\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Dòng sông ánh sao\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78634,32 +78634,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân thể dục buổi sáng\", \"Góc rèn thể lực\") và vị trí ban đầu rõ ràng cho Bạn nhỏ nhảy dây, Vòng nhảy hoàn hảo",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân thể dục buổi sáng\", \"Góc rèn thể lực\") và vị trí ban đầu rõ ràng cho Bạn nhỏ nhảy dây, Vòng nhảy hoàn hảo"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bạn nhỏ nhảy dây mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bạn nhỏ nhảy dây mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Vòng nhảy hoàn hảo (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Vòng nhảy hoàn hảo (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc rèn thể lực\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc rèn thể lực\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78754,32 +78754,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Mặt hồ yên ả\", \"Bến đích cờ xanh\") và vị trí ban đầu rõ ràng cho Thuyền kayak thể thao, Phao đích màu vàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Mặt hồ yên ả\", \"Bến đích cờ xanh\") và vị trí ban đầu rõ ràng cho Thuyền kayak thể thao, Phao đích màu vàng"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thuyền kayak thể thao mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thuyền kayak thể thao mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Phao đích màu vàng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Phao đích màu vàng (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bến đích cờ xanh\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Bến đích cờ xanh\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78874,32 +78874,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân cầu lông kẻ vạch\", \"Khán đài cổ vũ\") và vị trí ban đầu rõ ràng cho Vợt cầu lông nhí, Quả cầu trắng bay",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân cầu lông kẻ vạch\", \"Khán đài cổ vũ\") và vị trí ban đầu rõ ràng cho Vợt cầu lông nhí, Quả cầu trắng bay"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Vợt cầu lông nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Vợt cầu lông nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Quả cầu trắng bay (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Quả cầu trắng bay (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khán đài cổ vũ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khán đài cổ vũ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -78994,32 +78994,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Lối mòn sinh thái\", \"Trạm dừng chân gỗ\") và vị trí ban đầu rõ ràng cho Nhà thám hiểm dã ngoại, Biển chỉ đường gỗ",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Lối mòn sinh thái\", \"Trạm dừng chân gỗ\") và vị trí ban đầu rõ ràng cho Nhà thám hiểm dã ngoại, Biển chỉ đường gỗ"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Nhà thám hiểm dã ngoại mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Nhà thám hiểm dã ngoại mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Biển chỉ đường gỗ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Biển chỉ đường gỗ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Trạm dừng chân gỗ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Trạm dừng chân gỗ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79114,32 +79114,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Làn bơi xanh mát\", \"Thành bể chạm đích\") và vị trí ban đầu rõ ràng cho Kình ngư nhí, Vạch chạm đích",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Làn bơi xanh mát\", \"Thành bể chạm đích\") và vị trí ban đầu rõ ràng cho Kình ngư nhí, Vạch chạm đích"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Kình ngư nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Kình ngư nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Vạch chạm đích (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Vạch chạm đích (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Thành bể chạm đích\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Thành bể chạm đích\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79234,32 +79234,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sườn đồi cỏ xanh\", \"Đỉnh đồi lộng gió\") và vị trí ban đầu rõ ràng cho Cánh cụt leo đồi, Cột mốc độ cao",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sườn đồi cỏ xanh\", \"Đỉnh đồi lộng gió\") và vị trí ban đầu rõ ràng cho Cánh cụt leo đồi, Cột mốc độ cao"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Cánh cụt leo đồi mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Cánh cụt leo đồi mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Cột mốc độ cao (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Cột mốc độ cao (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đỉnh đồi lộng gió\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Đỉnh đồi lộng gió\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79354,32 +79354,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Đường chạy công viên\", \"Vạch đích đoàn kết\") và vị trí ban đầu rõ ràng cho Vận động viên nhí, Gậy tiếp sức đỏ",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Đường chạy công viên\", \"Vạch đích đoàn kết\") và vị trí ban đầu rõ ràng cho Vận động viên nhí, Gậy tiếp sức đỏ"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Vận động viên nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Vận động viên nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Gậy tiếp sức đỏ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Gậy tiếp sức đỏ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vạch đích đoàn kết\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Vạch đích đoàn kết\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79474,32 +79474,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Phòng phát thanh nhỏ\", \"Sân trường chăm chú nghe\") và vị trí ban đầu rõ ràng cho Phát thanh viên nhí, Chiếc mi-crô trường",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Phòng phát thanh nhỏ\", \"Sân trường chăm chú nghe\") và vị trí ban đầu rõ ràng cho Phát thanh viên nhí, Chiếc mi-crô trường"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Phát thanh viên nhí mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Phát thanh viên nhí mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chiếc mi-crô trường (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chiếc mi-crô trường (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường chăm chú nghe\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường chăm chú nghe\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79594,32 +79594,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Góc tủ đồ thất lạc\", \"Lớp học vui mừng\") và vị trí ban đầu rõ ràng cho Người giữ tủ đồ, Chiếc bút bị quên",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Góc tủ đồ thất lạc\", \"Lớp học vui mừng\") và vị trí ban đầu rõ ràng cho Người giữ tủ đồ, Chiếc bút bị quên"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Người giữ tủ đồ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Người giữ tủ đồ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Chiếc bút bị quên (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Chiếc bút bị quên (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Lớp học vui mừng\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Lớp học vui mừng\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79714,32 +79714,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn làm sổ tay STEM\", \"Kệ sổ tay tái chế\") và vị trí ban đầu rõ ràng cho Khay đựng giấy một mặt, Tờ giấy nháp sạch",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn làm sổ tay STEM\", \"Kệ sổ tay tái chế\") và vị trí ban đầu rõ ràng cho Khay đựng giấy một mặt, Tờ giấy nháp sạch"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Khay đựng giấy một mặt mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Khay đựng giấy một mặt mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Tờ giấy nháp sạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Tờ giấy nháp sạch (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Kệ sổ tay tái chế\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Kệ sổ tay tái chế\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79834,32 +79834,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Hành lang hộp thư xanh\", \"Buổi sinh hoạt lớp ấm áp\") và vị trí ban đầu rõ ràng cho Bạn nhỏ gửi thư, Lá thư góp ý thân ái",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Hành lang hộp thư xanh\", \"Buổi sinh hoạt lớp ấm áp\") và vị trí ban đầu rõ ràng cho Bạn nhỏ gửi thư, Lá thư góp ý thân ái"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bạn nhỏ gửi thư mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bạn nhỏ gửi thư mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Lá thư góp ý thân ái (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Lá thư góp ý thân ái (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Buổi sinh hoạt lớp ấm áp\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Buổi sinh hoạt lớp ấm áp\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -79954,32 +79954,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bàn cờ mini phòng CLB\", \"Góc vinh danh kỳ thủ\") và vị trí ban đầu rõ ràng cho Quân Xe cờ vua, Ô đích cần đi tới",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bàn cờ mini phòng CLB\", \"Góc vinh danh kỳ thủ\") và vị trí ban đầu rõ ràng cho Quân Xe cờ vua, Ô đích cần đi tới"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Quân Xe cờ vua mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Quân Xe cờ vua mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ô đích cần đi tới (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ô đích cần đi tới (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc vinh danh kỳ thủ\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc vinh danh kỳ thủ\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80074,32 +80074,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Góc STEM lớp học\", \"Sàn trình diễn STEM\") và vị trí ban đầu rõ ràng cho Khung rô-bốt STEM, Bộ phận lắp ghép",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Góc STEM lớp học\", \"Sàn trình diễn STEM\") và vị trí ban đầu rõ ràng cho Khung rô-bốt STEM, Bộ phận lắp ghép"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Khung rô-bốt STEM mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Khung rô-bốt STEM mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Bộ phận lắp ghép (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Bộ phận lắp ghép (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sàn trình diễn STEM\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sàn trình diễn STEM\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80194,32 +80194,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bảng tin sân trường\", \"Góc quan sát bầu trời\") và vị trí ban đầu rõ ràng cho Biểu tượng thời tiết, Sổ trực nhật thời tiết",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bảng tin sân trường\", \"Góc quan sát bầu trời\") và vị trí ban đầu rõ ràng cho Biểu tượng thời tiết, Sổ trực nhật thời tiết"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Biểu tượng thời tiết mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Biểu tượng thời tiết mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Sổ trực nhật thời tiết (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Sổ trực nhật thời tiết (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc quan sát bầu trời\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc quan sát bầu trời\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80337,32 +80337,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Màn hình đọc sách rõ\", \"Góc đọc thân thiện\") và vị trí ban đầu rõ ràng cho Trang truyện cỡ lớn, Nút phóng to chữ",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Màn hình đọc sách rõ\", \"Góc đọc thân thiện\") và vị trí ban đầu rõ ràng cho Trang truyện cỡ lớn, Nút phóng to chữ"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Trang truyện cỡ lớn mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Trang truyện cỡ lớn mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Nút phóng to chữ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Nút phóng to chữ (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc đọc thân thiện\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc đọc thân thiện\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80458,32 +80458,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Bảng 9 ô đánh số 1-9\", \"Góc chơi hòa nhập\") và vị trí ban đầu rõ ràng cho Ký hiệu Tròn và Chữ X, Ô số mục tiêu",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Bảng 9 ô đánh số 1-9\", \"Góc chơi hòa nhập\") và vị trí ban đầu rõ ràng cho Ký hiệu Tròn và Chữ X, Ô số mục tiêu"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Ký hiệu Tròn và Chữ X mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Ký hiệu Tròn và Chữ X mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Ô số mục tiêu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Ô số mục tiêu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc chơi hòa nhập\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Góc chơi hòa nhập\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80579,32 +80579,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Lớp học hòa nhập vui\", \"Sân trường thân ái\") và vị trí ban đầu rõ ràng cho Bạn nhỏ hướng dẫn, Thẻ ký hiệu chào hỏi",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Lớp học hòa nhập vui\", \"Sân trường thân ái\") và vị trí ban đầu rõ ràng cho Bạn nhỏ hướng dẫn, Thẻ ký hiệu chào hỏi"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Bạn nhỏ hướng dẫn mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Bạn nhỏ hướng dẫn mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thẻ ký hiệu chào hỏi (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thẻ ký hiệu chào hỏi (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường thân ái\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường thân ái\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80700,32 +80700,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Khu phân loại đa ký hiệu\", \"Sân trường xanh sạch\") và vị trí ban đầu rõ ràng cho Thùng gắn hình tròn ○, Vật tái chế có ký hiệu",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Khu phân loại đa ký hiệu\", \"Sân trường xanh sạch\") và vị trí ban đầu rõ ràng cho Thùng gắn hình tròn ○, Vật tái chế có ký hiệu"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Thùng gắn hình tròn ○ mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Thùng gắn hình tròn ○ mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Vật tái chế có ký hiệu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Vật tái chế có ký hiệu (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường xanh sạch\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Sân trường xanh sạch\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80821,32 +80821,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Góc xem giờ trực quan\", \"Khung giờ nghỉ ngơi\") và vị trí ban đầu rõ ràng cho Đồng hồ kèm biểu tượng, Thẻ buổi trong ngày",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Góc xem giờ trực quan\", \"Khung giờ nghỉ ngơi\") và vị trí ban đầu rõ ràng cho Đồng hồ kèm biểu tượng, Thẻ buổi trong ngày"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Đồng hồ kèm biểu tượng mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Đồng hồ kèm biểu tượng mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thẻ buổi trong ngày (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thẻ buổi trong ngày (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khung giờ nghỉ ngơi\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Khung giờ nghỉ ngơi\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -80964,32 +80964,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Bố trí đủ 2 phông nền (\"Sân khấu hòa nhịp\", \"Phòng nhạc thân thiện\") và vị trí ban đầu rõ ràng cho Biểu tượng trống rung, Thanh sóng nhịp trực quan",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Bố trí đủ 2 phông nền (\"Sân khấu hòa nhịp\", \"Phòng nhạc thân thiện\") và vị trí ban đầu rõ ràng cho Biểu tượng trống rung, Thanh sóng nhịp trực quan"
       },
       {
-        "criterion": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo sạch biến Điểm, Thời gian và hiện lời hướng dẫn mở đầu dễ hiểu khi bấm lá cờ xanh"
       },
       {
-        "criterion": "Lập trình điều khiển/tương tác chính của Biểu tượng trống rung mượt mà, không lỗi biên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Lập trình điều khiển/tương tác chính của Biểu tượng trống rung mượt mà, không lỗi biên sân khấu"
       },
       {
-        "criterion": "Phản hồi tức thì chính xác với Thanh sóng nhịp trực quan (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phản hồi tức thì chính xác với Thanh sóng nhịp trực quan (âm thanh, tăng điểm, hiển thị điểm nhấn kịch bản)"
       },
       {
-        "criterion": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Phòng nhạc thân thiện\" gọn gàng",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Xử lý điều kiện kết thúc (đạt 10 điểm hoặc hết 45 giây) và chuyển sang \"Phòng nhạc thân thiện\" gọn gàng"
       },
       {
-        "criterion": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt tối thiểu 2 ý ở Phần 2 (hiệu ứng phản hồi, phân loại nhận xét cuối bài)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: trình bày đẹp, có nút chơi lại và dấu ấn riêng"
       }
     ],
     "creativityCriteria": [
@@ -81102,32 +81102,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng đàn sáng tạo\", \"Góc biểu diễn lớp\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng đàn sáng tạo\", \"Góc biểu diễn lớp\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bàn phím 7 nốt nhạc linh hoạt, tương tác đúng với Nốt nhạc mục tiêu và xử lý điều kiện tránh/trừ điểm với Nốt sai tông",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bàn phím 7 nốt nhạc linh hoạt, tương tác đúng với Nốt nhạc mục tiêu và xử lý điều kiện tránh/trừ điểm với Nốt sai tông"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Chuỗi đúng và phát thông điệp Đổi giai điệu khi hoàn thành từng đoạn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Chuỗi đúng và phát thông điệp Đổi giai điệu khi hoàn thành từng đoạn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -81240,32 +81240,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân khấu làng tre\", \"Đêm hòa tấu quê hương\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân khấu làng tre\", \"Đêm hòa tấu quê hương\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Nhạc trưởng gõ nhịp linh hoạt, tương tác đúng với Nốt sáo trúc vàng và xử lý điều kiện tránh/trừ điểm với Tiếng tạp âm",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Nhạc trưởng gõ nhịp linh hoạt, tương tác đúng với Nốt sáo trúc vàng và xử lý điều kiện tránh/trừ điểm với Tiếng tạp âm"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi đạt mốc 10 điểm sẽ phát tin Chuyển đoạn nhạc làm tốc độ nhịp nhanh dần",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi đạt mốc 10 điểm sẽ phát tin Chuyển đoạn nhạc làm tốc độ nhịp nhanh dần"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -81378,32 +81378,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân hội sạp tre\", \"Đêm hội đoàn kết\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân hội sạp tre\", \"Đêm hội đoàn kết\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Đôi thanh sạp tre linh hoạt, tương tác đúng với Nhịp gõ mở sạp và xử lý điều kiện tránh/trừ điểm với Nhịp gõ khép sạp",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Đôi thanh sạp tre linh hoạt, tương tác đúng với Nhịp gõ mở sạp và xử lý điều kiện tránh/trừ điểm với Nhịp gõ khép sạp"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Phách và điều kiện rẽ nhánh kiểm tra trạng thái mở hay khép của thanh sạp",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Phách và điều kiện rẽ nhánh kiểm tra trạng thái mở hay khép của thanh sạp"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -81516,32 +81516,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sườn núi đàn đá cổ\", \"Bảo tàng âm nhạc Việt\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sườn núi đàn đá cổ\", \"Bảo tàng âm nhạc Việt\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bộ thanh đàn đá linh hoạt, tương tác đúng với Thanh đá phát âm và xử lý điều kiện tránh/trừ điểm với Huy hiệu cao độ",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bộ thanh đàn đá linh hoạt, tương tác đúng với Thanh đá phát âm và xử lý điều kiện tránh/trừ điểm với Huy hiệu cao độ"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: sử dụng biến Câu hỏi và điều kiện phân biệt kết quả nhận xét theo số câu đúng",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: sử dụng biến Câu hỏi và điều kiện phân biệt kết quả nhận xét theo số câu đúng"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -81676,32 +81676,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng tập hợp xướng\", \"Hội diễn văn nghệ\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng tập hợp xướng\", \"Hội diễn văn nghệ\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Nhạc trưởng Mèo Nhí linh hoạt, tương tác đúng với Nốt hợp xướng chuẩn và xử lý điều kiện tránh/trừ điểm với Nốt lệch nhịp",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Nhạc trưởng Mèo Nhí linh hoạt, tương tác đúng với Nốt hợp xướng chuẩn và xử lý điều kiện tránh/trừ điểm với Nốt lệch nhịp"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Hoàn thành điệp khúc khi điểm đạt nửa chặng đường",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Hoàn thành điệp khúc khi điểm đạt nửa chặng đường"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -81814,32 +81814,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khung cửi họa tiết số\", \"Triển lãm thổ cẩm\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khung cửi họa tiết số\", \"Triển lãm thổ cẩm\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Con thoi bút vẽ linh hoạt, tương tác đúng với Mẫu hoa văn hình thoi và xử lý điều kiện tránh/trừ điểm với Họa tiết viền đối xứng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Con thoi bút vẽ linh hoạt, tương tác đúng với Mẫu hoa văn hình thoi và xử lý điều kiện tránh/trừ điểm với Họa tiết viền đối xứng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: có biến Cỡ nét và nút Xóa vẽ mẫu mới sạch sẽ",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: có biến Cỡ nét và nút Xóa vẽ mẫu mới sạch sẽ"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -81952,32 +81952,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng làm đèn Trung thu\", \"Đêm hội đèn kéo quân\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng làm đèn Trung thu\", \"Đêm hội đèn kéo quân\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bút vẽ khung lục giác linh hoạt, tương tác đúng với Mẫu đèn kéo quân và xử lý điều kiện tránh/trừ điểm với Ánh sáng xoay tròn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bút vẽ khung lục giác linh hoạt, tương tác đúng với Mẫu đèn kéo quân và xử lý điều kiện tránh/trừ điểm với Ánh sáng xoay tròn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cho phép đổi số cạnh từ 5 đến 8 bằng phím tăng giảm biến Số cạnh",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cho phép đổi số cạnh từ 5 đến 8 bằng phím tăng giảm biến Số cạnh"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82090,32 +82090,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng gốm thiếu nhi\", \"Kệ gốm men xanh\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng gốm thiếu nhi\", \"Kệ gốm men xanh\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cọ vẽ men lam linh hoạt, tương tác đúng với Bình gốm trắng mộc và xử lý điều kiện tránh/trừ điểm với Hoa cúc dây truyền thống",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cọ vẽ men lam linh hoạt, tương tác đúng với Bình gốm trắng mộc và xử lý điều kiện tránh/trừ điểm với Hoa cúc dây truyền thống"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tính điểm sáng tạo theo số lớp hoa văn hài hòa đã vẽ trên bình",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tính điểm sáng tạo theo số lớp hoa văn hài hòa đã vẽ trên bình"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82228,32 +82228,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân cỏ lộng gió\", \"Bầu trời lễ hội\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân cỏ lộng gió\", \"Bầu trời lễ hội\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bút kẻ cánh giấy linh hoạt, tương tác đúng với Tâm chong chóng và xử lý điều kiện tránh/trừ điểm với Gió đẩy cánh quay",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bút kẻ cánh giấy linh hoạt, tương tác đúng với Tâm chong chóng và xử lý điều kiện tránh/trừ điểm với Gió đẩy cánh quay"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kiểm tra điều kiện gió quá mạnh sẽ hiện cảnh báo giảm tốc an toàn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kiểm tra điều kiện gió quá mạnh sẽ hiện cảnh báo giảm tốc an toàn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82366,32 +82366,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng thủ công ven sông\", \"Phố đèn lồng rực rỡ\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng thủ công ven sông\", \"Phố đèn lồng rực rỡ\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bút vẽ tọa độ linh hoạt, tương tác đúng với Khung cá chép giấy và xử lý điều kiện tránh/trừ điểm với Đuôi đèn lồng sáng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bút vẽ tọa độ linh hoạt, tương tác đúng với Khung cá chép giấy và xử lý điều kiện tránh/trừ điểm với Đuôi đèn lồng sáng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị tọa độ hiện tại của bút bằng hai biến Tọa độ X và Tọa độ Y",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị tọa độ hiện tại của bút bằng hai biến Tọa độ X và Tọa độ Y"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82504,32 +82504,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng giải mã cổ điển\", \"Kho báu tri thức\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng giải mã cổ điển\", \"Kho báu tri thức\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Rô-bốt giải mật mã linh hoạt, tương tác đúng với Bảng quy đổi A=1 và xử lý điều kiện tránh/trừ điểm với Chìa khóa mật mã",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Rô-bốt giải mật mã linh hoạt, tương tác đúng với Bảng quy đổi A=1 và xử lý điều kiện tránh/trừ điểm với Chìa khóa mật mã"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi giải đủ 5 mật thư phát tin Mở rương kho báu để chuyển cảnh chúc mừng",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi giải đủ 5 mật thư phát tin Mở rương kho báu để chuyển cảnh chúc mừng"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82664,32 +82664,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Hòn đảo bốn vùng đất\", \"Vịnh kho báu xanh\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Hòn đảo bốn vùng đất\", \"Vịnh kho báu xanh\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thám tử bản đồ linh hoạt, tương tác đúng với Mảnh ghép mật thư và xử lý điều kiện tránh/trừ điểm với Bãi cát lún",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thám tử bản đồ linh hoạt, tương tác đúng với Mảnh ghép mật thư và xử lý điều kiện tránh/trừ điểm với Bãi cát lún"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi mảnh nhặt được phát tin Hiện manh mối hiển thị một gợi ý mới",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi mảnh nhặt được phát tin Hiện manh mối hiển thị một gợi ý mới"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82802,32 +82802,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Căn phòng mật thất vui\", \"Chiếc rương mở sáng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Căn phòng mật thất vui\", \"Chiếc rương mở sáng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Rương ba ổ khóa linh hoạt, tương tác đúng với Chìa khóa quy luật và xử lý điều kiện tránh/trừ điểm với Bảng nhập mã số",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Rương ba ổ khóa linh hoạt, tương tác đúng với Chìa khóa quy luật và xử lý điều kiện tránh/trừ điểm với Bảng nhập mã số"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: nếu nhập sai quá 2 lần trên một ổ khóa sẽ tự động hiện gợi ý quy luật",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: nếu nhập sai quá 2 lần trên một ổ khóa sẽ tự động hiện gợi ý quy luật"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -82962,32 +82962,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân đình câu đố xưa\", \"Bảng vàng văn học\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân đình câu đố xưa\", \"Bảng vàng văn học\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cuốn sách ca dao linh hoạt, tương tác đúng với Đèn gợi ý vần điệu và xử lý điều kiện tránh/trừ điểm với Thẻ từ khóa",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cuốn sách ca dao linh hoạt, tương tác đúng với Đèn gợi ý vần điệu và xử lý điều kiện tránh/trừ điểm với Thẻ từ khóa"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tính thưởng thêm điểm khi trả lời đúng liên tiếp 3 câu nhờ biến Chuỗi đúng",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tính thưởng thêm điểm khi trả lời đúng liên tiếp 3 câu nhờ biến Chuỗi đúng"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -83122,32 +83122,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đài quan sát cửa biển\", \"Tàu cập bến an toàn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đài quan sát cửa biển\", \"Tàu cập bến an toàn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Tàu nhận tín hiệu linh hoạt, tương tác đúng với Cờ hiệu hướng đi và xử lý điều kiện tránh/trừ điểm với Tín hiệu nhiễu gió",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Tàu nhận tín hiệu linh hoạt, tương tác đúng với Cờ hiệu hướng đi và xử lý điều kiện tránh/trừ điểm với Tín hiệu nhiễu gió"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Hướng cần báo và điều kiện kiểm tra khớp trước khi phát tin Tàu tiến vào",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Hướng cần báo và điều kiện kiểm tra khớp trước khi phát tin Tàu tiến vào"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -83260,32 +83260,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bảng học phân số\", \"Góc toán học sáng tạo\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bảng học phân số\", \"Góc toán học sáng tạo\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thầy Mèo dạy phân số linh hoạt, tương tác đúng với Hình tròn chia phần và xử lý điều kiện tránh/trừ điểm với Huy hiệu chính xác",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thầy Mèo dạy phân số linh hoạt, tương tác đúng với Hình tròn chia phần và xử lý điều kiện tránh/trừ điểm với Huy hiệu chính xác"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Số câu đúng và biến Tỉ lệ hoàn thành tổng kết cuối buổi học",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Số câu đúng và biến Tỉ lệ hoàn thành tổng kết cuối buổi học"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -83420,32 +83420,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc học tập tại nhà\", \"Giờ giải lao thư giãn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc học tập tại nhà\", \"Giờ giải lao thư giãn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Trợ lý thời gian nhí linh hoạt, tương tác đúng với Nút Bắt đầu học và xử lý điều kiện tránh/trừ điểm với Chuông báo nghỉ mắt",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Trợ lý thời gian nhí linh hoạt, tương tác đúng với Nút Bắt đầu học và xử lý điều kiện tránh/trừ điểm với Chuông báo nghỉ mắt"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tích lũy số phiên học hoàn thành vào biến Số chặng tập trung",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tích lũy số phiên học hoàn thành vào biến Số chặng tập trung"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -83558,32 +83558,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Quầy pha chế sân trường\", \"Hội chợ ẩm thực nhí\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Quầy pha chế sân trường\", \"Hội chợ ẩm thực nhí\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bình pha nước chanh linh hoạt, tương tác đúng với Muỗng nguyên liệu và xử lý điều kiện tránh/trừ điểm với Phiếu công thức chuẩn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bình pha nước chanh linh hoạt, tương tác đúng với Muỗng nguyên liệu và xử lý điều kiện tránh/trừ điểm với Phiếu công thức chuẩn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: sử dụng biến Số cốc và phép nhân kiểm tra đáp án tự động",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: sử dụng biến Số cốc và phép nhân kiểm tra đáp án tự động"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -83718,32 +83718,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Mảnh vườn kẻ lưới ô\", \"Sơ đồ thiết kế vườn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Mảnh vườn kẻ lưới ô\", \"Sơ đồ thiết kế vườn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thước đo khu vườn linh hoạt, tương tác đúng với Ô đất 1 mét vuông và xử lý điều kiện tránh/trừ điểm với Thẻ kết quả diện tích",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thước đo khu vườn linh hoạt, tương tác đúng với Ô đất 1 mét vuông và xử lý điều kiện tránh/trừ điểm với Thẻ kết quả diện tích"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: ghi nhận điểm thưởng khi giải đúng liên tiếp cả chu vi lẫn diện tích",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: ghi nhận điểm thưởng khi giải đúng liên tiếp cả chu vi lẫn diện tích"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -83878,32 +83878,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Thư viện ngữ pháp vui\", \"Bảng phân loại từ\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Thư viện ngữ pháp vui\", \"Bảng phân loại từ\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Hộp Danh từ & Động từ linh hoạt, tương tác đúng với Thẻ từ rơi xuống và xử lý điều kiện tránh/trừ điểm với Thẻ từ sai nhóm",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Hộp Danh từ & Động từ linh hoạt, tương tác đúng với Thẻ từ rơi xuống và xử lý điều kiện tránh/trừ điểm với Thẻ từ sai nhóm"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cứ sau 6 điểm sẽ phát tin Đổi từ loại chuyển yêu cầu từ Danh từ sang Động từ",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cứ sau 6 điểm sẽ phát tin Đổi từ loại chuyển yêu cầu từ Danh từ sang Động từ"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84016,32 +84016,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Điểm giao cắt an toàn\", \"Tuyến đường thông thoáng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Điểm giao cắt an toàn\", \"Tuyến đường thông thoáng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bộ điều khiển đèn linh hoạt, tương tác đúng với Dòng xe chờ đèn và xử lý điều kiện tránh/trừ điểm với Xe đi vội vượt vạch",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bộ điều khiển đèn linh hoạt, tương tác đúng với Dòng xe chờ đèn và xử lý điều kiện tránh/trừ điểm với Xe đi vội vượt vạch"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Trạng thái đèn (Xanh/Vàng/Đỏ) và thông điệp phát tin đồng bộ cho các xe",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Trạng thái đèn (Xanh/Vàng/Đỏ) và thông điệp phát tin đồng bộ cho các xe"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84154,32 +84154,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đại lộ hai làn xe\", \"Bệnh viện thành phố\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đại lộ hai làn xe\", \"Bệnh viện thành phố\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xe cấp cứu ưu tiên linh hoạt, tương tác đúng với Cổng bệnh viện an toàn và xử lý điều kiện tránh/trừ điểm với Xe chưa kịp nhường làn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xe cấp cứu ưu tiên linh hoạt, tương tác đúng với Cổng bệnh viện an toàn và xử lý điều kiện tránh/trừ điểm với Xe chưa kịp nhường làn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết hợp phát tin Nhường đường cùng đồng hồ đếm ngược 50 giây",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết hợp phát tin Nhường đường cùng đồng hồ đếm ngược 50 giây"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84210,7 +84210,9 @@
     },
     "illustrations": {
       "start": "assets/minh-hoa/D1-M189-1.svg",
-      "end": "assets/minh-hoa/D1-M189-2.svg"
+      "end": "assets/minh-hoa/D1-M189-2.svg",
+      "startCaption": "Hình 1. Cảnh bắt đầu – Xe cấp cứu trên đường hai làn",
+      "endCaption": "Hình 2. Kết quả mong đợi – Xe cấp cứu tới bệnh viện"
     }
   },
   {
@@ -84292,32 +84294,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đường ven sông ngày mưa\", \"Tuyến đường khô ráo\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đường ven sông ngày mưa\", \"Tuyến đường khô ráo\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xe buýt cảm biến linh hoạt, tương tác đúng với Trạm dừng an toàn và xử lý điều kiện tránh/trừ điểm với Vũng nước trơn trượt",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xe buýt cảm biến linh hoạt, tương tác đúng với Trạm dừng an toàn và xử lý điều kiện tránh/trừ điểm với Vũng nước trơn trượt"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng điều kiện lồng nhau điều chỉnh bước di chuyển theo thời tiết",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng điều kiện lồng nhau điều chỉnh bước di chuyển theo thời tiết"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84430,32 +84432,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bến phà sông quê\", \"Bờ bên kia bình yên\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bến phà sông quê\", \"Bờ bên kia bình yên\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chiếc phà an toàn linh hoạt, tương tác đúng với Hành khách mặc áo phao và xử lý điều kiện tránh/trừ điểm với Hàng quá tải trọng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chiếc phà an toàn linh hoạt, tương tác đúng với Hành khách mặc áo phao và xử lý điều kiện tránh/trừ điểm với Hàng quá tải trọng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi đồng thời biến Số khách và biến Tải trọng an toàn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi đồng thời biến Số khách và biến Tải trọng an toàn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84568,32 +84570,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Cổng trường giờ tan học\", \"Tuyến phố trật tự\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Cổng trường giờ tan học\", \"Tuyến phố trật tự\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xe đưa đón học sinh linh hoạt, tương tác đúng với Học sinh chờ đúng vạch và xử lý điều kiện tránh/trừ điểm với Điểm dừng sai quy định",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xe đưa đón học sinh linh hoạt, tương tác đúng với Học sinh chờ đúng vạch và xử lý điều kiện tránh/trừ điểm với Điểm dừng sai quy định"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Đủ học sinh khi đón trọn lượt để chuyển sang cảnh khởi hành về nhà",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Đủ học sinh khi đón trọn lượt để chuyển sang cảnh khởi hành về nhà"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84706,32 +84708,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khu tập huấn giao thông\", \"Góc học sinh an toàn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khu tập huấn giao thông\", \"Góc học sinh an toàn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xe tải cỡ lớn linh hoạt, tương tác đúng với Bạn đi xe đạp cẩn thận và xử lý điều kiện tránh/trừ điểm với Vùng quan sát an toàn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xe tải cỡ lớn linh hoạt, tương tác đúng với Bạn đi xe đạp cẩn thận và xử lý điều kiện tránh/trừ điểm với Vùng quan sát an toàn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi câu giải thích rõ lý do cần tránh sát đầu, đuôi và hai bên hông xe lớn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi câu giải thích rõ lý do cần tránh sát đầu, đuôi và hai bên hông xe lớn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -84866,32 +84868,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khu dân cư yên bình\", \"Công viên dưỡng sinh\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khu dân cư yên bình\", \"Công viên dưỡng sinh\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Em nhỏ dắt bà đi bộ linh hoạt, tương tác đúng với Ghế nghỉ công viên và xử lý điều kiện tránh/trừ điểm với Xe đậu lấn vỉa hè",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Em nhỏ dắt bà đi bộ linh hoạt, tương tác đúng với Ghế nghỉ công viên và xử lý điều kiện tránh/trừ điểm với Xe đậu lấn vỉa hè"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Nhịp bước nhẹ và thông báo động viên khi qua mỗi đoạn an toàn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Nhịp bước nhẹ và thông báo động viên khi qua mỗi đoạn an toàn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85004,32 +85006,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc bảo dưỡng xe học sinh\", \"Đường đạp xe cuối tuần\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc bảo dưỡng xe học sinh\", \"Đường đạp xe cuối tuần\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chiếc xe đạp học sinh linh hoạt, tương tác đúng với Điểm cần kiểm tra và xử lý điều kiện tránh/trừ điểm với Lỗi phanh chưa siết",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chiếc xe đạp học sinh linh hoạt, tương tác đúng với Điểm cần kiểm tra và xử lý điều kiện tránh/trừ điểm với Lỗi phanh chưa siết"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: đếm số hạng mục đã đạt chuẩn qua biến Mục an toàn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: đếm số hạng mục đã đạt chuẩn qua biến Mục an toàn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85142,32 +85144,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vườn rau công nghệ nhỏ\", \"Vườn thu hoạch tươi ngon\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vườn rau công nghệ nhỏ\", \"Vườn thu hoạch tươi ngon\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Van tưới nhỏ giọt linh hoạt, tương tác đúng với Luống rau đo độ ẩm và xử lý điều kiện tránh/trừ điểm với Lãng phí nước tràn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Van tưới nhỏ giọt linh hoạt, tương tác đúng với Luống rau đo độ ẩm và xử lý điều kiện tránh/trừ điểm với Lãng phí nước tràn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng điều kiện so sánh Độ ẩm < 30 bật tưới và Độ ẩm > 80 báo ngắt van",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng điều kiện so sánh Độ ẩm < 30 bật tưới và Độ ẩm > 80 báo ngắt van"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85280,32 +85282,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Nhà kính trồng dâu tây\", \"Vườn dâu chín mọng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Nhà kính trồng dâu tây\", \"Vườn dâu chín mọng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chậu dâu nhà kính linh hoạt, tương tác đúng với Tia nắng và sương ẩm và xử lý điều kiện tránh/trừ điểm với Cơn gió rét buốt",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chậu dâu nhà kính linh hoạt, tương tác đúng với Tia nắng và sương ẩm và xử lý điều kiện tránh/trừ điểm với Cơn gió rét buốt"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi đồng thời hai biến Ánh sáng và Độ ẩm trên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi đồng thời hai biến Ánh sáng và Độ ẩm trên sân khấu"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85418,32 +85420,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Giàn bầu bí đang nở hoa\", \"Giàn quả sai trĩu\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Giàn bầu bí đang nở hoa\", \"Giàn quả sai trĩu\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chú Ong thụ phấn linh hoạt, tương tác đúng với Bông hoa vàng nở rộ và xử lý điều kiện tránh/trừ điểm với Cơn gió tạt mạnh",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chú Ong thụ phấn linh hoạt, tương tác đúng với Bông hoa vàng nở rộ và xử lý điều kiện tránh/trừ điểm với Cơn gió tạt mạnh"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi cặp hoa thụ phấn thành công phát tin Kết trái tăng điểm mùa vụ",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi cặp hoa thụ phấn thành công phát tin Kết trái tăng điểm mùa vụ"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85556,32 +85558,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Trạm đo mưa trường học\", \"Bảng biểu đồ thời tiết\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Trạm đo mưa trường học\", \"Bảng biểu đồ thời tiết\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Ống đo lượng mưa linh hoạt, tương tác đúng với Cột nước mi-li-mét và xử lý điều kiện tránh/trừ điểm với Huy hiệu dự báo",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Ống đo lượng mưa linh hoạt, tương tác đúng với Cột nước mi-li-mét và xử lý điều kiện tránh/trừ điểm với Huy hiệu dự báo"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: lưu tổng lượng mưa tuần vào biến Tổng lượng mưa và đưa ra nhận xét cuối tuần",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: lưu tổng lượng mưa tuần vào biến Tổng lượng mưa và đưa ra nhận xét cuối tuần"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85716,32 +85718,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vườn rau vùng cao\", \"Buổi sáng ấm nắng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vườn rau vùng cao\", \"Buổi sáng ấm nắng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Người làm vườn nhí linh hoạt, tương tác đúng với Tấm phủ giữ ấm và xử lý điều kiện tránh/trừ điểm với Đám mây sương giá",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Người làm vườn nhí linh hoạt, tương tác đúng với Tấm phủ giữ ấm và xử lý điều kiện tránh/trừ điểm với Đám mây sương giá"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Đã phủ ấm khi hoàn tất từng luống rau",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Đã phủ ấm khi hoàn tất từng luống rau"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85854,32 +85856,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bãi biển Non Nước\", \"Làn nước trong xanh\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bãi biển Non Nước\", \"Làn nước trong xanh\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xuồng quan trắc xanh linh hoạt, tương tác đúng với Mẫu nước cần kiểm tra và xử lý điều kiện tránh/trừ điểm với Váng rác nổi",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xuồng quan trắc xanh linh hoạt, tương tác đúng với Mẫu nước cần kiểm tra và xử lý điều kiện tránh/trừ điểm với Váng rác nổi"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật biến Chỉ số trong sạch mỗi khi thu mẫu thành công",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật biến Chỉ số trong sạch mỗi khi thu mẫu thành công"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -85992,32 +85994,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vách đá Bãi Bắc Sơn Trà\", \"Bầu trời hải âu\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vách đá Bãi Bắc Sơn Trà\", \"Bầu trời hải âu\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chim biển mẹ linh hoạt, tương tác đúng với Tổ chim trên vách đá và xử lý điều kiện tránh/trừ điểm với Túi nhựa bay gió",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chim biển mẹ linh hoạt, tương tác đúng với Tổ chim trên vách đá và xử lý điều kiện tránh/trừ điểm với Túi nhựa bay gió"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Số lần tiếp tế và biến An toàn tổ chim",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Số lần tiếp tế và biến An toàn tổ chim"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86130,32 +86132,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Rạn san hô Hòn Sụp\", \"Mặt biển rực nắng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Rạn san hô Hòn Sụp\", \"Mặt biển rực nắng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thợ lặn bảo vệ san hô linh hoạt, tương tác đúng với Rác nhựa mắc rạn và xử lý điều kiện tránh/trừ điểm với Nhánh san hô dễ gãy",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thợ lặn bảo vệ san hô linh hoạt, tương tác đúng với Rác nhựa mắc rạn và xử lý điều kiện tránh/trừ điểm với Nhánh san hô dễ gãy"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: nếu chạm nhầm san hô sẽ hiện lời nhắc nhẹ nhàng và trừ 1 điểm bảo tồn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: nếu chạm nhầm san hô sẽ hiện lời nhắc nhẹ nhàng và trừ 1 điểm bảo tồn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86268,32 +86270,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bãi biển Xuân Thiều\", \"Khu trưng bày xanh\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bãi biển Xuân Thiều\", \"Khu trưng bày xanh\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Tình nguyện viên biển linh hoạt, tương tác đúng với Bảng thời gian phân hủy và xử lý điều kiện tránh/trừ điểm với Huy hiệu sống xanh",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Tình nguyện viên biển linh hoạt, tương tác đúng với Bảng thời gian phân hủy và xử lý điều kiện tránh/trừ điểm với Huy hiệu sống xanh"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tính điểm thưởng theo chuỗi câu trả lời đúng và trao huy hiệu Đại sứ biển sạch",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tính điểm thưởng theo chuỗi câu trả lời đúng và trao huy hiệu Đại sứ biển sạch"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86428,32 +86430,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Tháp cứu hộ bãi biển\", \"Bãi tắm an toàn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Tháp cứu hộ bãi biển\", \"Bãi tắm an toàn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cờ hiệu cảnh báo sóng linh hoạt, tương tác đúng với Khu vực bơi an toàn và xử lý điều kiện tránh/trừ điểm với Xoáy dòng chảy xa bờ",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cờ hiệu cảnh báo sóng linh hoạt, tương tác đúng với Khu vực bơi an toàn và xử lý điều kiện tránh/trừ điểm với Xoáy dòng chảy xa bờ"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Khu vực an toàn và phát tin Chuyển cờ cảnh báo",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Khu vực an toàn và phát tin Chuyển cờ cảnh báo"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86566,32 +86568,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Mặt sông dưới nắng trưa\", \"Cơn mưa đầu nguồn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Mặt sông dưới nắng trưa\", \"Cơn mưa đầu nguồn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Giọt nước phiêu lưu linh hoạt, tương tác đúng với Đám mây ngưng tụ và xử lý điều kiện tránh/trừ điểm với Ánh nắng bốc hơi",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Giọt nước phiêu lưu linh hoạt, tương tác đúng với Đám mây ngưng tụ và xử lý điều kiện tránh/trừ điểm với Ánh nắng bốc hơi"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị biến Nhiệt độ và biến Trạng thái nước đổi tương ứng từng chặng",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị biến Nhiệt độ và biến Trạng thái nước đổi tương ứng từng chặng"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86704,32 +86706,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bàn thí nghiệm hóa vui\", \"Góc trình diễn STEM\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bàn thí nghiệm hóa vui\", \"Góc trình diễn STEM\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Mô hình núi lửa đất sét linh hoạt, tương tác đúng với Giấm ăn và muối nở và xử lý điều kiện tránh/trừ điểm với Đổ quá liều trào bàn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Mô hình núi lửa đất sét linh hoạt, tương tác đúng với Giấm ăn và muối nở và xử lý điều kiện tránh/trừ điểm với Đổ quá liều trào bàn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Lượng muối nở và biến Lượng giấm cùng điều kiện kiểm tra tỉ lệ chuẩn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Lượng muối nở và biến Lượng giấm cùng điều kiện kiểm tra tỉ lệ chuẩn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86842,32 +86844,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Hộp kính tiềm vọng\", \"Sơ đồ phản xạ ánh sáng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Hộp kính tiềm vọng\", \"Sơ đồ phản xạ ánh sáng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Tia sáng phản xạ linh hoạt, tương tác đúng với Gương phẳng nghiêng 45 độ và xử lý điều kiện tránh/trừ điểm với Vật quan sát phía trên",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Tia sáng phản xạ linh hoạt, tương tác đúng với Gương phẳng nghiêng 45 độ và xử lý điều kiện tránh/trừ điểm với Vật quan sát phía trên"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Góc gương và điều kiện chỉ phản xạ trúng đích khi góc đúng 45 độ",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Góc gương và điều kiện chỉ phản xạ trúng đích khi góc đúng 45 độ"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -86980,32 +86982,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bầu trời đêm quan sát\", \"Sổ thiên văn thiếu nhi\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bầu trời đêm quan sát\", \"Sổ thiên văn thiếu nhi\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Mặt Trăng quay quanh linh hoạt, tương tác đúng với Vị trí Mặt Trời và xử lý điều kiện tránh/trừ điểm với Lịch âm các pha trăng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Mặt Trăng quay quanh linh hoạt, tương tác đúng với Vị trí Mặt Trời và xử lý điều kiện tránh/trừ điểm với Lịch âm các pha trăng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật tự động biến Ngày âm lịch và tên pha trăng hiện hành",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật tự động biến Ngày âm lịch và tên pha trăng hiện hành"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87118,32 +87120,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đường trượt ba vật liệu\", \"Bảng so sánh ma sát\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đường trượt ba vật liệu\", \"Bảng so sánh ma sát\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xe mô hình thí nghiệm linh hoạt, tương tác đúng với Vạch đo quãng đường và xử lý điều kiện tránh/trừ điểm với Đoạn mặt nhám cao",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xe mô hình thí nghiệm linh hoạt, tương tác đúng với Vạch đo quãng đường và xử lý điều kiện tránh/trừ điểm với Đoạn mặt nhám cao"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tự động ghi lại kết quả so sánh giữa ba lần thả xe",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: tự động ghi lại kết quả so sánh giữa ba lần thả xe"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87256,32 +87258,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân thí nghiệm ống lon\", \"Góc khám phá âm học\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân thí nghiệm ống lon\", \"Góc khám phá âm học\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Điện thoại ống lon linh hoạt, tương tác đúng với Sóng rung trên dây và xử lý điều kiện tránh/trừ điểm với Sợi dây bị chùng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Điện thoại ống lon linh hoạt, tương tác đúng với Sóng rung trên dây và xử lý điều kiện tránh/trừ điểm với Sợi dây bị chùng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Độ căng dây quyết định tín hiệu có truyền sang đầu bên kia hay không",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Độ căng dây quyết định tín hiệu có truyền sang đầu bên kia hay không"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87394,32 +87396,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân thử nghiệm đòn bẩy\", \"Sổ tay vật lý nhí\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân thử nghiệm đòn bẩy\", \"Sổ tay vật lý nhí\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Điểm tựa đòn bẩy linh hoạt, tương tác đúng với Khối vật cần nâng và xử lý điều kiện tránh/trừ điểm với Vị trí tay đẩy",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Điểm tựa đòn bẩy linh hoạt, tương tác đúng với Khối vật cần nâng và xử lý điều kiện tránh/trừ điểm với Vị trí tay đẩy"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị biến Lực cần dùng giảm rõ rệt khi đặt điểm tựa gần vật nặng",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị biến Lực cần dùng giảm rõ rệt khi đặt điểm tựa gần vật nặng"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87554,32 +87556,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Chiếc lá dưới kính lúp\", \"Khu rừng giàu ô-xy\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Chiếc lá dưới kính lúp\", \"Khu rừng giàu ô-xy\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chiếc lá quang hợp linh hoạt, tương tác đúng với Nắng và giọt nước sạch và xử lý điều kiện tránh/trừ điểm với Khói bụi che nắng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chiếc lá quang hợp linh hoạt, tương tác đúng với Nắng và giọt nước sạch và xử lý điều kiện tránh/trừ điểm với Khói bụi che nắng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi đạt đủ 10 đơn vị ô-xy sẽ phát tin Không khí trong lành chuyển cảnh kết quả",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi đạt đủ 10 đơn vị ô-xy sẽ phát tin Không khí trong lành chuyển cảnh kết quả"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87692,32 +87694,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Căn gác đồng hồ cổ\", \"Khu vườn hiện tại tươi đẹp\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Căn gác đồng hồ cổ\", \"Khu vườn hiện tại tươi đẹp\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cậu bé giữ đồng hồ linh hoạt, tương tác đúng với Chiếc đồng hồ cát vàng và xử lý điều kiện tránh/trừ điểm với Cánh cửa thời gian",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cậu bé giữ đồng hồ linh hoạt, tương tác đúng với Chiếc đồng hồ cát vàng và xử lý điều kiện tránh/trừ điểm với Cánh cửa thời gian"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: lưu nhánh lựa chọn vào biến Kết thúc đã chọn và hiển thị thông điệp tổng kết",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: lưu nhánh lựa chọn vào biến Kết thúc đã chọn và hiển thị thông điệp tổng kết"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87830,32 +87832,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bờ cát nhặt được chai\", \"Đảo ngọc bạn mới\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bờ cát nhặt được chai\", \"Đảo ngọc bạn mới\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thuyền gửi thư hồi âm linh hoạt, tương tác đúng với Bức thư giấy cuộn và xử lý điều kiện tránh/trừ điểm với Cá heo dẫn đường",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thuyền gửi thư hồi âm linh hoạt, tương tác đúng với Bức thư giấy cuộn và xử lý điều kiện tránh/trừ điểm với Cá heo dẫn đường"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: biến Điểm tình bạn tăng dần theo các lựa chọn chu đáo của người đọc",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: biến Điểm tình bạn tăng dần theo các lựa chọn chu đáo của người đọc"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -87968,32 +87970,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Ngọn hải đăng mũi đá\", \"Bình minh tàu cập bến\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Ngọn hải đăng mũi đá\", \"Bình minh tàu cập bến\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Ngọn đèn hải đăng linh hoạt, tương tác đúng với Con tàu tìm bến và xử lý điều kiện tránh/trừ điểm với Cơn gió biển mạnh",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Ngọn đèn hải đăng linh hoạt, tương tác đúng với Con tàu tìm bến và xử lý điều kiện tránh/trừ điểm với Cơn gió biển mạnh"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Đèn sáng rực thay đổi phông nền và kết thúc theo quyết định đúng lúc",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Đèn sáng rực thay đổi phông nền và kết thúc theo quyết định đúng lúc"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88106,32 +88108,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Căn phòng ký ức ấm\", \"Khu vườn mùa thu xưa\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Căn phòng ký ức ấm\", \"Khu vườn mùa thu xưa\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chiếc hộp nhạc gỗ linh hoạt, tương tác đúng với Cánh hoa ép trang sách và xử lý điều kiện tránh/trừ điểm với Chìa khóa lên dây cót",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chiếc hộp nhạc gỗ linh hoạt, tương tác đúng với Cánh hoa ép trang sách và xử lý điều kiện tránh/trừ điểm với Chìa khóa lên dây cót"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Mảnh ký ức đếm số chi tiết đã khám phá trước khi vào cảnh kết",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Mảnh ký ức đếm số chi tiết đã khám phá trước khi vào cảnh kết"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88244,32 +88246,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khu vườn hoa buổi sớm\", \"Vườn hoa chiều hoàng hôn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Khu vườn hoa buổi sớm\", \"Vườn hoa chiều hoàng hôn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Nàng tiên hoa mười giờ linh hoạt, tương tác đúng với Bướm canh thời gian và xử lý điều kiện tránh/trừ điểm với Ong báo giờ trưa",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Nàng tiên hoa mười giờ linh hoạt, tương tác đúng với Bướm canh thời gian và xử lý điều kiện tránh/trừ điểm với Ong báo giờ trưa"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật biến Khung giờ và chuyển phông nền sáng chiều linh hoạt",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật biến Khung giờ và chuyển phông nền sáng chiều linh hoạt"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88382,32 +88384,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Ngã ba rừng sương sớm\", \"Thung lũng cầu vồng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Ngã ba rừng sương sớm\", \"Thung lũng cầu vồng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Chú Mèo cầm la bàn linh hoạt, tương tác đúng với Chiếc la bàn lấp lánh và xử lý điều kiện tránh/trừ điểm với Bướm xanh báo tin",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Chú Mèo cầm la bàn linh hoạt, tương tác đúng với Chiếc la bàn lấp lánh và xử lý điều kiện tránh/trừ điểm với Bướm xanh báo tin"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Dũng cảm cộng điểm sau mỗi lựa chọn tích cực",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Dũng cảm cộng điểm sau mỗi lựa chọn tích cực"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88520,32 +88522,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Gốc đa cổ thụ rợp bóng\", \"Sân hội làng vui\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Gốc đa cổ thụ rợp bóng\", \"Sân hội làng vui\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cây đa kể chuyện linh hoạt, tương tác đúng với Nhóm bạn nhỏ tò mò và xử lý điều kiện tránh/trừ điểm với Chiếc đèn lồng ký ức",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cây đa kể chuyện linh hoạt, tương tác đúng với Nhóm bạn nhỏ tò mò và xử lý điều kiện tránh/trừ điểm với Chiếc đèn lồng ký ức"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết thúc tổng hợp lại điều em học được từ câu chuyện đã chọn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết thúc tổng hợp lại điều em học được từ câu chuyện đã chọn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88658,32 +88660,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đồi gió thả diều chiều\", \"Bầu trời ngàn sao\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đồi gió thả diều chiều\", \"Bầu trời ngàn sao\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cánh diều ngũ sắc linh hoạt, tương tác đúng với Đám mây hiền hòa và xử lý điều kiện tránh/trừ điểm với Ngôi sao ước nguyện",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cánh diều ngũ sắc linh hoạt, tương tác đúng với Đám mây hiền hòa và xử lý điều kiện tránh/trừ điểm với Ngôi sao ước nguyện"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: lưu hành trình đã chọn vào biến Chặng bay",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: lưu hành trình đã chọn vào biến Chặng bay"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88796,32 +88798,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Trạm nghiên cứu nhỏ\", \"Phòng STEM thân quen\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Trạm nghiên cứu nhỏ\", \"Phòng STEM thân quen\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Rô-bốt Tí Hon linh hoạt, tương tác đúng với Bản đồ đường về trường và xử lý điều kiện tránh/trừ điểm với Sổ tay lắp ráp",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Rô-bốt Tí Hon linh hoạt, tương tác đúng với Bản đồ đường về trường và xử lý điều kiện tránh/trừ điểm với Sổ tay lắp ráp"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị biến Pin còn lại sau mỗi lựa chọn",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị biến Pin còn lại sau mỗi lựa chọn"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -88934,32 +88936,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Chân núi Ngũ Hành Sơn\", \"Bến sông Cổ Cò\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Chân núi Ngũ Hành Sơn\", \"Bến sông Cổ Cò\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Hoa đăng lễ hội linh hoạt, tương tác đúng với Thuyền rước trên sông và xử lý điều kiện tránh/trừ điểm với Biểu trưng hòa bình",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Hoa đăng lễ hội linh hoạt, tương tác đúng với Thuyền rước trên sông và xử lý điều kiện tránh/trừ điểm với Biểu trưng hòa bình"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Điểm tìm hiểu tích lũy kiến thức sau mỗi chặng tham quan",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Điểm tìm hiểu tích lũy kiến thức sau mỗi chặng tham quan"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89072,32 +89074,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sông Cu Đê ngày hội\", \"Bến đích cờ hoa\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sông Cu Đê ngày hội\", \"Bến đích cờ hoa\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Đội ghe đua làng linh hoạt, tương tác đúng với Cờ đích giải Nhất và xử lý điều kiện tránh/trừ điểm với Con sóng ngược dòng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Đội ghe đua làng linh hoạt, tương tác đúng với Cờ đích giải Nhất và xử lý điều kiện tránh/trừ điểm với Con sóng ngược dòng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Nhịp chèo và phát tin Tăng tốc khi giữ đều nhịp",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Nhịp chèo và phát tin Tăng tốc khi giữ đều nhịp"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89210,32 +89212,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân khấu tuồng truyền thống\", \"Góc di sản nghệ thuật\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân khấu tuồng truyền thống\", \"Góc di sản nghệ thuật\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Mặt nạ tuồng cách điệu linh hoạt, tương tác đúng với Trống chầu sân khấu và xử lý điều kiện tránh/trừ điểm với Huy hiệu di sản",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Mặt nạ tuồng cách điệu linh hoạt, tương tác đúng với Trống chầu sân khấu và xử lý điều kiện tránh/trừ điểm với Huy hiệu di sản"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết hợp âm thanh trống điểm nhịp mỗi khi trả lời chính xác",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết hợp âm thanh trống điểm nhịp mỗi khi trả lời chính xác"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89370,32 +89372,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đình làng biển Mân Thái\", \"Sân khấu bả trạo\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đình làng biển Mân Thái\", \"Sân khấu bả trạo\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Mái chèo bả trạo linh hoạt, tương tác đúng với Nhịp hò chèo thuyền và xử lý điều kiện tránh/trừ điểm với Nhịp chèo lệch hàng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Mái chèo bả trạo linh hoạt, tương tác đúng với Nhịp hò chèo thuyền và xử lý điều kiện tránh/trừ điểm với Nhịp chèo lệch hàng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi biến Độ đồng đều và phát tin Sang đoạn hò mới",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi biến Độ đồng đều và phát tin Sang đoạn hò mới"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89508,32 +89510,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân đình ngày hội xuân\", \"Bục trao cờ hội\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân đình ngày hội xuân\", \"Bục trao cờ hội\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Đội kéo co lớp em linh hoạt, tương tác đúng với Dải lụa đỏ giữa dây và xử lý điều kiện tránh/trừ điểm với Lượt trượt chân",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Đội kéo co lớp em linh hoạt, tương tác đúng với Dải lụa đỏ giữa dây và xử lý điều kiện tránh/trừ điểm với Lượt trượt chân"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Lực kéo so sánh ngưỡng thắng thua theo thời gian thực",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Lực kéo so sánh ngưỡng thắng thua theo thời gian thực"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89646,32 +89648,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bãi cỏ hội trường\", \"Vạch đích rực cờ\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bãi cỏ hội trường\", \"Vạch đích rực cờ\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bạn nhỏ nhảy bao bố linh hoạt, tương tác đúng với Cờ đích hội xuân và xử lý điều kiện tránh/trừ điểm với Vạch trượt cỏ ướt",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bạn nhỏ nhảy bao bố linh hoạt, tương tác đúng với Cờ đích hội xuân và xử lý điều kiện tránh/trừ điểm với Vạch trượt cỏ ướt"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: đếm số bước nhảy chuẩn qua biến Số bước và hiện thời gian về đích",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: đếm số bước nhảy chuẩn qua biến Số bước và hiện thời gian về đích"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89784,32 +89786,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Gian bếp ấm ngày giáp Tết\", \"Mâm đặc sản xứ Quảng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Gian bếp ấm ngày giáp Tết\", \"Mâm đặc sản xứ Quảng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Khuôn lá chuối tròn linh hoạt, tương tác đúng với Nguyên liệu nếp đường gừng và xử lý điều kiện tránh/trừ điểm với Khói bếp cay mắt",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Khuôn lá chuối tròn linh hoạt, tương tác đúng với Nguyên liệu nếp đường gừng và xử lý điều kiện tránh/trừ điểm với Khói bếp cay mắt"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: đạt đủ nguyên liệu phát tin Hấp bánh chín chuyển sang cảnh trưng bày",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: đạt đủ nguyên liệu phát tin Hấp bánh chín chuyển sang cảnh trưng bày"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -89922,32 +89924,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đường ven biển đêm rằm\", \"Quảng trường trăng sáng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Đường ven biển đêm rằm\", \"Quảng trường trăng sáng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Đèn cá chép lớn linh hoạt, tương tác đúng với Ánh trăng lấp lánh và xử lý điều kiện tránh/trừ điểm với Cơn gió biển thổi tắt",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Đèn cá chép lớn linh hoạt, tương tác đúng với Ánh trăng lấp lánh và xử lý điều kiện tránh/trừ điểm với Cơn gió biển thổi tắt"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Độ sáng đèn tăng giảm theo từng tương tác",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Độ sáng đèn tăng giảm theo từng tương tác"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90060,32 +90062,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Công viên 29 Tháng 3\", \"Trạm đích bản đồ\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Công viên 29 Tháng 3\", \"Trạm đích bản đồ\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Vận động viên định hướng linh hoạt, tương tác đúng với Trạm bấm thẻ số và xử lý điều kiện tránh/trừ điểm với Lối cụt hàng rào",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Vận động viên định hướng linh hoạt, tương tác đúng với Trạm bấm thẻ số và xử lý điều kiện tránh/trừ điểm với Lối cụt hàng rào"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Trạm hiện tại kiểm tra bấm thẻ đúng thứ tự",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Trạm hiện tại kiểm tra bấm thẻ đúng thứ tự"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90198,32 +90200,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Cung đường ven đồi\", \"Cổng đích việt dã\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Cung đường ven đồi\", \"Cổng đích việt dã\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Vận động viên việt dã linh hoạt, tương tác đúng với Cổng về đích và xử lý điều kiện tránh/trừ điểm với Đoạn dốc tốn sức",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Vận động viên việt dã linh hoạt, tương tác đúng với Cổng về đích và xử lý điều kiện tránh/trừ điểm với Đoạn dốc tốn sức"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết hợp hai biến Thể lực và Quãng đường rõ ràng trên sân khấu",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kết hợp hai biến Thể lực và Quãng đường rõ ràng trên sân khấu"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90336,32 +90338,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vùng nước lặng sáng sớm\", \"Bờ cát rực nắng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Vùng nước lặng sáng sớm\", \"Bờ cát rực nắng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Ván chèo thể thao linh hoạt, tương tác đúng với Phao điểm kỹ thuật và xử lý điều kiện tránh/trừ điểm với Con sóng xô ngang",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Ván chèo thể thao linh hoạt, tương tác đúng với Phao điểm kỹ thuật và xử lý điều kiện tránh/trừ điểm với Con sóng xô ngang"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: biến Thăng bằng quyết định tốc độ lướt của ván chèo",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: biến Thăng bằng quyết định tốc độ lướt của ván chèo"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90474,32 +90476,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân bóng rổ trường em\", \"Bảng điểm thi đấu\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân bóng rổ trường em\", \"Bảng điểm thi đấu\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Quả bóng cam linh hoạt, tương tác đúng với Vòng rổ di chuyển nhẹ và xử lý điều kiện tránh/trừ điểm với Gió tạt lệch quỹ đạo",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Quả bóng cam linh hoạt, tương tác đúng với Vòng rổ di chuyển nhẹ và xử lý điều kiện tránh/trừ điểm với Gió tạt lệch quỹ đạo"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Lực đẩy dao động liên tục làm yếu tố thử thách thú vị",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Lực đẩy dao động liên tục làm yếu tố thử thách thú vị"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90612,32 +90614,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Làn đạp xe ven sông\", \"Công viên đích đến\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Làn đạp xe ven sông\", \"Công viên đích đến\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Xe đạp thể thao linh hoạt, tương tác đúng với Trạm check-in xanh và xử lý điều kiện tránh/trừ điểm với Đoạn đường đang sửa",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Xe đạp thể thao linh hoạt, tương tác đúng với Trạm check-in xanh và xử lý điều kiện tránh/trừ điểm với Đoạn đường đang sửa"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Hoàn thành cung đường khi thu đủ thẻ trạm",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Hoàn thành cung đường khi thu đủ thẻ trạm"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90750,32 +90752,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân chào cờ rộng rãi\", \"Hội khỏe Phù Đổng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân chào cờ rộng rãi\", \"Hội khỏe Phù Đổng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Đội trưởng thể dục linh hoạt, tương tác đúng với Động tác vươn vai và xử lý điều kiện tránh/trừ điểm với Nhịp đổi động tác muộn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Đội trưởng thể dục linh hoạt, tương tác đúng với Động tác vươn vai và xử lý điều kiện tránh/trừ điểm với Nhịp đổi động tác muộn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Tổ hợp động tác đổi bài sau mỗi 5 điểm",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng biến Tổ hợp động tác đổi bài sau mỗi 5 điểm"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -90888,32 +90890,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Quầy thủ thư lớp em\", \"Góc đọc cuối tuần\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Quầy thủ thư lớp em\", \"Góc đọc cuối tuần\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Cuốn sách cần mượn linh hoạt, tương tác đúng với Thủ thư nhí chu đáo và xử lý điều kiện tránh/trừ điểm với Thẻ mượn trả đúng hạn",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Cuốn sách cần mượn linh hoạt, tương tác đúng với Thủ thư nhí chu đáo và xử lý điều kiện tránh/trừ điểm với Thẻ mượn trả đúng hạn"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật biến Sách đang cho mượn và biến Sách trên kệ đồng bộ",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: cập nhật biến Sách đang cho mượn và biến Sách trên kệ đồng bộ"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91048,32 +91050,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng Tin học lớp em\", \"Bảng vàng CLB Tin học\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng Tin học lớp em\", \"Bảng vàng CLB Tin học\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Rô-bốt thực hành linh hoạt, tương tác đúng với Khối lệnh còn thiếu và xử lý điều kiện tránh/trừ điểm với Khối lệnh lỗi vòng lặp",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Rô-bốt thực hành linh hoạt, tương tác đúng với Khối lệnh còn thiếu và xử lý điều kiện tránh/trừ điểm với Khối lệnh lỗi vòng lặp"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi khối lệnh đúng hiện tên chức năng như Di chuyển, Lặp lại, Phát tin",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: mỗi khối lệnh đúng hiện tên chức năng như Di chuyển, Lặp lại, Phát tin"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91186,32 +91188,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân trường ngày hội sẻ chia\", \"Góc quà tặng bạn vùng cao\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân trường ngày hội sẻ chia\", \"Góc quà tặng bạn vùng cao\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thùng quà sẻ chia linh hoạt, tương tác đúng với Sách vở và đồ chơi sạch và xử lý điều kiện tránh/trừ điểm với Đồ hỏng cần sửa",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thùng quà sẻ chia linh hoạt, tương tác đúng với Sách vở và đồ chơi sạch và xử lý điều kiện tránh/trừ điểm với Đồ hỏng cần sửa"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi đủ 10 món quà phát tin Đóng thùng gửi tặng đầy ý nghĩa",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi đủ 10 món quà phát tin Đóng thùng gửi tặng đầy ý nghĩa"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91324,32 +91326,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bồn hoa trước sân trường\", \"Cổng trường rực sắc hoa\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bồn hoa trước sân trường\", \"Cổng trường rực sắc hoa\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Khóm hoa cần chăm linh hoạt, tương tác đúng với Bình tưới và giỏ nhổ cỏ và xử lý điều kiện tránh/trừ điểm với Cỏ dại mọc chen",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Khóm hoa cần chăm linh hoạt, tương tác đúng với Bình tưới và giỏ nhổ cỏ và xử lý điều kiện tránh/trừ điểm với Cỏ dại mọc chen"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng điều kiện kiểm tra phải sạch cỏ mới cộng điểm tưới hoa tối đa",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng điều kiện kiểm tra phải sạch cỏ mới cộng điểm tưới hoa tối đa"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91462,32 +91464,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc thi đua bốn tổ\", \"Lễ tuyên dương cuối tuần\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc thi đua bốn tổ\", \"Lễ tuyên dương cuối tuần\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Ngôi sao thi đua linh hoạt, tương tác đúng với Sổ ghi điểm tuần và xử lý điều kiện tránh/trừ điểm với Cờ luân lưu tổ xuất sắc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Ngôi sao thi đua linh hoạt, tương tác đúng với Sổ ghi điểm tuần và xử lý điều kiện tránh/trừ điểm với Cờ luân lưu tổ xuất sắc"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng các biến điểm riêng cho từng tổ để so sánh tự động",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: dùng các biến điểm riêng cho từng tổ để so sánh tự động"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91622,32 +91624,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng sáng tạo STEM\", \"Chậu cây tái chế treo tường\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Xưởng sáng tạo STEM\", \"Chậu cây tái chế treo tường\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bàn chế tạo chậu cây linh hoạt, tương tác đúng với Chai nhựa đã rửa sạch và xử lý điều kiện tránh/trừ điểm với Vật sắc nhọn cần thầy giúp",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bàn chế tạo chậu cây linh hoạt, tương tác đúng với Chai nhựa đã rửa sạch và xử lý điều kiện tránh/trừ điểm với Vật sắc nhọn cần thầy giúp"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: nhắc nhở nguyên tắc an toàn thủ công ngay khi gặp vật sắc",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: nhắc nhở nguyên tắc an toàn thủ công ngay khi gặp vật sắc"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91760,32 +91762,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Hành lang lớp học\", \"Điểm tập kết sân rộng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Hành lang lớp học\", \"Điểm tập kết sân rộng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Học sinh bình tĩnh linh hoạt, tương tác đúng với Điểm tập kết an toàn và xử lý điều kiện tránh/trừ điểm với Vật cản lối thoát hiểm",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Học sinh bình tĩnh linh hoạt, tương tác đúng với Điểm tập kết an toàn và xử lý điều kiện tránh/trừ điểm với Vật cản lối thoát hiểm"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kèm thông điệp nhắc nhớ: Bình tĩnh – Cúi thấp – Theo mũi tên xanh",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: kèm thông điệp nhắc nhớ: Bình tĩnh – Cúi thấp – Theo mũi tên xanh"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -91899,32 +91901,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sơ đồ trường đa ký hiệu\", \"Thư viện dễ tiếp cận\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sơ đồ trường đa ký hiệu\", \"Thư viện dễ tiếp cận\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bạn nhỏ tìm phòng học linh hoạt, tương tác đúng với Biểu tượng hình + chữ rõ và xử lý điều kiện tránh/trừ điểm với Lối bậc thang không dốc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bạn nhỏ tìm phòng học linh hoạt, tương tác đúng với Biểu tượng hình + chữ rõ và xử lý điều kiện tránh/trừ điểm với Lối bậc thang không dốc"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi chạm đích đọc lời giới thiệu kèm khung phụ đề tương phản cao",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: khi chạm đích đọc lời giới thiệu kèm khung phụ đề tương phản cao"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92038,32 +92040,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc kể chuyện đa tốc độ\", \"Trang kết bình yên\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Góc kể chuyện đa tốc độ\", \"Trang kết bình yên\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Trang sách phụ đề lớn linh hoạt, tương tác đúng với Nút Chậm / Vừa / Nhanh và xử lý điều kiện tránh/trừ điểm với Biểu tượng loa và chữ",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Trang sách phụ đề lớn linh hoạt, tương tác đúng với Nút Chậm / Vừa / Nhanh và xử lý điều kiện tránh/trừ điểm với Biểu tượng loa và chữ"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị thanh tiến trình dạng ô đánh số [1][2][3][4] dễ nhận biết",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị thanh tiến trình dạng ô đánh số [1][2][3][4] dễ nhận biết"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92177,32 +92179,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Kệ đồ dùng đa giác quan\", \"Góc học tập gọn gàng\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Kệ đồ dùng đa giác quan\", \"Góc học tập gọn gàng\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Khay ký hiệu Tam giác △ linh hoạt, tương tác đúng với Đồ dùng gắn ký hiệu rõ và xử lý điều kiện tránh/trừ điểm với Đồ dùng khác ký hiệu □",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Khay ký hiệu Tam giác △ linh hoạt, tương tác đúng với Đồ dùng gắn ký hiệu rõ và xử lý điều kiện tránh/trừ điểm với Đồ dùng khác ký hiệu □"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phản hồi đồng thời bằng âm thanh Pop, chữ ĐÚNG ✓ và hiệu ứng phóng to khung",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phản hồi đồng thời bằng âm thanh Pop, chữ ĐÚNG ✓ và hiệu ứng phóng to khung"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92316,32 +92318,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bảng toán chữ lớn rõ\", \"Góc tuyên dương hòa nhập\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Bảng toán chữ lớn rõ\", \"Góc tuyên dương hòa nhập\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Trợ lý Toán thân thiện linh hoạt, tương tác đúng với Khung phép tính tương phản và xử lý điều kiện tránh/trừ điểm với Nút Xem gợi ý hình",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Trợ lý Toán thân thiện linh hoạt, tương tác đúng với Khung phép tính tương phản và xử lý điều kiện tránh/trừ điểm với Nút Xem gợi ý hình"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi biến Số câu đúng và không tạo áp lực đồng hồ quá gắt",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: theo dõi biến Số câu đúng và không tạo áp lực đồng hồ quá gắt"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92477,32 +92479,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân khấu nhạc hòa nhập\", \"Phòng nhạc cho mọi bạn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Sân khấu nhạc hòa nhập\", \"Phòng nhạc cho mọi bạn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Phím đàn ký hiệu 1-5 linh hoạt, tương tác đúng với Vòng sóng hình theo nốt và xử lý điều kiện tránh/trừ điểm với Nhịp nghỉ ký hiệu ||",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Phím đàn ký hiệu 1-5 linh hoạt, tương tác đúng với Vòng sóng hình theo nốt và xử lý điều kiện tránh/trừ điểm với Nhịp nghỉ ký hiệu ||"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Sang giai điệu mới khi ghi đủ 8 điểm chính xác",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: phát tin Sang giai điệu mới khi ghi đủ 8 điểm chính xác"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92616,32 +92618,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng y tế học đường\", \"Sân chơi an toàn\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Phòng y tế học đường\", \"Sân chơi an toàn\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Bạn nhỏ học sơ cứu linh hoạt, tương tác đúng với Thẻ bước đánh số 1-4 và xử lý điều kiện tránh/trừ điểm với Nút Đọc lại bước",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Bạn nhỏ học sơ cứu linh hoạt, tương tác đúng với Thẻ bước đánh số 1-4 và xử lý điều kiện tránh/trừ điểm với Nút Đọc lại bước"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: có nút Xem lại bước trước giúp mọi học sinh nắm chắc từng thao tác",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: có nút Xem lại bước trước giúp mọi học sinh nắm chắc từng thao tác"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92755,32 +92757,32 @@
     ],
     "rubric": [
       {
-        "criterion": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Trạm thời tiết dễ đọc\", \"Bảng tin đa ký hiệu\")",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Màn mở đầu có \"Nút Bắt đầu\" phát tin đồng bộ và bố trí sạch 2 phông nền (\"Trạm thời tiết dễ đọc\", \"Bảng tin đa ký hiệu\")"
       },
       {
-        "criterion": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Khởi tạo đủ 3 biến (Điểm, Thời gian, Năng lượng) và đặt lại sạch sẽ ở mọi lượt chơi"
       },
       {
-        "criterion": "Điều khiển Thẻ ký hiệu Nắng/Mưa linh hoạt, tương tác đúng với Bảng ghép hình và chữ và xử lý điều kiện tránh/trừ điểm với Thẻ sai biểu tượng",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Điều khiển Thẻ ký hiệu Nắng/Mưa linh hoạt, tương tác đúng với Bảng ghép hình và chữ và xử lý điều kiện tránh/trừ điểm với Thẻ sai biểu tượng"
       },
       {
-        "criterion": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị nhận xét rõ ràng dạng chữ + ký hiệu ✓ / × sau mỗi lượt",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Thực hiện đúng yêu cầu kỹ thuật trọng tâm: hiển thị nhận xét rõ ràng dạng chữ + ký hiệu ✓ / × sau mỗi lượt"
       },
       {
-        "criterion": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điều kiện kết thúc đủ 3 nhánh (đạt điểm, hết giờ, hết năng lượng) và thông báo tổng kết rõ"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Hoàn thành tốt Phần 2 (nâng nhịp giữa bài, thưởng chuỗi hoặc hướng dẫn)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: mỹ thuật hài hòa, huy hiệu khen thưởng và thông điệp hay"
       }
     ],
     "creativityCriteria": [
@@ -92906,28 +92908,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Phòng thu dân ca mộc\", \"Khâu phối âm đa tầng\", \"Đêm công diễn rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Phòng thu dân ca mộc\", \"Khâu phối âm đa tầng\", \"Đêm công diễn rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bàn phối khí 4 kênh, Nốt đàn bầu chuẩn, Hợp âm sáo trúc (+2), Nốt tạp âm lệch tông) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bàn phối khí 4 kênh, Nốt đàn bầu chuẩn, Hợp âm sáo trúc (+2), Nốt tạp âm lệch tông) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93054,28 +93056,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sân khấu tập hợp xướng\", \"Vòng ghép bè nâng cao\", \"Hội diễn đạt giải Nhất\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sân khấu tập hợp xướng\", \"Vòng ghép bè nâng cao\", \"Hội diễn đạt giải Nhất\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Nhạc trưởng Mèo Nhí, Bè giai điệu chính, Nốt cao trào vàng (+2), Bè hát lệch phách) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Nhạc trưởng Mèo Nhí, Bè giai điệu chính, Nốt cao trào vàng (+2), Bè hát lệch phách) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93202,28 +93204,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Phòng sáng tác nhạc số\", \"Chế độ kiểm tra bản nhạc\", \"Triển lãm tác phẩm nhí\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Phòng sáng tác nhạc số\", \"Chế độ kiểm tra bản nhạc\", \"Triển lãm tác phẩm nhí\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bộ ghi âm 6 nốt, Ký hiệu nốt ghi vào DS, Hiệu ứng nhịp thưởng, Tràn bộ nhớ nhịp) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bộ ghi âm 6 nốt, Ký hiệu nốt ghi vào DS, Hiệu ứng nhịp thưởng, Tràn bộ nhớ nhịp) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93350,28 +93352,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khúc nhạc mùa Xuân\", \"Điệu rộn ràng mùa Hạ\", \"Bản giao hưởng bốn mùa\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khúc nhạc mùa Xuân\", \"Điệu rộn ràng mùa Hạ\", \"Bản giao hưởng bốn mùa\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hộp nhạc bốn mùa, Nốt nhạc đặc trưng mùa, Giai điệu vàng (+2), Tiếng gió nhiễu nhịp) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hộp nhạc bốn mùa, Nốt nhạc đặc trưng mùa, Giai điệu vàng (+2), Tiếng gió nhiễu nhịp) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93498,28 +93500,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vòng nhịp 2/4 cơ bản\", \"Vòng nhịp 3/4 tăng tốc\", \"Cúp nhịp điệu xuất sắc\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vòng nhịp 2/4 cơ bản\", \"Vòng nhịp 3/4 tăng tốc\", \"Cúp nhịp điệu xuất sắc\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thanh gõ nhịp trung tâm, Phách mạnh mục tiêu, Chuỗi phách liên hoàn, Gõ sai phách nghỉ) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thanh gõ nhịp trung tâm, Phách mạnh mục tiêu, Chuỗi phách liên hoàn, Gõ sai phách nghỉ) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93646,28 +93648,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bàn khắc ván mẫu\", \"Khâu in ghép lớp màu\", \"Triển lãm tranh dân gian\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bàn khắc ván mẫu\", \"Khâu in ghép lớp màu\", \"Triển lãm tranh dân gian\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút khắc nét chính, Lớp hoa văn đối xứng, Con dấu khung tranh, Bảng chọn lớp màu) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút khắc nét chính, Lớp hoa văn đối xứng, Con dấu khung tranh, Bảng chọn lớp màu) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93794,28 +93796,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Mặt đồng hồ trống\", \"Vẽ vạch chia 30 độ\", \"Đồng hồ mặt trời chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Mặt đồng hồ trống\", \"Vẽ vạch chia 30 độ\", \"Đồng hồ mặt trời chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút kẻ tia chia góc, Kim bóng nắng xoay, Vạch đánh số giờ, Ánh nắng di chuyển) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút kẻ tia chia góc, Kim bóng nắng xoay, Vạch đánh số giờ, Ánh nắng di chuyển) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -93942,28 +93944,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khung thiết kế lớp trong\", \"Vẽ tầng cánh đối xứng\", \"Đóa sen hình học rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khung thiết kế lớp trong\", \"Vẽ tầng cánh đối xứng\", \"Đóa sen hình học rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút vẽ cánh sen, Tâm nhụy hoa vàng, Lớp cánh ngoài, Bảng chỉnh số cánh) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút vẽ cánh sen, Tâm nhụy hoa vàng, Lớp cánh ngoài, Bảng chỉnh số cánh) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -94090,28 +94092,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bản vẽ khung tre diều\", \"Trang trí hoa văn cánh\", \"Diều sáo bay lên trời\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bản vẽ khung tre diều\", \"Trang trí hoa văn cánh\", \"Diều sáo bay lên trời\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút dựng khung diều, Cánh diều hoàn thiện, Ống sáo diều truyền thống, Gió nâng cánh diều) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút dựng khung diều, Cánh diều hoàn thiện, Ống sáo diều truyền thống, Gió nâng cánh diều) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -94238,28 +94240,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Ô mẫu gạch đơn\", \"Lát lưới 3x3 tự động\", \"Sân gạch hoa hoàn mỹ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Ô mẫu gạch đơn\", \"Lát lưới 3x3 tự động\", \"Sân gạch hoa hoàn mỹ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút lát họa tiết, Ô hoa văn tâm, Hoa góc đối xứng, Thước kiểm tra lưới) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút lát họa tiết, Ô hoa văn tâm, Hoa góc đối xứng, Thước kiểm tra lưới) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -94386,28 +94388,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bàn mã hóa bảng chữ\", \"Chế độ giải mã đa khóa\", \"Mở khóa kho mật thư\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bàn mã hóa bảng chữ\", \"Chế độ giải mã đa khóa\", \"Mở khóa kho mật thư\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Máy giải mã Caesar, Danh sách mật thư cổ, Khóa dịch chuyển K, Huy hiệu chuyên gia mã) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Máy giải mã Caesar, Danh sách mật thư cổ, Khóa dịch chuyển K, Huy hiệu chuyên gia mã) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -94556,28 +94558,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chặng 1: Bãi cát dấu vết\", \"Chặng 2: Hang đá mật mã\", \"Chặng 3: Rương kho báu\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chặng 1: Bãi cát dấu vết\", \"Chặng 2: Hang đá mật mã\", \"Chặng 3: Rương kho báu\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thám tử Mèo Thông Thái, Mảnh mật mã tọa độ, Chìa khóa thưởng (+2), Bẫy đá lăn) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thám tử Mèo Thông Thái, Mảnh mật mã tọa độ, Chìa khóa thưởng (+2), Bẫy đá lăn) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -94704,28 +94706,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Đài thu tín hiệu đêm\", \"Bảng tra chấm gạch\", \"Giải mã hoàn tất\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Đài thu tín hiệu đêm\", \"Bảng tra chấm gạch\", \"Giải mã hoàn tất\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bộ thu phát Morse, Ký hiệu chấm gạch chuẩn, Tin khẩn cấp (+2), Tín hiệu nhiễu bão) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bộ thu phát Morse, Ký hiệu chấm gạch chuẩn, Tin khẩn cấp (+2), Tín hiệu nhiễu bão) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -94852,28 +94854,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Tầng 1: Lưới tọa độ cơ bản\", \"Tầng 2: Ngã rẽ khóa số\", \"Đích kho báu tri thức\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Tầng 1: Lưới tọa độ cơ bản\", \"Tầng 2: Ngã rẽ khóa số\", \"Đích kho báu tri thức\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Rô-bốt dò đường, Cổng thoát mê cung, Thẻ tọa độ mở cửa, Tường chắn di động) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Rô-bốt dò đường, Cổng thoát mê cung, Thẻ tọa độ mở cửa, Tường chắn di động) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95000,28 +95002,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Cánh cửa quy luật 1\", \"Cánh cửa quy luật nâng cao\", \"Kho báu toán học\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Cánh cửa quy luật 1\", \"Cánh cửa quy luật nâng cao\", \"Kho báu toán học\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Khóa số bí ẩn, Sổ ghi dãy số, Huy hiệu tư duy nhanh, Nút Gợi ý phép cộng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Khóa số bí ẩn, Sổ ghi dãy số, Huy hiệu tư duy nhanh, Nút Gợi ý phép cộng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95170,28 +95172,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Menu chọn 3 chế độ ôn\", \"Đang luyện tập có tính giờ\", \"Bảng tổng kết chi tiết\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Menu chọn 3 chế độ ôn\", \"Đang luyện tập có tính giờ\", \"Bảng tổng kết chi tiết\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Trợ lý Toán học nhí, Huy hiệu hoàn thành, Sổ thống kê lỗi sai, Nút Đổi dạng bài) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Trợ lý Toán học nhí, Huy hiệu hoàn thành, Sổ thống kê lỗi sai, Nút Đổi dạng bài) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95340,28 +95342,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Kho thẻ từ song ngữ\", \"Vòng ôn thẻ chưa thuộc\", \"Chứng nhận thuộc 100%\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Kho thẻ từ song ngữ\", \"Vòng ôn thẻ chưa thuộc\", \"Chứng nhận thuộc 100%\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hộp thẻ Flashcard, Bạn Mèo luyện từ, Thẻ Đã thuộc (+1), Thẻ Cần ôn thêm) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hộp thẻ Flashcard, Bạn Mèo luyện từ, Thẻ Đã thuộc (+1), Thẻ Cần ôn thêm) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95510,28 +95512,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Trạm luyện phép chia\", \"Vòng thử thách tốc độ\", \"Bảng vàng chia nhanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Trạm luyện phép chia\", \"Vòng thử thách tốc độ\", \"Bảng vàng chia nhanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút kiểm tra phép chia, Thẻ thương và số dư, Điểm thưởng chuỗi (+2), Nút Kiểm tra kết quả) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút kiểm tra phép chia, Thẻ thương và số dư, Điểm thưởng chuỗi (+2), Nút Kiểm tra kết quả) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95680,28 +95682,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bảng thời gian biểu trống\", \"Kiểm tra cân bằng học-chơi\", \"Lịch tuần khoa học\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bảng thời gian biểu trống\", \"Kiểm tra cân bằng học-chơi\", \"Lịch tuần khoa học\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Cố vấn thời gian nhí, Thẻ môn học, Thẻ vận động nghỉ ngơi, Nút Phân tích lịch) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Cố vấn thời gian nhí, Thẻ môn học, Thẻ vận động nghỉ ngơi, Nút Phân tích lịch) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95828,28 +95830,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vòng 1: Âm đầu ch/tr\", \"Vòng 2: Vần an/ang\", \"Vòng 3: Dấu hỏi/ngã\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vòng 1: Âm đầu ch/tr\", \"Vòng 2: Vần an/ang\", \"Vòng 3: Dấu hỏi/ngã\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thám tử Chính tả, Thẻ từ viết đúng, Từ khó ghi điểm kép, Thẻ từ sai chính tả) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thám tử Chính tả, Thẻ từ viết đúng, Từ khó ghi điểm kép, Thẻ từ sai chính tả) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -95976,28 +95978,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Giờ thấp điểm thông thoáng\", \"Giờ tan tầm đông xe\", \"Tuyến đường an toàn 100%\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Giờ thấp điểm thông thoáng\", \"Giờ tan tầm đông xe\", \"Tuyến đường an toàn 100%\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Trung tâm điều khiển đèn, Dòng xe hai chiều, Xe ưu tiên cần mở làn, Cảnh báo ùn tắc) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Trung tâm điều khiển đèn, Dòng xe hai chiều, Xe ưu tiên cần mở làn, Cảnh báo ùn tắc) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -96124,28 +96126,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Cổng vào kiểm tra chỗ\", \"Bãi đỗ phân khu 3 làn\", \"Quản lý bãi xe chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Cổng vào kiểm tra chỗ\", \"Bãi đỗ phân khu 3 làn\", \"Quản lý bãi xe chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Rô-bốt điều phối bãi xe, Xe cần tìm ô đỗ, Ô đỗ xe ưu tiên, Làn đang bảo trì) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Rô-bốt điều phối bãi xe, Xe cần tìm ô đỗ, Ô đỗ xe ưu tiên, Làn đang bảo trì) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -96272,28 +96274,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Trạm 1: Cổng trường sáng\", \"Trạm 2: Công viên xanh\", \"Trạm 3: Bến cuối an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Trạm 1: Cổng trường sáng\", \"Trạm 2: Công viên xanh\", \"Trạm 3: Bến cuối an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Xe buýt học đường thông minh, Trạm dừng đúng giờ, Hành khách lên đúng trạm, Đèn đỏ và vật cản) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Xe buýt học đường thông minh, Trạm dừng đúng giờ, Hành khách lên đúng trạm, Đèn đỏ và vật cản) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -96420,28 +96422,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Làn đường trời nắng\", \"Làn đường trời mưa trơn\", \"Chứng nhận lái an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Làn đường trời nắng\", \"Làn đường trời mưa trơn\", \"Chứng nhận lái an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Xe cảm biến khoảng cách, Biển báo tốc độ chuẩn, Điểm thưởng giữ khoảng cách, Xe phanh gấp phía trước) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Xe cảm biến khoảng cách, Biển báo tốc độ chuẩn, Điểm thưởng giữ khoảng cách, Xe phanh gấp phía trước) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -96568,28 +96570,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Ca sáng trước giờ vào lớp\", \"Ca trưa giờ tan học\", \"Trường học an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Ca sáng trước giờ vào lớp\", \"Ca trưa giờ tan học\", \"Trường học an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Đội trưởng sao đỏ giao thông, Hành vi đi đường đúng, Thưởng nhắc nhở kịp (+2), Hành vi đi sai làn) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Đội trưởng sao đỏ giao thông, Hành vi đi đường đúng, Thưởng nhắc nhở kịp (+2), Hành vi đi sai làn) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -96716,28 +96718,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khúc sông hẹp nhiều phao\", \"Cửa biển sóng lớn\", \"Cảng cứu hộ hoàn thành\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khúc sông hẹp nhiều phao\", \"Cửa biển sóng lớn\", \"Cảng cứu hộ hoàn thành\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Tàu cứu hộ sông biển, Phao tín hiệu cần hỗ trợ, Áo phao tiếp tế (+2), Bãi đá ngầm & xoáy nước) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Tàu cứu hộ sông biển, Phao tín hiệu cần hỗ trợ, Áo phao tiếp tế (+2), Bãi đá ngầm & xoáy nước) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -96864,28 +96866,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vòng 1: Biển cấm & nguy hiểm\", \"Vòng 2: Tình huống sa hình\", \"Chứng chỉ công dân nhỏ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vòng 1: Biển cấm & nguy hiểm\", \"Vòng 2: Tình huống sa hình\", \"Chứng chỉ công dân nhỏ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Huấn luyện viên giao thông, Bộ biển báo đa dạng, Huy hiệu xử lý chuẩn, Câu hỏi tình huống kép) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Huấn luyện viên giao thông, Bộ biển báo đa dạng, Huy hiệu xử lý chuẩn, Câu hỏi tình huống kép) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97034,28 +97036,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Trạm xe công viên\", \"Tuyến đường ven sông\", \"Trạm đích bãi biển\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Trạm xe công viên\", \"Tuyến đường ven sông\", \"Trạm đích bãi biển\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Xe đạp công cộng xanh, Trạm trả xe đúng chỗ, Điểm giảm khí thải (+2), Đoạn đường ngập nước) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Xe đạp công cộng xanh, Trạm trả xe đúng chỗ, Điểm giảm khí thải (+2), Đoạn đường ngập nước) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97182,28 +97184,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sáng sớm kiểm tra đất\", \"Trưa nắng tự điều tiết\", \"Vụ mùa bội thu xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sáng sớm kiểm tra đất\", \"Trưa nắng tự điều tiết\", \"Vụ mùa bội thu xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Trạm điều khiển vườn, Luống cây 3 trạng thái, Hệ thống tưới và mái che, Cơn dông gió mạnh) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Trạm điều khiển vườn, Luống cây 3 trạng thái, Hệ thống tưới và mái che, Cơn dông gió mạnh) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97330,28 +97332,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bản đồ khí tượng Đà Nẵng\", \"Phân tích áp suất gió\", \"Bản tin dự báo chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bản đồ khí tượng Đà Nẵng\", \"Phân tích áp suất gió\", \"Bản tin dự báo chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Vệ tinh thời tiết mini, Cảm biến mưa gió, Huy hiệu dự báo viên, Bảng dữ liệu 4 trạm) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Vệ tinh thời tiết mini, Cảm biến mưa gió, Huy hiệu dự báo viên, Bảng dữ liệu 4 trạm) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97500,28 +97502,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Tầng 1: Cây rau phủ đất\", \"Tầng 2: Cây ăn quả vườn\", \"Tầng 3: Rừng gỗ tán cao\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Tầng 1: Cây rau phủ đất\", \"Tầng 2: Cây ăn quả vườn\", \"Tầng 3: Rừng gỗ tán cao\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Người kiến tạo vườn rừng, Giống cây bản địa, Côn trùng có ích (+2), Sâu hại phá lá) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Người kiến tạo vườn rừng, Giống cây bản địa, Côn trùng có ích (+2), Sâu hại phá lá) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97648,28 +97650,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Hệ thống bể cá thủy canh\", \"Vòng tuần hoàn dinh dưỡng\", \"Vườn rau sạch đạt chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Hệ thống bể cá thủy canh\", \"Vòng tuần hoàn dinh dưỡng\", \"Vườn rau sạch đạt chuẩn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bể cá tạo dinh dưỡng, Giọt dinh dưỡng sạch, Mầm rau thủy canh (+2), Rêu bẩn tắc ống) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bể cá tạo dinh dưỡng, Giọt dinh dưỡng sạch, Mầm rau thủy canh (+2), Rêu bẩn tắc ống) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97796,28 +97798,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Đồi đất trống mùa khô\", \"Đồi cây non bén rễ\", \"Cánh rừng xanh ngút ngàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Đồi đất trống mùa khô\", \"Đồi cây non bén rễ\", \"Cánh rừng xanh ngút ngàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Đội trồng rừng nhí, Hạt giống cây bản địa, Cơn mưa vàng (+2), Gió khô làm héo mầm) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Đội trồng rừng nhí, Hạt giống cây bản địa, Cơn mưa vàng (+2), Gió khô làm héo mầm) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -97944,28 +97946,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vùng biển khơi nhiều lưới\", \"Bãi cát đẻ trứng yên tĩnh\", \"Rùa con trở về đại dương\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vùng biển khơi nhiều lưới\", \"Bãi cát đẻ trứng yên tĩnh\", \"Rùa con trở về đại dương\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Rùa mẹ & đàn rùa con, Bãi cát bảo tồn an toàn, Hải lưu thuận gió (+2), Lưới ma & rác nhựa trôi) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Rùa mẹ & đàn rùa con, Bãi cát bảo tồn an toàn, Hải lưu thuận gió (+2), Lưới ma & rác nhựa trôi) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98092,28 +98094,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Rạn san hô bị tẩy trắng\", \"Khu ươm giống san hô\", \"Rạn san hô rực rỡ trở lại\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Rạn san hô bị tẩy trắng\", \"Khu ươm giống san hô\", \"Rạn san hô rực rỡ trở lại\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Đội phục hồi san hô, Nhánh san hô giống (+1), Dòng nước mát (+2), Rác nhựa & nước nóng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Đội phục hồi san hô, Nhánh san hô giống (+1), Dòng nước mát (+2), Rác nhựa & nước nóng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98240,28 +98242,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Cửa sông Hàn giờ triều xuống\", \"Vùng vịnh gió mạnh\", \"Vịnh Đà Nẵng trong veo\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Cửa sông Hàn giờ triều xuống\", \"Vùng vịnh gió mạnh\", \"Vịnh Đà Nẵng trong veo\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Tàu gom rác năng lượng mặt trời, Chai nhựa & xốp nổi, Pin mặt trời (+2), Bè gỗ lớn trôi nhanh) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Tàu gom rác năng lượng mặt trời, Chai nhựa & xốp nổi, Pin mặt trời (+2), Bè gỗ lớn trôi nhanh) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98388,28 +98390,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vùng rạn đá ven bờ\", \"Vùng thảm cỏ biển\", \"Bảo tàng sinh vật biển số\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vùng rạn đá ven bờ\", \"Vùng thảm cỏ biển\", \"Bảo tàng sinh vật biển số\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Nhà sinh học biển nhí, Loài sinh vật quý hiếm, Thẻ dữ liệu loài (+2), Vùng nước đục ô nhiễm) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Nhà sinh học biển nhí, Loài sinh vật quý hiếm, Thẻ dữ liệu loài (+2), Vùng nước đục ô nhiễm) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98536,28 +98538,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Cửa sông ven vịnh trống\", \"Rừng đước vươn rễ chắc\", \"Bờ biển vững chãi xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Cửa sông ven vịnh trống\", \"Rừng đước vươn rễ chắc\", \"Bờ biển vững chãi xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Cây đước & cây mắm, Phù sa nuôi rễ (+1), Chim nước về làm tổ (+2), Đợt sóng triều mạnh) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Cây đước & cây mắm, Phù sa nuôi rễ (+1), Chim nước về làm tổ (+2), Đợt sóng triều mạnh) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98684,28 +98686,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sơ đồ mạch nối tiếp\", \"Sơ đồ mạch song song\", \"Bảng tổng kết mạch điện\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sơ đồ mạch nối tiếp\", \"Sơ đồ mạch song song\", \"Bảng tổng kết mạch điện\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hai bóng đèn thí nghiệm, Hai công tắc K1 và K2, Nguồn pin chuẩn, Ngắn mạch cần ngắt ngay) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hai bóng đèn thí nghiệm, Hai công tắc K1 và K2, Nguồn pin chuẩn, Ngắn mạch cần ngắt ngay) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98832,28 +98834,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bệ phóng tên lửa nước\", \"Tầng mây đối lưu\", \"Đạt độ cao kỷ lục STEM\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bệ phóng tên lửa nước\", \"Tầng mây đối lưu\", \"Đạt độ cao kỷ lục STEM\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Tên lửa nước chai nhựa, Mốc độ cao mục tiêu, Lượng nước tối ưu, Luồng gió tạt tầng cao) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Tên lửa nước chai nhựa, Mốc độ cao mục tiêu, Lượng nước tối ưu, Luồng gió tạt tầng cao) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -98980,28 +98982,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Tâm Hệ Mặt Trời\", \"Vẽ quỹ đạo elip đồng tâm\", \"Sổ thiên văn số\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Tâm Hệ Mặt Trời\", \"Vẽ quỹ đạo elip đồng tâm\", \"Sổ thiên văn số\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hành tinh chuyển động, Mặt Trời trung tâm, Điểm đánh dấu quỹ đạo, Tàu thăm dò vũ trụ) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hành tinh chuyển động, Mặt Trời trung tâm, Điểm đánh dấu quỹ đạo, Tàu thăm dò vũ trụ) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -99128,28 +99130,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Đồi năng lượng gió nắng\", \"Trạm thủy điện nhỏ\", \"Thành phố xanh sáng đèn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Đồi năng lượng gió nắng\", \"Trạm thủy điện nhỏ\", \"Thành phố xanh sáng đèn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Trạm lưới điện thông minh, Năng lượng mặt trời & gió, Dòng thủy năng (+2), Khói than gây ô nhiễm) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Trạm lưới điện thông minh, Năng lượng mặt trời & gió, Dòng thủy năng (+2), Khói than gây ô nhiễm) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -99276,28 +99278,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bàn kính hiển vi số\", \"Chỉnh tiêu cự phóng đại\", \"Báo cáo quan sát mẫu\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bàn kính hiển vi số\", \"Chỉnh tiêu cự phóng đại\", \"Báo cáo quan sát mẫu\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Ống kính phóng đại, Mẫu tế bào thực vật, Núm chỉnh nét tiêu cự, Sổ ghi chú sinh học) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Ống kính phóng đại, Mẫu tế bào thực vật, Núm chỉnh nét tiêu cự, Sổ ghi chú sinh học) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -99446,28 +99448,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Thể rắn: Nước đá 0°C\", \"Thể lỏng: Nước mát\", \"Thể khí: Hơi nước 100°C\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Thể rắn: Nước đá 0°C\", \"Thể lỏng: Nước mát\", \"Thể khí: Hơi nước 100°C\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Phân tử nước tương tác, Nút Gia nhiệt / Làm lạnh, Thử thách mốc nhiệt độ, Quá nhiệt báo động) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Phân tử nước tương tác, Nút Gia nhiệt / Làm lạnh, Thử thách mốc nhiệt độ, Quá nhiệt báo động) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -99594,28 +99596,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khu phố nhiều bụi mịn\", \"Lọc tinh 3 màng lọc\", \"Bầu không khí chuẩn xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khu phố nhiều bụi mịn\", \"Lọc tinh 3 màng lọc\", \"Bầu không khí chuẩn xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Máy lọc cảm biến bụi, Hạt bụi mịn cần hút, Luồng khí trong lành (+2), Tắc màng lọc cần rửa) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Máy lọc cảm biến bụi, Hạt bụi mịn cần hút, Luồng khí trong lành (+2), Tắc màng lọc cần rửa) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -99742,28 +99744,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Màn hình dao động sóng\", \"Điều chỉnh biên độ tần số\", \"Bảng so sánh âm trầm bổng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Màn hình dao động sóng\", \"Điều chỉnh biên độ tần số\", \"Bảng so sánh âm trầm bổng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bút vẽ đồ thị sóng âm, Âm thoa phát sóng, Thanh trượt Tần số, Thanh trượt Biên độ) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bút vẽ đồ thị sóng âm, Âm thoa phát sóng, Thanh trượt Tần số, Thanh trượt Biên độ) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -99890,28 +99892,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Đêm rừng tắt sáng\", \"Chương 2: Ba ngã rẽ tìm lửa\", \"Chương 3: Ba kết thúc kỳ diệu\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Đêm rừng tắt sáng\", \"Chương 2: Ba ngã rẽ tìm lửa\", \"Chương 3: Ba kết thúc kỳ diệu\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Chú Đom Đóm Dũng Cảm, Bạn Cáo dẫn lối, Hạt sáng cổ thụ, Sổ nhật ký hành trình) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Chú Đom Đóm Dũng Cảm, Bạn Cáo dẫn lối, Hạt sáng cổ thụ, Sổ nhật ký hành trình) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100038,28 +100040,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Con suối sau nhà\", \"Chương 2: Cửa biển gió lớn\", \"Chương 3: Bến bờ mơ ước\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Con suối sau nhà\", \"Chương 2: Cửa biển gió lớn\", \"Chương 3: Bến bờ mơ ước\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Chiếc Thuyền Giấy Xanh, Cá Chuồn bạn đường, Bác Rùa thông thái, Ngọn hải đăng xa) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Chiếc Thuyền Giấy Xanh, Cá Chuồn bạn đường, Bác Rùa thông thái, Ngọn hải đăng xa) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100186,28 +100188,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Cánh cửa sách mở\", \"Chương 2: Thế giới trong trang giấy\", \"Chương 3: Tác giả nhí tỏa sáng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Cánh cửa sách mở\", \"Chương 2: Thế giới trong trang giấy\", \"Chương 3: Tác giả nhí tỏa sáng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Cuốn Sách Có Cánh, Bạn nhỏ yêu đọc sách, Bút lông ánh sáng, Trang kết tự viết) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Cuốn Sách Có Cánh, Bạn nhỏ yêu đọc sách, Bút lông ánh sáng, Trang kết tự viết) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100334,28 +100336,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Ngôi làng ngừng thời gian\", \"Chương 2: Xưởng bánh răng cổ\", \"Chương 3: Tiếng chuông reo vang\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Ngôi làng ngừng thời gian\", \"Chương 2: Xưởng bánh răng cổ\", \"Chương 3: Tiếng chuông reo vang\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thợ đồng hồ tí hon, Bánh răng thời gian, Quả lắc ánh sáng, Công tắc khởi động lại) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thợ đồng hồ tí hon, Bánh răng thời gian, Quả lắc ánh sáng, Công tắc khởi động lại) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100482,28 +100484,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Cơn gió mùa thu\", \"Chương 2: Chọn miền đất nảy mầm\", \"Chương 3: Mùa hoa rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Cơn gió mùa thu\", \"Chương 2: Chọn miền đất nảy mầm\", \"Chương 3: Mùa hoa rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hạt Bồ Công Anh nhỏ, Chị Gió Bắc, Ong mật chỉ đường, Cánh đồng hoa mới) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hạt Bồ Công Anh nhỏ, Chị Gió Bắc, Ong mật chỉ đường, Cánh đồng hoa mới) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100630,28 +100632,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Bến đò xưa của ông\", \"Chương 2: Phố thị đổi mới\", \"Chương 3: Thành phố tương lai\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Bến đò xưa của ông\", \"Chương 2: Phố thị đổi mới\", \"Chương 3: Thành phố tương lai\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Con tàu thời gian, Hai ông cháu kể chuyện, Tấm ảnh kỷ niệm, Mô hình tương lai xanh) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Con tàu thời gian, Hai ông cháu kể chuyện, Tấm ảnh kỷ niệm, Mô hình tương lai xanh) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100778,28 +100780,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Rừng vắng tiếng chim\", \"Chương 2: Tìm ba âm thanh tự nhiên\", \"Chương 3: Đêm hội vang rừng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Rừng vắng tiếng chim\", \"Chương 2: Tìm ba âm thanh tự nhiên\", \"Chương 3: Đêm hội vang rừng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Cậu bé sáo trúc, Chim sơn ca, Suối reo trong vắt, Hòa tấu thiên nhiên) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Cậu bé sáo trúc, Chim sơn ca, Suối reo trong vắt, Hòa tấu thiên nhiên) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -100926,28 +100928,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Khu vườn khô hạn\", \"Chương 2: Bàn kế hoạch 3 cách\", \"Chương 3: Vườn trường xanh lại\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chương 1: Khu vườn khô hạn\", \"Chương 2: Bàn kế hoạch 3 cách\", \"Chương 3: Vườn trường xanh lại\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Nhóm bạn lớp 5A, Hệ thống tưới tự chế, Luống cây hồi sinh, Huy hiệu sáng kiến) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Nhóm bạn lớp 5A, Hệ thống tưới tự chế, Luống cây hồi sinh, Huy hiệu sáng kiến) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101074,28 +101076,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Nghi thức rước lễ biển\", \"Hội đua thuyền & hát bả trạo\", \"Mùa biển bội thu bình an\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Nghi thức rước lễ biển\", \"Hội đua thuyền & hát bả trạo\", \"Mùa biển bội thu bình an\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thuyền lễ hội Cầu Ngư, Nhịp trống bả trạo, Cờ hội ngũ sắc (+2), Sóng lớn ngược chiều) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thuyền lễ hội Cầu Ngư, Nhịp trống bả trạo, Cờ hội ngũ sắc (+2), Sóng lớn ngược chiều) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101222,28 +101224,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Gian 1: Làng chiếu Cẩm Nê\", \"Gian 2: Bánh tráng Túy Loan\", \"Gian 3: Triển lãm quê hương\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Gian 1: Làng chiếu Cẩm Nê\", \"Gian 2: Bánh tráng Túy Loan\", \"Gian 3: Triển lãm quê hương\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hướng dẫn viên văn hóa nhí, Sản phẩm thủ công chuẩn, Thẻ câu chuyện làng nghề, Cơn mưa bất chợt cần che) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hướng dẫn viên văn hóa nhí, Sản phẩm thủ công chuẩn, Thẻ câu chuyện làng nghề, Cơn mưa bất chợt cần che) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101370,28 +101372,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khai hội phát thẻ bài chòi\", \"Chặng hô thai câu đố dân gian\", \"Trao cờ chiến thắng hội\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khai hội phát thẻ bài chòi\", \"Chặng hô thai câu đố dân gian\", \"Trao cờ chiến thắng hội\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Anh Hiệu hô Bài Chòi, Bộ thẻ câu đố dân gian, Tiếng trống kèn cổ vũ, Cờ hiệu tới chòi) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Anh Hiệu hô Bài Chòi, Bộ thẻ câu đố dân gian, Tiếng trống kèn cổ vũ, Cờ hiệu tới chòi) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101540,28 +101542,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bến khởi hành cầu Rồng\", \"Tuyến phố Bạch Đằng rực rỡ\", \"Quảng trường đêm hội đèn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bến khởi hành cầu Rồng\", \"Tuyến phố Bạch Đằng rực rỡ\", \"Quảng trường đêm hội đèn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Đoàn đèn lồng thiếu nhi, Sân khấu rước đèn chính, Ánh đèn tiếp sức (+2), Gió sông tạt mạnh) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Đoàn đèn lồng thiếu nhi, Sân khấu rước đèn chính, Ánh đèn tiếp sức (+2), Gió sông tạt mạnh) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101688,28 +101690,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khu hoa Tết rực rỡ\", \"Khu đặc sản bánh mứt\", \"Mâm cỗ Tết sum vầy\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khu hoa Tết rực rỡ\", \"Khu đặc sản bánh mứt\", \"Mâm cỗ Tết sum vầy\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Gia đình đi chợ xuân, Món Tết trong danh sách, Lì xì câu chúc hay (+2), Món thừa ngoài ngân sách) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Gia đình đi chợ xuân, Món Tết trong danh sách, Lì xì câu chúc hay (+2), Món thừa ngoài ngân sách) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101836,28 +101838,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Trạm 1: Động Huyền Không\", \"Trạm 2: Làng đá Non Nước\", \"Trạm 3: Triển lãm di sản\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Trạm 1: Động Huyền Không\", \"Trạm 2: Làng đá Non Nước\", \"Trạm 3: Triển lãm di sản\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Đại sứ nhỏ Ngũ Hành Sơn, Bia ma nhai di sản, Sổ ghi chép lịch sử, Huy hiệu bảo tồn) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Đại sứ nhỏ Ngũ Hành Sơn, Bia ma nhai di sản, Sổ ghi chép lịch sử, Huy hiệu bảo tồn) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -101984,28 +101986,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khởi đầu thả đèn bến quê\", \"Dòng sông lung linh ánh nến\", \"Lễ hội trọn vẹn bình an\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khởi đầu thả đèn bến quê\", \"Dòng sông lung linh ánh nến\", \"Lễ hội trọn vẹn bình an\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thuyền hoa đăng truyền thống, Hoa đăng giấy phân hủy, Lời chúc bình an (+2), Vật trôi cản dòng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thuyền hoa đăng truyền thống, Hoa đăng giấy phân hủy, Lời chúc bình an (+2), Vật trôi cản dòng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -102132,28 +102134,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Màn khai trống chào xuân\", \"Màn múa lân vượt bậc cao\", \"Màn chúc Tết toàn trường\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Màn khai trống chào xuân\", \"Màn múa lân vượt bậc cao\", \"Màn chúc Tết toàn trường\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bộ trống chiêng hội xuân, Đội lân biểu diễn, Nhịp cao trào (+2), Đánh trật nhịp chiêng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bộ trống chiêng hội xuân, Đội lân biểu diễn, Nhịp cao trào (+2), Đánh trật nhịp chiêng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -102280,28 +102282,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vòng loại sân trường\", \"Vòng bán kết tính chiến thuật\", \"Cúp dân gian truyền thống\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vòng loại sân trường\", \"Vòng bán kết tính chiến thuật\", \"Cúp dân gian truyền thống\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Hạt sỏi chia 5 ô dân, Ô quan ghi điểm lớn, Cúp vô địch Ô ăn quan, Nút Chọn chiều rải) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Hạt sỏi chia 5 ô dân, Ô quan ghi điểm lớn, Cúp vô địch Ô ăn quan, Nút Chọn chiều rải) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -102428,28 +102430,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chặng 1: Bơi 100m vượt phao\", \"Chặng 2: Đạp xe đúng làn\", \"Chặng 3: Chạy về đích vàng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chặng 1: Bơi 100m vượt phao\", \"Chặng 2: Đạp xe đúng làn\", \"Chặng 3: Chạy về đích vàng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Vận động viên ba môn, Vạch đích hoàn thành, Trạm tiếp nước (+2), Chướng ngại đường đua) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Vận động viên ba môn, Vạch đích hoàn thành, Trạm tiếp nước (+2), Chướng ngại đường đua) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -102576,28 +102578,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Cửa hang đá vôi sáng\", \"Lòng hang tối cần đèn pin\", \"Thoát ra thung lũng xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Cửa hang đá vôi sáng\", \"Lòng hang tối cần đèn pin\", \"Thoát ra thung lũng xanh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Nhà thám hiểm cầm đèn, Tinh thể thạch nhũ quý, Pin đèn dự phòng (+2), Mỏm đá trơn trượt) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Nhà thám hiểm cầm đèn, Tinh thể thạch nhũ quý, Pin đèn dự phòng (+2), Mỏm đá trơn trượt) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -102724,28 +102726,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sân thi cung bia tĩnh\", \"Sân thi cung bia động\", \"Bục trao huy chương\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sân thi cung bia tĩnh\", \"Sân thi cung bia động\", \"Bục trao huy chương\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Tâm bia thể thao 10 điểm, Mũi tên chạm hồng tâm, Huy chương Vàng, Gió ngang đổi hướng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Tâm bia thể thao 10 điểm, Mũi tên chạm hồng tâm, Huy chương Vàng, Gió ngang đổi hướng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -102872,28 +102874,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chân núi rừng rậm\", \"Đường mòn thác Đỗ Quyên\", \"Đỉnh Hải Vọng Đài\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chân núi rừng rậm\", \"Đường mòn thác Đỗ Quyên\", \"Đỉnh Hải Vọng Đài\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Nhà leo núi nhí, Cột mốc đỉnh núi, Bình nước tiếp sức (+2), Sương mù & đá lăn) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Nhà leo núi nhí, Cột mốc đỉnh núi, Bình nước tiếp sức (+2), Sương mù & đá lăn) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103020,28 +103022,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Vịnh sáng gió nhẹ\", \"Eo biển gió đổi chiều\", \"Bến đích cờ chiến thắng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Vịnh sáng gió nhẹ\", \"Eo biển gió đổi chiều\", \"Bến đích cờ chiến thắng\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thuyền buồm thể thao, Phao điểm lộ trình, Mũi tên hướng gió, Vùng lặng gió mất tốc) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thuyền buồm thể thao, Phao điểm lộ trình, Mũi tên hướng gió, Vùng lặng gió mất tốc) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103168,28 +103170,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sân cầu mây tập luyện\", \"Vòng đấu loại trực tiếp\", \"Trận chung kết rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sân cầu mây tập luyện\", \"Vòng đấu loại trực tiếp\", \"Trận chung kết rực rỡ\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Vận động viên cầu mây, Quả cầu mây xoay nhanh, Pha tâng cầu thưởng (+2), Quả cầu giả đánh lạc hướng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Vận động viên cầu mây, Quả cầu mây xoay nhanh, Pha tâng cầu thưởng (+2), Quả cầu giả đánh lạc hướng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103316,28 +103318,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khu trại tìm mật tín\", \"Vượt suối dây an toàn\", \"Trại chính an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khu trại tìm mật tín\", \"Vượt suối dây an toàn\", \"Trại chính an toàn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Đội trưởng trại hè, Vật dụng kỹ năng sinh tồn, Bản đồ tọa độ bạn bè, Đầm lầy trơn trượt) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Đội trưởng trại hè, Vật dụng kỹ năng sinh tồn, Bản đồ tọa độ bạn bè, Đầm lầy trơn trượt) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103464,28 +103466,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Menu Mượn – Trả – Tìm sách\", \"Tra cứu theo chủ đề\", \"Báo cáo tủ sách lớp\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Menu Mượn – Trả – Tìm sách\", \"Tra cứu theo chủ đề\", \"Báo cáo tủ sách lớp\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thủ thư điện tử lớp, Kho sách lưu trong danh sách, Huy hiệu bạn đọc chăm, Nút Chuyển chức năng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thủ thư điện tử lớp, Kho sách lưu trong danh sách, Huy hiệu bạn đọc chăm, Nút Chuyển chức năng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103634,28 +103636,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Dãy máy 1: Tắt máy gọn\", \"Dãy máy 2: Xếp ghế chuột\", \"Phòng Tin học chuẩn sạch\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Dãy máy 1: Tắt máy gọn\", \"Dãy máy 2: Xếp ghế chuột\", \"Phòng Tin học chuẩn sạch\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Rô-bốt trợ giảng Tin học, Thiết bị cần xếp gọn, Ổ điện cần tắt an toàn, Dây mạng dễ vấp) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Rô-bốt trợ giảng Tin học, Thiết bị cần xếp gọn, Ổ điện cần tắt an toàn, Dây mạng dễ vấp) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103782,28 +103784,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sảnh đón ngày hội STEM\", \"Thử thách tại 4 gian hàng\", \"Trao giấy chứng nhận STEM\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sảnh đón ngày hội STEM\", \"Thử thách tại 4 gian hàng\", \"Trao giấy chứng nhận STEM\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Khách tham quan nhí, Gian Rô-bốt & Mạch điện, Gian Môi trường xanh, Tem đóng dấu hộ chiếu) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Khách tham quan nhí, Gian Rô-bốt & Mạch điện, Gian Môi trường xanh, Tem đóng dấu hộ chiếu) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -103930,28 +103932,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bảng điều khiển 3 chuyên mục\", \"Đang phát sóng trực tiếp\", \"Bản tin đạt điểm Xuất sắc\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bảng điều khiển 3 chuyên mục\", \"Đang phát sóng trực tiếp\", \"Bản tin đạt điểm Xuất sắc\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bàn trộn âm phát thanh, Kịch bản tin đọc chuẩn, Hiệu ứng nhạc chuyển mục, Tạp âm sân trường) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bàn trộn âm phát thanh, Kịch bản tin đọc chuẩn, Hiệu ứng nhạc chuyển mục, Tạp âm sân trường) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104078,28 +104080,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bảng trực nhật 4 tổ\", \"Kiểm tra chấm điểm lớp sạch\", \"Tuyên dương Chi đội sạch\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bảng trực nhật 4 tổ\", \"Kiểm tra chấm điểm lớp sạch\", \"Tuyên dương Chi đội sạch\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bảng xoay lịch trực nhật, Nhiệm vụ lau bảng & quét lớp, Nhiệm vụ tưới cây xanh, Nút Xoay ca công bằng) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bảng xoay lịch trực nhật, Nhiệm vụ lau bảng & quét lớp, Nhiệm vụ tưới cây xanh, Nút Xoay ca công bằng) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104248,28 +104250,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bàn cờ 6x6 luyện nước đi\", \"Thử thách Xe và Tượng\", \"Cúp kỳ thủ thông minh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bàn cờ 6x6 luyện nước đi\", \"Thử thách Xe và Tượng\", \"Cúp kỳ thủ thông minh\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Quân Xe & Quân Tượng, Ô ngôi sao mục tiêu, Huy hiệu kỳ thủ, Ô chướng ngại bị chặn) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Quân Xe & Quân Tượng, Ô ngôi sao mục tiêu, Huy hiệu kỳ thủ, Ô chướng ngại bị chặn) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104397,28 +104399,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Màn hình chọn chế độ đọc\", \"Đọc truyện đa giác quan\", \"Hoàn thành trải nghiệm hòa nhập\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Màn hình chọn chế độ đọc\", \"Đọc truyện đa giác quan\", \"Hoàn thành trải nghiệm hòa nhập\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Sách điện tử đa chế độ, Nút Đổi cỡ chữ & tương phản, Chế độ đọc chậm kèm âm, Huy hiệu thiết kế thân thiện) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Sách điện tử đa chế độ, Nút Đổi cỡ chữ & tương phản, Chế độ đọc chậm kèm âm, Huy hiệu thiết kế thân thiện) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104546,28 +104548,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khu thử nghiệm 3 giác quan\", \"Thử thách tốc độ điều chỉnh\", \"Chứng nhận sản phẩm cho mọi bạn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khu thử nghiệm 3 giác quan\", \"Thử thách tốc độ điều chỉnh\", \"Chứng nhận sản phẩm cho mọi bạn\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bảng tín hiệu hình + âm + chữ, Ký hiệu Ngôi sao ☆ [1], Ký hiệu Hình thoi ◇ [2], Ký hiệu Dấu nhân × [Bỏ qua]) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bảng tín hiệu hình + âm + chữ, Ký hiệu Ngôi sao ☆ [1], Ký hiệu Hình thoi ◇ [2], Ký hiệu Dấu nhân × [Bỏ qua]) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104695,28 +104697,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Khu phố có lối dốc\", \"Ngã tư có âm báo & vạch nổi\", \"Công viên biển thân thiện\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Khu phố có lối dốc\", \"Ngã tư có âm báo & vạch nổi\", \"Công viên biển thân thiện\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bạn đi xe lăn & bạn dẫn đường, Điểm đến có lối tiếp cận, Biển ký hiệu lối dốc (+2), Bậc cao không có dốc) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bạn đi xe lăn & bạn dẫn đường, Điểm đến có lối tiếp cận, Biển ký hiệu lối dốc (+2), Bậc cao không có dốc) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104844,28 +104846,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Bảng 8 thẻ đánh số 1-8\", \"Vòng ghi nhớ ký hiệu + chữ\", \"Hoàn thành không cần chuột\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Bảng 8 thẻ đánh số 1-8\", \"Vòng ghi nhớ ký hiệu + chữ\", \"Hoàn thành không cần chuột\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Thẻ hình học kèm chữ, Con trỏ khung đậm viền kép, Huy hiệu trí nhớ, Nút Đọc tên thẻ [Phím R]) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Thẻ hình học kèm chữ, Con trỏ khung đậm viền kép, Huy hiệu trí nhớ, Nút Đọc tên thẻ [Phím R]) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -104993,28 +104995,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sổ tra cứu ký hiệu cơ bản\", \"Luyện ghép câu giao tiếp\", \"Đại sứ giao tiếp hòa nhập\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sổ tra cứu ký hiệu cơ bản\", \"Luyện ghép câu giao tiếp\", \"Đại sứ giao tiếp hòa nhập\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bạn nhỏ hướng dẫn ký hiệu, Từ điển ký hiệu + chữ to, Thẻ ghép câu thân thiện, Nút Xem lại chậm) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bạn nhỏ hướng dẫn ký hiệu, Từ điển ký hiệu + chữ to, Thẻ ghép câu thân thiện, Nút Xem lại chậm) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -105164,28 +105166,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Sân khấu sóng nhịp lớn\", \"Vòng ghép 2 làn ký hiệu\", \"Buổi hòa nhạc cho mọi người\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Sân khấu sóng nhịp lớn\", \"Vòng ghép 2 làn ký hiệu\", \"Buổi hòa nhạc cho mọi người\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Bộ đón nhịp 3 hình dạng, Nốt Tròn ● [Phím 1], Nốt Vuông ■ [Phím 2], Ký hiệu Nghỉ || [Tránh]) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Bộ đón nhịp 3 hình dạng, Nốt Tròn ● [Phím 1], Nốt Vuông ■ [Phím 2], Ký hiệu Nghỉ || [Tránh]) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [
@@ -105313,28 +105315,28 @@
     ],
     "rubric": [
       {
-        "criterion": "Thiết lập đầy đủ 3 phông nền (\"Chế độ 1: Hình khối đếm trực quan\", \"Chế độ 2: Phép tính cỡ chữ lớn\", \"Bảng tiến bộ không áp lực\"), màn chờ và khởi tạo sạch 4+ biến/danh sách",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Thiết lập đầy đủ 3 phông nền (\"Chế độ 1: Hình khối đếm trực quan\", \"Chế độ 2: Phép tính cỡ chữ lớn\", \"Bảng tiến bộ không áp lực\"), màn chờ và khởi tạo sạch 4+ biến/danh sách"
       },
       {
-        "criterion": "Phối hợp nhịp nhàng đa nhân vật (Trợ lý học toán hòa nhập, Khối chấm minh họa số, Thẻ gợi ý từng bước, Nút Đổi chế độ hiển thị) không xung đột kịch bản",
-        "maxPoints": 2.0
+        "maxPoints": 2.0,
+        "criteria": "Phối hợp nhịp nhàng đa nhân vật (Trợ lý học toán hòa nhập, Khối chấm minh họa số, Thẻ gợi ý từng bước, Nút Đổi chế độ hiển thị) không xung đột kịch bản"
       },
       {
-        "criterion": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc",
-        "maxPoints": 2.5
+        "maxPoints": 2.5,
+        "criteria": "Cài đặt chính xác kỹ thuật nâng cao (bản sao/danh sách/điều kiện lồng nhau) và xóa sạch bản sao khi kết thúc"
       },
       {
-        "criterion": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Chuyển đổi 3 cấp độ/chặng mượt mà qua phát – nhận thông điệp, độ khó tăng rõ rệt"
       },
       {
-        "criterion": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)",
-        "maxPoints": 1.5
+        "maxPoints": 1.5,
+        "criteria": "Hoàn thành tốt Phần 2 (Khối của tôi, thưởng đặc biệt hoặc lưu Kỷ lục cao nhất)"
       },
       {
-        "criterion": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo",
-        "maxPoints": 1.0
+        "maxPoints": 1.0,
+        "criteria": "Điểm sáng tạo ở Phần 3: giao diện ấn tượng, chơi lại mượt và ý tưởng mở rộng độc đáo"
       }
     ],
     "creativityCriteria": [

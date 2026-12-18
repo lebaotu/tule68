@@ -84,6 +84,9 @@ for (const ex of bank) {
   titles.add(ex.title);
   const total = ex.rubric.reduce((s, r) => s + Number(r.maxPoints), 0);
   assert.ok(Math.abs(total - 10) < 1e-6, 'Tổng điểm phải = 10 cho ' + ex.code);
+  for (const r of ex.rubric) {
+    assert.ok(String(r.criteria || '').trim().length > 0, 'Thiếu nội dung criteria thang điểm cho ' + ex.code);
+  }
   assert.ok(!forbidden.test(JSON.stringify(ex)), 'Chứa từ cấm trong ' + ex.code);
   assert.ok(ex.illustrations && ex.illustrations.start && ex.illustrations.end, 'Thiếu hình minh họa cho ' + ex.code);
   const needKeys = (ex.format === 'long' && ex.level === 'hard') ? ['start', 'mid', 'end'] : ['start', 'end'];
@@ -133,4 +136,42 @@ for (const [code, choices, endings] of [
   assert.ok(blocks.some(block => block.opcode === 'control_repeat_until'), code + ': phải chờ người chơi chọn');
 }
 
-console.log('ĐẠT: Kiểm tra offline, PIN, giấy phép, ' + svgTotal + ' hình minh họa, ngân hàng ' + bank.length + ' đề và sinh ' + (bank.length * 3) + ' tệp Scratch (.sb3/.sprite3) không lỗi.');
+// 6. Kiểm tra 2 hình minh họa đặc thù của D1-M189 (xe cấp cứu, đường hai làn, bệnh viện)
+const m189 = bank.find(ex => ex.code === 'D1-M189');
+assert.ok(m189, 'Thiếu đề D1-M189');
+const m189StartSvg = fs.readFileSync(path.join(__dirname, m189.illustrations.start), 'utf8');
+const m189EndSvg = fs.readFileSync(path.join(__dirname, m189.illustrations.end), 'utf8');
+assert.ok(m189StartSvg.includes('115') && m189StartSvg.includes('LÀN 1') && m189StartSvg.includes('LÀN 2'), 'Hình 1 D1-M189 phải có xe cấp cứu 115 và đường hai làn');
+assert.ok(m189EndSvg.includes('BỆNH VIỆN') && m189EndSvg.includes('115'), 'Hình 2 D1-M189 phải thể hiện xe cấp cứu tới bệnh viện');
+
+// 7. Kiểm tra rẽ nhánh thực cho toàn bộ 25 đề mới Sách & Truyện tương tác (D1-E216..E223, D1-M214..M222, D1-H213..H220)
+const newStoryCodes = [
+  ...Array.from({ length: 8 }, (_, i) => 'D1-E' + (216 + i)),
+  ...Array.from({ length: 9 }, (_, i) => 'D1-M' + (214 + i)),
+  ...Array.from({ length: 8 }, (_, i) => 'D1-H' + (213 + i))
+];
+const seenStoryEndings = new Set();
+for (const code of newStoryCodes) {
+  const ex = bank.find(item => item.code === code);
+  assert.ok(ex && ex.topic === 'Sách & Truyện tương tác', 'Thiếu đề Sách & Truyện tương tác: ' + code);
+  const proj = context.D1ScratchGen.buildBaseProject(ex, true);
+  const blocks = proj.targets.flatMap(t => Object.values(t.blocks));
+  const keys = Array.from(new Set(blocks.filter(b => b.opcode === 'event_whenkeypressed').map(b => b.fields.KEY_OPTION[0]))).sort();
+  const expKeys = ex.level === 'easy' ? ['1', '2', 'r'] : (ex.level === 'medium' ? ['1', '2', 'space'] : ['1', '2', '3', 'space']);
+  assert.deepEqual(keys, expKeys, code + ': bộ phím chọn chưa khớp');
+  assert.ok(blocks.some(b => b.opcode === 'control_repeat_until'), code + ': phải chờ người chơi chọn');
+  assert.ok(blocks.some(b => b.opcode === 'control_if_else'), code + ': phải có rẽ nhánh điều kiện kết quả');
+  const endings = Array.from(new Set(
+    blocks.filter(b => b.opcode === 'data_setvariableto' && b.fields.VARIABLE[0] === 'Kết thúc đã chọn')
+      .map(b => b.inputs.VALUE[1][1])
+      .filter(v => v && !v.includes('Hết thời gian'))
+  ));
+  const minEndings = ex.level === 'hard' ? 3 : 2;
+  assert.ok(endings.length >= minEndings, code + ': cần tối thiểu ' + minEndings + ' kết thúc khác nhau, hiện có ' + endings.length);
+  for (const e of endings) {
+    assert.ok(!seenStoryEndings.has(e), code + ': trùng kết thúc giữa các đề: ' + e);
+    seenStoryEndings.add(e);
+  }
+}
+
+console.log('ĐẠT: Kiểm tra offline, PIN, giấy phép, ' + svgTotal + ' hình minh họa, ngân hàng ' + bank.length + ' đề, 25 đề Sách & Truyện tương tác (' + seenStoryEndings.size + ' kết thúc riêng) và sinh ' + (bank.length * 3) + ' tệp Scratch (.sb3/.sprite3) không lỗi.');
