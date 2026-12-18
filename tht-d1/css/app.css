@@ -1341,22 +1341,10 @@ html[data-theme="dark"] .toast { background: var(--d1); color: #16244a; }
   .paper-sheet { width: 100% !important; min-height: auto !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: #ffffff !important; color: #111111 !important; }
 }
 
-/* Hai kho D1 chung một giao diện, độc lập với ô thời gian của bản đề. */
-.exam-mode {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:6px;
-  padding:6px;
-  max-width:38rem;
-  margin:0 0 16px;
-  border:1px solid var(--line2);
-  border-radius:15px;
-  background:var(--soft);
-}
-.exam-mode button {display:grid;gap:3px;justify-items:start;text-align:left;min-width:0;padding:8px 12px;box-shadow:none}
-.exam-mode button[aria-pressed="true"] {background:var(--surface);border-color:var(--line2);box-shadow:0 2px 5px #0001}
-.exam-mode small {font-size:.76rem;line-height:1.35;color:var(--muted);white-space:normal}
-.exam-mode strong {font-size:.95rem}
+/* Chọn kho 60/120 ngay trong ô Thời gian của Soạn đề. */
+.compose-layout-120 {grid-template-columns:minmax(0,1fr)}
+#pane-compose [data-compose-60][hidden] {display:none}
+#composeCatalog120 {margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .d120-lead,.d120-status {color:var(--muted);line-height:1.5}
 .d120-filters,.d120-list {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .d120-filters {align-items:end;margin-top:14px}

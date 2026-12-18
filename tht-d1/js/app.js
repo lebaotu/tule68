@@ -219,7 +219,7 @@
     if (w) w.hidden = false;
   }
 
-  const VALID_TABS = { compose: true, 'de-120': true, bank: true, preview: true, answer: true, history: true, about: true };
+  const VALID_TABS = { compose: true, bank: true, preview: true, answer: true, history: true, about: true };
 
   function switchTab(tab) {
     const target = VALID_TABS[tab] ? tab : 'bank';
@@ -253,10 +253,10 @@
     const qCode = String(params.get('exam') || params.get('code') || '').trim();
     const qLevel = String(params.get('level') || '').trim().toLowerCase();
     if (rawHash && rawHash !== 'welcome') {
-      return { tab: VALID_TABS[rawHash] ? rawHash : 'compose', code: qCode, level: qLevel };
+      return { tab: VALID_TABS[rawHash] ? rawHash : 'compose', code: qCode, level: qLevel, duration120: rawHash === 'de-120' };
     }
     if (qTab || qCode || qLevel) {
-      return { tab: VALID_TABS[qTab] ? qTab : 'compose', code: qCode, level: qLevel };
+      return { tab: VALID_TABS[qTab] ? qTab : 'compose', code: qCode, level: qLevel, duration120: qTab === 'de-120' };
     }
     return null;
   }
@@ -277,9 +277,11 @@
         } else if (route.level && ['easy', 'medium', 'hard', 'all'].indexOf(route.level) >= 0) {
           loadExamIntoForm(pickRandomExam(route.level, 'all'));
         }
+        if (route.duration120) setComposeDuration('120');
         openApp(route.tab);
       });
     } else {
+      if (route.duration120) setComposeDuration('120');
       openApp(route.tab);
     }
   }
@@ -494,7 +496,7 @@
     state.currentExam = cloneExam(exam);
     if ($('edCode')) $('edCode').value = state.currentExam.code || 'D1-001';
     if ($('edYear')) $('edYear').value = state.currentExam.year || '2026-2027';
-    if ($('edDuration')) $('edDuration').value = state.currentExam.duration || 60;
+    setComposeDuration('60');
     if ($('edSubmitFile')) $('edSubmitFile').value = state.currentExam.submitFile || 'D1.sb3';
     if ($('edContestName')) $('edContestName').value = state.currentExam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
     if ($('edTitle')) $('edTitle').value = state.currentExam.title || '';
@@ -512,7 +514,8 @@
     const ex = state.currentExam;
     ex.code = ($('edCode').value || ex.code || 'D1-001').trim();
     ex.year = ($('edYear').value || '2026-2027').trim();
-    ex.duration = Math.max(30, Number($('edDuration').value) || 60);
+    // Selector chooses a bank, not the saved duration of an existing exam.
+    ex.duration = Math.max(30, Number(ex.duration) || 60);
     ex.submitFile = ($('edSubmitFile').value || 'D1.sb3').trim();
     ex.contestName = ($('edContestName').value || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG').trim();
     ex.title = ($('edTitle').value || ex.title || '').trim().toUpperCase();
@@ -659,13 +662,24 @@
     }).join('');
   }
 
+  function setComposeDuration(value) {
+    const control = $('edDuration');
+    if (!control) return;
+    const is120 = value === '120';
+    control.value = is120 ? '120' : '60';
+    $('composeLayout').classList.toggle('compose-layout-120', is120);
+    $('pane-compose').querySelectorAll('[data-compose-60]').forEach(function (el) { el.hidden = is120; });
+    $('composeCatalog120').hidden = !is120;
+    if (is120 && isUnlocked() && global.D1Exam120UI) global.D1Exam120UI.render();
+  }
+
   function renderTab(tab) {
-    if (tab === 'de-120' && global.D1Exam120UI) global.D1Exam120UI.render();
-    else if (tab === 'bank') renderBankList();
+    if (tab === 'bank') renderBankList();
     else if (tab === 'compose') {
       if (!state.currentExam && bank().length) loadExamIntoForm(bank()[0]);
       refreshScenarioSelect();
       updateSimilarityBanner();
+      setComposeDuration($('edDuration').value);
     } else if (tab === 'preview') renderPreviewPaper();
     else if (tab === 'answer') renderAnswerPaper();
     else if (tab === 'history') renderHistoryList();
@@ -798,23 +812,14 @@
     // Welcome CTA — MỌI lối vào (kể cả Xem đề mẫu công khai & Soạn nhanh) đều qua mã PIN
     if ($('btnStartApp')) {
       $('btnStartApp').addEventListener('click', function () {
-        requirePin(function () { updateLockUI(); openApp('compose'); });
+        requirePin(function () { updateLockUI(); setComposeDuration('60'); openApp('compose'); });
       });
     }
-    if ($('btnStart120')) {
-      $('btnStart120').addEventListener('click', function () {
-        requirePin(function () { updateLockUI(); openApp('de-120'); });
+    if ($('edDuration')) {
+      $('edDuration').addEventListener('change', function () {
+        if (isUnlocked()) setComposeDuration(this.value);
       });
     }
-    document.querySelectorAll('[data-exam-mode]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-pressed') !== 'true') {
-          switchTab(btn.getAttribute('data-exam-mode'));
-          const target = document.querySelector('.tab-pane:not([hidden]) .exam-mode [aria-pressed="true"]');
-          if (target) target.focus();
-        }
-      });
-    });
     if (global.D1Exam120UI) global.D1Exam120UI.init();
     if ($('btnPublicBank')) {
       $('btnPublicBank').addEventListener('click', function () {
