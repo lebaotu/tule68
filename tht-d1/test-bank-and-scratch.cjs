@@ -124,4 +124,22 @@ for (const ex of bank) {
   assert.ok(answer.length > starter.length, 'Đáp án mẫu phải chứa khối lệnh dài hơn tệp khởi đầu: ' + ex.code);
 }
 
+// Hai đề có ngã rẽ phải chờ phím, không đi chung một tuyến tự chuyển cảnh.
+for (const [code, choices, endings] of [
+  ['D1-M118', ['1', '2'], ['Cùng bạn tới thung lũng', 'Tìm lại đường về trạm']],
+  ['D1-H153', ['1', '2', '3'], ['Người kể bằng chữ', 'Người kể có phụ đề', 'Người chỉ lối tiếp cận']]
+]) {
+  const example = bank.find(ex => ex.code === code);
+  const project = context.D1ScratchGen.buildBaseProject(example, true);
+  const blocks = project.targets.flatMap(target => Object.values(target.blocks));
+  const keys = blocks.filter(block => block.opcode === 'event_whenkeypressed').map(block => block.fields.KEY_OPTION[0]);
+  assert.deepEqual(Array.from(keys).sort(), ['space', ...choices].sort(), code + ': thiếu phím bắt đầu hoặc phím chọn');
+  const outcomeBlocks = blocks.filter(block => block.opcode === 'data_setvariableto' &&
+    block.fields.VARIABLE[0] === 'Kết thúc đã chọn');
+  for (const ending of endings) {
+    assert.ok(outcomeBlocks.some(block => block.inputs.VALUE[1][1] === ending), code + ': thiếu nhánh ' + ending);
+  }
+  assert.ok(blocks.some(block => block.opcode === 'control_repeat_until'), code + ': phải chờ người chơi chọn');
+}
+
 console.log('ĐẠT: Kiểm tra offline, PIN, giấy phép, ' + svgTotal + ' hình minh họa, ngân hàng ' + bank.length + ' đề và sinh ' + (bank.length * 3) + ' tệp Scratch (.sb3/.sprite3) không lỗi.');

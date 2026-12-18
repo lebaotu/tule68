@@ -544,6 +544,183 @@
   }
 
   /* ===== SINH KỊCH BẢN ĐÁP ÁN MẪU CHẠY ĐƯỢC THẬT TRÊN SCRATCH 3 ===== */
+  /* Đáp án theo kịch bản của hai đề rẽ nhánh, không đổi bộ sinh chung. */
+  function attachBranchingStory(project, exam, shared, startBtn) {
+    const stage = project.targets[0];
+    const actors = project.targets.slice(1).filter(function (sp) { return sp !== startBtn; });
+    const museum = exam.code === 'D1-H153';
+    const time = exam.params.timeLimit;
+    const life = exam.params.lives;
+    const phase = 'Đang làm';
+    const choice = 'Lựa chọn';
+    const accepting = 'Chờ chọn';
+    const friend = 'Điểm thân thiện';
+    const ending = 'Kết thúc đã chọn';
+    const log = museum ? 'Nhật ký hành trình' : 'Nhật ký lựa chọn';
+    const high = 'Điểm cao nhất';
+    const scene = museum ? 'Chặng' : 'Cảnh';
+
+    function variable(id, name, value) {
+      stage.variables[id] = [name, value];
+      shared.vars[name] = { id: id, name: name };
+    }
+    variable('v_story_active', phase, 0);
+    variable('v_story_accepting', accepting, 0);
+    variable('v_story_choice', choice, 0);
+    variable('v_story_ending', ending, '');
+    variable('v_story_lives', 'Năng lượng', life);
+    if (museum) {
+      delete shared.vars['Cảnh'];
+      variable('v_scene', scene, 1);
+      variable('v_story_best', high, 0);
+      project.monitors.find(function (m) { return m.id === 'v_scene'; }).params.VARIABLE = scene;
+    } else {
+      variable('v_story_kind', friend, 0);
+    }
+    [
+      { id: 'v_time', name: 'Thời gian', value: time, x: 240, y: 6 },
+      { id: 'v_story_lives', name: 'Năng lượng', value: life, x: 358, y: 6 },
+      { id: museum ? 'v_story_best' : 'v_story_kind', name: museum ? high : friend, value: 0, x: 8, y: 32 }
+    ].forEach(function (v) {
+      project.monitors.push({
+        id: v.id, opcode: 'data_variable', mode: 'default', params: { VARIABLE: v.name },
+        spriteName: null, value: v.value, width: 0, height: 0, x: v.x, y: v.y,
+        visible: true, sliderMin: 0, sliderMax: 100, isDiscrete: true
+      });
+    });
+    stage.lists.l_story_journal = [log, []];
+    shared.lists[log] = { id: 'l_story_journal', name: log };
+
+    const backdrops = stage.costumes.map(function (c) { return c.name; });
+    function blocks(prefix) {
+      return new SB({ prefix: prefix, vars: shared.vars, lists: shared.lists, broadcasts: shared.broadcasts });
+    }
+    const menu = blocks('story_menu');
+    function start() {
+      return menu.ifThen(menu.eq(menu.varRef(phase), 0), [
+        menu.setVar(phase, 1), menu.hide(), menu.broadcast('Bắt đầu')
+      ]);
+    }
+    menu.chain([menu.whenFlag(40, 40), menu.goToXY(0, -15), menu.show()]);
+    menu.chain([menu.whenClicked(40, 160), start()]);
+    menu.chain([menu.whenKey('space', 40, 280), start()]);
+    menu.chain([menu.whenReceive('Kết thúc', 40, 400), menu.show()]);
+    startBtn.blocks = menu.blocks;
+
+    const guide = blocks('story_guide');
+    const keys = museum ? ['1', '2', '3'] : ['1', '2'];
+    function pick(prompt, branches) {
+      const anyKey = keys.map(function (key) { return guide.keyPressed(key); }).reduce(function (a, b) {
+        return guide.orOp(a, b);
+      });
+      const waitRelease = guide.add('operator_not', { inputs: { OPERAND: guide.boolIn(anyKey) } });
+      guide.linkChild(waitRelease, anyKey);
+      const say = guide.add('looks_say', { inputs: { MESSAGE: guide.str(prompt) } });
+      const dispatch = branches.map(function (actions, idx) {
+        return guide.ifThen(guide.eq(guide.varRef(choice), idx + 1), actions);
+      });
+      return [
+        say,
+        guide.repeatUntil(guide.orOp(waitRelease, guide.eq(guide.varRef('Thời gian'), 0)), [guide.wait(0.05)]),
+        guide.setVar(choice, 0), guide.setVar(accepting, 1),
+        guide.repeatUntil(guide.orOp(guide.gt(guide.varRef(choice), 0), guide.eq(guide.varRef('Thời gian'), 0)), [guide.wait(0.05)]),
+        guide.setVar(accepting, 0),
+        guide.ifThen(guide.gt(guide.varRef('Thời gian'), 0), dispatch)
+      ];
+    }
+    function say(text) { return guide.sayFor(text, 2.3); }
+    function record(text, delta) {
+      return [guide.addToList(log, text), guide.changeVar('Điểm', delta), guide.playSound('pop'), say(text)];
+    }
+    function endAs(name) { return guide.setVar(ending, name); }
+
+    const main = [
+      guide.whenReceive('Bắt đầu', 40, 270), guide.setVar('Điểm', 0),
+      guide.setVar('Thời gian', time), guide.setVar('Năng lượng', life),
+      guide.setVar(scene, 1), guide.setVar(choice, 0), guide.setVar(accepting, 0),
+      endAs(''), guide.clearList(log), guide.switchBackdrop(backdrops[0]),
+      guide.goToXY(actors[0].x, actors[0].y), guide.show()
+    ];
+    if (museum) {
+      main.push(...pick('Phòng 1. [1] Đọc nhãn hiện vật · [2] Xem bảng chỉ dẫn.', [
+        record('Em đọc mô tả hiện vật bằng chữ.', 8),
+        record('Em xem chỉ dẫn và chọn lối đi dễ tiếp cận.', 8)
+      ]));
+      main.push(guide.ifThen(guide.gt(guide.varRef('Thời gian'), 0), [
+        guide.setVar(scene, 2), guide.switchBackdrop(backdrops[1]),
+        ...pick('Phòng 2. [1] Đọc phụ đề · [2] Xem bản đồ lối dốc.', [
+          record('Em theo dõi phần thuyết minh bằng phụ đề.', 8),
+          record('Em tìm đường qua lối dốc thoải.', 8)
+        ])
+      ]));
+      main.push(guide.ifThen(guide.gt(guide.varRef('Thời gian'), 0), [
+        guide.setVar(scene, 3), guide.switchBackdrop(backdrops[2]),
+        ...pick('Phòng 3. Chọn cách chia sẻ: [1] Viết · [2] Kể · [3] Vẽ bản đồ.', [
+          [...record('Em viết lời giới thiệu hiện vật để người sau đọc.', 8), endAs('Người kể bằng chữ')],
+          [...record('Em kể điều đã học và gửi kèm phụ đề.', 8), endAs('Người kể có phụ đề')],
+          [...record('Em vẽ bản đồ có ký hiệu và nhãn chỉ lối.', 8), endAs('Người chỉ lối tiếp cận')]
+        ])
+      ]));
+      main.push(guide.ifThen(guide.gt(guide.varRef('Điểm'), guide.varRef(high)), [
+        guide.setVar(high, guide.addOp(guide.varRef('Điểm'), 0))
+      ]));
+    } else {
+      main.push(guide.setVar(friend, 0));
+      main.push(...pick('Ngã rẽ 1. [1] Hỏi La bàn · [2] Đi theo Dấu hiệu.', [
+        [guide.changeVar(friend, 1), ...record('La bàn chỉ đường qua bìa rừng.', 9)],
+        [guide.changeVar('Năng lượng', -1), ...record('Lối tắt vòng về gốc cây; em mất 1 năng lượng.', 0)]
+      ]));
+      main.push(guide.ifThen(guide.gt(guide.varRef('Thời gian'), 0), [
+        guide.setVar(scene, 2),
+        ...pick('Ngã rẽ 2. [1] Cùng bạn tìm đường · [2] Tự tìm lối qua suối.', [
+          [guide.changeVar(friend, 1), ...record('Cùng nhau, hai bạn tìm được lối đi an toàn.', 9)],
+          [guide.changeVar('Năng lượng', -1), ...record('Bờ suối trơn, em quay về đường cũ.', 0)]
+        ]),
+        guide.ifThen(guide.gt(guide.varRef('Thời gian'), 0), [
+          guide.ifElse(guide.gt(guide.varRef(friend), 1),
+            [endAs('Cùng bạn tới thung lũng')],
+            [endAs('Tìm lại đường về trạm')])
+        ])
+      ]));
+      main.push(guide.setVar(scene, 3));
+    }
+    const result = guide.join(guide.join('Kết thúc: ', guide.varRef(ending)), ' · Space: chơi lại');
+    const caption = guide.add('looks_say', { inputs: { MESSAGE: guide.exprStrIn(result) } });
+    guide.linkChild(caption, result);
+    main.push(
+      guide.ifThen(guide.eq(guide.varRef(ending), ''), [endAs('Hết giờ, quay lại điểm hẹn')]),
+      guide.setVar(accepting, 0), guide.switchBackdrop(backdrops[backdrops.length - 1]),
+      caption,
+      guide.setVar(phase, 0), guide.broadcast('Kết thúc')
+    );
+    guide.chain(main);
+    guide.chain([guide.whenFlag(40, 40), guide.setVar(phase, 0), guide.setVar(accepting, 0),
+      guide.setVar(scene, 1), endAs(''), guide.switchBackdrop(backdrops[0]), guide.hide()]);
+    keys.forEach(function (key, idx) {
+      guide.chain([guide.whenKey(key, 520, 40 + 150 * idx),
+        guide.ifThen(guide.andOp(guide.eq(guide.varRef(accepting), 1), guide.eq(guide.varRef(choice), 0)), [
+          guide.setVar(choice, idx + 1)
+        ])]);
+    });
+    actors[0].blocks = guide.blocks;
+
+    const timer = blocks('story_clock');
+    timer.chain([timer.whenReceive('Bắt đầu', 40, 40), timer.repeatUntil(
+      timer.orOp(timer.eq(timer.varRef(phase), 0), timer.eq(timer.varRef('Thời gian'), 0)), [
+        timer.wait(1),
+        timer.ifThen(timer.andOp(timer.eq(timer.varRef(phase), 1), timer.gt(timer.varRef('Thời gian'), 0)),
+          [timer.changeVar('Thời gian', -1)])
+      ])]);
+    stage.blocks = timer.blocks;
+    actors.slice(1).forEach(function (sp, idx) {
+      const b = blocks('story_prop' + idx);
+      b.chain([b.whenFlag(40, 40), b.hide()]);
+      b.chain([b.whenReceive('Bắt đầu', 40, 150), b.goToXY(sp.x, sp.y), b.show()]);
+      b.chain([b.whenReceive('Kết thúc', 40, 270), b.hide()]);
+      sp.blocks = b.blocks;
+    });
+  }
+
   function attachAnswerScripts(project, exam, shared) {
     const stage = project.targets[0];
     const sprites = project.targets.slice(1);
@@ -559,6 +736,13 @@
     // Tìm nút Bắt đầu nếu có
     const startBtn = sprites.find(function (s) { return /bắt đầu/i.test(s.name); });
     const useStartBtn = !!startBtn && exam.templateType !== 'draw_stage';
+    if (useStartBtn && exam.templateType === 'story_scene' &&
+        (exam.code === 'D1-M118' || exam.code === 'D1-H153') &&
+        sprites.length >= 3 && stage.costumes.length >= (exam.code === 'D1-H153' ? 3 : 2)) {
+      attachBranchingStory(project, exam, shared, startBtn);
+      return;
+    }
+
 
     function makeSB(prefix) {
       return new SB({ prefix: prefix, vars: shared.vars, lists: shared.lists, broadcasts: shared.broadcasts });
