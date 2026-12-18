@@ -9,6 +9,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -118,7 +119,10 @@ def check_sprite3_bytes(raw: bytes, label: str, errors: list):
 
 
 def pdf_pages(pdf_path: pathlib.Path) -> int:
-    out = subprocess.check_output(["/opt/homebrew/bin/pdfinfo", str(pdf_path)], text=True)
+    pdfinfo_bin = shutil.which("pdfinfo")
+    if not pdfinfo_bin:
+        raise FileNotFoundError("Không tìm thấy lệnh 'pdfinfo' trong PATH (cần cài poppler-utils / poppler).")
+    out = subprocess.check_output([pdfinfo_bin, str(pdf_path)], text=True)
     m = re.search(r"Pages:\s+(\d+)", out)
     return int(m.group(1)) if m else 0
 

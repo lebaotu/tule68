@@ -378,21 +378,47 @@ def run_all_tests():
     # 3. D1-120-H001
     vm = load_vm_from_teacher_zip("D1-120-H001")
     vm.click_flag()
-    # Edge 1: block zone 2 (X), try delivering to 2 -> avoided!
+    pin_history = [vm.vars["Pin (%)"]]
+    assert vm.vars["Pin (%)"] == 100 and vm.vars["Số lần cạn pin"] == 0
+    # Edge 1: block zone 2 (X), try delivering to 2 -> avoided, pin untouched!
     vm.press_key("x")
+    pin_history.append(vm.vars["Pin (%)"])
+    assert vm.vars["Lối bị chặn"] == 2
     vm.press_key("2")
+    pin_history.append(vm.vars["Pin (%)"])
     assert vm.vars["Đơn hoàn thành"] == 0 and vm.vars["Pin (%)"] == 100 and any("Tránh lối kẹt" in s for s in vm.lists["Nhật ký giao"])
-    # Normal + auto-charge edge: 4 deliveries -> Pin=0 <= 20, next delivery auto-charges to 100%, then 5th completes!
-    for k in ("1", "3", "a", "3"):
-        vm.press_key(k)
-    assert vm.vars["Đơn hoàn thành"] == 4 and vm.vars["Pin (%)"] == 0 and vm.main_sprite()["costume"] == "coldbot-low"
-    vm.press_key("1")  # Pin <= 20 -> auto return & charge!
-    assert vm.vars["Pin (%)"] == 100 and vm.vars["Số lần cạn pin"] == 0 and any("Tự động quay về sạc" in s for s in vm.lists["Nhật ký giao"])
-    vm.press_key("1")  # 5th order!
-    assert vm.vars["Đơn hoàn thành"] == 5 and vm.vars["Trạng thái"] == "Hoàn thành" and vm.vars["Số lần cạn pin"] == 0
+    # 4-trip delivery chain: 1 -> 3 -> A (auto-avoids lane 2) -> 3 (blocked BEFORE trip at Pin=25 < 50!)
+    vm.press_key("1")
+    pin_history.append(vm.vars["Pin (%)"])
+    assert vm.vars["Đơn hoàn thành"] == 1 and vm.vars["Pin (%)"] == 75
+    vm.press_key("3")
+    pin_history.append(vm.vars["Pin (%)"])
+    assert vm.vars["Đơn hoàn thành"] == 2 and vm.vars["Pin (%)"] == 50
+    vm.press_key("a")  # auto-routes around blocked lane 2 to Khu Sữa
+    pin_history.append(vm.vars["Pin (%)"])
+    assert vm.vars["Đơn hoàn thành"] == 3 and vm.vars["Pin (%)"] == 25 and vm.main_sprite()["costume"] == "coldbot-low"
+    vm.press_key("3")  # 4th attempt: Pin=25 < 50 -> BLOCKED BEFORE TRIP, auto-return & charge to 100% (NEVER touches 0%!)
+    pin_history.append(vm.vars["Pin (%)"])
+    assert vm.vars["Đơn hoàn thành"] == 3 and vm.vars["Pin (%)"] == 100 and vm.main_sprite()["x"] == -165 and vm.main_sprite()["costume"] == "coldbot-ok"
+    assert any("Tự động chặn chuyến (Pin < 50%)" in s for s in vm.lists["Nhật ký giao"])
+    # Complete remaining 2 orders (total 5)
+    vm.press_key("3")
+    pin_history.append(vm.vars["Pin (%)"])
+    vm.press_key("1")
+    pin_history.append(vm.vars["Pin (%)"])
+    assert vm.vars["Đơn hoàn thành"] == 5 and vm.vars["Pin (%)"] == 50 and vm.vars["Trạng thái"] == "Hoàn thành"
+    # CRITICAL: verify Pin (%) NEVER touched 0 at ANY step in the entire sequence (not just reading the counter!)
+    assert min(pin_history) == 25 and all(p > 0 for p in pin_history), f"Pin chạm <= 0: {pin_history}"
+    assert vm.vars["Số lần cạn pin"] == 0
     vm.press_key("r")
-    assert vm.vars["Pin (%)"] == 100 and vm.vars["Đơn hoàn thành"] == 0 and len(vm.lists["Nhật ký giao"]) == 0
-    record("D1-120-H001", "5 đơn hoàn thành, Pin=75%, Số lần cạn pin=0", "Pin<=20% tự hủy chuyến về sạc; Lối 2 kẹt chặn vào & ghi Nhật ký", "Phím A tự tránh lối kẹt; tự sạc không cạn pin", "Phím R đặt lại sạch biến & xóa Nhật ký")
+    assert vm.vars["Pin (%)"] == 100 and vm.vars["Đơn hoàn thành"] == 0 and vm.vars["Lối bị chặn"] == 0 and len(vm.lists["Nhật ký giao"]) == 0
+    record(
+        "D1-120-H001",
+        "Chuỗi 1-3-A-3-3-1 -> 5 đơn hoàn thành, lịch sử Pin [100,75,50,25,100,75,50] (min=25% > 0)",
+        "Lối 2 kẹt chặn vào & giữ nguyên pin; chuyến 4 khi Pin=25<50 bị chặn trước chuyến & tự sạc 100% (không chạm 0%)",
+        "Phím A tự né lối 2 kẹt; đổi trang phục coldbot-low ở 25% và coldbot-ok sau sạc",
+        "Phím R đặt lại sạch biến, lối chặn & xóa Nhật ký",
+    )
 
     # 4. D1-120-E002
     vm = load_vm_from_teacher_zip("D1-120-E002")
@@ -596,24 +622,46 @@ def run_all_tests():
     # 13. D1-120-E005
     vm = load_vm_from_teacher_zip("D1-120-E005")
     vm.click_flag()
-    # Branch 1 (1 -> 1 => 10 pts -> Ending 1)
-    vm.press_key("1")
-    vm.press_key("1")
-    e1 = vm.vars["Kết thúc đã chọn"]
-    assert vm.vars["Điểm giúp đỡ"] == 10 and "nghĩa tình" in e1 and vm.vars["Trạng thái"] == "Kết thúc"
-    # Edge: pressing 1 after Ending does NOT alter points
-    vm.press_key("1")
-    assert vm.vars["Điểm giúp đỡ"] == 10
-    # Reset + Branch 2 (2 -> 2 => 4 pts -> Ending 2)
+    assert vm.vars["Ga hiện tại"] == 1 and vm.vars["Vật phẩm mang theo"] == "Chưa có" and "Điểm giúp đỡ" not in vm.vars
+    # Pair 1: SAME final choice [1], DIFFERENT initial choice (1->1 vs 2->1) -> must alter Station 2 options AND yield 2 distinct endings!
+    vm.press_key("1")  # Ga 1: Đèn sương mù
+    sit_lamp = vm.vars["Tình huống Ga 2"]
+    assert vm.vars["Ga hiện tại"] == 2 and vm.vars["Vật phẩm mang theo"] == "Đèn sương mù" and "Có đèn" in sit_lamp
+    vm.press_key("1")  # Ga 2: [1]
+    e_11 = vm.vars["Kết thúc đã chọn"]
+    assert vm.vars["Ga hiện tại"] == 3 and vm.vars["Trạng thái"] == "Kết thúc" and "Đèn sương mù" in e_11
+    # Edge: pressing 1 or 2 after Ending does NOT alter state or ending
+    vm.press_key("2")
+    assert vm.vars["Kết thúc đã chọn"] == e_11 and vm.vars["Vật phẩm mang theo"] == "Đèn sương mù"
+    # Reset + run 2->1 (same final choice [1], different initial choice [2])
     vm.press_key("r")
-    assert vm.vars["Ga hiện tại"] == 1 and vm.vars["Điểm giúp đỡ"] == 0 and vm.vars["Kết thúc đã chọn"] == ""
+    assert vm.vars["Ga hiện tại"] == 1 and vm.vars["Vật phẩm mang theo"] == "Chưa có" and vm.vars["Kết thúc đã chọn"] == ""
+    vm.press_key("2")  # Ga 1: Gói thư khẩn
+    sit_mail = vm.vars["Tình huống Ga 2"]
+    assert vm.vars["Ga hiện tại"] == 2 and vm.vars["Vật phẩm mang theo"] == "Gói thư khẩn" and sit_mail != sit_lamp and "Không có đèn" in sit_mail
+    vm.press_key("1")  # Ga 2: SAME final key [1]!
+    e_21 = vm.vars["Kết thúc đã chọn"]
+    assert vm.vars["Trạng thái"] == "Kết thúc" and e_21 != e_11 and "thiếu đèn" in e_21
+    # Pair 2: SAME final choice [2], DIFFERENT initial choice (2->2 vs 1->2) -> 2 more distinct endings!
+    vm.press_key("r")
     vm.press_key("2")
     vm.press_key("2")
-    e2 = vm.vars["Kết thúc đã chọn"]
-    assert vm.vars["Điểm giúp đỡ"] == 4 and e2 != e1 and "tàu vội" in e2
+    e_22 = vm.vars["Kết thúc đã chọn"]
+    assert "Gói thư khẩn" in e_22
     vm.press_key("r")
-    assert vm.vars["Trạng thái"] == "Chờ chọn" and vm.vars["Ga hiện tại"] == 1
-    record("D1-120-E005", "Nhánh 1-1 đạt 10đ -> Kết thúc 1 (Chuyến tàu nghĩa tình)", "Khóa thao tác sau Kết thúc (bấm 1 không cộng điểm thêm)", "Thử đủ 2 kết thúc riêng biệt (1-1 vs 2-2)", "Phím R đặt lại Ga=1, Điểm=0 sạch")
+    vm.press_key("1")
+    vm.press_key("2")
+    e_12 = vm.vars["Kết thúc đã chọn"]
+    assert "đèn dự phòng" in e_12 and len({e_11, e_21, e_22, e_12}) == 4
+    vm.press_key("r")
+    assert vm.vars["Trạng thái"] == "Chờ chọn" and vm.vars["Ga hiện tại"] == 1 and vm.vars["Vật phẩm mang theo"] == "Chưa có" and vm.vars["Tình huống Ga 2"] == "Chờ tàu tới"
+    record(
+        "D1-120-E005",
+        "Bảo lưu vật phẩm ở Ga 1 làm đổi Tình huống Ga 2 (không dùng điểm mốc 10)",
+        "Khóa thao tác sau khi Kết thúc (bấm 1/2 không đổi biến hay kết thúc)",
+        "Cùng phím cuối khác phím đầu ra kết quả khác: 1→1 ≠ 2→1 và 1→2 ≠ 2→2 (đủ 4 kết thúc riêng)",
+        "Phím R đặt lại Ga=1, Vật phẩm='Chưa có', Tình huống Ga 2 sạch",
+    )
 
     # 14. D1-120-M005
     vm = load_vm_from_teacher_zip("D1-120-M005")

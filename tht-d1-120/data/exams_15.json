@@ -364,15 +364,15 @@
     "title": "ĐIỀU PHỐI ROBOT KHO LẠNH",
     "duration": 120,
     "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
-    "signature": "Kho lạnh 3 khu vực kèm trạm sạc và sự cố kẹt lối | Phím 1/2/3 giao hàng, phím X tạo kẹt lối, phím A tự động chọn lộ trình, phím S sạc pin | Ràng buộc cạnh tranh Pin (-25%/chuyến) vs lối kẹt; Pin <= 20% buộc tự quay về trạm sạc | Hoàn tất >= 5 đơn với 0 lần cạn pin và lưu đủ Nhật ký giao",
+    "signature": "Kho lạnh 3 khu vực kèm trạm sạc và sự cố kẹt lối | Phím 1/2/3 giao hàng, phím X tạo kẹt lối, phím A tự động chọn lộ trình, phím S sạc pin | Ràng buộc cạnh tranh Pin (-25%/chuyến) vs dự phòng quay về >= 25% (chặn trước chuyến khi Pin < 50%) và tránh lối kẹt | Hoàn tất >= 5 đơn, Pin luôn >= 25% (không bao giờ chạm 0%) và lưu đủ Nhật ký giao",
     "closestOld750": [
       "D1-H07",
       "RÔ-BỐT DỌN SÂN THÔNG MINH",
-      "Đề cũ là nhặt vật phẩm di chuyển tự do (collect); đề mới là bài toán điều phối đa ràng buộc cạnh tranh (pin <= 20% tự sạc cưỡng bức, tránh lối bị chặn X và chế độ tự động định tuyến A)."
+      "Đề cũ là nhặt vật phẩm di chuyển tự do (collect); đề mới là bài toán điều phối đa ràng buộc cạnh tranh (chặn trước chuyến khi Pin < 50% để giữ dự phòng về trạm >= 25%, tránh lối bị chặn X và chế độ tự động định tuyến A)."
     ],
     "diagramNote": "Trạm sạc (-165,-40) | Khu Sữa (1) | Khu Rau (2) | Khu Cá (3)",
-    "midBanner": "Quyết định tự động: Pin <= 20% → Tự sạc · Lối 2 kẹt → Chuyển hướng",
-    "endBanner": "HOÀN THÀNH >= 5 ĐƠN KHO LẠNH · 0 LẦN CẠN PIN",
+    "midBanner": "Chặn trước chuyến khi Pin < 50% (giữ >=25% về trạm) · Lối 2 kẹt → Đổi hướng",
+    "endBanner": "HOÀN THÀNH >= 5 ĐƠN KHO LẠNH · PIN LUÔN >= 25% (0 LẦN CẠN PIN)",
     "hudStart": [
       [
         "Pin (%)",
@@ -410,7 +410,7 @@
     "hudEnd": [
       [
         "Pin (%)",
-        75,
+        50,
         "#0f9f7b"
       ],
       [
@@ -437,7 +437,7 @@
         "x": -165,
         "y": -40,
         "size": 85,
-        "role": "Tự kiểm tra pin, né lối kẹt và vận chuyển đơn hàng vào 3 khu"
+        "role": "Tự kiểm tra pin trước chuyến, né lối kẹt và vận chuyển đơn hàng vào 3 khu"
       },
       {
         "name": "Cảnh báo lối kẹt",
@@ -478,30 +478,30 @@
       "Kết thúc"
     ],
     "teamSplit": {
-      "A": "Xây dựng sơ đồ kho lạnh, các trạng thái pin của robot (đủ pin / cần sạc) và ghi nhật ký giao hàng vào danh sách Nhật ký giao.",
-      "B": "Lập trình cơ chế quyết định tự động khi Pin <= 20%, cơ chế phát sinh/tránh lối bị chặn (phím X) và phím A tự động chọn khu khả dụng.",
-      "merge": "Hợp nhất tệp vào D1.sb3, thử liên tiếp 4 đơn để kích hoạt tự sạc pin, thử kẹt lối 2 và kiểm tra khởi động lại bằng phím R."
+      "A": "Xây dựng sơ đồ kho lạnh, hai trang phục pin của robot (đủ pin >= 50% / cần sạc < 50%) và ghi nhật ký giao hàng vào danh sách Nhật ký giao.",
+      "B": "Lập trình cơ chế chặn trước chuyến khi Pin (%) < 50 (giữ >= 25% pin dự phòng quay về trạm), xử lý lối bị chặn (phím X) và phím A tự động chọn khu khả dụng.",
+      "merge": "Hợp nhất tệp vào D1.sb3, chạy chuỗi 4 lệnh giao liên tiếp để xác nhận lệnh thứ 4 bị chặn khi Pin = 25% và tự quay về sạc (Pin không bao giờ chạm 0%), thử kẹt lối 2 và kiểm tra phím R."
     },
-    "context": "Kho lạnh bảo quản 3 khu vực (Khu Sữa, Khu Rau, Khu Cá) cùng 1 Trạm sạc pin. Mỗi chuyến giao tiêu thụ 25% pin, trong khi lối đi có thể bị xe nâng kẹt đột xuất. Đội 2 em lập trình hệ thống điều phối có quyết định tự động bảo vệ pin và né lối chặn.",
+    "context": "Kho lạnh bảo quản 3 khu vực (Khu Sữa, Khu Rau, Khu Cá) cùng 1 Trạm sạc pin. Mỗi chuyến giao tiêu thụ 25% pin và robot luôn cần tối thiểu 25% pin dự phòng để quay về trạm an toàn (vì vậy phải kiểm tra chặn trước chuyến khi Pin (%) < 50). Đội 2 em lập trình hệ thống điều phối tự động bảo vệ pin và né lối chặn.",
     "rules": [
       "Khởi tạo khi bấm lá cờ xanh (và phím R): Pin (%) = 100, Đơn hoàn thành = 0, Lối bị chặn = 0, Số lần cạn pin = 0, làm rỗng danh sách Nhật ký giao.",
-      "Phím 1, 2, 3 giao đơn vào Khu Sữa, Khu Rau, Khu Cá: nếu đủ điều kiện, robot đi tới khu đó, giảm Pin (%) đi 25, tăng Đơn hoàn thành thêm 1 và ghi vào Nhật ký giao.",
-      "Phím A (Chế độ điều phối tự động): robot tự kiểm tra pin và trạng thái lối kẹt để tự chọn khu an toàn hoặc tự quay về sạc.",
+      "Kiểm tra pin trước chuyến: chỉ cho xuất phát khi Pin (%) >= 50 (đủ 25% đi giao + tối thiểu 25% dự phòng quay về trạm). Nếu đủ điều kiện và lối thông thoáng, robot đi tới khu chọn, trừ Pin (%) đi 25, tăng Đơn hoàn thành thêm 1 và ghi vào Nhật ký giao.",
+      "Phím A (Chế độ điều phối tự động): robot tự kiểm tra ngưỡng Pin (%) < 50 và trạng thái lối kẹt để tự chọn khu an toàn hoặc tự quay về sạc.",
       "Phím S cho phép đưa robot về Trạm sạc (-165, -40) nạp lại Pin (%) = 100."
     ],
     "timedEvents": [
       "Sự cố kẹt lối (phím X): đặt Lối bị chặn = 2 (Khu Rau bị kẹt xe nâng) và thông báo cho hệ thống chuyển hướng.",
-      "Sau mỗi chuyến giao, kiểm tra ngưỡng Pin <= 20% để chuyển ngay trang phục cảnh báo 'SẠC PIN'."
+      "Sau mỗi chuyến giao, kiểm tra nếu Pin (%) < 50 (còn 25% dự phòng sau 3 chuyến) thì lập tức chuyển trang phục cảnh báo 'SẠC PIN'."
     ],
     "exceptions": [
-      "Biên năng lượng: nếu Pin (%) <= 20 mà nhận lệnh giao tiếp, robot TỰ ĐỘNG hủy chuyến, quay về Trạm sạc nạp lại 100% pin và ghi Nhật ký (bảo đảm Số lần cạn pin luôn = 0).",
+      "Biên năng lượng (chặn trước chuyến): nếu Pin (%) < 50 mà nhận lệnh giao tiếp (ví dụ sau 3 chuyến pin còn 25%), robot TỰ ĐỘNG chặn chuyến giao, KHÔNG trừ pin, quay về Trạm sạc nạp lại 100% và ghi Nhật ký — bảo đảm Pin (%) luôn >= 25%, tuyệt đối không chạm 0% và Số lần cạn pin = 0.",
       "Biên kẹt lối: nếu bấm giao đúng khu đang bị chặn (Lối bị chặn = khu chọn), robot từ chối đi vào lối kẹt, ghi Nhật ký và giữ nguyên pin.",
       "Đạt Đơn hoàn thành >= 5: chuyển Trạng thái = 'Hoàn thành' và dừng nhận thêm lệnh thừa."
     ],
-    "measurable": "Đạt Đơn hoàn thành >= 5, Số lần cạn pin = 0, danh sách Nhật ký giao ghi đúng cả sự kiện tự sạc và tránh lối kẹt, đặt lại sạch khi bấm R.",
+    "measurable": "Chạy chuỗi 4 lệnh giao liên tiếp: 3 chuyến đầu pin giảm 100→75→50→25%, lệnh thứ 4 bị chặn trước chuyến và tự nạp 100% (Pin không chạm 0% ở bất kỳ bước nào); lối 2 kẹt bị từ chối; hoàn thành >= 5 đơn với Số lần cạn pin = 0 và đặt lại sạch khi bấm R.",
     "rubric": [
       [
-        "Sơ đồ kho lạnh 3 khu + trạm sạc và 2 trang phục pin trên robot",
+        "Sơ đồ kho lạnh 3 khu + trạm sạc và 2 trang phục pin đổi đúng ở ngưỡng < 50%",
         1.5
       ],
       [
@@ -509,7 +509,7 @@
         2.0
       ],
       [
-        "Quyết định tự động bảo vệ pin: Pin <= 20% tự quay về sạc (0 lần cạn pin)",
+        "Chặn trước chuyến khi Pin (%) < 50 (giữ >= 25% dự phòng về trạm, Pin không chạm 0%)",
         2.5
       ],
       [
@@ -2171,15 +2171,15 @@
     "title": "CHUYẾN TÀU NHỎ QUA ĐÈO MÂY",
     "duration": 120,
     "teamMode": "Đội 2 em · Nộp 1 tệp D1.sb3",
-    "signature": "Đường ray tàu gỗ leo đèo qua 2 ga núi | Phím 1 dừng giúp hành khách (+5), phím 2 chạy thẳng (+2) | Cộng dồn Điểm giúp đỡ qua 2 ga; rẽ nhánh 2 kết thúc rõ rệt (>= 10 vs < 10) | Hiện đúng kết thúc tương ứng cho từng nhánh chọn và khởi động lại sạch bằng phím R",
+    "signature": "Đường ray tàu gỗ qua Ga 1 (Chân Đèo) và Ga 2 (Đỉnh Mây sương dày) | Phím 1/2 chọn vật phẩm bảo lưu ở Ga 1 (Đèn sương mù / Gói thư khẩn), sau đó chọn hành động tại Ga 2 | Quyết định ở Ga 1 trực tiếp làm đổi lựa chọn tại Ga 2 và mở 4 kết thúc theo tổ hợp (Vật phẩm Ga 1, Phím cuối Ga 2), không dùng cộng điểm | Hai lượt cùng phím cuối (1→1 vs 2→1 và 1→2 vs 2→2) cho ra hai kết thúc khác nhau và phím R đặt lại sạch",
     "closestOld750": [
       "D1-E219",
       "CHUYẾN TÀU ĐOM ĐÓM ĐÊM",
-      "Đề cũ là chọn điểm dừng ngắm cảnh trên thung lũng đom đóm 60 phút; đề mới áp dụng cấu trúc sơ đồ ga Thanh Khê, cơ chế đánh đổi tốc độ vs giúp đỡ tại 2 ga núi và đo kết quả rõ bằng biến Điểm giúp đỡ."
+      "Đề cũ dùng 2 lựa chọn cộng điểm mốc >= 10 trong 60 phút; đề mới bỏ hoàn toàn cơ chế tính điểm, thay bằng cơ chế bảo lưu trạng thái vật phẩm từ Ga 1 làm thay đổi lựa chọn và diễn biến ở Ga 2 khiến cùng phím cuối ra hai kết thúc khác nhau."
     ],
-    "diagramNote": "Khởi hành (-160,-72) → Ga 1 Đèo Mây (0,-72) → Ga 2 Đỉnh Núi (155,-72)",
-    "midBanner": "Tại Ga 1: [1] Dừng giúp bà mang bưu phẩm (+5) · [2] Chạy thẳng (+2)",
-    "endBanner": "HAI KẾT THÚC RIÊNG: NGHĨA TÌNH (>=10đ) · CHẠY VỘI (<10đ)",
+    "diagramNote": "Ga 1 Chân Đèo (-160,-72): Nhận vật phẩm → Ga 2 Sương Mù (0,-72) → Đích (155,-72)",
+    "midBanner": "Ga 1 bảo lưu Đèn sương mù → Đổi lựa chọn ở Ga 2: [1] Bật đèn vượt đèo / [2] Tặng đèn",
+    "endBanner": "CÙNG PHÍM CUỐI, KHÁC VẬT PHẨM GA 1 → MỞ KẾT THÚC KHÁC NHAU",
     "hudStart": [
       [
         "Ga hiện tại",
@@ -2187,8 +2187,8 @@
         "#4C97FF"
       ],
       [
-        "Giúp đỡ",
-        0,
+        "Vật phẩm",
+        "Chưa có",
         "#FF8C1A"
       ],
       [
@@ -2204,14 +2204,14 @@
         "#4C97FF"
       ],
       [
-        "Giúp đỡ",
-        5,
-        "#FF8C1A"
+        "Vật phẩm",
+        "Đèn sương mù",
+        "#0f9f7b"
       ],
       [
         "Trạng thái",
         "Chờ chọn",
-        "#0f9f7b"
+        "#FF8C1A"
       ]
     ],
     "hudEnd": [
@@ -2221,14 +2221,14 @@
         "#4C97FF"
       ],
       [
-        "Giúp đỡ",
-        10,
+        "Vật phẩm",
+        "Đèn sương mù",
         "#0f9f7b"
       ],
       [
         "Kết thúc",
-        "Nghĩa tình",
-        "#FF8C1A"
+        "KT A",
+        "#1d4ed8"
       ]
     ],
     "backdrops": [
@@ -2244,7 +2244,7 @@
         "x": -160,
         "y": -72,
         "size": 85,
-        "role": "Di chuyển qua Ga 1, Ga 2 theo lựa chọn phím 1/2 và đọc kết thúc"
+        "role": "Di chuyển qua Ga 1, Ga 2, lưu vật phẩm lên toa và mở kết thúc theo trạng thái"
       },
       {
         "name": "Biển ga núi",
@@ -2261,8 +2261,12 @@
         "init": 1
       },
       {
-        "name": "Điểm giúp đỡ",
-        "init": 0
+        "name": "Vật phẩm mang theo",
+        "init": "Chưa có"
+      },
+      {
+        "name": "Tình huống Ga 2",
+        "init": "Chờ tàu tới"
       },
       {
         "name": "Kết thúc đã chọn",
@@ -2279,45 +2283,45 @@
       "Kết thúc"
     ],
     "teamSplit": {
-      "A": "Vẽ cảnh Đèo Mây 2 ga, thiết kế chuyển động đầu máy tàu gỗ qua 3 vị trí (-160 → 0 → 155) và hiển thị lời thoại từng ga.",
-      "B": "Lập trình điều kiện rẽ nhánh phím 1/2 tại 2 ga, tích lũy Điểm giúp đỡ và tạo 2 kết thúc hoàn toàn khác nhau ở mốc 10 điểm kèm phím R chơi lại.",
-      "merge": "Hợp nhất vào D1.sb3, thử cả 3 tổ hợp nhánh (1→1 = 10đ, 1→2 = 7đ, 2→2 = 4đ) và kiểm tra đặt lại sạch khi bấm R."
+      "A": "Thiết kế sân khấu đường ray Đèo Mây, di chuyển tàu qua 3 tọa độ (-160 → 0 → 155) và hiển thị đúng bộ lựa chọn khác nhau tại Ga 2 theo biến Tình huống Ga 2.",
+      "B": "Lập trình cơ chế bảo lưu biến Vật phẩm mang theo ở Ga 1 (Đèn sương mù / Gói thư khẩn), rẽ nhánh 4 kết thúc tại Ga 2 theo cặp (Vật phẩm, Phím cuối), khóa thao tác sau kết thúc và phím R chơi lại.",
+      "merge": "Hợp nhất vào D1.sb3, đối chiếu 2 cặp cùng phím cuối (1→1 vs 2→1 và 1→2 vs 2→2) để xác nhận ra hai kết quả khác nhau và kiểm tra phím R đặt lại sạch."
     },
-    "context": "Chiếc tàu gỗ nhỏ chở bưu phẩm leo qua Đèo Mây có 2 điểm dừng Ga 1 và Ga 2. Tại mỗi ga, đội lái tàu đứng trước lựa chọn dừng lại giúp đỡ hành khách hay chạy thẳng thật nhanh về đích.",
+    "context": "Đoàn tàu gỗ nhỏ chuẩn bị vượt Đèo Mây qua Ga 1 (Chân Đèo) rồi gặp sương mù dày bất ngờ tại Ga 2 (Đỉnh Mây). Không dùng điểm số: vật phẩm đội lái tàu chọn bảo lưu tại Ga 1 sẽ trực tiếp thay đổi bộ lựa chọn hiển thị ở Ga 2 và quyết định kết thúc cuối hành trình.",
     "rules": [
-      "Khởi tạo (lá cờ xanh / phím R): đặt tàu tại (-160, -72), Ga hiện tại = 1, Điểm giúp đỡ = 0, Kết thúc đã chọn = '', Trạng thái = 'Chờ chọn'.",
-      "Tại Ga 1: bấm [1] dừng giúp bà mang bưu phẩm (+5 Điểm giúp đỡ) hoặc [2] chạy thẳng (+2); tàu di chuyển tới Ga 2 (0, -72) và đặt Ga hiện tại = 2.",
-      "Tại Ga 2: bấm [1] chờ đón học sinh vùng cao (+5) hoặc [2] khởi hành ngay (+2); tàu chạy tới đích (155, -72) và đánh giá kết thúc."
+      "Khởi tạo (lá cờ xanh / phím R): đặt tàu tại (-160, -72), Ga hiện tại = 1, Vật phẩm mang theo = 'Chưa có', Tình huống Ga 2 = 'Chờ tàu tới', Kết thúc đã chọn = (trống), Trạng thái = 'Chờ chọn'.",
+      "Tại Ga 1 (chọn bảo lưu 1 vật phẩm lên toa): bấm [1] nhận 'Đèn sương mù' → đổi Tình huống Ga 2 thành 'Có đèn soi sương: [1] Bật đèn vượt đèo / [2] Dừng tặng đèn dự phòng'; bấm [2] nhận 'Gói thư khẩn' → đổi Tình huống Ga 2 thành 'Không có đèn: [1] Cố vượt đèo mù / [2] Dừng giao thư tại trạm'. Tàu chạy tới Ga 2 (0, -72).",
+      "Tại Ga 2 (sương mù dày), bấm phím [1] (tiếp tục vượt đèo) hoặc [2] (dừng phối hợp tại trạm): tàu tới đích (155, -72), chuyển Trạng thái = 'Kết thúc' và đối chiếu biến Vật phẩm mang theo để mở kết thúc tương ứng."
     ],
     "timedEvents": [
-      "Sau mỗi lựa chọn ở Ga 1, thoại tự động chuyển sang tình huống của Ga 2 để câu chuyện liền mạch.",
-      "Khi tới Ga 3 (đích), Trạng thái chuyển thành 'Kết thúc' và khóa bấm nhầm phím 1/2."
+      "Ngay sau lựa chọn ở Ga 1, biến Tình huống Ga 2 và lời thoại tại Ga 2 lập tức đổi theo đúng vật phẩm đã nhận (có đèn hay mang thư).",
+      "Khi tới Ga 3 (đích), Trạng thái chuyển thành 'Kết thúc' và khóa mọi phím 1/2 bấm thêm."
     ],
     "exceptions": [
-      "Nhánh đạt mục tiêu (Điểm giúp đỡ >= 10): đặt Kết thúc đã chọn = 'Chuyến tàu nghĩa tình trên đèo mây' với lời chúc mừng ấm áp.",
-      "Nhánh chưa đạt mục tiêu (Điểm giúp đỡ < 10): đặt Kết thúc đã chọn = 'Chuyến tàu vội cần thêm sẻ chia' với lời nhắn khác hẳn khích lệ thử lại.",
-      "Bấm phím 1/2 sau khi đã kết thúc không làm tăng thêm điểm; bấm phím R khởi động lại sạch từ Ga 1."
+      "Cùng lựa chọn cuối là phím [1]: nhánh 1→1 (có Đèn sương mù) mở Kết thúc A ('Vượt Đèo Mây an toàn nhờ Đèn sương mù'); nhánh 2→1 (mang Gói thư khẩn, thiếu đèn) mở Kết thúc B ('Dừng tránh sương trước hầm vì thiếu đèn').",
+      "Cùng lựa chọn cuối là phím [2]: nhánh 2→2 (có Gói thư khẩn) mở Kết thúc C ('Bàn giao Gói thư khẩn kịp giờ cho trạm khí tượng'); nhánh 1→2 (có Đèn sương mù) mở Kết thúc D ('Tặng đèn dự phòng giúp đội gác đèo chờ quang mây').",
+      "Bấm phím 1/2 sau khi đã kết thúc không làm đổi Vật phẩm hay Kết thúc đã chọn; bấm phím R khởi động lại sạch từ Ga 1."
     ],
-    "measurable": "Thử nhánh (1→1) cho Điểm = 10 và Kết thúc 1; thử nhánh (2→2) cho Điểm = 4 và Kết thúc 2; bấm thêm phím sau kết thúc không cộng điểm; phím R đặt lại sạch.",
+    "measurable": "Thử 2 lượt cùng lựa chọn cuối là [1] (1→1 vs 2→1) cho 2 kết thúc khác nhau (A vs B); thử 2 lượt cùng lựa chọn cuối là [2] (1→2 vs 2→2) cho 2 kết thúc khác nhau (D vs C); biến Tình huống Ga 2 đổi theo lựa chọn Ga 1; phím R đặt lại sạch.",
     "rubric": [
       [
         "Sơ đồ đường ray Đèo Mây và chuyển động đầu máy tàu gỗ qua 3 tọa độ chuẩn",
         2.0
       ],
       [
-        "Lựa chọn phím 1/2 hoạt động tuần tự qua Ga 1 và Ga 2, cộng đúng Điểm giúp đỡ",
+        "Lưu đúng biến Vật phẩm mang theo ở Ga 1 và đổi nội dung Tình huống Ga 2 tương ứng",
         2.5
       ],
       [
-        "Phân biệt rõ 2 kết thúc khác nhau (>= 10đ và < 10đ) cả biến lẫn lời thoại",
+        "Rẽ nhánh chính xác 4 kết thúc theo cặp (Vật phẩm Ga 1, Phím cuối Ga 2), không dùng cộng điểm",
         2.5
       ],
       [
-        "Khóa thao tác sau khi kết thúc và đặt lại sạch bằng phím R",
+        "Khóa thao tác sau khi kết thúc và đặt lại sạch toàn bộ biến bằng phím R",
         1.5
       ],
       [
-        "Phối hợp hoàn thiện và kiểm thử đủ nhánh của đội 2 em",
+        "Phối hợp hoàn thiện và kiểm thử đủ cặp nhánh cùng phím cuối của đội 2 em",
         1.5
       ]
     ],
