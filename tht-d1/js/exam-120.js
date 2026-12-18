@@ -1,10 +1,9 @@
 (function () {
   'use strict';
   const copy = {
-    mode:['Chọn kho đề theo thời lượng','Choose a bank by duration'],
-    min60:['60 phút','60 minutes'], count750:['750 đề · Soạn và biên tập','750 exams · Compose and edit'],
-    min120:['120 phút','120 minutes'], count500:['500 đề · PDF và gói Scratch','500 exams · PDF and Scratch packages'],
-    nav:['Đề 120 phút','120-minute exams'], stat120:['Đề 120 phút','120-minute exams'], badge500:['500 đề','500 exams'],
+    min60:['60 phút','60 minutes'],
+    min120:['120 phút','120 minutes'],
+    stat120:['Đề 120 phút','120-minute exams'],
     heading:['Đề 120 phút','120-minute exams'],
     lead:['Chọn đề để xem PDF A4 hoặc tải gói Scratch. Tệp nộp: D1.sb3.',
           'Choose an exam to view the A4 PDF or download its Scratch package. Submission file: D1.sb3.'],
@@ -67,9 +66,8 @@
   }
   function render() {
     document.querySelectorAll('[data-120]').forEach(node => { node.textContent = t(node.getAttribute('data-120')); });
-    document.querySelectorAll('[data-120-label]').forEach(node => node.setAttribute('aria-label',t(node.getAttribute('data-120-label'))));
     document.querySelectorAll('[data-120-placeholder]').forEach(node => { node.placeholder = t(node.getAttribute('data-120-placeholder')); });
-    if ($('pane-de-120').hidden) return;
+    if ($('composeCatalog120').hidden || $('pane-compose').hidden || $('appShell').hidden) return;
     const results = filter();
     const totalPages = Math.max(1,Math.ceil(results.length / perPage));
     page = Math.max(0,Math.min(page,totalPages-1));
