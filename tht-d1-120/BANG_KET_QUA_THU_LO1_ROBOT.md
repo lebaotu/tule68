@@ -34,9 +34,9 @@
 | `D1-120-M016` | Trung bình | Kiểu TP Đà Nẵng | `M_TRANSFER_REBALANCE` | Bảo toàn tổng A+B=14 | Chuyển A→B đạt đúng |8-6|=2 | Rút B=4 xuống <3 bị chặn sàn | Cân bằng 8/6 + đặt lại sạch | **ĐẠT** |
 | `D1-120-M017` | Trung bình | Kiểu phường Thanh Khê | `M_SLIDING_WINDOW_LOAD` | 1/2 cabin dưới trần OK | 2/2 cabin chạm trần đầy | Phóng cabin 3 bị chặn; hạ 1 mở lại | Đủ 4 chuyến + đặt lại sạch | **ĐẠT** |
 | `D1-120-M018` | Trung bình | Kiểu phường Thanh Khê | `M_EXPIRE_STEPS` | Ô=3, Tuổi=3 < 4 nộp đạt | Đúng ngưỡng Tuổi=4 vẫn đạt chuẩn | Tuổi=5 > 4 hủy mẫu về Ô=0 | Đủ 2 mẫu + đặt lại sạch | **ĐẠT** |
-| `D1-120-M019` | Trung bình | Kiểu TP Đà Nẵng | `M_HEIGHT_SORT_GATE` | Cỡ 4 tự vào Ngăn Lớn (2/2) | Cỡ 6 (phím 3) bị chặn do Lớn đầy | Cỡ 2 (phím 1) vào Ngăn Nhỏ mở | Đầy 2/2 & 2/2 + đặt lại sạch | **ĐẠT** |
+| `D1-120-M019` | Trung bình | Kiểu TP Đà Nẵng | `M_HEIGHT_SORT_GATE` | Nhỏ đầy 2/2 tự tràn sang Lớn (1/2) | Lớn đầy 2/2 chặn [2] dù Nhỏ trống | Bất đối xứng Nhỏ->Lớn đạt chuẩn | Đầy 2/2 & 2/2 + đặt lại sạch | **ĐẠT** |
 | `D1-120-M020` | Trung bình | Kiểu phường Thanh Khê | `M_CIRCUIT_BREAKER` | 2 lỗi < 3 vẫn in & reset lỗi=0 | Đúng 3 lỗi tự NGẮT mạch | Đang NGẮT khóa [1] chờ [K] | Khôi phục in 3 phiếu + reset | **ĐẠT** |
-| `D1-120-M021` | Trung bình | Kiểu TP Đà Nẵng | `M_TWO_STAGE_PIPELINE` | Đệm=0 chặn Công đoạn 2 (đói) | Đệm=2/2 chạm trần công đoạn 1 | Đệm=2 chặn Công đoạn 1 (tắc) | Đủ 3 thành phẩm + đặt lại sạch | **ĐẠT** |
+| `D1-120-M021` | Trung bình | Kiểu TP Đà Nẵng | `M_PAIR_MATCH_PIPELINE` | 2 món A–B -> +1 Thành phẩm, Khay=0 | 2 món A–A -> 0 Thành phẩm, Khay=['A'] | Chặn <2 món & đầy 4/4; B–A ghép đạt | Đủ 2 cặp + reset sạch 3 danh sách | **ĐẠT** |
 | `D1-120-H006` | Nâng cao | Kiểu phường Thanh Khê | `H_AUTO_EDF` | Từ 0p chạy kịp 3 đơn EDF | Biên <= hạn chót chấp nhận OK | Trễ D (+5p) tự lọc đơn quá hạn | Tự chạy tiếp đơn sau + reset sạch | **ĐẠT** |
 | `D1-120-H007` | Nâng cao | Kiểu TP Đà Nẵng | `H_AUTO_BATCH_PRIO` | Nạp Khẩn trước, Tải <= 10 | Tải đỉnh 10 <= 10 | Sắp vượt tải tự xuất chuyến cũ | Hết sạch hàng + đặt lại sạch | **ĐẠT** |
 | `D1-120-H008` | Nâng cao | Kiểu phường Thanh Khê | `H_OVERFLOW_LANE` | Hàng 2: Làn dự phòng TẮT | Đúng 3: tự BẬT xả 2/nhịp | Vượt trần 5 chặn; <=1 tự TẮT | Giải tỏa >= 5 + đặt lại sạch | **ĐẠT** |

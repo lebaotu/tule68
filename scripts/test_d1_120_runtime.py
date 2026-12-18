@@ -1499,17 +1499,24 @@ def run_lo1_robot_47_tests():
 
         elif eng == "M_HEIGHT_SORT_GATE":
             smax, lmax = p["smax"], p["lmax"]
-            vm.press_key("2")  # cỡ 4 -> Lớn (1/2)
-            vm.press_key("2")  # cỡ 4 -> Lớn (2/2)
+            # Bất đối xứng 1: đầy Ngăn Lớn (2/2), Ngăn Nhỏ trống (0/2) -> Sách lớn [2] vẫn BỊ CHẶN!
+            vm.press_key("2")
+            vm.press_key("2")
             assert vm.vars["Ngăn Lớn"] == lmax and vm.vars["Ngăn Nhỏ"] == 0
-            vm.press_key("3")  # cỡ 6 (khác phím!) vẫn vào Ngăn Lớn -> bị chặn!
-            assert vm.vars["Ngăn Lớn"] == lmax and vm.vars["Lỗi đầy ngăn"] == 1
-            vm.press_key("1")  # cỡ 2 -> Ngăn Nhỏ vẫn mở!
-            vm.press_key("1")
-            assert vm.vars["Ngăn Nhỏ"] == smax and vm.vars["Trạng thái"] == "Hoàn thành"
+            vm.press_key("2")
+            assert vm.vars["Ngăn Lớn"] == lmax and vm.vars["Ngăn Nhỏ"] == 0 and vm.vars["Lỗi đầy ngăn"] == 1
+            # Bất đối xứng 2: đặt lại, đầy Ngăn Nhỏ (2/2), Ngăn Lớn trống (0/2) -> Sách nhỏ [1] TỰ TRÀN sang Ngăn Lớn!
             reset_exam(vm, ex)
-            assert vm.vars["Ngăn Nhỏ"] == 0 and vm.vars["Ngăn Lớn"] == 0 and len(vm.lists["Nhật ký phân cỡ"]) == 0
-            res = ("Cỡ 4 tự vào Ngăn Lớn (2/2)", "Cỡ 6 (phím 3) bị chặn do Lớn đầy", "Cỡ 2 (phím 1) vào Ngăn Nhỏ mở", "Đầy 2/2 & 2/2 + đặt lại sạch")
+            vm.press_key("1")
+            vm.press_key("1")
+            assert vm.vars["Ngăn Nhỏ"] == smax and vm.vars["Ngăn Lớn"] == 0 and vm.vars["Lượt tràn ngăn"] == 0
+            vm.press_key("1")  # tràn hợp lệ sang Ngăn Lớn!
+            assert vm.vars["Ngăn Nhỏ"] == smax and vm.vars["Ngăn Lớn"] == 1 and vm.vars["Lượt tràn ngăn"] == 1 and vm.vars["Lỗi đầy ngăn"] == 0
+            vm.press_key("2")  # lấp đầy nốt Ngăn Lớn -> Hoàn thành
+            assert vm.vars["Ngăn Nhỏ"] == smax and vm.vars["Ngăn Lớn"] == lmax and vm.vars["Trạng thái"] == "Hoàn thành"
+            reset_exam(vm, ex)
+            assert vm.vars["Ngăn Nhỏ"] == 0 and vm.vars["Ngăn Lớn"] == 0 and vm.vars["Lượt tràn ngăn"] == 0 and len(vm.lists["Nhật ký phân cỡ"]) == 0
+            res = ("Nhỏ đầy 2/2 tự tràn sang Lớn (1/2)", "Lớn đầy 2/2 chặn [2] dù Nhỏ trống", "Bất đối xứng Nhỏ->Lớn đạt chuẩn", "Đầy 2/2 & 2/2 + đặt lại sạch")
 
         elif eng == "M_CIRCUIT_BREAKER":
             trip, goal = p["trip"], p["goal"]
@@ -1532,21 +1539,53 @@ def run_lo1_robot_47_tests():
             assert vm.vars["Trạng thái mạch"] == "ĐÓNG" and vm.vars["Lần ngắt mạch"] == 0 and len(vm.lists["Nhật ký cầu dao"]) == 0
             res = ("2 lỗi < 3 vẫn in & reset lỗi=0", "Đúng 3 lỗi tự NGẮT mạch", "Đang NGẮT khóa [1] chờ [K]", "Khôi phục in 3 phiếu + reset")
 
-        elif eng == "M_TWO_STAGE_PIPELINE":
+        elif eng == "M_PAIR_MATCH_PIPELINE":
             bmax, goal = p["bmax"], p["goal"]
-            vm.press_key("2")  # Đệm=0 -> đói đệm bị chặn!
-            assert vm.vars["Thành phẩm"] == 0 and vm.vars["Lỗi tắc/đói đệm"] == 1
-            vm.press_key("1")
-            vm.press_key("1")  # Đệm=2/2
-            assert vm.vars["Đệm trung gian"] == bmax
-            vm.press_key("1")  # Đệm=2 -> tắc đệm bị chặn!
-            assert vm.vars["Đệm trung gian"] == bmax and vm.vars["Lỗi tắc/đói đệm"] == 2
-            for k in ("2", "1", "2", "2"):
-                vm.press_key(k)
-            assert vm.vars["Thành phẩm"] == goal and vm.vars["Đệm trung gian"] == 0 and vm.vars["Trạng thái"] == "Hoàn thành"
+            # Ca đối chứng 1 (cùng 2 món, thứ tự A-B): ghép đạt +1 Thành phẩm, Khay chờ rỗng, Đệm rỗng!
+            vm.press_key("1")  # A
+            vm.press_key("2")  # B
+            assert vm.lists["Đệm vật liệu"] == ["A", "B"]
+            vm.press_key("g")
+            assert vm.vars["Thành phẩm"] == 1 and vm.vars["Số món khay chờ"] == 0
+            assert vm.lists["Khay chờ"] == [] and vm.lists["Đệm vật liệu"] == []
+
+            # Ca đối chứng 2 (cùng 2 món, thứ tự A-A): KHÔNG tính thành phẩm, món đầu sang Khay chờ, giữ món 2 ở đệm!
             reset_exam(vm, ex)
-            assert vm.vars["Đệm trung gian"] == 0 and vm.vars["Thành phẩm"] == 0 and len(vm.lists["Nhật ký dây chuyền"]) == 0
-            res = ("Đệm=0 chặn Công đoạn 2 (đói)", "Đệm=2/2 chạm trần công đoạn 1", "Đệm=2 chặn Công đoạn 1 (tắc)", "Đủ 3 thành phẩm + đặt lại sạch")
+            vm.press_key("1")  # A
+            vm.press_key("1")  # A
+            assert vm.lists["Đệm vật liệu"] == ["A", "A"]
+            vm.press_key("g")
+            assert vm.vars["Thành phẩm"] == 0 and vm.vars["Số món khay chờ"] == 1
+            assert vm.lists["Khay chờ"] == ["A"] and vm.lists["Đệm vật liệu"] == ["A"]
+
+            # Biên thiếu món (< 2 món trong đệm): bấm G bị chặn!
+            vm.press_key("g")
+            assert vm.vars["Lỗi đệm"] == 1 and vm.vars["Thành phẩm"] == 0 and vm.lists["Đệm vật liệu"] == ["A"]
+
+            # Nạp B ghép với A đang chờ -> A-B thành phẩm 1!
+            vm.press_key("2")  # Đệm = [A, B]
+            vm.press_key("g")
+            assert vm.vars["Thành phẩm"] == 1 and vm.lists["Đệm vật liệu"] == []
+
+            # Biên đầy đệm (4/4) & cặp ngược B-A: nạp B, B, A, A (4 món), nạp thứ 5 bị chặn!
+            for k in ("2", "2", "1", "1"):
+                vm.press_key(k)
+            assert vm.lists["Đệm vật liệu"] == ["B", "B", "A", "A"]
+            vm.press_key("1")  # món thứ 5 vượt trần 4 -> chặn!
+            assert len(vm.lists["Đệm vật liệu"]) == bmax and vm.vars["Lỗi đệm"] == 2
+
+            # B-B ở đầu đệm -> đẩy B sang Khay chờ, đệm còn [B, A, A]
+            vm.press_key("g")
+            assert vm.vars["Thành phẩm"] == 1 and vm.lists["Khay chờ"] == ["A", "B"] and vm.lists["Đệm vật liệu"] == ["B", "A", "A"]
+            # B-A ở đầu đệm -> ghép đạt Thành phẩm 2 -> Hoàn thành!
+            vm.press_key("g")
+            assert vm.vars["Thành phẩm"] == goal and vm.lists["Đệm vật liệu"] == ["A"] and vm.vars["Trạng thái"] == "Hoàn thành"
+
+            # Đặt lại sạch toàn bộ 3 danh sách & biến
+            reset_exam(vm, ex)
+            assert vm.vars["Thành phẩm"] == 0 and vm.vars["Số món khay chờ"] == 0 and vm.vars["Lỗi đệm"] == 0
+            assert len(vm.lists["Đệm vật liệu"]) == 0 and len(vm.lists["Khay chờ"]) == 0 and len(vm.lists["Nhật ký dây chuyền"]) == 0
+            res = ("2 món A–B -> +1 Thành phẩm, Khay=0", "2 món A–A -> 0 Thành phẩm, Khay=['A']", "Chặn <2 món & đầy 4/4; B–A ghép đạt", "Đủ 2 cặp + reset sạch 3 danh sách")
 
         elif eng == "H_TIDE_WINDOW_FERRY":
             goal = p["goal"]
