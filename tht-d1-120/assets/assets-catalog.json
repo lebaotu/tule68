@@ -1,0 +1,561 @@
+{
+  "sprites": {
+    "sp-robot-tray": {
+      "code": "D120-SP01",
+      "key": "sp-robot-tray",
+      "description": "Robot khay cơm bán trú (2 trạng thái: đầy khay / trống khay)",
+      "costumes": [
+        {
+          "name": "robot-tray-full",
+          "file": "assets/sprites/robot-tray-full.svg",
+          "dataFormat": "svg",
+          "assetId": "560b13198b1c700e032fbd5c826cb0d0",
+          "md5ext": "560b13198b1c700e032fbd5c826cb0d0.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"20\" y=\"34\" width=\"56\" height=\"40\" rx=\"10\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"28\" y=\"42\" width=\"40\" height=\"16\" rx=\"5\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"50\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"56\" cy=\"50\" r=\"4\" fill=\"#0f172a\"/><rect x=\"14\" y=\"24\" width=\"68\" height=\"10\" rx=\"4\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><rect x=\"24\" y=\"14\" width=\"18\" height=\"10\" rx=\"3\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"54\" y=\"14\" width=\"18\" height=\"10\" rx=\"3\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"80\" r=\"9\" fill=\"#1e293b\"/><circle cx=\"32\" cy=\"80\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"64\" cy=\"80\" r=\"9\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"80\" r=\"4\" fill=\"#cbd5e1\"/></svg>"
+        },
+        {
+          "name": "robot-tray-empty",
+          "file": "assets/sprites/robot-tray-empty.svg",
+          "dataFormat": "svg",
+          "assetId": "7a9e059f9c762de857a4fa1f58d0ef94",
+          "md5ext": "7a9e059f9c762de857a4fa1f58d0ef94.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"20\" y=\"34\" width=\"56\" height=\"40\" rx=\"10\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"28\" y=\"42\" width=\"40\" height=\"16\" rx=\"5\" fill=\"#fef3c7\" stroke=\"#0f172a\" stroke-width=\"2\"/><path d=\"M36,50 L44,50 M52,50 L60,50\" stroke=\"#0f172a\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"24\" width=\"68\" height=\"10\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><circle cx=\"32\" cy=\"80\" r=\"9\" fill=\"#1e293b\"/><circle cx=\"32\" cy=\"80\" r=\"4\" fill=\"#cbd5e1\"/><circle cx=\"64\" cy=\"80\" r=\"9\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"80\" r=\"4\" fill=\"#cbd5e1\"/></svg>"
+        }
+      ]
+    },
+    "sp-ecart": {
+      "code": "D120-SP02",
+      "key": "sp-ecart",
+      "description": "Xe điện du lịch ven vịnh (mái che xanh lam, 2 trạng thái)",
+      "costumes": [
+        {
+          "name": "ecart-go",
+          "file": "assets/sprites/ecart-go.svg",
+          "dataFormat": "svg",
+          "assetId": "48363f6d4adcc4514ac7f54114aade5a",
+          "md5ext": "48363f6d4adcc4514ac7f54114aade5a.svg",
+          "rotationCenterX": 54,
+          "rotationCenterY": 36,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"108\" height=\"72\" viewBox=\"0 0 108 72\"><rect x=\"10\" y=\"10\" width=\"84\" height=\"8\" rx=\"4\" fill=\"#0284c7\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"22\" y1=\"18\" x2=\"22\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"82\" y1=\"18\" x2=\"82\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"12\" y=\"36\" width=\"84\" height=\"22\" rx=\"7\" fill=\"#38bdf8\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"28\" y=\"24\" width=\"18\" height=\"12\" rx=\"3\" fill=\"#fde047\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"52\" y=\"24\" width=\"18\" height=\"12\" rx=\"3\" fill=\"#fde047\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"28\" cy=\"60\" r=\"9\" fill=\"#0f172a\"/><circle cx=\"28\" cy=\"60\" r=\"4\" fill=\"#e2e8f0\"/><circle cx=\"80\" cy=\"60\" r=\"9\" fill=\"#0f172a\"/><circle cx=\"80\" cy=\"60\" r=\"4\" fill=\"#e2e8f0\"/></svg>"
+        },
+        {
+          "name": "ecart-full",
+          "file": "assets/sprites/ecart-full.svg",
+          "dataFormat": "svg",
+          "assetId": "2dd268bf2f0d1b5b0daf85e5e943caf8",
+          "md5ext": "2dd268bf2f0d1b5b0daf85e5e943caf8.svg",
+          "rotationCenterX": 54,
+          "rotationCenterY": 36,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"108\" height=\"72\" viewBox=\"0 0 108 72\"><rect x=\"10\" y=\"10\" width=\"84\" height=\"8\" rx=\"4\" fill=\"#0f766e\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"22\" y1=\"18\" x2=\"22\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"82\" y1=\"18\" x2=\"82\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"12\" y=\"36\" width=\"84\" height=\"22\" rx=\"7\" fill=\"#14b8a6\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><circle cx=\"36\" cy=\"28\" r=\"7\" fill=\"#f97316\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"60\" cy=\"28\" r=\"7\" fill=\"#eab308\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"28\" cy=\"60\" r=\"9\" fill=\"#0f172a\"/><circle cx=\"28\" cy=\"60\" r=\"4\" fill=\"#e2e8f0\"/><circle cx=\"80\" cy=\"60\" r=\"9\" fill=\"#0f172a\"/><circle cx=\"80\" cy=\"60\" r=\"4\" fill=\"#e2e8f0\"/></svg>"
+        }
+      ]
+    },
+    "sp-coldbot": {
+      "code": "D120-SP03",
+      "key": "sp-coldbot",
+      "description": "Robot vận chuyển kho lạnh (có vạch hiển thị pin trên thân)",
+      "costumes": [
+        {
+          "name": "coldbot-ok",
+          "file": "assets/sprites/coldbot-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "f94643c9fbc57fa4cc2a5b5199e9eb75",
+          "md5ext": "f94643c9fbc57fa4cc2a5b5199e9eb75.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"18\" y=\"22\" width=\"60\" height=\"52\" rx=\"12\" fill=\"#0ea5e9\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"28\" y=\"30\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"32\" y=\"34\" width=\"28\" height=\"8\" rx=\"2\" fill=\"#10b981\"/><rect x=\"28\" y=\"52\" width=\"40\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"48\" y=\"63\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">KHO LẠNH</text><rect x=\"44\" y=\"10\" width=\"8\" height=\"12\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"30\" cy=\"80\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"66\" cy=\"80\" r=\"8\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "coldbot-low",
+          "file": "assets/sprites/coldbot-low.svg",
+          "dataFormat": "svg",
+          "assetId": "da8d44a95eed023ebd1b4b888672a977",
+          "md5ext": "da8d44a95eed023ebd1b4b888672a977.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"18\" y=\"22\" width=\"60\" height=\"52\" rx=\"12\" fill=\"#0ea5e9\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"28\" y=\"30\" width=\"40\" height=\"16\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"32\" y=\"34\" width=\"9\" height=\"8\" rx=\"2\" fill=\"#ef4444\"/><rect x=\"28\" y=\"52\" width=\"40\" height=\"14\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"48\" y=\"63\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#b91c1c\">SẠC PIN</text><rect x=\"44\" y=\"10\" width=\"8\" height=\"12\" fill=\"#ef4444\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"30\" cy=\"80\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"66\" cy=\"80\" r=\"8\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-owl-guide": {
+      "code": "D120-SP04",
+      "key": "sp-owl-guide",
+      "description": "Cú Mèo Gia Sư đeo kính (nhân vật dẫn học tương tác)",
+      "costumes": [
+        {
+          "name": "owl-a",
+          "file": "assets/sprites/owl-a.svg",
+          "dataFormat": "svg",
+          "assetId": "d8b5912b5c16d5f11747a6d35ab10ff6",
+          "md5ext": "d8b5912b5c16d5f11747a6d35ab10ff6.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><ellipse cx=\"48\" cy=\"54\" rx=\"30\" ry=\"34\" fill=\"#d97706\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><ellipse cx=\"48\" cy=\"64\" rx=\"18\" ry=\"20\" fill=\"#fef3c7\"/><polygon points=\"24,26 36,22 30,36\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"72,26 60,22 66,36\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"42\" r=\"11\" fill=\"#ffffff\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/><circle cx=\"60\" cy=\"42\" r=\"11\" fill=\"#ffffff\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/><line x1=\"47\" y1=\"42\" x2=\"49\" y2=\"42\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/><circle cx=\"36\" cy=\"42\" r=\"4.5\" fill=\"#0f172a\"/><circle cx=\"60\" cy=\"42\" r=\"4.5\" fill=\"#0f172a\"/><polygon points=\"48,48 43,56 53,56\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"1.8\"/></svg>"
+        },
+        {
+          "name": "owl-b",
+          "file": "assets/sprites/owl-b.svg",
+          "dataFormat": "svg",
+          "assetId": "ad3881660b297572a748fa30c48cd316",
+          "md5ext": "ad3881660b297572a748fa30c48cd316.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><ellipse cx=\"48\" cy=\"54\" rx=\"30\" ry=\"34\" fill=\"#d97706\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><ellipse cx=\"48\" cy=\"64\" rx=\"18\" ry=\"20\" fill=\"#fef3c7\"/><path d=\"M12,48 Q20,38 24,54\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><path d=\"M84,48 Q76,38 72,54\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><circle cx=\"36\" cy=\"42\" r=\"11\" fill=\"#ffffff\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/><circle cx=\"60\" cy=\"42\" r=\"11\" fill=\"#ffffff\" stroke=\"#1e3a8a\" stroke-width=\"2.4\"/><circle cx=\"36\" cy=\"40\" r=\"4.5\" fill=\"#0f172a\"/><circle cx=\"60\" cy=\"40\" r=\"4.5\" fill=\"#0f172a\"/><polygon points=\"48,48 43,56 53,56\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"1.8\"/></svg>"
+        }
+      ]
+    },
+    "sp-clock-dial": {
+      "code": "D120-SP05",
+      "key": "sp-clock-dial",
+      "description": "Đồng hồ tròn chia vạch học đổi giờ phút",
+      "costumes": [
+        {
+          "name": "clock-1",
+          "file": "assets/sprites/clock-1.svg",
+          "dataFormat": "svg",
+          "assetId": "927a0d04c032142a22f44c281160e498",
+          "md5ext": "927a0d04c032142a22f44c281160e498.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><circle cx=\"48\" cy=\"48\" r=\"40\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><circle cx=\"48\" cy=\"48\" r=\"4\" fill=\"#0f172a\"/><line x1=\"48\" y1=\"48\" x2=\"48\" y2=\"20\" stroke=\"#0f172a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"48\" y1=\"48\" x2=\"70\" y2=\"48\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"48\" y=\"18\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">12</text><text x=\"80\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">3</text><text x=\"48\" y=\"84\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">6</text><text x=\"16\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e293b\">9</text></svg>"
+        }
+      ]
+    },
+    "sp-compass-walker": {
+      "code": "D120-SP06",
+      "key": "sp-compass-walker",
+      "description": "Bạn nhỏ cầm la bàn định hướng trên lưới bản đồ",
+      "costumes": [
+        {
+          "name": "walker-1",
+          "file": "assets/sprites/walker-1.svg",
+          "dataFormat": "svg",
+          "assetId": "ef213f23a7c2c8704cbad6aa533dd31d",
+          "md5ext": "ef213f23a7c2c8704cbad6aa533dd31d.svg",
+          "rotationCenterX": 44,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"96\" viewBox=\"0 0 88 96\"><circle cx=\"44\" cy=\"24\" r=\"16\" fill=\"#fde68a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><path d=\"M28,20 Q44,4 60,20 Z\" fill=\"#059669\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"24\" r=\"2.5\" fill=\"#0f172a\"/><circle cx=\"50\" cy=\"24\" r=\"2.5\" fill=\"#0f172a\"/><rect x=\"26\" y=\"42\" width=\"36\" height=\"32\" rx=\"8\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><circle cx=\"68\" cy=\"54\" r=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"68,45 72,54 68,63 64,54\" fill=\"#dc2626\"/><rect x=\"30\" y=\"74\" width=\"10\" height=\"16\" rx=\"3\" fill=\"#1e3a8a\"/><rect x=\"48\" y=\"74\" width=\"10\" height=\"16\" rx=\"3\" fill=\"#1e3a8a\"/></svg>"
+        }
+      ]
+    },
+    "sp-book-crate": {
+      "code": "D120-SP07",
+      "key": "sp-book-crate",
+      "description": "Thùng sách giáo khoa có nhãn kiểm kê",
+      "costumes": [
+        {
+          "name": "crate-ok",
+          "file": "assets/sprites/crate-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "d8fd739099fbc0f14844c55cf19f2cfd",
+          "md5ext": "d8fd739099fbc0f14844c55cf19f2cfd.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 44,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"88\" viewBox=\"0 0 96 88\"><rect x=\"10\" y=\"24\" width=\"76\" height=\"54\" rx=\"8\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"18\" y=\"10\" width=\"16\" height=\"18\" rx=\"2\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"38\" y=\"8\" width=\"16\" height=\"20\" rx=\"2\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"58\" y=\"12\" width=\"16\" height=\"16\" rx=\"2\" fill=\"#e11d48\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"22\" y=\"40\" width=\"52\" height=\"24\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"48\" y=\"56\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">KHO SÁCH</text></svg>"
+        }
+      ]
+    },
+    "sp-meal-tray": {
+      "code": "D120-SP08",
+      "key": "sp-meal-tray",
+      "description": "Khay cơm dinh dưỡng 3 ngăn (Đạm – Rau – Tinh bột)",
+      "costumes": [
+        {
+          "name": "tray-1",
+          "file": "assets/sprites/tray-1.svg",
+          "dataFormat": "svg",
+          "assetId": "4f69be0b19d09fa447ed2f5f99772b54",
+          "md5ext": "4f69be0b19d09fa447ed2f5f99772b54.svg",
+          "rotationCenterX": 54,
+          "rotationCenterY": 38,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"108\" height=\"76\" viewBox=\"0 0 108 76\"><rect x=\"6\" y=\"8\" width=\"96\" height=\"60\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"14\" y=\"16\" width=\"38\" height=\"44\" rx=\"6\" fill=\"#fef9c3\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"58\" y=\"16\" width=\"36\" height=\"20\" rx=\"6\" fill=\"#bbf7d0\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"58\" y=\"40\" width=\"36\" height=\"20\" rx=\"6\" fill=\"#fed7aa\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><text x=\"33\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#713f12\">CƠM</text><text x=\"76\" y=\"29\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#14532d\">RAU</text><text x=\"76\" y=\"53\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#9a3412\">ĐẠM</text></svg>"
+        }
+      ]
+    },
+    "sp-water-gate": {
+      "code": "D120-SP09",
+      "key": "sp-water-gate",
+      "description": "Van điều tiết cửa xả hồ chứa nước",
+      "costumes": [
+        {
+          "name": "gate-mid",
+          "file": "assets/sprites/gate-mid.svg",
+          "dataFormat": "svg",
+          "assetId": "c4ca2c028e0e615a253d8642d9148a54",
+          "md5ext": "c4ca2c028e0e615a253d8642d9148a54.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"14\" width=\"68\" height=\"68\" rx=\"8\" fill=\"#cbd5e1\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"24\" y=\"46\" width=\"48\" height=\"32\" fill=\"#0284c7\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"48\" cy=\"34\" r=\"14\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><line x1=\"36\" y1=\"34\" x2=\"60\" y2=\"34\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"48\" y1=\"22\" x2=\"48\" y2=\"46\" stroke=\"#0f172a\" stroke-width=\"2.5\"/></svg>"
+        }
+      ]
+    },
+    "sp-flagpole-sun": {
+      "code": "D120-SP10",
+      "key": "sp-flagpole-sun",
+      "description": "Cột cờ sân trường kèm thanh bóng nắng thay đổi",
+      "costumes": [
+        {
+          "name": "shadow-west",
+          "file": "assets/sprites/shadow-west.svg",
+          "dataFormat": "svg",
+          "assetId": "b67fd0d714aaa62666e2d004d9b13874",
+          "md5ext": "b67fd0d714aaa62666e2d004d9b13874.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 52,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"104\" viewBox=\"0 0 96 104\"><rect x=\"4\" y=\"84\" width=\"44\" height=\"10\" rx=\"4\" fill=\"#64748b\"/><rect x=\"45\" y=\"16\" width=\"6\" height=\"74\" fill=\"#334155\"/><rect x=\"51\" y=\"18\" width=\"28\" height=\"18\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"65,22 67,26 71,26 68,29 69,33 65,30 61,33 62,29 59,26 63,26\" fill=\"#fde047\"/><rect x=\"38\" y=\"88\" width=\"20\" height=\"8\" rx=\"2\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"1.6\"/></svg>"
+        },
+        {
+          "name": "shadow-noon",
+          "file": "assets/sprites/shadow-noon.svg",
+          "dataFormat": "svg",
+          "assetId": "58b6457ae72417bdd07795ec265a776f",
+          "md5ext": "58b6457ae72417bdd07795ec265a776f.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 52,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"104\" viewBox=\"0 0 96 104\"><rect x=\"40\" y=\"84\" width=\"16\" height=\"10\" rx=\"4\" fill=\"#64748b\"/><rect x=\"45\" y=\"16\" width=\"6\" height=\"74\" fill=\"#334155\"/><rect x=\"51\" y=\"18\" width=\"28\" height=\"18\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"65,22 67,26 71,26 68,29 69,33 65,30 61,33 62,29 59,26 63,26\" fill=\"#fde047\"/><rect x=\"38\" y=\"88\" width=\"20\" height=\"8\" rx=\"2\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"1.6\"/></svg>"
+        },
+        {
+          "name": "shadow-east",
+          "file": "assets/sprites/shadow-east.svg",
+          "dataFormat": "svg",
+          "assetId": "aa8a81d411db78955870efc362c189c9",
+          "md5ext": "aa8a81d411db78955870efc362c189c9.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 52,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"104\" viewBox=\"0 0 96 104\"><rect x=\"48\" y=\"84\" width=\"44\" height=\"10\" rx=\"4\" fill=\"#64748b\"/><rect x=\"45\" y=\"16\" width=\"6\" height=\"74\" fill=\"#334155\"/><rect x=\"51\" y=\"18\" width=\"28\" height=\"18\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><polygon points=\"65,22 67,26 71,26 68,29 69,33 65,30 61,33 62,29 59,26 63,26\" fill=\"#fde047\"/><rect x=\"38\" y=\"88\" width=\"20\" height=\"8\" rx=\"2\" fill=\"#94a3b8\" stroke=\"#0f172a\" stroke-width=\"1.6\"/></svg>"
+        }
+      ]
+    },
+    "sp-sensor-lamp": {
+      "code": "D120-SP11",
+      "key": "sp-sensor-lamp",
+      "description": "Đèn cảm biến ánh sáng sân trường (Tắt / Bật sáng)",
+      "costumes": [
+        {
+          "name": "lamp-off",
+          "file": "assets/sprites/lamp-off.svg",
+          "dataFormat": "svg",
+          "assetId": "1ed1fb0d86f840df92ccf680829d6270",
+          "md5ext": "1ed1fb0d86f840df92ccf680829d6270.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"44\" y=\"48\" width=\"8\" height=\"40\" fill=\"#475569\"/><rect x=\"32\" y=\"84\" width=\"32\" height=\"8\" rx=\"3\" fill=\"#1e293b\"/><circle cx=\"48\" cy=\"34\" r=\"20\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><text x=\"48\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">TẮT</text></svg>"
+        },
+        {
+          "name": "lamp-on",
+          "file": "assets/sprites/lamp-on.svg",
+          "dataFormat": "svg",
+          "assetId": "41c6a3c9e8782cae7dc92dd51c66ff60",
+          "md5ext": "41c6a3c9e8782cae7dc92dd51c66ff60.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"44\" y=\"48\" width=\"8\" height=\"40\" fill=\"#475569\"/><rect x=\"32\" y=\"84\" width=\"32\" height=\"8\" rx=\"3\" fill=\"#1e293b\"/><circle cx=\"48\" cy=\"34\" r=\"22\" fill=\"#fde047\" stroke=\"#b45309\" stroke-width=\"2.8\"/><line x1=\"48\" y1=\"4\" x2=\"48\" y2=\"10\" stroke=\"#f59e0b\" stroke-width=\"3\"/><line x1=\"18\" y1=\"34\" x2=\"24\" y2=\"34\" stroke=\"#f59e0b\" stroke-width=\"3\"/><line x1=\"72\" y1=\"34\" x2=\"78\" y2=\"34\" stroke=\"#f59e0b\" stroke-width=\"3\"/><text x=\"48\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">BẬT</text></svg>"
+        }
+      ]
+    },
+    "sp-aquarium-unit": {
+      "code": "D120-SP12",
+      "key": "sp-aquarium-unit",
+      "description": "Cụm sinh thái bể cá (cá + cây thủy sinh + máy sục khí)",
+      "costumes": [
+        {
+          "name": "aqua-balanced",
+          "file": "assets/sprites/aqua-balanced.svg",
+          "dataFormat": "svg",
+          "assetId": "a9bcbf1df9af0f1bbb3814fa49091423",
+          "md5ext": "a9bcbf1df9af0f1bbb3814fa49091423.svg",
+          "rotationCenterX": 52,
+          "rotationCenterY": 46,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"104\" height=\"92\" viewBox=\"0 0 104 92\"><rect x=\"8\" y=\"10\" width=\"88\" height=\"72\" rx=\"10\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"3\"/><rect x=\"10\" y=\"64\" width=\"84\" height=\"16\" fill=\"#fde68a\"/><path d=\"M24,64 Q20,44 26,30 Q30,44 28,64 Z\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"1.6\"/><path d=\"M74,64 Q70,42 78,28 Q82,44 78,64 Z\" fill=\"#16a34a\" stroke=\"#14532d\" stroke-width=\"1.6\"/><ellipse cx=\"52\" cy=\"44\" rx=\"14\" ry=\"8\" fill=\"#f97316\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"38,44 30,38 30,50\" fill=\"#ea580c\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><circle cx=\"58\" cy=\"42\" r=\"2\" fill=\"#0f172a\"/><circle cx=\"64\" cy=\"24\" r=\"3.5\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><circle cx=\"69\" cy=\"32\" r=\"2.5\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/></svg>"
+        }
+      ]
+    },
+    "sp-mountain-train": {
+      "code": "D120-SP13",
+      "key": "sp-mountain-train",
+      "description": "Đầu máy tàu gỗ leo đèo mây (chở bưu phẩm)",
+      "costumes": [
+        {
+          "name": "train-1",
+          "file": "assets/sprites/train-1.svg",
+          "dataFormat": "svg",
+          "assetId": "e37040de000130f78fd0d0a52cfcfbee",
+          "md5ext": "e37040de000130f78fd0d0a52cfcfbee.svg",
+          "rotationCenterX": 56,
+          "rotationCenterY": 38,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"112\" height=\"76\" viewBox=\"0 0 112 76\"><rect x=\"14\" y=\"24\" width=\"58\" height=\"32\" rx=\"6\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"64\" y=\"14\" width=\"32\" height=\"42\" rx=\"5\" fill=\"#d97706\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"70\" y=\"22\" width=\"18\" height=\"14\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"24\" y=\"10\" width=\"12\" height=\"14\" fill=\"#334155\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"60\" r=\"10\" fill=\"#1e293b\"/><circle cx=\"30\" cy=\"60\" r=\"4\" fill=\"#fde047\"/><circle cx=\"56\" cy=\"60\" r=\"10\" fill=\"#1e293b\"/><circle cx=\"56\" cy=\"60\" r=\"4\" fill=\"#fde047\"/><circle cx=\"82\" cy=\"60\" r=\"10\" fill=\"#1e293b\"/><circle cx=\"82\" cy=\"60\" r=\"4\" fill=\"#fde047\"/></svg>"
+        }
+      ]
+    },
+    "sp-ranger-kid": {
+      "code": "D120-SP14",
+      "key": "sp-ranger-kid",
+      "description": "Người gác rừng trẻ mang sổ nhật ký tuần tra",
+      "costumes": [
+        {
+          "name": "ranger-1",
+          "file": "assets/sprites/ranger-1.svg",
+          "dataFormat": "svg",
+          "assetId": "5a0d9d616d00c60c9c9813a47c13c447",
+          "md5ext": "5a0d9d616d00c60c9c9813a47c13c447.svg",
+          "rotationCenterX": 44,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"96\" viewBox=\"0 0 88 96\"><ellipse cx=\"44\" cy=\"18\" rx=\"22\" ry=\"6\" fill=\"#15803d\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"30\" y=\"8\" width=\"28\" height=\"10\" rx=\"4\" fill=\"#166534\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"44\" cy=\"30\" r=\"13\" fill=\"#fde68a\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><circle cx=\"39\" cy=\"29\" r=\"2.2\" fill=\"#0f172a\"/><circle cx=\"49\" cy=\"29\" r=\"2.2\" fill=\"#0f172a\"/><rect x=\"26\" y=\"45\" width=\"36\" height=\"30\" rx=\"8\" fill=\"#15803d\" stroke=\"#0f172a\" stroke-width=\"2.2\"/><rect x=\"58\" y=\"48\" width=\"18\" height=\"22\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"62\" y1=\"55\" x2=\"72\" y2=\"55\" stroke=\"#92400e\" stroke-width=\"1.8\"/><line x1=\"62\" y1=\"61\" x2=\"72\" y2=\"61\" stroke=\"#92400e\" stroke-width=\"1.8\"/><rect x=\"31\" y=\"75\" width=\"10\" height=\"15\" rx=\"3\" fill=\"#78350f\"/><rect x=\"47\" y=\"75\" width=\"10\" height=\"15\" rx=\"3\" fill=\"#78350f\"/></svg>"
+        }
+      ]
+    },
+    "sp-waterclock-keeper": {
+      "code": "D120-SP15",
+      "key": "sp-waterclock-keeper",
+      "description": "Kỹ sư nhí đảo Đồng Hồ Nước cầm cờ-lê chỉnh van",
+      "costumes": [
+        {
+          "name": "keeper-1",
+          "file": "assets/sprites/keeper-1.svg",
+          "dataFormat": "svg",
+          "assetId": "699cf5139835fdb5b4f0b085b793eb6a",
+          "md5ext": "699cf5139835fdb5b4f0b085b793eb6a.svg",
+          "rotationCenterX": 44,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"88\" height=\"96\" viewBox=\"0 0 88 96\"><circle cx=\"44\" cy=\"26\" r=\"15\" fill=\"#fde68a\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"29\" y=\"14\" width=\"30\" height=\"8\" rx=\"4\" fill=\"#0284c7\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"39\" cy=\"27\" r=\"2.4\" fill=\"#0f172a\"/><circle cx=\"49\" cy=\"27\" r=\"2.4\" fill=\"#0f172a\"/><rect x=\"26\" y=\"43\" width=\"36\" height=\"32\" rx=\"8\" fill=\"#0369a1\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><circle cx=\"44\" cy=\"58\" r=\"7\" fill=\"#38bdf8\" stroke=\"#ffffff\" stroke-width=\"1.8\"/><rect x=\"64\" y=\"46\" width=\"14\" height=\"6\" rx=\"2\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"30\" y=\"75\" width=\"10\" height=\"15\" rx=\"3\" fill=\"#1e293b\"/><rect x=\"48\" y=\"75\" width=\"10\" height=\"15\" rx=\"3\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-btn-start": {
+      "code": "D120-SP16",
+      "key": "sp-btn-start",
+      "description": "Nút BẮT ĐẦU nguyên bản (khung vàng cam viền đậm)",
+      "costumes": [
+        {
+          "name": "btn-start",
+          "file": "assets/sprites/btn-start.svg",
+          "dataFormat": "svg",
+          "assetId": "6d3d0cb9817780abb3efc41e949e7477",
+          "md5ext": "6d3d0cb9817780abb3efc41e949e7477.svg",
+          "rotationCenterX": 60,
+          "rotationCenterY": 22,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"44\" viewBox=\"0 0 120 44\"><rect x=\"4\" y=\"4\" width=\"112\" height=\"36\" rx=\"18\" fill=\"#d97706\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><text x=\"60\" y=\"27\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\">BẮT ĐẦU</text></svg>"
+        }
+      ]
+    },
+    "sp-btn-home": {
+      "code": "D120-SP17",
+      "key": "sp-btn-home",
+      "description": "Nút QUAY LẠI MÀN CHÀO (dùng cho cấu trúc TP Đà Nẵng)",
+      "costumes": [
+        {
+          "name": "btn-home",
+          "file": "assets/sprites/btn-home.svg",
+          "dataFormat": "svg",
+          "assetId": "5a43b34cc3a55ad14741d140b1421f82",
+          "md5ext": "5a43b34cc3a55ad14741d140b1421f82.svg",
+          "rotationCenterX": 56,
+          "rotationCenterY": 20,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"112\" height=\"40\" viewBox=\"0 0 112 40\"><rect x=\"3\" y=\"3\" width=\"106\" height=\"34\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><text x=\"56\" y=\"24\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">← QUAY LẠI</text></svg>"
+        }
+      ]
+    },
+    "sp-station-marker": {
+      "code": "D120-SP18",
+      "key": "sp-station-marker",
+      "description": "Biểu tượng trạm / mục tiêu kiểm tra (hình lục giác + sao)",
+      "costumes": [
+        {
+          "name": "marker-ok",
+          "file": "assets/sprites/marker-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "995fbd9b51744bc10f0149c6adf23a41",
+          "md5ext": "995fbd9b51744bc10f0149c6adf23a41.svg",
+          "rotationCenterX": 36,
+          "rotationCenterY": 36,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><polygon points=\"36,6 62,21 62,51 36,66 10,51 10,21\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><polygon points=\"36,18 41,29 53,31 44,39 46,51 36,45 26,51 28,39 19,31 31,29\" fill=\"#fef08a\" stroke=\"#0f172a\" stroke-width=\"1.6\"/></svg>"
+        },
+        {
+          "name": "marker-warn",
+          "file": "assets/sprites/marker-warn.svg",
+          "dataFormat": "svg",
+          "assetId": "97796b00b5048f37abbb2ba8d150a6ee",
+          "md5ext": "97796b00b5048f37abbb2ba8d150a6ee.svg",
+          "rotationCenterX": 36,
+          "rotationCenterY": 36,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><polygon points=\"36,8 64,60 8,60\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><text x=\"36\" y=\"51\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"28\" font-weight=\"bold\" fill=\"#0f172a\">!</text></svg>"
+        }
+      ]
+    }
+  },
+  "backdrops": {
+    "bg-canteen-hall": {
+      "code": "D120-BG01",
+      "key": "bg-canteen-hall",
+      "description": "Hành lang 3 phòng ăn bán trú + khu bếp (sơ đồ Thanh Khê)",
+      "name": "bg-canteen-hall",
+      "file": "assets/backdrops/bg-canteen-hall.svg",
+      "dataFormat": "svg",
+      "assetId": "15c3a9d38c50f53291b24d1e4c6621ca",
+      "md5ext": "15c3a9d38c50f53291b24d1e4c6621ca.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"44\" width=\"110\" height=\"96\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"71\" y=\"96\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#78350f\">BẾP NẠP KHAY</text><rect x=\"150\" y=\"44\" width=\"94\" height=\"84\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"197\" y=\"90\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">PHÒNG 1</text><rect x=\"260\" y=\"44\" width=\"94\" height=\"84\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.2\"/><text x=\"307\" y=\"90\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">PHÒNG 2</text><rect x=\"370\" y=\"44\" width=\"94\" height=\"84\" rx=\"8\" fill=\"#fae8ff\" stroke=\"#7e22ce\" stroke-width=\"2.2\"/><text x=\"417\" y=\"90\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#581c87\">PHÒNG 3</text><rect x=\"16\" y=\"158\" width=\"448\" height=\"148\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.4\"/><line x1=\"28\" y1=\"232\" x2=\"452\" y2=\"232\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-dasharray=\"16 12\"/><text x=\"240\" y=\"295\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">HÀNH LANG ROBOT GIAO SUẤT ĂN</text></svg>"
+    },
+    "bg-bay-terminal": {
+      "code": "D120-BG02",
+      "key": "bg-bay-terminal",
+      "description": "Bến xe điện du lịch ven vịnh 3 tuyến A – B – C",
+      "name": "bg-bay-terminal",
+      "file": "assets/backdrops/bg-bay-terminal.svg",
+      "dataFormat": "svg",
+      "assetId": "fedcd552d69cfc15e4c82315fc4f4a8c",
+      "md5ext": "fedcd552d69cfc15e4c82315fc4f4a8c.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"120\" fill=\"#bae6fd\"/><rect y=\"120\" width=\"480\" height=\"240\" fill=\"#f1f5f9\"/><rect x=\"24\" y=\"138\" width=\"132\" height=\"168\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.2\"/><text x=\"90\" y=\"162\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">TUYẾN A · CẦU SÔNG</text><rect x=\"174\" y=\"138\" width=\"132\" height=\"168\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"2.2\"/><text x=\"240\" y=\"162\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#115e59\">TUYẾN B · BÃI BIỂN</text><rect x=\"324\" y=\"138\" width=\"132\" height=\"168\" rx=\"8\" fill=\"#ffffff\" stroke=\"#b45309\" stroke-width=\"2.2\"/><text x=\"390\" y=\"162\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">TUYẾN C · BẢO TÀNG</text></svg>"
+    },
+    "bg-cold-warehouse": {
+      "code": "D120-BG03",
+      "key": "bg-cold-warehouse",
+      "description": "Sơ đồ kho lạnh 3 khu vực + trạm sạc pin tự động",
+      "name": "bg-cold-warehouse",
+      "file": "assets/backdrops/bg-cold-warehouse.svg",
+      "dataFormat": "svg",
+      "assetId": "1a7a4067faca85e1fa6b60e66d752dbf",
+      "md5ext": "1a7a4067faca85e1fa6b60e66d752dbf.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#ecfeff\"/><rect x=\"20\" y=\"48\" width=\"110\" height=\"90\" rx=\"8\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2.4\"/><text x=\"75\" y=\"96\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#713f12\">TRẠM SẠC PIN</text><rect x=\"150\" y=\"48\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.2\"/><text x=\"198\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0c4a6e\">KHU SỮA</text><rect x=\"260\" y=\"48\" width=\"96\" height=\"82\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/><text x=\"308\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#14532d\">KHU RAU</text><rect x=\"370\" y=\"48\" width=\"90\" height=\"82\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"415\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f1d1d\">KHU CÁ</text><rect x=\"20\" y=\"160\" width=\"440\" height=\"145\" rx=\"10\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.4\"/><line x1=\"145\" y1=\"160\" x2=\"145\" y2=\"305\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\"/><line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"305\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-dasharray=\"10 8\"/></svg>"
+    },
+    "bg-welcome-dn": {
+      "code": "D120-BG04",
+      "key": "bg-welcome-dn",
+      "description": "Màn hình chào chuẩn cấu trúc TP Đà Nẵng (khung sáng sạch)",
+      "name": "bg-welcome-dn",
+      "file": "assets/backdrops/bg-welcome-dn.svg",
+      "dataFormat": "svg",
+      "assetId": "dff0adfef004277a0bd1c9eedfc87930",
+      "md5ext": "dff0adfef004277a0bd1c9eedfc87930.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#eff6ff\"/><rect x=\"18\" y=\"18\" width=\"444\" height=\"324\" rx=\"16\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><rect x=\"18\" y=\"18\" width=\"444\" height=\"58\" rx=\"14\" fill=\"#1d4ed8\"/><text x=\"240\" y=\"53\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#ffffff\">D1 · THI THỬ 120 PHÚT · ĐỘI 2 EM</text><rect x=\"40\" y=\"294\" width=\"400\" height=\"32\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/><text x=\"240\" y=\"314\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">CHỌN CHỨC NĂNG HOẶC BẤM BẮT ĐẦU · PHÍM Q QUAY LẠI MÀN CHÀO</text></svg>"
+    },
+    "bg-study-board": {
+      "code": "D120-BG05",
+      "key": "bg-study-board",
+      "description": "Bảng học tương tác sạch nét (Toán / Phân số / Giờ phút)",
+      "name": "bg-study-board",
+      "file": "assets/backdrops/bg-study-board.svg",
+      "dataFormat": "svg",
+      "assetId": "e61679cf9a736a37678fadce6b297e3e",
+      "md5ext": "e61679cf9a736a37678fadce6b297e3e.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#fefce8\"/><rect x=\"24\" y=\"44\" width=\"432\" height=\"236\" rx=\"12\" fill=\"#14532d\" stroke=\"#92400e\" stroke-width=\"6\"/><rect x=\"40\" y=\"60\" width=\"400\" height=\"204\" rx=\"6\" fill=\"#166534\"/><rect y=\"300\" width=\"480\" height=\"60\" fill=\"#fde68a\"/></svg>"
+    },
+    "bg-map-grid4": {
+      "code": "D120-BG06",
+      "key": "bg-map-grid4",
+      "description": "Sa hình lưới bản đồ 4×4 kèm ký hiệu Đông-Tây-Nam-Bắc",
+      "name": "bg-map-grid4",
+      "file": "assets/backdrops/bg-map-grid4.svg",
+      "dataFormat": "svg",
+      "assetId": "eca1d7a9c7ef62badd58a58ccb5176d5",
+      "md5ext": "eca1d7a9c7ef62badd58a58ccb5176d5.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#f0fdf4\"/><rect x=\"88\" y=\"48\" width=\"260\" height=\"260\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"3\"/><line x1=\"153\" y1=\"48\" x2=\"153\" y2=\"308\" stroke=\"#86efac\" stroke-width=\"2\"/><line x1=\"218\" y1=\"48\" x2=\"218\" y2=\"308\" stroke=\"#86efac\" stroke-width=\"2\"/><line x1=\"283\" y1=\"48\" x2=\"283\" y2=\"308\" stroke=\"#86efac\" stroke-width=\"2\"/><line x1=\"88\" y1=\"113\" x2=\"348\" y2=\"113\" stroke=\"#86efac\" stroke-width=\"2\"/><line x1=\"88\" y1=\"178\" x2=\"348\" y2=\"178\" stroke=\"#86efac\" stroke-width=\"2\"/><line x1=\"88\" y1=\"243\" x2=\"348\" y2=\"243\" stroke=\"#86efac\" stroke-width=\"2\"/><circle cx=\"416\" cy=\"110\" r=\"34\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"416\" y=\"92\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">BẮC</text><text x=\"416\" y=\"136\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">NAM</text><text x=\"392\" y=\"114\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">T</text><text x=\"440\" y=\"114\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">Đ</text></svg>"
+    },
+    "bg-data-desk": {
+      "code": "D120-BG07",
+      "key": "bg-data-desk",
+      "description": "Phòng quản lý dữ liệu & kiểm kê kho/thực đơn",
+      "name": "bg-data-desk",
+      "file": "assets/backdrops/bg-data-desk.svg",
+      "dataFormat": "svg",
+      "assetId": "8ad54056db9caa4a5377b4a35cb07b57",
+      "md5ext": "8ad54056db9caa4a5377b4a35cb07b57.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"46\" width=\"440\" height=\"254\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.4\"/><line x1=\"20\" y1=\"90\" x2=\"460\" y2=\"90\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"166\" y1=\"46\" x2=\"166\" y2=\"300\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><line x1=\"314\" y1=\"46\" x2=\"314\" y2=\"300\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><text x=\"93\" y=\"73\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">NHÓM 1</text><text x=\"240\" y=\"73\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">NHÓM 2</text><text x=\"387\" y=\"73\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">NHÓM 3</text></svg>"
+    },
+    "bg-reservoir-hub": {
+      "code": "D120-BG08",
+      "key": "bg-reservoir-hub",
+      "description": "Sơ đồ hồ chứa nước và 3 kênh dẫn (Nông nghiệp / Sinh hoạt / Thủy sản)",
+      "name": "bg-reservoir-hub",
+      "file": "assets/backdrops/bg-reservoir-hub.svg",
+      "dataFormat": "svg",
+      "assetId": "143acf5a817e463e7f1a76c00e910370",
+      "md5ext": "143acf5a817e463e7f1a76c00e910370.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"130\" fill=\"#e0f2fe\"/><rect y=\"130\" width=\"480\" height=\"230\" fill=\"#dcfce7\"/><rect x=\"30\" y=\"64\" width=\"160\" height=\"140\" rx=\"12\" fill=\"#0284c7\" stroke=\"#0c4a6e\" stroke-width=\"3\"/><text x=\"110\" y=\"138\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">HỒ CHỨA CHÍNH</text><rect x=\"190\" y=\"84\" width=\"110\" height=\"20\" fill=\"#38bdf8\"/><rect x=\"300\" y=\"68\" width=\"152\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"376\" y=\"99\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#14532d\">NÔNG NGHIỆP</text><rect x=\"190\" y=\"148\" width=\"110\" height=\"20\" fill=\"#38bdf8\"/><rect x=\"300\" y=\"132\" width=\"152\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"376\" y=\"163\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">SINH HOẠT</text><rect x=\"190\" y=\"212\" width=\"110\" height=\"20\" fill=\"#38bdf8\"/><rect x=\"300\" y=\"196\" width=\"152\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#0f766e\" stroke-width=\"2\"/><text x=\"376\" y=\"227\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#115e59\">THỦY SẢN</text></svg>"
+    },
+    "bg-school-yard-sun": {
+      "code": "D120-BG09",
+      "key": "bg-school-yard-sun",
+      "description": "Sân trường quan sát bóng nắng (hướng Tây – Đông rõ ràng)",
+      "name": "bg-school-yard-sun",
+      "file": "assets/backdrops/bg-school-yard-sun.svg",
+      "dataFormat": "svg",
+      "assetId": "0a4b0cd8f2a168c83fc303b1d1291b2f",
+      "md5ext": "0a4b0cd8f2a168c83fc303b1d1291b2f.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"220\" fill=\"#dbeafe\"/><rect y=\"220\" width=\"480\" height=\"140\" fill=\"#e2e8f0\"/><path d=\"M52,200 Q240,36 428,200\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"/><circle cx=\"240\" cy=\"76\" r=\"20\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"40\" y=\"212\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">ĐÔNG (Sáng)</text><text x=\"366\" y=\"212\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">TÂY (Chiều)</text></svg>"
+    },
+    "bg-sensor-lab": {
+      "code": "D120-BG10",
+      "key": "bg-sensor-lab",
+      "description": "Sân thí nghiệm đèn cảm biến ánh sáng ngày – đêm",
+      "name": "bg-sensor-lab",
+      "file": "assets/backdrops/bg-sensor-lab.svg",
+      "dataFormat": "svg",
+      "assetId": "bc2cf11459d130b806edd9ca37c3cda8",
+      "md5ext": "bc2cf11459d130b806edd9ca37c3cda8.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"240\" height=\"230\" fill=\"#dbeafe\"/><rect x=\"240\" width=\"240\" height=\"230\" fill=\"#1e293b\"/><circle cx=\"72\" cy=\"74\" r=\"20\" fill=\"#fbbf24\"/><circle cx=\"408\" cy=\"74\" r=\"16\" fill=\"#fef08a\"/><rect y=\"230\" width=\"480\" height=\"130\" fill=\"#cbd5e1\"/><text x=\"120\" y=\"216\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">BAN NGÀY (Sáng ≥ 40)</text><text x=\"360\" y=\"216\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#fef08a\">CHIỀU TỐI (Sáng &lt; 40)</text></svg>"
+    },
+    "bg-mountain-pass": {
+      "code": "D120-BG11",
+      "key": "bg-mountain-pass",
+      "description": "Đèo mây và tuyến đường ray tàu gỗ đi qua hai ga núi",
+      "name": "bg-mountain-pass",
+      "file": "assets/backdrops/bg-mountain-pass.svg",
+      "dataFormat": "svg",
+      "assetId": "548d6a54759008b9ec43a5cfa609ff9b",
+      "md5ext": "548d6a54759008b9ec43a5cfa609ff9b.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"210\" fill=\"#e0f2fe\"/><polygon points=\"0,230 130,90 260,230\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><polygon points=\"180,230 340,74 480,230\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><rect y=\"220\" width=\"480\" height=\"140\" fill=\"#dcfce7\"/><rect y=\"246\" width=\"480\" height=\"26\" fill=\"#78350f\"/><line x1=\"0\" y1=\"252\" x2=\"480\" y2=\"252\" stroke=\"#cbd5e1\" stroke-width=\"3\"/><line x1=\"0\" y1=\"266\" x2=\"480\" y2=\"266\" stroke=\"#cbd5e1\" stroke-width=\"3\"/></svg>"
+    },
+    "bg-waterclock-island": {
+      "code": "D120-BG12",
+      "key": "bg-waterclock-island",
+      "description": "Đảo Đồng Hồ Nước cổ với 3 van thủy triều và bể trung tâm",
+      "name": "bg-waterclock-island",
+      "file": "assets/backdrops/bg-waterclock-island.svg",
+      "dataFormat": "svg",
+      "assetId": "659c28b4771a6165b76a0a5fd3685181",
+      "md5ext": "659c28b4771a6165b76a0a5fd3685181.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"190\" fill=\"#bae6fd\"/><rect y=\"190\" width=\"480\" height=\"170\" fill=\"#0ea5e9\"/><ellipse cx=\"240\" cy=\"236\" rx=\"196\" ry=\"72\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"3\"/><rect x=\"194\" y=\"138\" width=\"92\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0369a1\" stroke-width=\"3\"/><text x=\"240\" y=\"188\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0c4a6e\">THÁP NƯỚC</text><circle cx=\"110\" cy=\"224\" r=\"24\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2.4\"/><text x=\"110\" y=\"228\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0c4a6e\">VAN 1</text><circle cx=\"240\" cy=\"264\" r=\"24\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2.4\"/><text x=\"240\" y=\"268\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0c4a6e\">VAN 2</text><circle cx=\"370\" cy=\"224\" r=\"24\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2.4\"/><text x=\"370\" y=\"228\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0c4a6e\">VAN 3</text></svg>"
+    }
+  },
+  "sounds": {
+    "chime": {
+      "code": "D120-SND01",
+      "name": "chime",
+      "description": "Âm thanh báo hiệu 2 nốt (Đô-Mi) tổng hợp sóng sin 16-bit PCM nguyên bản",
+      "file": "assets/sounds/chime.wav",
+      "dataFormat": "wav",
+      "assetId": "9e75b0c908ad5b21b3bd0cfe8a1136e7",
+      "md5ext": "9e75b0c908ad5b21b3bd0cfe8a1136e7.wav",
+      "rate": 22050,
+      "sampleCount": 3990
+    }
+  }
+}
