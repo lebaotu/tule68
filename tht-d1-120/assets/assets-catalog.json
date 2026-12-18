@@ -871,6 +871,654 @@
           "rotationCenterY": 48
         }
       ]
+    },
+    "sp-math-fox": {
+      "code": "D120-SP37",
+      "key": "sp-math-fox",
+      "description": "Cáo Nhí Học Toán đeo kính (2 trạng thái: chuẩn / gợi ý)",
+      "costumes": [
+        {
+          "name": "sp-math-fox-ok",
+          "file": "assets/sprites/sp-math-fox-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "1abb8d3ea3e77253ed245de0ef554b52",
+          "md5ext": "1abb8d3ea3e77253ed245de0ef554b52.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#f59e0b\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"36,30 48,46 60,30\" fill=\"#d97706\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"54\" cy=\"36\" r=\"3\" fill=\"#0f172a\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">TOÁN HỌC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-math-fox-alt",
+          "file": "assets/sprites/sp-math-fox-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "68b1eca42827cf8a5f2b5f7c9e62f8f3",
+          "md5ext": "68b1eca42827cf8a5f2b5f7c9e62f8f3.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#f59e0b\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"36,30 48,46 60,30\" fill=\"#d97706\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"42\" cy=\"36\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"54\" cy=\"36\" r=\"3\" fill=\"#0f172a\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">GỢI Ý</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-abacus-bot": {
+      "code": "D120-SP38",
+      "key": "sp-abacus-bot",
+      "description": "Bàn Tính Thông Minh học số và phân số (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-abacus-bot-ok",
+          "file": "assets/sprites/sp-abacus-bot-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "efccead798ad5eefee4722d7d49eb3cf",
+          "md5ext": "efccead798ad5eefee4722d7d49eb3cf.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"28\" y1=\"33\" x2=\"68\" y2=\"33\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"33\" r=\"4.5\" fill=\"#ef4444\"/><circle cx=\"54\" cy=\"33\" r=\"4.5\" fill=\"#10b981\"/><line x1=\"28\" y1=\"45\" x2=\"68\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"45\" r=\"4.5\" fill=\"#f59e0b\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">SỐ HỌC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-abacus-bot-alt",
+          "file": "assets/sprites/sp-abacus-bot-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "da8765a67ce3d29c252287cb31e6b31d",
+          "md5ext": "da8765a67ce3d29c252287cb31e6b31d.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#2563eb\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"28\" y1=\"33\" x2=\"68\" y2=\"33\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"33\" r=\"4.5\" fill=\"#ef4444\"/><circle cx=\"54\" cy=\"33\" r=\"4.5\" fill=\"#10b981\"/><line x1=\"28\" y1=\"45\" x2=\"68\" y2=\"45\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"46\" cy=\"45\" r=\"4.5\" fill=\"#f59e0b\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">KIỂM TRA</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-geo-turtle": {
+      "code": "D120-SP39",
+      "key": "sp-geo-turtle",
+      "description": "Rùa Hình Học cầm thước đo góc và chu vi (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-geo-turtle-ok",
+          "file": "assets/sprites/sp-geo-turtle-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "bab9dfa8716261f15f92fa988a76b2ea",
+          "md5ext": "bab9dfa8716261f15f92fa988a76b2ea.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,25 64,49 32,49\" fill=\"#34d399\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">HÌNH HỌC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-geo-turtle-alt",
+          "file": "assets/sprites/sp-geo-turtle-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "8ce49242cf0260201291676fed0aabda",
+          "md5ext": "8ce49242cf0260201291676fed0aabda.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#10b981\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,25 64,49 32,49\" fill=\"#34d399\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">ĐỔI HƯỚNG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-word-bee": {
+      "code": "D120-SP40",
+      "key": "sp-word-bee",
+      "description": "Ong Ghép Chữ luyện từ vựng và âm vần (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-word-bee-ok",
+          "file": "assets/sprites/sp-word-bee-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "cd70fe897144a5453482ca815513f9b3",
+          "md5ext": "cd70fe897144a5453482ca815513f9b3.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#eab308\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><ellipse cx=\"48\" cy=\"38\" rx=\"16\" ry=\"10\" fill=\"#fde047\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"42\" y1=\"29\" x2=\"42\" y2=\"47\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"54\" y1=\"29\" x2=\"54\" y2=\"47\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fef9c3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">GHÉP VẦN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-word-bee-alt",
+          "file": "assets/sprites/sp-word-bee-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "6890e98d9d6c58bc0f5987c14f7983ad",
+          "md5ext": "6890e98d9d6c58bc0f5987c14f7983ad.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#eab308\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><ellipse cx=\"48\" cy=\"38\" rx=\"16\" ry=\"10\" fill=\"#fde047\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"42\" y1=\"29\" x2=\"42\" y2=\"47\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"54\" y1=\"29\" x2=\"54\" y2=\"47\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fef9c3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">NHẮC VẦN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-music-cat": {
+      "code": "D120-SP41",
+      "key": "sp-music-cat",
+      "description": "Mèo Nhạc Sĩ học tiết tấu và cao độ (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-music-cat-ok",
+          "file": "assets/sprites/sp-music-cat-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "3682f0f8618c4227c3688ae838b93be6",
+          "md5ext": "3682f0f8618c4227c3688ae838b93be6.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#8b5cf6\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"40\" cy=\"44\" r=\"5\" fill=\"#7c3aed\"/><line x1=\"45\" y1=\"44\" x2=\"45\" y2=\"27\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><line x1=\"45\" y1=\"27\" x2=\"60\" y2=\"31\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><circle cx=\"55\" cy=\"46\" r=\"5\" fill=\"#7c3aed\"/><line x1=\"60\" y1=\"46\" x2=\"60\" y2=\"31\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ede9fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">NHỊP ĐIỆU</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-music-cat-alt",
+          "file": "assets/sprites/sp-music-cat-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "fecae5d8907c1818f708d23ae0232260",
+          "md5ext": "fecae5d8907c1818f708d23ae0232260.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#8b5cf6\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"40\" cy=\"44\" r=\"5\" fill=\"#7c3aed\"/><line x1=\"45\" y1=\"44\" x2=\"45\" y2=\"27\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><line x1=\"45\" y1=\"27\" x2=\"60\" y2=\"31\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><circle cx=\"55\" cy=\"46\" r=\"5\" fill=\"#7c3aed\"/><line x1=\"60\" y1=\"46\" x2=\"60\" y2=\"31\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ede9fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">SỬA NHỊP</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-quiz-star": {
+      "code": "D120-SP42",
+      "key": "sp-quiz-star",
+      "description": "Sao Đố Vui dẫn trò học tập tương tác (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-quiz-star-ok",
+          "file": "assets/sprites/sp-quiz-star-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "534e926d5b7a1808c744537d51faf5c4",
+          "md5ext": "534e926d5b7a1808c744537d51faf5c4.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0284c7\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,24 52,34 63,34 54,40 57,50 48,44 39,50 42,40 33,34 44,34\" fill=\"#fbbf24\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">HỌC VUI</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-quiz-star-alt",
+          "file": "assets/sprites/sp-quiz-star-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "ba0ee3d807e3ce45954a69556d878223",
+          "md5ext": "ba0ee3d807e3ce45954a69556d878223.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0284c7\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,24 52,34 63,34 54,40 57,50 48,44 39,50 42,40 33,34 44,34\" fill=\"#fbbf24\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">ÔN LẠI</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-chart-bot": {
+      "code": "D120-SP43",
+      "key": "sp-chart-bot",
+      "description": "Trợ Lý Biểu Đồ tổng hợp thống kê (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-chart-bot-ok",
+          "file": "assets/sprites/sp-chart-bot-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "13e122080122e49b7b8c4941f55d0822",
+          "md5ext": "13e122080122e49b7b8c4941f55d0822.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0ea5e9\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"30\" y=\"38\" width=\"8\" height=\"12\" fill=\"#2563eb\"/><rect x=\"44\" y=\"30\" width=\"8\" height=\"20\" fill=\"#10b981\"/><rect x=\"58\" y=\"25\" width=\"8\" height=\"25\" fill=\"#f59e0b\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">THỐNG KÊ</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-chart-bot-alt",
+          "file": "assets/sprites/sp-chart-bot-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "8835eb17b285d5e5cf1a374a6ad404e3",
+          "md5ext": "8835eb17b285d5e5cf1a374a6ad404e3.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0ea5e9\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"30\" y=\"38\" width=\"8\" height=\"12\" fill=\"#2563eb\"/><rect x=\"44\" y=\"30\" width=\"8\" height=\"20\" fill=\"#10b981\"/><rect x=\"58\" y=\"25\" width=\"8\" height=\"25\" fill=\"#f59e0b\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">CẢNH BÁO</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-budget-owl": {
+      "code": "D120-SP44",
+      "key": "sp-budget-owl",
+      "description": "Thủ Quỹ Nhí cân đối chi tiêu tiết kiệm (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-budget-owl-ok",
+          "file": "assets/sprites/sp-budget-owl-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "355469a29f4fe79fe351f80b4d52c8e1",
+          "md5ext": "355469a29f4fe79fe351f80b4d52c8e1.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#059669\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"38\" r=\"12\" fill=\"#fbbf24\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"48\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Đ</text><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">NGÂN SÁCH</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-budget-owl-alt",
+          "file": "assets/sprites/sp-budget-owl-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "dd473bfca11fb13430a57e4516e7e838",
+          "md5ext": "dd473bfca11fb13430a57e4516e7e838.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#059669\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"38\" r=\"12\" fill=\"#fbbf24\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"48\" y=\"42\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Đ</text><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">VƯỢT HẠN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-stock-scanner": {
+      "code": "D120-SP45",
+      "key": "sp-stock-scanner",
+      "description": "Máy Quét Tồn Kho cảnh báo nhập bổ sung (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-stock-scanner-ok",
+          "file": "assets/sprites/sp-stock-scanner-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "576339a0ab521404c8e117e77c53cfe2",
+          "md5ext": "576339a0ab521404c8e117e77c53cfe2.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#475569\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"30\" y=\"28\" width=\"4\" height=\"20\" fill=\"#0f172a\"/><rect x=\"37\" y=\"28\" width=\"2\" height=\"20\" fill=\"#0f172a\"/><rect x=\"42\" y=\"28\" width=\"5\" height=\"20\" fill=\"#0f172a\"/><rect x=\"50\" y=\"28\" width=\"3\" height=\"20\" fill=\"#0f172a\"/><rect x=\"56\" y=\"28\" width=\"6\" height=\"20\" fill=\"#0f172a\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">KIỂM KÊ</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-stock-scanner-alt",
+          "file": "assets/sprites/sp-stock-scanner-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "8bc52875f5596c29ac850f45a6d56487",
+          "md5ext": "8bc52875f5596c29ac850f45a6d56487.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#475569\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"30\" y=\"28\" width=\"4\" height=\"20\" fill=\"#0f172a\"/><rect x=\"37\" y=\"28\" width=\"2\" height=\"20\" fill=\"#0f172a\"/><rect x=\"42\" y=\"28\" width=\"5\" height=\"20\" fill=\"#0f172a\"/><rect x=\"50\" y=\"28\" width=\"3\" height=\"20\" fill=\"#0f172a\"/><rect x=\"56\" y=\"28\" width=\"6\" height=\"20\" fill=\"#0f172a\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">NHẬP KHO</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-ballot-box": {
+      "code": "D120-SP46",
+      "key": "sp-ballot-box",
+      "description": "Hòm Phiếu Điện Tử kiểm tra đa số và túc số (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-ballot-box-ok",
+          "file": "assets/sprites/sp-ballot-box-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "c97c9df6fefa0d3bcb5e068fd6bb490e",
+          "md5ext": "c97c9df6fefa0d3bcb5e068fd6bb490e.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#6366f1\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"32\" y=\"30\" width=\"32\" height=\"20\" rx=\"3\" fill=\"#818cf8\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"38\" y1=\"36\" x2=\"58\" y2=\"36\" stroke=\"#ffffff\" stroke-width=\"2.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">BÌNH CHỌN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-ballot-box-alt",
+          "file": "assets/sprites/sp-ballot-box-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "1635f65c448090cc4b7219c0b579dd85",
+          "md5ext": "1635f65c448090cc4b7219c0b579dd85.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#6366f1\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"32\" y=\"30\" width=\"32\" height=\"20\" rx=\"3\" fill=\"#818cf8\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"38\" y1=\"36\" x2=\"58\" y2=\"36\" stroke=\"#ffffff\" stroke-width=\"2.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">CHƯA ĐỦ</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-meter-reader": {
+      "code": "D120-SP47",
+      "key": "sp-meter-reader",
+      "description": "Đồng Hồ Đo Điện Nước tính bậc thang (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-meter-reader-ok",
+          "file": "assets/sprites/sp-meter-reader-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "41042312bdd50e33e2e6bb3fed839030",
+          "md5ext": "41042312bdd50e33e2e6bb3fed839030.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#f97316\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M32,46 A16,16 0 0,1 64,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><line x1=\"48\" y1=\"46\" x2=\"58\" y2=\"34\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">BẬC THANG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-meter-reader-alt",
+          "file": "assets/sprites/sp-meter-reader-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "705806620df8279eab0253719d7cebff",
+          "md5ext": "705806620df8279eab0253719d7cebff.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#f97316\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M32,46 A16,16 0 0,1 64,46\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><line x1=\"48\" y1=\"46\" x2=\"58\" y2=\"34\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">QUÁ TẢI</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-filter-hub": {
+      "code": "D120-SP48",
+      "key": "sp-filter-hub",
+      "description": "Bộ Lọc Dữ Liệu phát hiện điểm ngoại lai (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-filter-hub-ok",
+          "file": "assets/sprites/sp-filter-hub-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "3ec4cdb1f9fd0c9883c7518a030f53b5",
+          "md5ext": "3ec4cdb1f9fd0c9883c7518a030f53b5.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0d9488\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"30,27 66,27 52,41 52,50 44,50 44,41\" fill=\"#14b8a6\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ccfbf1\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">LỌC DỮ LIỆU</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-filter-hub-alt",
+          "file": "assets/sprites/sp-filter-hub-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "529805b83c3d56eef84ff8796223e92a",
+          "md5ext": "529805b83c3d56eef84ff8796223e92a.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0d9488\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"30,27 66,27 52,41 52,50 44,50 44,41\" fill=\"#14b8a6\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ccfbf1\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">NGOẠI LAI</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-thermo-lab": {
+      "code": "D120-SP49",
+      "key": "sp-thermo-lab",
+      "description": "Nhiệt Kế Thí Nghiệm quan sát chuyển thể (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-thermo-lab-ok",
+          "file": "assets/sprites/sp-thermo-lab-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "8a5040e8f34ce7d7b2046d331474c2b4",
+          "md5ext": "8a5040e8f34ce7d7b2046d331474c2b4.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#ef4444\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"44\" y=\"24\" width=\"8\" height=\"20\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"46\" r=\"6\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">NHIỆT HỌC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-thermo-lab-alt",
+          "file": "assets/sprites/sp-thermo-lab-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "9d2243efcaf58d82a718ee28690ea113",
+          "md5ext": "9d2243efcaf58d82a718ee28690ea113.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#ef4444\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"44\" y=\"24\" width=\"8\" height=\"20\" rx=\"4\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"46\" r=\"6\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">QUÁ NGƯỠNG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-sprout-pot": {
+      "code": "D120-SP50",
+      "key": "sp-sprout-pot",
+      "description": "Chậu Cây Quang Hợp theo dõi ánh sáng và nước (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-sprout-pot-ok",
+          "file": "assets/sprites/sp-sprout-pot-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "97936e026c0a0a12a7201fefa8c22471",
+          "md5ext": "97936e026c0a0a12a7201fefa8c22471.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#16a34a\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M48,49 L48,33 M48,39 Q38,31 35,38 Q42,43 48,39 M48,35 Q58,27 61,34 Q54,39 48,35\" fill=\"#22c55e\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">SINH HỌC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-sprout-pot-alt",
+          "file": "assets/sprites/sp-sprout-pot-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "3d8095300fef3853ec050cb6265975bd",
+          "md5ext": "3d8095300fef3853ec050cb6265975bd.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#16a34a\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M48,49 L48,33 M48,39 Q38,31 35,38 Q42,43 48,39 M48,35 Q58,27 61,34 Q54,39 48,35\" fill=\"#22c55e\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">THIẾU CHẤT</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-circuit-kit": {
+      "code": "D120-SP51",
+      "key": "sp-circuit-kit",
+      "description": "Bảng Mạch Điện kiểm thử nối tiếp và song song (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-circuit-kit-ok",
+          "file": "assets/sprites/sp-circuit-kit-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "cc992c8cd47735fb632698eb1fe90a4a",
+          "md5ext": "cc992c8cd47735fb632698eb1fe90a4a.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#ca8a04\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"36\" r=\"10\" fill=\"#fde047\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"28\" y1=\"36\" x2=\"38\" y2=\"36\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><line x1=\"58\" y1=\"36\" x2=\"68\" y2=\"36\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fef9c3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">MẠCH ĐIỆN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-circuit-kit-alt",
+          "file": "assets/sprites/sp-circuit-kit-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "552ecf3d5c6adac8432c9d4f13bda3df",
+          "md5ext": "552ecf3d5c6adac8432c9d4f13bda3df.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#ca8a04\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"36\" r=\"10\" fill=\"#fde047\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"28\" y1=\"36\" x2=\"38\" y2=\"36\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><line x1=\"58\" y1=\"36\" x2=\"68\" y2=\"36\" stroke=\"#0f172a\" stroke-width=\"2.4\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fef9c3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">NGẮT CHÌ</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-weather-vane": {
+      "code": "D120-SP52",
+      "key": "sp-weather-vane",
+      "description": "Trạm Khí Tượng đo áp suất, gió và mưa (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-weather-vane-ok",
+          "file": "assets/sprites/sp-weather-vane-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "6db87bc41d00b45a098e8814de1f95d8",
+          "md5ext": "6db87bc41d00b45a098e8814de1f95d8.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0369a1\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M34,44 Q34,34 43,34 Q47,27 55,31 Q63,32 63,41 Q63,46 57,46 L37,46 Z\" fill=\"#38bdf8\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">KHÍ TƯỢNG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-weather-vane-alt",
+          "file": "assets/sprites/sp-weather-vane-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "6d5d29544d76da583fa21faeea67c2fd",
+          "md5ext": "6d5d29544d76da583fa21faeea67c2fd.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0369a1\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><path d=\"M34,44 Q34,34 43,34 Q47,27 55,31 Q63,32 63,41 Q63,46 57,46 L37,46 Z\" fill=\"#38bdf8\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">CẢNH BÃO</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-balance-beam": {
+      "code": "D120-SP53",
+      "key": "sp-balance-beam",
+      "description": "Đòn Bẩy Cân Bằng thử nghiệm mô-men lực (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-balance-beam-ok",
+          "file": "assets/sprites/sp-balance-beam-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "70ae54fc6cde8868aa064ac8f7935668",
+          "md5ext": "70ae54fc6cde8868aa064ac8f7935668.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#7c3aed\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"28\" y1=\"38\" x2=\"68\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"3\"/><polygon points=\"48,39 42,50 54,50\" fill=\"#8b5cf6\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ede9fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">CƠ HỌC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-balance-beam-alt",
+          "file": "assets/sprites/sp-balance-beam-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "fcf6e3783779b91a267573ed1555d867",
+          "md5ext": "fcf6e3783779b91a267573ed1555d867.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#7c3aed\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><line x1=\"28\" y1=\"38\" x2=\"68\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"3\"/><polygon points=\"48,39 42,50 54,50\" fill=\"#8b5cf6\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ede9fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">MẤT CÂN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-beaker-mix": {
+      "code": "D120-SP54",
+      "key": "sp-beaker-mix",
+      "description": "Cốc Thí Nghiệm đo pH, mật độ và lọc nước (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-beaker-mix-ok",
+          "file": "assets/sprites/sp-beaker-mix-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "da6dff7633f40cc48e467701a43ee3c4",
+          "md5ext": "da6dff7633f40cc48e467701a43ee3c4.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0891b2\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"36,26 60,26 64,49 32,49\" fill=\"#67e8f9\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"34\" y1=\"39\" x2=\"62\" y2=\"39\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#cffafe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">HÓA LÝ</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-beaker-mix-alt",
+          "file": "assets/sprites/sp-beaker-mix-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "0d887e11f78576e422d220c652646c82",
+          "md5ext": "0d887e11f78576e422d220c652646c82.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0891b2\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"36,26 60,26 64,49 32,49\" fill=\"#67e8f9\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"34\" y1=\"39\" x2=\"62\" y2=\"39\" stroke=\"#0284c7\" stroke-width=\"2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#cffafe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">LỆCH CHUẨN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-story-explorer": {
+      "code": "D120-SP55",
+      "key": "sp-story-explorer",
+      "description": "Bạn Nhỏ Thám Hiểm mang ba lô hành trình (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-story-explorer-ok",
+          "file": "assets/sprites/sp-story-explorer-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "38945054666c7fc871b2e0d29a4a4e49",
+          "md5ext": "38945054666c7fc871b2e0d29a4a4e49.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#ea580c\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"33\" r=\"8\" fill=\"#fde68a\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"38\" y=\"42\" width=\"20\" height=\"10\" rx=\"4\" fill=\"#fb923c\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">THÁM HIỂM</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-story-explorer-alt",
+          "file": "assets/sprites/sp-story-explorer-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "b90dc11a840c955ff2319122c9000f13",
+          "md5ext": "b90dc11a840c955ff2319122c9000f13.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#ea580c\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"48\" cy=\"33\" r=\"8\" fill=\"#fde68a\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"38\" y=\"42\" width=\"20\" height=\"10\" rx=\"4\" fill=\"#fb923c\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">NGÃ RẼ</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-lantern-kid": {
+      "code": "D120-SP56",
+      "key": "sp-lantern-kid",
+      "description": "Nghệ Nhân Nhí cầm đèn lồng phố cổ (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-lantern-kid-ok",
+          "file": "assets/sprites/sp-lantern-kid-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "5d443eec704de4409c7b0b96137c1413",
+          "md5ext": "5d443eec704de4409c7b0b96137c1413.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><ellipse cx=\"48\" cy=\"38\" rx=\"12\" ry=\"13\" fill=\"#f87171\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"48\" y1=\"25\" x2=\"48\" y2=\"51\" stroke=\"#fde047\" stroke-width=\"2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">ĐÈN LỒNG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-lantern-kid-alt",
+          "file": "assets/sprites/sp-lantern-kid-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "c7948e9a4e519ec7a85ffaca6cf9df27",
+          "md5ext": "c7948e9a4e519ec7a85ffaca6cf9df27.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#dc2626\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><ellipse cx=\"48\" cy=\"38\" rx=\"12\" ry=\"13\" fill=\"#f87171\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"48\" y1=\"25\" x2=\"48\" y2=\"51\" stroke=\"#fde047\" stroke-width=\"2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">HẾT SÁNG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-sea-turtle": {
+      "code": "D120-SP57",
+      "key": "sp-sea-turtle",
+      "description": "Rùa Biển Xanh vượt sóng bảo vệ san hô (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-sea-turtle-ok",
+          "file": "assets/sprites/sp-sea-turtle-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "64f994e09a0437a9addd637cb1ec512f",
+          "md5ext": "64f994e09a0437a9addd637cb1ec512f.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#059669\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><ellipse cx=\"48\" cy=\"38\" rx=\"15\" ry=\"10\" fill=\"#34d399\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"37\" r=\"4\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">BIỂN XANH</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-sea-turtle-alt",
+          "file": "assets/sprites/sp-sea-turtle-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "0cadebbb86485eaaad53be0ed7e323a9",
+          "md5ext": "0cadebbb86485eaaad53be0ed7e323a9.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#059669\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><ellipse cx=\"48\" cy=\"38\" rx=\"15\" ry=\"10\" fill=\"#34d399\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"37\" r=\"4\" fill=\"#10b981\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">NGUY HIỂM</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-detective-cat": {
+      "code": "D120-SP58",
+      "key": "sp-detective-cat",
+      "description": "Mèo Thám Tử cầm kính lúp tìm manh mối (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-detective-cat-ok",
+          "file": "assets/sprites/sp-detective-cat-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "2e24c30f77c14a264f6541d1c8112a45",
+          "md5ext": "2e24c30f77c14a264f6541d1c8112a45.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#4f46e5\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"45\" cy=\"36\" r=\"9\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.4\"/><line x1=\"52\" y1=\"43\" x2=\"62\" y2=\"50\" stroke=\"#1e293b\" stroke-width=\"3.2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">MANH MỐI</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-detective-cat-alt",
+          "file": "assets/sprites/sp-detective-cat-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "5ddea6a45e90bea3a037a0768f43081d",
+          "md5ext": "5ddea6a45e90bea3a037a0768f43081d.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#4f46e5\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><circle cx=\"45\" cy=\"36\" r=\"9\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.4\"/><line x1=\"52\" y1=\"43\" x2=\"62\" y2=\"50\" stroke=\"#1e293b\" stroke-width=\"3.2\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">SUY LUẬN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-sampan-boat": {
+      "code": "D120-SP59",
+      "key": "sp-sampan-boat",
+      "description": "Thuyền Gỗ Sông Hàn vượt bến cổ tích (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-sampan-boat-ok",
+          "file": "assets/sprites/sp-sampan-boat-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "6ba310e18d5923299349a44e5c2f172f",
+          "md5ext": "6ba310e18d5923299349a44e5c2f172f.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0284c7\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"28,42 68,42 60,50 36,50\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,26 48,41 62,41\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">HÀNH TRÌNH</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-sampan-boat-alt",
+          "file": "assets/sprites/sp-sampan-boat-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "1aa2cbd83cb80dab7c31bf718b620e07",
+          "md5ext": "1aa2cbd83cb80dab7c31bf718b620e07.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#0284c7\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"28,42 68,42 60,50 36,50\" fill=\"#b45309\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,26 48,41 62,41\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">SÓNG LỚN</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
+    },
+    "sp-kite-runner": {
+      "code": "D120-SP60",
+      "key": "sp-kite-runner",
+      "description": "Cánh Diều Quê Hương bay qua các chặng truyện (2 trạng thái)",
+      "costumes": [
+        {
+          "name": "sp-kite-runner-ok",
+          "file": "assets/sprites/sp-kite-runner-ok.svg",
+          "dataFormat": "svg",
+          "assetId": "43e30c61a097dc9287e347a67d0add53",
+          "md5ext": "43e30c61a097dc9287e347a67d0add53.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#db2777\" stroke=\"#0f172a\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,24 62,37 48,50 34,37\" fill=\"#f472b6\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"48\" y1=\"24\" x2=\"48\" y2=\"50\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fce7f3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#0f172a\">CÁNH DIỀU</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        },
+        {
+          "name": "sp-kite-runner-alt",
+          "file": "assets/sprites/sp-kite-runner-alt.svg",
+          "dataFormat": "svg",
+          "assetId": "bdb036d531f327bd08a76e386fc6e293",
+          "md5ext": "bdb036d531f327bd08a76e386fc6e293.svg",
+          "rotationCenterX": 48,
+          "rotationCenterY": 48,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#db2777\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><polygon points=\"48,24 62,37 48,50 34,37\" fill=\"#f472b6\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"48\" y1=\"24\" x2=\"48\" y2=\"50\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#fce7f3\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#b91c1c\">GIÓ NGƯỢC</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
+        }
+      ]
     }
   },
   "backdrops": {
@@ -1139,6 +1787,214 @@
       "rotationCenterX": 240,
       "rotationCenterY": 180,
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect width=\"480\" height=\"360\" fill=\"#eef2ff\"/><rect x=\"18\" y=\"48\" width=\"136\" height=\"92\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1d4ed8\">LÀN CHÍNH</text><rect x=\"172\" y=\"48\" width=\"136\" height=\"92\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.2\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#b45309\">LÀN DỰ PHÒNG</text><rect x=\"326\" y=\"48\" width=\"136\" height=\"92\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.2\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">KHU XẢ HÀNG CHỜ</text><rect x=\"18\" y=\"164\" width=\"444\" height=\"136\" rx=\"12\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"36\" y1=\"232\" x2=\"444\" y2=\"232\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-dasharray=\"14 10\"/><text x=\"240\" y=\"290\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRUNG TÂM ĐIỀU PHỐI TỰ ĐỘNG MỞ LÀN DỰ PHÒNG</text></svg>"
+    },
+    "bg-math-workshop": {
+      "code": "D120-BG23",
+      "key": "bg-math-workshop",
+      "name": "bg-math-workshop",
+      "description": "Xưởng Toán học tương tác 3 bảng bước giải",
+      "file": "assets/backdrops/bg-math-workshop.svg",
+      "dataFormat": "svg",
+      "assetId": "f29fdd7cbf10956445fc5b045f3a502b",
+      "md5ext": "f29fdd7cbf10956445fc5b045f3a502b.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#eff6ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">ĐỀ BÀI / MỤC TIÊU</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KHUNG THAO TÁC</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">PHẢN HỒI & ĐIỂM</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC LUYỆN TẬP TOÁN HỌC & KIỂM CHỨNG</text></svg>"
+    },
+    "bg-language-stage": {
+      "code": "D120-BG24",
+      "key": "bg-language-stage",
+      "name": "bg-language-stage",
+      "description": "Góc Ngôn ngữ & Ghép vần sáng tạo",
+      "file": "assets/backdrops/bg-language-stage.svg",
+      "dataFormat": "svg",
+      "assetId": "00ff852810939bad9a182f2c2fefa01c",
+      "md5ext": "00ff852810939bad9a182f2c2fefa01c.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#fefce8\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KHO THẺ CHỮ</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">BẢNG GHÉP TỪ</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KẾT QUẢ KIỂM TRA</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC RÈN LUYỆN NGÔN NGỮ & TƯ DUY</text></svg>"
+    },
+    "bg-geo-canvas": {
+      "code": "D120-BG25",
+      "key": "bg-geo-canvas",
+      "name": "bg-geo-canvas",
+      "description": "Bảng Hình học lưới tọa độ và đo góc",
+      "file": "assets/backdrops/bg-geo-canvas.svg",
+      "dataFormat": "svg",
+      "assetId": "9fdcb7517fbffd966cf42d7a1a8bf881",
+      "md5ext": "9fdcb7517fbffd966cf42d7a1a8bf881.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#ecfdf5\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">THÔNG SỐ HÌNH</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">LƯỚI VẼ / XOAY</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KẾT LUẬN ĐO ĐẠC</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC HÌNH HỌC TRỰC QUAN</text></svg>"
+    },
+    "bg-music-room": {
+      "code": "D120-BG26",
+      "key": "bg-music-room",
+      "name": "bg-music-room",
+      "description": "Phòng Âm nhạc và Tiết tấu tương tác",
+      "file": "assets/backdrops/bg-music-room.svg",
+      "dataFormat": "svg",
+      "assetId": "515c7603bc9ab75170d951bde9f504b8",
+      "md5ext": "515c7603bc9ab75170d951bde9f504b8.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f5f3ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">MẪU TIẾT TẤU</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KHU THỰC HÀNH</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">ĐÁNH GIÁ ĐỘ CHÍNH XÁC</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC NHỊP ĐIỆU & CAO ĐỘ</text></svg>"
+    },
+    "bg-analytics-board": {
+      "code": "D120-BG27",
+      "key": "bg-analytics-board",
+      "name": "bg-analytics-board",
+      "description": "Bảng phân tích thống kê tổng – cực trị – xu hướng",
+      "file": "assets/backdrops/bg-analytics-board.svg",
+      "dataFormat": "svg",
+      "assetId": "cd9804c9a6c032974c4d069afbb7d3ba",
+      "md5ext": "cd9804c9a6c032974c4d069afbb7d3ba.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f0f9ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">NGUỒN DỮ LIỆU</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">BỘ TÍNH CHỈ SỐ</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">QUYẾT ĐỊNH ĐỀ XUẤT</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC PHÂN TÍCH DỮ LIỆU</text></svg>"
+    },
+    "bg-budget-counter": {
+      "code": "D120-BG28",
+      "key": "bg-budget-counter",
+      "name": "bg-budget-counter",
+      "description": "Quầy kế hoạch ngân sách & chi tiêu hợp lý",
+      "file": "assets/backdrops/bg-budget-counter.svg",
+      "dataFormat": "svg",
+      "assetId": "0b96cde87f612e2e290009a19f237e66",
+      "md5ext": "0b96cde87f612e2e290009a19f237e66.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#ecfdf5\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">NGUỒN QUỸ</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">HẠNG MỤC CHỌN</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">DUYỆT / CẢNH BÁO</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC QUYẾT ĐỊNH TÀI CHÍNH HỌC ĐƯỜNG</text></svg>"
+    },
+    "bg-inventory-panel": {
+      "code": "D120-BG29",
+      "key": "bg-inventory-panel",
+      "name": "bg-inventory-panel",
+      "description": "Trung tâm kiểm kê tồn kho & định mức bổ sung",
+      "file": "assets/backdrops/bg-inventory-panel.svg",
+      "dataFormat": "svg",
+      "assetId": "8581645abc4b6ec6c50225115a2c85e8",
+      "md5ext": "8581645abc4b6ec6c50225115a2c85e8.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">NHẬP / XUẤT KHO</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">NGƯỠNG CẢNH BÁO</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">LỆNH BỔ SUNG</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC QUẢN LÝ TỒN KHO THÔNG MINH</text></svg>"
+    },
+    "bg-voting-hall": {
+      "code": "D120-BG30",
+      "key": "bg-voting-hall",
+      "name": "bg-voting-hall",
+      "description": "Hội trường bình chọn đa số và kiểm tra túc số",
+      "file": "assets/backdrops/bg-voting-hall.svg",
+      "dataFormat": "svg",
+      "assetId": "02dde7fa4e58d10a3d9886ac0add588d",
+      "md5ext": "02dde7fa4e58d10a3d9886ac0add588d.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#eef2ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">PHIẾU GHI NHẬN</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KIỂM TRA TÚC SỐ</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KẾT QUẢ CÔNG BỐ</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC TỔNG HỢP Ý KIẾN TẬP THỂ</text></svg>"
+    },
+    "bg-physics-lab": {
+      "code": "D120-BG31",
+      "key": "bg-physics-lab",
+      "name": "bg-physics-lab",
+      "description": "Phòng thí nghiệm Vật lý (Lực – Mạch – Nhiệt)",
+      "file": "assets/backdrops/bg-physics-lab.svg",
+      "dataFormat": "svg",
+      "assetId": "f1d4e5bab35e2048fee8215dc4309289",
+      "md5ext": "f1d4e5bab35e2048fee8215dc4309289.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#fff7ed\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">BIẾN ĐIỀU KHIỂN</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KHU THÍ NGHIỆM</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">ĐO ĐẠC & TRẠNG THÁI</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC MÔ PHỎNG QUY LUẬT VẬT LÝ</text></svg>"
+    },
+    "bg-bio-greenhouse": {
+      "code": "D120-BG32",
+      "key": "bg-bio-greenhouse",
+      "name": "bg-bio-greenhouse",
+      "description": "Nhà kính Sinh học quan sát hệ sinh thái",
+      "file": "assets/backdrops/bg-bio-greenhouse.svg",
+      "dataFormat": "svg",
+      "assetId": "e17566c8e9a77c5a251942f2dd68e064",
+      "md5ext": "e17566c8e9a77c5a251942f2dd68e064.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f0fdf4\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">YẾU TỐ MÔI TRƯỜNG</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">SINH VẬT / CÂY TRỒNG</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">CÂN BẰNG SINH THÁI</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC MÔ PHỎNG SINH HỌC</text></svg>"
+    },
+    "bg-earth-station": {
+      "code": "D120-BG33",
+      "key": "bg-earth-station",
+      "name": "bg-earth-station",
+      "description": "Trạm Khoa học Trái Đất & Khí tượng thủy văn",
+      "file": "assets/backdrops/bg-earth-station.svg",
+      "dataFormat": "svg",
+      "assetId": "6b3812d6296bd62c57e626244cc7505e",
+      "md5ext": "6b3812d6296bd62c57e626244cc7505e.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f0f9ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">THÔNG SỐ KHÍ QUYỂN</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">HIỆN TƯỢNG TỰ NHIÊN</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">DỰ BÁO / CẢNH BÁO</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC MÔ PHỎNG TỰ NHIÊN</text></svg>"
+    },
+    "bg-chem-bench": {
+      "code": "D120-BG34",
+      "key": "bg-chem-bench",
+      "name": "bg-chem-bench",
+      "description": "Bàn Hóa lý đo pH, mật độ và lọc nước sạch",
+      "file": "assets/backdrops/bg-chem-bench.svg",
+      "dataFormat": "svg",
+      "assetId": "c8f8b611019564cdf8ba5ccf8c3e433a",
+      "md5ext": "c8f8b611019564cdf8ba5ccf8c3e433a.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#ecfeff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#cffafe\" stroke=\"#0891b2\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">MẪU THỬ & DUNG DỊCH</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">BÌNH PHẢN ỨNG / LỌC</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">CHỈ SỐ ĐẠT CHUẨN</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC MÔ PHỎNG HÓA LÝ AN TOÀN</text></svg>"
+    },
+    "bg-danang-heritage": {
+      "code": "D120-BG35",
+      "key": "bg-danang-heritage",
+      "name": "bg-danang-heritage",
+      "description": "Hành trình di sản Đà Nẵng – Quảng Nam (Sông Hàn, Ngũ Hành Sơn)",
+      "file": "assets/backdrops/bg-danang-heritage.svg",
+      "dataFormat": "svg",
+      "assetId": "5e93cc537ad1a080ff2647606f0dab1c",
+      "md5ext": "5e93cc537ad1a080ff2647606f0dab1c.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#fff7ed\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">CHẶNG 1 · KHỞI HÀNH</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">CHẶNG 2 · THỬ THÁCH</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">CHẶNG 3 · KẾT THÚC</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">MẠCH TRUYỆN RẼ NHÁNH THEO LỰA CHỌN</text></svg>"
+    },
+    "bg-coastal-village": {
+      "code": "D120-BG36",
+      "key": "bg-coastal-village",
+      "name": "bg-coastal-village",
+      "description": "Làng biển & đảo san hô miền Trung",
+      "file": "assets/backdrops/bg-coastal-village.svg",
+      "dataFormat": "svg",
+      "assetId": "c99021c530890bad74810917ffe51c2c",
+      "md5ext": "c99021c530890bad74810917ffe51c2c.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#f0f9ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">BẾN XUẤT PHÁT</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">VÙNG BIỂN THỬ THÁCH</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KẾT CỤC HÀNH TRÌNH</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC LỰA CHỌN BẢO VỆ BIỂN ĐẢO</text></svg>"
+    },
+    "bg-school-mystery": {
+      "code": "D120-BG37",
+      "key": "bg-school-mystery",
+      "name": "bg-school-mystery",
+      "description": "Góc trường học kỳ thú & bí mật thư viện",
+      "file": "assets/backdrops/bg-school-mystery.svg",
+      "dataFormat": "svg",
+      "assetId": "a1b699caf35aee5a1833de58abfa5ed3",
+      "md5ext": "a1b699caf35aee5a1833de58abfa5ed3.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#eef2ff\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">HIỆN TRƯỜNG / GỢI Ý</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">SUY LUẬN & TÚI ĐỒ</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">LỜI GIẢI KẾT THÚC</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC PHÁ ÁN & BẢO LƯU MANH MỐI</text></svg>"
+    },
+    "bg-festival-night": {
+      "code": "D120-BG38",
+      "key": "bg-festival-night",
+      "name": "bg-festival-night",
+      "description": "Đêm hội đèn lồng và làng nghề truyền thống",
+      "file": "assets/backdrops/bg-festival-night.svg",
+      "dataFormat": "svg",
+      "assetId": "27d9098dd6660700f66131cb3ae54a89",
+      "md5ext": "27d9098dd6660700f66131cb3ae54a89.svg",
+      "rotationCenterX": 240,
+      "rotationCenterY": 180,
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"360\" viewBox=\"0 0 480 360\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"360\" fill=\"#fdf2f8\"/><rect x=\"16\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#fce7f3\" stroke=\"#be185d\" stroke-width=\"2.4\"/><text x=\"86\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">CHUẨN BỊ HỘI</text><rect x=\"170\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.4\"/><text x=\"240\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">SỰ KIỆN BẤT NGỜ</text><rect x=\"324\" y=\"74\" width=\"140\" height=\"94\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#059669\" stroke-width=\"2.4\"/><text x=\"394\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#0f172a\">KẾT THÚC ĐÊM HỘI</text><rect x=\"16\" y=\"182\" width=\"448\" height=\"128\" rx=\"12\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><line x1=\"36\" y1=\"246\" x2=\"444\" y2=\"246\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text x=\"240\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#1e293b\">TRỤC QUYẾT ĐỊNH ĐỔI KẾT CỤC</text></svg>"
     }
   },
   "sounds": {

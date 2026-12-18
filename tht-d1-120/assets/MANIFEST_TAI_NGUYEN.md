@@ -82,3 +82,24 @@ Toàn bộ nhân vật, phông nền và âm thanh dưới đây được tự t
 | `D120-BG20` | `bg-river-piers` | Hai bờ sông & bến phà điều phối chuyến | `assets/backdrops/bg-river-piers.svg` |
 | `D120-BG21` | `bg-smart-depot` | Trạm kho thông minh hai khoang & cân tải trọng | `assets/backdrops/bg-smart-depot.svg` |
 | `D120-BG22` | `bg-overflow-hub` | Trung tâm điều phối có làn chính & làn dự phòng tự động | `assets/backdrops/bg-overflow-hub.svg` |
+
+## Bổ sung tài nguyên 4 nhóm mới (Lô 2–5: Học tương tác, Dữ liệu, Khoa học, Truyện)
+
+| Mã tài nguyên | Khóa | Loại | Mô tả |
+|---|---|---|---|
+| `D120-BG23` | `bg-math-workshop` | Phông nền (SVG gốc) | Xưởng Toán học tương tác 3 bảng bước giải |
+| `D120-BG24` | `bg-language-stage` | Phông nền (SVG gốc) | Góc Ngôn ngữ & Ghép vần sáng tạo |
+| `D120-BG25` | `bg-geo-canvas` | Phông nền (SVG gốc) | Bảng Hình học lưới tọa độ và đo góc |
+| `D120-BG26` | `bg-music-room` | Phông nền (SVG gốc) | Phòng Âm nhạc và Tiết tấu tương tác |
+| `D120-BG27` | `bg-analytics-board` | Phông nền (SVG gốc) | Bảng phân tích thống kê tổng – cực trị – xu hướng |
+| `D120-BG28` | `bg-budget-counter` | Phông nền (SVG gốc) | Quầy kế hoạch ngân sách & chi tiêu hợp lý |
+| `D120-BG29` | `bg-inventory-panel` | Phông nền (SVG gốc) | Trung tâm kiểm kê tồn kho & định mức bổ sung |
+| `D120-BG30` | `bg-voting-hall` | Phông nền (SVG gốc) | Hội trường bình chọn đa số và kiểm tra túc số |
+| `D120-BG31` | `bg-physics-lab` | Phông nền (SVG gốc) | Phòng thí nghiệm Vật lý (Lực – Mạch – Nhiệt) |
+| `D120-BG32` | `bg-bio-greenhouse` | Phông nền (SVG gốc) | Nhà kính Sinh học quan sát hệ sinh thái |
+| `D120-BG33` | `bg-earth-station` | Phông nền (SVG gốc) | Trạm Khoa học Trái Đất & Khí tượng thủy văn |
+| `D120-BG34` | `bg-chem-bench` | Phông nền (SVG gốc) | Bàn Hóa lý đo pH, mật độ và lọc nước sạch |
+| `D120-BG35` | `bg-danang-heritage` | Phông nền (SVG gốc) | Hành trình di sản Đà Nẵng – Quảng Nam (Sông Hàn, Ngũ Hành Sơn) |
+| `D120-BG36` | `bg-coastal-village` | Phông nền (SVG gốc) | Làng biển & đảo san hô miền Trung |
+| `D120-BG37` | `bg-school-mystery` | Phông nền (SVG gốc) | Góc trường học kỳ thú & bí mật thư viện |
+| `D120-BG38` | `bg-festival-night` | Phông nền (SVG gốc) | Đêm hội đèn lồng và làng nghề truyền thống |

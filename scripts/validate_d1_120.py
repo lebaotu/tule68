@@ -676,9 +676,8 @@ def main():
     if len(old_codes) != 750:
         errors.append(f"Kho cũ phải giữ nguyên 750 đề, hiện thấy {len(old_codes)}")
 
-    # 2. Load 15 approved sample exams + Lô 1 (47 Robot & điều phối) = 62 exams
+    # 2. Load 15 approved sample exams + all available Lô 1..5 tracks (up to 250 exams)
     exams_15_path = BASE / "data" / "exams_15.json"
-    exams_lo1_path = BASE / "data" / "exams_lo1_robot_47.json"
     if not exams_15_path.exists():
         print("FAIL: thiếu tht-d1-120/data/exams_15.json")
         sys.exit(1)
@@ -686,20 +685,31 @@ def main():
     if len(exams_15) != 15:
         errors.append(f"Gói mẫu đã duyệt phải giữ nguyên 15 đề, hiện có {len(exams_15)}")
 
+    TRACK_BATCHES = [
+        ("Robot & điều phối", "exams_lo1_robot_47.json", "BANG_DOI_CHIEU_CO_CHE_LO1.md", {"easy": 17, "medium": 17, "hard": 16}),
+        ("Học tương tác", "exams_lo2_hoc_47.json", "BANG_DOI_CHIEU_CO_CHE_LO2.md", {"easy": 17, "medium": 16, "hard": 17}),
+        ("Dữ liệu & ra quyết định", "exams_lo3_dulieu_47.json", "BANG_DOI_CHIEU_CO_CHE_LO3.md", {"easy": 16, "medium": 17, "hard": 17}),
+        ("Mô phỏng khoa học", "exams_lo4_khoahoc_47.json", "BANG_DOI_CHIEU_CO_CHE_LO4.md", {"easy": 17, "medium": 17, "hard": 16}),
+        ("Truyện tương tác", "exams_lo5_truyen_47.json", "BANG_DOI_CHIEU_CO_CHE_LO5.md", {"easy": 17, "medium": 16, "hard": 17}),
+    ]
+
     exams = list(exams_15)
-    has_lo1 = exams_lo1_path.exists()
-    if has_lo1:
-        exams_lo1 = json.loads(exams_lo1_path.read_text(encoding="utf-8"))
-        if len(exams_lo1) != 47:
-            errors.append(f"Lô 1 (Robot & điều phối) phải có đúng 47 đề mới, hiện có {len(exams_lo1)}")
-        exams.extend(exams_lo1)
+    loaded_batches = {}
+    for tr_name, fn, comp_md, exp_counts in TRACK_BATCHES:
+        p_tr = BASE / "data" / fn
+        if p_tr.exists():
+            arr = json.loads(p_tr.read_text(encoding="utf-8"))
+            if len(arr) != 47:
+                errors.append(f"Nhóm {tr_name} ({fn}) phải có đúng 47 đề mới, hiện có {len(arr)}")
+            loaded_batches[tr_name] = (arr, comp_md, exp_counts)
+            exams.extend(arr)
 
     # 3. Check distribution
     track_lvl = Counter((e["track"], e["level"]) for e in exams)
     styles = Counter(e["style"] for e in exams)
     for tr in EXPECTED_TRACKS:
-        if has_lo1 and tr == "Robot & điều phối":
-            expected_counts = {"easy": 17, "medium": 17, "hard": 16}
+        if tr in loaded_batches:
+            expected_counts = loaded_batches[tr][2]
         else:
             expected_counts = {"easy": 1, "medium": 1, "hard": 1}
         for lv, exp_n in expected_counts.items():
@@ -718,11 +728,15 @@ def main():
         if not req_file.exists():
             errors.append(f"Thiếu tệp tài liệu: {req_file.relative_to(ROOT)}")
 
-    comp_txt = (BASE / "BANG_DOI_CHIEU_CO_CHE_LO1.md").read_text(encoding="utf-8") if (BASE / "BANG_DOI_CHIEU_CO_CHE_LO1.md").exists() else ""
-    if has_lo1:
-        for e_l1 in exams_lo1:
-            if f"`{e_l1['code']}`" not in comp_txt:
-                errors.append(f"BANG_DOI_CHIEU_CO_CHE_LO1.md thiếu dòng đối chiếu cho {e_l1['code']}")
+    for tr_name, (arr, comp_md, _) in loaded_batches.items():
+        cp = BASE / comp_md
+        if not cp.exists():
+            errors.append(f"Thiếu bảng đối chiếu luật cho {tr_name}: {cp.relative_to(ROOT)}")
+        else:
+            comp_txt = cp.read_text(encoding="utf-8")
+            for e_tr in arr:
+                if f"`{e_tr['code']}`" not in comp_txt:
+                    errors.append(f"{comp_md} thiếu dòng đối chiếu cho {e_tr['code']}")
 
     catalog = json.loads((BASE / "assets" / "assets-catalog.json").read_text(encoding="utf-8"))
     for sp_k, sp in catalog.get("sprites", {}).items():
@@ -865,9 +879,12 @@ def main():
                 errors.append(f"Phát hiện từ cấm '{m.group(0)}' trong {p.relative_to(ROOT)}")
 
     pg_dist = Counter(page_counts.values())
+    lvl_tot = Counter(e["level"] for e in exams)
     print("=== KẾT QUẢ KIỂM ĐỊNH KHO D1-120 ===")
-    print(f"Tổng số đề          : {len(exams)} (15 mẫu + {len(exams) - 15} đề Lô 1)")
-    print(f"Dòng Robot & ĐP     : Dễ={track_lvl[('Robot & điều phối', 'easy')]}, TB={track_lvl[('Robot & điều phối', 'medium')]}, NC={track_lvl[('Robot & điều phối', 'hard')]} (tổng {sum(track_lvl[('Robot & điều phối', l)] for l in ('easy','medium','hard'))})")
+    print(f"Tổng số đề          : {len(exams)} (Dễ={lvl_tot['easy']}, Trung bình={lvl_tot['medium']}, Nâng cao={lvl_tot['hard']})")
+    for tr_name, _, _, _ in TRACK_BATCHES:
+        e_n, m_n, h_n = track_lvl[(tr_name, "easy")], track_lvl[(tr_name, "medium")], track_lvl[(tr_name, "hard")]
+        print(f"  - {tr_name:<24}: Dễ={e_n:2d}, TB={m_n:2d}, NC={h_n:2d} (tổng {e_n + m_n + h_n:2d})")
     print(f"Cấu trúc đề         : Thanh Khê = {styles['thanh_khe']}, TP Đà Nẵng = {styles['da_nang']}")
     print(f"Kho 750 đề cũ       : {len(old_codes)} đề (0 trùng mã, 0 trùng tên)")
     print(f"Phân bố trang PDF   : {dict(sorted(pg_dist.items()))} (tất cả trong 2–4 trang)")
