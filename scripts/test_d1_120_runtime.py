@@ -1828,5 +1828,33 @@ def run_tracks_2_5_tests():
         print(f"\n=== GRAND TOTAL: {62 + total_extra}/250 D1-120 ANSWER .sb3 RUNTIME TESTS PASSED (100%) ===")
 
 
+def run_dot2_tests():
+    """Thực thi đồ thị khối .sb3 cho 250 đề đợt 2 (Lô 6–10), không ghi đè bảng kết quả."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from d1_120_vm_dot2 import test_lo6_vm, test_lo7_vm, test_lo8_vm, test_lo9_vm, test_lo10_vm
+
+    specs = [
+        ("exams_lo6_robot_50.json", test_lo6_vm),
+        ("exams_lo7_hoc_50.json", test_lo7_vm),
+        ("exams_lo8_dulieu_50.json", test_lo8_vm),
+        ("exams_lo9_khoahoc_50.json", test_lo9_vm),
+        ("exams_lo10_truyen_50.json", test_lo10_vm),
+    ]
+    total = 0
+    for json_name, fn in specs:
+        jpath = BASE / "data" / json_name
+        if not jpath.exists():
+            continue
+        n = 0
+        for ex in json.loads(jpath.read_text(encoding="utf-8")):
+            fn(load_vm_from_teacher_zip(ex["code"]), ex)
+            n += 1
+        total += n
+        print(f"ALL {n}/50 {json_name} ANSWER .sb3 RUNTIME TESTS PASSED")
+    print(f"\n=== DOT 2: {total}/250 ANSWER .sb3 RUNTIME TESTS PASSED ===")
+    print(f"=== GRAND TOTAL: {250 + total}/500 D1-120 ANSWER .sb3 RUNTIME TESTS PASSED ===")
+
+
 if __name__ == "__main__":
     run_all_tests()
+    run_dot2_tests()

@@ -693,8 +693,18 @@ def main():
         ("Truyện tương tác", "exams_lo5_truyen_47.json", "BANG_DOI_CHIEU_CO_CHE_LO5.md", {"easy": 17, "medium": 16, "hard": 17}),
     ]
 
+    DOT2_BATCHES = [
+        ("Robot & điều phối", "exams_lo6_robot_50.json", "BANG_DOI_CHIEU_CO_CHE_LO6.md", {"easy": 16, "medium": 17, "hard": 17}),
+        ("Học tương tác", "exams_lo7_hoc_50.json", "BANG_DOI_CHIEU_CO_CHE_LO7.md", {"easy": 17, "medium": 17, "hard": 16}),
+        ("Dữ liệu & ra quyết định", "exams_lo8_dulieu_50.json", "BANG_DOI_CHIEU_CO_CHE_LO8.md", {"easy": 17, "medium": 16, "hard": 17}),
+        ("Mô phỏng khoa học", "exams_lo9_khoahoc_50.json", "BANG_DOI_CHIEU_CO_CHE_LO9.md", {"easy": 16, "medium": 17, "hard": 17}),
+        ("Truyện tương tác", "exams_lo10_truyen_50.json", "BANG_DOI_CHIEU_CO_CHE_LO10.md", {"easy": 17, "medium": 17, "hard": 16}),
+    ]
+
     exams = list(exams_15)
     loaded_batches = {}
+    loaded_dot2 = {}
+    dot2_codes = set()
     for tr_name, fn, comp_md, exp_counts in TRACK_BATCHES:
         p_tr = BASE / "data" / fn
         if p_tr.exists():
@@ -703,15 +713,27 @@ def main():
                 errors.append(f"Nhóm {tr_name} ({fn}) phải có đúng 47 đề mới, hiện có {len(arr)}")
             loaded_batches[tr_name] = (arr, comp_md, exp_counts)
             exams.extend(arr)
+    for tr_name, fn, comp_md, add_counts in DOT2_BATCHES:
+        p_tr = BASE / "data" / fn
+        if p_tr.exists():
+            arr = json.loads(p_tr.read_text(encoding="utf-8"))
+            if len(arr) != 50:
+                errors.append(f"Đợt 2 nhóm {tr_name} ({fn}) phải có đúng 50 đề mới, hiện có {len(arr)}")
+            loaded_dot2[tr_name] = (arr, comp_md, add_counts)
+            dot2_codes.update(e["code"] for e in arr)
+            exams.extend(arr)
 
     # 3. Check distribution
     track_lvl = Counter((e["track"], e["level"]) for e in exams)
     styles = Counter(e["style"] for e in exams)
     for tr in EXPECTED_TRACKS:
         if tr in loaded_batches:
-            expected_counts = loaded_batches[tr][2]
+            expected_counts = dict(loaded_batches[tr][2])
         else:
             expected_counts = {"easy": 1, "medium": 1, "hard": 1}
+        if tr in loaded_dot2:
+            for lv, dn in loaded_dot2[tr][2].items():
+                expected_counts[lv] += dn
         for lv, exp_n in expected_counts.items():
             if track_lvl[(tr, lv)] != exp_n:
                 errors.append(f"Phân bổ sai ở ({tr}, {lv}): {track_lvl[(tr, lv)]} != {exp_n}")
@@ -728,7 +750,7 @@ def main():
         if not req_file.exists():
             errors.append(f"Thiếu tệp tài liệu: {req_file.relative_to(ROOT)}")
 
-    for tr_name, (arr, comp_md, _) in loaded_batches.items():
+    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()):
         cp = BASE / comp_md
         if not cp.exists():
             errors.append(f"Thiếu bảng đối chiếu luật cho {tr_name}: {cp.relative_to(ROOT)}")
@@ -737,6 +759,8 @@ def main():
             for e_tr in arr:
                 if f"`{e_tr['code']}`" not in comp_txt:
                     errors.append(f"{comp_md} thiếu dòng đối chiếu cho {e_tr['code']}")
+    if loaded_dot2 and not (BASE / "RA_SOAT_CHONG_TRUNG_DOT2.md").exists():
+        errors.append("Thiếu bảng rà trùng đợt 2: tht-d1-120/RA_SOAT_CHONG_TRUNG_DOT2.md")
 
     catalog = json.loads((BASE / "assets" / "assets-catalog.json").read_text(encoding="utf-8"))
     for sp_k, sp in catalog.get("sprites", {}).items():
@@ -845,6 +869,12 @@ def main():
             else:
                 seen_engines[eng] = code
 
+        # Đợt 2 extra quality checks:
+        if code in dot2_codes and ex["track"] == "Mô phỏng khoa học":
+            ex_blob = json.dumps(ex, ensure_ascii=False).lower()
+            if "quy ước đơn giản hóa" not in ex_blob:
+                errors.append(f"{code}: Mô phỏng khoa học đợt 2 phải ghi rõ 'Quy ước đơn giản hóa'")
+
         # Teacher ZIP check (answer .sb3, marking guide, test table)
         gv_zip = BASE / "goi-giao-vien" / f"{code}_GiaoVien.zip"
         if not gv_zip.exists():
@@ -869,6 +899,11 @@ def main():
                             errors.append(f"{code}: TRÙNG HÀNH VI CHÍNH .sb3 ({cfp}) với {seen_core_fps[cfp]}")
                         else:
                             seen_core_fps[cfp] = code
+                        if code in dot2_codes and ex["level"] == "hard":
+                            blks = pj["targets"][1].get("blocks", {})
+                            ctrl_ops = sum(1 for b in blks.values() if b.get("opcode") in ("control_if", "control_if_else", "control_repeat", "control_repeat_until"))
+                            if ctrl_ops < 4:
+                                errors.append(f"{code}: đề Nâng cao đợt 2 quá đơn giản (chỉ có {ctrl_ops} khối rẽ nhánh/vòng lặp)")
 
     # 6. Forbidden words / AI branding scan across all text/md/json/svg files in tht-d1-120
     for p in BASE.rglob("*"):
