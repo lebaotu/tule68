@@ -1622,7 +1622,7 @@ def write_pdf(path, exam, figs):
     pdf.multi_cell(0, 5.5, "Bạn B: " + exam["teamSplit"]["B"])
     pdf.multi_cell(0, 5.5, "Cùng ráp: " + exam["teamSplit"]["merge"])
     pdf.ln(1)
-    for row in exam["testRows"]:
+    for row in exam.get("studentTests", exam["testRows"]):
         pdf.multi_cell(0, 5.5, f"• {row[0]}: {row[1]} → {row[2]}")
     pdf.ln(1)
     pdf.set_font("TNR", "I", 10)
