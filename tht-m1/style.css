@@ -232,3 +232,5 @@ body,.app-shell,.main-wrap,#viewer,#pages,.page{margin:0!important;padding-top:0
 #unitNotice{display:block;color:var(--red);margin-top:.25rem}
 .unit-actions{margin-top:.9rem;flex-wrap:wrap}
 .head> b{overflow-wrap:anywhere}
+
+.paper-solution{white-space:pre-line}

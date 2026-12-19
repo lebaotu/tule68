@@ -23,3 +23,7 @@ node tht-m1/test-sync.cjs
 ```
 
 Có thể đặt `M1_CHROMIUM` thành đường dẫn Chromium đã cài. Bộ kiểm chạy bản sao trên localhost với PIN thử riêng, kiểm bản nháp ở 390/1280 px, PIN sai và hủy, lưu/ẩn tên, mở đề cũ/lịch sử, In/Word/PDF, đổi ngôn ngữ và thao tác logo. Không kiểm PIN thật hoặc đồng bộ trực tiếp với Drive.
+
+## Lô câu hỏi 01
+
+100 câu lô 01 nằm ở `nguon/lo01/07.json`, `13.json`, `15.json`. Tìm theo mã `M1-L01-…`, sửa đề/đáp án/lời giải cùng nhau rồi chạy `python scripts/build_m1_lo01.py` để sinh lại `data/lo01.js` và bảng [ma trận](nguon/lo01/MA_TRAN.md). Lời giải có thể xuống dòng; trình xem, in, PDF và Word giữ các đoạn. [Báo cáo kiểm định](nguon/lo01/KIEM_DINH.md) ghi phân bố, cách tái tạo hình và các ca kiểm độc lập. Kho nhập riêng và đề cũ không bị thay thế.
