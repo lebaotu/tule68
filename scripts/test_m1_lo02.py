@@ -40,10 +40,10 @@ def migration(browser, url):
             scenario,
         )
         enter(p, url)
-        sizes = dict(normal=730, edited=730, deleted=429, partial=729, imported=430)
+        sizes = dict(normal=1030, edited=1030, deleted=429, partial=1029, imported=430)
         assert p.evaluate("bank.length") == sizes[scenario], scenario
         if scenario == "normal":
-            assert p.evaluate("ready(bank,{}).length") == 700
+            assert p.evaluate("ready(bank,{}).length") == 1000
             old = p.evaluate("async () => (await examStore.get(db,['2025-2026','913'])).parts")
             assert old[1][0] == p.evaluate("M1_BANK.find(q=>q.id==='V2-05-01')")
             p.click("#historyTab")
@@ -60,11 +60,11 @@ def migration(browser, url):
             submit_pin(p, FIXTURE_PIN)
             p.locator("#tools").wait_for()
             assert p.evaluate(
-                "bank.length===728&&!bank.some(q=>['V2-05-01','M1-L02-14-001'].includes(q.id))"
+                "bank.length===1028&&!bank.some(q=>['V2-05-01','M1-L02-14-001'].includes(q.id))"
             )
         if scenario == "edited":
             assert p.evaluate("bank.find(q=>q.id==='V2-05-01').deBai") == "Câu đã sửa"
-            assert p.evaluate("ready(bank,{}).length") == 699
+            assert p.evaluate("ready(bank,{}).length") == 999
         if scenario == "deleted":
             assert p.evaluate("!bank.some(q=>q.id==='V2-05-01')")
         if scenario == "partial":
@@ -101,14 +101,14 @@ def revised_towers(browser, url):
     p.close()
 
 
-def draw(browser, url, width):
+def draw(browser, url, width, topics=("04", "06", "14"), prefix="M1-L02-"):
     p = browser.new_page(viewport={"width": width, "height": 960}, accept_downloads=True)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     enter(p, url)
-    assert p.evaluate("bank.length===730&&ready(bank,{}).length===700&&M1_LO02.every(valid)")
+    assert p.evaluate("bank.length===1030&&ready(bank,{}).length===1000&&M1_LO02.every(valid)")
     saved = []
-    for topic in ("04", "06", "14"):
+    for topic in topics:
         p.select_option("#quickTopic", topic)
         p.fill("#one", "12")
         p.fill("#three", "8")
@@ -119,10 +119,10 @@ def draw(browser, url, width):
         assert list(map(len, parts)) == [12, 8]
         questions = sum(parts, [])
         assert all(q["chuyenDe"] == topic for q in questions)
-        new = [q for q in questions if q["id"].startswith("M1-L02-")]
+        new = [q for q in questions if q["id"].startswith(prefix)]
         assert new
         saved.append((exam["code"], parts))
-        if topic == "14":
+        if topic == topics[-1]:
             p.evaluate("window.print=()=>{window.didPrint=true}")
             p.click("#print")
             assert p.evaluate("window.didPrint")
