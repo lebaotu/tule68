@@ -64,7 +64,7 @@
 
   function headingLines(exam) {
     return [unitName(exam), String(exam.contestName || '').trim() || DEFAULT_CONTEST,
-      'Năm học ' + (String(exam.year || '').trim() || '2026-2027')].filter(Boolean);
+      'NĂM HỌC ' + (String(exam.year || '').trim() || '2026-2027')].filter(Boolean);
   }
 
   function headingLeftHtml(exam) {
