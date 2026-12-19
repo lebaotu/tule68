@@ -1865,3 +1865,5 @@ if __name__ == "__main__":
     run_all_tests()
     run_dot2_tests()
     run_dot3_tests()
+    from d1_120_vm_traffic import test_school_gate_order
+    test_school_gate_order(load_vm_from_teacher_zip)

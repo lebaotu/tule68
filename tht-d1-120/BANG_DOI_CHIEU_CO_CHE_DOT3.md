@@ -5,7 +5,7 @@ Dấu vân tay hành vi được đối chiếu với 500 đề đã duyệt tr�
 | Mã | Mức | Kiểu | Mốc | Luật | Ca biên | Ca đúng |
 |---|---|---|---|---|---|---|
 | `D1-120-M168` | Trung bình | Kiểu phường Thanh Khê | Phân loại rác | Chỉ chốt ca khi cả ba điểm thu gom đều đã có người trực | Bấm 4 | Bấm 1, 2, 3, 4 |
-| `D1-120-H167` | Nâng cao | Kiểu TP Đà Nẵng | Tháng an toàn giao thông | Khi cả người đi bộ và xe đang chờ, phục vụ người đi bộ trước | Bấm 1 | Bấm 3, 3 |
+| `D1-120-H167` | Nâng cao | Kiểu TP Đà Nẵng | Tháng an toàn giao thông | Người đi bộ đi trước. Chỉ ghi lượt an toàn nếu thực sự phục vụ một người hoặc một xe. | Bấm 1 | Bấm 3, 3 |
 | `D1-120-E177` | Dễ | Kiểu TP Đà Nẵng | Môi trường xanh sạch đẹp | Chỉ nộp khi đủ hai điểm đã kiểm và dụng cụ đã về tủ | Bấm 1, 2, 3, 4 | Bấm 1, 2, 3, 1, 4 |
 | `D1-120-E178` | Dễ | Kiểu phường Thanh Khê | Vườn trường | Hai luống cần đúng hai nhãn khác nhau | Bấm 2, 3, 1 | Bấm 2, 1, 3 |
 | `D1-120-E179` | Dễ | Kiểu TP Đà Nẵng | Tiết kiệm nước | Chốt sau khi rót và đóng vòi | Bấm 1, 2, 3 | Bấm 1, 2, 1, 3 |
@@ -26,8 +26,8 @@ Dấu vân tay hành vi được đối chiếu với 500 đề đã duyệt tr�
 | `D1-120-M181` | Trung bình | Kiểu phường Thanh Khê | Vườn trường | Lấy phần tử ở cuối hàng, luật 20 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-M182` | Trung bình | Kiểu TP Đà Nẵng | Phân loại rác | Lấy phần tử ở cuối hàng, luật 23 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-M183` | Trung bình | Kiểu phường Thanh Khê | Tiết kiệm nước | Lấy phần tử ở đầu hàng, luật 25 | Bấm 2 | Bấm 1, 1, 1 |
-| `D1-120-M184` | Trung bình | Kiểu TP Đà Nẵng | Tháng an toàn giao thông | Lấy phần tử ở đầu hàng, luật 26 | Bấm 2 | Bấm 1, 1, 1 |
-| `D1-120-M185` | Trung bình | Kiểu phường Thanh Khê | Đường đến trường | Lấy phần tử ở đầu hàng, luật 27 | Bấm 2 | Bấm 1, 1, 1 |
+| `D1-120-M184` | Trung bình | Kiểu TP Đà Nẵng | Tháng an toàn giao thông | Không lấy thẻ xe khi hàng người đi bộ còn thẻ. | Bấm 2 | Bấm 1, 1, 2 |
+| `D1-120-M185` | Trung bình | Kiểu phường Thanh Khê | Đường đến trường | Lượt bộ cần tín hiệu đi bộ; lượt xe cần tín hiệu xe và không còn người chờ. | Bấm 1, 3 | Bấm 2, 1, 3 |
 | `D1-120-M186` | Trung bình | Kiểu TP Đà Nẵng | Sinh hoạt Đội Thiếu niên | Lấy phần tử ở đầu hàng, luật 28 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-M187` | Trung bình | Kiểu phường Thanh Khê | Kế hoạch nhỏ | Lấy phần tử ở đầu hàng, luật 29 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-M188` | Trung bình | Kiểu TP Đà Nẵng | Hoạt động trải nghiệm | Lấy phần tử ở đầu hàng, luật 30 | Bấm 2 | Bấm 1, 1, 1 |
@@ -35,8 +35,8 @@ Dấu vân tay hành vi được đối chiếu với 500 đề đã duyệt tr�
 | `D1-120-M190` | Trung bình | Kiểu TP Đà Nẵng | Vườn trường | Lấy phần tử ở đầu hàng, luật 35 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-M191` | Trung bình | Kiểu phường Thanh Khê | Phân loại rác | Lấy phần tử ở cuối hàng, luật 37 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-M192` | Trung bình | Kiểu TP Đà Nẵng | Tiết kiệm nước | Lấy phần tử ở cuối hàng, luật 38 | Bấm 2 | Bấm 1, 1, 1 |
-| `D1-120-M193` | Trung bình | Kiểu phường Thanh Khê | Tháng an toàn giao thông | Lấy phần tử ở cuối hàng, luật 39 | Bấm 2 | Bấm 1, 1, 1 |
-| `D1-120-M194` | Trung bình | Kiểu TP Đà Nẵng | Đường đến trường | Lấy phần tử ở cuối hàng, luật 40 | Bấm 2 | Bấm 1, 1, 1 |
+| `D1-120-M193` | Trung bình | Kiểu phường Thanh Khê | Tháng an toàn giao thông | Chọn loại rồi xác nhận; sai loại giữ nguyên hàng và không ghi điểm. | Bấm 2, 3 | Bấm 1, 3, 2, 3 |
+| `D1-120-M194` | Trung bình | Kiểu TP Đà Nẵng | Đường đến trường | Không cho xe rời hàng khi còn người đi bộ; chỉ chốt sổ sau khi hàng rỗng. | Bấm 2, 3 | Bấm 1, 2, 2, 3 |
 | `D1-120-M195` | Trung bình | Kiểu phường Thanh Khê | Sinh hoạt Đội Thiếu niên | Lấy phần tử ở cuối hàng, luật 41 | Bấm 2 | Bấm 1, 1, 1 |
 | `D1-120-H179` | Nâng cao | Kiểu TP Đà Nẵng | Kế hoạch nhỏ | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 8 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H180` | Nâng cao | Kiểu phường Thanh Khê | Hoạt động trải nghiệm | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 9 | Bấm 1 | Bấm 3, 3 |
@@ -44,8 +44,8 @@ Dấu vân tay hành vi được đối chiếu với 500 đề đã duyệt tr�
 | `D1-120-H182` | Nâng cao | Kiểu phường Thanh Khê | Vườn trường | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 11 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H183` | Nâng cao | Kiểu TP Đà Nẵng | Phân loại rác | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 12 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H184` | Nâng cao | Kiểu phường Thanh Khê | Tiết kiệm nước | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 13 | Bấm 1 | Bấm 3, 3 |
-| `D1-120-H185` | Nâng cao | Kiểu TP Đà Nẵng | Tháng an toàn giao thông | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 14 | Bấm 1 | Bấm 3, 3 |
-| `D1-120-H186` | Nâng cao | Kiểu phường Thanh Khê | Đường đến trường | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 15 | Bấm 1 | Bấm 3, 3 |
+| `D1-120-H185` | Nâng cao | Kiểu TP Đà Nẵng | Tháng an toàn giao thông | Phục vụ người đi bộ trước và kiểm cả đầu, cuối lẫn số dòng sổ khi chốt. | Bấm 1, 4 | Bấm 3, 3, 1, 4 |
+| `D1-120-H186` | Nâng cao | Kiểu phường Thanh Khê | Đường đến trường | Khi có người mới, kiểm lại hàng đi bộ trước khi mời xe. Ca đạt có đúng ba lượt phục vụ. | Bấm 3, 2 | Bấm 3, 1, 3, 2 |
 | `D1-120-H187` | Nâng cao | Kiểu TP Đà Nẵng | Sinh hoạt Đội Thiếu niên | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 16 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H188` | Nâng cao | Kiểu phường Thanh Khê | Kế hoạch nhỏ | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 17 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H189` | Nâng cao | Kiểu TP Đà Nẵng | Hoạt động trải nghiệm | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 18 | Bấm 1 | Bấm 3, 3 |
@@ -53,7 +53,7 @@ Dấu vân tay hành vi được đối chiếu với 500 đề đã duyệt tr�
 | `D1-120-H191` | Nâng cao | Kiểu TP Đà Nẵng | Vườn trường | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 20 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H192` | Nâng cao | Kiểu phường Thanh Khê | Phân loại rác | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 21 | Bấm 1 | Bấm 3, 3 |
 | `D1-120-H193` | Nâng cao | Kiểu TP Đà Nẵng | Tiết kiệm nước | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 22 | Bấm 1 | Bấm 3, 3 |
-| `D1-120-H194` | Nâng cao | Kiểu phường Thanh Khê | Tháng an toàn giao thông | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 23 | Bấm 1 | Bấm 3, 3 |
+| `D1-120-H194` | Nâng cao | Kiểu phường Thanh Khê | Tháng an toàn giao thông | Người đi bộ qua trước; chốt lối đi bộ đã trống rồi mới xử lý xe chờ. | Bấm 3, 3 | Bấm 3, 1, 3 |
 | `D1-120-M169` | Trung bình | Kiểu TP Đà Nẵng | Đổi sách | Hai bạn đổi sách lần lượt, bạn vừa đổi không được đổi tiếp ngay | Bấm a, a | Bấm a, b, a |
 | `D1-120-H168` | Nâng cao | Kiểu phường Thanh Khê | Cải tiến | Hai mẫu cầu giấy chỉ được chốt khi cùng đạt đúng ngưỡng vật liệu | Bấm 3 | Bấm 4, 4, 4, 1, 3 |
 | `D1-120-E184` | Dễ | Kiểu phường Thanh Khê | Ngày hội Văn hóa đọc | Trình kết chỉ khi đã lưu dấu | Bấm 2, 1, 3, 4 | Bấm 1, 2, 3, 4 |

@@ -2993,7 +2993,7 @@
     "levelLabel": "Nâng cao",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "CỔNG TRƯỜNG AN TOÀN: KHI CẢ NGƯỜI ĐI BỘ VÀ XE ĐANG CHỜ, PHỤC VỤ NGƯỜI ĐI BỘ TRƯỚC",
+    "title": "LƯỢT AN TOÀN TRƯỚC CỔNG",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H167",
@@ -3030,22 +3030,22 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "CỔNG TRƯỜNG AN TOÀN: KHI CẢ NGƯỜI ĐI BỘ VÀ XE ĐANG CHỜ, PHỤC VỤ NGƯỜI ĐI BỘ TRƯỚC — Tháng an toàn giao thông | Khi cả người đi bộ và xe đang chờ, phục vụ người đi bộ trước | Phím 1 (Gọi xe khi chưa hết khách bộ): nếu Người đi bộ bằng 0 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 3 (Phục vụ đúng ưu tiên): nếu Người đi bộ lớn hơn 0 và Xe đón lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 1",
+    "signature": "LƯỢT AN TOÀN TRƯỚC CỔNG — Tháng an toàn giao thông | Người đi bộ đi trước. Chỉ ghi lượt an toàn nếu thực sự phục vụ một người hoặc một xe. | Phím 1 (Xin cho xe qua): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 3 (Phục vụ lượt tiếp theo): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 1",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tháng an toàn giao thông dùng luật uu-tien-bo, không dùng lại đề cũ."
+      "Tháng an toàn giao thông dùng luật uu-tien-co-luot, không dùng lại đề cũ."
     ],
-    "diagramNote": "Khi cả người đi bộ và xe đang chờ, phục vụ người đi bộ trước",
+    "diagramNote": "Người đi bộ đi trước. Chỉ ghi lượt an toàn nếu thực sự phục vụ một người hoặc một xe.",
     "midBanner": "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tháng an toàn giao thông",
     "source": "",
-    "context": "Trong Tháng an toàn giao thông, tổ trật tự cổng trường điều phối chỗ đón trả. Người đi bộ được phục vụ trước xe. Bài không có biến tốc độ và không cộng điểm theo xe đi nhanh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Mô hình có một người đi bộ và một xe chờ. Khi còn người đi bộ, xử lý họ trước. Mời xe quá sớm không làm xe rời hàng và không ghi lượt an toàn. Khi cả hai đã qua, dừng tính điểm. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Gọi xe khi chưa hết khách bộ): nếu Người đi bộ bằng 0 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
-      "Phím 3 (Phục vụ đúng ưu tiên): nếu Người đi bộ lớn hơn 0 và Xe đón lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 1 (Xin cho xe qua): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 3 (Phục vụ lượt tiếp theo): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
       "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
@@ -3087,6 +3087,11 @@
         "Ca đúng",
         "Bấm 3, 3",
         "Trạng thái = Hoàn thành"
+      ],
+      [
+        "Sau lượt đầu",
+        "Bấm 3 một lần",
+        "Người đi bộ = 0, Xe đón = 1, Lượt an toàn = 1; chưa hoàn thành"
       ],
       [
         "Làm lại",
@@ -4326,63 +4331,74 @@
     "levelLabel": "Nâng cao",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "CỔNG TRƯỜNG AN TOÀN: KHI ƯU TIÊN VÀ VIỆC THƯỜNG CÙNG CHỜ, XỬ LÝ THEO THỨ TỰ ĐÃ CHỌN, LUẬT 14",
+    "title": "NHẬT KÝ NHƯỜNG ĐƯỜNG",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H185",
     "params": {
       "edgeKeys": [
-        "1"
+        "1",
+        "4"
       ],
       "okKeys": [
         "3",
-        "3"
+        "3",
+        "1",
+        "4"
       ],
       "edgeVars": {
-        "Người đi bộ": 1,
+        "Người đi bộ": 2,
         "Xe đón": 1,
         "Lượt an toàn": 0,
-        "Lượt sai ưu tiên": 1,
-        "Đang giữ": 0,
+        "Lượt sai ưu tiên": 2,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
         "Người đi bộ": 0,
-        "Xe đón": 1,
-        "Lượt an toàn": 2,
+        "Xe đón": 0,
+        "Lượt an toàn": 4,
         "Lượt sai ưu tiên": 0,
-        "Đang giữ": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Người đi bộ": 1,
+        "Người đi bộ": 2,
         "Xe đón": 1,
         "Lượt an toàn": 0,
         "Lượt sai ưu tiên": 0,
-        "Đang giữ": 0,
         "Trạng thái": "Màn chào"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Thứ tự qua": []
+      },
+      "okLists": {
+        "Thứ tự qua": [
+          "Đi bộ",
+          "Đi bộ",
+          "Xe"
+        ]
+      },
+      "resetLists": {
+        "Thứ tự qua": []
+      }
     },
-    "signature": "CỔNG TRƯỜNG AN TOÀN: KHI ƯU TIÊN VÀ VIỆC THƯỜNG CÙNG CHỜ, XỬ LÝ THEO THỨ TỰ ĐÃ CHỌN, LUẬT 14 — Tháng an toàn giao thông | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 14 | Phím 1 (Thử xử lý khi chưa đúng thế): nếu Người đi bộ bằng 0 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 3 (Xử lý theo thứ tự ưu tiên): nếu Người đi bộ lớn hơn 0 và Xe đón lớn hơn 0 và Đang giữ bằng 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì tăng Đang giữ thêm 1; tăng Lượt an toàn thêm 1; ngược lại nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 1",
+    "signature": "NHẬT KÝ NHƯỜNG ĐƯỜNG — Tháng an toàn giao thông | Phục vụ người đi bộ trước và kiểm cả đầu, cuối lẫn số dòng sổ khi chốt. | Phím 1 (Xin mời xe): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; thêm «Xe» vào cuối Thứ tự qua; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 3 (Mời người đi bộ): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; thêm «Đi bộ» vào cuối Thứ tự qua; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 3",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tháng an toàn giao thông dùng luật uu-tien, không dùng lại đề cũ."
+      "Tháng an toàn giao thông dùng luật giao-thong-h185, không dùng lại đề cũ."
     ],
-    "diagramNote": "Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 14",
+    "diagramNote": "Phục vụ người đi bộ trước và kiểm cả đầu, cuối lẫn số dòng sổ khi chốt.",
     "midBanner": "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tháng an toàn giao thông",
     "source": "",
-    "context": "Trong Tháng an toàn giao thông, tổ trật tự cổng trường điều phối chỗ đón trả. Người đi bộ được phục vụ trước xe. Bài không có biến tốc độ và không cộng điểm theo xe đi nhanh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Có hai người đi bộ và một xe. Chương trình ghi vào sổ từng lượt đã qua; sau khi hoàn tất, chốt với đúng thứ tự. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Thử xử lý khi chưa đúng thế): nếu Người đi bộ bằng 0 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
-      "Phím 3 (Xử lý theo thứ tự ưu tiên): nếu Người đi bộ lớn hơn 0 và Xe đón lớn hơn 0 và Đang giữ bằng 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì tăng Đang giữ thêm 1; tăng Lượt an toàn thêm 1; ngược lại nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
-      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Xin mời xe): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; thêm «Xe» vào cuối Thứ tự qua; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 3 (Mời người đi bộ): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; thêm «Đi bộ» vào cuối Thứ tự qua; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 4 (Chốt nhật ký): nếu độ dài danh sách Thứ tự qua bằng 3 và phần tử đầu của Thứ tự qua là «Đi bộ» và phần tử cuối của Thứ tự qua là «Xe» thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 3 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
       "Không tạo biến tốc độ. Không cộng điểm khi xe đi nhanh."
@@ -4416,12 +4432,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 1",
+        "Bấm 1, 4",
         "Lượt an toàn chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 3, 3",
+        "Bấm 3, 3, 1, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -4438,7 +4454,7 @@
     "variables": [
       {
         "name": "Người đi bộ",
-        "init": 1
+        "init": 2
       },
       {
         "name": "Xe đón",
@@ -4453,15 +4469,16 @@
         "init": 0
       },
       {
-        "name": "Đang giữ",
-        "init": 0
-      },
-      {
         "name": "Trạng thái",
         "init": "Màn chào"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Thứ tự qua",
+        "init": []
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
@@ -4488,7 +4505,7 @@
       "fig2": "assets/minh-hoa/D1-120-H185-2.svg",
       "fig3": "assets/minh-hoa/D1-120-H185-3.svg"
     },
-    "data_line": "Khởi tạo: Người đi bộ = 1; Xe đón = 1; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Đang giữ = 0; Trạng thái = Màn chào. Mục tiêu: Lượt an toàn lớn hơn 1.",
+    "data_line": "Khởi tạo: Người đi bộ = 2; Xe đón = 1; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Trạng thái = Màn chào; Thứ tự qua = rỗng. Mục tiêu: Lượt an toàn lớn hơn 3.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -4500,7 +4517,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1",
+        "Bấm 1, 4",
         "#b45309"
       ]
     ],
@@ -4519,63 +4536,67 @@
     "levelLabel": "Nâng cao",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐƯỜNG ĐẾN TRƯỜNG: KHI ƯU TIÊN VÀ VIỆC THƯỜNG CÙNG CHỜ, XỬ LÝ THEO THỨ TỰ ĐÃ CHỌN, LUẬT 15",
+    "title": "CẬP NHẬT LƯỢT QUA VẠCH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H186",
     "params": {
       "edgeKeys": [
-        "1"
+        "3",
+        "2"
       ],
       "okKeys": [
         "3",
-        "3"
+        "1",
+        "3",
+        "2"
       ],
       "edgeVars": {
-        "Việc ưu tiên": 1,
-        "Việc thường": 1,
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 1,
-        "Đang giữ": 0,
+        "Người đi bộ": 0,
+        "Xe đón": 1,
+        "Lượt an toàn": 1,
+        "Lượt sai ưu tiên": 1,
+        "Đã nhận lượt mới": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Việc ưu tiên": 0,
-        "Việc thường": 1,
-        "Lượt qua đường": 2,
-        "Lượt vượt hàng": 0,
-        "Đang giữ": 1,
+        "Người đi bộ": 0,
+        "Xe đón": 0,
+        "Lượt an toàn": 3,
+        "Lượt sai ưu tiên": 0,
+        "Đã nhận lượt mới": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Việc ưu tiên": 1,
-        "Việc thường": 1,
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 0,
-        "Đang giữ": 0,
+        "Người đi bộ": 1,
+        "Xe đón": 1,
+        "Lượt an toàn": 0,
+        "Lượt sai ưu tiên": 0,
+        "Đã nhận lượt mới": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐƯỜNG ĐẾN TRƯỜNG: KHI ƯU TIÊN VÀ VIỆC THƯỜNG CÙNG CHỜ, XỬ LÝ THEO THỨ TỰ ĐÃ CHỌN, LUẬT 15 — Đường đến trường | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 15 | Phím 1 (Thử xử lý khi chưa đúng thế): nếu Lượt vượt hàng lớn hơn 0 thì đặt Lượt vượt hàng thành 0; ngược lại tăng Lượt vượt hàng thêm 1. ; Phím 3 (Xử lý theo thứ tự ưu tiên): nếu Việc ưu tiên lớn hơn 0 và Việc thường lớn hơn 0 thì giảm Việc ưu tiên đi 1; tăng Lượt qua đường thêm 1; ngược lại nếu Việc thường lớn hơn 0 thì tăng Đang giữ thêm 1; tăng Lượt qua đường thêm 1; ngược lại nếu Việc ưu tiên lớn hơn 0 thì giảm Việc ưu tiên đi 1; tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1. | Đạt khi Lượt qua đường > 1",
+    "signature": "CẬP NHẬT LƯỢT QUA VẠCH — Đường đến trường | Khi có người mới, kiểm lại hàng đi bộ trước khi mời xe. Ca đạt có đúng ba lượt phục vụ. | Phím 1 (Một người đi bộ mới đến): nếu Người đi bộ bằng 0 và Đã nhận lượt mới bằng 0 và Xe đón lớn hơn 0 thì tăng Người đi bộ thêm 1; đặt Đã nhận lượt mới thành 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Mời xe): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 và Đã nhận lượt mới bằng 1 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 2",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Đường đến trường dùng luật uu-tien, không dùng lại đề cũ."
+      "Đường đến trường dùng luật giao-thong-h186, không dùng lại đề cũ."
     ],
-    "diagramNote": "Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 15",
-    "midBanner": "Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 15",
+    "diagramNote": "Khi có người mới, kiểm lại hàng đi bộ trước khi mời xe. Ca đạt có đúng ba lượt phục vụ.",
+    "midBanner": "Khi có người mới, kiểm lại hàng đi bộ trước khi mời xe. Ca đạt có đúng ba lượt phục vụ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Đường đến trường",
     "source": "",
-    "context": "Sơ đồ đường đến trường có điểm qua đường và điểm tập trung. Em điều phối lượt qua đường: người đi bộ xong mới đến xe đưa đón. Không chấm ai về nhà nhanh hơn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bắt đầu có một người đi bộ và một xe. Sau lượt đầu có thêm một người đi bộ đến. Người vừa tới phải được qua trước xe. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Thử xử lý khi chưa đúng thế): nếu Lượt vượt hàng lớn hơn 0 thì đặt Lượt vượt hàng thành 0; ngược lại tăng Lượt vượt hàng thêm 1.",
-      "Phím 3 (Xử lý theo thứ tự ưu tiên): nếu Việc ưu tiên lớn hơn 0 và Việc thường lớn hơn 0 thì giảm Việc ưu tiên đi 1; tăng Lượt qua đường thêm 1; ngược lại nếu Việc thường lớn hơn 0 thì tăng Đang giữ thêm 1; tăng Lượt qua đường thêm 1; ngược lại nếu Việc ưu tiên lớn hơn 0 thì giảm Việc ưu tiên đi 1; tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1.",
-      "Sau mỗi phím luật, nếu Lượt qua đường lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Một người đi bộ mới đến): nếu Người đi bộ bằng 0 và Đã nhận lượt mới bằng 0 và Xe đón lớn hơn 0 thì tăng Người đi bộ thêm 1; đặt Đã nhận lượt mới thành 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 2 (Mời xe): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 và Đã nhận lượt mới bằng 1 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 3 (Mời người đi bộ): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -4607,12 +4628,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 1",
-        "Lượt qua đường chưa đủ để Hoàn thành"
+        "Bấm 3, 2",
+        "Lượt an toàn chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 3, 3",
+        "Bấm 3, 1, 3, 2",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -4628,23 +4649,23 @@
     },
     "variables": [
       {
-        "name": "Việc ưu tiên",
+        "name": "Người đi bộ",
         "init": 1
       },
       {
-        "name": "Việc thường",
+        "name": "Xe đón",
         "init": 1
       },
       {
-        "name": "Lượt qua đường",
+        "name": "Lượt an toàn",
         "init": 0
       },
       {
-        "name": "Lượt vượt hàng",
+        "name": "Lượt sai ưu tiên",
         "init": 0
       },
       {
-        "name": "Đang giữ",
+        "name": "Đã nhận lượt mới",
         "init": 0
       },
       {
@@ -4679,7 +4700,7 @@
       "fig2": "assets/minh-hoa/D1-120-H186-2.svg",
       "fig3": "assets/minh-hoa/D1-120-H186-3.svg"
     },
-    "data_line": "Khởi tạo: Việc ưu tiên = 1; Việc thường = 1; Lượt qua đường = 0; Lượt vượt hàng = 0; Đang giữ = 0; Trạng thái = Đang chạy. Mục tiêu: Lượt qua đường lớn hơn 1.",
+    "data_line": "Khởi tạo: Người đi bộ = 1; Xe đón = 1; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Đã nhận lượt mới = 0; Trạng thái = Đang chạy. Mục tiêu: Lượt an toàn lớn hơn 2.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -4691,7 +4712,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1",
+        "Bấm 3, 2",
         "#b45309"
       ]
     ],
@@ -6048,24 +6069,26 @@
     "levelLabel": "Nâng cao",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "CỔNG TRƯỜNG AN TOÀN: KHI ƯU TIÊN VÀ VIỆC THƯỜNG CÙNG CHỜ, XỬ LÝ THEO THỨ TỰ ĐÃ CHỌN, LUẬT 23",
+    "title": "NHƯỜNG NGƯỜI ĐI BỘ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H194",
     "params": {
       "edgeKeys": [
-        "1"
-      ],
-      "okKeys": [
         "3",
         "3"
       ],
+      "okKeys": [
+        "3",
+        "1",
+        "3"
+      ],
       "edgeVars": {
-        "Người đi bộ": 1,
+        "Người đi bộ": 0,
         "Xe đón": 1,
-        "Lượt an toàn": 0,
+        "Lượt an toàn": 1,
         "Lượt sai ưu tiên": 1,
-        "Đang giữ": 1,
+        "Đã chốt lối đi bộ": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
@@ -6073,7 +6096,7 @@
         "Xe đón": 0,
         "Lượt an toàn": 2,
         "Lượt sai ưu tiên": 0,
-        "Đang giữ": 0,
+        "Đã chốt lối đi bộ": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
@@ -6081,29 +6104,29 @@
         "Xe đón": 1,
         "Lượt an toàn": 0,
         "Lượt sai ưu tiên": 0,
-        "Đang giữ": 0,
+        "Đã chốt lối đi bộ": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "CỔNG TRƯỜNG AN TOÀN: KHI ƯU TIÊN VÀ VIỆC THƯỜNG CÙNG CHỜ, XỬ LÝ THEO THỨ TỰ ĐÃ CHỌN, LUẬT 23 — Tháng an toàn giao thông | Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 23 | Phím 1 (Thử xử lý khi chưa đúng thế): nếu Xe đón bằng 0 thì tăng Người đi bộ thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1; đặt Đang giữ thành 1. ; Phím 3 (Xử lý theo thứ tự ưu tiên): nếu Người đi bộ lớn hơn 0 và Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì tăng Đang giữ thêm 1; tăng Lượt an toàn thêm 1; ngược lại nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 1",
+    "signature": "NHƯỜNG NGƯỜI ĐI BỘ — Tháng an toàn giao thông | Người đi bộ qua trước; chốt lối đi bộ đã trống rồi mới xử lý xe chờ. | Phím 1 (Xác nhận lối đi bộ đã trống): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 và Đã chốt lối đi bộ bằng 0 thì đặt Đã chốt lối đi bộ thành 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 3 (Phục vụ lượt tiếp theo): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 và Đã chốt lối đi bộ bằng 1 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 1",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tháng an toàn giao thông dùng luật uu-tien, không dùng lại đề cũ."
+      "Tháng an toàn giao thông dùng luật uu-tien-va-xac-nhan-loi-trong, không dùng lại đề cũ."
     ],
-    "diagramNote": "Khi ưu tiên và việc thường cùng chờ, xử lý theo thứ tự đã chọn, luật 23",
+    "diagramNote": "Người đi bộ qua trước; chốt lối đi bộ đã trống rồi mới xử lý xe chờ.",
     "midBanner": "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tháng an toàn giao thông",
     "source": "",
-    "context": "Trong Tháng an toàn giao thông, tổ trật tự cổng trường điều phối chỗ đón trả. Người đi bộ được phục vụ trước xe. Bài không có biến tốc độ và không cộng điểm theo xe đi nhanh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Mô hình cổng trường có một người đi bộ và một xe chờ. Đưa người đi bộ qua, xác nhận lối đi bộ đã trống, rồi mới mời xe. Nếu bấm phục vụ lần nữa trước khi xác nhận, xe vẫn phải chờ và không được ghi lượt an toàn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Thử xử lý khi chưa đúng thế): nếu Xe đón bằng 0 thì tăng Người đi bộ thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1; đặt Đang giữ thành 1.",
-      "Phím 3 (Xử lý theo thứ tự ưu tiên): nếu Người đi bộ lớn hơn 0 và Xe đón lớn hơn 0 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 thì tăng Đang giữ thêm 1; tăng Lượt an toàn thêm 1; ngược lại nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 1 (Xác nhận lối đi bộ đã trống): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 và Đã chốt lối đi bộ bằng 0 thì đặt Đã chốt lối đi bộ thành 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 3 (Phục vụ lượt tiếp theo): nếu Người đi bộ lớn hơn 0 thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại nếu Xe đón lớn hơn 0 và Đã chốt lối đi bộ bằng 1 thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
       "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
@@ -6138,13 +6161,23 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 1",
+        "Bấm 3, 3",
         "Lượt an toàn chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 3, 3",
+        "Bấm 3, 1, 3",
         "Trạng thái = Hoàn thành"
+      ],
+      [
+        "Sau lượt đầu",
+        "Bấm 3 một lần",
+        "Người đi bộ = 0, Xe đón = 1, Lượt an toàn = 1; chưa hoàn thành"
+      ],
+      [
+        "Chưa xác nhận lối trống",
+        "Bấm 3 lần nữa khi chưa bấm 1",
+        "Xe đón vẫn bằng 1; không cộng lượt an toàn"
       ],
       [
         "Làm lại",
@@ -6175,7 +6208,7 @@
         "init": 0
       },
       {
-        "name": "Đang giữ",
+        "name": "Đã chốt lối đi bộ",
         "init": 0
       },
       {
@@ -6210,7 +6243,7 @@
       "fig2": "assets/minh-hoa/D1-120-H194-2.svg",
       "fig3": "assets/minh-hoa/D1-120-H194-3.svg"
     },
-    "data_line": "Khởi tạo: Người đi bộ = 1; Xe đón = 1; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Đang giữ = 0; Trạng thái = Đang chạy. Mục tiêu: Lượt an toàn lớn hơn 1.",
+    "data_line": "Khởi tạo: Người đi bộ = 1; Xe đón = 1; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Đã chốt lối đi bộ = 0; Trạng thái = Đang chạy. Mục tiêu: Lượt an toàn lớn hơn 1.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -6222,7 +6255,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1",
+        "Bấm 3, 3",
         "#b45309"
       ]
     ],
@@ -7242,7 +7275,7 @@
     "levelLabel": "Trung bình",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "CỔNG TRƯỜNG AN TOÀN: LẤY PHẦN TỬ Ở ĐẦU HÀNG, LUẬT 26",
+    "title": "HAI HÀNG TRƯỚC CỔNG",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M184",
@@ -7253,60 +7286,62 @@
       "okKeys": [
         "1",
         "1",
-        "1"
+        "2"
       ],
       "edgeVars": {
         "Lượt an toàn": 0,
         "Lượt sai ưu tiên": 1,
-        "Cờ mở": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
         "Lượt an toàn": 3,
         "Lượt sai ưu tiên": 0,
-        "Cờ mở": 0,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
         "Lượt an toàn": 0,
         "Lượt sai ưu tiên": 0,
-        "Cờ mở": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {
-        "Hàng chờ": [
-          "A",
-          "A",
-          "A"
+        "Hàng đi bộ": [
+          "Lan",
+          "Mai"
+        ],
+        "Hàng xe": [
+          "Xe A"
         ]
       },
       "okLists": {
-        "Hàng chờ": []
+        "Hàng đi bộ": [],
+        "Hàng xe": []
       },
       "resetLists": {
-        "Hàng chờ": [
-          "A",
-          "A",
-          "A"
+        "Hàng đi bộ": [
+          "Lan",
+          "Mai"
+        ],
+        "Hàng xe": [
+          "Xe A"
         ]
       }
     },
-    "signature": "CỔNG TRƯỜNG AN TOÀN: LẤY PHẦN TỬ Ở ĐẦU HÀNG, LUẬT 26 — Tháng an toàn giao thông | Lấy phần tử ở đầu hàng, luật 26 | Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ lớn hơn 0 và Lượt sai ưu tiên bằng 0 thì xóa phần tử đầu của Hàng chờ; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Thử khi hàng chưa đúng thế): nếu Cờ mở bằng 1 thì đặt Cờ mở thành 0; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 2",
+    "signature": "HAI HÀNG TRƯỚC CỔNG — Tháng an toàn giao thông | Không lấy thẻ xe khi hàng người đi bộ còn thẻ. | Phím 1 (Mời người đầu hàng bộ): nếu độ dài danh sách Hàng đi bộ lớn hơn 0 thì xóa phần tử đầu của Hàng đi bộ; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Mời xe đầu hàng): nếu độ dài danh sách Hàng đi bộ bằng 0 và độ dài danh sách Hàng xe lớn hơn 0 thì xóa phần tử đầu của Hàng xe; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 2",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tháng an toàn giao thông dùng luật hang, không dùng lại đề cũ."
+      "Tháng an toàn giao thông dùng luật giao-thong-m184, không dùng lại đề cũ."
     ],
-    "diagramNote": "Lấy phần tử ở đầu hàng, luật 26",
+    "diagramNote": "Không lấy thẻ xe khi hàng người đi bộ còn thẻ.",
     "midBanner": "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tháng an toàn giao thông",
     "source": "",
-    "context": "Trong Tháng an toàn giao thông, tổ trật tự cổng trường điều phối chỗ đón trả. Người đi bộ được phục vụ trước xe. Bài không có biến tốc độ và không cộng điểm theo xe đi nhanh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Hàng đi bộ có hai thẻ Lan và Mai; hàng xe có thẻ Xe A. Thử mời xe sớm, sau đó xử lý người đi bộ theo thứ tự đến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ lớn hơn 0 và Lượt sai ưu tiên bằng 0 thì xóa phần tử đầu của Hàng chờ; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
-      "Phím 2 (Thử khi hàng chưa đúng thế): nếu Cờ mở bằng 1 thì đặt Cờ mở thành 0; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 1 (Mời người đầu hàng bộ): nếu độ dài danh sách Hàng đi bộ lớn hơn 0 thì xóa phần tử đầu của Hàng đi bộ; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 2 (Mời xe đầu hàng): nếu độ dài danh sách Hàng đi bộ bằng 0 và độ dài danh sách Hàng xe lớn hơn 0 thì xóa phần tử đầu của Hàng xe; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
       "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
@@ -7346,7 +7381,7 @@
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 1, 2",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -7370,21 +7405,22 @@
         "init": 0
       },
       {
-        "name": "Cờ mở",
-        "init": 0
-      },
-      {
         "name": "Trạng thái",
         "init": "Màn chào"
       }
     ],
     "lists": [
       {
-        "name": "Hàng chờ",
+        "name": "Hàng đi bộ",
         "init": [
-          "A",
-          "A",
-          "A"
+          "Lan",
+          "Mai"
+        ]
+      },
+      {
+        "name": "Hàng xe",
+        "init": [
+          "Xe A"
         ]
       }
     ],
@@ -7414,7 +7450,7 @@
       "fig2": "assets/minh-hoa/D1-120-M184-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M184-3.svg"
     },
-    "data_line": "Khởi tạo: Lượt an toàn = 0; Lượt sai ưu tiên = 0; Cờ mở = 0; Trạng thái = Màn chào; Hàng chờ = [A, A, A]. Mục tiêu: Lượt an toàn lớn hơn 2.",
+    "data_line": "Khởi tạo: Lượt an toàn = 0; Lượt sai ưu tiên = 0; Trạng thái = Màn chào; Hàng đi bộ = [Lan, Mai]; Hàng xe = [Xe A]. Mục tiêu: Lượt an toàn lớn hơn 2.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -7445,72 +7481,66 @@
     "levelLabel": "Trung bình",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐƯỜNG ĐẾN TRƯỜNG: LẤY PHẦN TỬ Ở ĐẦU HÀNG, LUẬT 27",
+    "title": "VẠCH QUA ĐƯỜNG CÓ TÍN HIỆU",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M185",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "3"
       ],
       "okKeys": [
+        "2",
         "1",
-        "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 1,
-        "Cờ mở": 1,
+        "Người đi bộ": 1,
+        "Xe đón": 1,
+        "Lượt an toàn": 0,
+        "Lượt sai ưu tiên": 2,
+        "Tín hiệu": "Đi bộ",
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Lượt qua đường": 3,
-        "Lượt vượt hàng": 0,
-        "Cờ mở": 0,
+        "Người đi bộ": 0,
+        "Xe đón": 0,
+        "Lượt an toàn": 2,
+        "Lượt sai ưu tiên": 0,
+        "Tín hiệu": "Xe",
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 0,
-        "Cờ mở": 0,
+        "Người đi bộ": 1,
+        "Xe đón": 1,
+        "Lượt an toàn": 0,
+        "Lượt sai ưu tiên": 0,
+        "Tín hiệu": "Đi bộ",
         "Trạng thái": "Đang chạy"
       },
-      "edgeLists": {
-        "Hàng chờ qua đường": [
-          "A",
-          "A",
-          "A"
-        ]
-      },
-      "okLists": {
-        "Hàng chờ qua đường": []
-      },
-      "resetLists": {
-        "Hàng chờ qua đường": [
-          "A",
-          "A",
-          "A"
-        ]
-      }
+      "edgeLists": {},
+      "okLists": {},
+      "resetLists": {}
     },
-    "signature": "ĐƯỜNG ĐẾN TRƯỜNG: LẤY PHẦN TỬ Ở ĐẦU HÀNG, LUẬT 27 — Đường đến trường | Lấy phần tử ở đầu hàng, luật 27 | Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ qua đường lớn hơn 0 và Lượt vượt hàng bằng 0 thì xóa phần tử đầu của Hàng chờ qua đường; tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1. ; Phím 2 (Thử khi hàng chưa đúng thế): nếu độ dài danh sách Hàng chờ qua đường nhỏ hơn 1 thì tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1; đặt Cờ mở thành 1. | Đạt khi Lượt qua đường > 2",
+    "signature": "VẠCH QUA ĐƯỜNG CÓ TÍN HIỆU — Đường đến trường | Lượt bộ cần tín hiệu đi bộ; lượt xe cần tín hiệu xe và không còn người chờ. | Phím 1 (Đổi tín hiệu): nếu Người đi bộ bằng 0 và Tín hiệu bằng Đi bộ thì đặt Tín hiệu thành Xe; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Mời người đi bộ): nếu Người đi bộ lớn hơn 0 và Tín hiệu bằng Đi bộ thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 1",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Đường đến trường dùng luật hang, không dùng lại đề cũ."
+      "Đường đến trường dùng luật giao-thong-m185, không dùng lại đề cũ."
     ],
-    "diagramNote": "Lấy phần tử ở đầu hàng, luật 27",
-    "midBanner": "Lấy phần tử ở đầu hàng, luật 27",
+    "diagramNote": "Lượt bộ cần tín hiệu đi bộ; lượt xe cần tín hiệu xe và không còn người chờ.",
+    "midBanner": "Lượt bộ cần tín hiệu đi bộ; lượt xe cần tín hiệu xe và không còn người chờ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Đường đến trường",
     "source": "",
-    "context": "Sơ đồ đường đến trường có điểm qua đường và điểm tập trung. Em điều phối lượt qua đường: người đi bộ xong mới đến xe đưa đón. Không chấm ai về nhà nhanh hơn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Hai nhóm chờ ở một vạch. Bật tín hiệu cho người đi bộ thì xe phải đứng yên. Chỉ đổi tín hiệu sau khi người đi bộ qua. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ qua đường lớn hơn 0 và Lượt vượt hàng bằng 0 thì xóa phần tử đầu của Hàng chờ qua đường; tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1.",
-      "Phím 2 (Thử khi hàng chưa đúng thế): nếu độ dài danh sách Hàng chờ qua đường nhỏ hơn 1 thì tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1; đặt Cờ mở thành 1.",
-      "Sau mỗi phím luật, nếu Lượt qua đường lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Đổi tín hiệu): nếu Người đi bộ bằng 0 và Tín hiệu bằng Đi bộ thì đặt Tín hiệu thành Xe; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 2 (Mời người đi bộ): nếu Người đi bộ lớn hơn 0 và Tín hiệu bằng Đi bộ thì giảm Người đi bộ đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 3 (Mời xe): nếu Người đi bộ bằng 0 và Xe đón lớn hơn 0 và Tín hiệu bằng Xe thì giảm Xe đón đi 1; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -7542,12 +7572,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Lượt qua đường chưa đủ để Hoàn thành"
+        "Bấm 1, 3",
+        "Lượt an toàn chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -7563,32 +7593,31 @@
     },
     "variables": [
       {
-        "name": "Lượt qua đường",
+        "name": "Người đi bộ",
+        "init": 1
+      },
+      {
+        "name": "Xe đón",
+        "init": 1
+      },
+      {
+        "name": "Lượt an toàn",
         "init": 0
       },
       {
-        "name": "Lượt vượt hàng",
+        "name": "Lượt sai ưu tiên",
         "init": 0
       },
       {
-        "name": "Cờ mở",
-        "init": 0
+        "name": "Tín hiệu",
+        "init": "Đi bộ"
       },
       {
         "name": "Trạng thái",
         "init": "Đang chạy"
       }
     ],
-    "lists": [
-      {
-        "name": "Hàng chờ qua đường",
-        "init": [
-          "A",
-          "A",
-          "A"
-        ]
-      }
-    ],
+    "lists": [],
     "broadcasts": [],
     "sprites": [
       {
@@ -7615,7 +7644,7 @@
       "fig2": "assets/minh-hoa/D1-120-M185-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M185-3.svg"
     },
-    "data_line": "Khởi tạo: Lượt qua đường = 0; Lượt vượt hàng = 0; Cờ mở = 0; Trạng thái = Đang chạy; Hàng chờ qua đường = [A, A, A]. Mục tiêu: Lượt qua đường lớn hơn 2.",
+    "data_line": "Khởi tạo: Người đi bộ = 1; Xe đón = 1; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Tín hiệu = Đi bộ; Trạng thái = Đang chạy. Mục tiêu: Lượt an toàn lớn hơn 1.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -7627,7 +7656,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 3",
         "#b45309"
       ]
     ],
@@ -9054,72 +9083,79 @@
     "levelLabel": "Trung bình",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "CỔNG TRƯỜNG AN TOÀN: LẤY PHẦN TỬ Ở CUỐI HÀNG, LUẬT 39",
+    "title": "THẺ CHỜ NGƯỜI VÀ XE",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M193",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "3",
+        "2",
+        "3"
       ],
       "edgeVars": {
         "Lượt an toàn": 0,
         "Lượt sai ưu tiên": 1,
-        "Cờ mở": 1,
+        "Loại được chọn": "Xe",
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Lượt an toàn": 3,
+        "Lượt an toàn": 2,
         "Lượt sai ưu tiên": 0,
-        "Cờ mở": 0,
+        "Loại được chọn": "Xe",
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
         "Lượt an toàn": 0,
         "Lượt sai ưu tiên": 0,
-        "Cờ mở": 0,
+        "Loại được chọn": "Chưa chọn",
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {
         "Hàng chờ": [
-          "A",
-          "A",
-          "A"
-        ]
+          "Đi bộ",
+          "Xe"
+        ],
+        "Thứ tự qua": []
       },
       "okLists": {
-        "Hàng chờ": []
+        "Hàng chờ": [],
+        "Thứ tự qua": [
+          "Đi bộ",
+          "Xe"
+        ]
       },
       "resetLists": {
         "Hàng chờ": [
-          "A",
-          "A",
-          "A"
-        ]
+          "Đi bộ",
+          "Xe"
+        ],
+        "Thứ tự qua": []
       }
     },
-    "signature": "CỔNG TRƯỜNG AN TOÀN: LẤY PHẦN TỬ Ở CUỐI HÀNG, LUẬT 39 — Tháng an toàn giao thông | Lấy phần tử ở cuối hàng, luật 39 | Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ lớn hơn 0 và Lượt sai ưu tiên bằng 0 thì xóa phần tử cuối của Hàng chờ; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Thử khi hàng chưa đúng thế): nếu độ dài danh sách Hàng chờ nhỏ hơn 1 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1; đặt Cờ mở thành 1. | Đạt khi Lượt an toàn > 2",
+    "signature": "THẺ CHỜ NGƯỜI VÀ XE — Tháng an toàn giao thông | Chọn loại rồi xác nhận; sai loại giữ nguyên hàng và không ghi điểm. | Phím 1 (Chọn thẻ đi bộ): đặt Loại được chọn thành Đi bộ. ; Phím 2 (Chọn thẻ xe): đặt Loại được chọn thành Xe. | Đạt khi Lượt an toàn > 1",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tháng an toàn giao thông dùng luật hang, không dùng lại đề cũ."
+      "Tháng an toàn giao thông dùng luật giao-thong-m193, không dùng lại đề cũ."
     ],
-    "diagramNote": "Lấy phần tử ở cuối hàng, luật 39",
+    "diagramNote": "Chọn loại rồi xác nhận; sai loại giữ nguyên hàng và không ghi điểm.",
     "midBanner": "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tháng an toàn giao thông",
     "source": "",
-    "context": "Trong Tháng an toàn giao thông, tổ trật tự cổng trường điều phối chỗ đón trả. Người đi bộ được phục vụ trước xe. Bài không có biến tốc độ và không cộng điểm theo xe đi nhanh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Hai thẻ xếp lẫn trong mô hình, nhưng thẻ Đi bộ đặt đầu nhóm xử lý rồi mới đến Xe. Chọn một loại thẻ, xác nhận đúng thẻ đầu rồi chuyển thẻ sang sổ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ lớn hơn 0 và Lượt sai ưu tiên bằng 0 thì xóa phần tử cuối của Hàng chờ; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
-      "Phím 2 (Thử khi hàng chưa đúng thế): nếu độ dài danh sách Hàng chờ nhỏ hơn 1 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1; đặt Cờ mở thành 1.",
-      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Chọn thẻ đi bộ): đặt Loại được chọn thành Đi bộ.",
+      "Phím 2 (Chọn thẻ xe): đặt Loại được chọn thành Xe.",
+      "Phím 3 (Xác nhận thẻ đầu): nếu Loại được chọn bằng Đi bộ và phần tử đầu của Hàng chờ là «Đi bộ» thì xóa phần tử đầu của Hàng chờ; thêm «Đi bộ» vào cuối Thứ tự qua; tăng Lượt an toàn thêm 1; ngược lại nếu Loại được chọn bằng Xe và phần tử đầu của Hàng chờ là «Xe» và không còn đúng rằng danh sách Hàng chờ đang chứa «Đi bộ» thì xóa phần tử đầu của Hàng chờ; thêm «Xe» vào cuối Thứ tự qua; tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
       "Không tạo biến tốc độ. Không cộng điểm khi xe đi nhanh."
@@ -9153,12 +9189,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3",
         "Lượt an toàn chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 3, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -9182,8 +9218,8 @@
         "init": 0
       },
       {
-        "name": "Cờ mở",
-        "init": 0
+        "name": "Loại được chọn",
+        "init": "Chưa chọn"
       },
       {
         "name": "Trạng thái",
@@ -9194,10 +9230,13 @@
       {
         "name": "Hàng chờ",
         "init": [
-          "A",
-          "A",
-          "A"
+          "Đi bộ",
+          "Xe"
         ]
+      },
+      {
+        "name": "Thứ tự qua",
+        "init": []
       }
     ],
     "broadcasts": [],
@@ -9226,7 +9265,7 @@
       "fig2": "assets/minh-hoa/D1-120-M193-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M193-3.svg"
     },
-    "data_line": "Khởi tạo: Lượt an toàn = 0; Lượt sai ưu tiên = 0; Cờ mở = 0; Trạng thái = Đang chạy; Hàng chờ = [A, A, A]. Mục tiêu: Lượt an toàn lớn hơn 2.",
+    "data_line": "Khởi tạo: Lượt an toàn = 0; Lượt sai ưu tiên = 0; Loại được chọn = Chưa chọn; Trạng thái = Đang chạy; Hàng chờ = [Đi bộ, Xe]; Thứ tự qua = rỗng. Mục tiêu: Lượt an toàn lớn hơn 1.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -9238,7 +9277,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3",
         "#b45309"
       ]
     ],
@@ -9257,72 +9296,78 @@
     "levelLabel": "Trung bình",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "ĐƯỜNG ĐẾN TRƯỜNG: LẤY PHẦN TỬ Ở CUỐI HÀNG, LUẬT 40",
+    "title": "QUA VẠCH THEO THẺ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M194",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 1,
-        "Cờ mở": 0,
+        "Lượt an toàn": 0,
+        "Lượt sai ưu tiên": 2,
+        "Người đã qua": 0,
+        "Xe đã qua": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Lượt qua đường": 3,
-        "Lượt vượt hàng": 0,
-        "Cờ mở": 0,
+        "Lượt an toàn": 1,
+        "Lượt sai ưu tiên": 0,
+        "Người đã qua": 1,
+        "Xe đã qua": 2,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 0,
-        "Cờ mở": 0,
+        "Lượt an toàn": 0,
+        "Lượt sai ưu tiên": 0,
+        "Người đã qua": 0,
+        "Xe đã qua": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {
-        "Hàng chờ qua đường": [
-          "A",
-          "A",
-          "A"
+        "Hàng chờ": [
+          "Người đi bộ",
+          "Xe A",
+          "Xe B"
         ]
       },
       "okLists": {
-        "Hàng chờ qua đường": []
+        "Hàng chờ": []
       },
       "resetLists": {
-        "Hàng chờ qua đường": [
-          "A",
-          "A",
-          "A"
+        "Hàng chờ": [
+          "Người đi bộ",
+          "Xe A",
+          "Xe B"
         ]
       }
     },
-    "signature": "ĐƯỜNG ĐẾN TRƯỜNG: LẤY PHẦN TỬ Ở CUỐI HÀNG, LUẬT 40 — Đường đến trường | Lấy phần tử ở cuối hàng, luật 40 | Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ qua đường lớn hơn 0 và Lượt vượt hàng bằng 0 thì xóa phần tử cuối của Hàng chờ qua đường; tăng Lượt qua đường thêm 1; ngược lại đặt Lượt vượt hàng thành 1. ; Phím 2 (Thử khi hàng chưa đúng thế): nếu độ dài danh sách Hàng chờ qua đường bằng 0 thì tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1. | Đạt khi Lượt qua đường > 2",
+    "signature": "QUA VẠCH THEO THẺ — Đường đến trường | Không cho xe rời hàng khi còn người đi bộ; chỉ chốt sổ sau khi hàng rỗng. | Phím 1 (Mời người đi bộ): nếu phần tử đầu của Hàng chờ là «Người đi bộ» thì xóa phần tử đầu của Hàng chờ; đặt Người đã qua thành 1; ngược lại tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Mời xe đang đầu hàng): nếu Người đã qua bằng 1 và độ dài danh sách Hàng chờ lớn hơn 0 thì xóa phần tử đầu của Hàng chờ; tăng Xe đã qua thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1. | Đạt khi Lượt an toàn > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Đường đến trường dùng luật hang, không dùng lại đề cũ."
+      "Đường đến trường dùng luật giao-thong-m194, không dùng lại đề cũ."
     ],
-    "diagramNote": "Lấy phần tử ở cuối hàng, luật 40",
-    "midBanner": "Lấy phần tử ở cuối hàng, luật 40",
+    "diagramNote": "Không cho xe rời hàng khi còn người đi bộ; chỉ chốt sổ sau khi hàng rỗng.",
+    "midBanner": "Không cho xe rời hàng khi còn người đi bộ; chỉ chốt sổ sau khi hàng rỗng.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Đường đến trường",
     "source": "",
-    "context": "Sơ đồ đường đến trường có điểm qua đường và điểm tập trung. Em điều phối lượt qua đường: người đi bộ xong mới đến xe đưa đón. Không chấm ai về nhà nhanh hơn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Danh sách có Người đi bộ, Xe A và Xe B. Mỗi thao tác đúng đưa thẻ đầu ra khỏi hàng. Chốt chỉ sau khi đã ghi hai lượt xe và một lượt đi bộ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Xử lý một phần tử): nếu độ dài danh sách Hàng chờ qua đường lớn hơn 0 và Lượt vượt hàng bằng 0 thì xóa phần tử cuối của Hàng chờ qua đường; tăng Lượt qua đường thêm 1; ngược lại đặt Lượt vượt hàng thành 1.",
-      "Phím 2 (Thử khi hàng chưa đúng thế): nếu độ dài danh sách Hàng chờ qua đường bằng 0 thì tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1.",
-      "Sau mỗi phím luật, nếu Lượt qua đường lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mời người đi bộ): nếu phần tử đầu của Hàng chờ là «Người đi bộ» thì xóa phần tử đầu của Hàng chờ; đặt Người đã qua thành 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 2 (Mời xe đang đầu hàng): nếu Người đã qua bằng 1 và độ dài danh sách Hàng chờ lớn hơn 0 thì xóa phần tử đầu của Hàng chờ; tăng Xe đã qua thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Phím 3 (Chốt sổ): nếu độ dài danh sách Hàng chờ bằng 0 và Người đã qua bằng 1 và Xe đã qua bằng 2 thì tăng Lượt an toàn thêm 1; ngược lại tăng Lượt sai ưu tiên thêm 1.",
+      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -9354,12 +9399,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Lượt qua đường chưa đủ để Hoàn thành"
+        "Bấm 2, 3",
+        "Lượt an toàn chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -9375,15 +9420,19 @@
     },
     "variables": [
       {
-        "name": "Lượt qua đường",
+        "name": "Lượt an toàn",
         "init": 0
       },
       {
-        "name": "Lượt vượt hàng",
+        "name": "Lượt sai ưu tiên",
         "init": 0
       },
       {
-        "name": "Cờ mở",
+        "name": "Người đã qua",
+        "init": 0
+      },
+      {
+        "name": "Xe đã qua",
         "init": 0
       },
       {
@@ -9393,11 +9442,11 @@
     ],
     "lists": [
       {
-        "name": "Hàng chờ qua đường",
+        "name": "Hàng chờ",
         "init": [
-          "A",
-          "A",
-          "A"
+          "Người đi bộ",
+          "Xe A",
+          "Xe B"
         ]
       }
     ],
@@ -9427,7 +9476,7 @@
       "fig2": "assets/minh-hoa/D1-120-M194-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M194-3.svg"
     },
-    "data_line": "Khởi tạo: Lượt qua đường = 0; Lượt vượt hàng = 0; Cờ mở = 0; Trạng thái = Màn chào; Hàng chờ qua đường = [A, A, A]. Mục tiêu: Lượt qua đường lớn hơn 2.",
+    "data_line": "Khởi tạo: Lượt an toàn = 0; Lượt sai ưu tiên = 0; Người đã qua = 0; Xe đã qua = 0; Trạng thái = Màn chào; Hàng chờ = [Người đi bộ, Xe A, Xe B]. Mục tiêu: Lượt an toàn lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -9439,7 +9488,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3",
         "#b45309"
       ]
     ],
