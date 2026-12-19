@@ -17,7 +17,7 @@
       document.documentElement.setAttribute('data-theme-pref', pref);
     })();
   </script>
-  <link rel="stylesheet" href="css/app.css?v=d1-flow">
+  <link rel="stylesheet" href="css/app.css?v=d1-heading">
 </head>
 <body>
 
@@ -279,8 +279,17 @@
               </label>
             </div>
             <label class="fld" style="margin-bottom:12px" data-compose-60><span data-i18n="fldContestName">Tên kỳ thi trên tiêu đề đề</span>
-              <input id="edContestName" value="HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG">
+              <input id="edContestName" maxlength="96" value="Hội thi Tin học trẻ">
             </label>
+            <div class="unit-field">
+              <label class="fld"><span data-i18n="fldPrintUnit">Đơn vị trên đề in</span>
+                <input id="edPrintUnit" value="Trường Tiểu học Huỳnh Ngọc Huệ" readonly data-i18n-placeholder="unitHidden">
+              </label>
+              <button type="button" class="btn-sm" data-unit-edit aria-haspopup="dialog">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+                <span data-i18n="btnEditUnit">Đổi / Ẩn tên đơn vị</span>
+              </button>
+            </div>
             <div data-compose-60><div id="similarityWarning" class="notice-box notice-warn" hidden></div></div>
             <div class="row" style="margin-top:14px" data-compose-60>
               <button type="button" class="btn-primary" id="btnApplyCompose" style="flex:1" data-i18n="btnApplyCompose">Xem đề &amp; Xuất tệp</button>
@@ -507,7 +516,8 @@
       </span>
       <div>
         <h2 id="pinTitle" data-i18n="pinTitle">Nhập mã PIN giáo viên</h2>
-        <p class="pin-sub" data-i18n="pinSub">Mã PIN bảo vệ chức năng soạn đề, xem đáp án và lịch sử đề thi.</p>
+        <p class="pin-sub" id="pinSubDefault" data-i18n="pinSub">Mã PIN bảo vệ chức năng soạn đề, xem đáp án và lịch sử đề thi.</p>
+        <p class="pin-sub" id="pinSubUnit" data-i18n="pinUnit" hidden>Nhập lại mã PIN Vào soạn đề để đổi hoặc ẩn đơn vị in.</p>
       </div>
       <button type="button" class="btn-sm" id="pinClose" style="margin-left:auto" data-i18n="pinClose">Đóng</button>
     </div>
@@ -520,25 +530,43 @@
     </form>
   </dialog>
 
+  <dialog id="unitDialog" aria-labelledby="unitTitle">
+    <div class="bar">
+      <h2 id="unitTitle" data-i18n="fldPrintUnit">Đơn vị trên đề in</h2>
+      <button type="button" class="btn-sm" id="unitCancel" data-i18n="btnClose">Đóng</button>
+    </div>
+    <p class="pin-sub" data-i18n="unitOnlyDraft">Chỉ áp dụng cho đề này. Không đổi logo hoặc tên trường trên trang web.</p>
+    <form id="unitForm">
+      <label class="fld"><span data-i18n="unitName">Tên đơn vị</span>
+        <input id="unitInput" type="text" maxlength="96" autocomplete="organization" required>
+      </label>
+      <div class="row unit-dialog-actions">
+        <button type="submit" class="btn-primary" data-i18n="unitApply">Áp dụng</button>
+        <button type="button" id="unitHide" data-i18n="unitHidden">Không in tên đơn vị</button>
+        <button type="button" id="unitReset" data-i18n="unitDefault">Khôi phục tên trường</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
   <!-- Scripts: 100% offline -->
   <script src="js/vendor/html2canvas.min.js"></script>
   <script src="js/qr_data.js"></script>
   <script src="js/pin.js"></script>
-  <script src="js/i18n.js"></script>
+  <script src="js/i18n.js?v=d1-heading"></script>
   <script src="js/zip.js"></script>
   <script src="data/scratch-assets.js"></script>
   <script src="data/bank.js"></script>
   <script src="js/scratch-gen.js"></script>
   <script src="js/illust-gen.js"></script>
   <script src="js/history.js?v=d1-flow"></script>
-  <script src="js/export.js"></script>
+  <script src="js/export.js?v=d1-heading"></script>
   <script src="data/bank-120.js?v=d1-flow"></script>
-  <script src="js/exam-120.js?v=d1-flow"></script>
-  <script src="js/exam-120-paper.js?v=d1-flow"></script>
+  <script src="js/exam-120.js?v=d1-heading"></script>
+  <script src="js/exam-120-paper.js?v=d1-heading"></script>
   <script src="js/exam-120-bank.js?v=d1-flow"></script>
   <script src="js/exam-120-pack.js?v=d1-flow"></script>
-  <script src="js/app.js?v=d1-flow"></script>
+  <script src="js/app.js?v=d1-heading"></script>
 </body>
 </html>

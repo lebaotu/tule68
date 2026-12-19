@@ -1,10 +1,10 @@
 (function (global) {
   'use strict';
   const base = '../tht-d1-120/';
-  const SCHOOL = 'TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ';
+  const SCHOOL = 'Trường Tiểu học Huỳnh Ngọc Huệ';
   const COUNTRY = 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM';
   const MOTTO = 'Độc lập - Tự do - Hạnh phúc';
-  const CONTEST = 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
+  const CONTEST = 'Hội thi Tin học trẻ';
   const TITLE = 'ĐỀ THI TIN HỌC TRẺ BẢNG D1 – KHỐI TIỂU HỌC';
   const mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
   const esc = value => String(value ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -20,8 +20,9 @@
     const source = String(ex.sourceCode || ex.code || '');
     if (!/^D1-120-[EMH]\d{3}$/.test(source)) throw new Error('Mã đề nguồn 120 phút không hợp lệ.');
     const code = String(ex.code || source), year = String(ex.year || '2026-2027'), contest = String(ex.contestName || CONTEST);
+    const unit = String(ex.unitName ?? SCHOOL).trim();
     const city = ex.style === 'da_nang', topic = ex.track || ex.topic || '', file = String(ex.submitFile || 'D1.sb3');
-    const meta = 'Mã đề: ' + code + ' · Năm học: ' + year + ' · Mức độ: ' + (ex.levelLabel || '') + (topic ? ' · Chủ đề: ' + topic : '') + (ex.styleLabel ? ' · Cấu trúc: ' + ex.styleLabel : '');
+    const meta = 'Mã đề: ' + code + (topic ? ' · Chủ đề: ' + topic : '');
     const person = 'Thành viên 1 (Bạn A): …………………………… Lớp: ………  |  Thành viên 2 (Bạn B): …………………………… Lớp: ………';
     const room = 'Tên đội / Phòng thi: …………………………  |  Ngày thi: ……/……/………  ·  Thời gian làm bài: 120 phút';
     const figs = cap[Number(city)].map((s,i)=>({number:i+1, caption:'Hình '+(i+1)+'. '+s, url:base+'assets/minh-hoa/'+source+'-'+(i+1)+'.svg'}));
@@ -71,7 +72,7 @@
     p('Nộp đúng một tệp '+file+'. Kiểm thử luồng bình thường, các tình huống biên và khởi động lại trước khi kết thúc giờ.');
     p('Lưu bài vào đúng thư mục quy định trên máy thi (D:\\BaiThi_D1\\'+file+'). Học sinh không tự chép bài ra USB, thầy chép giúp.');
     p('----- HẾT -----','end');
-    return {contest,meta,person,room,figs,blocks,code};
+    return {unit,contest,year,meta,person,room,figs,blocks,code};
   }
   function htmlBlock(b) {
     if (b.type==='p') {
@@ -83,7 +84,7 @@
     return '<div class="ep-illust-grid" style="display:grid;grid-template-columns:repeat('+b.entries.length+', minmax(0,1fr)); max-width:'+ (b.entries.length===1 ? '75%' : '100%')+';margin-inline:auto">'+b.entries.map(f=>'<figure class="ep-illust-fig"><div class="ep-illust-frame"><img src="'+esc(f.url)+'" alt="'+esc(f.caption)+'" style="display:block;width:100%;height:auto"></div><figcaption>'+esc(f.caption)+'</figcaption></figure>').join('')+'</div>';
   }
   function html(m) {
-    return '<div class="ep-long-sheet" lang="vi"><div class="ep-top"><div class="ep-top-left"><b>'+esc(SCHOOL)+'</b><b>'+esc(m.contest)+'</b><div class="ep-top-line"></div></div><div class="ep-top-right"><b>'+esc(COUNTRY)+'</b><b>'+esc(MOTTO)+'</b><div class="ep-top-line"></div></div></div><div class="ep-exam-title">'+esc(TITLE)+'</div><div class="ep-exam-sub">'+esc(m.meta)+'</div><div class="ep-student-box">'+esc(m.person)+'<br>'+esc(m.room)+'</div>'+m.blocks.map(htmlBlock).join('')+'<div class="ep-foot-note"><span>Trường Tiểu học Huỳnh Ngọc Huệ · Hội thi Tin học trẻ Bảng D1 · 120 phút</span><span>Mã đề: '+esc(m.code)+'</span></div></div>';
+    return '<div class="ep-long-sheet" lang="vi"><div class="ep-top"><div class="ep-top-left">'+(m.unit ? '<b>'+esc(m.unit)+'</b>' : '')+'<b>'+esc(m.contest)+'</b><span>Năm học '+esc(m.year)+'</span><div class="ep-top-line"></div></div><div class="ep-top-right"><b>'+esc(COUNTRY)+'</b><b>'+esc(MOTTO)+'</b><div class="ep-top-line"></div></div></div><div class="ep-exam-title">'+esc(TITLE)+'</div><div class="ep-exam-sub">'+esc(m.meta)+'</div><div class="ep-student-box">'+esc(m.person)+'<br>'+esc(m.room)+'</div>'+m.blocks.map(htmlBlock).join('')+'<div class="ep-foot-note"><span>Hội thi Tin học trẻ Bảng D1 · 120 phút</span><span>Mã đề: '+esc(m.code)+'</span></div></div>';
   }
   async function render(exam, container) {
     container.innerHTML=html(model(exam));
@@ -134,7 +135,7 @@
   }
   async function exportDocx(exam) {
     const m=model(exam), imgs=await Promise.all(m.figs.map(figureBytes));
-    const head=wordTable(null,[[para(SCHOOL,{center:true,bold:true,tight:true,size:20})+para(m.contest,{center:true,bold:true,tight:true,size:20}),para(COUNTRY,{center:true,bold:true,tight:true,size:20})+para(MOTTO,{center:true,bold:true,tight:true,size:20})]],[50,50],true);
+    const head=wordTable(null,[[(m.unit ? para(m.unit,{center:true,bold:true,tight:true,size:20}) : '')+para(m.contest,{center:true,bold:true,tight:true,size:20})+para('Năm học '+m.year,{center:true,tight:true,size:20}),para(COUNTRY,{center:true,bold:true,tight:true,size:20})+para(MOTTO,{center:true,bold:true,tight:true,size:20})]],[50,50],true);
     const body=[head,para(TITLE,{center:true,bold:true,keep:true,size:27}),para(m.meta,{center:true,italic:true,keep:true,size:20}),para(m.person,{tight:true,size:21}),para(m.room,{size:21})];
     for(const b of m.blocks){
       if(b.type==='p') body.push(para(b.text,{bold:!!b.style,keep:b.style==='heading'||b.style==='bold',center:b.style==='end',size:b.style==='heading'?24:22}));

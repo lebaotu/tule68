@@ -49,7 +49,7 @@ assert.ok(midBatchSample && midBatchSample.format === 'long', 'Phải giữ nguy
 // 1. Kiểm tra dàn trang HTML A4 cho đề dài Nâng cao (có đủ 3 hình minh họa và 8 phần) và đáp án riêng
 const examHtml = context.D1Export.renderExamPaperHtml(sample);
 assert.ok(examHtml.includes('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM'));
-assert.ok(examHtml.includes('TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ'));
+assert.ok(examHtml.includes('Trường Tiểu học Huỳnh Ngọc Huệ'));
 assert.ok(examHtml.includes('Họ và tên thí sinh'));
 assert.ok(examHtml.includes('Hình 1. Cảnh bắt đầu'), 'Đề dài phải có Hình 1. Cảnh bắt đầu');
 assert.ok(examHtml.includes('Bước xử lý giữa'), 'Đề dài Nâng cao phải có Hình 2. Bước xử lý giữa');

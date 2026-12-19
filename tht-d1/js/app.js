@@ -31,6 +31,16 @@
     { name: 'Chú cá nhỏ', assetKey: 'fish' }
   ];
 
+  const DEFAULT_UNIT = 'Trường Tiểu học Huỳnh Ngọc Huệ';
+  const DEFAULT_CONTEST = 'Hội thi Tin học trẻ';
+  function safeUnit(raw) {
+    return typeof raw === 'string' ? raw.trim().replace(/[\p{Cc}\p{Cf}]/gu, '').trim().slice(0, 96) : DEFAULT_UNIT;
+  }
+  function contestValue(raw) {
+    const val = String(raw || '').trim();
+    return val || DEFAULT_CONTEST;
+  }
+
   const state = {
     themePref: 'auto',
     activeTab: 'bank',
@@ -47,7 +57,8 @@
     const c = JSON.parse(JSON.stringify(src));
     c.sourceCode = c.sourceCode || c.code;
     c.year = c.year || '2026-2027';
-    c.contestName = c.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
+    c.contestName = contestValue(c.contestName);
+    c.unitName = safeUnit(c.unitName);
     return c;
   }
 
@@ -177,8 +188,8 @@
     });
   }
 
-  function requirePin(onSuccess) {
-    if (isUnlocked()) {
+  function requirePin(onSuccess, freshUnitPin) {
+    if (isUnlocked() && !freshUnitPin) {
       onSuccess();
       return;
     }
@@ -186,6 +197,8 @@
     const dlg = $('pinDialog');
     const inp = $('pinInput');
     const notice = $('pinNotice');
+    $('pinSubDefault').hidden = !!freshUnitPin;
+    $('pinSubUnit').hidden = !freshUnitPin;
     if (notice) notice.textContent = '';
     if (inp) inp.value = '';
     if (dlg && !dlg.open && typeof dlg.showModal === 'function') {
@@ -503,7 +516,8 @@
     if ($('edYear')) $('edYear').value = state.currentExam.year || '2026-2027';
     setComposeDuration('60');
     if ($('edSubmitFile')) $('edSubmitFile').value = state.currentExam.submitFile || 'D1.sb3';
-    if ($('edContestName')) $('edContestName').value = state.currentExam.contestName || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG';
+    if ($('edContestName')) $('edContestName').value = state.currentExam.contestName;
+    if ($('edPrintUnit')) $('edPrintUnit').value = state.currentExam.unitName;
     if ($('edTitle')) $('edTitle').value = state.currentExam.title || '';
     if ($('edBackdrops')) $('edBackdrops').value = (state.currentExam.backdrops || []).map(function (b) { return b.name; }).join(', ');
     if ($('edSprites')) $('edSprites').value = (state.currentExam.sprites || []).map(function (s) { return s.name; }).join(', ');
@@ -522,7 +536,7 @@
     // Selector chooses a bank, not the saved duration of an existing exam.
     ex.duration = Math.max(30, Number(ex.duration) || 60);
     ex.submitFile = ($('edSubmitFile').value || 'D1.sb3').trim();
-    ex.contestName = ($('edContestName').value || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG').trim();
+    ex.contestName = $('edContestName').value.trim() || DEFAULT_CONTEST;
     ex.title = ($('edTitle').value || ex.title || '').trim().toUpperCase();
     ex.story = ($('edStory').value || '').trim();
     ex.part1 = ($('edPart1').value || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -959,7 +973,59 @@
       btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
     });
 
+    // Reuse the same teacher verifier, but require a fresh PIN for each unit edit.
+    const unitDialog = $('unitDialog'), unitInput = $('unitInput');
+    let unitEdit = null;
+    function targetStillOpen(target) {
+      return isUnlocked() && state.activeTab === 'compose' && state.duration === target.duration &&
+        (target.duration === 60 ? state.currentExam === target.draft :
+         global.D1Exam120UI.snapshot(false)?.code === target.code);
+    }
+    document.querySelectorAll('[data-unit-edit]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const draft = state.duration === 120 ? global.D1Exam120UI.snapshot(false) : state.currentExam;
+        if (!draft || state.activeTab !== 'compose') return;
+        const target = {duration: state.duration, code: draft.code, draft};
+        requirePin(function () {
+          if (!targetStillOpen(target)) return;
+          unitEdit = target;
+          unitInput.value = safeUnit(draft.unitName);
+          unitInput.setCustomValidity('');
+          unitDialog.showModal();
+          unitInput.focus();
+        }, true);
+      });
+    });
+    function commitUnit(raw) {
+      const target = unitEdit;
+      if (!target || !unitDialog.open || !targetStillOpen(target)) return;
+      const value = safeUnit(raw);
+      if (target.duration === 120) {
+        global.D1Exam120UI.setUnit(value);
+      } else {
+        state.currentExam.unitName = value;
+        $('edPrintUnit').value = value;
+      }
+      unitEdit = null;
+      unitDialog.close();
+    }
+    $('unitForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (safeUnit(unitInput.value)) commitUnit(unitInput.value);
+      else {
+        unitInput.setCustomValidity(T('unitName'));
+        unitInput.reportValidity();
+      }
+    });
+    unitInput.addEventListener('input', () => unitInput.setCustomValidity(''));
+    $('unitHide').addEventListener('click', () => commitUnit(''));
+    $('unitReset').addEventListener('click', () => commitUnit(DEFAULT_UNIT));
+    $('unitCancel').addEventListener('click', () => { unitEdit = null; unitDialog.close(); });
+    unitDialog.addEventListener('cancel', () => { unitEdit = null; });
+
     // PIN dialog
+    $('pinDialog').addEventListener('cancel', () => { state.pendingPinAction = null; });
+    let pinSubmitting = false;
     if ($('pinClose')) {
       $('pinClose').addEventListener('click', function () {
         state.pendingPinAction = null;
@@ -971,11 +1037,23 @@
         e.preventDefault();
         const inp = $('pinInput');
         const notice = $('pinNotice');
-        const res = await global.D1Pin.verify(inp ? inp.value : '');
+        const act = state.pendingPinAction;
+        if (!act || pinSubmitting) return;
+        pinSubmitting = true;
+        let res;
+        try {
+          res = await global.D1Pin.verify(inp ? inp.value : '');
+        } catch (_) {
+          if (notice) notice.textContent = uiText('Chưa xác nhận được mã PIN. Thử lại.', 'Could not verify the PIN. Try again.');
+          return;
+        } finally {
+          pinSubmitting = false;
+          if (inp) inp.value = '';
+        }
+        if (act !== state.pendingPinAction) return;
         if (res.ok) {
           if ($('pinDialog')) $('pinDialog').close();
           updateLockUI();
-          const act = state.pendingPinAction;
           state.pendingPinAction = null;
           if (typeof act === 'function') act();
         } else if (res.lockedSec) {
@@ -1045,7 +1123,7 @@
       $('btnResetScenario').addEventListener('click', function () {
         const sc = state.currentExam && state.currentExam.sourceCode;
         const orig = bank().find(function (x) { return x.code === sc; }) || bank()[0];
-        if (orig) { loadExamIntoForm(orig); showToast(T('toastReset')); }
+        if (orig) { loadExamIntoForm(Object.assign({}, orig, {unitName: state.currentExam.unitName})); showToast(T('toastReset')); }
       });
     }
 
