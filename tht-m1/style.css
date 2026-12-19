@@ -216,3 +216,19 @@ body,.app-shell,.main-wrap,#viewer,#pages,.page{margin:0!important;padding-top:0
 @keyframes syncCompactIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(max-width:680px){.sync-compact-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.sync-compact-actions button{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){.sync-compact{animation:none}}
+
+/* Small, reversible controls in M1; leave the paper layout unchanged. */
+.topbar .brand-home,.topbar .brand-home:hover,.topbar .brand-home:active{justify-content:flex-start;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;box-shadow:none;transform:none;text-align:left}
+.topbar .brand-home:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+.app-foot-item{display:flex;align-items:center;justify-content:center;gap:.45rem}
+.app-foot-item+.app-foot-item{margin-top:.25rem}
+.app-foot-item .ic,.exam-unit button .ic{width:16px;height:16px;color:var(--pri)}
+.exam-unit{display:grid;justify-items:start;gap:.55rem}
+.exam-unit label{width:100%}
+.exam-unit button{display:inline-flex;align-items:center;gap:.48rem}
+.exam-unit small{color:var(--muted)}
+#unitDialog{width:min(490px,94vw);padding:20px}
+#unitDialog .bar{margin-bottom:.8rem}
+#unitNotice{display:block;color:var(--red);margin-top:.25rem}
+.unit-actions{margin-top:.9rem;flex-wrap:wrap}
+.head> b{overflow-wrap:anywhere}
