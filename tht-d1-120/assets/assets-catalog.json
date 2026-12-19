@@ -2329,6 +2329,550 @@
           "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\"><rect x=\"14\" y=\"16\" width=\"68\" height=\"62\" rx=\"14\" fill=\"#6d28d9\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><rect x=\"22\" y=\"22\" width=\"52\" height=\"32\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"34\" y=\"27\" width=\"28\" height=\"22\" rx=\"3\" fill=\"#c4b5fd\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"48\" y1=\"27\" x2=\"48\" y2=\"49\" stroke=\"#0f172a\" stroke-width=\"1.8\"/><rect x=\"20\" y=\"58\" width=\"56\" height=\"14\" rx=\"4\" fill=\"#ede9fe\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><text x=\"48\" y=\"68\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"8.2\" font-weight=\"bold\" fill=\"#b91c1c\">KHÓA CHƯƠNG</text><circle cx=\"32\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"64\" cy=\"84\" r=\"6\" fill=\"#1e293b\"/></svg>"
         }
       ]
+    },
+    "sp-dot3-tet": {
+      "key": "sp-dot3-tet",
+      "code": "SP-DOT3-TET",
+      "description": "Tết Việt cổ truyền",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "84411f52a5e61d1e724b46ae45fc866b",
+          "md5ext": "84411f52a5e61d1e724b46ae45fc866b.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-tet.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"30,16 70,16 82,29 82,68 69,82 31,82 18,68 18,29\" fill=\"#fff0d6\" stroke=\"#9e4022\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#9e4022\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>tet</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-trungthu": {
+      "key": "sp-dot3-trungthu",
+      "code": "SP-DOT3-TRUNGTHU",
+      "description": "Tết Trung thu",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "1682c4e582f8805938ff7080b53a930a",
+          "md5ext": "1682c4e582f8805938ff7080b53a930a.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-trungthu.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"30,16 70,16 82,29 82,68 69,82 31,82 18,68 18,29\" fill=\"#fff0d6\" stroke=\"#9e4022\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#9e4022\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>trungthu</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-caungu": {
+      "key": "sp-dot3-caungu",
+      "code": "SP-DOT3-CAUNGU",
+      "description": "Lễ hội Cầu Ngư ở Đà Nẵng",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "5ee02def705ab727bfd654bc80fd849d",
+          "md5ext": "5ee02def705ab727bfd654bc80fd849d.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-caungu.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"30,16 70,16 82,29 82,68 69,82 31,82 18,68 18,29\" fill=\"#fff0d6\" stroke=\"#9e4022\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#9e4022\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>caungu</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-gioto": {
+      "key": "sp-dot3-gioto",
+      "code": "SP-DOT3-GIOTO",
+      "description": "Giỗ Tổ Hùng Vương",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "2ac86132518151d79ad4e58fed90cc78",
+          "md5ext": "2ac86132518151d79ad4e58fed90cc78.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-gioto.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"30,16 70,16 82,29 82,68 69,82 31,82 18,68 18,29\" fill=\"#fff0d6\" stroke=\"#9e4022\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#9e4022\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>gioto</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-trongdong": {
+      "key": "sp-dot3-trongdong",
+      "code": "SP-DOT3-TRONGDONG",
+      "description": "Trống đồng Đông Sơn",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "9bb3430c9b9eb8937fa12967ace7dc18",
+          "md5ext": "9bb3430c9b9eb8937fa12967ace7dc18.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-trongdong.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"30,16 70,16 82,29 82,68 69,82 31,82 18,68 18,29\" fill=\"#fff0d6\" stroke=\"#9e4022\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#9e4022\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#9e4022\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>trongdong</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-n2011": {
+      "key": "sp-dot3-n2011",
+      "code": "SP-DOT3-N2011",
+      "description": "Tri ân thầy cô 20/11",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "9c3490b24fc84bebd7aeb5f716047d68",
+          "md5ext": "9c3490b24fc84bebd7aeb5f716047d68.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-n2011.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"22,11 67,11 81,27 81,82 22,82 17,75 17,19\" fill=\"#f1e5fe\" stroke=\"#643b8b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#643b8b\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>n2011</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-n2212": {
+      "key": "sp-dot3-n2212",
+      "code": "SP-DOT3-N2212",
+      "description": "Tìm hiểu 22/12",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "670aedd594bc529c812bcc99cb84c93a",
+          "md5ext": "670aedd594bc529c812bcc99cb84c93a.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-n2212.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"22,11 67,11 81,27 81,82 22,82 17,75 17,19\" fill=\"#f1e5fe\" stroke=\"#643b8b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#643b8b\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>n2212</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-n293": {
+      "key": "sp-dot3-n293",
+      "code": "SP-DOT3-N293",
+      "description": "Dấu mốc Đà Nẵng 29/3",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "f452f027817d9c1e1cd963e6a027376e",
+          "md5ext": "f452f027817d9c1e1cd963e6a027376e.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-n293.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"22,11 67,11 81,27 81,82 22,82 17,75 17,19\" fill=\"#f1e5fe\" stroke=\"#643b8b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#643b8b\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>n293</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-n304": {
+      "key": "sp-dot3-n304",
+      "code": "SP-DOT3-N304",
+      "description": "Thống nhất đất nước 30/4",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "3db6d9706759b098d0f1815e597b4085",
+          "md5ext": "3db6d9706759b098d0f1815e597b4085.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-n304.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"22,11 67,11 81,27 81,82 22,82 17,75 17,19\" fill=\"#f1e5fe\" stroke=\"#643b8b\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#643b8b\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#643b8b\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>n304</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-xanh": {
+      "key": "sp-dot3-xanh",
+      "code": "SP-DOT3-XANH",
+      "description": "Môi trường xanh sạch đẹp",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "c0e57250380860a25772906040a8d3ce",
+          "md5ext": "c0e57250380860a25772906040a8d3ce.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-xanh.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>xanh</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-vuon": {
+      "key": "sp-dot3-vuon",
+      "code": "SP-DOT3-VUON",
+      "description": "Vườn trường",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "bc8e9305ab8881642d7ad6b20d4bbd1a",
+          "md5ext": "bc8e9305ab8881642d7ad6b20d4bbd1a.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-vuon.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>vuon</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-nuoc": {
+      "key": "sp-dot3-nuoc",
+      "code": "SP-DOT3-NUOC",
+      "description": "Tiết kiệm nước",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "30a47dfe08a788cf784dd4d792df5905",
+          "md5ext": "30a47dfe08a788cf784dd4d792df5905.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-nuoc.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>nuoc</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-duong": {
+      "key": "sp-dot3-duong",
+      "code": "SP-DOT3-DUONG",
+      "description": "Đường đến trường",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "5b9c4a2d29696476cc8e3d0e345820e7",
+          "md5ext": "5b9c4a2d29696476cc8e3d0e345820e7.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-duong.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>duong</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-doi": {
+      "key": "sp-dot3-doi",
+      "code": "SP-DOT3-DOI",
+      "description": "Sinh hoạt Đội Thiếu niên",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "5e145db2544025de058a59acafdc08bf",
+          "md5ext": "5e145db2544025de058a59acafdc08bf.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-doi.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>doi</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-khn": {
+      "key": "sp-dot3-khn",
+      "code": "SP-DOT3-KHN",
+      "description": "Kế hoạch nhỏ",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "27a6d8fba9f06bea08c0bbf7ed8d667d",
+          "md5ext": "27a6d8fba9f06bea08c0bbf7ed8d667d.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-khn.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>khn</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-tn": {
+      "key": "sp-dot3-tn",
+      "code": "SP-DOT3-TN",
+      "description": "Hoạt động trải nghiệm",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "f17bbd9af952473f2256554ad6304840",
+          "md5ext": "f17bbd9af952473f2256554ad6304840.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-tn.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>tn</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-doc": {
+      "key": "sp-dot3-doc",
+      "code": "SP-DOT3-DOC",
+      "description": "Ngày hội Văn hóa đọc",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "e5d2c1c01d18e54581f0d9be924c65cc",
+          "md5ext": "e5d2c1c01d18e54581f0d9be924c65cc.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-doc.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>doc</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-tv": {
+      "key": "sp-dot3-tv",
+      "code": "SP-DOT3-TV",
+      "description": "Thư viện",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "8c960afdf2432d86a1ffdf0f89efc31f",
+          "md5ext": "8c960afdf2432d86a1ffdf0f89efc31f.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-tv.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>tv</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-stem": {
+      "key": "sp-dot3-stem",
+      "code": "SP-DOT3-STEM",
+      "description": "Ngày hội STEM/STEAM",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "15b203853bd45d7a7f9f352eb7ce5370",
+          "md5ext": "15b203853bd45d7a7f9f352eb7ce5370.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-stem.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>stem</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-chetao": {
+      "key": "sp-dot3-chetao",
+      "code": "SP-DOT3-CHETAO",
+      "description": "Chế tạo",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "a5b881f9473ad02a1348c98f3788d06b",
+          "md5ext": "a5b881f9473ad02a1348c98f3788d06b.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-chetao.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>chetao</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-do": {
+      "key": "sp-dot3-do",
+      "code": "SP-DOT3-DO",
+      "description": "Đo",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "47c5ccd68b09e2cdc3dfae6b406e1fdf",
+          "md5ext": "47c5ccd68b09e2cdc3dfae6b406e1fdf.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-do.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>do</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-thu": {
+      "key": "sp-dot3-thu",
+      "code": "SP-DOT3-THU",
+      "description": "Thử",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "e39e090ef39a75fcec2106fa703e0f8c",
+          "md5ext": "e39e090ef39a75fcec2106fa703e0f8c.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-thu.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>thu</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-riengtu": {
+      "key": "sp-dot3-riengtu",
+      "code": "SP-DOT3-RIENGTU",
+      "description": "Thông tin riêng tư",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "fba2d5eee12955ad87d786c39b1b3499",
+          "md5ext": "fba2d5eee12955ad87d786c39b1b3499.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-riengtu.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"11,19 89,19 89,68 64,68 64,79 75,79 75,86 25,86 25,79 36,79 36,68 11,68\" fill=\"#def4ff\" stroke=\"#075777\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#075777\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#075777\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#075777\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>riengtu</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-nguon": {
+      "key": "sp-dot3-nguon",
+      "code": "SP-DOT3-NGUON",
+      "description": "Ghi nguồn",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "3824b540cee3ec9e18db4a667544df52",
+          "md5ext": "3824b540cee3ec9e18db4a667544df52.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-nguon.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"11,19 89,19 89,68 64,68 64,79 75,79 75,86 25,86 25,79 36,79 36,68 11,68\" fill=\"#def4ff\" stroke=\"#075777\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#075777\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#075777\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#075777\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>nguon</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-tvso": {
+      "key": "sp-dot3-tvso",
+      "code": "SP-DOT3-TVSO",
+      "description": "Thư viện số",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "0b061458d47ea52715f9943a3c290a60",
+          "md5ext": "0b061458d47ea52715f9943a3c290a60.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-tvso.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"11,19 89,19 89,68 64,68 64,79 75,79 75,86 25,86 25,79 36,79 36,68 11,68\" fill=\"#def4ff\" stroke=\"#075777\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#075777\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#075777\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#075777\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>tvso</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-thietke": {
+      "key": "sp-dot3-thietke",
+      "code": "SP-DOT3-THIETKE",
+      "description": "Thiết kế cho người dùng khác nhau",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "30753ae69ae260162487e1786dd6a5d2",
+          "md5ext": "30753ae69ae260162487e1786dd6a5d2.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-thietke.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"11,19 89,19 89,68 64,68 64,79 75,79 75,86 25,86 25,79 36,79 36,68 11,68\" fill=\"#def4ff\" stroke=\"#075777\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#075777\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#075777\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#075777\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>thietke</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-rac": {
+      "key": "sp-dot3-rac",
+      "code": "SP-DOT3-RAC",
+      "description": "Phân loại rác",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "b43a2ffd52495e4bc304a0794c415af9",
+          "md5ext": "b43a2ffd52495e4bc304a0794c415af9.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-rac.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>rac</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-atgt": {
+      "key": "sp-dot3-atgt",
+      "code": "SP-DOT3-ATGT",
+      "description": "Tháng an toàn giao thông",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "0af279b054b166ccceab77fccadf3b8e",
+          "md5ext": "0af279b054b166ccceab77fccadf3b8e.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-atgt.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"50,8 79,20 91,47 77,75 47,88 21,72 9,44 23,20\" fill=\"#def7e7\" stroke=\"#11795d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#11795d\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#11795d\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>atgt</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-doisach": {
+      "key": "sp-dot3-doisach",
+      "code": "SP-DOT3-DOISACH",
+      "description": "Đổi sách",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "c2815811f1aa259bb5f605c469e6086c",
+          "md5ext": "c2815811f1aa259bb5f605c469e6086c.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-doisach.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>doisach</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-caitien": {
+      "key": "sp-dot3-caitien",
+      "code": "SP-DOT3-CAITIEN",
+      "description": "Cải tiến",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "2193221d2768f5d7cfe0b76ed1bcaf84",
+          "md5ext": "2193221d2768f5d7cfe0b76ed1bcaf84.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-caitien.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"10,24 43,18 50,28 57,18 90,24 90,75 57,69 50,80 43,69 10,75\" fill=\"#e6e9ff\" stroke=\"#3355ab\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#3355ab\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#3355ab\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>caitien</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-quyen": {
+      "key": "sp-dot3-quyen",
+      "code": "SP-DOT3-QUYEN",
+      "description": "Quyền chia sẻ",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "dfbefc0f3dd195d44ac1e254e920d389",
+          "md5ext": "dfbefc0f3dd195d44ac1e254e920d389.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-quyen.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"11,19 89,19 89,68 64,68 64,79 75,79 75,86 25,86 25,79 36,79 36,68 11,68\" fill=\"#def4ff\" stroke=\"#075777\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#075777\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#075777\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#075777\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>quyen</title></svg>"
+        }
+      ]
+    },
+    "sp-dot3-lich": {
+      "key": "sp-dot3-lich",
+      "code": "SP-DOT3-LICH",
+      "description": "Lịch lớp",
+      "costumes": [
+        {
+          "name": "Bạn hướng dẫn",
+          "dataFormat": "svg",
+          "assetId": "422d115b64cb83619bae733399fcfc07",
+          "md5ext": "422d115b64cb83619bae733399fcfc07.svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 50,
+          "file": "assets/sprites/sp-dot3-lich.svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><polygon points=\"11,19 89,19 89,68 64,68 64,79 75,79 75,86 25,86 25,79 36,79 36,68 11,68\" fill=\"#def4ff\" stroke=\"#075777\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"40\" r=\"3\" fill=\"#075777\"/><circle cx=\"61\" cy=\"40\" r=\"3\" fill=\"#075777\"/><path d=\"M41 50 Q50 58 59 50\" stroke=\"#075777\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><title>lich</title></svg>"
+        }
+      ]
     }
   },
   "backdrops": {

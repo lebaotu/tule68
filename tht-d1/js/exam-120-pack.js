@@ -19,7 +19,7 @@
       name.split('/').every(s => s && s !== '.' && s !== '..');
   }
   function studentPath(name, code) {
-    return name === code + '_DeThi.pdf' || name === code + '_KhoiDau.sb3' ||
+    return name === code + '_DeThi.pdf' || name === code + '_DeThi.docx' || name === code + '_KhoiDau.sb3' ||
       name === 'README_DOI_THI.txt' || /^nhan-vat\/[^/]+\.sprite3$/i.test(name) ||
       /^tai-nguyen\/.+\.(?:svg|png|jpe?g|wav|mp3)$/i.test(name);
   }
@@ -136,21 +136,22 @@
   }
   async function student(code, options) {
     const files = await load(code, false), opts = options || {};
-    const pdfName = code + '_DeThi.pdf';
+    const pdfName = code + '_DeThi.pdf', wordName = code + '_DeThi.docx';
     // Preserve the starter and PDF's original names: the pack's README references both.
     if (!files.has(pdfName) || !files.has(code + '_KhoiDau.sb3')) throw bad();
     const entries = [];
     let total = 0;
     for (const e of files.values()) {
       if (!studentPath(e.name, code)) throw bad();
-      const data = e.name === pdfName && opts.pdf ? await asBytes(opts.pdf, true) : await unpack(e);
+      const data = e.name === pdfName && opts.pdf ? await asBytes(opts.pdf, true) :
+        e.name === wordName && opts.word ? await asBytes(opts.word, false) : await unpack(e);
       total += data.length;
       entries.push({ name: e.name, data });
     }
-    if (opts.word) {
+    if (opts.word && !files.has(wordName)) {
       const data = await asBytes(opts.word, false);
       total += data.length;
-      entries.push({ name: code + '_DeThi.docx', data });
+      entries.push({ name: wordName, data });
     }
     if (total > MAX_TOTAL) throw bad();
     // Uses only the student source archive; no teacher package may enter this export.
