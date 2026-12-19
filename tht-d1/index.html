@@ -17,7 +17,7 @@
       document.documentElement.setAttribute('data-theme-pref', pref);
     })();
   </script>
-  <link rel="stylesheet" href="css/app.css?v=d1-compose-parity">
+  <link rel="stylesheet" href="css/app.css?v=d1-flow">
 </head>
 <body>
 
@@ -335,7 +335,7 @@
         <div class="card card-hero">
           <div class="bar" style="margin-bottom:12px">
             <h2 data-i18n="bankTitle">Ngân hàng kịch bản Tin học trẻ Bảng D1</h2>
-            <span id="bankCountBadge" class="pill pill-medium" data-i18n="bankCountInit">750 đề</span>
+            <span id="bankCountBadge" class="pill pill-medium" data-i18n="bankCountInit">1.250 đề</span>
           </div>
           <div class="grid-4">
             <label class="fld"><span data-i18n="fldSearch">Tìm kiếm</span>
@@ -407,6 +407,9 @@
               <button type="button" class="btn-blue" id="btnDlAnsPdf" data-i18n="btnDlAnsPdf">Tải Đáp án PDF (.pdf)</button>
               <button type="button" class="btn-primary" id="btnDlAnswerSb3" data-i18n="btnDlAnsSb3">Tải đáp án mẫu (.sb3)</button>
             </div>
+          </div>
+          <div class="row" id="answer120Actions" hidden>
+            <button type="button" id="btnDlTeacher120" class="btn-primary">ZIP giáo viên</button>
           </div>
           <div id="answerStatusBar" class="notice-box" hidden></div>
         </div>
@@ -529,10 +532,13 @@
   <script src="data/bank.js"></script>
   <script src="js/scratch-gen.js"></script>
   <script src="js/illust-gen.js"></script>
-  <script src="js/history.js"></script>
+  <script src="js/history.js?v=d1-flow"></script>
   <script src="js/export.js"></script>
-  <script src="data/bank-120.js?v=d1-compose-parity"></script>
-  <script src="js/exam-120.js?v=d1-compose-parity"></script>
-  <script src="js/app.js?v=d1-compose-parity"></script>
+  <script src="data/bank-120.js?v=d1-flow"></script>
+  <script src="js/exam-120.js?v=d1-flow"></script>
+  <script src="js/exam-120-paper.js?v=d1-flow"></script>
+  <script src="js/exam-120-bank.js?v=d1-flow"></script>
+  <script src="js/exam-120-pack.js?v=d1-flow"></script>
+  <script src="js/app.js?v=d1-flow"></script>
 </body>
 </html>
