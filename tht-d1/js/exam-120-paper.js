@@ -72,7 +72,7 @@
     p('Nộp đúng một tệp '+file+'. Kiểm thử luồng bình thường, các tình huống biên và khởi động lại trước khi kết thúc giờ.');
     p('Lưu bài vào đúng thư mục quy định trên máy thi (D:\\BaiThi_D1\\'+file+'). Học sinh không tự chép bài ra USB, thầy chép giúp.');
     p('----- HẾT -----','end');
-    return {unit,contest,year,meta,person,room,figs,blocks,code};
+    return {unit:unit.toLocaleUpperCase('vi-VN'),contest:contest.toLocaleUpperCase('vi-VN'),year,meta,person,room,figs,blocks,code};
   }
   function htmlBlock(b) {
     if (b.type==='p') {

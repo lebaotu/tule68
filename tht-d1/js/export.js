@@ -64,7 +64,7 @@
 
   function headingLines(exam) {
     return [unitName(exam), String(exam.contestName || '').trim() || DEFAULT_CONTEST,
-      'NĂM HỌC ' + (String(exam.year || '').trim() || '2026-2027')].filter(Boolean);
+      'NĂM HỌC ' + (String(exam.year || '').trim() || '2026-2027')].filter(Boolean).map(function (line) { return line.toLocaleUpperCase('vi-VN'); });
   }
 
   function headingLeftHtml(exam) {
