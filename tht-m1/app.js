@@ -21,7 +21,15 @@ function cleanM1Unit(value){
 let draftUnit=M1_DEFAULT_UNIT, workspaceStarted=false;
 function showDraftUnit(){$('unitOnPaper').value=draftUnit}
 showDraftUnit();
-const M1_PACKAGED_BANK=[...M1_BANK,...M1_LO01];
+// Chỉ phục hồi đúng bản chưa chỉnh. Không áp dụng cho câu trong lịch sử đề.
+function restoreM1Question(q){
+ if(!Object.prototype.hasOwnProperty.call(M1_LO02_FIXES,q.id))return q;
+ const original=M1_BANK.find(x=>x.id===q.id);
+ if(!original||Object.keys(q).length!==Object.keys(original).length)return q;
+ if(!Object.keys(original).every(k=>JSON.stringify(q[k])===JSON.stringify(original[k])))return q;
+ return {...q,...M1_LO02_FIXES[q.id]};
+}
+const M1_PACKAGED_BANK=[...M1_BANK.map(restoreM1Question),...M1_LO01,...M1_LO02];
 let bank=M1_PACKAGED_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
 const media=matchMedia('(prefers-color-scheme: dark)');
 const themeButtons=document.querySelectorAll('.theme');
@@ -201,39 +209,58 @@ function openStore(){
   req.onerror=req.onblocked=no;req.onsuccess=()=>{db=req.result;db.onversionchange=()=>{db.close();db=null};ok()};
  });
 }
-function storage(data){
+function storage(data,fromWorkspace=false){
  return new Promise((ok,no)=>{
   const tx=db.transaction('kho',data?'readwrite':'readonly'),store=tx.objectStore('kho');
   const req=data?store.put(data,'cau') : store.get('cau');
+  // Lưu sửa, xóa hoặc nhập từ giao diện sau khi đã nạp các lô.
+  if(data&&fromWorkspace){
+   store.put(true,'lo01-considered');
+   store.put(true,'lo02-considered');
+  }
   tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=no;
  });
 }
-// Upgrade a saved copy of the original bank once, without touching questions that were edited.
+// Các bản xuất JSON đã thay đường dẫn hình gốc bằng ảnh nhúng.
+// Với kho cũ không có cờ nguồn, chỉ nâng cấp bản còn đủ mã gốc và dấu vết hình gốc.
+function upgradeM1Bank(saved,seen01){
+ const ids=new Set(saved.map(q=>q.id));
+ const images=new Set(saved.map(q=>q.hinh));
+ if(!M1_BANK.every(q=>ids.has(q.id))||!M1_BANK.some(q=>q.hinh&&images.has(q.hinh)))return saved;
+ const norm=s=>s.replace(/\s+/g,' ').trim();
+ const result=saved.map(restoreM1Question);
+ const text=new Set(result.map(q=>norm(q.deBai)));
+ function append(batch){
+  for(const q of batch){
+   const key=norm(q.deBai);
+   if(ids.has(q.id)||text.has(key))continue;
+   result.push(q);ids.add(q.id);text.add(key);
+  }
+ }
+ // Trước đây, xóa từ kho mặc định có thể lưu phần lô 01 còn lại mà chưa có cờ.
+ if(!seen01&&!M1_LO01.some(q=>ids.has(q.id)))append(M1_LO01);
+ if(!M1_LO02.some(q=>ids.has(q.id)))append(M1_LO02);
+ return result;
+}
 function loadM1LocalBank(){
  return new Promise((ok,no)=>{
-  const tx=db.transaction('kho','readwrite'), store=tx.objectStore('kho');
-  const rows=store.get('cau'), marker=store.get('lo01-considered');
+  const tx=db.transaction('kho','readwrite'),store=tx.objectStore('kho');
+  const rows=store.get('cau'),seen01=store.get('lo01-considered'),seen02=store.get('lo02-considered');
   let result;
-  marker.onsuccess=()=>{
-   const saved=rows.result;
-   if(!Array.isArray(saved))return;
-   result=saved;
-   if(marker.result)return;
-   const ids=new Set(saved.map(q=>q.id));
-   // A distinct imported bank or one with deleted originals is treated as user-owned.
-   if(M1_BANK.every(q=>ids.has(q.id))){
-    const text=new Set(saved.map(q=>q.deBai.replace(/\s+/g,' ').trim()));
-    const added=M1_LO01.filter(q=>!ids.has(q.id)&&!text.has(q.deBai.replace(/\s+/g,' ').trim()));
-    result=[...saved,...added];
-    if(added.length)store.put(result,'cau');
-   }
+  seen02.onsuccess=()=>{
+   if(!Array.isArray(rows.result))return;
+   result=rows.result;
+   if(seen02.result)return;
+   result=upgradeM1Bank(result,seen01.result);
+   if(result!==rows.result)store.put(result,'cau');
    store.put(true,'lo01-considered');
+   store.put(true,'lo02-considered');
   };
   tx.oncomplete=()=>ok(result);tx.onabort=tx.onerror=no;
  });
 }
 async function save(next){
- try{await storage(next)}catch{alert(t('Không thể lưu trong trình duyệt. Hãy kiểm tra dung lượng hoặc quyền lưu dữ liệu.'));return false}
+ try{await storage(next,true)}catch{alert(t('Không thể lưu trong trình duyệt. Hãy kiểm tra dung lượng hoặc quyền lưu dữ liệu.'));return false}
  bank=next;refresh();list();return true;
 }
 async function start(){

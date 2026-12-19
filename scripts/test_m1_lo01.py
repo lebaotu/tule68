@@ -31,12 +31,12 @@ def seed(p,url,standard):
 def check_legacy(browser,url):
     p=browser.new_page()
     seed(p,url,True);enter(p,url)
-    assert p.evaluate('bank.length')==430
+    assert p.evaluate('bank.length')==730
     assert p.evaluate('bank[0].loiGiai')=='Đã sửa riêng trên trình duyệt.'
     # A later deliberate local deletion is respected on another load.
     p.evaluate("""async () => {await storage(bank.filter(q=>q.id!=='M1-L01-13-001'))}""")
     enter(p,url)
-    assert p.evaluate("(!bank.some(q=>q.id==='M1-L01-13-001'))&&bank.length===429")
+    assert p.evaluate("(!bank.some(q=>q.id==='M1-L01-13-001'))&&bank.length===729")
     p.close()
     p=browser.new_page()
     seed(p,url,False);enter(p,url)
@@ -47,7 +47,7 @@ def check_site(w,browser,url):
     p=browser.new_page(viewport={'width':w,'height':940},accept_downloads=True)
     errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
     p.goto(url)
-    assert p.locator('#stBank').inner_text()=='430' and p.locator('#stReady').inner_text()=='399'
+    assert p.locator('#stBank').inner_text()=='730' and p.locator('#stReady').inner_text()=='700'
     enter(p,url)
     p.click('nav button:nth-child(4)')
     for ch in ['07','13','15']:
