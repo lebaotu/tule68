@@ -2,6 +2,8 @@
   'use strict';
   const bank = Array.isArray(window.D1Exam120) ? window.D1Exam120 : [];
   const base = '../tht-d1-120/';
+  const DEFAULT_UNIT = 'Trường Tiểu học Huỳnh Ngọc Huệ';
+  const DEFAULT_CONTEST = 'Hội thi Tin học trẻ';
   const $ = id => document.getElementById(id);
   const get = id => $('d120-' + id);
   const copy = {
@@ -46,6 +48,15 @@
   function set(id, value) { get(id).value = value || ''; }
   function status(key) { textNode(get('status'), key); }
   let active = false, layout, slots, selected, rows = [], token = 0;
+  let unitName = DEFAULT_UNIT;
+  function setUnit(value) {
+    unitName = typeof value === 'string' ? value.trim().replace(/[\p{Cc}\p{Cf}]/gu,'').trim().slice(0,96) : DEFAULT_UNIT;
+    if (get('edPrintUnit')) set('edPrintUnit',unitName);
+  }
+  function choose(row) {
+    if (row?.[0] !== selected?.[0]) setUnit(DEFAULT_UNIT);
+    selected = row;
+  }
   function show() {
     const myToken = ++token;
     const row = selected;
@@ -81,7 +92,7 @@
     sel.replaceChildren(...rows.map(e => op(e[0], '[' + e[0] + ' · ' + e[3] + '] ' + e[1], 'vi')));
     get('btnRandomExam').disabled = sel.disabled = !rows.length;
     const next = rows.find(e => e[0] === selected?.[0]) || rows[0];
-    if (next !== selected || token === 0) { selected = next; show(); }
+    if (next !== selected || token === 0) { choose(next); show(); }
     if (selected) sel.value = selected[0];
   }
   function options() {
@@ -124,7 +135,8 @@
       code: selected[0], sourceCode: selected[0], title: selected[1], level: selected[2],
       levelLabel: selected[3], topic: selected[4], duration: 120,
       year: /^\d{4}-\d{4}$/.test(year) ? year : '2026-2027', submitFile: 'D1.sb3',
-      contestName: get('edContestName').value.trim() || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG'
+      unitName,
+      contestName: get('edContestName').value.trim() || DEFAULT_CONTEST
     };
   }
   async function resolve(saved) {
@@ -137,6 +149,7 @@
       code: row[0], sourceCode: row[0], duration: 120,
       year: record.year,
       contestName: record.contestName,
+      unitName: record.unitName,
       submitFile: 'D1.sb3'
     });
   }
@@ -149,7 +162,8 @@
     if (tp.value !== 'all' && tp.value !== row[4]) tp.value = 'all';
     if (record.year) set('edYear',record.year);
     if (record.contestName) set('edContestName',record.contestName);
-    selected = row;
+    choose(row);
+    if (record.kind === 'd1-120') setUnit(record.unitName);
     filter();
     show();
     return true;
@@ -173,7 +187,7 @@
     year.inputMode = 'text';
     year.title = '2026-2027';
     get('edContestName').readOnly = false;
-    set('edYear','2026-2027'); set('edSubmitFile','D1.sb3'); set('edContestName','HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG');
+    set('edYear','2026-2027'); set('edSubmitFile','D1.sb3'); set('edContestName',DEFAULT_CONTEST); setUnit(DEFAULT_UNIT);
     textNode(layout.querySelector('[data-i18n="editTitle"]'), 'detail');
     textNode(get('btnRandomExam').querySelector('span'),'random');
     labelFor('edPart1','rule'); labelFor('edPart2','cases');
@@ -184,12 +198,12 @@
     preview.addEventListener('click',() => { const record = snapshot(true); if (record) actions.preview(record); });
     save.addEventListener('click',() => { const record = snapshot(true); if (record) actions.save(record); });
     ['cfgLevel','cfgTopic'].forEach(id => get(id).addEventListener('change',filter));
-    get('cfgScenario').addEventListener('change', function () { selected = rows.find(e => e[0] === this.value); show(); });
+    get('cfgScenario').addEventListener('change', function () { choose(rows.find(e => e[0] === this.value)); show(); });
     get('btnRandomExam').addEventListener('click',() => {
       const pool = rows.length > 1 ? rows.filter(e => e !== selected) : rows;
-      if (pool.length) { selected = pool[Math.floor(Math.random() * pool.length)]; get('cfgScenario').value = selected[0]; show(); }
+      if (pool.length) { choose(pool[Math.floor(Math.random() * pool.length)]); get('cfgScenario').value = selected[0]; show(); }
     });
     render();
   }
-  window.D1Exam120UI = {init,render,setMode,snapshot,resolve,restore};
+  window.D1Exam120UI = {init,render,setMode,snapshot,resolve,restore,setUnit};
 })();
