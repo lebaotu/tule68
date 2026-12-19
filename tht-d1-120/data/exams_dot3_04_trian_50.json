@@ -6,58 +6,71 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "TRI ÂN 20/11: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG",
+    "title": "CHỌN NHÃN ẢNH LỚP",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E173",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "3",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "3",
+        "4",
+        "2",
+        "3",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 2,
+        "Nhãn được chọn": "Nhóm trực",
+        "Ảnh đang mở": "Toàn lớp",
+        "Cờ đã sửa": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Gian đã mở đúng": 3,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 2,
+        "Lượt chưa đúng": 0,
+        "Nhãn được chọn": "Nhóm trực",
+        "Ảnh đang mở": "Hết ảnh",
+        "Cờ đã sửa": 0,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Nhãn được chọn": "Chưa",
+        "Ảnh đang mở": "Toàn lớp",
+        "Cờ đã sửa": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TRI ÂN 20/11: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG — Tri ân thầy cô 20/11 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1; đặt Số lượng thành 0. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1. | Đạt khi Gian đã mở đúng > 2",
+    "signature": "CHỌN NHÃN ẢNH LỚP — Tri ân thầy cô 20/11 | Chọn nhãn Toàn lớp, sửa ảnh đang mở, rồi đưa ảnh đã sửa vào bảng. Sau khi đưa ảnh đầu, ô xem chuyển sang ảnh Nhóm trực; không gắn nhãn Toàn lớp cho ảnh này. | Phím 1 (Lấy nhãn Toàn lớp): đặt Nhãn được chọn thành Toàn lớp. ; Phím 2 (Lấy nhãn Nhóm trực): đặt Nhãn được chọn thành Nhóm trực. | Đạt khi Việc hoàn tất > 1",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tri ân thầy cô 20/11 dùng luật cua-don, không dùng lại đề cũ."
+      "Tri ân thầy cô 20/11 dùng luật tri-an-kiem-nhan-tung-anh, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Chọn nhãn Toàn lớp, sửa ảnh đang mở, rồi đưa ảnh đã sửa vào bảng. Sau khi đưa ảnh đầu, ô xem chuyển sang ảnh Nhóm trực; không gắn nhãn Toàn lớp cho ảnh này.",
     "midBanner": "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tri ân thầy cô 20/11",
     "source": "Ngày Nhà giáo Việt Nam: 20 tháng 11. Ảnh và thư trong bài là tư liệu giả lập của lớp.",
-    "context": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11. Lớp làm gian tri ân bằng thư, ảnh tập thể và dòng cảm ơn. Trước khi mở gian, em phải sửa nhãn bị ghi sai. Bài không xếp hạng thầy cô. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Gian tri ân dùng hai ảnh tập thể giả lập. Mỗi ảnh chỉ vào bảng sau khi được gắn đúng loại nhãn. Thẻ đang sửa là ảnh Toàn lớp. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1; đặt Số lượng thành 0.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1.",
-      "Sau mỗi phím luật, nếu Gian đã mở đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Lấy nhãn Toàn lớp): đặt Nhãn được chọn thành Toàn lớp.",
+      "Phím 2 (Lấy nhãn Nhóm trực): đặt Nhãn được chọn thành Nhóm trực.",
+      "Phím 3 (Gắn nhãn): nếu Nhãn được chọn bằng Ảnh đang mở thì đặt Cờ đã sửa thành 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 4 (Đưa ảnh lên bảng): nếu Cờ đã sửa bằng 1 thì nếu Ảnh đang mở bằng Toàn lớp thì đặt Ảnh đang mở thành Nhóm trực; ngược lại đặt Ảnh đang mở thành Hết ảnh; đặt Cờ đã sửa thành 0; tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -91,12 +104,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Gian đã mở đúng chưa đủ để Hoàn thành"
+        "Bấm 2, 3, 4",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 3, 4, 2, 3, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -112,15 +125,23 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Gian đã mở đúng",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Lần mở vội",
+        "name": "Nhãn được chọn",
+        "init": "Chưa"
+      },
+      {
+        "name": "Ảnh đang mở",
+        "init": "Toàn lớp"
+      },
+      {
+        "name": "Cờ đã sửa",
         "init": 0
       },
       {
@@ -133,7 +154,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2011",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -155,7 +176,7 @@
       "fig2": "assets/minh-hoa/D1-120-E173-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E173-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Gian đã mở đúng = 0; Lần mở vội = 0; Trạng thái = Màn chào. Mục tiêu: Gian đã mở đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Nhãn được chọn = Chưa; Ảnh đang mở = Toàn lớp; Cờ đã sửa = 0; Trạng thái = Màn chào. Mục tiêu: Việc hoàn tất lớn hơn 1.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -167,7 +188,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3, 4",
         "#b45309"
       ]
     ],
@@ -186,58 +207,59 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "DÒNG 22/12: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG",
+    "title": "GẮN NĂM VÀO DÒNG THỜI GIAN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E174",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Năm trên thẻ": 1945,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Thẻ vào đúng gian": 3,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Năm trên thẻ": 1944,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Năm trên thẻ": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "DÒNG 22/12: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG — Tìm hiểu 22/12 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Thẻ vào đúng gian thêm 1; ngược lại tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Thẻ bị trả thêm 1; ngược lại giảm Số lượng đi 1. | Đạt khi Thẻ vào đúng gian > 2",
+    "signature": "GẮN NĂM VÀO DÒNG THỜI GIAN — Tìm hiểu 22/12 | Chỉ đưa thẻ chính vào dòng thời gian khi ô năm ghi 1944. | Phím 1 (Chọn 1944): đặt Năm trên thẻ thành 1944. ; Phím 2 (Chọn 1945 thử): đặt Năm trên thẻ thành 1945. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tìm hiểu 22/12 dùng luật cua-don, không dùng lại đề cũ."
+      "Tìm hiểu 22/12 dùng luật n2212-kiem-nam-tren-the, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
+    "diagramNote": "Chỉ đưa thẻ chính vào dòng thời gian khi ô năm ghi 1944.",
+    "midBanner": "Chỉ đưa thẻ chính vào dòng thời gian khi ô năm ghi 1944.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tìm hiểu 22/12",
     "source": "Mốc 22 tháng 12 năm 1944: thành lập Đội Việt Nam Tuyên truyền Giải phóng quân. Bài dùng thẻ tư liệu giả lập, không mô phỏng chiến sự.",
-    "context": "Ngày 22 tháng 12 năm 1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại rừng Trần Hưng Đạo. Đó là mốc tiền thân của Quân đội nhân dân Việt Nam, nay là Ngày hội Quốc phòng toàn dân. Bài xếp thẻ tư liệu trên dòng thời gian, không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Trong góc đọc 22/12, thẻ chính ghi năm 1944 theo nội dung lớp đã học; một nút chọn năm 1945 làm phương án thử. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Thẻ vào đúng gian thêm 1; ngược lại tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Thẻ bị trả thêm 1; ngược lại giảm Số lượng đi 1.",
-      "Sau mỗi phím luật, nếu Thẻ vào đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Chọn 1944): đặt Năm trên thẻ thành 1944.",
+      "Phím 2 (Chọn 1945 thử): đặt Năm trên thẻ thành 1945.",
+      "Phím 3 (Gắn thẻ): nếu Năm trên thẻ bằng 1944 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -270,12 +292,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ vào đúng gian chưa đủ để Hoàn thành"
+        "Bấm 2, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -291,15 +313,15 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ vào đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ bị trả",
+        "name": "Năm trên thẻ",
         "init": 0
       },
       {
@@ -312,7 +334,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2212",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -334,7 +356,7 @@
       "fig2": "assets/minh-hoa/D1-120-E174-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E174-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ vào đúng gian = 0; Thẻ bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Thẻ vào đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Năm trên thẻ = 0; Trạng thái = Màn chào. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -346,7 +368,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3",
         "#b45309"
       ]
     ],
@@ -365,58 +387,69 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐÀ NẴNG 29/3: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN",
+    "title": "ẢNH ĐÀ NẴNG CÓ NHÃN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E175",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "3",
+        "2",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "3",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Nhãn địa điểm": "Chưa rõ",
+        "Địa điểm ảnh": "Đà Nẵng",
+        "Đã kiểm ảnh": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Thẻ đúng gian": 3,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Nhãn địa điểm": "Đà Nẵng",
+        "Địa điểm ảnh": "Đà Nẵng",
+        "Đã kiểm ảnh": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Nhãn địa điểm": "Chưa rõ",
+        "Địa điểm ảnh": "Đà Nẵng",
+        "Đã kiểm ảnh": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐÀ NẴNG 29/3: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN — Dấu mốc Đà Nẵng 29/3 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1; đặt Số lượng thành 0. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ lệch nhỏ hơn 1 thì tăng Thẻ lệch thêm 1; ngược lại đặt Thẻ lệch thành 0. | Đạt khi Thẻ đúng gian > 2",
+    "signature": "ẢNH ĐÀ NẴNG CÓ NHÃN — Dấu mốc Đà Nẵng 29/3 | Nhãn Đà Nẵng khớp ảnh; kiểm tra trước khi đưa ảnh vào gian. Đổi nhãn sẽ hủy kết quả kiểm tra cũ. | Phím 1 (Ghi Đà Nẵng): đặt Nhãn địa điểm thành Đà Nẵng đặt Đã kiểm ảnh thành 0. ; Phím 2 (Ghi Chưa rõ): đặt Nhãn địa điểm thành Chưa rõ đặt Đã kiểm ảnh thành 0. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Dấu mốc Đà Nẵng 29/3 dùng luật cua-don, không dùng lại đề cũ."
+      "Dấu mốc Đà Nẵng 29/3 dùng luật n293-ghep-nhan-dia-diem, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Nhãn Đà Nẵng khớp ảnh; kiểm tra trước khi đưa ảnh vào gian. Đổi nhãn sẽ hủy kết quả kiểm tra cũ.",
     "midBanner": "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Dấu mốc Đà Nẵng 29/3",
     "source": "Cổng thông tin điện tử thành phố Đà Nẵng, bài «Ngày 29-3-1975 – Giải phóng Quảng Nam – Đà Nẵng».",
-    "context": "Ngày 29 tháng 3 năm 1975, thành phố Đà Nẵng được giải phóng. Cổng thông tin điện tử thành phố Đà Nẵng ghi đây là mốc giải phóng Quảng Nam – Đà Nẵng. Bài làm triển lãm tư liệu: thẻ chỉ vào đúng gian khi khớp cả mốc thời gian và địa điểm. Không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bảng tư liệu Đà Nẵng 29/3 cần ghép ảnh mẫu với nhãn địa điểm. Ô nhãn có hai lựa chọn trong đó một lựa chọn chỉ để thử. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1; đặt Số lượng thành 0.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ lệch nhỏ hơn 1 thì tăng Thẻ lệch thêm 1; ngược lại đặt Thẻ lệch thành 0.",
-      "Sau mỗi phím luật, nếu Thẻ đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Ghi Đà Nẵng): đặt Nhãn địa điểm thành Đà Nẵng đặt Đã kiểm ảnh thành 0.",
+      "Phím 2 (Ghi Chưa rõ): đặt Nhãn địa điểm thành Chưa rõ đặt Đã kiểm ảnh thành 0.",
+      "Phím 3 (Kiểm tra nhãn): nếu Nhãn địa điểm bằng Địa điểm ảnh thì đặt Đã kiểm ảnh thành 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 4 (Đưa ảnh vào gian): nếu Đã kiểm ảnh bằng 1 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -450,12 +483,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 3, 2, 4",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 3, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -471,15 +504,23 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ lệch",
+        "name": "Nhãn địa điểm",
+        "init": "Chưa rõ"
+      },
+      {
+        "name": "Địa điểm ảnh",
+        "init": "Đà Nẵng"
+      },
+      {
+        "name": "Đã kiểm ảnh",
         "init": 0
       },
       {
@@ -492,7 +533,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n293",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -514,7 +555,7 @@
       "fig2": "assets/minh-hoa/D1-120-E175-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E175-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ đúng gian = 0; Thẻ lệch = 0; Trạng thái = Đang chạy. Mục tiêu: Thẻ đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Nhãn địa điểm = Chưa rõ; Địa điểm ảnh = Đà Nẵng; Đã kiểm ảnh = 0; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -526,7 +567,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 3, 2, 4",
         "#b45309"
       ]
     ],
@@ -545,58 +586,62 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "MỐC 30/4: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "KHUNG THỜI GIAN 30/4",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E176",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "1",
+        "3"
       ],
       "okKeys": [
         "1",
         "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Vị trí": 3,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Mốc đã gắn": 3,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Vị trí": 2,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Vị trí": 1,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "MỐC 30/4: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Thống nhất đất nước 30/4 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Mốc đã gắn thêm 1; ngược lại tăng Mốc bị trả thêm 1; đặt Số lượng thành 0. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Mốc bị trả bằng 0 thì tăng Mốc bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Mốc đã gắn thêm 1. | Đạt khi Mốc đã gắn > 2",
+    "signature": "KHUNG THỜI GIAN 30/4 — Thống nhất đất nước 30/4 | Nút xác nhận chỉ nhận ô giữa, tức mốc 30/4/1975; đi quá mốc phải lùi về. | Phím 1 (Sang phải): nếu Vị trí nhỏ hơn 3 thì tăng Vị trí thêm 1; ngược lại tăng Lượt chưa đúng thêm 1. ; Phím 2 (Sang trái): nếu Vị trí lớn hơn 1 thì giảm Vị trí đi 1; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Thống nhất đất nước 30/4 dùng luật cua-don, không dùng lại đề cũ."
+      "Thống nhất đất nước 30/4 dùng luật n304-di-chuyen-tre-lui, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Nút xác nhận chỉ nhận ô giữa, tức mốc 30/4/1975; đi quá mốc phải lùi về.",
+    "midBanner": "Nút xác nhận chỉ nhận ô giữa, tức mốc 30/4/1975; đi quá mốc phải lùi về.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Thống nhất đất nước 30/4",
     "source": "Mốc lịch sử 30 tháng 4 năm 1975. Sản phẩm là triển lãm dòng thời gian dành cho học sinh tiểu học.",
-    "context": "Ngày 30 tháng 4 năm 1975 là mốc miền Nam được giải phóng, đất nước thống nhất. Bài xếp dòng thời gian và sửa nhãn trước giờ mở phòng triển lãm. Không mô phỏng giao tranh, không dùng hình ảnh thương vong. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Lớp làm dòng thời gian với nhãn mẫu Trước mốc, Mốc 30/4/1975 và Sau mốc. Hai nút đi sang ô bên cạnh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Mốc đã gắn thêm 1; ngược lại tăng Mốc bị trả thêm 1; đặt Số lượng thành 0.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Mốc bị trả bằng 0 thì tăng Mốc bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Mốc đã gắn thêm 1.",
-      "Sau mỗi phím luật, nếu Mốc đã gắn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Sang phải): nếu Vị trí nhỏ hơn 3 thì tăng Vị trí thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 2 (Sang trái): nếu Vị trí lớn hơn 1 thì giảm Vị trí đi 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 3 (Xác nhận mốc): nếu Vị trí bằng 2 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -629,12 +674,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Mốc đã gắn chưa đủ để Hoàn thành"
+        "Bấm 1, 1, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -650,16 +695,16 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Mốc đã gắn",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Mốc bị trả",
-        "init": 0
+        "name": "Vị trí",
+        "init": 1
       },
       {
         "name": "Trạng thái",
@@ -671,7 +716,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n304",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -693,7 +738,7 @@
       "fig2": "assets/minh-hoa/D1-120-E176-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E176-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Mốc đã gắn = 0; Mốc bị trả = 0; Trạng thái = Đang chạy. Mục tiêu: Mốc đã gắn lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Vị trí = 1; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -705,7 +750,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 1, 3",
         "#b45309"
       ]
     ],
@@ -724,7 +769,7 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TRI ÂN 20/11: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN",
+    "title": "HỘP LỜI CẢM ƠN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E225",
@@ -734,48 +779,56 @@
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 3,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
         "Trạng thái": "Đang chạy"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Hộp mẩu": [
+          "Bản nháp",
+          "Đã duyệt"
+        ]
+      },
+      "okLists": {
+        "Hộp mẩu": []
+      },
+      "resetLists": {
+        "Hộp mẩu": [
+          "Bản nháp",
+          "Đã duyệt"
+        ]
+      }
     },
-    "signature": "TRI ÂN 20/11: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN — Tri ân thầy cô 20/11 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Gian đã mở đúng thêm 1; ngược lại đặt Số lượng thành 0; tăng Lần mở vội thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lần mở vội nhỏ hơn 1 thì tăng Lần mở vội thêm 1; ngược lại đặt Lần mở vội thành 0. | Đạt khi Gian đã mở đúng > 2",
+    "signature": "HỘP LỜI CẢM ƠN — Tri ân thầy cô 20/11 | Bỏ mẩu nháp ở đầu hộp; lấy đúng mẩu đã duyệt ở đầu danh sách và ghi đã nộp. | Phím 1 (Loại bản nháp): nếu phần tử đầu của Hộp mẩu là «Bản nháp» thì xóa phần tử đầu của Hộp mẩu; ngược lại tăng Lượt chưa đúng thêm 1. ; Phím 2 (Nộp lời đã duyệt): nếu phần tử đầu của Hộp mẩu là «Đã duyệt» thì xóa phần tử đầu của Hộp mẩu; tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tri ân thầy cô 20/11 dùng luật cua-don, không dùng lại đề cũ."
+      "Tri ân thầy cô 20/11 dùng luật tri-an-loai-nhap-truoc-nop, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Bỏ mẩu nháp ở đầu hộp; lấy đúng mẩu đã duyệt ở đầu danh sách và ghi đã nộp.",
     "midBanner": "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tri ân thầy cô 20/11",
     "source": "Ngày Nhà giáo Việt Nam: 20 tháng 11. Ảnh và thư trong bài là tư liệu giả lập của lớp.",
-    "context": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11. Lớp làm gian tri ân bằng thư, ảnh tập thể và dòng cảm ơn. Trước khi mở gian, em phải sửa nhãn bị ghi sai. Bài không xếp hạng thầy cô. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Lớp chọn mẩu cảm ơn mẫu và để riêng bản nháp. Không thu thập tên hay thư thật. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Gian đã mở đúng thêm 1; ngược lại đặt Số lượng thành 0; tăng Lần mở vội thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lần mở vội nhỏ hơn 1 thì tăng Lần mở vội thêm 1; ngược lại đặt Lần mở vội thành 0.",
-      "Sau mỗi phím luật, nếu Gian đã mở đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Loại bản nháp): nếu phần tử đầu của Hộp mẩu là «Bản nháp» thì xóa phần tử đầu của Hộp mẩu; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 2 (Nộp lời đã duyệt): nếu phần tử đầu của Hộp mẩu là «Đã duyệt» thì xóa phần tử đầu của Hộp mẩu; tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -810,11 +863,11 @@
       [
         "Ca biên",
         "Bấm 2",
-        "Gian đã mở đúng chưa đủ để Hoàn thành"
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -830,15 +883,11 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Gian đã mở đúng",
-        "init": 0
-      },
-      {
-        "name": "Lần mở vội",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
@@ -846,12 +895,20 @@
         "init": "Đang chạy"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Hộp mẩu",
+        "init": [
+          "Bản nháp",
+          "Đã duyệt"
+        ]
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2011",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -873,7 +930,7 @@
       "fig2": "assets/minh-hoa/D1-120-E225-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E225-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Gian đã mở đúng = 0; Lần mở vội = 0; Trạng thái = Đang chạy. Mục tiêu: Gian đã mở đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Trạng thái = Đang chạy; Hộp mẩu = [Bản nháp, Đã duyệt]. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -904,58 +961,70 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "DÒNG 22/12: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "SỔ PHIẾU ĐỌC 22/12",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E226",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "1",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 3,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
         "Trạng thái": "Màn chào"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Sổ phiếu": [
+          "Hỏi",
+          "Hỏi"
+        ]
+      },
+      "okLists": {
+        "Sổ phiếu": [
+          "Hỏi",
+          "Nguồn"
+        ]
+      },
+      "resetLists": {
+        "Sổ phiếu": []
+      }
     },
-    "signature": "DÒNG 22/12: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Tìm hiểu 22/12 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Thẻ vào đúng gian thêm 1; ngược lại đặt Số lượng thành 0; tăng Thẻ bị trả thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ bị trả bằng 0 thì tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Thẻ vào đúng gian thêm 1. | Đạt khi Thẻ vào đúng gian > 2",
+    "signature": "SỔ PHIẾU ĐỌC 22/12 — Tìm hiểu 22/12 | Sổ có đủ cả phiếu Hỏi và phiếu Nguồn mới được đóng, kể cả khi một loại đã có nhiều phiếu. | Phím 1 (Thêm phiếu hỏi): thêm «Hỏi» vào cuối Sổ phiếu. ; Phím 2 (Thêm phiếu nguồn): thêm «Nguồn» vào cuối Sổ phiếu. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tìm hiểu 22/12 dùng luật cua-don, không dùng lại đề cũ."
+      "Tìm hiểu 22/12 dùng luật n2212-thanh-phan-khong-dem-tong, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Sổ có đủ cả phiếu Hỏi và phiếu Nguồn mới được đóng, kể cả khi một loại đã có nhiều phiếu.",
+    "midBanner": "Sổ có đủ cả phiếu Hỏi và phiếu Nguồn mới được đóng, kể cả khi một loại đã có nhiều phiếu.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tìm hiểu 22/12",
     "source": "Mốc 22 tháng 12 năm 1944: thành lập Đội Việt Nam Tuyên truyền Giải phóng quân. Bài dùng thẻ tư liệu giả lập, không mô phỏng chiến sự.",
-    "context": "Ngày 22 tháng 12 năm 1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại rừng Trần Hưng Đạo. Đó là mốc tiền thân của Quân đội nhân dân Việt Nam, nay là Ngày hội Quốc phòng toàn dân. Bài xếp thẻ tư liệu trên dòng thời gian, không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bàn đọc 22/12 phát hai loại phiếu mẫu: câu hỏi và nguồn tư liệu. Cuốn sổ cần có mỗi loại ít nhất một tờ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Thẻ vào đúng gian thêm 1; ngược lại đặt Số lượng thành 0; tăng Thẻ bị trả thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ bị trả bằng 0 thì tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Thẻ vào đúng gian thêm 1.",
-      "Sau mỗi phím luật, nếu Thẻ vào đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Thêm phiếu hỏi): thêm «Hỏi» vào cuối Sổ phiếu.",
+      "Phím 2 (Thêm phiếu nguồn): thêm «Nguồn» vào cuối Sổ phiếu.",
+      "Phím 3 (Đóng sổ): nếu danh sách Sổ phiếu đang chứa «Hỏi» và danh sách Sổ phiếu đang chứa «Nguồn» thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -988,12 +1057,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ vào đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 1, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1009,15 +1078,11 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ vào đúng gian",
-        "init": 0
-      },
-      {
-        "name": "Thẻ bị trả",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
@@ -1025,12 +1090,17 @@
         "init": "Màn chào"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Sổ phiếu",
+        "init": []
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2212",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1052,7 +1122,7 @@
       "fig2": "assets/minh-hoa/D1-120-E226-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E226-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ vào đúng gian = 0; Thẻ bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Thẻ vào đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Trạng thái = Màn chào; Sổ phiếu = rỗng. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1064,7 +1134,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 1, 3",
         "#b45309"
       ]
     ],
@@ -1083,58 +1153,66 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐÀ NẴNG 29/3: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG",
+    "title": "KHUNG ẢNH THEO LỐI ĐỌC",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E227",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Khung đang mở": "Giới thiệu",
+        "Có chú thích": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 3,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Khung đang mở": "Ảnh",
+        "Có chú thích": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Khung đang mở": "Giới thiệu",
+        "Có chú thích": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐÀ NẴNG 29/3: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG — Dấu mốc Đà Nẵng 29/3 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Thẻ đúng gian thêm 1; ngược lại giảm Số lượng đi 1; tăng Thẻ lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1. | Đạt khi Thẻ đúng gian > 2",
+    "signature": "KHUNG ẢNH THEO LỐI ĐỌC — Dấu mốc Đà Nẵng 29/3 | Chỉ lật chú thích khi đang ở khung ảnh; bấm nút trở về sẽ quay lại khung giới thiệu và đóng chú thích. | Phím 1 (Mở khung ảnh): đặt Khung đang mở thành Ảnh. ; Phím 2 (Lật chú thích): nếu Khung đang mở bằng Ảnh thì đặt Có chú thích thành 1; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Dấu mốc Đà Nẵng 29/3 dùng luật cua-don, không dùng lại đề cũ."
+      "Dấu mốc Đà Nẵng 29/3 dùng luật n293-quay-lai-dong-chu-thich, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Chỉ lật chú thích khi đang ở khung ảnh; bấm nút trở về sẽ quay lại khung giới thiệu và đóng chú thích.",
     "midBanner": "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Dấu mốc Đà Nẵng 29/3",
     "source": "Cổng thông tin điện tử thành phố Đà Nẵng, bài «Ngày 29-3-1975 – Giải phóng Quảng Nam – Đà Nẵng».",
-    "context": "Ngày 29 tháng 3 năm 1975, thành phố Đà Nẵng được giải phóng. Cổng thông tin điện tử thành phố Đà Nẵng ghi đây là mốc giải phóng Quảng Nam – Đà Nẵng. Bài làm triển lãm tư liệu: thẻ chỉ vào đúng gian khi khớp cả mốc thời gian và địa điểm. Không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Ở phòng tư liệu 29/3, khách đang đọc khung giới thiệu. Sơ đồ bảo đảm khách xem khung trước rồi mới xem chú thích. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Thẻ đúng gian thêm 1; ngược lại giảm Số lượng đi 1; tăng Thẻ lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1.",
-      "Sau mỗi phím luật, nếu Thẻ đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mở khung ảnh): đặt Khung đang mở thành Ảnh.",
+      "Phím 2 (Lật chú thích): nếu Khung đang mở bằng Ảnh thì đặt Có chú thích thành 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 3 (Trở về): đặt Khung đang mở thành Giới thiệu đặt Có chú thích thành 0.",
+      "Phím 4 (Xác nhận đã xem): nếu Có chú thích bằng 1 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -1168,12 +1246,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3, 4",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1189,15 +1267,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ lệch",
+        "name": "Khung đang mở",
+        "init": "Giới thiệu"
+      },
+      {
+        "name": "Có chú thích",
         "init": 0
       },
       {
@@ -1210,7 +1292,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n293",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1232,7 +1314,7 @@
       "fig2": "assets/minh-hoa/D1-120-E227-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E227-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ đúng gian = 0; Thẻ lệch = 0; Trạng thái = Đang chạy. Mục tiêu: Thẻ đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Khung đang mở = Giới thiệu; Có chú thích = 0; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1244,7 +1326,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3, 4",
         "#b45309"
       ]
     ],
@@ -1263,58 +1345,62 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "MỐC 30/4: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG",
+    "title": "CHÚ THÍCH MỐC THỐNG NHẤT",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E228",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3"
       ],
       "okKeys": [
         "1",
+        "2",
         "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Dòng chú thích": "",
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 3,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Dòng chú thích": "Đất nước thống nhất",
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Dòng chú thích": "",
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "MỐC 30/4: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG — Thống nhất đất nước 30/4 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Mốc đã gắn thêm 1; ngược lại giảm Số lượng đi 1; tăng Mốc bị trả thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Mốc bị trả thêm 1; ngược lại giảm Số lượng đi 1. | Đạt khi Mốc đã gắn > 2",
+    "signature": "CHÚ THÍCH MỐC THỐNG NHẤT — Thống nhất đất nước 30/4 | Chỉ xóa khi có chú thích; nút hoàn tất chỉ lưu khi ô có nội dung Đất nước thống nhất. | Phím 1 (Ghi chú thích): đặt Dòng chú thích thành Đất nước thống nhất. ; Phím 2 (Xóa chú thích): nếu không còn đúng rằng Dòng chú thích bằng  thì đặt Dòng chú thích thành ; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Thống nhất đất nước 30/4 dùng luật cua-don, không dùng lại đề cũ."
+      "Thống nhất đất nước 30/4 dùng luật n304-xoa-va-viet-lai-chu-thich, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
+    "diagramNote": "Chỉ xóa khi có chú thích; nút hoàn tất chỉ lưu khi ô có nội dung Đất nước thống nhất.",
+    "midBanner": "Chỉ xóa khi có chú thích; nút hoàn tất chỉ lưu khi ô có nội dung Đất nước thống nhất.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Thống nhất đất nước 30/4",
     "source": "Mốc lịch sử 30 tháng 4 năm 1975. Sản phẩm là triển lãm dòng thời gian dành cho học sinh tiểu học.",
-    "context": "Ngày 30 tháng 4 năm 1975 là mốc miền Nam được giải phóng, đất nước thống nhất. Bài xếp dòng thời gian và sửa nhãn trước giờ mở phòng triển lãm. Không mô phỏng giao tranh, không dùng hình ảnh thương vong. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Lớp chọn chú thích để ghi dưới thẻ mốc 30/4/1975. Chú thích dự thảo có thể xóa và viết lại. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Mốc đã gắn thêm 1; ngược lại giảm Số lượng đi 1; tăng Mốc bị trả thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Mốc bị trả thêm 1; ngược lại giảm Số lượng đi 1.",
-      "Sau mỗi phím luật, nếu Mốc đã gắn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Ghi chú thích): đặt Dòng chú thích thành Đất nước thống nhất.",
+      "Phím 2 (Xóa chú thích): nếu không còn đúng rằng Dòng chú thích bằng  thì đặt Dòng chú thích thành ; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 3 (Lưu thẻ): nếu Dòng chú thích bằng Đất nước thống nhất thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -1347,12 +1433,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Mốc đã gắn chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1368,16 +1454,16 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Mốc đã gắn",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Mốc bị trả",
-        "init": 0
+        "name": "Dòng chú thích",
+        "init": ""
       },
       {
         "name": "Trạng thái",
@@ -1389,7 +1475,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n304",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1411,7 +1497,7 @@
       "fig2": "assets/minh-hoa/D1-120-E228-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E228-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Mốc đã gắn = 0; Mốc bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Mốc đã gắn lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Dòng chú thích = ; Trạng thái = Màn chào. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1423,7 +1509,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3",
         "#b45309"
       ]
     ],
@@ -1442,58 +1528,58 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TRI ÂN 20/11 229: CUA-DON",
+    "title": "BẢNG CẢM ƠN HAI KÊNH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E229",
     "params": {
       "edgeKeys": [
-        "2"
+        "3"
       ],
       "okKeys": [
-        "1",
-        "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Kênh đang chọn": "Tắt",
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 3,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Kênh đang chọn": "Lời đọc",
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Kênh đang chọn": "Tắt",
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TRI ÂN 20/11 229: CUA-DON — Tri ân thầy cô 20/11 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Gian đã mở đúng thêm 1; ngược lại giảm Số lượng đi 1; tăng Lần mở vội thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lần mở vội nhỏ hơn 1 thì tăng Lần mở vội thêm 1; ngược lại đặt Lần mở vội thành 0. | Đạt khi Gian đã mở đúng > 2",
+    "signature": "BẢNG CẢM ƠN HAI KÊNH — Tri ân thầy cô 20/11 | Chọn chữ hoặc lời đọc đều có thể trình bày; để nguyên chế độ tắt thì không được trình bày. | Phím 1 (Chọn chữ): đặt Kênh đang chọn thành Chữ. ; Phím 2 (Chọn lời đọc): đặt Kênh đang chọn thành Lời đọc. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tri ân thầy cô 20/11 dùng luật cua-don, không dùng lại đề cũ."
+      "Tri ân thầy cô 20/11 dùng luật tri-an-chon-mot-trong-hai-kenh, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Chọn chữ hoặc lời đọc đều có thể trình bày; để nguyên chế độ tắt thì không được trình bày.",
     "midBanner": "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tri ân thầy cô 20/11",
     "source": "Ngày Nhà giáo Việt Nam: 20 tháng 11. Ảnh và thư trong bài là tư liệu giả lập của lớp.",
-    "context": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11. Lớp làm gian tri ân bằng thư, ảnh tập thể và dòng cảm ơn. Trước khi mở gian, em phải sửa nhãn bị ghi sai. Bài không xếp hạng thầy cô. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bảng tri ân có hai kênh mô phỏng: dòng cảm ơn để đọc và lời cảm ơn để nghe. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Gian đã mở đúng thêm 1; ngược lại giảm Số lượng đi 1; tăng Lần mở vội thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lần mở vội nhỏ hơn 1 thì tăng Lần mở vội thêm 1; ngược lại đặt Lần mở vội thành 0.",
-      "Sau mỗi phím luật, nếu Gian đã mở đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Chọn chữ): đặt Kênh đang chọn thành Chữ.",
+      "Phím 2 (Chọn lời đọc): đặt Kênh đang chọn thành Lời đọc.",
+      "Phím 3 (Trình bày): nếu Kênh đang chọn bằng Chữ hoặc Kênh đang chọn bằng Lời đọc thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -1527,12 +1613,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Gian đã mở đúng chưa đủ để Hoàn thành"
+        "Bấm 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1548,16 +1634,16 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Gian đã mở đúng",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Lần mở vội",
-        "init": 0
+        "name": "Kênh đang chọn",
+        "init": "Tắt"
       },
       {
         "name": "Trạng thái",
@@ -1569,7 +1655,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2011",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1591,7 +1677,7 @@
       "fig2": "assets/minh-hoa/D1-120-E229-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E229-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Gian đã mở đúng = 0; Lần mở vội = 0; Trạng thái = Đang chạy. Mục tiêu: Gian đã mở đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Kênh đang chọn = Tắt; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1603,7 +1689,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 3",
         "#b45309"
       ]
     ],
@@ -1622,58 +1708,62 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "DÒNG 22/12 230: CUA-DON",
+    "title": "KHÔI PHỤC THẺ NGUỒN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E230",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3"
       ],
       "okKeys": [
         "1",
+        "2",
         "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Giấy ghi nguồn": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 3,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Giấy ghi nguồn": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Giấy ghi nguồn": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "DÒNG 22/12 230: CUA-DON — Tìm hiểu 22/12 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Thẻ vào đúng gian thêm 1; ngược lại giảm Số lượng đi 1; tăng Thẻ bị trả thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ bị trả bằng 0 thì tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Thẻ vào đúng gian thêm 1. | Đạt khi Thẻ vào đúng gian > 2",
+    "signature": "KHÔI PHỤC THẺ NGUỒN — Tìm hiểu 22/12 | Chọn lại giấy ghi nguồn sau khi gỡ; không cho mở bảng nếu thông tin nguồn đang bị ẩn. | Phím 1 (Hiện nguồn): đặt Giấy ghi nguồn thành 1. ; Phím 2 (Ẩn nguồn): đặt Giấy ghi nguồn thành 0. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tìm hiểu 22/12 dùng luật cua-don, không dùng lại đề cũ."
+      "Tìm hiểu 22/12 dùng luật n2212-an-hien-nguon, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Chọn lại giấy ghi nguồn sau khi gỡ; không cho mở bảng nếu thông tin nguồn đang bị ẩn.",
+    "midBanner": "Chọn lại giấy ghi nguồn sau khi gỡ; không cho mở bảng nếu thông tin nguồn đang bị ẩn.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tìm hiểu 22/12",
     "source": "Mốc 22 tháng 12 năm 1944: thành lập Đội Việt Nam Tuyên truyền Giải phóng quân. Bài dùng thẻ tư liệu giả lập, không mô phỏng chiến sự.",
-    "context": "Ngày 22 tháng 12 năm 1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại rừng Trần Hưng Đạo. Đó là mốc tiền thân của Quân đội nhân dân Việt Nam, nay là Ngày hội Quốc phòng toàn dân. Bài xếp thẻ tư liệu trên dòng thời gian, không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Gian đọc 22/12 có một giấy ghi nguồn giả lập vừa bị gỡ xuống. Trước khi trình bày, phải đưa nó trở lại. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Thẻ vào đúng gian thêm 1; ngược lại giảm Số lượng đi 1; tăng Thẻ bị trả thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ bị trả bằng 0 thì tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Thẻ vào đúng gian thêm 1.",
-      "Sau mỗi phím luật, nếu Thẻ vào đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Hiện nguồn): đặt Giấy ghi nguồn thành 1.",
+      "Phím 2 (Ẩn nguồn): đặt Giấy ghi nguồn thành 0.",
+      "Phím 3 (Mở bảng đọc): nếu Giấy ghi nguồn bằng 1 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -1706,12 +1796,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ vào đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1727,15 +1817,15 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ vào đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ bị trả",
+        "name": "Giấy ghi nguồn",
         "init": 0
       },
       {
@@ -1748,7 +1838,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2212",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1770,7 +1860,7 @@
       "fig2": "assets/minh-hoa/D1-120-E230-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E230-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ vào đúng gian = 0; Thẻ bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Thẻ vào đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Giấy ghi nguồn = 0; Trạng thái = Màn chào. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1782,7 +1872,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3",
         "#b45309"
       ]
     ],
@@ -1801,58 +1891,64 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐÀ NẴNG 29/3 231: CUA-DON",
+    "title": "SO HAI BẢN CHÚ THÍCH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E231",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3"
       ],
       "okKeys": [
+        "2",
         "1",
-        "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Chiều rộng bản chữ": 3,
+        "Chiều rộng khung": 2,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Thẻ đúng gian": 3,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Chiều rộng bản chữ": 2,
+        "Chiều rộng khung": 2,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Chiều rộng bản chữ": 0,
+        "Chiều rộng khung": 2,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐÀ NẴNG 29/3 231: CUA-DON — Dấu mốc Đà Nẵng 29/3 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1. | Đạt khi Thẻ đúng gian > 2",
+    "signature": "SO HAI BẢN CHÚ THÍCH — Dấu mốc Đà Nẵng 29/3 | Cho in bản đã chọn nếu rộng từ một ô đến đúng bằng khung; không in bản rộng hơn khung hoặc chưa chọn bản nào. | Phím 1 (Chọn bản ngắn): đặt Chiều rộng bản chữ thành 2. ; Phím 2 (Chọn bản dài): đặt Chiều rộng bản chữ thành 3. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Dấu mốc Đà Nẵng 29/3 dùng luật cua-don, không dùng lại đề cũ."
+      "Dấu mốc Đà Nẵng 29/3 dùng luật n293-ban-ngan-thay-ban-dai, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Cho in bản đã chọn nếu rộng từ một ô đến đúng bằng khung; không in bản rộng hơn khung hoặc chưa chọn bản nào.",
     "midBanner": "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Dấu mốc Đà Nẵng 29/3",
     "source": "Cổng thông tin điện tử thành phố Đà Nẵng, bài «Ngày 29-3-1975 – Giải phóng Quảng Nam – Đà Nẵng».",
-    "context": "Ngày 29 tháng 3 năm 1975, thành phố Đà Nẵng được giải phóng. Cổng thông tin điện tử thành phố Đà Nẵng ghi đây là mốc giải phóng Quảng Nam – Đà Nẵng. Bài làm triển lãm tư liệu: thẻ chỉ vào đúng gian khi khớp cả mốc thời gian và địa điểm. Không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bảng trưng bày 29/3 có khung chữ rộng hai ô. Đề quy ước bản ngắn rộng hai ô, bản dài rộng ba ô. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại tăng Thẻ lệch thêm 1.",
-      "Sau mỗi phím luật, nếu Thẻ đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Chọn bản ngắn): đặt Chiều rộng bản chữ thành 2.",
+      "Phím 2 (Chọn bản dài): đặt Chiều rộng bản chữ thành 3.",
+      "Phím 3 (Lưu chú thích): nếu Chiều rộng bản chữ lớn hơn 0 và không còn đúng rằng Chiều rộng bản chữ lớn hơn Chiều rộng khung thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -1886,12 +1982,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1907,16 +2003,20 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ lệch",
+        "name": "Chiều rộng bản chữ",
         "init": 0
+      },
+      {
+        "name": "Chiều rộng khung",
+        "init": 2
       },
       {
         "name": "Trạng thái",
@@ -1928,7 +2028,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n293",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1950,7 +2050,7 @@
       "fig2": "assets/minh-hoa/D1-120-E231-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E231-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ đúng gian = 0; Thẻ lệch = 0; Trạng thái = Đang chạy. Mục tiêu: Thẻ đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Chiều rộng bản chữ = 0; Chiều rộng khung = 2; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1962,7 +2062,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3",
         "#b45309"
       ]
     ],
@@ -1981,7 +2081,7 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "MỐC 30/4 232: CUA-DON",
+    "title": "BA Ô TRƯNG BÀY DÒNG THỜI GIAN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E232",
@@ -1991,48 +2091,62 @@
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Mốc đã gắn": 3,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
         "Trạng thái": "Màn chào"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Tình trạng thẻ": [
+          "Chờ",
+          "Sẵn sàng",
+          "Sẵn sàng"
+        ]
+      },
+      "okLists": {
+        "Tình trạng thẻ": [
+          "Sẵn sàng",
+          "Sẵn sàng",
+          "Sẵn sàng"
+        ]
+      },
+      "resetLists": {
+        "Tình trạng thẻ": [
+          "Chờ",
+          "Sẵn sàng",
+          "Sẵn sàng"
+        ]
+      }
     },
-    "signature": "MỐC 30/4 232: CUA-DON — Thống nhất đất nước 30/4 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Mốc đã gắn thêm 1; ngược lại tăng Mốc bị trả thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Mốc bị trả thêm 1; ngược lại giảm Số lượng đi 1. | Đạt khi Mốc đã gắn > 2",
+    "signature": "BA Ô TRƯNG BÀY DÒNG THỜI GIAN — Thống nhất đất nước 30/4 | Thay thẻ chờ bằng bản đã sẵn sàng; chỉ dán bảng hoàn tất khi danh sách không còn thẻ chờ. | Phím 1 (Cập nhật thẻ đầu): nếu phần tử đầu của Tình trạng thẻ là «Chờ» thì xóa phần tử đầu của Tình trạng thẻ; thêm «Sẵn sàng» vào cuối Tình trạng thẻ; ngược lại tăng Lượt chưa đúng thêm 1. ; Phím 2 (Dán bảng hoàn tất): nếu không còn đúng rằng danh sách Tình trạng thẻ đang chứa «Chờ» thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Thống nhất đất nước 30/4 dùng luật cua-don, không dùng lại đề cũ."
+      "Thống nhất đất nước 30/4 dùng luật n304-loai-trang-thai-cho, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
+    "diagramNote": "Thay thẻ chờ bằng bản đã sẵn sàng; chỉ dán bảng hoàn tất khi danh sách không còn thẻ chờ.",
+    "midBanner": "Thay thẻ chờ bằng bản đã sẵn sàng; chỉ dán bảng hoàn tất khi danh sách không còn thẻ chờ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Thống nhất đất nước 30/4",
     "source": "Mốc lịch sử 30 tháng 4 năm 1975. Sản phẩm là triển lãm dòng thời gian dành cho học sinh tiểu học.",
-    "context": "Ngày 30 tháng 4 năm 1975 là mốc miền Nam được giải phóng, đất nước thống nhất. Bài xếp dòng thời gian và sửa nhãn trước giờ mở phòng triển lãm. Không mô phỏng giao tranh, không dùng hình ảnh thương vong. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Phòng tư liệu có ba ô đánh số bằng quy ước lớp học. Hai thẻ minh họa đã sẵn sàng và một thẻ đang chờ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Mốc đã gắn thêm 1; ngược lại tăng Mốc bị trả thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Mốc bị trả thêm 1; ngược lại giảm Số lượng đi 1.",
-      "Sau mỗi phím luật, nếu Mốc đã gắn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Cập nhật thẻ đầu): nếu phần tử đầu của Tình trạng thẻ là «Chờ» thì xóa phần tử đầu của Tình trạng thẻ; thêm «Sẵn sàng» vào cuối Tình trạng thẻ; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 2 (Dán bảng hoàn tất): nếu không còn đúng rằng danh sách Tình trạng thẻ đang chứa «Chờ» thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -2066,11 +2180,11 @@
       [
         "Ca biên",
         "Bấm 2",
-        "Mốc đã gắn chưa đủ để Hoàn thành"
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2086,15 +2200,11 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Mốc đã gắn",
-        "init": 0
-      },
-      {
-        "name": "Mốc bị trả",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
@@ -2102,12 +2212,21 @@
         "init": "Màn chào"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Tình trạng thẻ",
+        "init": [
+          "Chờ",
+          "Sẵn sàng",
+          "Sẵn sàng"
+        ]
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n304",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2129,7 +2248,7 @@
       "fig2": "assets/minh-hoa/D1-120-E232-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E232-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Mốc đã gắn = 0; Mốc bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Mốc đã gắn lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Trạng thái = Màn chào; Tình trạng thẻ = [Chờ, Sẵn sàng, Sẵn sàng]. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2160,58 +2279,61 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TRI ÂN 20/11 233: CUA-DON",
+    "title": "BÀN ĐÓN KHÁCH TRI ÂN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E233",
     "params": {
       "edgeKeys": [
-        "2"
-      ],
-      "okKeys": [
         "1",
         "1",
         "1"
       ],
+      "okKeys": [
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 1,
+        "Việc hoàn tất": 2,
+        "Lượt chưa đúng": 1,
+        "Ghế đã dùng": 2,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Gian đã mở đúng": 3,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 3,
+        "Lượt chưa đúng": 0,
+        "Ghế đã dùng": 2,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Ghế đã dùng": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TRI ÂN 20/11 233: CUA-DON — Tri ân thầy cô 20/11 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lần mở vội nhỏ hơn 1 thì tăng Lần mở vội thêm 1; ngược lại đặt Lần mở vội thành 0. | Đạt khi Gian đã mở đúng > 2",
+    "signature": "BÀN ĐÓN KHÁCH TRI ÂN — Tri ân thầy cô 20/11 | Sau khi có hai khách, phải mời một khách ra rồi mới mời tiếp khách thứ ba. | Phím 1 (Mời vào): nếu Ghế đã dùng nhỏ hơn 2 thì tăng Ghế đã dùng thêm 1; tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1. ; Phím 2 (Mời ra): nếu Ghế đã dùng lớn hơn 0 thì giảm Ghế đã dùng đi 1; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 2",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tri ân thầy cô 20/11 dùng luật cua-don, không dùng lại đề cũ."
+      "Tri ân thầy cô 20/11 dùng luật tri-an-giai-phong-cho, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Sau khi có hai khách, phải mời một khách ra rồi mới mời tiếp khách thứ ba.",
     "midBanner": "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tri ân thầy cô 20/11",
     "source": "Ngày Nhà giáo Việt Nam: 20 tháng 11. Ảnh và thư trong bài là tư liệu giả lập của lớp.",
-    "context": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11. Lớp làm gian tri ân bằng thư, ảnh tập thể và dòng cảm ơn. Trước khi mở gian, em phải sửa nhãn bị ghi sai. Bài không xếp hạng thầy cô. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Gian tri ân của lớp có hai chỗ ngồi xem ảnh. Mời từng người đợi và theo dõi số chỗ đang được dùng. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lần mở vội nhỏ hơn 1 thì tăng Lần mở vội thêm 1; ngược lại đặt Lần mở vội thành 0.",
-      "Sau mỗi phím luật, nếu Gian đã mở đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mời vào): nếu Ghế đã dùng nhỏ hơn 2 thì tăng Ghế đã dùng thêm 1; tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 2 (Mời ra): nếu Ghế đã dùng lớn hơn 0 thì giảm Ghế đã dùng đi 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -2245,12 +2367,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Gian đã mở đúng chưa đủ để Hoàn thành"
+        "Bấm 1, 1, 1",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 1, 2, 1",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2266,15 +2388,15 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Gian đã mở đúng",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Lần mở vội",
+        "name": "Ghế đã dùng",
         "init": 0
       },
       {
@@ -2287,7 +2409,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2011",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2309,7 +2431,7 @@
       "fig2": "assets/minh-hoa/D1-120-E233-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E233-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Gian đã mở đúng = 0; Lần mở vội = 0; Trạng thái = Đang chạy. Mục tiêu: Gian đã mở đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Ghế đã dùng = 0; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 2.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2321,7 +2443,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 1, 1",
         "#b45309"
       ]
     ],
@@ -2340,58 +2462,74 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "DÒNG 22/12 234: CUA-DON",
+    "title": "TRẠM ĐỌC HAI PHIÊN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E234",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "3",
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 1,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 2,
+        "Đang đọc": "Không",
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Thẻ vào đúng gian": 3,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 2,
+        "Lượt chưa đúng": 0,
+        "Đang đọc": "Không",
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ vào đúng gian": 0,
-        "Thẻ bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Đang đọc": "Không",
         "Trạng thái": "Màn chào"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Hàng tư liệu": [
+          "B"
+        ]
+      },
+      "okLists": {
+        "Hàng tư liệu": []
+      },
+      "resetLists": {
+        "Hàng tư liệu": [
+          "A",
+          "B"
+        ]
+      }
     },
-    "signature": "DÒNG 22/12 234: CUA-DON — Tìm hiểu 22/12 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Thẻ vào đúng gian thêm 1; ngược lại tăng Thẻ bị trả thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ bị trả bằng 0 thì tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Thẻ vào đúng gian thêm 1. | Đạt khi Thẻ vào đúng gian > 2",
+    "signature": "TRẠM ĐỌC HAI PHIÊN — Tìm hiểu 22/12 | Mở đúng bản ở đầu danh sách khi bàn còn trống. Sau mỗi lượt, thao tác cất mới xóa bản đầu và cộng một lượt đọc. | Phím 1 (Mở bản A): nếu Đang đọc bằng Không và phần tử đầu của Hàng tư liệu là «A» thì đặt Đang đọc thành A; ngược lại tăng Lượt chưa đúng thêm 1. ; Phím 2 (Mở bản B): nếu Đang đọc bằng Không và phần tử đầu của Hàng tư liệu là «B» thì đặt Đang đọc thành B; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 1",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tìm hiểu 22/12 dùng luật cua-don, không dùng lại đề cũ."
+      "Tìm hiểu 22/12 dùng luật n2212-mo-tai-lieu-roi-cat-moi-dich, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Mở đúng bản ở đầu danh sách khi bàn còn trống. Sau mỗi lượt, thao tác cất mới xóa bản đầu và cộng một lượt đọc.",
+    "midBanner": "Mở đúng bản ở đầu danh sách khi bàn còn trống. Sau mỗi lượt, thao tác cất mới xóa bản đầu và cộng một lượt đọc.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tìm hiểu 22/12",
     "source": "Mốc 22 tháng 12 năm 1944: thành lập Đội Việt Nam Tuyên truyền Giải phóng quân. Bài dùng thẻ tư liệu giả lập, không mô phỏng chiến sự.",
-    "context": "Ngày 22 tháng 12 năm 1944, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập tại rừng Trần Hưng Đạo. Đó là mốc tiền thân của Quân đội nhân dân Việt Nam, nay là Ngày hội Quốc phòng toàn dân. Bài xếp thẻ tư liệu trên dòng thời gian, không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Hai nhóm đọc hai bản tư liệu giả lập ở góc 22/12. Bản A ở đầu danh sách; bản B đặt ngay sau. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Thẻ vào đúng gian thêm 1; ngược lại tăng Thẻ bị trả thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ bị trả bằng 0 thì tăng Thẻ bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Thẻ vào đúng gian thêm 1.",
-      "Sau mỗi phím luật, nếu Thẻ vào đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mở bản A): nếu Đang đọc bằng Không và phần tử đầu của Hàng tư liệu là «A» thì đặt Đang đọc thành A; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 2 (Mở bản B): nếu Đang đọc bằng Không và phần tử đầu của Hàng tư liệu là «B» thì đặt Đang đọc thành B; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 3 (Cất bản vừa đọc): nếu không còn đúng rằng Đang đọc bằng Không thì xóa phần tử đầu của Hàng tư liệu; đặt Đang đọc thành Không; tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 1 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -2424,12 +2562,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ vào đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3, 3",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 3, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2445,28 +2583,36 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ vào đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ bị trả",
-        "init": 0
+        "name": "Đang đọc",
+        "init": "Không"
       },
       {
         "name": "Trạng thái",
         "init": "Màn chào"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Hàng tư liệu",
+        "init": [
+          "A",
+          "B"
+        ]
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2212",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2488,7 +2634,7 @@
       "fig2": "assets/minh-hoa/D1-120-E234-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E234-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ vào đúng gian = 0; Thẻ bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Thẻ vào đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Đang đọc = Không; Trạng thái = Màn chào; Hàng tư liệu = [A, B]. Mục tiêu: Việc hoàn tất lớn hơn 1.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2500,7 +2646,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3, 3",
         "#b45309"
       ]
     ],
@@ -2519,58 +2665,71 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐÀ NẴNG 29/3 235: CUA-DON",
+    "title": "KHÁCH CHỌN GÓC ĐỌC",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E235",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "3",
+        "2",
+        "3",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Góc đang mở": "Ảnh",
+        "Dấu bản đồ": 0,
+        "Dấu ảnh": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Thẻ đúng gian": 3,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Góc đang mở": "Ảnh",
+        "Dấu bản đồ": 1,
+        "Dấu ảnh": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Thẻ đúng gian": 0,
-        "Thẻ lệch": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Góc đang mở": "Chưa",
+        "Dấu bản đồ": 0,
+        "Dấu ảnh": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐÀ NẴNG 29/3 235: CUA-DON — Dấu mốc Đà Nẵng 29/3 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại đặt Thẻ lệch thành 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ lệch nhỏ hơn 1 thì tăng Thẻ lệch thêm 1; ngược lại đặt Thẻ lệch thành 0. | Đạt khi Thẻ đúng gian > 2",
+    "signature": "KHÁCH CHỌN GÓC ĐỌC — Dấu mốc Đà Nẵng 29/3 | Khi chuyển góc, chưa được xác nhận nếu góc ấy chưa có dấu. Nhấn nút đóng dấu chỉ ghi dấu cho góc đang mở; đủ hai dấu mới nộp phiếu. | Phím 1 (Mở góc bản đồ): đặt Góc đang mở thành Bản đồ. ; Phím 2 (Mở góc ảnh): đặt Góc đang mở thành Ảnh. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Dấu mốc Đà Nẵng 29/3 dùng luật cua-don, không dùng lại đề cũ."
+      "Dấu mốc Đà Nẵng 29/3 dùng luật n293-dau-dung-o-theo-goc, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Khi chuyển góc, chưa được xác nhận nếu góc ấy chưa có dấu. Nhấn nút đóng dấu chỉ ghi dấu cho góc đang mở; đủ hai dấu mới nộp phiếu.",
     "midBanner": "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Dấu mốc Đà Nẵng 29/3",
     "source": "Cổng thông tin điện tử thành phố Đà Nẵng, bài «Ngày 29-3-1975 – Giải phóng Quảng Nam – Đà Nẵng».",
-    "context": "Ngày 29 tháng 3 năm 1975, thành phố Đà Nẵng được giải phóng. Cổng thông tin điện tử thành phố Đà Nẵng ghi đây là mốc giải phóng Quảng Nam – Đà Nẵng. Bài làm triển lãm tư liệu: thẻ chỉ vào đúng gian khi khớp cả mốc thời gian và địa điểm. Không mô phỏng giao tranh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Góc tư liệu Đà Nẵng 29/3 có bản đồ và ảnh. Dấu xem nằm trên phiếu mô phỏng; phiếu phải dùng đúng ô tương ứng. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Thẻ đúng gian thêm 1; ngược lại đặt Thẻ lệch thành 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Thẻ lệch nhỏ hơn 1 thì tăng Thẻ lệch thêm 1; ngược lại đặt Thẻ lệch thành 0.",
-      "Sau mỗi phím luật, nếu Thẻ đúng gian lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mở góc bản đồ): đặt Góc đang mở thành Bản đồ.",
+      "Phím 2 (Mở góc ảnh): đặt Góc đang mở thành Ảnh.",
+      "Phím 3 (Đóng dấu góc): nếu Góc đang mở bằng Bản đồ thì đặt Dấu bản đồ thành 1; ngược lại nếu Góc đang mở bằng Ảnh thì đặt Dấu ảnh thành 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 4 (Nộp phiếu): nếu Dấu bản đồ bằng 1 và Dấu ảnh bằng 1 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Tư liệu chỉ vào đúng gian khi khớp cả mốc và địa điểm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -2604,12 +2763,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Thẻ đúng gian chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3, 4",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 3, 2, 3, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2625,15 +2784,23 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Thẻ đúng gian",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Thẻ lệch",
+        "name": "Góc đang mở",
+        "init": "Chưa"
+      },
+      {
+        "name": "Dấu bản đồ",
+        "init": 0
+      },
+      {
+        "name": "Dấu ảnh",
         "init": 0
       },
       {
@@ -2646,7 +2813,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n293",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2668,7 +2835,7 @@
       "fig2": "assets/minh-hoa/D1-120-E235-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E235-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Thẻ đúng gian = 0; Thẻ lệch = 0; Trạng thái = Đang chạy. Mục tiêu: Thẻ đúng gian lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Góc đang mở = Chưa; Dấu bản đồ = 0; Dấu ảnh = 0; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2680,7 +2847,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3, 4",
         "#b45309"
       ]
     ],
@@ -2699,58 +2866,67 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "MỐC 30/4 236: CUA-DON",
+    "title": "MỞ BẢNG NGÀY VÀ Ý NGHĨA",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E236",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3",
+        "1",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Hiện ngày": 1,
+        "Hiện ý nghĩa": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Mốc đã gắn": 3,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Hiện ngày": 1,
+        "Hiện ý nghĩa": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Mốc đã gắn": 0,
-        "Mốc bị trả": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Hiện ngày": 0,
+        "Hiện ý nghĩa": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "MỐC 30/4 236: CUA-DON — Thống nhất đất nước 30/4 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Mốc đã gắn thêm 1; ngược lại đặt Mốc bị trả thành 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Mốc bị trả bằng 0 thì tăng Mốc bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Mốc đã gắn thêm 1. | Đạt khi Mốc đã gắn > 2",
+    "signature": "MỞ BẢNG NGÀY VÀ Ý NGHĨA — Thống nhất đất nước 30/4 | Bảng ý nghĩa chỉ mở khi bảng ngày hiện; nếu ẩn ngày thì cũng phải ẩn bảng ý nghĩa. | Phím 1 (Mở bảng ngày): đặt Hiện ngày thành 1. ; Phím 2 (Mở bảng ý nghĩa): nếu Hiện ngày bằng 1 thì đặt Hiện ý nghĩa thành 1; ngược lại tăng Lượt chưa đúng thêm 1. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Thống nhất đất nước 30/4 dùng luật cua-don, không dùng lại đề cũ."
+      "Thống nhất đất nước 30/4 dùng luật n304-bang-con-phu-thuoc-bang-cha, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Bảng ý nghĩa chỉ mở khi bảng ngày hiện; nếu ẩn ngày thì cũng phải ẩn bảng ý nghĩa.",
+    "midBanner": "Bảng ý nghĩa chỉ mở khi bảng ngày hiện; nếu ẩn ngày thì cũng phải ẩn bảng ý nghĩa.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Thống nhất đất nước 30/4",
     "source": "Mốc lịch sử 30 tháng 4 năm 1975. Sản phẩm là triển lãm dòng thời gian dành cho học sinh tiểu học.",
-    "context": "Ngày 30 tháng 4 năm 1975 là mốc miền Nam được giải phóng, đất nước thống nhất. Bài xếp dòng thời gian và sửa nhãn trước giờ mở phòng triển lãm. Không mô phỏng giao tranh, không dùng hình ảnh thương vong. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Góc trưng bày có bảng Ngày 30/4/1975 và bảng Ý nghĩa thống nhất đất nước. Người xem cần đọc nhãn ngày trước. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Mốc đã gắn thêm 1; ngược lại đặt Mốc bị trả thành 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Mốc bị trả bằng 0 thì tăng Mốc bị trả thêm 1; đặt Số lượng thành 0; ngược lại tăng Mốc đã gắn thêm 1.",
-      "Sau mỗi phím luật, nếu Mốc đã gắn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mở bảng ngày): đặt Hiện ngày thành 1.",
+      "Phím 2 (Mở bảng ý nghĩa): nếu Hiện ngày bằng 1 thì đặt Hiện ý nghĩa thành 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 3 (Ẩn bảng ngày): đặt Hiện ngày thành 0 đặt Hiện ý nghĩa thành 0.",
+      "Phím 4 (Kết thúc lượt xem): nếu Hiện ngày bằng 1 và Hiện ý nghĩa bằng 1 thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
     ],
@@ -2783,12 +2959,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Mốc đã gắn chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3, 1, 4",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2804,15 +2980,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Mốc đã gắn",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Mốc bị trả",
+        "name": "Hiện ngày",
+        "init": 0
+      },
+      {
+        "name": "Hiện ý nghĩa",
         "init": 0
       },
       {
@@ -2825,7 +3005,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n304",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2847,7 +3027,7 @@
       "fig2": "assets/minh-hoa/D1-120-E236-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E236-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Mốc đã gắn = 0; Mốc bị trả = 0; Trạng thái = Màn chào. Mục tiêu: Mốc đã gắn lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Hiện ngày = 0; Hiện ý nghĩa = 0; Trạng thái = Màn chào. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2859,7 +3039,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3, 1, 4",
         "#b45309"
       ]
     ],
@@ -2878,58 +3058,68 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TRI ÂN 20/11 237: CUA-DON",
+    "title": "NẾP GẤP THƯ MẪU",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E237",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "3",
+        "2",
+        "3",
+        "4"
       ],
       "okKeys": [
-        "1",
-        "1",
-        "1"
+        "2",
+        "3",
+        "3",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 1,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 1,
+        "Số nếp cần": 2,
+        "Số nếp đã gấp": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": -3,
-        "Gian đã mở đúng": 3,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 1,
+        "Lượt chưa đúng": 0,
+        "Số nếp cần": 2,
+        "Số nếp đã gấp": 2,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Gian đã mở đúng": 0,
-        "Lần mở vội": 0,
+        "Việc hoàn tất": 0,
+        "Lượt chưa đúng": 0,
+        "Số nếp cần": 0,
+        "Số nếp đã gấp": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TRI ÂN 20/11 237: CUA-DON — Tri ân thầy cô 20/11 | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1; đặt Số lượng thành 0. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1. | Đạt khi Gian đã mở đúng > 2",
+    "signature": "NẾP GẤP THƯ MẪU — Tri ân thầy cô 20/11 | Chọn mẫu sẽ đặt số nếp đã gấp về 0; gấp từng nếp và chỉ cho thư vào bì khi số nếp đã gấp vừa đủ theo mẫu đang chọn. | Phím 1 (Chọn thư nhỏ): đặt Số nếp cần thành 1 đặt Số nếp đã gấp thành 0. ; Phím 2 (Chọn thư dài): đặt Số nếp cần thành 2 đặt Số nếp đã gấp thành 0. | Đạt khi Việc hoàn tất > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tri ân thầy cô 20/11 dùng luật cua-don, không dùng lại đề cũ."
+      "Tri ân thầy cô 20/11 dùng luật tri-an-nep-gap-theo-mau-va-doi-mau, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Chọn mẫu sẽ đặt số nếp đã gấp về 0; gấp từng nếp và chỉ cho thư vào bì khi số nếp đã gấp vừa đủ theo mẫu đang chọn.",
     "midBanner": "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tri ân thầy cô 20/11",
     "source": "Ngày Nhà giáo Việt Nam: 20 tháng 11. Ảnh và thư trong bài là tư liệu giả lập của lớp.",
-    "context": "Ngày Nhà giáo Việt Nam là ngày 20 tháng 11. Lớp làm gian tri ân bằng thư, ảnh tập thể và dòng cảm ơn. Trước khi mở gian, em phải sửa nhãn bị ghi sai. Bài không xếp hạng thầy cô. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bàn làm thiệp tri ân có hai loại mẫu: thư nhỏ dùng một nếp và thư dài dùng hai nếp. Nếp gấp chỉ là số bước mô phỏng. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1; đặt Số lượng thành 0.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Gian đã mở đúng thêm 1; ngược lại tăng Lần mở vội thêm 1.",
-      "Sau mỗi phím luật, nếu Gian đã mở đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Chọn thư nhỏ): đặt Số nếp cần thành 1 đặt Số nếp đã gấp thành 0.",
+      "Phím 2 (Chọn thư dài): đặt Số nếp cần thành 2 đặt Số nếp đã gấp thành 0.",
+      "Phím 3 (Gấp một nếp): nếu Số nếp đã gấp nhỏ hơn Số nếp cần thì tăng Số nếp đã gấp thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Phím 4 (Bỏ vào phong bì): nếu Số nếp cần lớn hơn 0 và Số nếp đã gấp bằng Số nếp cần thì tăng Việc hoàn tất thêm 1; ngược lại tăng Lượt chưa đúng thêm 1.",
+      "Sau mỗi phím luật, nếu Việc hoàn tất lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Phát hiện và sửa nhãn sai trước khi mở triển lãm.",
       "Không mô phỏng giao tranh. Chỉ xếp, sửa và mở tư liệu."
@@ -2963,12 +3153,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Gian đã mở đúng chưa đủ để Hoàn thành"
+        "Bấm 1, 3, 2, 3, 4",
+        "Việc hoàn tất chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 3, 3, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2984,15 +3174,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Việc hoàn tất",
         "init": 0
       },
       {
-        "name": "Gian đã mở đúng",
+        "name": "Lượt chưa đúng",
         "init": 0
       },
       {
-        "name": "Lần mở vội",
+        "name": "Số nếp cần",
+        "init": 0
+      },
+      {
+        "name": "Số nếp đã gấp",
         "init": 0
       },
       {
@@ -3005,7 +3199,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-n2011",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -3027,7 +3221,7 @@
       "fig2": "assets/minh-hoa/D1-120-E237-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E237-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Gian đã mở đúng = 0; Lần mở vội = 0; Trạng thái = Đang chạy. Mục tiêu: Gian đã mở đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Việc hoàn tất = 0; Lượt chưa đúng = 0; Số nếp cần = 0; Số nếp đã gấp = 0; Trạng thái = Đang chạy. Mục tiêu: Việc hoàn tất lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -3039,7 +3233,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 3, 2, 3, 4",
         "#b45309"
       ]
     ],

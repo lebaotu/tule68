@@ -6,58 +6,68 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "SÂN TRƯỜNG XANH: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN",
+    "title": "BIỂN TRỰC GÓC SÂN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E177",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3",
+        "4"
       ],
       "okKeys": [
         "1",
+        "2",
+        "3",
         "1",
-        "1"
+        "4"
       ],
       "edgeVars": {
-        "Số góc đã coi": 0,
-        "Ca trực xong": 0,
-        "Ca bỏ sót": 1,
+        "Đã hoàn thành": 0,
+        "Có chổi": 1,
+        "Sân đã kiểm": 1,
+        "Hành lang đã kiểm": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số góc đã coi": 3,
-        "Ca trực xong": 3,
-        "Ca bỏ sót": 0,
+        "Đã hoàn thành": 1,
+        "Có chổi": 0,
+        "Sân đã kiểm": 1,
+        "Hành lang đã kiểm": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số góc đã coi": 0,
-        "Ca trực xong": 0,
-        "Ca bỏ sót": 0,
+        "Đã hoàn thành": 0,
+        "Có chổi": 0,
+        "Sân đã kiểm": 0,
+        "Hành lang đã kiểm": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "SÂN TRƯỜNG XANH: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN — Môi trường xanh sạch đẹp | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số góc đã coi nhỏ hơn 3 thì tăng Số góc đã coi thêm 1; tăng Ca trực xong thêm 1; ngược lại đặt Số góc đã coi thành 0; tăng Ca bỏ sót thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Ca bỏ sót nhỏ hơn 1 thì tăng Ca bỏ sót thêm 1; ngược lại đặt Ca bỏ sót thành 0. | Đạt khi Ca trực xong > 2",
+    "signature": "BIỂN TRỰC GÓC SÂN — Môi trường xanh sạch đẹp | Chỉ nộp khi đủ hai điểm đã kiểm và dụng cụ đã về tủ | Phím 1 (Lấy hoặc cất chổi): nếu Có chổi bằng 0 thì đặt Có chổi thành 1; ngược lại đặt Có chổi thành 0. ; Phím 2 (Quét và kiểm sân): nếu Có chổi bằng 1 thì đặt Sân đã kiểm thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Môi trường xanh sạch đẹp dùng luật cua-don, không dùng lại đề cũ."
+      "Môi trường xanh sạch đẹp dùng luật de-177, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Chỉ nộp khi đủ hai điểm đã kiểm và dụng cụ đã về tủ",
+    "midBanner": "Chỉ nộp khi đủ hai điểm đã kiểm và dụng cụ đã về tủ",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Môi trường xanh sạch đẹp",
     "source": "",
-    "context": "Tổ trực nhật giữ sân trường xanh, sạch, đẹp. Các em chia việc theo điểm đã quy ước trong sân, không để một góc nào không người coi. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Mượn chổi để quét sân, kiểm thêm hành lang rồi cất chổi trước khi nộp phiếu. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số góc đã coi nhỏ hơn 3 thì tăng Số góc đã coi thêm 1; tăng Ca trực xong thêm 1; ngược lại đặt Số góc đã coi thành 0; tăng Ca bỏ sót thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Ca bỏ sót nhỏ hơn 1 thì tăng Ca bỏ sót thêm 1; ngược lại đặt Ca bỏ sót thành 0.",
-      "Sau mỗi phím luật, nếu Ca trực xong lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Lấy hoặc cất chổi): nếu Có chổi bằng 0 thì đặt Có chổi thành 1; ngược lại đặt Có chổi thành 0.",
+      "Phím 2 (Quét và kiểm sân): nếu Có chổi bằng 1 thì đặt Sân đã kiểm thành 1.",
+      "Phím 3 (Kiểm hành lang): đặt Hành lang đã kiểm thành 1.",
+      "Phím 4 (Nộp phiếu): nếu Có chổi bằng 0 và Sân đã kiểm bằng 1 và Hành lang đã kiểm bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -89,12 +99,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Ca trực xong chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3, 4",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3, 1, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -110,15 +120,19 @@
     },
     "variables": [
       {
-        "name": "Số góc đã coi",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Ca trực xong",
+        "name": "Có chổi",
         "init": 0
       },
       {
-        "name": "Ca bỏ sót",
+        "name": "Sân đã kiểm",
+        "init": 0
+      },
+      {
+        "name": "Hành lang đã kiểm",
         "init": 0
       },
       {
@@ -131,7 +145,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-xanh",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -153,7 +167,7 @@
       "fig2": "assets/minh-hoa/D1-120-E177-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E177-3.svg"
     },
-    "data_line": "Khởi tạo: Số góc đã coi = 0; Ca trực xong = 0; Ca bỏ sót = 0; Trạng thái = Màn chào. Mục tiêu: Ca trực xong lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Có chổi = 0; Sân đã kiểm = 0; Hành lang đã kiểm = 0; Trạng thái = Màn chào. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -165,7 +179,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3, 4",
         "#b45309"
       ]
     ],
@@ -184,58 +198,64 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "VƯỜN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "NHÃN LUỐNG RAU VÀ HOA",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E178",
     "params": {
       "edgeKeys": [
-        "2"
-      ],
-      "okKeys": [
-        "1",
-        "1",
+        "2",
+        "3",
         "1"
       ],
+      "okKeys": [
+        "2",
+        "1",
+        "3"
+      ],
       "edgeVars": {
-        "Suất chăm": 0,
-        "Luống xong": 0,
-        "Suất lệch": 1,
+        "Đã hoàn thành": 0,
+        "Luống chọn": "hoa",
+        "Rau có nhãn": 1,
+        "Hoa có nhãn": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Suất chăm": 3,
-        "Luống xong": 3,
-        "Suất lệch": 0,
+        "Đã hoàn thành": 1,
+        "Luống chọn": "hoa",
+        "Rau có nhãn": 1,
+        "Hoa có nhãn": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Suất chăm": 0,
-        "Luống xong": 0,
-        "Suất lệch": 0,
+        "Đã hoàn thành": 0,
+        "Luống chọn": "rau",
+        "Rau có nhãn": 0,
+        "Hoa có nhãn": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "VƯỜN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Vườn trường | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Suất chăm nhỏ hơn 3 thì tăng Suất chăm thêm 1; tăng Luống xong thêm 1; ngược lại đặt Suất chăm thành 0; tăng Suất lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Suất lệch bằng 0 thì tăng Suất lệch thêm 1; đặt Suất chăm thành 0; ngược lại tăng Luống xong thêm 1. | Đạt khi Luống xong > 2",
+    "signature": "NHÃN LUỐNG RAU VÀ HOA — Vườn trường | Hai luống cần đúng hai nhãn khác nhau | Phím 1 (Đổi luống): nếu Luống chọn bằng rau thì đặt Luống chọn thành hoa; ngược lại đặt Luống chọn thành rau. ; Phím 2 (Gắn nhãn rau): nếu Luống chọn bằng rau thì đặt Rau có nhãn thành 1; nếu Hoa có nhãn bằng 1 thì đặt Đã hoàn thành thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Vườn trường dùng luật cua-don, không dùng lại đề cũ."
+      "Vườn trường dùng luật de-178, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Hai luống cần đúng hai nhãn khác nhau",
+    "midBanner": "Hai luống cần đúng hai nhãn khác nhau",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Vườn trường",
     "source": "",
-    "context": "Câu lạc bộ vườn trường chăm luống rau và cây bóng mát. Bài chỉ đếm suất chăm đã làm và suất chưa đúng lịch, không chấm theo số lá. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Chọn luống rồi gắn nhãn đúng tên; nhãn không khớp không được gắn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Suất chăm nhỏ hơn 3 thì tăng Suất chăm thêm 1; tăng Luống xong thêm 1; ngược lại đặt Suất chăm thành 0; tăng Suất lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Suất lệch bằng 0 thì tăng Suất lệch thêm 1; đặt Suất chăm thành 0; ngược lại tăng Luống xong thêm 1.",
-      "Sau mỗi phím luật, nếu Luống xong lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Đổi luống): nếu Luống chọn bằng rau thì đặt Luống chọn thành hoa; ngược lại đặt Luống chọn thành rau.",
+      "Phím 2 (Gắn nhãn rau): nếu Luống chọn bằng rau thì đặt Rau có nhãn thành 1; nếu Hoa có nhãn bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Phím 3 (Gắn nhãn hoa): nếu Luống chọn bằng hoa thì đặt Hoa có nhãn thành 1; nếu Rau có nhãn bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -267,12 +287,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Luống xong chưa đủ để Hoàn thành"
+        "Bấm 2, 3, 1",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -288,15 +308,19 @@
     },
     "variables": [
       {
-        "name": "Suất chăm",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Luống xong",
+        "name": "Luống chọn",
+        "init": "rau"
+      },
+      {
+        "name": "Rau có nhãn",
         "init": 0
       },
       {
-        "name": "Suất lệch",
+        "name": "Hoa có nhãn",
         "init": 0
       },
       {
@@ -309,7 +333,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-vuon",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -331,7 +355,7 @@
       "fig2": "assets/minh-hoa/D1-120-E178-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E178-3.svg"
     },
-    "data_line": "Khởi tạo: Suất chăm = 0; Luống xong = 0; Suất lệch = 0; Trạng thái = Đang chạy. Mục tiêu: Luống xong lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Luống chọn = rau; Rau có nhãn = 0; Hoa có nhãn = 0; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -343,7 +367,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3, 1",
         "#b45309"
       ]
     ],
@@ -362,58 +386,62 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "VÒI NƯỚC TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG",
+    "title": "KHÓA VÒI SAU KHI RÓT",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E179",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3"
       ],
       "okKeys": [
         "1",
+        "2",
         "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Ca tưới đúng": 0,
-        "Ca lệch": 1,
+        "Đã hoàn thành": 0,
+        "Vòi mở": 1,
+        "Bình có nước": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Ca tưới đúng": 3,
-        "Ca lệch": 0,
+        "Đã hoàn thành": 1,
+        "Vòi mở": 0,
+        "Bình có nước": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Ca tưới đúng": 0,
-        "Ca lệch": 0,
+        "Đã hoàn thành": 0,
+        "Vòi mở": 0,
+        "Bình có nước": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "VÒI NƯỚC TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG — Tiết kiệm nước | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Ca tưới đúng thêm 1; ngược lại giảm Số lượng đi 1; tăng Ca lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Ca tưới đúng thêm 1; ngược lại tăng Ca lệch thêm 1. | Đạt khi Ca tưới đúng > 2",
+    "signature": "KHÓA VÒI SAU KHI RÓT — Tiết kiệm nước | Chốt sau khi rót và đóng vòi | Phím 1 (Đổi trạng thái vòi): nếu Vòi mở bằng 0 thì đặt Vòi mở thành 1; ngược lại đặt Vòi mở thành 0. ; Phím 2 (Rót vào bình): nếu Vòi mở bằng 1 thì đặt Bình có nước thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tiết kiệm nước dùng luật cua-don, không dùng lại đề cũ."
+      "Tiết kiệm nước dùng luật de-179, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Chốt sau khi rót và đóng vòi",
+    "midBanner": "Chốt sau khi rót và đóng vòi",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tiết kiệm nước",
     "source": "",
-    "context": "Tổ tiết kiệm nước theo dõi vòi ở vườn và nhà vệ sinh. Chỉ ghi một ca tưới khi mức nước nằm trong khoảng nhà trường đã dán ở bồn. Quy ước mô phỏng: đơn vị là mức trên thước bài tập. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bình rỗng và vòi đóng lúc đầu; phải mở vòi mới rót, sau đó đóng vòi trước khi chốt. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Ca tưới đúng thêm 1; ngược lại giảm Số lượng đi 1; tăng Ca lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Ca tưới đúng thêm 1; ngược lại tăng Ca lệch thêm 1.",
-      "Sau mỗi phím luật, nếu Ca tưới đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Đổi trạng thái vòi): nếu Vòi mở bằng 0 thì đặt Vòi mở thành 1; ngược lại đặt Vòi mở thành 0.",
+      "Phím 2 (Rót vào bình): nếu Vòi mở bằng 1 thì đặt Bình có nước thành 1.",
+      "Phím 3 (Chốt tiết kiệm): nếu Vòi mở bằng 0 và Bình có nước bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -445,12 +473,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Ca tưới đúng chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -466,15 +494,15 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Ca tưới đúng",
+        "name": "Vòi mở",
         "init": 0
       },
       {
-        "name": "Ca lệch",
+        "name": "Bình có nước",
         "init": 0
       },
       {
@@ -487,7 +515,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-nuoc",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -509,7 +537,7 @@
       "fig2": "assets/minh-hoa/D1-120-E179-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E179-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Ca tưới đúng = 0; Ca lệch = 0; Trạng thái = Màn chào. Mục tiêu: Ca tưới đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Vòi mở = 0; Bình có nước = 0; Trạng thái = Màn chào. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -521,7 +549,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3",
         "#b45309"
       ]
     ],
@@ -540,58 +568,57 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐƯỜNG ĐẾN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG",
+    "title": "BẢN ĐỒ LỐI CÓ VẠCH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E180",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 1,
+        "Đã hoàn thành": 0,
+        "Vị trí": "Lối không có vạch",
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Lượt qua đường": 3,
-        "Lượt vượt hàng": 0,
+        "Đã hoàn thành": 1,
+        "Vị trí": "Cổng trường",
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 0,
+        "Đã hoàn thành": 0,
+        "Vị trí": "Ngã rẽ",
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐƯỜNG ĐẾN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG — Đường đến trường | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Lượt qua đường thêm 1; ngược lại giảm Số lượng đi 1; tăng Lượt vượt hàng thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Lượt vượt hàng thêm 1; ngược lại giảm Số lượng đi 1. | Đạt khi Lượt qua đường > 2",
+    "signature": "BẢN ĐỒ LỐI CÓ VẠCH — Đường đến trường | Lối tắt không đưa bạn tới điểm qua đường | Phím 1 (Chọn lối có vạch): nếu Vị trí bằng Ngã rẽ thì đặt Vị trí thành Vạch qua đường. ; Phím 2 (Chọn lối tắt): nếu Vị trí bằng Ngã rẽ thì đặt Vị trí thành Lối không có vạch. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Đường đến trường dùng luật cua-don, không dùng lại đề cũ."
+      "Đường đến trường dùng luật de-180, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
+    "diagramNote": "Lối tắt không đưa bạn tới điểm qua đường",
+    "midBanner": "Lối tắt không đưa bạn tới điểm qua đường",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Đường đến trường",
     "source": "",
-    "context": "Sơ đồ đường đến trường có điểm qua đường và điểm tập trung. Em điều phối lượt qua đường: người đi bộ xong mới đến xe đưa đón. Không chấm ai về nhà nhanh hơn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Đi đến trường qua vạch, không dùng lối tắt không có vạch; có thể quay lại ngã rẽ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Lượt qua đường thêm 1; ngược lại giảm Số lượng đi 1; tăng Lượt vượt hàng thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng bằng 0 thì tăng Lượt vượt hàng thêm 1; ngược lại giảm Số lượng đi 1.",
-      "Sau mỗi phím luật, nếu Lượt qua đường lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Chọn lối có vạch): nếu Vị trí bằng Ngã rẽ thì đặt Vị trí thành Vạch qua đường.",
+      "Phím 2 (Chọn lối tắt): nếu Vị trí bằng Ngã rẽ thì đặt Vị trí thành Lối không có vạch.",
+      "Phím 3 (Quay lại ngã rẽ): đặt Vị trí thành Ngã rẽ.",
+      "Phím 4 (Đi từ vạch tới cổng): nếu Vị trí bằng Vạch qua đường thì đặt Vị trí thành Cổng trường; đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -623,12 +650,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Lượt qua đường chưa đủ để Hoàn thành"
+        "Bấm 2, 4",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -644,16 +671,12 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Lượt qua đường",
-        "init": 0
-      },
-      {
-        "name": "Lượt vượt hàng",
-        "init": 0
+        "name": "Vị trí",
+        "init": "Ngã rẽ"
       },
       {
         "name": "Trạng thái",
@@ -665,7 +688,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-duong",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -687,7 +710,7 @@
       "fig2": "assets/minh-hoa/D1-120-E180-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E180-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Lượt qua đường = 0; Lượt vượt hàng = 0; Trạng thái = Đang chạy. Mục tiêu: Lượt qua đường lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Vị trí = Ngã rẽ; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -699,7 +722,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 4",
         "#b45309"
       ]
     ],
@@ -718,58 +741,68 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "SINH HOẠT ĐỘI: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN",
+    "title": "BẢN PHÂN CÔNG BUỔI SINH HOẠT",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E181",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "1",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "4"
       ],
       "edgeVars": {
-        "Việc đã giao": 0,
-        "Mục hoàn thành": 0,
-        "Mục còn trống": 1,
+        "Đã hoàn thành": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Việc đã giao": 3,
-        "Mục hoàn thành": 3,
-        "Mục còn trống": 0,
+        "Đã hoàn thành": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Việc đã giao": 0,
-        "Mục hoàn thành": 0,
-        "Mục còn trống": 0,
+        "Đã hoàn thành": 0,
         "Trạng thái": "Màn chào"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Lịch sinh hoạt": [
+          "Giao việc tuần",
+          "Chuẩn bị cờ"
+        ]
+      },
+      "okLists": {
+        "Lịch sinh hoạt": [
+          "Chuẩn bị cờ",
+          "Giao việc tuần"
+        ]
+      },
+      "resetLists": {
+        "Lịch sinh hoạt": []
+      }
     },
-    "signature": "SINH HOẠT ĐỘI: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN — Sinh hoạt Đội Thiếu niên | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Việc đã giao nhỏ hơn 3 thì tăng Việc đã giao thêm 1; tăng Mục hoàn thành thêm 1; ngược lại giảm Việc đã giao đi 1; tăng Mục còn trống thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Mục còn trống nhỏ hơn 1 thì tăng Mục còn trống thêm 1; ngược lại đặt Mục còn trống thành 0. | Đạt khi Mục hoàn thành > 2",
+    "signature": "BẢN PHÂN CÔNG BUỔI SINH HOẠT — Sinh hoạt Đội Thiếu niên | Hai thẻ theo đúng thứ tự | Phím 1 (Thêm thẻ chuẩn bị cờ): thêm «Chuẩn bị cờ» vào cuối Lịch sinh hoạt. ; Phím 2 (Thêm thẻ giao việc tuần): thêm «Giao việc tuần» vào cuối Lịch sinh hoạt. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Sinh hoạt Đội Thiếu niên dùng luật cua-don, không dùng lại đề cũ."
+      "Sinh hoạt Đội Thiếu niên dùng luật de-181, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Hai thẻ theo đúng thứ tự",
+    "midBanner": "Hai thẻ theo đúng thứ tự",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Sinh hoạt Đội Thiếu niên",
     "source": "",
-    "context": "Buổi sinh hoạt Đội Thiếu niên xếp việc chào cờ, kiểm tra vệ sinh và giao việc tuần. Bài lập lịch việc, không chấm nghi thức thành điểm thưởng. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Xếp hai thẻ chuẩn bị cờ và giao việc tuần theo lịch; có thể lấy thẻ cuối ra sửa. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Việc đã giao nhỏ hơn 3 thì tăng Việc đã giao thêm 1; tăng Mục hoàn thành thêm 1; ngược lại giảm Việc đã giao đi 1; tăng Mục còn trống thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Mục còn trống nhỏ hơn 1 thì tăng Mục còn trống thêm 1; ngược lại đặt Mục còn trống thành 0.",
-      "Sau mỗi phím luật, nếu Mục hoàn thành lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Thêm thẻ chuẩn bị cờ): thêm «Chuẩn bị cờ» vào cuối Lịch sinh hoạt.",
+      "Phím 2 (Thêm thẻ giao việc tuần): thêm «Giao việc tuần» vào cuối Lịch sinh hoạt.",
+      "Phím 3 (Lấy lại thẻ cuối): nếu độ dài danh sách Lịch sinh hoạt lớn hơn 0 thì xóa phần tử cuối của Lịch sinh hoạt.",
+      "Phím 4 (Chốt lịch): nếu độ dài danh sách Lịch sinh hoạt bằng 2 và phần tử đầu của Lịch sinh hoạt là «Chuẩn bị cờ» và phần tử cuối của Lịch sinh hoạt là «Giao việc tuần» thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -801,12 +834,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Mục hoàn thành chưa đủ để Hoàn thành"
+        "Bấm 2, 1, 4",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -822,15 +855,7 @@
     },
     "variables": [
       {
-        "name": "Việc đã giao",
-        "init": 0
-      },
-      {
-        "name": "Mục hoàn thành",
-        "init": 0
-      },
-      {
-        "name": "Mục còn trống",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
@@ -838,12 +863,17 @@
         "init": "Màn chào"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Lịch sinh hoạt",
+        "init": []
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-doi",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -865,7 +895,7 @@
       "fig2": "assets/minh-hoa/D1-120-E181-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E181-3.svg"
     },
-    "data_line": "Khởi tạo: Việc đã giao = 0; Mục hoàn thành = 0; Mục còn trống = 0; Trạng thái = Màn chào. Mục tiêu: Mục hoàn thành lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Trạng thái = Màn chào; Lịch sinh hoạt = rỗng. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -877,7 +907,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 1, 4",
         "#b45309"
       ]
     ],
@@ -896,58 +926,65 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "KẾ HOẠCH NHỎ: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "PHIẾU HỘP VÀ GIẤY KẾ HOẠCH NHỎ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E182",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "2",
+        "3"
       ],
       "okKeys": [
+        "2",
         "1",
-        "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Đợt đã chốt": 0,
-        "Đợt còn trống": 1,
+        "Đã hoàn thành": 0,
+        "Khay hiện tại": "Giấy",
+        "Giấy đã cân": 1,
+        "Hộp đã cân": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Đợt đã chốt": 3,
-        "Đợt còn trống": 0,
+        "Đã hoàn thành": 1,
+        "Khay hiện tại": "Vỏ hộp",
+        "Giấy đã cân": 1,
+        "Hộp đã cân": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Đợt đã chốt": 0,
-        "Đợt còn trống": 0,
+        "Đã hoàn thành": 0,
+        "Khay hiện tại": "Giấy",
+        "Giấy đã cân": 0,
+        "Hộp đã cân": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "KẾ HOẠCH NHỎ: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Kế hoạch nhỏ | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Đợt đã chốt thêm 1; ngược lại giảm Số lượng đi 1; tăng Đợt còn trống thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Đợt còn trống bằng 0 thì tăng Đợt còn trống thêm 1; đặt Số lượng thành 0; ngược lại tăng Đợt đã chốt thêm 1. | Đạt khi Đợt đã chốt > 2",
+    "signature": "PHIẾU HỘP VÀ GIẤY KẾ HOẠCH NHỎ — Kế hoạch nhỏ | Cân lặp một khay không thay được loại kia | Phím 1 (Đổi khay): nếu Khay hiện tại bằng Giấy thì đặt Khay hiện tại thành Vỏ hộp; ngược lại đặt Khay hiện tại thành Giấy. ; Phím 2 (Cân khay): nếu Khay hiện tại bằng Giấy thì đặt Giấy đã cân thành 1; ngược lại đặt Hộp đã cân thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Kế hoạch nhỏ dùng luật cua-don, không dùng lại đề cũ."
+      "Kế hoạch nhỏ dùng luật de-182, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Cân lặp một khay không thay được loại kia",
+    "midBanner": "Cân lặp một khay không thay được loại kia",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Kế hoạch nhỏ",
     "source": "",
-    "context": "Kế hoạch nhỏ của Liên đội gom giấy đã dùng và vỏ hộp. Mỗi tổ nộp theo lượt đã chia, không để một tổ trống phần việc. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Trạm cân giấy và vỏ hộp ở hai khay riêng. Chuyển lựa chọn trước khi cân loại khác. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Số lượng thêm 1; tăng Đợt đã chốt thêm 1; ngược lại giảm Số lượng đi 1; tăng Đợt còn trống thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Đợt còn trống bằng 0 thì tăng Đợt còn trống thêm 1; đặt Số lượng thành 0; ngược lại tăng Đợt đã chốt thêm 1.",
-      "Sau mỗi phím luật, nếu Đợt đã chốt lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Đổi khay): nếu Khay hiện tại bằng Giấy thì đặt Khay hiện tại thành Vỏ hộp; ngược lại đặt Khay hiện tại thành Giấy.",
+      "Phím 2 (Cân khay): nếu Khay hiện tại bằng Giấy thì đặt Giấy đã cân thành 1; ngược lại đặt Hộp đã cân thành 1.",
+      "Phím 3 (In phiếu): nếu Giấy đã cân bằng 1 và Hộp đã cân bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -979,12 +1016,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Đợt đã chốt chưa đủ để Hoàn thành"
+        "Bấm 2, 2, 3",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1000,15 +1037,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Đợt đã chốt",
+        "name": "Khay hiện tại",
+        "init": "Giấy"
+      },
+      {
+        "name": "Giấy đã cân",
         "init": 0
       },
       {
-        "name": "Đợt còn trống",
+        "name": "Hộp đã cân",
         "init": 0
       },
       {
@@ -1021,7 +1062,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-khn",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1043,7 +1084,7 @@
       "fig2": "assets/minh-hoa/D1-120-E182-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E182-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Đợt đã chốt = 0; Đợt còn trống = 0; Trạng thái = Đang chạy. Mục tiêu: Đợt đã chốt lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Khay hiện tại = Giấy; Giấy đã cân = 0; Hộp đã cân = 0; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1055,7 +1096,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 2, 3",
         "#b45309"
       ]
     ],
@@ -1074,58 +1115,58 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "TRẢI NGHIỆM: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG",
+    "title": "HỘ CHIẾU HAI TRẠM TRẢI NGHIỆM",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E183",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "1",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Trạm đạt": 0,
-        "Trạm lệch": 1,
+        "Đã hoàn thành": 0,
+        "Trang hiện tại": 2,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Trạm đạt": 3,
-        "Trạm lệch": 0,
+        "Đã hoàn thành": 1,
+        "Trang hiện tại": 3,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Trạm đạt": 0,
-        "Trạm lệch": 0,
+        "Đã hoàn thành": 0,
+        "Trang hiện tại": 1,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TRẢI NGHIỆM: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG — Hoạt động trải nghiệm | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Trạm đạt thêm 1; tăng Số lượng thêm 1; ngược lại tăng Trạm lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Trạm đạt thêm 1; ngược lại tăng Trạm lệch thêm 1. | Đạt khi Trạm đạt > 2",
+    "signature": "HỘ CHIẾU HAI TRẠM TRẢI NGHIỆM — Hoạt động trải nghiệm | Đóng dấu hai trạm đúng thứ tự trước khi trình hộ chiếu | Phím 1 (Dấu thủ công): nếu Trang hiện tại bằng 1 thì đặt Trang hiện tại thành 2. ; Phím 2 (Dấu sân chơi): nếu Trang hiện tại bằng 2 thì đặt Trang hiện tại thành 3. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Hoạt động trải nghiệm dùng luật cua-don, không dùng lại đề cũ."
+      "Hoạt động trải nghiệm dùng luật de-183, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Đóng dấu hai trạm đúng thứ tự trước khi trình hộ chiếu",
+    "midBanner": "Đóng dấu hai trạm đúng thứ tự trước khi trình hộ chiếu",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Hoạt động trải nghiệm",
     "source": "",
-    "context": "Buổi trải nghiệm trong sân trường có các trạm việc. Em chỉ đánh dấu trạm khi đúng điều kiện của trạm đó, rồi mới chuyển trạm sau. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Hộ chiếu có ô thủ công rồi ô sân chơi. Bấm dấu sai ô không chuyển trang. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Trạm đạt thêm 1; tăng Số lượng thêm 1; ngược lại tăng Trạm lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Trạm đạt thêm 1; ngược lại tăng Trạm lệch thêm 1.",
-      "Sau mỗi phím luật, nếu Trạm đạt lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Dấu thủ công): nếu Trang hiện tại bằng 1 thì đặt Trang hiện tại thành 2.",
+      "Phím 2 (Dấu sân chơi): nếu Trang hiện tại bằng 2 thì đặt Trang hiện tại thành 3.",
+      "Phím 3 (Trình hộ chiếu): nếu Trang hiện tại bằng 3 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -1157,12 +1198,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Trạm đạt chưa đủ để Hoàn thành"
+        "Bấm 2, 1, 3",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1178,16 +1219,12 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Trạm đạt",
-        "init": 0
-      },
-      {
-        "name": "Trạm lệch",
-        "init": 0
+        "name": "Trang hiện tại",
+        "init": 1
       },
       {
         "name": "Trạng thái",
@@ -1199,7 +1236,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-tn",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1221,7 +1258,7 @@
       "fig2": "assets/minh-hoa/D1-120-E183-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E183-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Trạm đạt = 0; Trạm lệch = 0; Trạng thái = Màn chào. Mục tiêu: Trạm đạt lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Trang hiện tại = 1; Trạng thái = Màn chào. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1233,7 +1270,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 1, 3",
         "#b45309"
       ]
     ],
@@ -1252,58 +1289,61 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "SÂN TRƯỜNG XANH: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "SỬA NHÃN DỤNG CỤ TRỰC NHẬT",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E194",
     "params": {
       "edgeKeys": [
-        "2"
+        "2",
+        "1",
+        "3"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Số góc đã coi": 0,
-        "Ca trực xong": 0,
-        "Ca bỏ sót": 1,
+        "Đã hoàn thành": 0,
+        "Nhãn dụng cụ": "Chổi",
+        "Đã giữ nhãn cũ": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số góc đã coi": 3,
-        "Ca trực xong": 3,
-        "Ca bỏ sót": 0,
+        "Đã hoàn thành": 1,
+        "Nhãn dụng cụ": "Chổi",
+        "Đã giữ nhãn cũ": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số góc đã coi": 0,
-        "Ca trực xong": 0,
-        "Ca bỏ sót": 0,
+        "Đã hoàn thành": 0,
+        "Nhãn dụng cụ": "Khăn",
+        "Đã giữ nhãn cũ": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "SÂN TRƯỜNG XANH: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Môi trường xanh sạch đẹp | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số góc đã coi nhỏ hơn 3 thì tăng Ca trực xong thêm 1; tăng Số góc đã coi thêm 1; ngược lại đặt Số góc đã coi thành 0; tăng Ca bỏ sót thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Ca bỏ sót bằng 0 thì tăng Ca bỏ sót thêm 1; đặt Số góc đã coi thành 0; ngược lại tăng Ca trực xong thêm 1. | Đạt khi Ca trực xong > 2",
+    "signature": "SỬA NHÃN DỤNG CỤ TRỰC NHẬT — Môi trường xanh sạch đẹp | Không bàn giao nếu chưa giữ vết nhãn cũ | Phím 1 (Ghi lại nhãn cũ): nếu Nhãn dụng cụ bằng Khăn thì đặt Đã giữ nhãn cũ thành 1. ; Phím 2 (Sửa thành chổi): đặt Nhãn dụng cụ thành Chổi. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Môi trường xanh sạch đẹp dùng luật cua-don, không dùng lại đề cũ."
+      "Môi trường xanh sạch đẹp dùng luật de-194, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Không bàn giao nếu chưa giữ vết nhãn cũ",
+    "midBanner": "Không bàn giao nếu chưa giữ vết nhãn cũ",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Môi trường xanh sạch đẹp",
     "source": "",
-    "context": "Tổ trực nhật giữ sân trường xanh, sạch, đẹp. Các em chia việc theo điểm đã quy ước trong sân, không để một góc nào không người coi. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Một dụng cụ ghi nhầm nhãn trên phiếu. Cần giữ vết nhãn cũ trước khi sửa thành chổi. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số góc đã coi nhỏ hơn 3 thì tăng Ca trực xong thêm 1; tăng Số góc đã coi thêm 1; ngược lại đặt Số góc đã coi thành 0; tăng Ca bỏ sót thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Ca bỏ sót bằng 0 thì tăng Ca bỏ sót thêm 1; đặt Số góc đã coi thành 0; ngược lại tăng Ca trực xong thêm 1.",
-      "Sau mỗi phím luật, nếu Ca trực xong lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Ghi lại nhãn cũ): nếu Nhãn dụng cụ bằng Khăn thì đặt Đã giữ nhãn cũ thành 1.",
+      "Phím 2 (Sửa thành chổi): đặt Nhãn dụng cụ thành Chổi.",
+      "Phím 3 (Bàn giao): nếu Nhãn dụng cụ bằng Chổi và Đã giữ nhãn cũ bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -1335,12 +1375,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Ca trực xong chưa đủ để Hoàn thành"
+        "Bấm 2, 1, 3",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1356,15 +1396,15 @@
     },
     "variables": [
       {
-        "name": "Số góc đã coi",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Ca trực xong",
-        "init": 0
+        "name": "Nhãn dụng cụ",
+        "init": "Khăn"
       },
       {
-        "name": "Ca bỏ sót",
+        "name": "Đã giữ nhãn cũ",
         "init": 0
       },
       {
@@ -1377,7 +1417,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-xanh",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1399,7 +1439,7 @@
       "fig2": "assets/minh-hoa/D1-120-E194-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E194-3.svg"
     },
-    "data_line": "Khởi tạo: Số góc đã coi = 0; Ca trực xong = 0; Ca bỏ sót = 0; Trạng thái = Đang chạy. Mục tiêu: Ca trực xong lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Nhãn dụng cụ = Khăn; Đã giữ nhãn cũ = 0; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1411,7 +1451,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 1, 3",
         "#b45309"
       ]
     ],
@@ -1430,58 +1470,65 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "VƯỜN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG",
+    "title": "CẶP THẺ CÂY ƯA BÓNG",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E195",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "3"
       ],
       "okKeys": [
+        "2",
+        "3",
         "1",
-        "1",
-        "1"
+        "2",
+        "3"
       ],
       "edgeVars": {
-        "Suất chăm": 0,
-        "Luống xong": 0,
-        "Suất lệch": 1,
+        "Đã hoàn thành": 0,
+        "Giống cây": "Hướng dương",
+        "Vị trí trồng": "Nắng",
+        "Đã thấy cặp râm": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Suất chăm": 3,
-        "Luống xong": 3,
-        "Suất lệch": 0,
+        "Đã hoàn thành": 1,
+        "Giống cây": "Hướng dương",
+        "Vị trí trồng": "Nắng",
+        "Đã thấy cặp râm": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Suất chăm": 0,
-        "Luống xong": 0,
-        "Suất lệch": 0,
+        "Đã hoàn thành": 0,
+        "Giống cây": "Dương xỉ",
+        "Vị trí trồng": "Nắng",
+        "Đã thấy cặp râm": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "VƯỜN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG — Vườn trường | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Suất chăm nhỏ hơn 3 thì tăng Luống xong thêm 1; tăng Suất chăm thêm 1; ngược lại giảm Suất chăm đi 1; tăng Suất lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Suất chăm lớn hơn 0 thì giảm Suất chăm đi 1; tăng Luống xong thêm 1; ngược lại tăng Suất lệch thêm 1. | Đạt khi Luống xong > 2",
+    "signature": "CẶP THẺ CÂY ƯA BÓNG — Vườn trường | Kiểm cặp cây và vị trí, cặp sai không được đánh dấu | Phím 1 (Đổi giống cây): nếu Giống cây bằng Dương xỉ thì đặt Giống cây thành Hướng dương; ngược lại đặt Giống cây thành Dương xỉ. ; Phím 2 (Đổi vị trí): nếu Vị trí trồng bằng Nắng thì đặt Vị trí trồng thành Râm; ngược lại đặt Vị trí trồng thành Nắng. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Vườn trường dùng luật cua-don, không dùng lại đề cũ."
+      "Vườn trường dùng luật de-195, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Kiểm cặp cây và vị trí, cặp sai không được đánh dấu",
+    "midBanner": "Kiểm cặp cây và vị trí, cặp sai không được đánh dấu",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Vườn trường",
     "source": "",
-    "context": "Câu lạc bộ vườn trường chăm luống rau và cây bóng mát. Bài chỉ đếm suất chăm đã làm và suất chưa đúng lịch, không chấm theo số lá. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Quy ước bài: dương xỉ ở râm, hướng dương ở nắng. Kiểm cặp râm trước. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Suất chăm nhỏ hơn 3 thì tăng Luống xong thêm 1; tăng Suất chăm thêm 1; ngược lại giảm Suất chăm đi 1; tăng Suất lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Suất chăm lớn hơn 0 thì giảm Suất chăm đi 1; tăng Luống xong thêm 1; ngược lại tăng Suất lệch thêm 1.",
-      "Sau mỗi phím luật, nếu Luống xong lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Đổi giống cây): nếu Giống cây bằng Dương xỉ thì đặt Giống cây thành Hướng dương; ngược lại đặt Giống cây thành Dương xỉ.",
+      "Phím 2 (Đổi vị trí): nếu Vị trí trồng bằng Nắng thì đặt Vị trí trồng thành Râm; ngược lại đặt Vị trí trồng thành Nắng.",
+      "Phím 3 (Kiểm cặp): nếu Giống cây bằng Dương xỉ và Vị trí trồng bằng Râm thì đặt Đã thấy cặp râm thành 1 nếu Giống cây bằng Hướng dương và Vị trí trồng bằng Nắng và Đã thấy cặp râm bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -1513,12 +1560,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Luống xong chưa đủ để Hoàn thành"
+        "Bấm 1, 3",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 3, 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1534,15 +1581,19 @@
     },
     "variables": [
       {
-        "name": "Suất chăm",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Luống xong",
-        "init": 0
+        "name": "Giống cây",
+        "init": "Dương xỉ"
       },
       {
-        "name": "Suất lệch",
+        "name": "Vị trí trồng",
+        "init": "Nắng"
+      },
+      {
+        "name": "Đã thấy cặp râm",
         "init": 0
       },
       {
@@ -1555,7 +1606,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-vuon",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1577,7 +1628,7 @@
       "fig2": "assets/minh-hoa/D1-120-E195-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E195-3.svg"
     },
-    "data_line": "Khởi tạo: Suất chăm = 0; Luống xong = 0; Suất lệch = 0; Trạng thái = Màn chào. Mục tiêu: Luống xong lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Giống cây = Dương xỉ; Vị trí trồng = Nắng; Đã thấy cặp râm = 0; Trạng thái = Màn chào. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1589,7 +1640,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 3",
         "#b45309"
       ]
     ],
@@ -1608,58 +1659,71 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "ĐIỂM THU GOM: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG",
+    "title": "GIẤY SẠCH VÀ GIẤY BẨN",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E196",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "3",
+        "4"
       ],
       "okKeys": [
         "1",
+        "2",
+        "3",
         "1",
-        "1"
+        "4"
       ],
       "edgeVars": {
-        "Túi trong thùng": 0,
-        "Điểm đã trực": 0,
-        "Lượt bỏ trống": 1,
+        "Đã hoàn thành": 0,
+        "Thẻ hiện tại": "Không còn thẻ",
+        "Cổng thu gom mở": 1,
+        "Giấy sạch đã phân": 1,
+        "Giấy bẩn đã phân": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Túi trong thùng": 3,
-        "Điểm đã trực": 3,
-        "Lượt bỏ trống": 0,
+        "Đã hoàn thành": 1,
+        "Thẻ hiện tại": "Không còn thẻ",
+        "Cổng thu gom mở": 0,
+        "Giấy sạch đã phân": 1,
+        "Giấy bẩn đã phân": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Túi trong thùng": 0,
-        "Điểm đã trực": 0,
-        "Lượt bỏ trống": 0,
+        "Đã hoàn thành": 0,
+        "Thẻ hiện tại": "Giấy khô sạch",
+        "Cổng thu gom mở": 0,
+        "Giấy sạch đã phân": 0,
+        "Giấy bẩn đã phân": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐIỂM THU GOM: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG — Phân loại rác | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không | Phím 1 (Ghi một lượt hợp lệ): nếu Túi trong thùng nhỏ hơn 3 thì tăng Điểm đã trực thêm 1; tăng Túi trong thùng thêm 1; ngược lại giảm Túi trong thùng đi 1; tăng Lượt bỏ trống thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Túi trong thùng bằng 0 thì tăng Lượt bỏ trống thêm 1; ngược lại giảm Túi trong thùng đi 1. | Đạt khi Điểm đã trực > 2",
+    "signature": "GIẤY SẠCH VÀ GIẤY BẨN — Phân loại rác | Phân đúng thứ tự thẻ khi cổng mở, đóng cổng mới được chốt | Phím 1 (Mở hoặc đóng cổng): nếu Cổng thu gom mở bằng 0 thì đặt Cổng thu gom mở thành 1; ngược lại đặt Cổng thu gom mở thành 0. ; Phím 2 (Đưa vào tái chế): nếu Cổng thu gom mở bằng 1 và Thẻ hiện tại bằng Giấy khô sạch thì đặt Giấy sạch đã phân thành 1; đặt Thẻ hiện tại thành Giấy dính thức ăn. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Phân loại rác dùng luật cua-don, không dùng lại đề cũ."
+      "Phân loại rác dùng luật de-196, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
+    "diagramNote": "Phân đúng thứ tự thẻ khi cổng mở, đóng cổng mới được chốt",
     "midBanner": "Chia lịch trực không bỏ trống điểm thu gom.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Phân loại rác",
     "source": "",
-    "context": "Điểm thu gom chia ba nhóm: hữu cơ, tái chế và còn lại. Lịch trực phải phủ mọi điểm; một điểm không người trực là ca không đạt. Quy ước mô phỏng: mỗi lần bấm là một lượt trực, không phải số kilôgam rác thật. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Giấy sạch vào tái chế, giấy dính thức ăn vào nhóm còn lại. Mở cổng để phân loại, đóng cổng trước khi đóng sổ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Túi trong thùng nhỏ hơn 3 thì tăng Điểm đã trực thêm 1; tăng Túi trong thùng thêm 1; ngược lại giảm Túi trong thùng đi 1; tăng Lượt bỏ trống thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Túi trong thùng bằng 0 thì tăng Lượt bỏ trống thêm 1; ngược lại giảm Túi trong thùng đi 1.",
-      "Sau mỗi phím luật, nếu Điểm đã trực lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mở hoặc đóng cổng): nếu Cổng thu gom mở bằng 0 thì đặt Cổng thu gom mở thành 1; ngược lại đặt Cổng thu gom mở thành 0.",
+      "Phím 2 (Đưa vào tái chế): nếu Cổng thu gom mở bằng 1 và Thẻ hiện tại bằng Giấy khô sạch thì đặt Giấy sạch đã phân thành 1; đặt Thẻ hiện tại thành Giấy dính thức ăn.",
+      "Phím 3 (Đưa vào nhóm còn lại): nếu Cổng thu gom mở bằng 1 và Thẻ hiện tại bằng Giấy dính thức ăn thì đặt Giấy bẩn đã phân thành 1; đặt Thẻ hiện tại thành Không còn thẻ.",
+      "Phím 4 (Đóng sổ): nếu Cổng thu gom mở bằng 0 và Giấy sạch đã phân bằng 1 và Giấy bẩn đã phân bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Chia lịch trực không bỏ trống điểm thu gom."
     ],
@@ -1692,12 +1756,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Điểm đã trực chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 3, 4",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3, 1, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1713,15 +1777,23 @@
     },
     "variables": [
       {
-        "name": "Túi trong thùng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Điểm đã trực",
+        "name": "Thẻ hiện tại",
+        "init": "Giấy khô sạch"
+      },
+      {
+        "name": "Cổng thu gom mở",
         "init": 0
       },
       {
-        "name": "Lượt bỏ trống",
+        "name": "Giấy sạch đã phân",
+        "init": 0
+      },
+      {
+        "name": "Giấy bẩn đã phân",
         "init": 0
       },
       {
@@ -1734,7 +1806,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-rac",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1756,7 +1828,7 @@
       "fig2": "assets/minh-hoa/D1-120-E196-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E196-3.svg"
     },
-    "data_line": "Khởi tạo: Túi trong thùng = 0; Điểm đã trực = 0; Lượt bỏ trống = 0; Trạng thái = Đang chạy. Mục tiêu: Điểm đã trực lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Thẻ hiện tại = Giấy khô sạch; Cổng thu gom mở = 0; Giấy sạch đã phân = 0; Giấy bẩn đã phân = 0; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1768,7 +1840,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 3, 4",
         "#b45309"
       ]
     ],
@@ -1787,58 +1859,64 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "VÒI NƯỚC TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN",
+    "title": "CHIA NƯỚC CHO HAI LUỐNG",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E197",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "1",
+        "3"
       ],
       "okKeys": [
+        "2",
         "1",
-        "1",
-        "1"
+        "3"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Ca tưới đúng": 0,
-        "Ca lệch": 1,
+        "Đã hoàn thành": 0,
+        "Nước trong bình": 2,
+        "Luống nhỏ đã nhận": 1,
+        "Luống lớn đã nhận": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Ca tưới đúng": 3,
-        "Ca lệch": 0,
+        "Đã hoàn thành": 1,
+        "Nước trong bình": 0,
+        "Luống nhỏ đã nhận": 1,
+        "Luống lớn đã nhận": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Ca tưới đúng": 0,
-        "Ca lệch": 0,
+        "Đã hoàn thành": 0,
+        "Nước trong bình": 3,
+        "Luống nhỏ đã nhận": 0,
+        "Luống lớn đã nhận": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "VÒI NƯỚC TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN — Tiết kiệm nước | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Ca tưới đúng thêm 1; tăng Số lượng thêm 1; ngược lại giảm Số lượng đi 1; tăng Ca lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Ca lệch nhỏ hơn 1 thì tăng Ca lệch thêm 1; ngược lại đặt Ca lệch thành 0. | Đạt khi Ca tưới đúng > 2",
+    "signature": "CHIA NƯỚC CHO HAI LUỐNG — Tiết kiệm nước | Trừ đúng lượng trong cùng bình và không rót lặp | Phím 1 (Rót luống nhỏ): nếu Nước trong bình lớn hơn 0 và Luống nhỏ đã nhận bằng 0 thì giảm Nước trong bình đi 1; đặt Luống nhỏ đã nhận thành 1. ; Phím 2 (Rót luống lớn): nếu Nước trong bình lớn hơn 1 và Luống lớn đã nhận bằng 0 thì giảm Nước trong bình đi 2; đặt Luống lớn đã nhận thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tiết kiệm nước dùng luật cua-don, không dùng lại đề cũ."
+      "Tiết kiệm nước dùng luật de-197, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Trừ đúng lượng trong cùng bình và không rót lặp",
+    "midBanner": "Trừ đúng lượng trong cùng bình và không rót lặp",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tiết kiệm nước",
     "source": "",
-    "context": "Tổ tiết kiệm nước theo dõi vòi ở vườn và nhà vệ sinh. Chỉ ghi một ca tưới khi mức nước nằm trong khoảng nhà trường đã dán ở bồn. Quy ước mô phỏng: đơn vị là mức trên thước bài tập. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bình có ba đơn vị. Luống nhỏ nhận một, luống lớn nhận hai, mỗi luống nhận đúng một lần. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Ca tưới đúng thêm 1; tăng Số lượng thêm 1; ngược lại giảm Số lượng đi 1; tăng Ca lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Ca lệch nhỏ hơn 1 thì tăng Ca lệch thêm 1; ngược lại đặt Ca lệch thành 0.",
-      "Sau mỗi phím luật, nếu Ca tưới đúng lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Rót luống nhỏ): nếu Nước trong bình lớn hơn 0 và Luống nhỏ đã nhận bằng 0 thì giảm Nước trong bình đi 1; đặt Luống nhỏ đã nhận thành 1.",
+      "Phím 2 (Rót luống lớn): nếu Nước trong bình lớn hơn 1 và Luống lớn đã nhận bằng 0 thì giảm Nước trong bình đi 2; đặt Luống lớn đã nhận thành 1.",
+      "Phím 3 (Kiểm bình và luống): nếu Nước trong bình bằng 0 và Luống nhỏ đã nhận bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -1870,12 +1948,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Ca tưới đúng chưa đủ để Hoàn thành"
+        "Bấm 1, 1, 3",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 1, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -1891,15 +1969,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Ca tưới đúng",
+        "name": "Nước trong bình",
+        "init": 3
+      },
+      {
+        "name": "Luống nhỏ đã nhận",
         "init": 0
       },
       {
-        "name": "Ca lệch",
+        "name": "Luống lớn đã nhận",
         "init": 0
       },
       {
@@ -1912,7 +1994,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-nuoc",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -1934,7 +2016,7 @@
       "fig2": "assets/minh-hoa/D1-120-E197-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E197-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Ca tưới đúng = 0; Ca lệch = 0; Trạng thái = Màn chào. Mục tiêu: Ca tưới đúng lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Nước trong bình = 3; Luống nhỏ đã nhận = 0; Luống lớn đã nhận = 0; Trạng thái = Màn chào. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -1946,7 +2028,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 1, 3",
         "#b45309"
       ]
     ],
@@ -1965,58 +2047,65 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "CỔNG TRƯỜNG AN TOÀN: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "CỔNG NHỎ NHƯỜNG NGƯỜI ĐI BỘ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E198",
     "params": {
       "edgeKeys": [
-        "2"
-      ],
-      "okKeys": [
-        "1",
-        "1",
+        "2",
+        "3",
         "1"
       ],
+      "okKeys": [
+        "2",
+        "1",
+        "2",
+        "3"
+      ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Lượt an toàn": 0,
-        "Lượt sai ưu tiên": 1,
+        "Đã hoàn thành": 0,
+        "Người đi bộ đang đợi": 0,
+        "Xe đang đợi": 1,
+        "Đã xin xe sớm": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 3,
-        "Lượt an toàn": 3,
-        "Lượt sai ưu tiên": 0,
+        "Đã hoàn thành": 1,
+        "Người đi bộ đang đợi": 0,
+        "Xe đang đợi": 0,
+        "Đã xin xe sớm": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Lượt an toàn": 0,
-        "Lượt sai ưu tiên": 0,
+        "Đã hoàn thành": 0,
+        "Người đi bộ đang đợi": 1,
+        "Xe đang đợi": 1,
+        "Đã xin xe sớm": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "CỔNG TRƯỜNG AN TOÀN: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Tháng an toàn giao thông | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Lượt an toàn thêm 1; tăng Số lượng thêm 1; ngược lại giảm Số lượng đi 1; tăng Lượt sai ưu tiên thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lượt sai ưu tiên bằng 0 thì tăng Lượt sai ưu tiên thêm 1; đặt Số lượng thành 0; ngược lại tăng Lượt an toàn thêm 1. | Đạt khi Lượt an toàn > 2",
+    "signature": "CỔNG NHỎ NHƯỜNG NGƯỜI ĐI BỘ — Tháng an toàn giao thông | Xin cho xe đi sớm thì ghi lại nhưng chưa mời xe | Phím 1 (Mời người đi bộ): đặt Người đi bộ đang đợi thành 0. ; Phím 2 (Mời xe): nếu Người đi bộ đang đợi bằng 0 thì đặt Xe đang đợi thành 0; ngược lại đặt Đã xin xe sớm thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Tháng an toàn giao thông dùng luật cua-don, không dùng lại đề cũ."
+      "Tháng an toàn giao thông dùng luật de-198, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Xin cho xe đi sớm thì ghi lại nhưng chưa mời xe",
     "midBanner": "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tháng an toàn giao thông",
     "source": "",
-    "context": "Trong Tháng an toàn giao thông, tổ trật tự cổng trường điều phối chỗ đón trả. Người đi bộ được phục vụ trước xe. Bài không có biến tốc độ và không cộng điểm theo xe đi nhanh. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Cổng có một người đi bộ và một xe. Xe chờ đến khi người đi bộ qua hết; không tính tốc độ. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Lượt an toàn thêm 1; tăng Số lượng thêm 1; ngược lại giảm Số lượng đi 1; tăng Lượt sai ưu tiên thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Lượt sai ưu tiên bằng 0 thì tăng Lượt sai ưu tiên thêm 1; đặt Số lượng thành 0; ngược lại tăng Lượt an toàn thêm 1.",
-      "Sau mỗi phím luật, nếu Lượt an toàn lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mời người đi bộ): đặt Người đi bộ đang đợi thành 0.",
+      "Phím 2 (Mời xe): nếu Người đi bộ đang đợi bằng 0 thì đặt Xe đang đợi thành 0; ngược lại đặt Đã xin xe sớm thành 1.",
+      "Phím 3 (Khép lượt): nếu Người đi bộ đang đợi bằng 0 và Xe đang đợi bằng 0 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được.",
       "Ưu tiên người đi bộ, không tính điểm theo tốc độ.",
       "Không tạo biến tốc độ. Không cộng điểm khi xe đi nhanh."
@@ -2050,12 +2139,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Lượt an toàn chưa đủ để Hoàn thành"
+        "Bấm 2, 3, 1",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 2, 1, 2, 3",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2071,15 +2160,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Lượt an toàn",
-        "init": 0
+        "name": "Người đi bộ đang đợi",
+        "init": 1
       },
       {
-        "name": "Lượt sai ưu tiên",
+        "name": "Xe đang đợi",
+        "init": 1
+      },
+      {
+        "name": "Đã xin xe sớm",
         "init": 0
       },
       {
@@ -2092,7 +2185,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-atgt",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2114,7 +2207,7 @@
       "fig2": "assets/minh-hoa/D1-120-E198-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E198-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Lượt an toàn = 0; Lượt sai ưu tiên = 0; Trạng thái = Đang chạy. Mục tiêu: Lượt an toàn lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Người đi bộ đang đợi = 1; Xe đang đợi = 1; Đã xin xe sớm = 0; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2126,7 +2219,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 2, 3, 1",
         "#b45309"
       ]
     ],
@@ -2145,58 +2238,70 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "ĐƯỜNG ĐẾN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG",
+    "title": "ĐIỂM HẸN TRÊN BẢN ĐỒ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E199",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "4",
+        "3",
+        "2",
+        "5"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "3",
+        "4",
+        "5"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 1,
+        "Đã hoàn thành": 0,
+        "Vị trí bạn": "Cổng",
+        "Điểm hẹn": "Cổng",
+        "Đã báo bạn": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 1,
-        "Lượt qua đường": 3,
-        "Lượt vượt hàng": 0,
+        "Đã hoàn thành": 1,
+        "Vị trí bạn": "Cổng",
+        "Điểm hẹn": "Cổng",
+        "Đã báo bạn": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Lượt qua đường": 0,
-        "Lượt vượt hàng": 0,
+        "Đã hoàn thành": 0,
+        "Vị trí bạn": "Cổng",
+        "Điểm hẹn": "Thư viện",
+        "Đã báo bạn": 0,
         "Trạng thái": "Màn chào"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "ĐƯỜNG ĐẾN TRƯỜNG: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ GIẢM KHI ĐÃ CÓ SỐ LƯỢNG — Đường đến trường | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Lượt qua đường thêm 1; đặt Số lượng thành 1; ngược lại tăng Lượt vượt hàng thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1. | Đạt khi Lượt qua đường > 2",
+    "signature": "ĐIỂM HẸN TRÊN BẢN ĐỒ — Đường đến trường | Xác nhận ở đúng điểm hẹn và đã báo sau lần đổi | Phím 1 (Đi tới thư viện): đặt Vị trí bạn thành Thư viện. ; Phím 2 (Quay về cổng): đặt Vị trí bạn thành Cổng. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Đường đến trường dùng luật cua-don, không dùng lại đề cũ."
+      "Đường đến trường dùng luật de-199, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử giảm khi đã có số lượng",
+    "diagramNote": "Xác nhận ở đúng điểm hẹn và đã báo sau lần đổi",
+    "midBanner": "Xác nhận ở đúng điểm hẹn và đã báo sau lần đổi",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Đường đến trường",
     "source": "",
-    "context": "Sơ đồ đường đến trường có điểm qua đường và điểm tập trung. Em điều phối lượt qua đường: người đi bộ xong mới đến xe đưa đón. Không chấm ai về nhà nhanh hơn. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bình thường hẹn ở thư viện. Khi mưa, đổi về cổng và báo lại vì thông báo cũ hết hiệu lực. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Lượt qua đường thêm 1; đặt Số lượng thành 1; ngược lại tăng Lượt vượt hàng thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Số lượng lớn hơn 0 thì giảm Số lượng đi 1; tăng Lượt qua đường thêm 1; ngược lại tăng Lượt vượt hàng thêm 1.",
-      "Sau mỗi phím luật, nếu Lượt qua đường lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Đi tới thư viện): đặt Vị trí bạn thành Thư viện.",
+      "Phím 2 (Quay về cổng): đặt Vị trí bạn thành Cổng.",
+      "Phím 3 (Đổi điểm hẹn khi mưa): đặt Điểm hẹn thành Cổng đặt Đã báo bạn thành 0.",
+      "Phím 4 (Báo điểm hẹn): đặt Đã báo bạn thành 1.",
+      "Phím 5 (Xác nhận gặp bạn): nếu Vị trí bạn bằng Điểm hẹn và Đã báo bạn bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -2228,12 +2333,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Lượt qua đường chưa đủ để Hoàn thành"
+        "Bấm 1, 4, 3, 2, 5",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3, 4, 5",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2249,15 +2354,19 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Lượt qua đường",
-        "init": 0
+        "name": "Vị trí bạn",
+        "init": "Cổng"
       },
       {
-        "name": "Lượt vượt hàng",
+        "name": "Điểm hẹn",
+        "init": "Thư viện"
+      },
+      {
+        "name": "Đã báo bạn",
         "init": 0
       },
       {
@@ -2270,7 +2379,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-duong",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2292,7 +2401,7 @@
       "fig2": "assets/minh-hoa/D1-120-E199-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E199-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Lượt qua đường = 0; Lượt vượt hàng = 0; Trạng thái = Màn chào. Mục tiêu: Lượt qua đường lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Vị trí bạn = Cổng; Điểm hẹn = Thư viện; Đã báo bạn = 0; Trạng thái = Màn chào. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2304,7 +2413,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 4, 3, 2, 5",
         "#b45309"
       ]
     ],
@@ -2323,7 +2432,7 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "SINH HOẠT ĐỘI: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG",
+    "title": "ĐỔI NGƯỜI TRỰC SINH HOẠT ĐỘI",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E200",
@@ -2333,48 +2442,59 @@
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2"
       ],
       "edgeVars": {
-        "Việc đã giao": 0,
-        "Mục hoàn thành": 0,
-        "Mục còn trống": 1,
+        "Đã hoàn thành": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Việc đã giao": 1,
-        "Mục hoàn thành": 3,
-        "Mục còn trống": 0,
+        "Đã hoàn thành": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Việc đã giao": 0,
-        "Mục hoàn thành": 0,
-        "Mục còn trống": 0,
+        "Đã hoàn thành": 0,
         "Trạng thái": "Đang chạy"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Hàng trực": [
+          "Mai",
+          "An",
+          "Bình"
+        ]
+      },
+      "okLists": {
+        "Hàng trực": [
+          "An",
+          "Bình",
+          "Mai"
+        ]
+      },
+      "resetLists": {
+        "Hàng trực": [
+          "Mai",
+          "An",
+          "Bình"
+        ]
+      }
     },
-    "signature": "SINH HOẠT ĐỘI: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ CHẶN KHI SỐ LƯỢNG CÒN BẰNG KHÔNG — Sinh hoạt Đội Thiếu niên | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không | Phím 1 (Ghi một lượt hợp lệ): nếu Việc đã giao nhỏ hơn 3 thì tăng Mục hoàn thành thêm 1; đặt Việc đã giao thành 1; ngược lại tăng Mục còn trống thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Việc đã giao bằng 0 thì tăng Mục còn trống thêm 1; ngược lại giảm Việc đã giao đi 1. | Đạt khi Mục hoàn thành > 2",
+    "signature": "ĐỔI NGƯỜI TRỰC SINH HOẠT ĐỘI — Sinh hoạt Đội Thiếu niên | Chuyển người xin đổi xuống cuối, không xóa khỏi lịch | Phím 1 (Mai xin đổi ca): nếu phần tử đầu của Hàng trực là «Mai» thì xóa phần tử đầu của Hàng trực; thêm «Mai» vào cuối Hàng trực. ; Phím 2 (Nhận lịch của An): nếu phần tử đầu của Hàng trực là «An» và phần tử cuối của Hàng trực là «Mai» thì đặt Đã hoàn thành thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Sinh hoạt Đội Thiếu niên dùng luật cua-don, không dùng lại đề cũ."
+      "Sinh hoạt Đội Thiếu niên dùng luật de-200, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử chặn khi số lượng còn bằng không",
+    "diagramNote": "Chuyển người xin đổi xuống cuối, không xóa khỏi lịch",
+    "midBanner": "Chuyển người xin đổi xuống cuối, không xóa khỏi lịch",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Sinh hoạt Đội Thiếu niên",
     "source": "",
-    "context": "Buổi sinh hoạt Đội Thiếu niên xếp việc chào cờ, kiểm tra vệ sinh và giao việc tuần. Bài lập lịch việc, không chấm nghi thức thành điểm thưởng. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Mai, An và Bình trực đầu giờ. Mai xin đổi thì chuyển xuống cuối, An lên đầu. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Việc đã giao nhỏ hơn 3 thì tăng Mục hoàn thành thêm 1; đặt Việc đã giao thành 1; ngược lại tăng Mục còn trống thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Việc đã giao bằng 0 thì tăng Mục còn trống thêm 1; ngược lại giảm Việc đã giao đi 1.",
-      "Sau mỗi phím luật, nếu Mục hoàn thành lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mai xin đổi ca): nếu phần tử đầu của Hàng trực là «Mai» thì xóa phần tử đầu của Hàng trực; thêm «Mai» vào cuối Hàng trực.",
+      "Phím 2 (Nhận lịch của An): nếu phần tử đầu của Hàng trực là «An» và phần tử cuối của Hàng trực là «Mai» thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -2407,11 +2527,11 @@
       [
         "Ca biên",
         "Bấm 2",
-        "Mục hoàn thành chưa đủ để Hoàn thành"
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2427,15 +2547,7 @@
     },
     "variables": [
       {
-        "name": "Việc đã giao",
-        "init": 0
-      },
-      {
-        "name": "Mục hoàn thành",
-        "init": 0
-      },
-      {
-        "name": "Mục còn trống",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
@@ -2443,12 +2555,21 @@
         "init": "Đang chạy"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Hàng trực",
+        "init": [
+          "Mai",
+          "An",
+          "Bình"
+        ]
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-doi",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2470,7 +2591,7 @@
       "fig2": "assets/minh-hoa/D1-120-E200-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E200-3.svg"
     },
-    "data_line": "Khởi tạo: Việc đã giao = 0; Mục hoàn thành = 0; Mục còn trống = 0; Trạng thái = Đang chạy. Mục tiêu: Mục hoàn thành lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Trạng thái = Đang chạy; Hàng trực = [Mai, An, Bình]. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2501,58 +2622,71 @@
     "levelLabel": "Dễ",
     "style": "da_nang",
     "styleLabel": "Kiểu TP Đà Nẵng",
-    "title": "KẾ HOẠCH NHỎ: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN",
+    "title": "BA TỔ KHÔNG TRÙNG PHIẾU",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E201",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "1",
+        "3",
+        "4"
       ],
       "okKeys": [
+        "3",
         "1",
-        "1",
-        "1"
+        "2",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Đợt đã chốt": 0,
-        "Đợt còn trống": 1,
+        "Đã hoàn thành": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 1,
-        "Đợt đã chốt": 3,
-        "Đợt còn trống": 0,
+        "Đã hoàn thành": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Đợt đã chốt": 0,
-        "Đợt còn trống": 0,
+        "Đã hoàn thành": 0,
         "Trạng thái": "Màn chào"
       },
-      "edgeLists": {},
-      "okLists": {},
-      "resetLists": {}
+      "edgeLists": {
+        "Các mã đã nhận": [
+          "T1",
+          "T3"
+        ]
+      },
+      "okLists": {
+        "Các mã đã nhận": [
+          "T3",
+          "T1",
+          "T2"
+        ]
+      },
+      "resetLists": {
+        "Các mã đã nhận": []
+      }
     },
-    "signature": "KẾ HOẠCH NHỎ: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ TĂNG CHẶN KHI CHƯA BỊ CHẶN — Kế hoạch nhỏ | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Đợt đã chốt thêm 1; đặt Số lượng thành 1; ngược lại tăng Đợt còn trống thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Đợt còn trống nhỏ hơn 1 thì tăng Đợt còn trống thêm 1; ngược lại đặt Đợt còn trống thành 0. | Đạt khi Đợt đã chốt > 2",
+    "signature": "BA TỔ KHÔNG TRÙNG PHIẾU — Kế hoạch nhỏ | Thêm mỗi mã một lần rồi kiểm đủ ba loại | Phím 1 (Nhận mã tổ 1): nếu không còn đúng rằng danh sách Các mã đã nhận đang chứa «T1» thì thêm «T1» vào cuối Các mã đã nhận. ; Phím 2 (Nhận mã tổ 2): nếu không còn đúng rằng danh sách Các mã đã nhận đang chứa «T2» thì thêm «T2» vào cuối Các mã đã nhận. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Kế hoạch nhỏ dùng luật cua-don, không dùng lại đề cũ."
+      "Kế hoạch nhỏ dùng luật de-201, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử tăng chặn khi chưa bị chặn",
+    "diagramNote": "Thêm mỗi mã một lần rồi kiểm đủ ba loại",
+    "midBanner": "Thêm mỗi mã một lần rồi kiểm đủ ba loại",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Kế hoạch nhỏ",
     "source": "",
-    "context": "Kế hoạch nhỏ của Liên đội gom giấy đã dùng và vỏ hộp. Mỗi tổ nộp theo lượt đã chia, không để một tổ trống phần việc. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Ba tổ có ba mã phiếu mẫu. Nhận lại cùng mã không được cộng thêm. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào màn chào. Phím cách bắt đầu bài. Phím Q quay lại màn chào và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Đợt đã chốt thêm 1; đặt Số lượng thành 1; ngược lại tăng Đợt còn trống thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Đợt còn trống nhỏ hơn 1 thì tăng Đợt còn trống thêm 1; ngược lại đặt Đợt còn trống thành 0.",
-      "Sau mỗi phím luật, nếu Đợt đã chốt lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Nhận mã tổ 1): nếu không còn đúng rằng danh sách Các mã đã nhận đang chứa «T1» thì thêm «T1» vào cuối Các mã đã nhận.",
+      "Phím 2 (Nhận mã tổ 2): nếu không còn đúng rằng danh sách Các mã đã nhận đang chứa «T2» thì thêm «T2» vào cuối Các mã đã nhận.",
+      "Phím 3 (Nhận mã tổ 3): nếu không còn đúng rằng danh sách Các mã đã nhận đang chứa «T3» thì thêm «T3» vào cuối Các mã đã nhận.",
+      "Phím 4 (Đóng đợt): nếu độ dài danh sách Các mã đã nhận bằng 3 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -2584,12 +2718,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Đợt đã chốt chưa đủ để Hoàn thành"
+        "Bấm 1, 1, 3, 4",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 3, 1, 2, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2605,15 +2739,7 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
-        "init": 0
-      },
-      {
-        "name": "Đợt đã chốt",
-        "init": 0
-      },
-      {
-        "name": "Đợt còn trống",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
@@ -2621,12 +2747,17 @@
         "init": "Màn chào"
       }
     ],
-    "lists": [],
+    "lists": [
+      {
+        "name": "Các mã đã nhận",
+        "init": []
+      }
+    ],
     "broadcasts": [],
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-khn",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2648,7 +2779,7 @@
       "fig2": "assets/minh-hoa/D1-120-E201-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E201-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Đợt đã chốt = 0; Đợt còn trống = 0; Trạng thái = Màn chào. Mục tiêu: Đợt đã chốt lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Trạng thái = Màn chào; Các mã đã nhận = rỗng. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2660,7 +2791,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 1, 3, 4",
         "#b45309"
       ]
     ],
@@ -2679,58 +2810,63 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TRẢI NGHIỆM: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN",
+    "title": "TRẠM ĐỔI DỤNG CỤ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E202",
     "params": {
       "edgeKeys": [
-        "2"
+        "1",
+        "2",
+        "4"
       ],
       "okKeys": [
         "1",
-        "1",
-        "1"
+        "2",
+        "3",
+        "4"
       ],
       "edgeVars": {
-        "Số lượng": 0,
-        "Trạm đạt": 0,
-        "Trạm lệch": 1,
+        "Đã hoàn thành": 0,
+        "Giữ bộ kéo": 1,
+        "Đã làm sản phẩm": 1,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Số lượng": 1,
-        "Trạm đạt": 3,
-        "Trạm lệch": 0,
+        "Đã hoàn thành": 1,
+        "Giữ bộ kéo": 0,
+        "Đã làm sản phẩm": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Số lượng": 0,
-        "Trạm đạt": 0,
-        "Trạm lệch": 0,
+        "Đã hoàn thành": 0,
+        "Giữ bộ kéo": 0,
+        "Đã làm sản phẩm": 0,
         "Trạng thái": "Đang chạy"
       },
       "edgeLists": {},
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TRẢI NGHIỆM: GHI MỘT LƯỢT KHI SỐ LƯỢNG CÒN DƯỚI NGƯỠNG; PHÍM THỬ: THỬ ĐẶT LẠI KHI CHƯA BỊ CHẶN — Hoạt động trải nghiệm | Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn | Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Trạm đạt thêm 1; đặt Số lượng thành 1; ngược lại tăng Trạm lệch thêm 1. ; Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Trạm lệch bằng 0 thì tăng Trạm lệch thêm 1; đặt Số lượng thành 0; ngược lại tăng Trạm đạt thêm 1. | Đạt khi Trạm đạt > 2",
+    "signature": "TRẠM ĐỔI DỤNG CỤ — Hoạt động trải nghiệm | Phải có sản phẩm và dụng cụ đã về khay | Phím 1 (Mượn bộ kéo): đặt Giữ bộ kéo thành 1. ; Phím 2 (Làm sản phẩm giấy): nếu Giữ bộ kéo bằng 1 thì đặt Đã làm sản phẩm thành 1. | Đạt khi Đã hoàn thành > 0",
     "closestOld750": [
       "D1-120-E010",
       "LUẬT KHÁC",
-      "Hoạt động trải nghiệm dùng luật cua-don, không dùng lại đề cũ."
+      "Hoạt động trải nghiệm dùng luật de-202, không dùng lại đề cũ."
     ],
-    "diagramNote": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
-    "midBanner": "Ghi một lượt khi số lượng còn dưới ngưỡng; phím thử: thử đặt lại khi chưa bị chặn",
+    "diagramNote": "Phải có sản phẩm và dụng cụ đã về khay",
+    "midBanner": "Phải có sản phẩm và dụng cụ đã về khay",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Hoạt động trải nghiệm",
     "source": "",
-    "context": "Buổi trải nghiệm trong sân trường có các trạm việc. Em chỉ đánh dấu trạm khi đúng điều kiện của trạm đó, rồi mới chuyển trạm sau. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Mượn bộ kéo giấy dùng chung để làm sản phẩm, trả về khay rồi mới nộp. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 (Ghi một lượt hợp lệ): nếu Số lượng nhỏ hơn 3 thì tăng Trạm đạt thêm 1; đặt Số lượng thành 1; ngược lại tăng Trạm lệch thêm 1.",
-      "Phím 2 (Thử lượt khi chưa đủ điều kiện): nếu Trạm lệch bằng 0 thì tăng Trạm lệch thêm 1; đặt Số lượng thành 0; ngược lại tăng Trạm đạt thêm 1.",
-      "Sau mỗi phím luật, nếu Trạm đạt lớn hơn 2 thì đặt Trạng thái thành Hoàn thành.",
+      "Phím 1 (Mượn bộ kéo): đặt Giữ bộ kéo thành 1.",
+      "Phím 2 (Làm sản phẩm giấy): nếu Giữ bộ kéo bằng 1 thì đặt Đã làm sản phẩm thành 1.",
+      "Phím 3 (Trả bộ kéo): đặt Giữ bộ kéo thành 0.",
+      "Phím 4 (Nộp sản phẩm): nếu Giữ bộ kéo bằng 0 và Đã làm sản phẩm bằng 1 thì đặt Đã hoàn thành thành 1.",
+      "Sau mỗi phím luật, nếu Đã hoàn thành lớn hơn 0 thì đặt Trạng thái thành Hoàn thành.",
       "Nhân vật đổi lời nói khi hoàn thành. Biến hiện trên sân khấu để giám khảo đọc được."
     ],
     "extensions": [
@@ -2762,12 +2898,12 @@
     "testRows": [
       [
         "Ca biên",
-        "Bấm 2",
-        "Trạm đạt chưa đủ để Hoàn thành"
+        "Bấm 1, 2, 4",
+        "Đã hoàn thành chưa đủ để Hoàn thành"
       ],
       [
         "Ca đúng",
-        "Bấm 1, 1, 1",
+        "Bấm 1, 2, 3, 4",
         "Trạng thái = Hoàn thành"
       ],
       [
@@ -2783,15 +2919,15 @@
     },
     "variables": [
       {
-        "name": "Số lượng",
+        "name": "Đã hoàn thành",
         "init": 0
       },
       {
-        "name": "Trạm đạt",
+        "name": "Giữ bộ kéo",
         "init": 0
       },
       {
-        "name": "Trạm lệch",
+        "name": "Đã làm sản phẩm",
         "init": 0
       },
       {
@@ -2804,7 +2940,7 @@
     "sprites": [
       {
         "name": "Nhân vật bài làm",
-        "assetKey": "sp-owl-guide",
+        "assetKey": "sp-dot3-tn",
         "x": -120,
         "y": -20,
         "size": 90,
@@ -2826,7 +2962,7 @@
       "fig2": "assets/minh-hoa/D1-120-E202-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E202-3.svg"
     },
-    "data_line": "Khởi tạo: Số lượng = 0; Trạm đạt = 0; Trạm lệch = 0; Trạng thái = Đang chạy. Mục tiêu: Trạm đạt lớn hơn 2.",
+    "data_line": "Khởi tạo: Đã hoàn thành = 0; Giữ bộ kéo = 0; Đã làm sản phẩm = 0; Trạng thái = Đang chạy. Mục tiêu: Đã hoàn thành lớn hơn 0.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2838,7 +2974,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 2",
+        "Bấm 1, 2, 4",
         "#b45309"
       ]
     ],

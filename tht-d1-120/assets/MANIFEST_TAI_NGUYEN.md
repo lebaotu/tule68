@@ -158,3 +158,8 @@ Toàn bộ nhân vật, phông nền và âm thanh dưới đây được tự t
 | `D120-BG56` | `bg-rainforest-trail` | Phông nền (SVG gốc) | Đường mòn rừng nguyên sinh bảo tồn sao la |
 | `D120-BG57` | `bg-water-puppet` | Phông nền (SVG gốc) | Thủy đình rối nước dân gian tương tác |
 | `D120-BG58` | `bg-lighthouse-bay` | Phông nền (SVG gốc) | Vịnh hải đăng cổ và hành trình vượt sóng đêm |
+
+### Hình và nhân vật đề Dễ đợt 3
+
+- `sprites/sp-dot3-*`: nhân vật SVG tự vẽ theo 5 nhóm chủ đề.
+- Ba hình của mỗi đề E168–E250 minh họa dữ liệu đầu, ca biên và trạng thái đạt.

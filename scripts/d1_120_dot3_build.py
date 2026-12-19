@@ -534,15 +534,13 @@ def compile_project(ir, style, assets):
         "tempo": 60, "videoTransparency": 50, "videoState": "off", "textToSpeechLanguage": None,
     }
     monitors = []
-    x = 8
-    for name, vid in b.vids.items():
+    for index, (name, vid) in enumerate(b.vids.items()):
         monitors.append({
             "id": vid, "mode": "default", "opcode": "data_variable",
             "params": {"VARIABLE": name}, "spriteName": None,
-            "value": variables[vid][1], "width": 0, "height": 0, "x": x, "y": 6,
+            "value": variables[vid][1], "width": 0, "height": 0, "x": 8 + 225 * (index % 2), "y": 6 + (index // 2) * 25,
             "visible": True, "sliderMin": 0, "sliderMax": 100, "isDiscrete": True,
         })
-        x += 140
     project = {
         "targets": [stage, sprite],
         "monitors": monitors,
@@ -1589,6 +1587,13 @@ def write_pdf(path, exam, figs):
     pdf.multi_cell(0, 6, "IV. BA HÌNH TRẠNG THÁI")
     colors = ((29, 78, 216), (15, 118, 110), (180, 83, 9))
     for fig, color in zip(figs, colors):
+        if fig.get("png"):
+            if pdf.get_y() > 216:
+                pdf.add_page()
+            y = pdf.get_y()
+            pdf.image(io.BytesIO(fig["png"]), x=40, y=y, w=130)
+            pdf.set_y(y+64)
+            continue
         pdf.set_fill_color(*color)
         y = pdf.get_y()
         if y > 250:
@@ -1760,9 +1765,9 @@ def build_exam(slot, index_in_level, style, assets, old_titles):
     ms = MS[slot["mid"]]
     topic_name = next(name for tid, name, _q in TOPICS if tid == slot["topic"])
     ir0 = slot["ir"]
-    ir = rename_ir(ir0, ms["names"])
+    ir = rename_ir(ir0, {} if ir0.get("title") else ms["names"])
     code = code_for(slot["level"], index_in_level)
-    title = f"{ms['short']}: {ir0['law']}".upper().replace("|", " ")
+    title = (ir0.get("title") or f"{ms['short']}: {ir0['law']}").upper().replace("|", " ")
     title = re.sub(r"\s+", " ", title).strip()
     if title in old_titles or len(title) > 120:
         title = f"{ms['short']} {code[-3:]}: {ir0['family']}".upper()
@@ -1812,7 +1817,7 @@ def build_exam(slot, index_in_level, style, assets, old_titles):
     ]
     if round(sum(x[1] for x in rubric), 2) != 10:
         raise RuntimeError("rubric")
-    context = ms["context"] + " Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật."
+    context = (ir0.get("context") or ms["context"]) + " Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật."
     signature = " | ".join([
         f"{title} — {ms['name']}",
         ir0["law"],
@@ -1856,7 +1861,7 @@ def build_exam(slot, index_in_level, style, assets, old_titles):
         "lists": [{"name": k, "init": v} for k, v in ir["lists"].items()],
         "broadcasts": [],
         "sprites": [{
-            "name": "Nhân vật bài làm", "assetKey": "sp-owl-guide", "x": -120, "y": -20, "size": 90,
+            "name": "Nhân vật bài làm", "assetKey": assets.get("asset_key", "sp-owl-guide"), "x": -120, "y": -20, "size": 90,
             "role": "Thực hiện luật và báo trạng thái",
         }],
         "backdrops": [
@@ -1888,12 +1893,12 @@ def write_packages(exam, project, starter, figs, assets):
     accents = ("#1d4ed8", "#0f766e", "#b45309")
     pngs = []
     for i, fig in enumerate(figs, 1):
-        svg = make_svg(fig["title"], [fig["line"], exam["title"][:40], exam["milestone"]], accents[i - 1], code)
+        svg = fig.get("svg") or make_svg(fig["title"], [fig["line"], exam["title"][:40], exam["milestone"]], accents[i - 1], code)
         rel = BANK / "assets" / "minh-hoa" / f"{code}-{i}.svg"
         rel.parent.mkdir(parents=True, exist_ok=True)
         rel.write_text(svg, encoding="utf-8")
         svg_paths.append(rel)
-        pngs.append(make_png(fig["title"], [fig["line"], exam["milestone"]], accents[i - 1]))
+        pngs.append(fig.get("png") or make_png(fig["title"], [fig["line"], exam["milestone"]], accents[i - 1]))
     pdf_path = BANK / "pdf" / f"{code}.pdf"
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     write_pdf(pdf_path, exam, figs)
