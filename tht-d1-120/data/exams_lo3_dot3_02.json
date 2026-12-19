@@ -469,45 +469,45 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "XƯỞNG ĐÓNG TẬP SAN • SẢN XUẤT THEO LÔ • DỄ",
+    "title": "XƯỞNG ĐÓNG TẬP SAN • DỄ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E354",
     "params": {
       "edgeKeys": [
         "1",
-        "2",
-        "4"
+        "4",
+        "3"
       ],
       "okKeys": [
         "1",
-        "2",
-        "1",
-        "2",
-        "5",
-        "4"
+        "4",
+        "4",
+        "3",
+        "6",
+        "7"
       ],
       "edgeVars": {
-        "Kho": 0,
-        "Nhịp": 1,
-        "Thành phẩm": 1,
-        "Bộ": 0,
+        "Bìa": 1,
+        "Trang": 1,
+        "Ghim": 0,
+        "Lệch": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 0,
-        "Nhịp": 2,
-        "Thành phẩm": 2,
-        "Bộ": 2,
+        "Bìa": 2,
+        "Trang": 2,
+        "Ghim": 1,
+        "Lệch": 0,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Bộ": 0,
+        "Bìa": 0,
+        "Trang": 0,
+        "Ghim": 0,
+        "Lệch": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -515,20 +515,21 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "XƯỞNG ĐÓNG TẬP SAN • SẢN XUẤT THEO LÔ • DỄ | Mô phỏng theo nhịp | Phím 1 — nạp một lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "XƯỞNG ĐÓNG TẬP SAN • DỄ | Mô phỏng theo nhịp | Phím 1 — đặt bìa trước khi chưa có bìa. | Nộp một tập đúng thứ tự",
+    "diagramNote": "Nộp một tập đúng thứ tự",
+    "midBanner": "Nộp một tập đúng thứ tự",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Xưởng đóng tập san",
     "source": "",
-    "context": "Xưởng đóng tập san. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 trang vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Xưởng đóng tập san. Đóng tập san: bìa trước và bìa sau phải kẹp đúng số trang trước khi ghim. Ghim rồi không thể thêm trang. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị, lấy 5 đơn vị để làm 1 thành phẩm, tăng Nhịp.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 1 — đặt bìa trước khi chưa có bìa.",
+      "Phím 4 — thêm một trang khi mới có bìa trước và chưa đủ 2 trang.",
+      "Phím 3 — đặt bìa sau khi đủ 2 trang.",
+      "Phím 6 — ghim khi đủ hai bìa.",
+      "Phím 7 — nộp tập đã ghim.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Nộp một tập đúng thứ tự thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -548,7 +549,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Nộp một tập đúng thứ tự và báo kết quả",
         2.0
       ],
       [
@@ -559,17 +560,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "6",
         "Đang chạy"
       ],
       [
         "Biên",
-        "124",
+        "143",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "121254",
+        "144367",
         "Hoàn thành"
       ],
       [
@@ -579,13 +580,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "143",
+        "Bìa=1, Trang=1, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
-        "1",
-        "Kho=5"
+        "6",
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -595,19 +596,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "Bìa",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "Trang",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
+        "name": "Ghim",
         "init": 0
       },
       {
-        "name": "Bộ",
+        "name": "Lệch",
         "init": 0
       },
       {
@@ -646,7 +647,7 @@
       "fig2": "assets/minh-hoa/D1-120-E354-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E354-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: Bìa = 0; Trang = 0; Ghim = 0; Lệch = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -658,7 +659,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 4",
+        "Bấm 1, 4, 3",
         "#b45309"
       ]
     ],
@@ -672,7 +673,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 6",
         "Chưa hoàn thành"
       ],
       [
@@ -1854,45 +1855,42 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TÍCH TRỮ CÓ HAO HỤT • DỄ",
+    "title": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • DỄ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E360",
     "params": {
       "edgeKeys": [
-        "1",
-        "2",
-        "4"
+        "3",
+        "3",
+        "3"
       ],
       "okKeys": [
+        "3",
         "1",
-        "2",
-        "1",
-        "2",
-        "5",
-        "4"
+        "7"
       ],
       "edgeVars": {
-        "Kho": 0,
-        "Nhịp": 1,
-        "Thành phẩm": 2,
-        "Bộ": 0,
+        "Điện": 5,
+        "Thử": 0,
+        "Chạy": 0,
+        "Đo": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 0,
-        "Nhịp": 2,
-        "Thành phẩm": 4,
-        "Bộ": 2,
+        "Điện": 0,
+        "Thử": 0,
+        "Chạy": 1,
+        "Đo": 0,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Bộ": 0,
+        "Điện": 1,
+        "Thử": 0,
+        "Chạy": 0,
+        "Đo": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -1900,20 +1898,20 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TÍCH TRỮ CÓ HAO HỤT • DỄ | Mô phỏng theo nhịp | Phím 1 — nạp một lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • DỄ | Mô phỏng theo nhịp | Phím 3 — nạp 2 nếu pin không vượt 5. | Cấp điện an toàn",
+    "diagramNote": "Cấp điện an toàn",
+    "midBanner": "Cấp điện an toàn",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Bộ tích điện mô hình STEM",
     "source": "",
-    "context": "Bộ tích điện mô hình STEM. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 đơn vị điện vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bộ tích điện mô hình STEM. Nạp điện cho mô hình. Pin chỉ chứa 5 đơn vị; đèn thử tiêu 2, thiết bị chính tiêu 3. Tấm pin mặt trời chỉ cấp 2 mỗi lần. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị, bỏ 1 đơn vị hao hụt rồi lấy 4 đơn vị làm 2 thành phẩm, tăng Nhịp.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 3 — nạp 2 nếu pin không vượt 5.",
+      "Phím 5 — thử đèn nếu còn ít nhất 2; trừ 2 và ghi Thử.",
+      "Phím 1 — bật thiết bị nếu đủ 3; trừ 3.",
+      "Phím 7 — báo thành công nếu thiết bị đã chạy.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Cấp điện an toàn thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -1933,7 +1931,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Cấp điện an toàn và báo kết quả",
         2.0
       ],
       [
@@ -1944,17 +1942,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "1",
         "Đang chạy"
       ],
       [
         "Biên",
-        "124",
+        "333",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "121254",
+        "317",
         "Hoàn thành"
       ],
       [
@@ -1964,13 +1962,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "333",
+        "Điện=5, Chạy=0, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
         "1",
-        "Kho=5"
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -1980,19 +1978,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "Điện",
+        "init": 1
+      },
+      {
+        "name": "Thử",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "Chạy",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
-        "init": 0
-      },
-      {
-        "name": "Bộ",
+        "name": "Đo",
         "init": 0
       },
       {
@@ -2031,7 +2029,7 @@
       "fig2": "assets/minh-hoa/D1-120-E360-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E360-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: Điện = 1; Thử = 0; Chạy = 0; Đo = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -2043,7 +2041,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 4",
+        "Bấm 3, 3, 3",
         "#b45309"
       ]
     ],
@@ -2057,7 +2055,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 1",
         "Chưa hoàn thành"
       ],
       [
@@ -3263,48 +3261,46 @@
     "levelLabel": "Dễ",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TẬN DỤNG PHẦN DƯ • DỄ",
+    "title": "TÁI CHẾ BỘT GIẤY LÀM BÌA • DỄ",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-E366",
     "params": {
       "edgeKeys": [
         "1",
-        "2",
-        "4"
+        "1",
+        "2"
       ],
       "okKeys": [
         "1",
-        "2",
         "1",
+        "1",
+        "8",
         "2",
-        "5",
+        "3",
         "4"
       ],
       "edgeVars": {
-        "Kho": 0,
-        "Nhịp": 1,
-        "Thành phẩm": 1,
-        "Vụn": 1,
-        "Bộ": 0,
+        "A": 2,
+        "B": 1,
+        "Ép": 0,
+        "Khô": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 1,
-        "Nhịp": 2,
-        "Thành phẩm": 2,
-        "Vụn": 0,
-        "Bộ": 2,
+        "A": 2,
+        "B": 1,
+        "Ép": 1,
+        "Khô": 0,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Vụn": 0,
-        "Bộ": 0,
+        "A": 0,
+        "B": 0,
+        "Ép": 0,
+        "Khô": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -3312,20 +3308,21 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TẬN DỤNG PHẦN DƯ • DỄ | Mô phỏng theo nhịp | Phím 1 — nạp một lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "TÁI CHẾ BỘT GIẤY LÀM BÌA • DỄ | Mô phỏng theo nhịp | Phím 1 — thêm một phần A nếu chưa ép. | Tạo bìa đúng tỉ lệ",
+    "diagramNote": "Tạo bìa đúng tỉ lệ",
+    "midBanner": "Tạo bìa đúng tỉ lệ",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tái chế bột giấy làm bìa",
     "source": "",
-    "context": "Tái chế bột giấy làm bìa. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 viên bột giấy vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Tái chế bột giấy làm bìa. Tái chế bột giấy: phối hai phần bột A và một phần bột B. Nếu cho thừa bất kỳ loại nào thì dùng rây bỏ đúng một phần A. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị, lấy 5 đơn vị làm 1 thành phẩm, giữ lại 1 Vụn sau mỗi mẻ. Khi đủ 2 Vụn thì đổi thành 1 đơn vị trong Kho và xóa Vụn, tăng Nhịp.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 1 — thêm một phần A nếu chưa ép.",
+      "Phím 2 — thêm một phần B nếu chưa ép.",
+      "Phím 8 — rây bớt một phần A nếu chưa ép và có A.",
+      "Phím 3 — ép bìa khi A bằng 2 và B bằng 1.",
+      "Phím 4 — nộp bìa đã ép.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Tạo bìa đúng tỉ lệ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -3345,7 +3342,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Tạo bìa đúng tỉ lệ và báo kết quả",
         2.0
       ],
       [
@@ -3356,17 +3353,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "23",
         "Đang chạy"
       ],
       [
         "Biên",
-        "124",
+        "112",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "121254",
+        "1118234",
         "Hoàn thành"
       ],
       [
@@ -3376,13 +3373,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "112",
+        "Ép=0, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
-        "1",
-        "Kho=5"
+        "23",
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -3392,23 +3389,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "A",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "B",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
+        "name": "Ép",
         "init": 0
       },
       {
-        "name": "Vụn",
-        "init": 0
-      },
-      {
-        "name": "Bộ",
+        "name": "Khô",
         "init": 0
       },
       {
@@ -3447,7 +3440,7 @@
       "fig2": "assets/minh-hoa/D1-120-E366-2.svg",
       "fig3": "assets/minh-hoa/D1-120-E366-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Vụn = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: A = 0; B = 0; Ép = 0; Khô = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -3459,7 +3452,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 4",
+        "Bấm 1, 1, 2",
         "#b45309"
       ]
     ],
@@ -3473,7 +3466,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 2 3",
         "Chưa hoàn thành"
       ],
       [
@@ -4463,45 +4456,50 @@
     "levelLabel": "Trung bình",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "XƯỞNG ĐÓNG TẬP SAN • SẢN XUẤT THEO LÔ • TRUNG BÌNH",
+    "title": "XƯỞNG ĐÓNG TẬP SAN • TRUNG BÌNH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M353",
     "params": {
       "edgeKeys": [
         "1",
-        "2",
-        "4"
+        "4",
+        "3"
       ],
       "okKeys": [
         "1",
-        "2",
-        "1",
-        "2",
-        "5",
-        "4"
+        "4",
+        "4",
+        "4",
+        "3",
+        "8",
+        "6",
+        "7"
       ],
       "edgeVars": {
-        "Kho": 0,
-        "Nhịp": 1,
-        "Thành phẩm": 1,
-        "Bộ": 0,
+        "Bìa": 1,
+        "Trang": 1,
+        "Ghim": 0,
+        "Lệch": 0,
+        "Gáy": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 0,
-        "Nhịp": 2,
-        "Thành phẩm": 2,
-        "Bộ": 2,
+        "Bìa": 2,
+        "Trang": 3,
+        "Ghim": 1,
+        "Lệch": 0,
+        "Gáy": 1,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Bộ": 0,
+        "Bìa": 0,
+        "Trang": 0,
+        "Ghim": 0,
+        "Lệch": 0,
+        "Gáy": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -4509,20 +4507,22 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "XƯỞNG ĐÓNG TẬP SAN • SẢN XUẤT THEO LÔ • TRUNG BÌNH | Mô phỏng theo nhịp | Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "XƯỞNG ĐÓNG TẬP SAN • TRUNG BÌNH | Mô phỏng theo nhịp | Phím 1 — đặt bìa trước khi chưa có bìa. | Nộp một tập đúng thứ tự",
+    "diagramNote": "Nộp một tập đúng thứ tự",
+    "midBanner": "Nộp một tập đúng thứ tự",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Xưởng đóng tập san",
     "source": "",
-    "context": "Xưởng đóng tập san. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 trang vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Xưởng đóng tập san. Đóng tập san: bìa trước và bìa sau phải kẹp đúng số trang trước khi ghim. Ghim rồi không thể thêm trang. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị, lấy 5 đơn vị để làm 1 thành phẩm, tăng Nhịp.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 1 — đặt bìa trước khi chưa có bìa.",
+      "Phím 4 — thêm một trang khi mới có bìa trước và chưa đủ 3 trang.",
+      "Phím 3 — đặt bìa sau khi đủ 3 trang.",
+      "Phím 8 — dán gáy khi đủ hai bìa, chưa ghim.",
+      "Phím 6 — ghim khi đủ hai bìa và gáy đã dán.",
+      "Phím 7 — nộp tập đã ghim.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Nộp một tập đúng thứ tự thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -4542,7 +4542,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Nộp một tập đúng thứ tự và báo kết quả",
         2.0
       ],
       [
@@ -4553,17 +4553,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "6",
         "Đang chạy"
       ],
       [
         "Biên",
-        "124",
+        "143",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "121254",
+        "14443867",
         "Hoàn thành"
       ],
       [
@@ -4573,18 +4573,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "143",
+        "Bìa=1, Trang=1, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
-        "1",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "1111",
-        "Kho=5"
+        "6",
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -4594,19 +4589,23 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "Bìa",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "Trang",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
+        "name": "Ghim",
         "init": 0
       },
       {
-        "name": "Bộ",
+        "name": "Lệch",
+        "init": 0
+      },
+      {
+        "name": "Gáy",
         "init": 0
       },
       {
@@ -4645,7 +4644,7 @@
       "fig2": "assets/minh-hoa/D1-120-M353-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M353-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: Bìa = 0; Trang = 0; Ghim = 0; Lệch = 0; Gáy = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -4657,7 +4656,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 4",
+        "Bấm 1, 4, 3",
         "#b45309"
       ]
     ],
@@ -4671,7 +4670,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 6",
         "Chưa hoàn thành"
       ],
       [
@@ -5913,45 +5912,44 @@
     "levelLabel": "Trung bình",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TÍCH TRỮ CÓ HAO HỤT • TRUNG BÌNH",
+    "title": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TRUNG BÌNH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M359",
     "params": {
       "edgeKeys": [
-        "1",
-        "2",
-        "4"
+        "3",
+        "3",
+        "3"
       ],
       "okKeys": [
-        "1",
-        "2",
-        "1",
-        "2",
+        "3",
         "5",
-        "4"
+        "3",
+        "1",
+        "7"
       ],
       "edgeVars": {
-        "Kho": 0,
-        "Nhịp": 1,
-        "Thành phẩm": 2,
-        "Bộ": 0,
+        "Điện": 5,
+        "Thử": 0,
+        "Chạy": 0,
+        "Đo": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 0,
-        "Nhịp": 2,
-        "Thành phẩm": 4,
-        "Bộ": 2,
+        "Điện": 0,
+        "Thử": 1,
+        "Chạy": 1,
+        "Đo": 0,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Bộ": 0,
+        "Điện": 1,
+        "Thử": 0,
+        "Chạy": 0,
+        "Đo": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -5959,20 +5957,20 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TÍCH TRỮ CÓ HAO HỤT • TRUNG BÌNH | Mô phỏng theo nhịp | Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TRUNG BÌNH | Mô phỏng theo nhịp | Phím 3 — nạp 2 nếu pin không vượt 5. | Cấp điện an toàn",
+    "diagramNote": "Cấp điện an toàn",
+    "midBanner": "Cấp điện an toàn",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Bộ tích điện mô hình STEM",
     "source": "",
-    "context": "Bộ tích điện mô hình STEM. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 đơn vị điện vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bộ tích điện mô hình STEM. Nạp điện cho mô hình. Pin chỉ chứa 5 đơn vị; đèn thử tiêu 2, thiết bị chính tiêu 3. Tấm pin mặt trời chỉ cấp 2 mỗi lần. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị, bỏ 1 đơn vị hao hụt rồi lấy 4 đơn vị làm 2 thành phẩm, tăng Nhịp.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 3 — nạp 2 nếu pin không vượt 5.",
+      "Phím 5 — thử đèn nếu còn ít nhất 2; trừ 2 và ghi Thử.",
+      "Phím 1 — bật thiết bị nếu đủ 3 và đã thử đèn; trừ 3.",
+      "Phím 7 — báo thành công nếu thiết bị đã chạy.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Cấp điện an toàn thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -5992,7 +5990,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Cấp điện an toàn và báo kết quả",
         2.0
       ],
       [
@@ -6003,17 +6001,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "1",
         "Đang chạy"
       ],
       [
         "Biên",
-        "124",
+        "333",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "121254",
+        "35317",
         "Hoàn thành"
       ],
       [
@@ -6023,18 +6021,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "333",
+        "Điện=5, Chạy=0, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
         "1",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "1111",
-        "Kho=5"
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -6044,19 +6037,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "Điện",
+        "init": 1
+      },
+      {
+        "name": "Thử",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "Chạy",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
-        "init": 0
-      },
-      {
-        "name": "Bộ",
+        "name": "Đo",
         "init": 0
       },
       {
@@ -6095,7 +6088,7 @@
       "fig2": "assets/minh-hoa/D1-120-M359-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M359-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: Điện = 1; Thử = 0; Chạy = 0; Đo = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -6107,7 +6100,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 4",
+        "Bấm 3, 3, 3",
         "#b45309"
       ]
     ],
@@ -6121,7 +6114,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 1",
         "Chưa hoàn thành"
       ],
       [
@@ -7390,48 +7383,47 @@
     "levelLabel": "Trung bình",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TẬN DỤNG PHẦN DƯ • TRUNG BÌNH",
+    "title": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TRUNG BÌNH",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-M365",
     "params": {
       "edgeKeys": [
         "1",
-        "2",
-        "4"
+        "1",
+        "2"
       ],
       "okKeys": [
         "1",
-        "2",
         "1",
+        "1",
+        "8",
         "2",
-        "5",
+        "3",
+        "6",
         "4"
       ],
       "edgeVars": {
-        "Kho": 0,
-        "Nhịp": 1,
-        "Thành phẩm": 1,
-        "Vụn": 1,
-        "Bộ": 0,
+        "A": 2,
+        "B": 1,
+        "Ép": 0,
+        "Khô": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 1,
-        "Nhịp": 2,
-        "Thành phẩm": 2,
-        "Vụn": 0,
-        "Bộ": 2,
+        "A": 2,
+        "B": 1,
+        "Ép": 1,
+        "Khô": 1,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Vụn": 0,
-        "Bộ": 0,
+        "A": 0,
+        "B": 0,
+        "Ép": 0,
+        "Khô": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -7439,20 +7431,22 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TẬN DỤNG PHẦN DƯ • TRUNG BÌNH | Mô phỏng theo nhịp | Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TRUNG BÌNH | Mô phỏng theo nhịp | Phím 1 — thêm một phần A nếu chưa ép. | Tạo bìa đúng tỉ lệ",
+    "diagramNote": "Tạo bìa đúng tỉ lệ",
+    "midBanner": "Tạo bìa đúng tỉ lệ",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tái chế bột giấy làm bìa",
     "source": "",
-    "context": "Tái chế bột giấy làm bìa. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 viên bột giấy vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Tái chế bột giấy làm bìa. Tái chế bột giấy: phối hai phần bột A và một phần bột B. Nếu cho thừa bất kỳ loại nào thì dùng rây bỏ đúng một phần A. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị, lấy 5 đơn vị làm 1 thành phẩm, giữ lại 1 Vụn sau mỗi mẻ. Khi đủ 2 Vụn thì đổi thành 1 đơn vị trong Kho và xóa Vụn, tăng Nhịp.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 1 — thêm một phần A nếu chưa ép.",
+      "Phím 2 — thêm một phần B nếu chưa ép.",
+      "Phím 8 — rây bớt một phần A nếu chưa ép và có A.",
+      "Phím 3 — ép bìa khi A bằng 2 và B bằng 1 và dùng đúng hỗn hợp không ép lại.",
+      "Phím 6 — phơi bìa đã ép, mỗi lần tăng Khô một đơn vị.",
+      "Phím 4 — nộp bìa đã ép và đã phơi đủ 1 lượt.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Tạo bìa đúng tỉ lệ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -7472,7 +7466,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Tạo bìa đúng tỉ lệ và báo kết quả",
         2.0
       ],
       [
@@ -7483,17 +7477,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "23",
         "Đang chạy"
       ],
       [
         "Biên",
-        "124",
+        "112",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "121254",
+        "11182364",
         "Hoàn thành"
       ],
       [
@@ -7503,18 +7497,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "112",
+        "Ép=0, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
-        "1",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "1111",
-        "Kho=5"
+        "23",
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -7524,23 +7513,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "A",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "B",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
+        "name": "Ép",
         "init": 0
       },
       {
-        "name": "Vụn",
-        "init": 0
-      },
-      {
-        "name": "Bộ",
+        "name": "Khô",
         "init": 0
       },
       {
@@ -7579,7 +7564,7 @@
       "fig2": "assets/minh-hoa/D1-120-M365-2.svg",
       "fig3": "assets/minh-hoa/D1-120-M365-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Vụn = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: A = 0; B = 0; Ép = 0; Khô = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -7591,7 +7576,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 4",
+        "Bấm 1, 1, 2",
         "#b45309"
       ]
     ],
@@ -7605,7 +7590,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 2 3",
         "Chưa hoàn thành"
       ],
       [
@@ -8669,50 +8654,48 @@
     "levelLabel": "Nâng cao",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "XƯỞNG ĐÓNG TẬP SAN • SẢN XUẤT THEO LÔ • NÂNG CAO",
+    "title": "XƯỞNG ĐÓNG TẬP SAN • NÂNG CAO",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H352",
     "params": {
       "edgeKeys": [
         "1",
-        "2",
-        "1",
-        "2"
+        "4",
+        "3"
       ],
       "okKeys": [
         "1",
-        "2",
+        "4",
+        "4",
+        "4",
+        "4",
+        "3",
+        "9",
         "6",
-        "1",
-        "2",
-        "5",
-        "4"
+        "7"
       ],
       "edgeVars": {
-        "Kho": 5,
-        "Nhịp": 1,
-        "Thành phẩm": 1,
-        "Máy": "Nghỉ",
-        "Bộ": 0,
+        "Bìa": 1,
+        "Trang": 1,
+        "Ghim": 0,
+        "Lệch": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 0,
-        "Nhịp": 2,
-        "Thành phẩm": 2,
-        "Máy": "Chạy",
-        "Bộ": 2,
+        "Bìa": 2,
+        "Trang": 4,
+        "Ghim": 1,
+        "Lệch": 1,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Máy": "Chạy",
-        "Bộ": 0,
+        "Bìa": 0,
+        "Trang": 0,
+        "Ghim": 0,
+        "Lệch": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -8720,21 +8703,22 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "XƯỞNG ĐÓNG TẬP SAN • SẢN XUẤT THEO LÔ • NÂNG CAO | Mô phỏng theo nhịp | Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "XƯỞNG ĐÓNG TẬP SAN • NÂNG CAO | Mô phỏng theo nhịp | Phím 1 — đặt bìa trước khi chưa có bìa. | Nộp một tập đúng thứ tự",
+    "diagramNote": "Nộp một tập đúng thứ tự",
+    "midBanner": "Nộp một tập đúng thứ tự",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Xưởng đóng tập san",
     "source": "",
-    "context": "Xưởng đóng tập san. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 trang vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Xưởng đóng tập san. Đóng tập san: bìa trước và bìa sau phải kẹp đúng số trang trước khi ghim. Ghim rồi không thể thêm trang. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần.",
-      "Phím 6 — nếu Máy đang Nghỉ, bảo dưỡng để về Chạy.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị và Máy đang Chạy, lấy 5 đơn vị để làm 1 thành phẩm, tăng Nhịp. Sau mẻ đầu Máy chuyển thành Nghỉ.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 1 — đặt bìa trước khi chưa có bìa.",
+      "Phím 4 — thêm một trang khi mới có bìa trước và chưa đủ 4 trang.",
+      "Phím 3 — đặt bìa sau khi đủ 4 trang.",
+      "Phím 9 — kiểm mép tập giấy khi đủ hai bìa.",
+      "Phím 6 — ghim khi đủ hai bìa và mép giấy đã kiểm.",
+      "Phím 7 — nộp tập đã ghim.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Nộp một tập đúng thứ tự thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -8754,7 +8738,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Nộp một tập đúng thứ tự và báo kết quả",
         2.0
       ],
       [
@@ -8765,17 +8749,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "6",
         "Đang chạy"
       ],
       [
         "Biên",
-        "1212",
+        "143",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "1261254",
+        "144443967",
         "Hoàn thành"
       ],
       [
@@ -8785,23 +8769,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "143",
+        "Bìa=1, Trang=1, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
-        "1",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "1111",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "12",
-        "Máy=Nghỉ"
+        "6",
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -8811,23 +8785,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "Bìa",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "Trang",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
+        "name": "Ghim",
         "init": 0
       },
       {
-        "name": "Máy",
-        "init": "Chạy"
-      },
-      {
-        "name": "Bộ",
+        "name": "Lệch",
         "init": 0
       },
       {
@@ -8866,7 +8836,7 @@
       "fig2": "assets/minh-hoa/D1-120-H352-2.svg",
       "fig3": "assets/minh-hoa/D1-120-H352-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Máy = Chạy; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: Bìa = 0; Trang = 0; Ghim = 0; Lệch = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -8878,7 +8848,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 1, 2",
+        "Bấm 1, 4, 3",
         "#b45309"
       ]
     ],
@@ -8892,7 +8862,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 6",
         "Chưa hoàn thành"
       ],
       [
@@ -10221,50 +10191,45 @@
     "levelLabel": "Nâng cao",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TÍCH TRỮ CÓ HAO HỤT • NÂNG CAO",
+    "title": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • NÂNG CAO",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H358",
     "params": {
       "edgeKeys": [
-        "1",
-        "2",
-        "1",
-        "2"
+        "3",
+        "3",
+        "3"
       ],
       "okKeys": [
-        "1",
-        "2",
-        "6",
-        "1",
-        "2",
+        "3",
         "5",
-        "4"
+        "3",
+        "8",
+        "1",
+        "7"
       ],
       "edgeVars": {
-        "Kho": 5,
-        "Nhịp": 1,
-        "Thành phẩm": 2,
-        "Máy": "Nghỉ",
-        "Bộ": 0,
+        "Điện": 5,
+        "Thử": 0,
+        "Chạy": 0,
+        "Đo": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 0,
-        "Nhịp": 2,
-        "Thành phẩm": 4,
-        "Máy": "Chạy",
-        "Bộ": 2,
+        "Điện": 0,
+        "Thử": 1,
+        "Chạy": 1,
+        "Đo": 1,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Máy": "Chạy",
-        "Bộ": 0,
+        "Điện": 1,
+        "Thử": 0,
+        "Chạy": 0,
+        "Đo": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -10272,21 +10237,21 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • TÍCH TRỮ CÓ HAO HỤT • NÂNG CAO | Mô phỏng theo nhịp | Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "BỘ TÍCH ĐIỆN MÔ HÌNH STEM • NÂNG CAO | Mô phỏng theo nhịp | Phím 3 — nạp 2 nếu pin không vượt 5. | Cấp điện an toàn",
+    "diagramNote": "Cấp điện an toàn",
+    "midBanner": "Cấp điện an toàn",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Bộ tích điện mô hình STEM",
     "source": "",
-    "context": "Bộ tích điện mô hình STEM. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 đơn vị điện vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Bộ tích điện mô hình STEM. Nạp điện cho mô hình. Pin chỉ chứa 5 đơn vị; đèn thử tiêu 2, thiết bị chính tiêu 3. Tấm pin mặt trời chỉ cấp 2 mỗi lần. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần.",
-      "Phím 6 — nếu Máy đang Nghỉ, bảo dưỡng để về Chạy.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị và Máy đang Chạy, bỏ 1 đơn vị hao hụt rồi lấy 4 đơn vị làm 2 thành phẩm, tăng Nhịp. Sau mẻ đầu Máy chuyển thành Nghỉ.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 3 — nạp 2 nếu pin không vượt 5.",
+      "Phím 5 — thử đèn nếu còn ít nhất 2; trừ 2 và ghi Thử.",
+      "Phím 8 — đo điện sau thử đèn khi đủ 3.",
+      "Phím 1 — bật thiết bị nếu đủ 3 và đã thử đèn và đã đo; trừ 3.",
+      "Phím 7 — báo thành công nếu thiết bị đã chạy.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Cấp điện an toàn thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -10306,7 +10271,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Cấp điện an toàn và báo kết quả",
         2.0
       ],
       [
@@ -10317,17 +10282,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "1",
         "Đang chạy"
       ],
       [
         "Biên",
-        "1212",
+        "333",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "1261254",
+        "353817",
         "Hoàn thành"
       ],
       [
@@ -10337,23 +10302,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "333",
+        "Điện=5, Chạy=0, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
         "1",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "1111",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "12",
-        "Máy=Nghỉ"
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -10363,23 +10318,19 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "Điện",
+        "init": 1
+      },
+      {
+        "name": "Thử",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "Chạy",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
-        "init": 0
-      },
-      {
-        "name": "Máy",
-        "init": "Chạy"
-      },
-      {
-        "name": "Bộ",
+        "name": "Đo",
         "init": 0
       },
       {
@@ -10418,7 +10369,7 @@
       "fig2": "assets/minh-hoa/D1-120-H358-2.svg",
       "fig3": "assets/minh-hoa/D1-120-H358-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Máy = Chạy; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: Điện = 1; Thử = 0; Chạy = 0; Đo = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -10430,7 +10381,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 1, 2",
+        "Bấm 3, 3, 3",
         "#b45309"
       ]
     ],
@@ -10444,7 +10395,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 1",
         "Chưa hoàn thành"
       ],
       [
@@ -11800,53 +11751,52 @@
     "levelLabel": "Nâng cao",
     "style": "thanh_khe",
     "styleLabel": "Kiểu phường Thanh Khê",
-    "title": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TẬN DỤNG PHẦN DƯ • NÂNG CAO",
+    "title": "TÁI CHẾ BỘT GIẤY LÀM BÌA • NÂNG CAO",
     "duration": 120,
     "teamMode": "Nộp chung 1 tệp D1.sb3",
     "engine": "D3_D1-120-H364",
     "params": {
       "edgeKeys": [
         "1",
-        "2",
         "1",
         "2"
       ],
       "okKeys": [
         "1",
-        "2",
-        "6",
         "1",
+        "1",
+        "8",
         "2",
-        "5",
+        "3",
+        "6",
+        "6",
+        "9",
         "4"
       ],
       "edgeVars": {
-        "Kho": 5,
-        "Nhịp": 1,
-        "Thành phẩm": 1,
-        "Máy": "Nghỉ",
-        "Vụn": 1,
-        "Bộ": 0,
+        "A": 2,
+        "B": 1,
+        "Ép": 0,
+        "Khô": 0,
+        "Kiểm": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
       "okVars": {
-        "Kho": 1,
-        "Nhịp": 2,
-        "Thành phẩm": 2,
-        "Máy": "Chạy",
-        "Vụn": 0,
-        "Bộ": 2,
+        "A": 2,
+        "B": 1,
+        "Ép": 1,
+        "Khô": 2,
+        "Kiểm": 1,
         "Đạt": 1,
         "Trạng thái": "Hoàn thành"
       },
       "resetVars": {
-        "Kho": 0,
-        "Nhịp": 0,
-        "Thành phẩm": 0,
-        "Máy": "Chạy",
-        "Vụn": 0,
-        "Bộ": 0,
+        "A": 0,
+        "B": 0,
+        "Ép": 0,
+        "Khô": 0,
+        "Kiểm": 0,
         "Đạt": 0,
         "Trạng thái": "Đang chạy"
       },
@@ -11854,21 +11804,23 @@
       "okLists": {},
       "resetLists": {}
     },
-    "signature": "TÁI CHẾ BỘT GIẤY LÀM BÌA • TẬN DỤNG PHẦN DƯ • NÂNG CAO | Mô phỏng theo nhịp | Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần. | Giao đúng hai mẻ",
-    "diagramNote": "Giao đúng hai mẻ",
-    "midBanner": "Giao đúng hai mẻ",
+    "signature": "TÁI CHẾ BỘT GIẤY LÀM BÌA • NÂNG CAO | Mô phỏng theo nhịp | Phím 1 — thêm một phần A nếu chưa ép. | Tạo bìa đúng tỉ lệ",
+    "diagramNote": "Tạo bìa đúng tỉ lệ",
+    "midBanner": "Tạo bìa đúng tỉ lệ",
     "endBanner": "HOÀN THÀNH",
     "milestone": "Tái chế bột giấy làm bìa",
     "source": "",
-    "context": "Tái chế bột giấy làm bìa. Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa 5 viên bột giấy vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
+    "context": "Tái chế bột giấy làm bìa. Tái chế bột giấy: phối hai phần bột A và một phần bột B. Nếu cho thừa bất kỳ loại nào thì dùng rây bỏ đúng một phần A. Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến. Quy ước mô phỏng: số liệu và phím trong bài là của đề, không phải số liệu thống kê hay nghi lễ thật.",
     "required": [
       "Bấm cờ xanh để vào bài. Phím R làm lại từ đầu và đặt lại mọi biến, danh sách.",
-      "Phím 1 — nạp một lần, nếu Kho sẽ vượt 8 thì từ chối cả lần.",
-      "Phím 6 — nếu Máy đang Nghỉ, bảo dưỡng để về Chạy.",
-      "Phím 2 — khi kho có ít nhất 5 đơn vị và Máy đang Chạy, lấy 5 đơn vị làm 1 thành phẩm, giữ lại 1 Vụn sau mỗi mẻ. Khi đủ 2 Vụn thì đổi thành 1 đơn vị trong Kho và xóa Vụn, tăng Nhịp. Sau mẻ đầu Máy chuyển thành Nghỉ.",
-      "Phím 5 — khi vừa đủ hai mẻ, nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ.",
-      "Phím 4 — giao khi có đúng hai mẻ và đã ghi kết quả phím 5.",
-      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Giao đúng hai mẻ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
+      "Phím 1 — thêm một phần A nếu chưa ép.",
+      "Phím 2 — thêm một phần B nếu chưa ép.",
+      "Phím 8 — rây bớt một phần A nếu chưa ép và có A.",
+      "Phím 3 — ép bìa khi A bằng 2 và B bằng 1 và dùng đúng hỗn hợp không ép lại.",
+      "Phím 6 — phơi bìa đã ép, mỗi lần tăng Khô một đơn vị.",
+      "Phím 9 — gõ thử tấm bìa đã phơi đúng hai lượt để kiểm độ khô mặt trong.",
+      "Phím 4 — nộp bìa đã ép và đã phơi đủ 2 lượt và đã kiểm.",
+      "Nếu điều kiện chưa đúng, giữ nguyên trừ khi đề quy định khác. Hiện dữ liệu trên sân khấu. Tạo bìa đúng tỉ lệ thì đặt Đạt = 1, nhân vật báo Hoàn thành và chỉ nhận R hoặc cờ xanh."
     ],
     "extensions": [
       "Mô phỏng ngoại tuyến với dữ liệu hư cấu.",
@@ -11888,7 +11840,7 @@
         2.5
       ],
       [
-        "Giao đúng hai mẻ và báo kết quả",
+        "Tạo bìa đúng tỉ lệ và báo kết quả",
         2.0
       ],
       [
@@ -11899,17 +11851,17 @@
     "testRows": [
       [
         "Sai",
-        "2",
+        "23",
         "Đang chạy"
       ],
       [
         "Biên",
-        "1212",
+        "112",
         "Đang chạy"
       ],
       [
         "Đúng",
-        "1261254",
+        "1118236694",
         "Hoàn thành"
       ],
       [
@@ -11919,23 +11871,13 @@
       ],
       [
         "Đối chiếu sau R",
-        "2",
-        "Thành phẩm=0"
+        "112",
+        "Ép=0, Đạt=0"
       ],
       [
         "Đối chiếu sau R",
-        "1",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "1111",
-        "Kho=5"
-      ],
-      [
-        "Đối chiếu sau R",
-        "12",
-        "Máy=Nghỉ"
+        "23",
+        "Đạt=0"
       ]
     ],
     "teamSplit": {
@@ -11945,27 +11887,23 @@
     },
     "variables": [
       {
-        "name": "Kho",
+        "name": "A",
         "init": 0
       },
       {
-        "name": "Nhịp",
+        "name": "B",
         "init": 0
       },
       {
-        "name": "Thành phẩm",
+        "name": "Ép",
         "init": 0
       },
       {
-        "name": "Máy",
-        "init": "Chạy"
-      },
-      {
-        "name": "Vụn",
+        "name": "Khô",
         "init": 0
       },
       {
-        "name": "Bộ",
+        "name": "Kiểm",
         "init": 0
       },
       {
@@ -12004,7 +11942,7 @@
       "fig2": "assets/minh-hoa/D1-120-H364-2.svg",
       "fig3": "assets/minh-hoa/D1-120-H364-3.svg"
     },
-    "data_line": "Khởi tạo: Kho = 0; Nhịp = 0; Thành phẩm = 0; Máy = Chạy; Vụn = 0; Bộ = 0; Đạt = 0; Trạng thái = Đang chạy.",
+    "data_line": "Khởi tạo: A = 0; B = 0; Ép = 0; Khô = 0; Kiểm = 0; Đạt = 0; Trạng thái = Đang chạy.",
     "unit": "TRƯỜNG TIỂU HỌC HUỲNH NGỌC HUỆ",
     "hudStart": [
       [
@@ -12016,7 +11954,7 @@
     "hudMid": [
       [
         "Ca biên",
-        "Bấm 1, 2, 1, 2",
+        "Bấm 1, 1, 2",
         "#b45309"
       ]
     ],
@@ -12030,7 +11968,7 @@
     "studentTests": [
       [
         "Sai",
-        "Bấm 2",
+        "Bấm 2 3",
         "Chưa hoàn thành"
       ],
       [

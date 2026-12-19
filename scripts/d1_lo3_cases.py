@@ -1,4 +1,4 @@
-"""Expected transitions transcribed from the task design, without importing block builders."""
+"""Ca hồi quy của lô 3. Các ca mô phỏng theo hoạt động lấy kỳ vọng tường minh từ nguồn; xem ca độc lập trong test_d1_lo3_sim_review.cjs."""
 
 
 def trials(t, l, f, v):
@@ -24,12 +24,10 @@ def trials(t, l, f, v):
             yield "123691", {"Tổng": 0, "Chốt": "Trả về", "Sửa": 0}, "kiểm tra lại"
             yield "1236918", {"Tổng": 0, "Chốt": "Chờ", "Số": 0}, "khôi phục"
     if f == 2:
-        yield "2", {"Thành phẩm": 0}, "kho"
-        yield "1", {"Kho": [4, 5, 3, 6, 2][t]}, "Kho"
-        if l:
-            yield "1111", {"Kho": [8, 5, 6, 6, 8][t]}, "8"
-        if l == 2:
-            yield "12", {"Máy": "Nghỉ"}, "Nghỉ"
+        from d1_lo3_sim import make
+        scenario = make(t,l,v)
+        yield scenario.edge, {**scenario.mid, "Đạt":0}, "Xử lý thao tác sai và trường hợp biên"
+        yield scenario.wrong, {"Đạt":0}, "giữ nguyên"
     if f == 3:
         yield "4", {"Đạt": 0}, "quyền"
         yield "13", {"Khách": "Bị chặn"}, "Khách"
@@ -87,7 +85,9 @@ def accepted(t, l, f, v):
             "Sửa": 1 + bool(l),
         }
     if f == 2:
-        return "12" + ("6" if l == 2 else "") + "1254", {"Thành phẩm": [2, 4, 2][v]}
+        from d1_lo3_sim import make
+        scenario = make(t,l,v)
+        return scenario.ok, scenario.expected
     if f == 3:
         return "1" + ["", "5", "56"][v] + "3" + ("7" if l else "") + "84", {
             "Khách": "Bị chặn"

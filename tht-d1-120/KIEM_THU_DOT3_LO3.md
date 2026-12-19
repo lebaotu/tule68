@@ -61,3 +61,13 @@ Chromium dùng máy chủ cục bộ, kiểm hộp PIN rồi giả lập phiên 
 - Mô hình độc lập cho vạch qua đường đã kiểm lần lượt 18, 36 và 54 chuyển trạng thái ở E345, M344, H344. Duyệt các trạng thái có thể đến với tối đa ba người đang đi, bao gồm lần thêm người từ ba lên bốn.
 - 250 PDF tĩnh đều hai trang A4. Đã kiểm vùng nội dung, số hình, văn bản và tệp khởi đầu. Kho 120 phút có 417 đề Dễ, 417 Trung bình và 416 Nâng cao. Kho 60 phút giữ 750 đề.
 - Tổng tệp nguồn lấy theo cây Git ngoài .git. Đây là ước lượng cho giới hạn [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Chưa tạo hoặc đo sản phẩm sau khi GitHub dựng trang.
+
+## Lần sửa 45 đề mô phỏng theo nhịp
+
+Phần trên mô tả lần dựng đầu, trước khi D thay 45 đề. Các mã và phân bố vẫn giữ nguyên. 15 hoạt động mô phỏng có luật riêng ở 3 mức: tấm chắn máy ép; xả bể giữa hai trận mưa; cân ẩm thùng ủ; đóng tập san; pin mô hình; tỉ lệ bột giấy; đổi đơn bánh; chẩn đoán đèn yếu; ghép cánh khác màu; duyệt bản in; khôi phục lời kể; làm hoa giấy; nén ảnh; bộ đệm máy in; phân tờ có dữ liệu. Ví dụ **H342** phải xả bể sau mưa đợt một, tưới và ghi sổ; **H368** phải thu lại lá, hủy nhãn và gói lại sau khi khách đổi đơn; **H408** giữ nguyên bài sau khi bỏ bài đầu lỗi và chỉ đóng phiên sau khi lấy bản in. Không còn dùng chung chuỗi “hai mẻ, bảo dưỡng giữa mẻ” cho 45 mã.
+
+- Chạy lại hai validator: **0 lỗi** trên 750 đề 60 phút và 1.250 đề 120 phút, 1.250/1.250 dấu vân tay đồ thị và hành vi cho kho 120 phút. Dấu vân tay chỉ kiểm khác biệt kỹ thuật, không bảo đảm mọi cặp đề khác nhau về sư phạm.
+- 250 PDF lô 3 đều A4 hai trang; kiểm nội dung luật/Word, ZIP tách học sinh–giáo viên và **1.513 ca + lần đặt lại** bằng trình mô phỏng của repo. **1.013 ca + lần đặt lại** trên Scratch VM Node cho 250 đáp án. Kiểm thêm **48 ca + 48 lần đặt lại** theo kịch bản viết độc lập cho 15 đề Nâng cao đã sửa và H344, bằng `scripts/test_d1_lo3_sim_review.cjs`. Không cộng chồng số ca.
+- Kiểm Chromium ở 1280 và 390px với cả hai thời lượng, gồm các bài đã sửa H342, H368, H408. Kiểm xem đề, lưu/mở lịch sử, tải Word, PDF, tệp Scratch khởi đầu và ZIP. ZIP là một DOCX đúng mã và năm học đã đổi, không có đáp án. Hộp PIN được kiểm; trạng thái đã nhập PIN được giả lập trong phiên thử cục bộ.
+- Chưa đo thời gian làm với học sinh, chưa kiểm Scratch Desktop, Word trực tiếp hay in giấy. Chưa xuất bản Pages. Dùng [hướng dẫn mã nguồn](HUONG_DAN_NGUON_LO3.md) để sửa từng mã và tái tạo gói.
+- Tổng cỡ cây nguồn ước tính khoảng **940,1 MB** sau sửa (cỡ cây Git trước sửa cộng chênh lệch tệp); đây không phải số đo gói Pages đã dựng.

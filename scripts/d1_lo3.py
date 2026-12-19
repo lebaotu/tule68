@@ -347,117 +347,8 @@ def ledger(t, l, v):
 
 
 def simulate(t, l, v):
-    unit = [
-        ["tờ giấy", "trang", "lá gói", "tờ bìa", "ảnh"],
-        ["gáo nước", "đơn vị điện", "đèn", "đoạn âm thanh", "trang in"],
-        ["nắm lá", "viên bột giấy", "mảnh giấy", "mảnh bìa", "tờ nháp"],
-    ][v][t]
-    batch = [4, 5, 3, 6, 2][t]
-    q = Task(
-        f"Em mô phỏng một dây chuyền theo từng nhịp. Một lần nạp đưa {batch} {unit} vào Kho. Đặt kế hoạch giao đúng hai mẻ. Bấm phím từng lần, không dùng thời gian thực.",
-        Kho=0,
-        Nhịp=0,
-        **{"Thành phẩm": 0},
-    )
-    stock, prod = "Kho", "Thành phẩm"
-    if l == 2:
-        q.values["Máy"] = "Chạy"
-    if v == 2:
-        q.values["Vụn"] = 0
-    q.key(
-        1,
-        "nạp một lần" + (", nếu Kho sẽ vượt 8 thì từ chối cả lần" if l else ""),
-        If(lt(stock, 9 - batch), C(stock, batch)) if l else C(stock, batch),
-    )
-    cost = batch - 1 if v == 1 else batch
-    desc = [
-        f"lấy {batch} đơn vị để làm 1 thành phẩm",
-        f"bỏ 1 đơn vị hao hụt rồi lấy {cost} đơn vị làm 2 thành phẩm",
-        f"lấy {cost} đơn vị làm 1 thành phẩm, giữ lại 1 Vụn sau mỗi mẻ. Khi đủ 2 Vụn thì đổi thành 1 đơn vị trong Kho và xóa Vụn",
-    ][v]
-    actions = [C(stock, -1), C(stock, -cost)] if v == 1 else [C(stock, -cost)]
-    actions += [C(prod, 2 if v == 1 else 1), C("Nhịp", 1)]
-    if v == 2:
-        actions.extend([C("Vụn", 1), If(eq("Vụn", 2), C(stock, 1), S("Vụn", 0))])
-    if l == 2:
-        actions.append(If(eq("Nhịp", 1), S("Máy", "Nghỉ")))
-        q.key(
-            6,
-            "nếu Máy đang Nghỉ, bảo dưỡng để về Chạy",
-            If(eq("Máy", "Nghỉ"), S("Máy", "Chạy")),
-        )
-    allowed = choose(l == 2, gt(stock, batch - 1), eq("Máy", "Chạy"))
-    q.key(
-        2,
-        f"khi kho có ít nhất {batch} đơn vị"
-        + (" và Máy đang Chạy" if l == 2 else "")
-        + ", "
-        + desc
-        + ", tăng Nhịp"
-        + (". Sau mẻ đầu Máy chuyển thành Nghỉ" if l == 2 else ""),
-        If(allowed, *actions),
-    )
-    final = both(eq("Nhịp", 2), eq(prod, 4 if v == 1 else 2))
-    checks = [
-        (
-            "Tiết kiệm",
-            "Chờ",
-            "nếu Kho còn tối đa 1 đơn vị thì gắn nhãn Tiết kiệm là Đạt",
-            lt(stock, 2),
-            [S("Tiết kiệm", "Đạt")],
-            eq("Tiết kiệm", "Đạt"),
-        ),
-        (
-            "Bộ",
-            0,
-            "nếu Thành phẩm ít nhất bằng Nhịp và chưa đóng bộ thì đóng 2 Bộ",
-            both(eq("Bộ", 0), no(lt(prod, var("Nhịp")))),
-            [C("Bộ", 2)],
-            eq("Bộ", 2),
-        ),
-        (
-            "Trang trí",
-            "Chờ",
-            "nếu còn nguyên liệu hãy đánh dấu Trang trí là Tận dụng, nếu hết ghi Mới",
-            gt(prod, 0),
-            [
-                Either(
-                    gt(stock, 0), [S("Trang trí", "Tận dụng")], [S("Trang trí", "Mới")]
-                )
-            ],
-            no(eq("Trang trí", "Chờ")),
-        ),
-        (
-            "Mẫu",
-            "Chờ",
-            "ghi Mẫu là Đôi khi Thành phẩm nhiều hơn Nhịp, còn lại ghi Đơn",
-            eq("Mẫu", "Chờ"),
-            [Either(gt(prod, var("Nhịp")), [S("Mẫu", "Đôi")], [S("Mẫu", "Đơn")])],
-            anyof(eq("Mẫu", "Đôi"), eq("Mẫu", "Đơn")),
-        ),
-        (
-            "Bộ đệm",
-            0,
-            "chuyển hết Kho sang chế độ nghỉ bằng cách xóa Kho và tăng Bộ đệm thêm 1 nếu chưa làm",
-            eq("Bộ đệm", 0),
-            [S(stock, 0), C("Bộ đệm", 1)],
-            gt("Bộ đệm", 0),
-        ),
-    ]
-    key, initial, txt, c, acts, ready = checks[t]
-    q.values[key] = initial
-    q.key(5, "khi vừa đủ hai mẻ, " + txt, If(both(final, c), *acts))
-    q.key(
-        4,
-        "giao khi có đúng hai mẻ và đã ghi kết quả phím 5",
-        If(both(final, ready), win),
-    )
-    return q.finish(
-        "Giao đúng hai mẻ",
-        "12" + ("6" if l == 2 else "") + "1254",
-        "1212" if l == 2 else "124",
-        "2",
-    )
+    from d1_lo3_sim import make
+    return make(t,l,v)
 
 
 def access(t, l, v):
@@ -1022,6 +913,8 @@ def design(t, l, f, v, event):
         family=models[f][0],
     )
     ir["title"] = f"{event} • {models[f][3][v]} • {labels[l]}"
+    if f == 2:
+        ir["title"] = f"{event} • {labels[l]}"
     ir["context"] = (
         event + ". " + q.context + " Có thể làm cá nhân. Dữ liệu giả, chạy ngoại tuyến."
     )
@@ -1094,14 +987,9 @@ def figure(f, title, state, caption, event):
         tiles([bag] + (state[bag] or ["rỗng"]), 0)
         used.add(bag)
     elif f == 2:
-        tiles(
-            [
-                "Kho · " + str(state["Kho"]),
-                "Nhịp · " + str(state["Nhịp"]),
-                "Thành phẩm · " + str(state["Thành phẩm"]),
-            ],
-            1,
-        )
+        display = [(k,v) for k,v in state.items() if k not in ("Đạt", "Trạng thái")][:3]
+        tiles([f"{k} · {v}" for k,v in display], 1)
+        used.update(k for k,_ in display)
     elif f == 5:
         tiles(["Bến", "Kho", "Đích"], ["Bến", "Kho", "Đích"].index(state["Điểm"]))
     else:
@@ -1192,7 +1080,18 @@ def build(row, pack):
         "1",
         "11",
     ][f]
-    sample = play(answer, preview)
+    if f == 2:
+        initial_state = play(answer, "")
+        avoid = {**p["edgeVars"], **p["edgeLists"]}
+        for keys in [q.ok[:i] for i in range(1,len(q.ok))] + [q.wrong, ""]:
+            sample = play(answer,keys)
+            if not sample["Đạt"] and sample != avoid and sample != initial_state:
+                break
+        else:
+            # Prefer a distinct state, but do not mislabel the illustrated input.
+            sample = initial_state if initial_state != avoid else play(answer,q.ok[:-1])
+    else:
+        sample = play(answer, preview)
     assert not sample["Đạt"] and sample != {**p["edgeVars"], **p["edgeLists"]}, code
     figs = [
         figure(f, "1. " + ir["family"], {**q.values, **q.lists}, "Lúc mở bài", event),
@@ -1290,7 +1189,16 @@ def main():
             if row[1] == 0 and row[2] == 2 or row[1] == 2 and row[2] == 1:
                 build(row, pack)
                 print(row[0], verify(row), flush=True)
-    elif "--build" in sys.argv:
+    elif "--one" in sys.argv:
+        code = sys.argv[sys.argv.index("--one")+1]
+        row = next((r for r in rows if r[0]==code), None)
+        if row is None:
+            raise SystemExit(f"Mã không thuộc lô 3: {code}")
+        pack = assets()
+        b.BANK = Path("/tmp/d1-lo3-"+code)
+        build(row,pack)
+        print(code,verify(row),b.BANK,flush=True)
+    elif "--build" in sys.argv or "--refresh-sim" in sys.argv:
         pack = assets()
         matrix = [
             "# Ma trận lô 3 · 250 đề",
@@ -1299,11 +1207,13 @@ def main():
             "|---|---|---|---|---|---|---|---|---|---|",
         ]
         for t, (tid, topic, _) in enumerate(b.TOPICS):
+            path = b.BANK / f"data/exams_lo3_dot3_{tid}.json"
+            prior = {item["code"]:item for item in json.loads(path.read_text())} if "--refresh-sim" in sys.argv else {}
             batch = []
             for row in rows:
                 if row[1] != t:
                     continue
-                ex = build(row, pack)
+                ex = prior[row[0]] if prior and row[3] != 2 else build(row, pack)
                 batch.append(ex)
                 matrix.append(
                     "| "
