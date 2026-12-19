@@ -21,7 +21,8 @@ function cleanM1Unit(value){
 let draftUnit=M1_DEFAULT_UNIT, workspaceStarted=false;
 function showDraftUnit(){$('unitOnPaper').value=draftUnit}
 showDraftUnit();
-let bank=M1_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
+const M1_PACKAGED_BANK=[...M1_BANK,...M1_LO01];
+let bank=M1_PACKAGED_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
 const media=matchMedia('(prefers-color-scheme: dark)');
 const themeButtons=document.querySelectorAll('.theme');
 const languageButtons=document.querySelectorAll('.language');
@@ -61,7 +62,7 @@ for(const button of themeButtons)button.onclick=()=>{
  theme=themes[(themes.indexOf(theme)+1)%3];pref('theme',theme);paint(button);
 };
 media.addListener(()=>paint());
-$('stBank').textContent=M1_BANK.length;$('stReady').textContent=M1_BANK.filter(q=>q.trangThai===states[0]).length;$('stTopics').textContent=keys.length;
+$('stBank').textContent=M1_PACKAGED_BANK.length;$('stReady').textContent=ready(M1_PACKAGED_BANK,{}).length;$('stTopics').textContent=keys.length;
 let quoteAt=Math.floor(Math.random()*quotes.length);
 function showQuote(){
  const [text,source]=quotes[quoteAt];
@@ -207,13 +208,37 @@ function storage(data){
   tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=no;
  });
 }
+// Upgrade a saved copy of the original bank once, without touching questions that were edited.
+function loadM1LocalBank(){
+ return new Promise((ok,no)=>{
+  const tx=db.transaction('kho','readwrite'), store=tx.objectStore('kho');
+  const rows=store.get('cau'), marker=store.get('lo01-considered');
+  let result;
+  marker.onsuccess=()=>{
+   const saved=rows.result;
+   if(!Array.isArray(saved))return;
+   result=saved;
+   if(marker.result)return;
+   const ids=new Set(saved.map(q=>q.id));
+   // A distinct imported bank or one with deleted originals is treated as user-owned.
+   if(M1_BANK.every(q=>ids.has(q.id))){
+    const text=new Set(saved.map(q=>q.deBai.replace(/\s+/g,' ').trim()));
+    const added=M1_LO01.filter(q=>!ids.has(q.id)&&!text.has(q.deBai.replace(/\s+/g,' ').trim()));
+    result=[...saved,...added];
+    if(added.length)store.put(result,'cau');
+   }
+   store.put(true,'lo01-considered');
+  };
+  tx.oncomplete=()=>ok(result);tx.onabort=tx.onerror=no;
+ });
+}
 async function save(next){
  try{await storage(next)}catch{alert(t('Không thể lưu trong trình duyệt. Hãy kiểm tra dung lượng hoặc quyền lưu dữ liệu.'));return false}
  bank=next;refresh();list();return true;
 }
 async function start(){
  if(!isPinUnlocked())return;
- try{await openStore();bank=(await storage())||bank}
+ try{await openStore();bank=(await loadM1LocalBank())||bank}
  catch{alert(t('Máy không cho phép dùng IndexedDB. Có thể soạn đề từ kho gốc nhưng không lưu được chỉnh sửa.'))}
  try{historyMap=JSON.parse(pref('uses')||'{}')||{}}catch{historyMap={}}
  try{const last=JSON.parse(pref('lastExam')||'null');if(last&&db)exam=await examStore.get(db,last)}catch{}
@@ -390,7 +415,7 @@ function list(){
  const term=val('search').toLocaleLowerCase('vi');
  const a=bank.filter(q=>[['topic','chuyenDe'],['type','dangBai'],['level','mucDo'],['status','trangThai']].every(([id,k])=>!val(id)||q[k]===val(id))&&[q.id,displayId(q.id),q.deBai,q.nguon,sourceLabel(q.nguon),t(q.dangBai),q.dangBai,q.loiGiai,...Object.values(q.phuongAn)].join(' ').toLocaleLowerCase('vi').includes(term));
  $('count').textContent=t('{0} / {1} câu hỏi',a.length,bank.length);$('more').hidden=limit>=a.length;
- $('results').innerHTML=a.slice(0,limit).map(q=>'<article class="card"><div class="bar"><div class="meta">'+esc([displayId(q.id),t('Phần')+' '+(q.phan==='I'?'I':'II'),q.chuyenDe,t(q.dangBai),t(q.mucDo)].join(' · '))+'</div><b class="'+(q.trangThai===states[0]?'meta':'warn')+'">'+t(q.trangThai)+'</b></div><div class="q">'+esc(q.deBai)+'</div>'+pic(q.hinh)+options(q)+'<p><b>'+t('Đáp án:')+' '+esc(q.dapAn||t('Chưa xác định'))+'</b> '+esc(q.loiGiai)+'</p><div class="bar"><span>'+esc(sourceLabel(q.nguon))+'</span><div><button data-id="'+esc(q.id)+'">'+t('Sửa')+'</button> <button class="del" data-id="'+esc(q.id)+'">'+t('Xóa')+'</button></div></div></article>').join('');
+ $('results').innerHTML=a.slice(0,limit).map(q=>'<article class="card"><div class="bar"><div class="meta">'+esc([displayId(q.id),t('Phần')+' '+(q.phan==='I'?'I':'II'),q.chuyenDe,t(q.dangBai),t(q.mucDo)].join(' · '))+'</div><b class="'+(q.trangThai===states[0]?'meta':'warn')+'">'+t(q.trangThai)+'</b></div><div class="q">'+esc(q.deBai)+'</div>'+pic(q.hinh)+options(q)+'<p><b>'+t('Đáp án:')+' '+esc(q.dapAn||t('Chưa xác định'))+'</b> <span class="paper-solution">'+esc(q.loiGiai)+'</span></p><div class="bar"><span>'+esc(sourceLabel(q.nguon))+'</span><div><button data-id="'+esc(q.id)+'">'+t('Sửa')+'</button> <button class="del" data-id="'+esc(q.id)+'">'+t('Xóa')+'</button></div></div></article>').join('');
 }
 $('filters').oninput=e=>{if(e.target.id==='topic')fill('type',kinds(val('topic')),true);limit=15;list()};
 $('more').onclick=()=>{limit+=15;list()};

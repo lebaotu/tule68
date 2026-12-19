@@ -27,7 +27,7 @@ function blocks(e,grading){
  }
  for(const [p,qs] of e.parts.entries())qs.forEach((q,i)=>{
   const title=i?'':grading?'LỜI GIẢI · PHẦN '+(p?'II':'I'):section(p,qs.length);
-  out.push({title,label:'Câu '+(i+1)+'. ',text:grading?q.dapAn+'. '+(q.loiGiai||'Chưa có lời giải đã kiểm chứng.'):q.deBai,q:grading?null:q});
+  out.push({title,label:'Câu '+(i+1)+'. ',text:grading?q.dapAn+'. '+(q.loiGiai||'Chưa có lời giải đã kiểm chứng.'):q.deBai,explanation:grading,q:grading?null:q});
  });
  return out;
 }
@@ -36,7 +36,7 @@ function blockHtml(b){
  const start=b.title?'<b>'+esc(b.title)+'</b><br>':'';
  if(b.rows)return start+'<table>'+b.rows.map((r,i)=>'<tr>'+r.map(s=>i?'<td>'+esc(s)+'</td>':'<th>'+esc(s)+'</th>').join('')+'</tr>').join('')+'</table>';
  const q=b.q;
- return start+'<b>'+b.label+'</b>'+esc(b.text)+(q?
+ return start+'<b>'+b.label+'</b>'+(b.explanation?'<span class="paper-solution">'+esc(b.text)+'</span>':esc(b.text))+(q?
  (q.hinh?'<img class="art" src="'+src(q.hinh)+'" alt="Hình câu '+b.label+'">':'')+
  (q.phan==='I'?options(q):'<br>Đáp số: ..................................................................................'):'');
 }
