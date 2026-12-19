@@ -174,6 +174,17 @@ def schedule(t, l, v):
             "đặt Duyệt thành Đã ký khi lịch và tài nguyên đã sẵn sàng. Đổi ca thì Duyệt về Chờ",
             If(condition, S("Duyệt", "Đã ký")),
         )
+        q.key(
+            9,
+            "sau khi ký, Trúc rút lịch. Giữ ca Lam và Đào, đưa Trúc về 0, Duyệt về Chờ và trả tài nguyên phím 5 về lúc mở bài",
+            If(
+                eq("Duyệt", "Đã ký"),
+                S("Trúc", 0),
+                S("Duyệt", "Chờ"),
+                S(res, initial),
+                *([("clr", "Diễn")] if t == 2 else []),
+            ),
+        )
         condition = both(condition, eq("Duyệt", "Đã ký"))
     q.key(
         4,
@@ -242,6 +253,18 @@ def ledger(t, l, v):
             "chỉ mở Chốt khi đã sửa cả hai lỗi và Tổng tạm đúng bằng 2",
             If(both(eq("Sửa", 2), eq("Tổng", 2)), S("Chốt", "Mở")),
         )
+        q.key(
+            9,
+            "khi Chốt mở, yêu cầu kiểm tra lại. Đặt Chốt thành Trả về, xóa Phiếu, đưa Tổng, Sửa và Số về 0. Đặt lại báo cáo bằng phím 8 trước khi làm tiếp",
+            If(
+                eq("Chốt", "Mở"),
+                S("Chốt", "Trả về"),
+                ("clr", bag),
+                S("Tổng", 0),
+                S("Sửa", 0),
+                S("Số", 0),
+            ),
+        )
     count = [3, 2, 4][v]
     total = [9, 6, 10][v]
     clean = both(("leneq", bag, 0), eq("Sửa", 1 + int(l > 0)), eq("Số", count))
@@ -300,6 +323,16 @@ def ledger(t, l, v):
         + (" (Mẫu bằng Số)" if t == 1 else ""),
         If(both(clean, ready, eq("Tổng", total)), win),
     )
+    if l == 2:
+        q.key(
+            8,
+            "khi Chốt là Trả về, khôi phục toàn bộ dữ liệu và Phiếu như lúc mở bài",
+            If(
+                eq("Chốt", "Trả về"),
+                *[S(name, init) for name, init in q.values.items()],
+                *[add(bag, s) for s in q.lists[bag]],
+            ),
+        )
     return q.finish(
         "Công bố đúng sổ",
         "12"
@@ -724,6 +757,17 @@ def restore(t, l, v):
                 S("In", "Sẵn"),
             ),
         )
+        q.key(
+            9,
+            "nếu bản in Sẵn bị rách, bỏ mảnh cuối Dải, giảm Đã ghép một, đưa In về Chờ và trả kết quả phím 7 về ban đầu",
+            If(
+                eq("In", "Sẵn"),
+                drop(strip, "last"),
+                C("Đã ghép", -1),
+                S("In", "Chờ"),
+                S(k, val),
+            ),
+        )
         cond = both(cond, eq("In", "Sẵn"))
     q.key(
         4,
@@ -1139,9 +1183,17 @@ def build(row, pack):
     for keys, want, _ in trials(t, l, f, v):
         ex["testRows"].append(["Đối chiếu sau R", keys, compact(want)])
     p = ex["params"]
-    preview = ["1" if v != 2 else "2", "1", "1", "3", ["1", "2", "3"][v], "1", "1"][f]
+    preview = [
+        ("16" if l else "15") if v != 2 else "2",
+        "12",
+        "1",
+        "3",
+        ["1", "2", "3"][v] + ("5" if l else ["2", "1", "2"][v]),
+        "1",
+        "11",
+    ][f]
     sample = play(answer, preview)
-    assert not sample["Đạt"]
+    assert not sample["Đạt"] and sample != {**p["edgeVars"], **p["edgeLists"]}, code
     figs = [
         figure(f, "1. " + ir["family"], {**q.values, **q.lists}, "Lúc mở bài", event),
         figure(
@@ -1153,9 +1205,9 @@ def build(row, pack):
         ),
         figure(
             f,
-            "3. Kết quả một thao tác",
+            "3. Một trạng thái khác",
             sample,
-            "Sau R rồi phím " + preview + " — Đang chạy",
+            "Còn đang chạy · Hãy giải thích sự thay đổi",
             event,
         ),
     ]

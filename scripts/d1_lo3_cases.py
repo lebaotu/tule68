@@ -9,6 +9,11 @@ def trials(t, l, f, v):
             yield ["1", "1", "213"][v] + "54", {"Đạt": 0, "Trúc": 0}, "Trúc"
         if l == 2:
             yield ["1", "1", "213"][v] + "658", {"Duyệt": "Chờ"}, "Duyệt"
+            yield ["1", "1", "213"][v] + "65794", {
+                "Trúc": 0,
+                "Duyệt": "Chờ",
+                "Đạt": 0,
+            }, "rút lịch"
     if f == 1:
         yield "11", {"Tổng": 2}, "Tổng"
         yield "12", {"Sửa": 1}, "thẻ"
@@ -16,6 +21,8 @@ def trials(t, l, f, v):
             yield "121", {"Tổng": 2}, "âm"
         if l == 2:
             yield "1213", {"Tổng": 2, "Chốt": "Chờ"}, "Chốt"
+            yield "123691", {"Tổng": 0, "Chốt": "Trả về", "Sửa": 0}, "kiểm tra lại"
+            yield "1236918", {"Tổng": 0, "Chốt": "Chờ", "Số": 0}, "khôi phục"
     if f == 2:
         yield "2", {"Thành phẩm": 0}, "kho"
         yield "1", {"Kho": [4, 5, 3, 6, 2][t]}, "Kho"
@@ -37,6 +44,11 @@ def trials(t, l, f, v):
             yield ["12", "21", "32"][v], {"Đã ghép": 1}, "nhiễu"
         if l == 2:
             yield "64", {"Đạt": 0}, "in"
+            yield ["1523", "2513", "3521"][v] + "7694", {
+                "Đã ghép": 2,
+                "In": "Chờ",
+                "Đạt": 0,
+            }, "rách"
     if f == 5:
         yield "3", {"Đạt": 0}, "kiện"
         yield "1", {"Điểm": "Kho", "Pin": 4}, "Kho"
