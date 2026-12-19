@@ -305,16 +305,16 @@
     "chuyenDe": "14",
     "dangBai": "Trò chơi lấy sỏi",
     "mucDo": "Khá",
-    "coChe": "nước không liên tiếp",
-    "deBai": "Có 8 que. Hai bạn luân phiên lấy 1 hoặc 4 que, An đi trước. Ai không đủ que để đi thua. An nên lấy mấy que đầu để chắc thắng?",
+    "coChe": "bỏ một viên để bảo đảm điểm trước mọi cách lấy hai viên kề nhau",
+    "deBai": "Năm viên sỏi ghi các số 3, 8, 1, 7, 4 xếp thành hàng từ trái sang phải theo thứ tự đó. An bỏ một viên ra khỏi trò chơi rồi dồn bốn viên còn lại sát nhau, giữ nguyên thứ tự. Bình lấy hai viên liền nhau. An nhận hai viên còn lại. Nếu tổng hai số An nhận được từ 9 trở lên thì An thắng, nếu thấp hơn thì Bình thắng. An phải bỏ viên ghi số mấy để chắc thắng?",
     "phuongAn": {
-      "A": "2",
+      "A": "1",
       "B": "4",
-      "C": "0",
-      "D": "1"
+      "C": "3",
+      "D": "8"
     },
-    "dapAn": "D",
-    "loiGiai": "Đến lượt mà còn 2 thì buộc lấy 1 rồi thua. Còn 3 hoặc 6 đều có thể để lại 2. Vậy còn 7 thì lấy 1 hay 4 đều trao thế thắng. An lấy 1 để lại 7. Lấy 4 lại để bạn kia lấy hết."
+    "dapAn": "C",
+    "loiGiai": "Bỏ viên 3 thì hàng còn 8, 1, 7, 4. Nếu Bình lấy hai viên bên trái, hai viên ở giữa hoặc hai viên bên phải thì An lần lượt được 7 + 4 = 11, 8 + 4 = 12 hoặc 8 + 1 = 9 điểm. Cả ba trường hợp An đều thắng.\nNếu An bỏ một trong ba viên ở giữa hàng ban đầu, Bình lấy hai viên giữa hàng mới, để lại 3 và 4, tổng chỉ là 7. Nếu An bỏ viên 4, Bình lấy 3 và 8, để lại 1 và 7, tổng chỉ là 8. Vậy chỉ bỏ viên 3 mới bảo đảm thắng."
   },
   {
     "id": "M1-L02-14-022",

@@ -217,7 +217,14 @@ def compute():
     yield "M1-L02-14-018", one(i for i in R(13) if 3 * i == sum([4, 7, 1]))
     yield "M1-L02-14-019", one(redfinal(3, 5))
     yield "M1-L02-14-020", max(sum(p) for p in grid(2, 8) if not any(a * b for a, b in zip(p, p[1:])))
-    yield "M1-L02-14-021", one(wins(8, (1, 4)))
+    stones = [3, 8, 1, 7, 4]
+    # Duyệt cả 5 cách bỏ và 3 cặp kề sau khi dồn. Không giới hạn theo phương án.
+    yield "M1-L02-14-021", one(
+        removed
+        for i, removed in enumerate(stones)
+        for row in [stones[:i] + stones[i + 1:]]
+        if all(sum(row) - sum(row[j : j + 2]) >= 9 for j in R(3))
+    )
     yield "M1-L02-14-022", one(pairswin(0, 6))
     yield "M1-L02-14-023", min(i for i in R(6) if 15 - 3 * i == 3 + 3 * i)
     yield "M1-L02-14-024", sum(set(p) == {1, 2} for p in comb([1, 2, 3], 2))
@@ -389,7 +396,11 @@ def compute():
     yield "M1-L02-05-011", len({(5 + i) // 7 for i in R(31)})
     yield "M1-L02-05-012", abs(30 * 6 - (4 * 60 + 30) * 0.5)
     yield "M1-L02-05-013", next(i for i in range(1, 31, 3) if i % 7 == 0)
-    yield "M1-L02-05-014", one(i for i in range(1, 13) if (-i) % 12 == 8)
+    # Thử đủ 720 phút, phản chiếu hướng kim phút và kim giờ qua trục 12–6.
+    yield "M1-L02-05-014", one(
+        h for h in range(1, 13) for m in R(60)
+        if (-6 * m) % 360 == 0 and (-(30 * h + m / 2)) % 360 == 8 * 30
+    )
     yield "M1-L02-05-015", 24 * 60 + 75 - (22 * 60 + 50) - 20
     yield "M1-L02-05-016", one(x for x in range(1, 18) if sum([x, x + 7, x + 14]) == 51)
     yield "M1-L02-05-017", sum(i % 7 == 0 for i in range(1, 30))

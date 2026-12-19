@@ -207,7 +207,7 @@
     "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
     "mucDo": "Khá",
     "coChe": "giờ soi gương",
-    "deBai": "Đồng hồ kim 12 giờ soi qua gương dựng dọc, số 12 vẫn ở trên, trái phải đổi chỗ. Ảnh hai kim chỉ đúng 8 giờ. Đồng hồ thật chỉ mấy giờ, tính từ 1 đến 12?",
+    "deBai": "Một đồng hồ kim được đặt thẳng đứng trước gương. Trong ảnh, phía trên và phía dưới giữ nguyên, bên trái và bên phải đổi chỗ. Hãy đọc vị trí hai kim trong ảnh theo mặt đồng hồ bình thường, với số 12 ở trên và số 3 bên phải. Bỏ qua các chữ số bị phản chiếu. Đọc theo cách đó, hai kim trong ảnh chỉ đúng 8 giờ. Đồng hồ thật chỉ mấy giờ, tính từ 1 đến 12?",
     "phuongAn": {
       "A": "3",
       "B": "5",
@@ -215,7 +215,7 @@
       "D": "4"
     },
     "dapAn": "D",
-    "loiGiai": "Kim phút trong gương chỉ 12 nên kim phút thật cũng chỉ 12. Số 8 cách 12 bốn khoảng về bên trái. Đổi bên được số 4 nên là 4 giờ."
+    "loiGiai": "Kim phút trong ảnh hướng thẳng lên nên kim phút thật cũng chỉ số 12. Trên mặt đồng hồ bình thường, vị trí 8 giờ cách số 12 bốn khoảng về bên trái. Kim giờ thật cách số 12 bốn khoảng về bên phải, tức chỉ số 4. Vậy đồng hồ thật chỉ đúng 4 giờ."
   },
   {
     "id": "M1-L02-05-015",
