@@ -44,3 +44,7 @@ Khi ngoại tuyến chỉ có thể kiểm mã trên máy đang dùng.
 Chạy `M1_CHROMIUM=/duong-dan/toi/chromium python scripts/test_m1_quick.py`
 để thử cả thao tác nhanh và nhập tay bằng ngân hàng thật, trên máy chủ cục bộ
 với cấu hình thử riêng.
+
+## Lô câu hỏi 02
+
+Tra mã `M1-L02-XX-NNN` trong `nguon/lo02/XX.json`. Xem [ma trận](nguon/lo02/MA_TRAN.md) và [cách dựng, kiểm định, nâng cấp kho](nguon/lo02/KIEM_DINH.md). Chạy `python scripts/build_m1_lo02.py` từ gốc kho để sinh lại `data/lo02.js`. Bản sửa V2-05-01 nằm riêng trong `nguon/lo02/sua.json`. Không sửa bản gốc hoặc chép bản sửa lên câu trong lịch sử.
