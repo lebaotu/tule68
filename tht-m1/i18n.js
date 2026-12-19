@@ -1,6 +1,19 @@
 'use strict';
 // Dùng bản tiếng Việt làm khóa. Giá trị lưu trong kho luôn giữ nguyên.
 const translations = {
+  "Về màn chào M1": "Back to the M1 welcome screen",
+  "Đơn vị trên đề in": "School name on printed exam",
+  "Đã ẩn tên đơn vị": "School name hidden",
+  "Đổi / Ẩn tên đơn vị": "Change / Hide school name",
+  "Chỉ áp dụng cho đề sắp tạo.": "Applies only to the next exam.",
+  "Tên đơn vị": "School name",
+  "Dùng tên mặc định": "Use default name",
+  "Ẩn tên đơn vị": "Hide school name",
+  "Lưu tên đơn vị": "Save school name",
+  "Nhập lại mã PIN của M1 để đổi hoặc ẩn tên đơn vị.": "Re-enter the M1 PIN to change or hide the school name.",
+  "Nhập tên đơn vị hoặc chọn Ẩn tên đơn vị.": "Enter a school name or choose Hide school name.",
+  "Không kiểm tra được mã PIN. Vui lòng thử lại.": "Could not verify the PIN. Please try again.",
+
   "Đồng bộ Google Drive": "Google Drive sync",
   "Đã kết nối Google Drive": "Connected to Google Drive",
   "Cài đặt": "Settings",

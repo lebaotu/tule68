@@ -1,0 +1,25 @@
+# Tiếp quản mã nguồn M1
+
+## Chỗ cần sửa
+
+- **Giao diện Soạn đề, chân trang, logo:** `index.html`, `style.css`, chữ Việt/Anh trong `i18n.js`. Logo của ứng dụng về màn chào M1, không đặt lại bản nháp, không khóa phiên. Nút khóa riêng hoạt động như trước.
+- **Đơn vị trên đề in:** `app.js` dùng cùng luồng PIN hiện có, nhưng luôn hỏi lại khi đổi, ẩn, hoặc khôi phục tên. Chỉ áp dụng cho đề sắp tạo. Tên được lưu trong `unitName` của đề, không đưa vào mã, hạt sinh đề hay cấu hình chọn câu. Đề cũ không có trường này giữ nguyên đầu đề cũ; chuỗi rỗng nghĩa là ẩn. Đầu trang web vẫn nhận diện Huỳnh Ngọc Huệ.
+- **Xuất đề:** `export.js` dùng cùng tên đơn vị trong bản xem, In, PDF, Word và hướng dẫn chấm. Giữ tên đơn vị là dữ liệu văn bản, không ghép HTML thô.
+- **Kho và mẫu sinh:** `data/bank.js`, `data/images.js` và `data/generators.js`. Không chỉnh kho ở đợt giao diện này. Quy tắc chọn câu/mã đề ở `exam.js`; lưu đề ở `history.js`; đồng bộ ở `sync.js`. Không đổi cấu trúc mã đề hoặc ghi đè bản đã lưu khi chỉnh giao diện.
+- Không đổi thông số PIN đang vận hành khi chỉ chỉnh giao diện. Trang tĩnh dùng PIN để khóa thao tác trong ứng dụng, không dùng như quyền truy cập riêng cho nội dung nhạy cảm.
+
+## Chạy thử
+
+Từ gốc repo, chạy `python -m http.server 8000` rồi mở `http://localhost:8000/tht-m1/`. Dùng tài khoản/phiên đã được phép; không đưa PIN thật vào mã kiểm thử hoặc nhật ký.
+
+Kiểm tự động dùng Python, Playwright, PyMuPDF và Chromium:
+
+```sh
+python -m pip install playwright pymupdf
+python -m playwright install chromium
+python scripts/test_m1_unit.py
+node tht-m1/test-exam.cjs
+node tht-m1/test-sync.cjs
+```
+
+Có thể đặt `M1_CHROMIUM` thành đường dẫn Chromium đã cài. Bộ kiểm chạy bản sao trên localhost với PIN thử riêng, kiểm bản nháp ở 390/1280 px, PIN sai và hủy, lưu/ẩn tên, mở đề cũ/lịch sử, In/Word/PDF, đổi ngôn ngữ và thao tác logo. Không kiểm PIN thật hoặc đồng bộ trực tiếp với Drive.

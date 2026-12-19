@@ -5,6 +5,11 @@ function download(blob,name){
 }
 const pad=n=>String(n).padStart(2,'0');
 const school=['TRƯỜNG TH HUỲNH NGỌC HUỆ','HỘI THI TIN HỌC TRẺ'];
+// No unitName on an archived exam means use its original heading; empty means hidden.
+const paperHeading=e=>{
+ const unit=typeof e.unitName==='string'?cleanM1Unit(e.unitName).toLocaleUpperCase('vi'):school[0];
+ return [unit,school[1]].filter(Boolean).join('\n');
+};
 const heading='ĐỀ THI BẢNG M1 - KHỐI TIỂU HỌC',mark='HƯỚNG DẪN CHẤM';
 const nameLine='Họ và tên thí sinh: ...........................................................................   Số báo danh: ........................';
 const timeText=e=>'Thời gian làm bài: '+e.time+' phút (không kể thời gian giao đề)';
@@ -74,7 +79,7 @@ async function renderPages(e,grading){
   const page={node,items:[]};pages.push(page);return page;
  }
  let page=next();
- page.node.innerHTML='<div class="head"><b>'+school.join('<br>')+'<br><u>NĂM HỌC '+esc(e.year)+'</u></b><div><b>'+(grading?mark:heading)+'</b><br><i>'+timeText(e)+'</i><br>('+(grading?'Hướng dẫn chấm':'Đề thi')+' gồm có <span id="totalPages">00</span> trang)<br><b>Mã đề: '+esc(e.code)+'</b></div></div>'+(grading?'':'<div style="margin-bottom:12px">'+nameLine+'</div>');
+ page.node.innerHTML='<div class="head"><b>'+esc(paperHeading(e)).replace(/\n/g,'<br>')+'<br><u>NĂM HỌC '+esc(e.year)+'</u></b><div><b>'+(grading?mark:heading)+'</b><br><i>'+timeText(e)+'</i><br>('+(grading?'Hướng dẫn chấm':'Đề thi')+' gồm có <span id="totalPages">00</span> trang)<br><b>Mã đề: '+esc(e.code)+'</b></div></div>'+(grading?'':'<div style="margin-bottom:12px">'+nameLine+'</div>');
  for(const div of nodes){
   page.node.append(div);
   const art=div.querySelector('.art');
@@ -182,7 +187,7 @@ function wordFile(e,grading){
  }
  const field=k=>'<w:fldSimple w:instr="'+k+'"><w:r><w:t>1</w:t></w:r></w:fldSimple>';
  files['word/footer1.xml']='<w:ftr xmlns:w="'+w+'">'+para(run(foot(e)+'                Trang ',false,20)+field('PAGE')+run('/')+field('NUMPAGES'))+'</w:ftr>';
- let body=table([[run(school.join('\n'),true,21)+br+run('NĂM HỌC '+e.year,true,21,true),run(grading?mark:heading,true,21)+br+run(timeText(e),false,19)+br+run('('+(grading?'Hướng dẫn chấm':'Đề thi')+' gồm có '+pad(pages.length)+' trang)',false,21)+br+run('Mã đề: '+e.code,true,22)]],[4270,5910]);
+ let body=table([[run(paperHeading(e),true,21)+br+run('NĂM HỌC '+e.year,true,21,true),run(grading?mark:heading,true,21)+br+run(timeText(e),false,19)+br+run('('+(grading?'Hướng dẫn chấm':'Đề thi')+' gồm có '+pad(pages.length)+' trang)',false,21)+br+run('Mã đề: '+e.code,true,22)]],[4270,5910]);
  if(!grading)body+=para(run(nameLine,true,22));
  pages.forEach(({items},i)=>{
   if(i)body+=para('<w:r><w:br w:type="page"/></w:r>');
