@@ -93,7 +93,7 @@ def dice(a, b):
     return 2 * len(a & b) / (len(a) + len(b)) if a and b else 0
 
 
-def audit(questions):
+def audit(questions, focus=()):
     original = json.loads(
         subprocess.check_output(["node", str(S.parents[1] / "test-lo02.cjs"), "--original"])
     )
@@ -118,6 +118,25 @@ def audit(questions):
         previous.append((q, f))
     assert len(pairs) == 164550
     print("So", len(pairs), "cặp. Mức gần cao nhất, đề, lời giải, cấu trúc, hai mã")
+    if focus:
+        targets = {"M1-L02-" + code for code in focus}
+        assert targets <= {q["id"] for q in questions}, "Mã không thuộc lô 02"
+        groups = {"kho cũ": [], "trong nhóm": [], "còn lại của lô 02": []}
+        previous_ids = {q["id"] for q in original}
+        for pair in pairs:
+            a, b = pair[-2:]
+            if a in targets and b in targets:
+                groups["trong nhóm"].append(pair)
+            elif a in targets or b in targets:
+                dest = "kho cũ" if b in previous_ids else "còn lại của lô 02"
+                groups[dest].append(pair)
+        for name, group in groups.items():
+            print(name, len(group), "cặp")
+            ranked = sorted(group, reverse=True)
+            for key in sorted(targets):
+                near = [p for p in ranked if key in p[-2:]][:3]
+                print(key, *(f"{p[5] if p[4] == key else p[4]} ({p[0]:.3f})" for p in near))
+        return
     for p in sorted(pairs, reverse=True)[:50]:
         print(*(round(x, 3) for x in p[:4]), *p[4:])
     for col in (1, 2):
@@ -129,7 +148,9 @@ def audit(questions):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pairs", action="store_true", help="Xếp hạng các cặp cần đọc lại")
-    if ap.parse_args().pairs:
-        audit(rows())
+    ap.add_argument("--focus", nargs="+", help="Rà riêng từng mã, ví dụ 04-027 04-029")
+    args = ap.parse_args()
+    if args.pairs or args.focus:
+        audit(rows(), args.focus)
     else:
         answers(rows())

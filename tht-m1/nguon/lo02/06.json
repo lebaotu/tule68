@@ -209,16 +209,16 @@
     "chuyenDe": "06",
     "dangBai": "Tháp số",
     "mucDo": "Cơ bản",
-    "coChe": "tháp hiệu",
-    "deBai": "Đáy tháp ghi 8, 3, 6. Mỗi ô trên bằng số lớn trừ số bé trong hai ô kề ngay dưới. Đỉnh ghi mấy?",
+    "coChe": "kẹp ô đáy giữa hai giới hạn",
+    "deBai": "Tháp số có đáy là 1, ô trống, 8. Tầng giữa ghi 3 ở bên trái và 5 ở bên phải, đỉnh ghi 4. Số ở mỗi ô phía trên phải lớn hơn số bé và nhỏ hơn số lớn trong hai ô kề ngay dưới nó. Điền số tự nhiên nào vào ô trống?",
     "phuongAn": {
-      "A": "3",
-      "B": "8",
-      "C": "2",
-      "D": "5"
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "6"
     },
     "dapAn": "C",
-    "loiGiai": "Tầng giữa có 8 − 3 = 5 và 6 − 3 = 3. Lấy số lớn trừ số bé được 5 − 3 = 2."
+    "loiGiai": "Ở bên trái, 3 lớn hơn 1 nên số còn thiếu phải lớn hơn 3. Ở bên phải, 5 nhỏ hơn 8 nên số còn thiếu phải nhỏ hơn 5. Chỉ có số tự nhiên 4 nằm giữa 3 và 5. Đỉnh 4 cũng nằm giữa hai số ở tầng giữa, nên cách điền này hợp lệ."
   },
   {
     "id": "M1-L02-06-014",
@@ -260,11 +260,11 @@
     "chuyenDe": "06",
     "dangBai": "Tháp số",
     "mucDo": "Cơ bản",
-    "coChe": "tháp tích",
-    "deBai": "Mỗi ô trên tháp bằng tích hai ô kề ngay dưới. Đáy ghi 2, 3, 4. Đỉnh ghi mấy?",
+    "coChe": "xác định tầng bằng thứ tự lớn bé",
+    "deBai": "Điền các số từ 1 đến 6, mỗi số đúng một lần, vào tháp có 3 ô ở đáy, 2 ô ở tầng giữa và 1 ô ở đỉnh. Mỗi ô phía trên phải lớn hơn cả hai số trong hai ô kề ngay dưới nó. Trong tất cả các cách điền đúng, số 5 có thể nằm ở bao nhiêu vị trí khác nhau?",
     "phuongAn": {},
-    "dapAn": "72",
-    "loiGiai": "Hai tích ở tầng giữa là 2 × 3 = 6 và 3 × 4 = 12. Đỉnh ghi 6 × 12 = 72."
+    "dapAn": "2",
+    "loiGiai": "Đỉnh lớn hơn mọi số khác nên phải là 6. Nếu đặt 5 ở đáy thì ít nhất một ô tầng giữa phải lớn hơn 5, nhưng số 6 đã ở đỉnh. Vậy 5 chỉ có thể ở tầng giữa. Đặt 1, 2, 3 ở đáy và 6 ở đỉnh thì tầng giữa điền được cả (4, 5) lẫn (5, 4). Có đúng 2 vị trí."
   },
   {
     "id": "M1-L02-06-017",
@@ -569,11 +569,11 @@
     "chuyenDe": "06",
     "dangBai": "Bảng Sudoku",
     "mucDo": "Khá",
-    "coChe": "bảng chéo",
-    "deBai": "Bảng 3 × 3 có đủ 1, 2, 3 ở từng hàng và cột. Hàng trên ghi 1, 2, 3. Ô giữa bảng ghi 3. Tổng đường chéo từ trên phải xuống dưới trái bằng mấy?",
+    "coChe": "đổi nguyên hàng và kiểm tra khối",
+    "deBai": "Bốn hàng của một bảng từ trên xuống là (1, 2, 3, 4), (3, 4, 1, 2), (2, 1, 4, 3), (4, 3, 2, 1). Chọn hai hàng để đổi chỗ cho nhau, giữ nguyên thứ tự các số trong mỗi hàng. Có bao nhiêu cặp hàng đổi được mà mỗi hàng, mỗi cột và mỗi khối 2 × 2 ở bốn góc vẫn có đủ các số từ 1 đến 4?",
     "phuongAn": {},
-    "dapAn": "9",
-    "loiGiai": "Hàng giữa không đặt 1 ở đầu vì cột đầu có 1, nên hàng này là 2, 3, 1. Cột đầu còn thiếu 3 ở dưới. Đường chéo gồm ba số 3, tổng 9."
+    "dapAn": "4",
+    "loiGiai": "Đổi nguyên hàng luôn giữ đủ các số trong từng hàng và từng cột. Cần kiểm tra bốn khối. Đổi hàng 1 với 2 hoặc 3 với 4 thì các số trong mỗi khối vẫn ở trong khối ấy. Đổi hàng 1 với 3 hoặc 2 với 4 cũng được vì hai hàng đổi có cùng bộ số ở mỗi nửa hàng. Đổi hàng 1 với 4 làm khối trên trái lặp 3 và 4. Đổi hàng 2 với 3 làm khối đó lặp 1 và 2. Trong sáu cặp có đúng 4 cặp đổi được."
   },
   {
     "id": "M1-L02-06-039",
@@ -582,10 +582,10 @@
     "dangBai": "Bảng có tổng bằng nhau",
     "mucDo": "Khá",
     "coChe": "hai hàng lặp",
-    "deBai": "Hai hàng có tổng bằng nhau là (ô trống, ô trống, 7) và (ô trống, 5, 8). Mọi ô trống cùng một số. Tổng chung là mấy?",
+    "deBai": "Hai hàng có tổng bằng nhau là (ô trống, ô trống, 7) và (ô trống, 5, 8). Mọi ô trống cùng một số. Tổng của mỗi hàng là bao nhiêu?",
     "phuongAn": {},
     "dapAn": "19",
-    "loiGiai": "Bỏ một ô trống ở mỗi hàng. Một ô trống cộng 7 bằng 13 nên điền 6. Tổng chung là 6 + 13 = 19."
+    "loiGiai": "Bỏ một ô trống ở mỗi hàng. Một ô trống cộng 7 bằng 13 nên điền 6. Tổng của mỗi hàng là 6 + 13 = 19."
   },
   {
     "id": "M1-L02-06-040",

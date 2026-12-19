@@ -451,3 +451,91 @@ def switch(a):
 
 def goalgame(cards, need):
     return [x for x in cards if x >= need or not goalgame(set(cards) - {x}, need - x)]
+
+
+def wrong_flag():
+    """Thử sửa đúng một lá rồi kiểm ba nhóm có giống nhau không."""
+    flags = "VĐVX" + "VĐXX" + "VĐVX"
+    for i, old in enumerate(flags):
+        for new in "VĐX":
+            fixed = flags[:i] + new + flags[i + 1:]
+            if old != new and fixed[:4] == fixed[4:8] == fixed[8:]:
+                yield i + 1
+
+
+def x_pattern(n):
+    return sum(i == j or i + j == n - 1 for i, j in grid(n, 2))
+
+
+def tower_five():
+    positions = set()
+    for a, b, c, d, e, f in perm(range(1, 7)):
+        if d > max(a, b) and e > max(b, c) and f > max(d, e):
+            positions.add((a, b, c, d, e, f).index(5))
+    return len(positions)
+
+
+def valid_row_swaps():
+    rows = [(1, 2, 3, 4), (3, 4, 1, 2), (2, 1, 4, 3), (4, 3, 2, 1)]
+    return sum(sum(swaplist(rows.copy(), [(i, j)]), ()) in sudoku() for i, j in comb(R(4), 2))
+
+
+def return_walks(position, steps):
+    if steps == 0:
+        return int(position == (0, 0))
+    return sum(return_walks(p, steps - 1) for p in near(3, 3, position))
+
+
+def even_finish(left, taken, an):
+    if not left:
+        return taken % 2 == 0
+    # An cần một nước thắng, còn khi Bình đi thì phải chịu được mọi nước đáp.
+    return (any if an else all)(
+        even_finish(left - n, taken + n if an else taken, not an)
+        for n in (1, 2) if n <= left
+    )
+
+
+def even_openings():
+    wins = tuple(n for n in (1, 2) if even_finish(4 - n, n, False))
+    return {
+        (): "Không có cách nào",
+        (1,): "Chỉ lấy 1 viên",
+        (2,): "Chỉ lấy 2 viên",
+        (1, 2): "Lấy 1 hay 2 viên đều được",
+    }[wins]
+
+
+def imitate(order):
+    a, b = [5, 9, 2, 8, 6], [4, 2, 7, 3, 4]
+    return sum(a.pop(side) - b.pop(side) for side in order)
+
+
+def paper_regions():
+    # Dùng các đỉnh của hình vuông, hai trung điểm và giao điểm ở giữa.
+    # Một miền thêm cho mỗi cạnh khép chu trình trong đồ thị liên thông.
+    border = edges("AB BC CD DE EF FA")
+    cuts = edges("AG GD BG GE CG GF")
+    graph = border + cuts
+    vertices = set("".join(graph))
+    assert connected(vertices, graph)
+    return len(graph) - len(vertices) + 1
+
+
+def reading_times():
+    # Các khoảng nửa mở gồm các phút thực sự đọc, tính từ 8 giờ.
+    for duration in range(1, 51):
+        first = set(R(duration))
+        last = set(range(50 - duration, 50))
+        for start in range(1, 50 - duration):
+            middle = set(range(start, start + duration))
+            if len(first & middle) == 5 and len(middle & last) == 8 and not first & middle & last:
+                yield duration
+
+
+def shelf_after(reads):
+    books = list(range(1, 7))
+    for book in reads:
+        books.remove(book)
+        books.insert(0, book)
+    return books

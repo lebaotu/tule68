@@ -357,7 +357,7 @@
     "dangBai": "Dãy theo quy luật khác",
     "mucDo": "Khá",
     "coChe": "sai từ bước nào",
-    "deBai": "Theo luật, từ 2 cứ nhân đôi rồi bớt 1. Bạn ghi 2, 3, 5, 9, 16, 31. Cần sửa số 16 thành số nào để đúng tại bước đó, rồi tính lại phần sau?",
+    "deBai": "Theo luật, từ 2 cứ nhân đôi rồi bớt 1. Bạn ghi 2, 3, 5, 9, 16, 31. Cần sửa số 16 thành số nào để đúng quy luật tại bước đó?",
     "phuongAn": {
       "A": "18",
       "B": "15",
@@ -365,7 +365,7 @@
       "D": "19"
     },
     "dapAn": "C",
-    "loiGiai": "Đến 9, các bước đều khớp. Nhân 9 với 2 được 18 rồi bớt 1 thành 17. Sau đó phải ghi 33."
+    "loiGiai": "Đến 9, các bước đều khớp. Nhân 9 với 2 được 18 rồi bớt 1 còn 17. Vì vậy phải thay 16 bằng 17."
   },
   {
     "id": "M1-L02-04-025",
@@ -407,16 +407,16 @@
     "chuyenDe": "04",
     "dangBai": "Dãy lặp lại theo chu kỳ",
     "mucDo": "Khá",
-    "coChe": "đọc lệch điểm đầu",
-    "deBai": "Dải cờ lặp đỏ, xanh, vàng, xanh. Tính từ lá thứ 4 đến hết lá thứ 18 có mấy lá xanh?",
+    "coChe": "tìm sai lệch giữa ba lần lặp",
+    "deBai": "Lan xếp ba nhóm cờ giống hệt nhau, mỗi nhóm có bốn lá. Gió làm rơi đúng một lá. Lan đã cắm nhầm một lá khác màu với lá bị rơi vào đúng chỗ đó. Ba nhóm hiện là (vàng, đỏ, vàng, xanh), (vàng, đỏ, xanh, xanh), (vàng, đỏ, vàng, xanh). Đánh số các lá từ 1 đến 12 theo thứ tự đã ghi. Lá cắm nhầm ở vị trí nào?",
     "phuongAn": {
-      "A": "9",
+      "A": "3",
       "B": "6",
-      "C": "7",
-      "D": "8"
+      "C": "11",
+      "D": "7"
     },
     "dapAn": "D",
-    "loiGiai": "Cờ xanh ở các vị trí chẵn. Từ 4 đến 18 có các vị trí 4, 6, 8, 10, 12, 14, 16, 18, tức 8 lá."
+    "loiGiai": "Đặt ba nhóm thẳng hàng để so các lá cùng vị trí. Chỉ cột thứ ba có hai lá vàng và một lá xanh. Vì chỉ một lá bị thay sai màu nên lá xanh của nhóm thứ hai bị nhầm. Trước nhóm ấy có 4 lá, vậy vị trí cần tìm là 4 + 3 = 7."
   },
   {
     "id": "M1-L02-04-028",
@@ -441,16 +441,16 @@
     "chuyenDe": "04",
     "dangBai": "Dãy hình",
     "mucDo": "Khá",
-    "coChe": "nhánh tách",
-    "deBai": "Ngày đầu có một nhánh non. Sau mỗi đêm, mỗi nhánh non trở thành nhánh già và mọc hai nhánh non mới. Nhánh già giữ nguyên. Ngày thứ 5 có mấy nhánh già?",
+    "coChe": "hai đường chéo có chung ô hay không",
+    "deBai": "Hình đầu là bảng 2 × 2 ô vuông. Mỗi hình sau tăng thêm một hàng và một cột. Ở mỗi hình, tô các ô trên hai đường chéo nối các góc đối diện, ô chung chỉ tính một lần. Từ hình thứ nhất đến hình thứ sáu, có mấy lần số ô tô tăng đúng 3 so với hình ngay trước?",
     "phuongAn": {
-      "A": "8",
-      "B": "15",
-      "C": "16",
-      "D": "31"
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "5"
     },
     "dapAn": "B",
-    "loiGiai": "Các nhóm nhánh non của bốn ngày đầu có 1, 2, 4, 8 nhánh. Tất cả đã già vào ngày thứ 5, tổng 15."
+    "loiGiai": "Hai đường chéo mỗi đường đi qua số ô bằng số hàng. Khi số hàng lẻ, hai đường chung một ô giữa. Khi số hàng chẵn, chúng không chung ô nào. Các bảng có từ 2 đến 7 hàng lần lượt có 4, 5, 8, 9, 12, 13 ô tô. Chỉ từ 5 lên 8 và từ 9 lên 12 là tăng 3, tức 2 lần."
   },
   {
     "id": "M1-L02-04-030",
@@ -795,7 +795,7 @@
     "dangBai": "Dãy hình",
     "mucDo": "Nâng cao",
     "coChe": "ghép dải ô",
-    "deBai": "Dải đầu có 1 ô. Mỗi lượt đặt một bản sao dải hiện tại sau nó, cách đúng 1 ô trống. Cả các ô trống cũ cũng được sao chép. Sau 4 lượt có mấy ô trống?",
+    "deBai": "Dải đầu có đúng một ô đã tô, không có ô trống. Mỗi lượt đặt một bản sao dải hiện tại sau nó, cách đúng 1 ô trống. Cả các ô trống cũ cũng được sao chép. Sau 4 lượt có mấy ô trống?",
     "phuongAn": {},
     "dapAn": "15",
     "loiGiai": "Lượt đầu có 1 ô trống. Mỗi lượt sau có gấp đôi số trống cũ và thêm 1 ở giữa, nên lần lượt được 3, 7, 15 ô trống."

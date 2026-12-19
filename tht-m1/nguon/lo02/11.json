@@ -56,16 +56,16 @@
     "chuyenDe": "11",
     "dangBai": "Đếm hình",
     "mucDo": "Cơ bản",
-    "coChe": "đoạn thẳng",
-    "deBai": "Trên một đoạn thẳng đánh dấu thêm hai điểm khác nhau ở bên trong. Có mấy đoạn thẳng có hai đầu lấy trong bốn điểm kể cả hai đầu cũ?",
+    "coChe": "đếm các miền sau khi cắt qua giao điểm",
+    "deBai": "Trên tờ giấy hình vuông, kẻ hai đường chéo. Qua giao điểm của chúng, kẻ thêm một đoạn thẳng nối trung điểm cạnh trái với trung điểm cạnh phải. Cắt theo tất cả các nét vừa kẻ. Thu được mấy mảnh giấy rời?",
     "phuongAn": {
       "A": "6",
-      "B": "8",
-      "C": "3",
-      "D": "4"
+      "B": "4",
+      "C": "7",
+      "D": "8"
     },
     "dapAn": "A",
-    "loiGiai": "Từ điểm trái nhất có ba đoạn đi sang phải. Từ điểm kế có hai, điểm kế nữa có một. Tổng 3 + 2 + 1 = 6."
+    "loiGiai": "Hai đường chéo chia tờ giấy thành 4 tam giác. Đoạn thẳng mới đi qua đúng giao điểm nên chỉ chia đôi tam giác bên trái và tam giác bên phải. Tam giác phía trên và phía dưới vẫn nguyên. Có 2 + 2 + 1 + 1 = 6 mảnh."
   },
   {
     "id": "M1-L02-11-005",
@@ -90,16 +90,16 @@
     "chuyenDe": "11",
     "dangBai": "Đếm phần không được",
     "mucDo": "Cơ bản",
-    "coChe": "bớt màu cấm",
-    "deBai": "Có 3 màu để tô hai ô cạnh nhau, mỗi ô một màu. Cấm hai ô giống màu. Phân biệt trái và phải. Có mấy cách?",
+    "coChe": "đếm tổng bị thiếu khi hai cách cho cùng kết quả",
+    "deBai": "Túi trái có các thẻ 1, 3, 6. Túi phải có các thẻ 1, 3. Lấy một thẻ từ mỗi túi rồi cộng hai số. Trong các số từ 2 đến 9, có bao nhiêu số không thể là tổng nhận được?",
     "phuongAn": {
-      "A": "6",
-      "B": "3",
-      "C": "9",
+      "A": "3",
+      "B": "2",
+      "C": "4",
       "D": "5"
     },
     "dapAn": "A",
-    "loiGiai": "Nếu tô tự do có 3 × 3 = 9 cách. Ba cách cùng màu bị loại, còn 6 cách hợp lệ."
+    "loiGiai": "Nếu lấy 1 ở túi trái thì có tổng 2 hoặc 4. Lấy 3 thì có 4 hoặc 6. Lấy 6 thì có 7 hoặc 9. Tổng 4 có hai cách tạo nhưng chỉ tính một lần. Các số còn thiếu là 3, 5, 8, vậy có 3 số không thể nhận được."
   },
   {
     "id": "M1-L02-11-007",

@@ -210,7 +210,7 @@
     "dangBai": "Tổng không đổi, số lượng thay đổi đều",
     "mucDo": "Cơ bản",
     "coChe": "cắt giấy",
-    "deBai": "Có ba dải giấy rời. Mỗi lượt cắt một dải thành hai mảnh. Sau bao nhiêu lượt có đúng 17 mảnh, kể cả dải chưa cắt?",
+    "deBai": "Ban đầu có ba dải giấy rời, mỗi dải tính là một mảnh. Mỗi lượt chọn một mảnh bất kỳ đang có và cắt đôi mảnh đó. Sau bao nhiêu lượt thì có đúng 17 mảnh, kể cả những dải chưa cắt?",
     "phuongAn": {},
     "dapAn": "14",
     "loiGiai": "Một mảnh được thay bằng hai nên tăng đúng 1. Từ 3 đến 17 cần 14 lượt. Có thể cứ cắt đôi một mảnh bất kỳ."
@@ -323,7 +323,7 @@
     "dangBai": "Chiến thuật bắt chước",
     "mucDo": "Khá",
     "coChe": "chia đôi dải bằng thẻ",
-    "deBai": "Hàng có 6 ô trống đánh số từ trái. Hai bạn luân phiên đặt một thẻ che đúng hai ô trống liền nhau. Ai không đặt được thua. An đi trước. Để chắc thắng, thẻ đầu của An phải che ô có số nhỏ hơn là mấy?",
+    "deBai": "Có 6 ô trống thành một hàng, đánh số từ 1 đến 6 theo thứ tự từ trái sang phải. Hai bạn luân phiên đặt một thẻ che đúng hai ô trống liền nhau. Ai không đặt được thua. An đi trước. Để chắc thắng, An phải đặt thẻ đầu tiên che hai ô nào? Hãy chọn số của ô bên trái trong hai ô đó.",
     "phuongAn": {
       "A": "4",
       "B": "1",
@@ -331,7 +331,7 @@
       "D": "2"
     },
     "dapAn": "C",
-    "loiGiai": "Che 3 và 4 thì còn hai cặp tách rời. Bình chọn một cặp, An lấy cặp kia và thắng. Nếu che 1 và 2, Bình che 4 và 5, chỉ còn hai ô lẻ. Nếu che 2 và 3, Bình che 4 và 5, cũng còn hai ô lẻ. Đảo chiều xét hết hai cách còn lại. Vậy chỉ cặp 3 và 4 thắng."
+    "loiGiai": "Che 3 và 4 thì còn hai cặp tách rời. Bình chọn một cặp, An lấy cặp kia và thắng. Nếu che 1 và 2, Bình che 4 và 5, chỉ còn hai ô lẻ. Nếu che 2 và 3, Bình che 4 và 5, cũng còn hai ô lẻ. Đảo chiều xét hết hai cách còn lại. Vậy chỉ cặp 3 và 4 thắng. Ô bên trái là ô số 3."
   },
   {
     "id": "M1-L02-14-023",
@@ -390,16 +390,16 @@
     "chuyenDe": "14",
     "dangBai": "Trò chơi lấy sỏi",
     "mucDo": "Khá",
-    "coChe": "đi lùi đích",
-    "deBai": "Quân ở ô 1 trên đường từ 1 đến 10. An rồi Bình luân phiên tiến 2 hoặc 3 ô, không vượt 10. Ai không đi được thua. An cần tiến mấy ô đầu để chắc thắng?",
+    "coChe": "thắng theo số sỏi riêng chẵn hay lẻ",
+    "deBai": "Có 4 viên sỏi. An và Bình luân phiên lấy sỏi, An đi trước. Mỗi lượt lấy 1 hoặc 2 viên, không được lấy quá số còn lại. Khi hết sỏi, An thắng nếu số sỏi của riêng An là số chẵn, còn nếu là số lẻ thì Bình thắng. An có thể bảo đảm thắng bằng cách nào ở lượt đầu?",
     "phuongAn": {
-      "A": "1",
-      "B": "4",
-      "C": "2",
-      "D": "3"
+      "A": "Chỉ lấy 2 viên",
+      "B": "Lấy 1 hay 2 viên đều được",
+      "C": "Không có cách nào",
+      "D": "Chỉ lấy 1 viên"
     },
     "dapAn": "D",
-    "loiGiai": "Cách đích 0 hoặc 1 thì thua. Cách 2, 3, 4 đều có cách để lại 0 hoặc 1. Cách 5 hay 6 sẽ phải đưa bạn kia đến khoảng 2, 3 hoặc 4. Từ vị trí cách đích 9 ô, tiến 3 để còn 6. Tiến 2 thì đối thủ tiến 2 để lại 5."
+    "loiGiai": "An lấy 1 viên trước. Nếu Bình lấy 2, An lấy viên cuối. Nếu Bình lấy 1, An lấy thêm 1 và để Bình lấy viên cuối. Cả hai trường hợp An đều có 2 viên nên thắng. Nếu An lấy 2 ngay đầu, Bình có thể lấy 1, buộc An lấy viên cuối và có 3 viên. Vậy chỉ lấy 1 viên đầu là chắc thắng."
   },
   {
     "id": "M1-L02-14-027",
@@ -599,7 +599,7 @@
     "dangBai": "Tô màu bàn cờ",
     "mucDo": "Nâng cao",
     "coChe": "lật khối vuông",
-    "deBai": "Bảng 3 × 3 toàn trắng. Mỗi lượt chọn một khối 2 × 2 bất kỳ và đảo màu cả bốn ô, trắng thành đen và ngược lại. Sau bao nhiêu lượt tùy ý, có thể có nhiều nhất mấy ô đen?",
+    "deBai": "Bảng 3 × 3 toàn trắng. Mỗi lượt chọn một khối 2 × 2 bất kỳ và đảo màu cả bốn ô, trắng thành đen và ngược lại. Sau một số lượt tùy ý, trên bảng có thể có nhiều nhất bao nhiêu ô đen?",
     "phuongAn": {
       "A": "4",
       "B": "7",
@@ -632,16 +632,16 @@
     "chuyenDe": "14",
     "dangBai": "Chiến thuật bắt chước",
     "mucDo": "Nâng cao",
-    "coChe": "chia đôi thẻ",
-    "deBai": "Bày 9 thẻ từ 1 đến 9. An rồi Bình luân phiên lấy một thẻ đến hết. An lấy 5 trước rồi đáp để thẻ của mình và thẻ Bình vừa lấy có tổng 10. Ai có tổng điểm cao hơn thắng. Bình có thể thắng với nhiều nhất bao nhiêu điểm?",
+    "coChe": "chọn hai đầu hàng khi đối thủ bắt chước",
+    "deBai": "An có hàng thẻ điểm (5, 9, 2, 8, 6), Bình có hàng (4, 2, 7, 3, 4), đều ghi từ trái sang phải. Hai hàng được đặt song song và hai bạn nhìn từ cùng một phía. Mỗi vòng An lấy một thẻ ở đầu trái hoặc đầu phải hàng mình. Bình phải lấy một thẻ ở cùng phía của hàng Bình. Thẻ lấy ra được giữ riêng. Sau đúng 3 vòng, ai có tổng điểm đã lấy lớn hơn thì thắng, bằng nhau thì hòa. An có thể thắng với cách biệt lớn nhất bao nhiêu điểm?",
     "phuongAn": {
-      "A": "25",
-      "B": "35",
-      "C": "29",
-      "D": "30"
+      "A": "8",
+      "B": "12",
+      "C": "14",
+      "D": "10"
     },
     "dapAn": "D",
-    "loiGiai": "Sau thẻ 5 còn bốn cặp tổng 10. Mỗi lần Bình mở một cặp, An lấy nốt thẻ kia nên Bình lấy đúng một thẻ mỗi cặp. Chọn 9, 8, 7, 6 đều là các số lớn hơn trong cặp, Bình được tối đa 30, thắng An được 15."
+    "loiGiai": "Vì Bình luôn lấy cùng phía, hai bạn lấy thẻ ở cùng vị trí ban đầu. Ba lần lấy chia thành bốn trường hợp. Lấy cả ba bên trái, An được 16 và Bình được 13, hơn 3. Lấy hai trái và một phải, An được 20 và Bình được 10, hơn 10. Lấy một trái và hai phải, An được 19 và Bình được 11, hơn 8. Lấy cả ba bên phải, An được 16 và Bình được 14, hơn 2. Thay đổi thứ tự lấy mà giữ số lần lấy mỗi phía vẫn cho cùng bộ thẻ. Vậy cách biệt lớn nhất là 10 điểm, đạt khi An lấy trái, trái, phải."
   },
   {
     "id": "M1-L02-14-043",

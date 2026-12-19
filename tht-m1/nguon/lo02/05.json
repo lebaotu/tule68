@@ -90,11 +90,11 @@
     "chuyenDe": "05",
     "dangBai": "Tính giờ và khoảng thời gian",
     "mucDo": "Cơ bản",
-    "coChe": "tính ngược",
-    "deBai": "Một chuyến xe chạy 35 phút, đến lúc 14 giờ 20. Xe rời bến lúc 13 giờ bao nhiêu phút?",
+    "coChe": "đổi đơn vị trên đồng hồ bấm giờ",
+    "deBai": "Đồng hồ bấm giờ của cô giáo chỉ 2 phút 08 giây khi Mai vừa chạy xong một số vòng sân. Mỗi vòng Mai chạy đúng 32 giây, không nghỉ. Cô bấm giờ ngay khi Mai bắt đầu vòng đầu tiên. Mai đã chạy được mấy vòng?",
     "phuongAn": {},
-    "dapAn": "45",
-    "loiGiai": "Lùi 20 phút từ 14 giờ 20 về 14 giờ. Còn 15 phút phải lùi tiếp, được 13 giờ 45."
+    "dapAn": "4",
+    "loiGiai": "Đổi 2 phút ra 120 giây rồi cộng thêm 8 giây, được 128 giây. Mỗi vòng mất 32 giây nên Mai chạy được 128 : 32 = 4 vòng."
   },
   {
     "id": "M1-L02-05-007",
@@ -190,7 +190,7 @@
     "dangBai": "Tìm thứ của một ngày",
     "mucDo": "Khá",
     "coChe": "ngày trực",
-    "deBai": "Thứ Hai ngày 1, Lan trực lần đầu. Cứ sau 3 ngày Lan lại trực, kể cả cuối tuần. Lần đầu Lan trực vào Chủ nhật là ngày mấy?",
+    "deBai": "Thứ Hai ngày 1, Lan trực lần đầu. Lan trực lại vào ngày 4 và cứ cách đúng 3 ngày lại trực một lần, kể cả cuối tuần. Lần đầu Lan trực vào Chủ nhật là ngày mấy?",
     "phuongAn": {
       "A": "7",
       "B": "10",
@@ -276,16 +276,16 @@
     "chuyenDe": "05",
     "dangBai": "Tính giờ và khoảng thời gian",
     "mucDo": "Nâng cao",
-    "coChe": "chuyến cuối",
-    "deBai": "Xe khởi hành từ 7 giờ 10, sau mỗi 18 phút lại có một chuyến. Đi mất 25 phút. Muốn đến chậm nhất 9 giờ, có thể lên chuyến thứ mấy muộn nhất, tính chuyến đầu là thứ nhất?",
+    "coChe": "tính thời lượng khi ba ca chồng nhau",
+    "deBai": "Ba nhóm đọc sách lần lượt bắt đầu theo thứ tự nhóm Một, Hai, Ba. Mỗi nhóm đọc liên tục một ca. Ba ca dài bằng nhau. Nhóm Một bắt đầu lúc 8 giờ, nhóm Ba kết thúc lúc 8 giờ 50. Nhóm Một và Hai cùng đọc trong 5 phút, nhóm Hai và Ba cùng đọc trong 8 phút. Không có lúc nào cả ba cùng đọc. Mỗi nhóm đọc bao nhiêu phút?",
     "phuongAn": {
-      "A": "4",
-      "B": "5",
-      "C": "6",
-      "D": "7"
+      "A": "17",
+      "B": "21",
+      "C": "25",
+      "D": "29"
     },
     "dapAn": "B",
-    "loiGiai": "Phải rời bến chậm nhất 8 giờ 35, tức sau chuyến đầu 85 phút. Bốn khoảng mất 72 phút, năm khoảng mất 90 phút thì muộn. Chuyến thứ 5 đi lúc 8 giờ 22, tới 8 giờ 47, vừa kịp."
+    "loiGiai": "Trong 50 phút từ đầu đến cuối, luôn có nhóm đọc vì các ca nối tiếp đều có thời gian chung. Nếu cộng thời gian đọc của ba nhóm thì 5 phút đọc chung của nhóm Một và Hai cùng 8 phút đọc chung của nhóm Hai và Ba phải được tính thêm một lần nữa. Tổng là 50 + 5 + 8 = 63 phút. Mỗi nhóm đọc 63 : 3 = 21 phút. Kiểm tra bằng ba ca bắt đầu lúc 8 giờ, 8 giờ 16 và 8 giờ 29, ca cuối kết thúc đúng 8 giờ 50."
   },
   {
     "id": "M1-L02-05-020",
@@ -294,7 +294,7 @@
     "dangBai": "Đồng hồ chạy sai và đồng hồ điện tử",
     "mucDo": "Nâng cao",
     "coChe": "hai đồng lệch",
-    "deBai": "Hai đồng hồ đặt đúng cùng lúc. Mỗi giờ thật, đồng thứ nhất nhanh 2 phút, đồng thứ hai chậm 3 phút, cả hai chạy đều. Sau bao nhiêu phút thật chúng lệch nhau lần đầu 15 phút?",
+    "deBai": "Hai đồng hồ được đặt đúng giờ cùng lúc và đều chạy với tốc độ không đổi. Trong mỗi giờ thật, đồng hồ thứ nhất chạy được 62 phút, đồng hồ thứ hai chạy được 57 phút. Tính từ lúc đặt, sau bao nhiêu phút thật thì đồng hồ thứ nhất đã chạy nhiều hơn đồng hồ thứ hai đúng 15 phút?",
     "phuongAn": {
       "A": "180",
       "B": "120",
@@ -302,7 +302,7 @@
       "D": "300"
     },
     "dapAn": "A",
-    "loiGiai": "Mỗi giờ thật độ lệch tăng 2 + 3 = 5 phút. Vì chạy đều nên sau đúng 15 : 5 = 3 giờ mới lệch 15 phút. Đổi ra 180 phút."
+    "loiGiai": "Mỗi giờ thật độ lệch tăng 62 − 57 = 5 phút. Vì chạy đều nên sau đúng 15 : 5 = 3 giờ mới lệch 15 phút. Đổi ra 180 phút."
   },
   {
     "id": "M1-L02-05-021",

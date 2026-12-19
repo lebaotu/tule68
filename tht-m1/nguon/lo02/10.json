@@ -344,11 +344,11 @@
     "chuyenDe": "10",
     "dangBai": "Đếm số đường đi",
     "mucDo": "Khá",
-    "coChe": "đi không lặp",
-    "deBai": "Các đoạn hai chiều là AB, AC, BC, BD, CD. Có mấy đường từ A đến D không đi qua điểm nào hai lần?",
+    "coChe": "phân loại đường khép theo ô sau hai bước",
+    "deBai": "Trên bảng 3 × 3, một quân xuất phát ở ô góc trên trái. Mỗi bước sang một ô chung cạnh, không ra ngoài bảng. Quân được qua lại ô cũ, kể cả ô xuất phát. Có bao nhiêu cách đi đúng 4 bước để kết thúc ở ô xuất phát? Hai cách khác nhau nếu ở ít nhất một bước, quân đến hai ô khác nhau.",
     "phuongAn": {},
-    "dapAn": "4",
-    "loiGiai": "Đi qua B trước có thể đến D ngay hoặc qua C rồi tới D. Qua C trước cũng có hai cách tương tự. Đã hết lựa chọn nên có 4 đường."
+    "dapAn": "10",
+    "loiGiai": "Xét chỗ đứng sau hai bước. Nếu đã về góc đầu thì có 2 cách đi ra rồi về, và 2 cách như thế cho hai bước cuối, được 4 cách. Nếu ở ô giữa bảng thì có 2 cách tới đó và 2 cách về góc, thêm 4 cách. Nếu ở góc trên phải hoặc góc dưới trái thì mỗi góc chỉ có một đường đi thẳng rồi quay về, thêm 2 cách. Hai bước đầu chỉ có thể dẫn tới các ô vừa kể. Tổng là 4 + 4 + 2 = 10 cách."
   },
   {
     "id": "M1-L02-10-024",

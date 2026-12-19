@@ -32,9 +32,9 @@ def compute():
     yield "M1-L02-04-026", one(
         x for x in range(4, 17, 3) if sum(y for y in range(4, 17, 3) if y != x) == 37
     )
-    yield "M1-L02-04-027", ("ĐXVX" * 5)[3:18].count("X")
+    yield "M1-L02-04-027", one(wrong_flag())
     yield "M1-L02-04-028", rec([16], 5, lambda a: a[-1] + int(str(a[-1])[-1]))[-1]
-    yield "M1-L02-04-029", rec([(1, 0)], 5, lambda a: (2 * a[-1][0], sum(a[-1])))[-1][1]
+    yield "M1-L02-04-029", sum(x_pattern(n + 1) - x_pattern(n) == 3 for n in range(2, 7))
     yield "M1-L02-04-030", sum(i * 6 for i in R(6)) - sum(i * 2 for i in R(6))
     yield "M1-L02-04-031", next(
         i + 1
@@ -90,10 +90,10 @@ def compute():
     yield "M1-L02-06-010", one(a[5] for a in sudoku() if a[:2] == (3, 4) and a[4] == 2)
     yield "M1-L02-06-011", one(x - 5 for x in R(14) if x + 5 == 13)
     yield "M1-L02-06-012", one(k for k, f in ops.items() if f(f(8, 2), 2) == 2)
-    yield "M1-L02-06-013", tower([8, 3, 6], lambda x, y: abs(x - y))
+    yield "M1-L02-06-013", one(x for x in R(9) if min(1, x) < 3 < max(1, x) and min(x, 8) < 5 < max(x, 8))
     yield "M1-L02-06-014", one(x for x in R(9) if 8 - x + 6 == 3 + x + 5)
     yield "M1-L02-06-015", one(x for x, y in grid(18, 2) if x + y == 11 and 2 * x + y == 17)
-    yield "M1-L02-06-016", tower([2, 3, 4], mul)
+    yield "M1-L02-06-016", tower_five()
     yield "M1-L02-06-017", one(sum(p[:3]) for p in perm([1, 2, 3, 4, 5, 7]) if sum(p[:3]) == sum(p[3:]))
     yield "M1-L02-06-018", sum(([4, 9] * 3)[i] for i in [1, -1])
     yield "M1-L02-06-019", one(
@@ -128,7 +128,7 @@ def compute():
     yield "M1-L02-06-035", one(x for x, y in grid(21, 2) if 2 * x == 3 * y and x + y == 20)
     yield "M1-L02-06-036", sum(8 + 3 * a + 2 * b + c == 8 for a, b, c in product([1, -1], repeat=3))
     yield "M1-L02-06-037", tower([2, 6, 10, 14], lambda x, y: (x + y) / 2)
-    yield "M1-L02-06-038", one(a[2] + a[4] + a[6] for a in latin(3) if a[:3] == (1, 2, 3) and a[4] == 3)
+    yield "M1-L02-06-038", valid_row_swaps()
     yield "M1-L02-06-039", one(x + 13 for x in R(20) if 2 * x + 7 == x + 13)
     yield "M1-L02-06-040", one(
         c for a, b, c, d, e in perm([2, 4, 6, 8, 10]) if a + b + c == c + d + e == 18
@@ -222,7 +222,7 @@ def compute():
     yield "M1-L02-14-023", min(i for i in R(6) if 15 - 3 * i == 3 + 3 * i)
     yield "M1-L02-14-024", sum(set(p) == {1, 2} for p in comb([1, 2, 3], 2))
     yield "M1-L02-14-025", domino(4, 4, (0, 15))
-    yield "M1-L02-14-026", one(wins(9, (2, 3)))
+    yield "M1-L02-14-026", even_openings()
     yield "M1-L02-14-027", one(mergevals((1, 3, 5, 7, 9), lambda a, b: a + b + 2))
     yield "M1-L02-14-028", len({(4 * i - 8 * j) % 12 for i, j in grid(13, 2)})
     yield "M1-L02-14-029", min(sum(p) for p in product([1, 6], [2, 5], [3, 4]) if sum(p) > 21 - sum(p))
@@ -245,7 +245,7 @@ def compute():
         bin(x).count("1") for x, d in bfs(0, lambda a: [a ^ (27 << i) for i in (0, 1, 3, 4)])
     )
     yield "M1-L02-14-041", one(track(0, 8, (1, 2), (4,)))
-    yield "M1-L02-14-042", max(sum(p) for p in product([1, 9], [2, 8], [3, 7], [4, 6]))
+    yield "M1-L02-14-042", max(imitate(p) for p in product((0, -1), repeat=3))
     yield "M1-L02-14-043", max(k + 1 for k in R(23) if k + 1 <= 23 - k)
     yield "M1-L02-14-044", dist(0, 33, tuple(3 << i for i in R(5)))
     yield "M1-L02-14-045", blocks()
@@ -309,7 +309,7 @@ def compute():
     yield "M1-L02-10-020", strokes("AB BC CD DA AE EC BE ED")
     yield "M1-L02-10-021", len(edges("AB BC CD DE EF FA AD BE CF")[2:])
     yield "M1-L02-10-022", min(sum(p) + sum(q) for p in perm([4, 6]) for q in perm([2, 3, 5], 2))
-    yield "M1-L02-10-023", len(paths("AB AC BC BD CD"))
+    yield "M1-L02-10-023", return_walks((0, 0), 4)
     yield "M1-L02-10-024", rounds(4)
     yield "M1-L02-10-025", one(i for i in R(7) if sum([1, 1, 2, 2, 3, 3, i]) == 16)
     yield "M1-L02-10-026", routes(4, 4, ((1, 1),))
@@ -331,9 +331,9 @@ def compute():
     yield "M1-L02-11-001", sum(b == 0 or d == 0 for b, d in grid(2, 2))
     yield "M1-L02-11-002", len(list(perm(R(4), 2)))
     yield "M1-L02-11-003", sum(a + b == 7 for a, b in comb(range(1, 7), 2))
-    yield "M1-L02-11-004", len(list(comb(R(4), 2)))
+    yield "M1-L02-11-004", paper_regions()
     yield "M1-L02-11-005", len(set(R(12)) ^ set(range(7, 15)))
-    yield "M1-L02-11-006", sum(x != y for x, y in grid(3, 2))
+    yield "M1-L02-11-006", len(set(range(2, 10)) - {a + b for a in (1, 3, 6) for b in (1, 3)})
     yield "M1-L02-11-007", sum(
         x2 - x1 == y2 - y1 for x1, x2 in comb(R(4), 2) for y1, y2 in comb(R(3), 2)
     )
@@ -381,7 +381,7 @@ def compute():
     yield "M1-L02-05-003", 12 + len(range(7)) + 1
     yield "M1-L02-05-004", min((3 - 0) % 12, (0 - 3) % 12)
     yield "M1-L02-05-005", (9 * 60 + 3 - 8) % 60
-    yield "M1-L02-05-006", one(m for m in R(60) if 13 * 60 + m + 35 == 14 * 60 + 20)
+    yield "M1-L02-05-006", one(n for n in R(10) if divmod(32 * n, 60) == (2, 8))
     yield "M1-L02-05-007", len(range(8, 22))
     yield "M1-L02-05-008", next(i for i in range(1, 8) if (4 + i) % 7 == 0)
     yield "M1-L02-05-009", sum(a != b for a, b in zip("0959", "1000"))
@@ -398,7 +398,7 @@ def compute():
         for a in R(7)
         if all(sum((a + i) % 7 == x for i in R(31)) == 5 for x in [2, 3, 4])
     )
-    yield "M1-L02-05-019", max(i + 1 for i in R(10) if 430 + 18 * i + 25 <= 540)
+    yield "M1-L02-05-019", one(reading_times())
     yield "M1-L02-05-020", next(m for m in R(301) if 62 * m - 57 * m == 15 * 60)
     yield "M1-L02-05-021", min((x - y) % 360 for x, y in perm([6 * 40, (60 + 40) / 2]))
     yield "M1-L02-05-022", one(
@@ -424,7 +424,7 @@ def compute():
     yield "M1-L02-08-012", sum(bubble([4, 2, 5, 1, 3])[:2])
     yield "M1-L02-08-013", buttons(1, 7, lambda x: [x * 2, x - 1])
     yield "M1-L02-08-014", firstwalk(9, 9, (4 - 1 + 3, 4 + 2 - 4), (4, 4))
-    yield "M1-L02-08-015", list(reversed([1, 2, 3, 4, 5][:4]))[1]
+    yield "M1-L02-08-015", shelf_after([4, 2, 5, 4, 2]).index(1) + 1
     yield "M1-L02-08-016", rec([[6, 3, 8, 2, 5, 1]], 3, lambda a: a[-1][::2] + a[-1][1::2])[-1][1]
     yield "M1-L02-08-017", sum((i + 4 if i % 2 else i // 2) == 9 for i in R(20))
     yield "M1-L02-08-018", 28 - rec(

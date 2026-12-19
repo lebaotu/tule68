@@ -33,7 +33,7 @@ Bộ dựng đối chiếu văn bản với toàn bộ 430 bản ghi cũ, bản 
 |06-033 và V2-05-20|Tổng toàn bảng từ ba hàng đã biết để bù cột, so với suy tổng chung chưa biết từ nhiều ô khuyết.|
 |06-044 và 06-050|Đếm các hàng có thể mở rộng thành bảng đầy đủ, so với tính tổng bốn góc cố định bằng cột.|
 |10-026 và 10-032|Tránh một ô bắt buộc hai bước đầu cùng chiều, so với ghé đúng một trong hai ô và tách nhánh.|
-|14-026 và 14-041|Thế không còn đủ bước để đi, so với ô cấm ở giữa làm mất nước đáp.|
+|14-026 và 14-041|Thắng theo tính chẵn lẻ của số sỏi cá nhân, so với ô cấm ở giữa làm mất nước đáp.|
 |14-003 và 14-013|Gom ba nhóm đến khi không đủ nhóm và xét số dư, so với đếm số nhát cắt cần để đạt số mảnh đã cho.|
 
 ## Chạy từ gốc kho
@@ -45,6 +45,7 @@ python scripts/build_m1_lo02.py
 python scripts/build_m1_lo02.py --check
 python tht-m1/nguon/lo02/check.py
 python tht-m1/nguon/lo02/check.py --pairs
+python tht-m1/nguon/lo02/check.py --focus 04-027 04-029 06-013 06-016 06-038 10-023 14-026 14-042 11-004 11-006 05-019 05-006 08-015
 node tht-m1/test-lo02.cjs
 python scripts/build_m1_lo01.py --check
 python tht-m1/nguon/lo01/check07-source.py
@@ -68,3 +69,11 @@ python scripts/test_m1_unit.py
 - Hồi quy chọn đề đạt 45 đề, đồng bộ đạt 8 ca mô phỏng, bộ sinh đạt 27.000 trường hợp. Chromium cục bộ chỉ dùng cấu hình thử có sẵn ở 390 và 1280 px. Đã chạy lô 01, lô 02, Soạn đề nhanh và bộ kiểm chức năng cũ. Đã kiểm kho chuẩn, kho đã sửa V2-05-01, đã xóa bản gốc, thiếu một câu lô 01, kho cá nhân và kho xuất đã nhúng ảnh. Đã mở đề lịch sử chứa nguyên văn bản cũ và kiểm bản lưu sau nâng cấp.
 - Riêng lô 02 đã bấm tạo ba đề nhanh 12 + 8 câu theo 04, 06, 14 ở mỗi chiều rộng rồi vào lại và mở từng đề, đối chiếu cả hai phần. Với đề chuyên đề 14, bấm In có chặn hộp thoại, kết xuất bản in bằng Chromium và đối chiếu đoạn đầu của từng câu mới. Ở hướng dẫn chấm, kiểm khối nội dung trong trang, đọc lời giải trong XML của DOCX, mở PDF đã tải để đối chiếu số trang và kiểm ảnh từng trang.
 - Chưa in máy thật, chưa mở bằng Microsoft Word trên máy thật, chưa rà bằng mắt toàn bộ các trang PDF, chưa thử Drive thật hoặc thiết bị di động thật. Đề nghị D đọc độc lập độ rõ và độ khó trước khi quyết định tích hợp.
+
+## Kiểm lại sau góp ý của D trên PR 44
+
+Đối chiếu với `9cf231a` cho thấy 13 câu thay cách giải và 9 câu chỉ sửa cách diễn đạt. Cả 300 mã vẫn giữ nguyên chuyên đề, dạng bài, mức và phần. [Ma trận](MA_TRAN.md) nêu cách giải mới theo mã.
+
+- Đã dựng lại, chạy `--check`, tính lại 300/300 kết quả và duyệt lại V2-05-01. Với 06-016, duyệt các hoán vị của sáu số. Với 14-026, xét mọi lựa chọn của Bình. Với 14-042, thử đủ tám thứ tự lấy trái hoặc phải. Bài 11-004 dùng đồ thị để kiểm số miền độc lập với cách cắt giấy trong lời giải dành cho học sinh.
+- Đã chạy `--focus` cho đủ 13 mã. Trong 164.550 cặp được tính có 5.187 cặp với kho cũ, 78 cặp nội bộ nhóm thay và 3.731 cặp với 287 câu khác của lô 02. Đã đọc lại các trường hợp gần. Ví dụ 06-013 và 06-016 cùng dùng tháp nhưng một bài kẹp số giữa hai giới hạn, bài kia loại tầng và chứng minh cả hai vị trí khả dĩ. Câu 10-023 xét tất cả ô có thể qua ở bước hai khi quay về điểm đầu. Câu cũ V2-15-16 có điểm trung gian ấn định và chỉ được đi theo hai hướng.
+- Đã chạy lại `test-lo01.cjs`, `test-lo02.cjs`, `test-exam.cjs`, `test-sync.cjs`, `test_m1_quick.py` và `test_m1_lo02.py`. Kết quả vẫn là 700 câu chọn được, 63 tổ hợp lô 02, 45 đề hồi quy, 8 ca đồng bộ mô phỏng đều đạt. Trên Chromium đã bấm soạn nhanh nhóm 06 Cơ bản 15 + 10 câu, kiểm nội dung, đáp án sau đảo và hướng dẫn chấm của 06-013 (4) và 06-016 (2). Đã chạy lại các ca kho, lịch sử, in, Word và PDF của bộ lô 02 cùng kiểm nhanh ở 390 và 1280 px. Những kiểm khác ở mục trước là kết quả của lần dựng ban đầu.

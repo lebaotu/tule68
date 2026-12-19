@@ -75,6 +75,32 @@ def migration(browser, url):
         print("Đạt kiểm tra kho", scenario, flush=True)
 
 
+def revised_towers(browser, url):
+    # Chọn hết nhóm Cơ bản của 06 để chắc chắn có cả hai câu tháp vừa thay.
+    p = browser.new_page()
+    enter(p, url)
+    p.select_option("#quickTopic", "06")
+    p.select_option("#quickLevel", "Cơ bản")
+    p.fill("#one", "15")
+    p.fill("#three", "10")
+    p.click("#quickCreate")
+    p.locator("#tools").wait_for()
+    parts = p.evaluate("exam.parts")
+    assert list(map(len, parts)) == [15, 10]
+    checks = [("M1-L02-06-013", "4", "lớn hơn số bé"), ("M1-L02-06-016", "2", "vị trí khác nhau")]
+    for part, (code, answer, phrase) in zip(parts, checks):
+        q, = [row for row in part if row["id"] == code]
+        assert q["phuongAn"].get(q["dapAn"], q["dapAn"]) == answer
+        assert phrase in q["deBai"] and phrase in p.locator("#pages").inner_text()
+    p.click("nav button:nth-child(3)")
+    p.locator(".paper-solution").first.wait_for()
+    body = p.locator("#pages").inner_text()
+    for phrase in ("số còn thiếu phải nhỏ hơn 5", "Đỉnh lớn hơn mọi số khác"):
+        assert phrase in body
+    print("Đề nhanh 06 Cơ bản 15 + 10 chứa 06-013 và 06-016, đúng đề và hướng dẫn chấm.", flush=True)
+    p.close()
+
+
 def draw(browser, url, width):
     p = browser.new_page(viewport={"width": width, "height": 960}, accept_downloads=True)
     errors = []
@@ -147,6 +173,7 @@ if __name__ == "__main__":
                 browser = pw.chromium.launch(
                     executable_path=environ.get("M1_CHROMIUM"), args=["--no-sandbox"]
                 )
+                revised_towers(browser, url)
                 migration(browser, url)
                 for width in (390, 1280):
                     draw(browser, url, width)
