@@ -14,7 +14,7 @@ const check = (html, exam, unit) => {
   const plain = s => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
   const section = html.match(/class="ep-top-left">([\s\S]*?)<div class="ep-top-line"/);
   assert.ok(section,exam.code);
-  const lines = Array.from(section[1].matchAll(/<(?:b|span)>(.*?)<\/(?:b|span)>/g), m=>plain(m[1]));
+  const lines = Array.from(section[1].matchAll(/<b>(.*?)<\/b>/g), m=>plain(m[1]));
   const expected = [unit === undefined ? school : unit,'Hội thi Tin học trẻ','NĂM HỌC '+year].filter(Boolean).map(line=>line.toLocaleUpperCase('vi-VN'));
   assert.deepEqual(lines,expected,exam.code);
   const meta = html.match(/class="ep-exam-sub">([\s\S]*?)<\/div>/);
