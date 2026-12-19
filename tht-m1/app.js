@@ -269,15 +269,15 @@ function tab(i){
  scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
-for(const id of ['difficulty','level','grade'])fill(id,levels,id!=='grade');
+for(const id of ['difficulty','quickLevel','level','grade'])fill(id,levels,id!=='grade');
 fill('topic',keys,true);fill('category',keys);fill('type',kinds(),true);fill('status',states,true);fill('state',states);
 $('topics').innerHTML=keys.map(k=>'<label><b>'+k+'</b><div><strong class="topic-name">'+t(M1_TOPICS[k][0])+'</strong><span id="cap'+k+'"></span></div><input id="qty'+k+'" min="0" type="number" value="0"></label>').join('');
 const target=()=>[+val('one'),+val('three')];
 const quota=()=>keys.map(k=>+val('qty'+k));
-let examError;
+let examError, quickError;
 function total(clear=true){
  const n=quota().reduce((s,x)=>s+x,0);
- $('sum').textContent=t('Đã phân bổ {0} / {1} câu',n,target()[0]+target()[1]);if(clear){examError=null;$('error').textContent=''}
+ $('sum').textContent=t('Đã phân bổ {0} / {1} câu',n,target()[0]+target()[1]);if(clear){examError=quickError=null;$('error').textContent=$('quickError').textContent=''}
 }
 function examConfig(){
  const [partI,partII]=target();
@@ -300,34 +300,73 @@ function refresh(reallocate=true){
  total(reallocate);
 }
 $('topics').oninput=()=>{auto=false;total()};
-for(const id of ['one','three','difficulty'])$(id).oninput=()=>refresh();
+for(const id of ['one','three'])$(id).oninput=()=>refresh();
 $('even').onclick=()=>{auto=true;refresh()};
-fill('focusTopic',keys,true);
-$('focusTopic').onchange=$('even').onclick;
+fill('focusTopic',keys,true);fill('quickTopic',keys,true);
+for(const [quick,manual] of [['quickLevel','difficulty'],['quickTopic','focusTopic']]){
+ $(quick).onchange=()=>{$(manual).value=val(quick);$('even').click()};
+ $(manual).onchange=()=>{$(quick).value=val(manual);if(manual==='focusTopic')$('even').click();else refresh()};
+}
 $('mode').onchange=()=>refresh();
-$('create').onclick=async()=>{
- $('create').disabled=true;
- const unitAtCreation=draftUnit;
+let creatingMode=null;
+function creationLabels(){
+ $('create').textContent=t(creatingMode==='manual'?'Đang kiểm tra…':'Tạo đề thi →');
+ $('quickAction').textContent=t(creatingMode==='quick'?'Đang tạo đề…':'Tạo đề ngẫu nhiên theo mức');
+}
+async function findExistingExam(key,requireRemote=false){
+ let saved=await examStore.get(db,key);
+ if(!saved&&key.every(Boolean)&&syncConfigured()&&navigator.onLine){
+  const verified=await runSync('get',key);
+  if(requireRemote&&!verified)throw examFailure('Chưa kiểm tra được mã trên Drive. Hãy thử lại hoặc kiểm tra kết nối.');
+  saved=await examStore.get(db,key);
+ }
+ return saved;
+}
+async function unusedExamCode(year,start){
+ const normalizedYear=examKey(year,'')[0];
+ const taken=new Set((await examStore.list(db)).filter(row=>!row.deleted&&row.key[0]===normalizedYear).map(row=>row.key[1]));
+ for(let n=start,checks=0;n<=999999999999&&checks<30;n++){
+  if(taken.has(String(n)))continue;
+  const code=String(n).padStart(3,'0');
+  checks++;
+  if(!await findExistingExam(examKey(year,code),true))return code;
+  // Thường chỉ cần một lượt kiểm; làm mới lịch sử nếu máy khác đã tạo đề.
+  for(const row of await examStore.list(db))if(!row.deleted&&row.key[0]===normalizedYear)taken.add(row.key[1]);
+ }
+ throw examFailure('Không tìm được mã đề tiếp theo. Hãy kiểm tra lịch sử hoặc nhập mã thủ công.');
+}
+const nextSuggested=()=>Math.max(1,Math.floor(Number(pref('code'))||1));
+async function createExam(quick){
+ if(creatingMode||!isPinUnlocked())return;
+ creatingMode=quick?'quick':'manual';
+ $('create').disabled=$('quickCreate').disabled=true;creationLabels();
+ const unitAtCreation=draftUnit, draftCode=val('code'),year=val('year'),time=val('minutes');
+ const config=examConfig(),start=nextSuggested(),manualQuota=quota();
  try{
   $('duplicateExam').hidden=true;
-  const key=examKey(val('year'),val('code'));
-  let saved=await examStore.get(db,key);
-  if(!saved&&key.every(Boolean)&&syncConfigured()&&navigator.onLine){
-   $('create').textContent=t('Đang kiểm tra…');
-   await runSync('get',key);
-   saved=await examStore.get(db,key);
-  }
-  if(JSON.stringify(key)!==JSON.stringify(examKey(val('year'),val('code'))))return;
+  examError=quickError=null;$('error').textContent=$('quickError').textContent='';
+  if(!year||!time||!$('minutes').checkValidity()||!quick&&!draftCode)throw examFailure('Kiểm tra mã đề, năm học và thời gian.');
+  const code=quick?await unusedExamCode(year,start):draftCode,key=examKey(year,code);
+  const saved=quick?null:await findExistingExam(key);
+  if(!isPinUnlocked()||$('app').hidden||$('compose').hidden||(!quick&&JSON.stringify(key)!==JSON.stringify(examKey(val('year'),val('code')))))return;
   if(saved){duplicateExam(key);return}
-  if(!val('code')||!val('year')||!$('minutes').checkValidity()||!val('minutes'))throw examFailure('Kiểm tra mã đề, năm học và thời gian.');
-  const year=val('year'),code=val('code'),config={...examConfig(),quota:quota()};
+  if(quick){
+   if(![config.partI,config.partII].every(n=>Number.isInteger(n)&&n>=0)||!(config.partI+config.partII))throw examFailure('Chọn số câu nguyên không âm và ít nhất một câu.');
+   config.quickDraw=Math.floor(Math.random()*4294967296);
+   const {counts,even}=distribution(bank,year,code,config);
+   if(config.mode==='bank'&&(config.partI>counts[0]||config.partII>counts[1]))throw examFailure('Không đủ câu cho lựa chọn này. Hãy mở rộng mức độ hoặc chuyên đề, hay giảm số câu bên dưới.');
+   config.quota=even();
+  }else config.quota=manualQuota;
   const parts=choose(bank,year,code,config),createdAt=Date.now(),storedIds=new Set(bank.map(q=>q.id));
-  const nextExam={parts,code,year,time:val('minutes'),unitName:unitAtCreation,key,config,bankFingerprint:fingerprint(bank),createdAt,updatedAt:createdAt,synced:false};
+  const nextExam={parts,code,year,time,unitName:unitAtCreation,key,config,bankFingerprint:fingerprint(bank),createdAt,updatedAt:createdAt,synced:false};
   await Promise.all(nextExam.parts.flat().filter(q=>!storedIds.has(q.id)).map(prepareFigure));
   nextExam.parts=nextExam.parts.map(part=>part.map(q=>({...q,hinh:src(q.hinh)||q.hinh,
    phuongAn:Object.fromEntries(Object.entries(q.phuongAn).map(([k,v])=>[k,src(v)||v]))})));
   try{await examStore.add(db,nextExam)}catch(err){
-   if(await examStore.get(db,key).catch(()=>null)){duplicateExam(key);return}
+   if(await examStore.get(db,key).catch(()=>null)){
+    if(quick)throw examFailure('Mã vừa được dùng trên máy khác. Hãy bấm Soạn đề nhanh lại.');
+    duplicateExam(key);return
+   }
    throw err;
   }
   exam=nextExam;
@@ -335,9 +374,20 @@ $('create').onclick=async()=>{
   for(const q of exam.parts.flat())if(storedIds.has(q.id))historyMap[family(q)]=(historyMap[family(q)]||0)+1;
   pref('uses',JSON.stringify(historyMap));pref('year',exam.year);
   const next=/^\d+$/.test(exam.code)?Number(exam.code)+1:Number(pref('code')||1)+1;
-  pref('code',next);$('code').value=String(next).padStart(3,'0');tab(1);refresh();runSync();
- }catch(e){examError=e.messageKey||['Không lưu được đề trên máy này. Đề chưa được tạo; hãy kiểm tra dung lượng hoặc thử lại.'];$('error').textContent=t(...examError)}finally{$('create').disabled=false;$('create').textContent=t('Tạo đề thi →')}
-};
+  pref('code',next);
+  // Giữ mã gõ dở khi bốc nhanh, trừ khi chính mã đó vừa được dùng.
+  if(!quick||val('code')===draftCode&&(!draftCode||examKey(year,draftCode)[1]===String(start)||examKey(year,draftCode)[1]===key[1]))$('code').value=String(next).padStart(3,'0');
+  tab(1);refresh();runSync();
+ }catch(e){
+  const message=e.messageKey||['Không lưu được đề trên máy này. Đề chưa được tạo; hãy kiểm tra dung lượng hoặc thử lại.'];
+  if(quick){quickError=message;$('quickError').textContent=t(...message)}
+  else{examError=message;$('error').textContent=t(...message)}
+ }finally{
+  creatingMode=null;$('create').disabled=$('quickCreate').disabled=false;creationLabels();
+ }
+}
+$('create').onclick=()=>createExam(false);
+$('quickCreate').onclick=()=>createExam(true);
 function duplicateExam(key){
  $('error').textContent='';
  $('duplicateExam').hidden=false;
@@ -536,9 +586,10 @@ for(const button of languageButtons)button.onclick=()=>{
  document.querySelectorAll('.topic-name').forEach((el,i)=>el.textContent=t(M1_TOPICS[keys[i]][0]));
  if($('app').hidden)return;
  renderSync();
- $('create').textContent=t($('create').disabled?'Đang kiểm tra…':'Tạo đề thi →');
+ creationLabels();
  refresh(false);
  if(examError)$('error').textContent=t(...examError);
+ if(quickError)$('quickError').textContent=t(...quickError);
  if(screen===3)list();
  if(screen===5)loadExamHistory();
  if(screen===1||screen===2){previewLabels();localizePdf()}

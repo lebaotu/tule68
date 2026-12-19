@@ -234,3 +234,13 @@ body,.app-shell,.main-wrap,#viewer,#pages,.page{margin:0!important;padding-top:0
 .head> b{overflow-wrap:anywhere}
 
 .paper-solution{white-space:pre-line}
+
+/* Soạn đề nhanh: dùng màu chủ đạo M1 ở cả hai giao diện. */
+.quick-compose .quick-create{display:inline-flex;align-items:center;gap:8px;max-width:100%;text-align:left;min-height:44px}
+.quick-compose .quick-create .ic{flex-shrink:0}
+.quick-compose .fields{margin:14px 0 10px}
+.quick-compose h2{margin-bottom:10px}
+#quickHint{color:var(--muted)}
+#quickError:empty{margin:0}
+#quickError:not(:empty){margin-top:8px;color:var(--red,#bb3434);font-weight:600}
+@media(max-width:520px){.quick-compose .quick-create{width:100%;justify-content:center}}

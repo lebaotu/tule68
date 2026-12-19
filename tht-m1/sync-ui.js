@@ -133,6 +133,7 @@ async function runSync(action='list',key){
     if(syncConfigured()&&!syncSettingsOpen&&!syncEditing&&!syncCollapsed)setSyncCollapsed(true);
    }
    syncStatus(ping||lookup?'Đã kết nối':'');
+   if(lookup)return true;
   }
  }catch(error){
   if(!signal.aborted)syncStatus(!navigator.onLine?'Mất mạng':error.message==='unauthorized'?'Sai mã kết nối':'Lỗi đồng bộ. Hãy thử lại.',true);

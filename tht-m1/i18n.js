@@ -1,6 +1,14 @@
 'use strict';
 // Dùng bản tiếng Việt làm khóa. Giá trị lưu trong kho luôn giữ nguyên.
 const translations = {
+  "Chưa kiểm tra được mã trên Drive. Hãy thử lại hoặc kiểm tra kết nối.": "Could not check the code on Drive. Try again or check the connection.",
+  "Mã vừa được dùng trên máy khác. Hãy bấm Soạn đề nhanh lại.": "That code was just used in another session. Try Quick exam again.",
+  "Soạn đề nhanh": "Quick exam",
+  "Tạo đề ngẫu nhiên theo mức": "Random exam by level",
+  "Đang tạo đề…": "Creating exam…",
+  "Tự lấy mã đề tiếp theo và phân bổ câu. Dùng năm học, thời lượng, số câu và nguồn ở bên dưới.": "Uses the next exam code and balances questions automatically. Uses the school year, duration, question counts and source below.",
+  "Không đủ câu cho lựa chọn này. Hãy mở rộng mức độ hoặc chuyên đề, hay giảm số câu bên dưới.": "Not enough questions for this selection. Broaden the level or topic, or reduce the question counts below.",
+  "Không tìm được mã đề tiếp theo. Hãy kiểm tra lịch sử hoặc nhập mã thủ công.": "Could not find the next exam code. Check the history or enter a code manually.",
   "Về màn chào M1": "Back to the M1 welcome screen",
   "Đơn vị trên đề in": "School name on printed exam",
   "Đã ẩn tên đơn vị": "School name hidden",
