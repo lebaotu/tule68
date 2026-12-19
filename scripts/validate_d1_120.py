@@ -745,7 +745,35 @@ def main():
         errors.append(f"Đợt 3 phải đủ 5 nhóm, hiện có {len(loaded_dot3)}")
 
     # 3. Check distribution
+    # Keep the original per-track counts isolated from the additional batch.
     track_lvl = Counter((e["track"], e["level"]) for e in exams)
+    from d1_lo2_plan import families as designs, plan
+    planned = {code: (t, l, designs[f][0], event) for code, t, l, f, _, event in plan()}
+    batch2_codes = set()
+    batch2_groups = {}
+    for i, (track, _, _, _) in enumerate(DOT3_BATCHES, 1):
+        path = BASE / "data" / f"exams_lo2_dot3_{i:02d}.json"
+        group = json.loads(path.read_text(encoding="utf-8"))
+        quota = [(17,16,17), (17,16,17), (17,17,16), (17,17,16), (16,17,17)][i-1]
+        if (any(e["track"] != track for e in group) or
+                Counter(e["level"] for e in group) != dict(zip(("easy","medium","hard"), quota))):
+            errors.append(f"Sai nhóm hoặc phân bổ lô 2: {track}")
+        for entry in group:
+            family = entry["signature"].split("|")[1].strip()
+            expected = planned.get(entry["code"])
+            level_index = ("easy", "medium", "hard").index(entry["level"])
+            if expected != (i - 1, level_index, family, entry["milestone"]):
+                errors.append(f"{entry['code']} lệch nhóm, mức, họ hoặc hoạt động so với thiết kế")
+        for level in ("medium", "hard"):
+            families = Counter(e["signature"].split("|")[1].strip() for e in group if e["level"] == level)
+            if len(families) < 5 or max(families.values()) > 4:
+                errors.append(f"Thiếu họ cơ chế: {track} {level}")
+        batch2_groups[track] = (group, "MA_TRAN_DOT3_LO2.md", quota)
+        batch2_codes.update(e["code"] for e in group)
+        exams.extend(group)
+    if batch2_codes != {f"D1-120-{letter}{i}" for letter in "EMH"
+                        for i in range(251, 335 if letter == "E" else 334)} or len(exams) != 1000:
+        errors.append("Sai dải mã lô 2 hoặc tổng kho 120 phút")
     styles = Counter(e["style"] for e in exams)
     for tr in EXPECTED_TRACKS:
         if tr in loaded_batches:
@@ -791,7 +819,7 @@ def main():
         if not req_file.exists():
             errors.append(f"Thiếu tệp tài liệu: {req_file.relative_to(ROOT)}")
 
-    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()) + list(loaded_dot3.items()):
+    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()) + list(loaded_dot3.items()) + list(batch2_groups.items()):
         cp = BASE / comp_md
         if not cp.exists():
             errors.append(f"Thiếu bảng đối chiếu luật cho {tr_name}: {cp.relative_to(ROOT)}")
@@ -940,7 +968,7 @@ def main():
                             errors.append(f"{code}: TRÙNG HÀNH VI CHÍNH .sb3 ({cfp}) với {seen_core_fps[cfp]}")
                         else:
                             seen_core_fps[cfp] = code
-                        if ex["level"] == "hard" and code in (dot2_codes | dot3_codes):
+                        if ex["level"] == "hard" and code in (dot2_codes | dot3_codes | batch2_codes):
                             blks = pj["targets"][1].get("blocks", {})
                             ctrl_ops = sum(1 for b in blks.values() if b.get("opcode") in ("control_if", "control_if_else", "control_repeat", "control_repeat_until"))
                             if ctrl_ops < 4:
@@ -958,6 +986,8 @@ def main():
     lvl_tot = Counter(e["level"] for e in exams)
     print("=== KẾT QUẢ KIỂM ĐỊNH KHO D1-120 ===")
     print(f"Tổng số đề          : {len(exams)} (Dễ={lvl_tot['easy']}, Trung bình={lvl_tot['medium']}, Nâng cao={lvl_tot['hard']})")
+    # Report all tracks, including both batches in round three.
+    track_lvl = Counter((e["track"], e["level"]) for e in exams)
     for tr_name, _, _, _ in list(TRACK_BATCHES) + list(DOT3_BATCHES):
         e_n, m_n, h_n = track_lvl[(tr_name, "easy")], track_lvl[(tr_name, "medium")], track_lvl[(tr_name, "hard")]
         print(f"  - {tr_name:<40}: Dễ={e_n:2d}, TB={m_n:2d}, NC={h_n:2d} (tổng {e_n + m_n + h_n:2d})")
