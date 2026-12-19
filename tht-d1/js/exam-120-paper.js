@@ -84,7 +84,7 @@
     return '<div class="ep-illust-grid" style="display:grid;grid-template-columns:repeat('+b.entries.length+', minmax(0,1fr)); max-width:'+ (b.entries.length===1 ? '75%' : '100%')+';margin-inline:auto">'+b.entries.map(f=>'<figure class="ep-illust-fig"><div class="ep-illust-frame"><img src="'+esc(f.url)+'" alt="'+esc(f.caption)+'" style="display:block;width:100%;height:auto"></div><figcaption>'+esc(f.caption)+'</figcaption></figure>').join('')+'</div>';
   }
   function html(m) {
-    return '<div class="ep-long-sheet" lang="vi"><div class="ep-top"><div class="ep-top-left">'+(m.unit ? '<b>'+esc(m.unit)+'</b>' : '')+'<b>'+esc(m.contest)+'</b><span>NĂM HỌC '+esc(m.year)+'</span><div class="ep-top-line"></div></div><div class="ep-top-right"><b>'+esc(COUNTRY)+'</b><b>'+esc(MOTTO)+'</b><div class="ep-top-line"></div></div></div><div class="ep-exam-title">'+esc(TITLE)+'</div><div class="ep-exam-sub">'+esc(m.meta)+'</div><div class="ep-student-box">'+esc(m.person)+'<br>'+esc(m.room)+'</div>'+m.blocks.map(htmlBlock).join('')+'<div class="ep-foot-note"><span>Hội thi Tin học trẻ Bảng D1 · 120 phút</span><span>Mã đề: '+esc(m.code)+'</span></div></div>';
+    return '<div class="ep-long-sheet" lang="vi"><div class="ep-top"><div class="ep-top-left">'+(m.unit ? '<b>'+esc(m.unit)+'</b>' : '')+'<b>'+esc(m.contest)+'</b><b>NĂM HỌC '+esc(m.year)+'</b><div class="ep-top-line"></div></div><div class="ep-top-right"><b>'+esc(COUNTRY)+'</b><b>'+esc(MOTTO)+'</b><div class="ep-top-line"></div></div></div><div class="ep-exam-title">'+esc(TITLE)+'</div><div class="ep-exam-sub">'+esc(m.meta)+'</div><div class="ep-student-box">'+esc(m.person)+'<br>'+esc(m.room)+'</div>'+m.blocks.map(htmlBlock).join('')+'<div class="ep-foot-note"><span>Hội thi Tin học trẻ Bảng D1 · 120 phút</span><span>Mã đề: '+esc(m.code)+'</span></div></div>';
   }
   async function render(exam, container) {
     container.innerHTML=html(model(exam));
@@ -135,7 +135,7 @@
   }
   async function exportDocx(exam) {
     const m=model(exam), imgs=await Promise.all(m.figs.map(figureBytes));
-    const head=wordTable(null,[[(m.unit ? para(m.unit,{center:true,bold:true,tight:true,size:20}) : '')+para(m.contest,{center:true,bold:true,tight:true,size:20})+para('NĂM HỌC '+m.year,{center:true,tight:true,size:20}),para(COUNTRY,{center:true,bold:true,tight:true,size:20})+para(MOTTO,{center:true,bold:true,tight:true,size:20})]],[50,50],true);
+    const head=wordTable(null,[[(m.unit ? para(m.unit,{center:true,bold:true,tight:true,size:20}) : '')+para(m.contest,{center:true,bold:true,tight:true,size:20})+para('NĂM HỌC '+m.year,{center:true,bold:true,tight:true,size:20}),para(COUNTRY,{center:true,bold:true,tight:true,size:20})+para(MOTTO,{center:true,bold:true,tight:true,size:20})]],[50,50],true);
     const body=[head,para(TITLE,{center:true,bold:true,keep:true,size:27}),para(m.meta,{center:true,italic:true,keep:true,size:20}),para(m.person,{tight:true,size:21}),para(m.room,{size:21})];
     for(const b of m.blocks){
       if(b.type==='p') body.push(para(b.text,{bold:!!b.style,keep:b.style==='heading'||b.style==='bold',center:b.style==='end',size:b.style==='heading'?24:22}));
