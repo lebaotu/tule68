@@ -701,10 +701,20 @@ def main():
         ("Truyện tương tác", "exams_lo10_truyen_50.json", "BANG_DOI_CHIEU_CO_CHE_LO10.md", {"easy": 17, "medium": 17, "hard": 16}),
     ]
 
+    DOT3_BATCHES = [
+        ("Trường em xanh, an toàn & trải nghiệm", "exams_dot3_01_xanh_50.json", "BANG_DOI_CHIEU_CO_CHE_DOT3.md", {"easy": 16, "medium": 17, "hard": 17}),
+        ("Đọc, khám phá & sáng chế", "exams_dot3_02_doc_50.json", "BANG_DOI_CHIEU_CO_CHE_DOT3.md", {"easy": 16, "medium": 17, "hard": 17}),
+        ("Tết Việt, lễ hội & di sản", "exams_dot3_03_tet_50.json", "BANG_DOI_CHIEU_CO_CHE_DOT3.md", {"easy": 17, "medium": 16, "hard": 17}),
+        ("Tri ân & lịch sử quê hương", "exams_dot3_04_trian_50.json", "BANG_DOI_CHIEU_CO_CHE_DOT3.md", {"easy": 17, "medium": 16, "hard": 17}),
+        ("Công dân số nhí & trường học số", "exams_dot3_05_soc_50.json", "BANG_DOI_CHIEU_CO_CHE_DOT3.md", {"easy": 17, "medium": 17, "hard": 16}),
+    ]
+
     exams = list(exams_15)
     loaded_batches = {}
     loaded_dot2 = {}
+    loaded_dot3 = {}
     dot2_codes = set()
+    dot3_codes = set()
     for tr_name, fn, comp_md, exp_counts in TRACK_BATCHES:
         p_tr = BASE / "data" / fn
         if p_tr.exists():
@@ -722,6 +732,17 @@ def main():
             loaded_dot2[tr_name] = (arr, comp_md, add_counts)
             dot2_codes.update(e["code"] for e in arr)
             exams.extend(arr)
+    for tr_name, fn, comp_md, exp_counts in DOT3_BATCHES:
+        p_tr = BASE / "data" / fn
+        if p_tr.exists():
+            arr = json.loads(p_tr.read_text(encoding="utf-8"))
+            if len(arr) != 50:
+                errors.append(f"Đợt 3 nhóm {tr_name} ({fn}) phải có đúng 50 đề mới, hiện có {len(arr)}")
+            loaded_dot3[tr_name] = (arr, comp_md, exp_counts)
+            dot3_codes.update(e["code"] for e in arr)
+            exams.extend(arr)
+    if loaded_dot3 and len(loaded_dot3) != 5:
+        errors.append(f"Đợt 3 phải đủ 5 nhóm, hiện có {len(loaded_dot3)}")
 
     # 3. Check distribution
     track_lvl = Counter((e["track"], e["level"]) for e in exams)
@@ -737,6 +758,26 @@ def main():
         for lv, exp_n in expected_counts.items():
             if track_lvl[(tr, lv)] != exp_n:
                 errors.append(f"Phân bổ sai ở ({tr}, {lv}): {track_lvl[(tr, lv)]} != {exp_n}")
+    for tr_name, (_arr, _md, exp_counts) in loaded_dot3.items():
+        for lv, exp_n in exp_counts.items():
+            if track_lvl[(tr_name, lv)] != exp_n:
+                errors.append(f"Phân bổ đợt 3 sai ở ({tr_name}, {lv}): {track_lvl[(tr_name, lv)]} != {exp_n}")
+    if loaded_dot3:
+        expected_new = {f"D1-120-E{i:03d}" for i in range(168, 251)}
+        expected_new |= {f"D1-120-M{i:03d}" for i in range(168, 251)}
+        expected_new |= {f"D1-120-H{i:03d}" for i in range(167, 251)}
+        if dot3_codes != expected_new:
+            errors.append(f"Dải mã đợt 3 lệch: thiếu {sorted(expected_new - dot3_codes)[:8]}, thừa {sorted(dot3_codes - expected_new)[:8]}")
+        cultural = [
+            "Tết Việt cổ truyền", "Tết Trung thu", "Lễ hội Cầu Ngư ở Đà Nẵng",
+            "Giỗ Tổ Hùng Vương", "Trống đồng Đông Sơn", "Tri ân thầy cô 20/11",
+            "Tìm hiểu 22/12", "Dấu mốc Đà Nẵng 29/3", "Thống nhất đất nước 30/4",
+        ]
+        have_ms = {(e.get("milestone"), e["level"]) for e in exams if e["code"] in dot3_codes}
+        for name in cultural:
+            for lv in ("easy", "medium", "hard"):
+                if (name, lv) not in have_ms:
+                    errors.append(f"Đợt 3 thiếu mốc {name} mức {lv}")
     if styles["thanh_khe"] < 5 or styles["da_nang"] < 5:
         errors.append(f"Cần đủ cả 2 cấu trúc Thanh Khê và TP Đà Nẵng, hiện có: {dict(styles)}")
 
@@ -750,7 +791,7 @@ def main():
         if not req_file.exists():
             errors.append(f"Thiếu tệp tài liệu: {req_file.relative_to(ROOT)}")
 
-    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()):
+    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()) + list(loaded_dot3.items()):
         cp = BASE / comp_md
         if not cp.exists():
             errors.append(f"Thiếu bảng đối chiếu luật cho {tr_name}: {cp.relative_to(ROOT)}")
@@ -899,11 +940,11 @@ def main():
                             errors.append(f"{code}: TRÙNG HÀNH VI CHÍNH .sb3 ({cfp}) với {seen_core_fps[cfp]}")
                         else:
                             seen_core_fps[cfp] = code
-                        if code in dot2_codes and ex["level"] == "hard":
+                        if ex["level"] == "hard" and code in (dot2_codes | dot3_codes):
                             blks = pj["targets"][1].get("blocks", {})
                             ctrl_ops = sum(1 for b in blks.values() if b.get("opcode") in ("control_if", "control_if_else", "control_repeat", "control_repeat_until"))
                             if ctrl_ops < 4:
-                                errors.append(f"{code}: đề Nâng cao đợt 2 quá đơn giản (chỉ có {ctrl_ops} khối rẽ nhánh/vòng lặp)")
+                                errors.append(f"{code}: đề Nâng cao quá đơn giản (chỉ có {ctrl_ops} khối rẽ nhánh/vòng lặp)")
 
     # 6. Forbidden words / AI branding scan across all text/md/json/svg files in tht-d1-120
     for p in BASE.rglob("*"):
@@ -917,9 +958,9 @@ def main():
     lvl_tot = Counter(e["level"] for e in exams)
     print("=== KẾT QUẢ KIỂM ĐỊNH KHO D1-120 ===")
     print(f"Tổng số đề          : {len(exams)} (Dễ={lvl_tot['easy']}, Trung bình={lvl_tot['medium']}, Nâng cao={lvl_tot['hard']})")
-    for tr_name, _, _, _ in TRACK_BATCHES:
+    for tr_name, _, _, _ in list(TRACK_BATCHES) + list(DOT3_BATCHES):
         e_n, m_n, h_n = track_lvl[(tr_name, "easy")], track_lvl[(tr_name, "medium")], track_lvl[(tr_name, "hard")]
-        print(f"  - {tr_name:<24}: Dễ={e_n:2d}, TB={m_n:2d}, NC={h_n:2d} (tổng {e_n + m_n + h_n:2d})")
+        print(f"  - {tr_name:<40}: Dễ={e_n:2d}, TB={m_n:2d}, NC={h_n:2d} (tổng {e_n + m_n + h_n:2d})")
     print(f"Cấu trúc đề         : Thanh Khê = {styles['thanh_khe']}, TP Đà Nẵng = {styles['da_nang']}")
     print(f"Kho 750 đề cũ       : {len(old_codes)} đề (0 trùng mã, 0 trùng tên)")
     print(f"Phân bố trang PDF   : {dict(sorted(pg_dist.items()))} (tất cả trong 2–4 trang)")

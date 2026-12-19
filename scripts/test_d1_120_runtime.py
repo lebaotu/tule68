@@ -1855,6 +1855,13 @@ def run_dot2_tests():
     print(f"=== GRAND TOTAL: {250 + total}/500 D1-120 ANSWER .sb3 RUNTIME TESTS PASSED ===")
 
 
+def run_dot3_tests():
+    from d1_120_vm_dot3 import run_dot3_tests as run
+    n = run(load_vm_from_teacher_zip)
+    print(f"=== GRAND TOTAL: {500 + n}/750 D1-120 ANSWER .sb3 RUNTIME TESTS PASSED ===")
+
+
 if __name__ == "__main__":
     run_all_tests()
     run_dot2_tests()
+    run_dot3_tests()

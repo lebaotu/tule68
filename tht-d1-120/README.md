@@ -1,6 +1,6 @@
-# D1 · THI THỬ 120 PHÚT — 500 ĐỀ (5 DÒNG × 100 ĐỀ)
+# D1 · THI THỬ 120 PHÚT — 750 ĐỀ
 
-> **Trạng thái:** Đợt 1 (250 đề đã duyệt trên PR #28) + **Đợt 2 (250 đề mới)** = **500 đề** (`167 Dễ`, `167 Trung bình`, `166 Nâng cao`). Giữ nguyên 100% 250 đề đợt 1 và kho 750 đề cũ (`tht-d1/`). Chưa gộp, chưa công bố lên trang chủ.
+> **Trạng thái:** 500 đề đã duyệt (đợt 1 + đợt 2) giữ nguyên mã, nội dung, đáp án và tệp gốc. Lô 1 của đợt 3 thêm 250 đề theo 5 chủ đề mới (`83 Dễ`, `83 Trung bình`, `84 Nâng cao`). Sau lô này kho 120 phút có 750 đề, mỗi mức 250 đề. Hai lô sau chưa làm. Chưa gộp, chưa công bố lên trang chủ.
 
 ## 1. Phân bố
 
@@ -15,6 +15,19 @@
 
 Dải mã đợt 2: `D1-120-E085..E167`, `M084..M167`, `H084..H166`.
 
+## 1b. Đợt 3, lô 1 (250 đề mới)
+
+| Chủ đề | Dễ | Trung bình | Nâng cao | Tổng |
+|---|---:|---:|---:|---:|
+| Trường em xanh, an toàn & trải nghiệm | 16 | 17 | 17 | 50 |
+| Đọc, khám phá & sáng chế | 16 | 17 | 17 | 50 |
+| Tết Việt, lễ hội & di sản | 17 | 16 | 17 | 50 |
+| Tri ân & lịch sử quê hương | 17 | 16 | 17 | 50 |
+| Công dân số nhí & trường học số | 17 | 17 | 16 | 50 |
+| **Tổng lô 1** | **83** | **83** | **84** | **250** |
+
+Dải mã: `D1-120-E168..E250`, `M168..M250`, `H167..H250`. Năm dòng cũ không đổi tên và không gộp vào nhóm mới. Ma trận: `MA_TRAN_DOT3_LO1.md`.
+
 - 120 phút, đội 2 học sinh nộp chung 01 tệp `D1.sb3`; 250 đề kiểu Thanh Khê + 250 đề kiểu TP Đà Nẵng; PDF A4 đều 3 trang.
 - Mô phỏng khoa học (đợt 2) đều ghi rõ "Quy ước đơn giản hóa:".
 
@@ -28,6 +41,6 @@ Dải mã đợt 2: `D1-120-E085..E167`, `M084..M167`, `H084..H166`.
 ## 3. Lệnh kiểm định
 ```bash
 python3 scripts/validate_d1.py          # kho 750 đề cũ (0 lỗi)
-python3 scripts/validate_d1_120.py      # 500 đề: PDF, ZIP, SVG, AST & hành vi cốt lõi (0 lỗi)
-python3 scripts/test_d1_120_runtime.py  # chạy 500/500 đáp án .sb3 trên bộ thông dịch Scratch 3 trong repo
+python3 scripts/validate_d1_120.py      # 750 đề: PDF, ZIP, SVG, AST & hành vi cốt lõi (0 lỗi)
+python3 scripts/test_d1_120_runtime.py  # chạy 750/750 đáp án .sb3 trên bộ thông dịch Scratch 3 trong repo
 ```
