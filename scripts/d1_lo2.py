@@ -1105,7 +1105,9 @@ def verify(row):
     # Read the printed instructions before loading and executing the packaged answer.
     paper = fitz.open(b.BANK / f"pdf/{code}.pdf")
     text = " ".join(" ".join(page.get_text() for page in paper).split())
-    cases = list(examples(t, l, f, v))
+    from d1_lo2_cases import finish_example
+
+    cases = list(examples(t, l, f, v)) + [(*finish_example(l, f, v), "Hoàn thành")]
     for _, _, phrase in cases:
         assert phrase in text, (code, phrase)
     _, q = design(t, l, f, v, event)
@@ -1124,6 +1126,7 @@ def verify(row):
         seen["số thẻ"] = len(seen.get("Còn lại", []))
         assert all(seen.get(k) == v for k, v in want.items()), (code, seq, want, seen)
         assert play(project, seq + "r") == initial, (code, seq)
+    assert play(project, q.ok + "12345678") == play(project, q.ok), code
     return len(cases)
 
 

@@ -747,6 +747,8 @@ def main():
     # 3. Check distribution
     # Keep the original per-track counts isolated from the additional batch.
     track_lvl = Counter((e["track"], e["level"]) for e in exams)
+    from d1_lo2_plan import families as designs, plan
+    planned = {code: (t, l, designs[f][0], event) for code, t, l, f, _, event in plan()}
     batch2_codes = set()
     batch2_groups = {}
     for i, (track, _, _, _) in enumerate(DOT3_BATCHES, 1):
@@ -756,6 +758,12 @@ def main():
         if (any(e["track"] != track for e in group) or
                 Counter(e["level"] for e in group) != dict(zip(("easy","medium","hard"), quota))):
             errors.append(f"Sai nhóm hoặc phân bổ lô 2: {track}")
+        for entry in group:
+            family = entry["signature"].split("|")[1].strip()
+            expected = planned.get(entry["code"])
+            level_index = ("easy", "medium", "hard").index(entry["level"])
+            if expected != (i - 1, level_index, family, entry["milestone"]):
+                errors.append(f"{entry['code']} lệch nhóm, mức, họ hoặc hoạt động so với thiết kế")
         for level in ("medium", "hard"):
             families = Counter(e["signature"].split("|")[1].strip() for e in group if e["level"] == level)
             if len(families) < 5 or max(families.values()) > 4:
@@ -978,6 +986,8 @@ def main():
     lvl_tot = Counter(e["level"] for e in exams)
     print("=== KẾT QUẢ KIỂM ĐỊNH KHO D1-120 ===")
     print(f"Tổng số đề          : {len(exams)} (Dễ={lvl_tot['easy']}, Trung bình={lvl_tot['medium']}, Nâng cao={lvl_tot['hard']})")
+    # Report all tracks, including both batches in round three.
+    track_lvl = Counter((e["track"], e["level"]) for e in exams)
     for tr_name, _, _, _ in list(TRACK_BATCHES) + list(DOT3_BATCHES):
         e_n, m_n, h_n = track_lvl[(tr_name, "easy")], track_lvl[(tr_name, "medium")], track_lvl[(tr_name, "hard")]
         print(f"  - {tr_name:<40}: Dễ={e_n:2d}, TB={m_n:2d}, NC={h_n:2d} (tổng {e_n + m_n + h_n:2d})")

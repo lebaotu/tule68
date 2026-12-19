@@ -25,7 +25,8 @@ with sync_playwright() as pw:
     for width in (1280, 390):
         p = b.new_page(viewport={"width": width, "height": 890})
         p.set_default_timeout(12000)
-        p.on("pageerror", lambda e: print("error", e))
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
         p.goto(f"http://127.0.0.1:{server.server_port}/tht-d1/")
         p.click("#btnStartApp")
         assert p.locator("#pinDialog").is_visible()
@@ -51,9 +52,15 @@ with sync_playwright() as pw:
             "D1-120-H285",
             "D1-120-M300",
             "D1-120-H333",
+            *[f"D1-120-H{i}" for i in range(252, 259)],
         ]:
             p.click("[data-tab=bank]")
             p.fill("#bankSearch", code)
+            if code.endswith(("285", "300")):
+                p.click(f'[data-act=view-sample][data-code="{code}"]')
+                p.locator("#pane-preview .ep-long-sheet").wait_for()
+                assert code in p.inner_text("#pane-preview")
+                p.click("[data-tab=bank]")
             p.click('[data-act=edit-compose][data-code="' + code + '"]')
             p.click("[data-i18n=btnSaveHistory]:visible")
             p.click("[data-tab=history]")
@@ -95,4 +102,5 @@ with sync_playwright() as pw:
                             ), z.namelist()
                         else:
                             assert "word/document.xml" in z.namelist()
+        assert not errors, errors
         p.close()

@@ -45,7 +45,7 @@ families = [
         "Thẻ còn lại, số theo loại",
         "Phân hết bộ thẻ đúng hai khay",
         "Đọc từ trái/Đọc từ phải",
-        ["1212", "2121"],
+        ["12123", "21213"],
         "3",
     ),
     (
