@@ -27,3 +27,20 @@ Có thể đặt `M1_CHROMIUM` thành đường dẫn Chromium đã cài. Bộ k
 ## Lô câu hỏi 01
 
 100 câu lô 01 nằm ở `nguon/lo01/07.json`, `13.json`, `15.json`. Tìm theo mã `M1-L01-…`, sửa đề/đáp án/lời giải cùng nhau rồi chạy `python scripts/build_m1_lo01.py` để sinh lại `data/lo01.js` và bảng [ma trận](nguon/lo01/MA_TRAN.md). Lời giải có thể xuống dòng; trình xem, in, PDF và Word giữ các đoạn. [Báo cáo kiểm định](nguon/lo01/KIEM_DINH.md) ghi phân bố, cách tái tạo hình và các ca kiểm độc lập. Kho nhập riêng và đề cũ không bị thay thế.
+
+### Soạn đề nhanh
+
+Khối ở đầu thẻ **Soạn đề** nằm trong `index.html`, kiểu hiển thị trong `style.css`
+và nhãn Anh/Việt trong `i18n.js`. Hai bộ chọn mức và chuyên đề dùng chung
+giá trị với phần nhập tay, không đổi số câu, nguồn, năm học hoặc thời lượng.
+
+Trong `app.js`, nhánh nhanh của `createExam` tìm mã số tiếp theo chưa dùng,
+tự phân bổ theo chuyên đề, thêm giá trị ngẫu nhiên vào cấu hình và dùng
+chung bộ chọn câu, lưu lịch sử và xuất tệp với luồng nhập tay.
+Bản lưu giữ nguyên thứ tự câu và đáp án khi mở lại.
+Mã được kiểm trên máy, và trên Drive nếu đã cấu hình đồng bộ và đang trực tuyến.
+Khi ngoại tuyến chỉ có thể kiểm mã trên máy đang dùng.
+
+Chạy `M1_CHROMIUM=/duong-dan/toi/chromium python scripts/test_m1_quick.py`
+để thử cả thao tác nhanh và nhập tay bằng ngân hàng thật, trên máy chủ cục bộ
+với cấu hình thử riêng.
