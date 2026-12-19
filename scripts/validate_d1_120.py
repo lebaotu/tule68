@@ -774,6 +774,32 @@ def main():
     if batch2_codes != {f"D1-120-{letter}{i}" for letter in "EMH"
                         for i in range(251, 335 if letter == "E" else 334)} or len(exams) != 1000:
         errors.append("Sai dải mã lô 2 hoặc tổng kho 120 phút")
+    from d1_lo3_plan import models, plan as plan3, levels
+    expected3 = {code: (i, levels[l], models[f][0], title)
+                 for code, i, l, f, _, title in plan3()}
+    batch3_codes, batch3_groups = set(), {}
+    for i, (track, _, _, _) in enumerate(DOT3_BATCHES):
+        path = BASE / "data" / f"exams_lo3_dot3_{i+1:02d}.json"
+        entries = json.loads(path.read_text(encoding="utf-8"))
+        quota3 = [(17,17,16), (17,17,16), (16,17,17), (16,17,17), (17,16,17)][i]
+        if Counter(e["level"] for e in entries) != dict(zip(("easy","medium","hard"),quota3)):
+            errors.append(f"Lô 3 sai phân bổ {track}")
+        histogram = {level: Counter() for level in levels}
+        for e in entries:
+            family = e["signature"].split("|")[1].strip()
+            histogram[e["level"]][family] += 1
+            if e["track"] != track or expected3.get(e["code"]) != (i, e["level"], family, e["milestone"]):
+                errors.append(f"{e['code']} sai nhóm hoặc thiết kế lô 3")
+            batch3_codes.add(e["code"])
+        for level, freq in histogram.items():
+            if len(freq) < 5 or max(freq.values()) > 4:
+                errors.append(f"Lô 3 thiếu họ cơ chế ở {track}, {level}")
+        batch3_groups[track] = (entries, "MA_TRAN_DOT3_LO3.md", quota3)
+        exams.extend(entries)
+    if batch3_codes != {f"D1-120-{k}{n}" for k,a,z in (("E",335,418),("M",334,418),("H",334,417)) for n in range(a,z)}:
+        errors.append("Sai dải mã lô 3")
+    if len(exams) != 1250 or Counter(e["level"] for e in exams) != {"easy":417,"medium":417,"hard":416}:
+        errors.append("Sai số lượng kho 120 phút sau lô 3")
     styles = Counter(e["style"] for e in exams)
     for tr in EXPECTED_TRACKS:
         if tr in loaded_batches:
@@ -819,7 +845,7 @@ def main():
         if not req_file.exists():
             errors.append(f"Thiếu tệp tài liệu: {req_file.relative_to(ROOT)}")
 
-    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()) + list(loaded_dot3.items()) + list(batch2_groups.items()):
+    for tr_name, (arr, comp_md, _) in list(loaded_batches.items()) + list(loaded_dot2.items()) + list(loaded_dot3.items()) + list(batch2_groups.items()) + list(batch3_groups.items()):
         cp = BASE / comp_md
         if not cp.exists():
             errors.append(f"Thiếu bảng đối chiếu luật cho {tr_name}: {cp.relative_to(ROOT)}")
@@ -968,7 +994,7 @@ def main():
                             errors.append(f"{code}: TRÙNG HÀNH VI CHÍNH .sb3 ({cfp}) với {seen_core_fps[cfp]}")
                         else:
                             seen_core_fps[cfp] = code
-                        if ex["level"] == "hard" and code in (dot2_codes | dot3_codes | batch2_codes):
+                        if ex["level"] == "hard" and code in (dot2_codes | dot3_codes | batch2_codes | batch3_codes):
                             blks = pj["targets"][1].get("blocks", {})
                             ctrl_ops = sum(1 for b in blks.values() if b.get("opcode") in ("control_if", "control_if_else", "control_repeat", "control_repeat_until"))
                             if ctrl_ops < 4:
