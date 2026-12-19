@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
 const c = vm.createContext({TextEncoder});
-vm.runInContext('window=globalThis',c);
+vm.runInContext('window=globalThis; window.M1_LO03=[]',c);
 for(const f of ['data/bank.js','data/lo01.js','data/lo02.js','data/generators.js','data/images.js','history.js','exam.js']){
  vm.runInContext(read(f),c,{filename:f});
 }

@@ -48,3 +48,8 @@ với cấu hình thử riêng.
 ## Lô câu hỏi 02
 
 Tra mã `M1-L02-XX-NNN` trong `nguon/lo02/XX.json`. Xem [ma trận](nguon/lo02/MA_TRAN.md) và [cách dựng, kiểm định, nâng cấp kho](nguon/lo02/KIEM_DINH.md). Chạy `python scripts/build_m1_lo02.py` từ gốc kho để sinh lại `data/lo02.js`. Bản sửa V2-05-01 nằm riêng trong `nguon/lo02/sua.json`. Không sửa bản gốc hoặc chép bản sửa lên câu trong lịch sử.
+
+### Lô 03: từ 700 lên 1.000 câu dùng được
+
+- [Ma trận và nguồn từng nhóm](nguon/lo03/MA_TRAN.md).
+- [Cách sửa, dựng lại, kiểm đáp án và nâng cấp kho](nguon/lo03/KIEM_DINH.md).

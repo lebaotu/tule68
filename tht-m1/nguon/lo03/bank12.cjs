@@ -8,7 +8,7 @@ const root = path.resolve(__dirname,'../..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const ctx = vm.createContext({TextEncoder});
 const run = code => vm.runInContext(code, ctx);
-run('window=globalThis');
+run('window=globalThis; window.M1_LO03=[]');
 for (const file of ['bank', 'lo01', 'lo02', 'images', 'generators']) run(read('data/'+file+'.js'));
 run(read('history.js'));
 run(read('exam.js'));

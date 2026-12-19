@@ -29,7 +29,7 @@ function restoreM1Question(q){
  if(!Object.keys(original).every(k=>JSON.stringify(q[k])===JSON.stringify(original[k])))return q;
  return {...q,...M1_LO02_FIXES[q.id]};
 }
-const M1_PACKAGED_BANK=[...M1_BANK.map(restoreM1Question),...M1_LO01,...M1_LO02];
+const M1_PACKAGED_BANK=[...M1_BANK.map(restoreM1Question),...M1_LO01,...M1_LO02,...M1_LO03];
 let bank=M1_PACKAGED_BANK.slice(),exam,db,historyMap={},auto=true,limit=15,editing,photo,screen=0;
 const media=matchMedia('(prefers-color-scheme: dark)');
 const themeButtons=document.querySelectorAll('.theme');
@@ -217,18 +217,19 @@ function storage(data,fromWorkspace=false){
   if(data&&fromWorkspace){
    store.put(true,'lo01-considered');
    store.put(true,'lo02-considered');
+   store.put(true,'lo03-considered');
   }
   tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=no;
  });
 }
 // Các bản xuất JSON đã thay đường dẫn hình gốc bằng ảnh nhúng.
 // Với kho cũ không có cờ nguồn, chỉ nâng cấp bản còn đủ mã gốc và dấu vết hình gốc.
-function upgradeM1Bank(saved,seen01){
+function upgradeM1Bank(saved,seen01,seen02){
  const ids=new Set(saved.map(q=>q.id));
  const images=new Set(saved.map(q=>q.hinh));
  if(!M1_BANK.every(q=>ids.has(q.id))||!M1_BANK.some(q=>q.hinh&&images.has(q.hinh)))return saved;
  const norm=s=>s.replace(/\s+/g,' ').trim();
- const result=saved.map(restoreM1Question);
+ const result=seen02?saved.slice():saved.map(restoreM1Question);
  const text=new Set(result.map(q=>norm(q.deBai)));
  function append(batch){
   for(const q of batch){
@@ -238,23 +239,25 @@ function upgradeM1Bank(saved,seen01){
   }
  }
  // Trước đây, xóa từ kho mặc định có thể lưu phần lô 01 còn lại mà chưa có cờ.
- if(!seen01&&!M1_LO01.some(q=>ids.has(q.id)))append(M1_LO01);
- if(!M1_LO02.some(q=>ids.has(q.id)))append(M1_LO02);
+ if(!seen02&&!seen01&&!M1_LO01.some(q=>ids.has(q.id)))append(M1_LO01);
+ if(!seen02&&!M1_LO02.some(q=>ids.has(q.id)))append(M1_LO02);
+ if(!M1_LO03.some(q=>ids.has(q.id)))append(M1_LO03);
  return result;
 }
 function loadM1LocalBank(){
  return new Promise((ok,no)=>{
   const tx=db.transaction('kho','readwrite'),store=tx.objectStore('kho');
-  const rows=store.get('cau'),seen01=store.get('lo01-considered'),seen02=store.get('lo02-considered');
+  const rows=store.get('cau'),seen01=store.get('lo01-considered'),seen02=store.get('lo02-considered'),seen03=store.get('lo03-considered');
   let result;
-  seen02.onsuccess=()=>{
+  seen03.onsuccess=()=>{
    if(!Array.isArray(rows.result))return;
    result=rows.result;
-   if(seen02.result)return;
-   result=upgradeM1Bank(result,seen01.result);
+   if(seen03.result)return;
+   result=upgradeM1Bank(result,seen01.result,seen02.result);
    if(result!==rows.result)store.put(result,'cau');
    store.put(true,'lo01-considered');
    store.put(true,'lo02-considered');
+   store.put(true,'lo03-considered');
   };
   tx.oncomplete=()=>ok(result);tx.onabort=tx.onerror=no;
  });
