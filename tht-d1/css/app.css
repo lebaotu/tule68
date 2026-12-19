@@ -1346,3 +1346,8 @@ html[data-theme="dark"] .toast { background: var(--d1); color: #16244a; }
 #composeLayout120 input[readonly], #composeLayout120 textarea[readonly] {cursor:text}
 .d120-note {margin:8px 0;color:var(--muted);font-size:.86rem;line-height:1.45}
 .d120-zip-links {margin-top:8px}
+
+/* The shared preview pane prints the paper, never the surrounding controls. */
+#answer120Actions[hidden], #pane-answer .row[hidden] {display:none}
+.d120-export-sheet .ep-top {grid-template-columns:47% 53%;gap:0}
+.d120-paper-load { font: 1rem/1.5 var(--font-body,system-ui,sans-serif);color:#253051;padding:12px }

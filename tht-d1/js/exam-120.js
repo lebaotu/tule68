@@ -13,11 +13,9 @@
     rule:['Yêu cầu lập trình','Programming requirements'],
     cases:['Tình huống và điều kiện hoàn thành','Cases and completion criteria'],
     random:['Chọn đề ngẫu nhiên theo mức','Pick a random exam by level'],
-    pdf:['Xem đề & PDF','View exam PDF'], zip:['Tải gói Scratch','Download Scratch package'],
-    student:['ZIP học sinh','Student ZIP'], teacher:['ZIP giáo viên','Teacher ZIP'],
-    static:['Đề 120 phút dùng bản PDF và gói Scratch có sẵn.','120-minute exams use ready-made PDF and Scratch files.'],
+    static:['Chọn mẫu, điền năm học rồi xem đề hoặc lưu lịch sử.','Choose a scenario, enter the school year, then preview or save.'],
     loading:['Đang tải nội dung đề…','Loading scenario details…'],
-    error:['Chưa tải được nội dung. Vẫn có thể mở PDF.','Could not load details. You can still open the PDF.'],
+    error:['Chưa tải được nội dung mẫu đề.','Could not load scenario details.'],
     empty:['Không có đề phù hợp.','No matching exams.']
   };
   const t = k => copy[k][document.documentElement.lang === 'en' ? 1 : 0];
@@ -112,16 +110,51 @@
     if (keepFocus) duration.focus({preventScroll:true});
     render();
   }
-  function openAsset(type) {
-    if (!selected) return;
-    const code = selected[0], link = document.createElement('a');
-    link.href = base + ({pdf:'pdf/' + code + '.pdf', student:'goi-hoc-sinh/' + code + '_HocSinh.zip',
-      teacher:'goi-giao-vien/' + code + '_GiaoVien.zip'}[type]) + (type === 'teacher' ? '' : '?v=d1-headings');
-    if (type === 'pdf') { link.rel = 'noopener'; link.target = '_blank'; }
-    else link.download = '';
-    document.body.append(link); link.click(); link.remove();
+  function snapshot(validate) {
+    if (!selected) return null;
+    const control = get('edYear');
+    const year = (control.value || '').trim().replace(/[–—]/g,'-').replace(/\s*-\s*/g,'-');
+    if (validate && !/^\d{4}-\d{4}$/.test(year)) {
+      control.reportValidity();
+      control.focus();
+      return null;
+    }
+    return {
+      kind: 'd1-120',
+      code: selected[0], sourceCode: selected[0], title: selected[1], level: selected[2],
+      levelLabel: selected[3], topic: selected[4], duration: 120,
+      year: /^\d{4}-\d{4}$/.test(year) ? year : '2026-2027', submitFile: 'D1.sb3',
+      contestName: get('edContestName').value.trim() || 'HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG'
+    };
   }
-  function init() {
+  async function resolve(saved) {
+    const record = saved || snapshot(false);
+    const row = record && bank.find(e => e[0] === (record.sourceCode || record.code));
+    if (!row) throw new Error('No 120-minute scenario selected');
+    const raw = (await request(sources[row[6]])).find(e => e.code === row[0]);
+    if (!raw) throw new Error('Could not find the selected scenario');
+    return Object.assign({},raw,{
+      code: row[0], sourceCode: row[0], duration: 120,
+      year: record.year,
+      contestName: record.contestName,
+      submitFile: 'D1.sb3'
+    });
+  }
+  function restore(record) {
+    const code = String(record.sourceCode || record.code || '').toUpperCase();
+    const row = bank.find(e => e[0] === code);
+    if (!row) return false;
+    const lv = get('cfgLevel'), tp = get('cfgTopic');
+    if (lv.value !== 'all' && lv.value !== row[2]) lv.value = 'all';
+    if (tp.value !== 'all' && tp.value !== row[4]) tp.value = 'all';
+    if (record.year) set('edYear',record.year);
+    if (record.contestName) set('edContestName',record.contestName);
+    selected = row;
+    filter();
+    show();
+    return true;
+  }
+  function init(actions) {
     const original = $('composeLayout');
     layout = original.cloneNode(true);
     layout.id = 'composeLayout120'; layout.hidden = true;
@@ -134,24 +167,22 @@
     layout.querySelectorAll('input, textarea').forEach(el => { el.readOnly = true; el.lang = 'vi'; });
     ['btnShuffleFlavor','btnResetScenario','btnAddRubric','btnBalanceRubric','rubricSumBadge'].forEach(id => { get(id).hidden = true; });
     get('rubricEditor').replaceChildren();
-    set('edYear','—'); set('edSubmitFile','D1.sb3'); set('edContestName','HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG');
+    const year = get('edYear');
+    year.readOnly = false; year.required = true;
+    year.pattern = '[0-9]{4}(?:-|–|—)[0-9]{4}';
+    year.inputMode = 'text';
+    year.title = '2026-2027';
+    get('edContestName').readOnly = false;
+    set('edYear','2026-2027'); set('edSubmitFile','D1.sb3'); set('edContestName','HỘI THI TIN HỌC TRẺ CẤP TRƯỜNG');
     textNode(layout.querySelector('[data-i18n="editTitle"]'), 'detail');
     textNode(get('btnRandomExam').querySelector('span'),'random');
     labelFor('edPart1','rule'); labelFor('edPart2','cases');
-    const preview = get('btnApplyCompose'), zip = get('btnSaveHistory');
-    textNode(preview,'pdf'); textNode(zip,'zip');
-    const zipLinks = document.createElement('div');
-    zipLinks.className = 'row d120-zip-links'; zipLinks.id = 'd120-downloads'; zipLinks.hidden = true;
-    zip.setAttribute('aria-controls',zipLinks.id); zip.setAttribute('aria-expanded','false');
+    const preview = get('btnApplyCompose'), save = get('btnSaveHistory');
     const note = document.createElement('p');
     note.id = 'd120-status'; note.className = 'd120-note'; note.setAttribute('role','status');
-    preview.parentElement.after(zipLinks,note);
-    for (const type of ['student','teacher']) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-sm';
-      textNode(b,type); b.addEventListener('click',() => openAsset(type)); zipLinks.append(b);
-    }
-    preview.addEventListener('click',() => openAsset('pdf'));
-    zip.addEventListener('click',() => { zipLinks.hidden = !zipLinks.hidden; zip.setAttribute('aria-expanded',String(!zipLinks.hidden)); });
+    preview.parentElement.after(note);
+    preview.addEventListener('click',() => { const record = snapshot(true); if (record) actions.preview(record); });
+    save.addEventListener('click',() => { const record = snapshot(true); if (record) actions.save(record); });
     ['cfgLevel','cfgTopic'].forEach(id => get(id).addEventListener('change',filter));
     get('cfgScenario').addEventListener('change', function () { selected = rows.find(e => e[0] === this.value); show(); });
     get('btnRandomExam').addEventListener('click',() => {
@@ -160,5 +191,5 @@
     });
     render();
   }
-  window.D1Exam120UI = {init,render,setMode};
+  window.D1Exam120UI = {init,render,setMode,snapshot,resolve,restore};
 })();

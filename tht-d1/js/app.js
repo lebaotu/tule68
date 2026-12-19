@@ -34,6 +34,7 @@
   const state = {
     themePref: 'auto',
     activeTab: 'bank',
+    duration: 60,
     currentExam: null,
     pendingPinAction: null
   };
@@ -231,6 +232,10 @@
       });
       return;
     }
+    if (target === 'preview' && state.activeTab === 'compose') {
+      if (state.duration === 60) syncFormToCurrentExam();
+      else if (!global.D1Exam120UI.snapshot(true)) return;
+    }
     state.activeTab = target;
     document.querySelectorAll('#navTabs button[data-tab]').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-tab') === target);
@@ -267,23 +272,21 @@
       if (!isUnlocked()) showWelcome();
       return;
     }
-    if (!isUnlocked()) {
-      showWelcome();
-      requirePin(function () {
-        updateLockUI();
-        if (route.code) {
-          const found = bank().find(function (x) { return x.code.toLowerCase() === route.code.toLowerCase(); });
-          if (found) loadExamIntoForm(found);
-        } else if (route.level && ['easy', 'medium', 'hard', 'all'].indexOf(route.level) >= 0) {
-          loadExamIntoForm(pickRandomExam(route.level, 'all'));
-        }
-        if (route.duration120) setComposeDuration('120');
-        openApp(route.tab);
-      });
-    } else {
-      if (route.duration120) setComposeDuration('120');
+    function followRoute() {
+      updateLockUI();
+      if (route.duration120 || /^D1-120-[EMH][0-9]{3}$/i.test(route.code)) {
+        setComposeDuration(120);
+        if (route.code) global.D1Exam120UI.restore({code: route.code});
+      } else if (route.code) {
+        const found = bank().find(function (x) { return x.code.toLowerCase() === route.code.toLowerCase(); });
+        if (found) loadExamIntoForm(found);
+      } else if (route.level && ['easy', 'medium', 'hard', 'all'].indexOf(route.level) >= 0) {
+        loadExamIntoForm(pickRandomExam(route.level, 'all'));
+      }
       openApp(route.tab);
     }
+    if (isUnlocked()) followRoute();
+    else { showWelcome(); requirePin(followRoute); }
   }
 
   /* ===== NGÂN HÀNG ĐỀ (CÔNG KHAI) ===== */
@@ -387,6 +390,8 @@
   function renderBankList() {
     const listEl = $('bankList');
     if (!listEl) return;
+    const modeBank = global.D1Exam120Bank;
+    if (modeBank && modeBank.render(state.duration, bank().length, populateTopicSelects)) return;
     const q = ($('bankSearch') ? $('bankSearch').value : '').trim().toLowerCase();
     const lv = $('bankLevelFilter') ? $('bankLevelFilter').value : 'all';
     const fmt = $('bankFormatFilter') ? $('bankFormatFilter').value : 'all';
@@ -406,7 +411,7 @@
     });
 
     const badge = $('bankCountBadge');
-    if (badge) badge.textContent = items.length + ' / ' + bank().length + ' ' + T('bankUnit');
+    if (badge) badge.textContent = modeBank ? modeBank.countText(60, items.length, bank().length, bank().length) : items.length + ' / ' + bank().length + ' ' + T('bankUnit');
 
     if (!items.length) {
       listEl.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted)">' + T('bankEmpty') + '</p></div>';
@@ -610,23 +615,96 @@
   }
 
   /* ===== XEM ĐỀ & ĐÁP ÁN ===== */
+  const uiText = (vi,en) => isEn() ? en : vi;
+  const htmlText = value => String(value ?? '').replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  let paper120 = null;
+
   function renderPreviewPaper() {
+    const sheet = $('examPaperSheet'), hdr = $('previewHeaderTitle');
+    setStatus('exportStatusBar', '');
+    paper120 = null;
+    if (state.duration === 120) {
+      const record = global.D1Exam120UI.snapshot(false);
+      hdr.textContent = record ? T('previewHeader', record.title, record.code) : T('previewTitle');
+      const surface = document.createElement('div');
+      surface.className = 'd120-preview';
+      const info = document.createElement('p');
+      info.className = 'd120-paper-load';
+      info.textContent = record ? uiText('Đang tải đề 120 phút…','Loading the 120-minute exam…') : uiText('Chưa chọn đề.','No exam selected.');
+      surface.append(info); sheet.replaceChildren(surface);
+      if (!record) return;
+      const run = {record, surface};
+      paper120 = run;
+      run.ready = global.D1Exam120UI.resolve(record).then(async exam => {
+        if (paper120 !== run || !isUnlocked()) throw new Error('Cancelled');
+        await global.D1Paper120.render(exam, surface);
+        return exam;
+      });
+      run.ready.catch(() => {
+        if (paper120 === run) {
+          setStatus('exportStatusBar', uiText('Chưa tải đủ nội dung đề. Thử mở lại Xem đề thi.','Could not load the full exam. Reopen Exam Paper to retry.'), true);
+        }
+      });
+      return;
+    }
     if (!state.currentExam && bank().length) state.currentExam = cloneExam(bank()[0]);
-    const sheet = $('examPaperSheet');
-    if (sheet && state.currentExam) {
-      sheet.innerHTML = global.D1Export.renderExamPaperHtml(state.currentExam);
-    }
-    const hdr = $('previewHeaderTitle');
-    if (hdr && state.currentExam) {
-      hdr.textContent = T('previewHeader', state.currentExam.title, state.currentExam.code);
-    }
+    if (sheet && state.currentExam) sheet.innerHTML = global.D1Export.renderExamPaperHtml(state.currentExam);
+    if (hdr && state.currentExam) hdr.textContent = T('previewHeader', state.currentExam.title, state.currentExam.code);
   }
 
   function renderAnswerPaper() {
+    const sheet = $('answerPaperSheet'), actions = $('answer120Actions'), btn = $('btnDlTeacher120');
+    const is120 = state.duration === 120;
+    actions.hidden = !is120;
+    $('btnPrintAnswer').parentElement.hidden = is120;
+    btn.textContent = uiText('Tải ZIP giáo viên','Download teacher ZIP');
+    if (is120) {
+      const record = global.D1Exam120UI.snapshot(false);
+      sheet.textContent = record ? record.code + ' · ' + record.title : uiText('Chưa chọn đề.','No exam selected.');
+      setStatus('answerStatusBar', uiText('Đáp án Scratch, hướng dẫn chấm và bảng thử nằm trong ZIP giáo viên của đề đang chọn.','The teacher ZIP contains the selected exam’s Scratch answer, grading guide and test cases.'));
+      return;
+    }
+    setStatus('answerStatusBar', '');
     if (!state.currentExam && bank().length) state.currentExam = cloneExam(bank()[0]);
-    const sheet = $('answerPaperSheet');
-    if (sheet && state.currentExam) {
-      sheet.innerHTML = global.D1Export.renderAnswerPaperHtml(state.currentExam);
+    if (sheet && state.currentExam) sheet.innerHTML = global.D1Export.renderAnswerPaperHtml(state.currentExam);
+  }
+
+  async function do120Export(type) {
+    const run = paper120;
+    if (!run) return;
+    const messages = {word:'statusWordMaking', pdf:'statusPdfMaking', zip:'statusZipMaking'};
+    if (messages[type]) setStatus('exportStatusBar', T(messages[type]) + T('examContentNote'));
+    try {
+      const exam = await run.ready;
+      if (!isUnlocked() || paper120 !== run) return;
+      if (type === 'print') { printPane('pane-preview'); return; }
+      const slug = global.D1Export.slugFile(exam.code);
+      let blob, filename;
+      const files = global.D1Exam120Pack;
+      const getPdf = () => run.pdf ||= global.D1Paper120.exportPdf(exam, run.surface).catch(err => { run.pdf = null; throw err; });
+      const getWord = () => run.word ||= global.D1Paper120.exportDocx(exam).catch(err => { run.word = null; throw err; });
+      if (type === 'word') {
+        blob = await getWord();
+        filename = 'De-thi-' + slug + '.docx';
+      } else if (type === 'pdf') {
+        blob = await getPdf();
+        filename = 'De-thi-' + slug + '.pdf';
+      } else if (type === 'starter') {
+        blob = await files.starter(exam.sourceCode);
+        filename = slug + '_khoi_dau.sb3';
+      } else if (type === 'sprites') {
+        blob = await files.sprites(exam.sourceCode);
+        filename = slug + '_nhan_vat_sprite3.zip';
+      } else if (type === 'zip') {
+        const [pdf, word] = await Promise.all([getPdf(), getWord()]);
+        blob = await files.student(exam.sourceCode, {pdf, word});
+        filename = slug + '_HocSinh.zip';
+      }
+      if (!isUnlocked() || paper120 !== run || !blob) return;
+      global.D1Zip.downloadBlob(blob, filename);
+      setStatus('exportStatusBar', uiText('Đã xuất: ','Exported: ') + filename);
+    } catch (err) {
+      if (paper120 === run) setStatus('exportStatusBar', uiText('Chưa xuất được tệp. Kiểm tra kết nối và thử lại.','Could not export the file. Check the connection and try again.'), true);
     }
   }
 
@@ -637,7 +715,7 @@
     const q = ($('historySearch') ? $('historySearch').value : '').trim().toLowerCase();
     const list = global.D1History.list().filter(function (item) {
       if (!q) return true;
-      const hay = (item.code + ' ' + item.title + ' ' + item.year + ' ' + item.levelLabel).toLowerCase();
+      const hay = (item.code + ' ' + item.title + ' ' + item.year + ' ' + item.levelLabel + ' ' + (item.exam?.duration || 60)).toLowerCase();
       return hay.indexOf(q) >= 0;
     });
     if (!list.length) {
@@ -650,13 +728,13 @@
       const lvTxt = lvMap[item.levelLabel] || item.levelLabel;
       return '<div class="history-row">' +
         '<div>' +
-          '<strong>' + item.code + ' · ' + item.title + '</strong>' +
-          '<div style="font-size:0.82rem;color:var(--muted)">' + T('historyMeta', lvTxt, item.year, dt) + '</div>' +
+          '<strong>' + htmlText(item.code) + ' · ' + htmlText(item.title) + '</strong>' +
+          '<div style="font-size:0.82rem;color:var(--muted)">' + htmlText(T('historyMeta', lvTxt, item.year, dt)) + ' · ' + htmlText(item.exam?.duration || 60) + ' ' + uiText('phút','min') + '</div>' +
         '</div>' +
         '<div class="row">' +
-          '<button type="button" class="btn-sm" data-hact="open-preview" data-hid="' + item.id + '"">' + T('btnViewExam') + '</button>' +
-          '<button type="button" class="btn-primary btn-sm" data-hact="open-compose" data-hid="' + item.id + '"">' + T('btnOpenEdit') + '</button>' +
-          '<button type="button" class="btn-danger btn-sm" data-hact="delete" data-hid="' + item.id + '"">' + T('btnDelete') + '</button>' +
+          '<button type="button" class="btn-sm" data-hact="open-preview" data-hid="' + htmlText(item.id) + '"">' + T('btnViewExam') + '</button>' +
+          '<button type="button" class="btn-primary btn-sm" data-hact="open-compose" data-hid="' + htmlText(item.id) + '"">' + T('btnOpenEdit') + '</button>' +
+          '<button type="button" class="btn-danger btn-sm" data-hact="delete" data-hid="' + htmlText(item.id) + '"">' + T('btnDelete') + '</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -665,7 +743,8 @@
   function setComposeDuration(value) {
     const control = $('edDuration');
     if (!control) return;
-    const is120 = value === '120';
+    const is120 = String(value) === '120';
+    state.duration = is120 ? 120 : 60;
     control.value = is120 ? '120' : '60';
     if (global.D1Exam120UI) global.D1Exam120UI.setMode(is120 && isUnlocked());
   }
@@ -767,6 +846,7 @@
             illEl.textContent = totIll.toLocaleString(isEn() ? 'en-US' : 'vi-VN');
           }
           if (state.activeTab === 'preview') renderPreviewPaper();
+          if (state.activeTab === 'answer') renderAnswerPaper();
           updateTotalBankCount();
           if (global.D1Exam120UI) global.D1Exam120UI.render();
         }
@@ -817,7 +897,15 @@
         if (isUnlocked()) setComposeDuration(this.value);
       });
     }
-    if (global.D1Exam120UI) global.D1Exam120UI.init();
+    if (global.D1Exam120UI) global.D1Exam120UI.init({
+      preview: function () { requirePin(function () { switchTab('preview'); }); },
+      save: function (record) {
+        requirePin(function () {
+          if (global.D1History.save(record)) showToast(T('toastSavedHistory', record.code));
+          else showToast(uiText('Không lưu được lịch sử trên trình duyệt này.','Could not save history in this browser.'));
+        });
+      }
+    });
     if ($('btnPublicBank')) {
       $('btnPublicBank').addEventListener('click', function () {
         requirePin(function () { updateLockUI(); openApp('bank'); });
@@ -909,6 +997,13 @@
         const btn = e.target.closest('button[data-act]');
         if (!btn) return;
         const code = btn.getAttribute('data-code');
+        if (btn.dataset.bankDuration === '120') {
+          requirePin(function () {
+            setComposeDuration(120);
+            if (global.D1Exam120UI.restore({code})) switchTab(btn.dataset.act === 'view-sample' ? 'preview' : 'compose');
+          });
+          return;
+        }
         const found = bank().find(function (x) { return x.code === code; });
         if (!found) return;
         if (btn.getAttribute('data-act') === 'view-sample') {
@@ -1002,17 +1097,21 @@
           showToast(T('toastBalanceBeforeSave'));
           return;
         }
-        global.D1History.save(state.currentExam);
+        if (!global.D1History.save(state.currentExam)) {
+          showToast(uiText('Không lưu được lịch sử trên trình duyệt này.','Could not save history in this browser.'));
+          return;
+        }
         updateSimilarityBanner();
         showToast(T('toastSavedHistory', state.currentExam.code));
       });
     }
 
     // Export Exam actions (đều kiểm tra PIN trước khi thực thi)
-    if ($('btnPrintExam')) $('btnPrintExam').addEventListener('click', function () { requirePin(function () { printPane('pane-preview'); }); });
+    if ($('btnPrintExam')) $('btnPrintExam').addEventListener('click', function () { requirePin(function () { if (state.duration === 120) return do120Export('print'); printPane('pane-preview'); }); });
     if ($('btnDlExamDocx')) {
       $('btnDlExamDocx').addEventListener('click', function () {
         requirePin(async function () {
+          if (state.duration === 120) return do120Export('word');
           const slug = global.D1Export.slugFile(state.currentExam.code);
           setStatus('exportStatusBar', T('statusWordMaking') + T('examContentNote'));
           const blob = await global.D1Export.buildExamDocxAsync(state.currentExam);
@@ -1024,6 +1123,7 @@
     if ($('btnDlExamPdf')) {
       $('btnDlExamPdf').addEventListener('click', function () {
         requirePin(async function () {
+          if (state.duration === 120) return do120Export('pdf');
           try {
             setStatus('exportStatusBar', T('statusPdfMaking') + T('examContentNote'));
             const slug = global.D1Export.slugFile(state.currentExam.code);
@@ -1039,6 +1139,7 @@
     if ($('btnDlStarterSb3')) {
       $('btnDlStarterSb3').addEventListener('click', function () {
         requirePin(function () {
+          if (state.duration === 120) return do120Export('starter');
           const slug = global.D1Export.slugFile(state.currentExam.code);
           global.D1Zip.downloadBlob(global.D1ScratchGen.buildStarterSb3(state.currentExam), slug + '_khoi_dau.sb3');
           setStatus('exportStatusBar', T('statusSb3Done', slug + '_khoi_dau.sb3') + T('examContentNote'));
@@ -1048,6 +1149,7 @@
     if ($('btnDlSprites')) {
       $('btnDlSprites').addEventListener('click', function () {
         requirePin(function () {
+          if (state.duration === 120) return do120Export('sprites');
           const slug = global.D1Export.slugFile(state.currentExam.code);
           const sp3List = (state.currentExam.sprites || []).filter(function (s) { return s.needSprite3; });
           if (sp3List.length === 1) {
@@ -1066,6 +1168,7 @@
     if ($('btnDlFullZip')) {
       $('btnDlFullZip').addEventListener('click', function () {
         requirePin(async function () {
+          if (state.duration === 120) return do120Export('zip');
           const unlocked = isUnlocked();
           const slug = global.D1Export.slugFile(state.currentExam.code);
           setStatus('exportStatusBar', T('statusZipMaking') + T('examContentNote'));
@@ -1076,6 +1179,19 @@
         });
       });
     }
+
+    if ($('btnDlTeacher120')) $('btnDlTeacher120').addEventListener('click', function () {
+      requirePin(async function () {
+        const record = global.D1Exam120UI.snapshot(false);
+        if (!record || state.duration !== 120) return;
+        try {
+          const file = await global.D1Exam120Pack.teacher(record.sourceCode);
+          if (isUnlocked()) global.D1Zip.downloadBlob(file, record.sourceCode + '_GiaoVien.zip');
+        } catch (_) {
+          setStatus('answerStatusBar', uiText('Chưa tải được ZIP giáo viên.','Could not download the teacher ZIP.'), true);
+        }
+      });
+    });
 
     // Export Answer actions (PIN protected tab)
     if ($('btnPrintAnswer')) $('btnPrintAnswer').addEventListener('click', function () { requirePin(function () { printPane('pane-answer'); }); });
@@ -1126,12 +1242,15 @@
           global.D1History.remove(id);
           renderHistoryList();
           showToast(T('toastHistoryDeleted'));
-        } else if (found && act === 'open-preview') {
-          loadExamIntoForm(found.exam);
-          switchTab('preview');
-        } else if (found && act === 'open-compose') {
-          loadExamIntoForm(found.exam);
-          switchTab('compose');
+        } else if (found && (act === 'open-preview' || act === 'open-compose')) {
+          if (found.exam.kind === 'd1-120') {
+            setComposeDuration(120);
+            if (!global.D1Exam120UI.restore(found.exam)) {
+              showToast(uiText('Không tìm thấy mẫu 120 phút đã lưu.','Could not locate the saved 120-minute scenario.'));
+              return;
+            }
+          } else loadExamIntoForm(found.exam);
+          switchTab(act === 'open-preview' ? 'preview' : 'compose');
         }
       });
     }
