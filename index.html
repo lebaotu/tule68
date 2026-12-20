@@ -106,7 +106,8 @@ html[data-theme="dark"] .quote{text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .card.d .art{background:var(--d-tint)}
 .card.m .art{background:var(--m-tint)}
 .card .art svg,.card .art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 10px 16px rgba(20,50,110,.20))}
-.card.a .art svg,.card.d .art svg{width:100%}
+.card.d .art svg{width:100%}
+.card.a .art svg{width:97%}
 .chip{position:absolute;top:12px;left:12px;z-index:3;font-family:'Baloo 2','Lexend',sans-serif;font-weight:800;font-size:.86rem;letter-spacing:.02em;padding:5px 13px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--glass-bd);box-shadow:0 6px 16px rgba(30,60,120,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .card.a .chip{color:var(--a)}.card.d .chip{color:var(--d)}.card.m .chip{color:var(--m)}
 .card h2{margin:16px 4px 2px;font-size:1.62rem;font-weight:800;line-height:1.15}
@@ -149,44 +150,6 @@ html[data-theme="dark"] .author svg{stroke:#fbbf24}
 footer{position:relative;z-index:1;text-align:center;padding:6px 18px 26px;color:var(--foot);font-weight:600;line-height:1.6}
 footer b{color:var(--tx)}
 
-/* ---- hoạt hình thẻ Bảng A: màn hình chiếu code Python, không nhân vật ---- */
-.anim-a{width:100%}
-.anim-a .code-all{animation:codeFade 8s linear infinite}
-@keyframes codeFade{0%,92%{opacity:1}96%,100%{opacity:0}}
-.anim-a .cover{transform:translateX(330px)}
-.anim-a .cv1{animation:reveal1 8s steps(18,end) infinite}
-.anim-a .cv2{animation:reveal2 8s steps(18,end) infinite}
-.anim-a .cv3{animation:reveal3 8s steps(21,end) infinite}
-.anim-a .cv4{animation:reveal4 8s steps(14,end) infinite}
-.anim-a .cv5{animation:reveal5 8s steps(20,end) infinite}
-@keyframes reveal1{0%,4%{transform:translateX(0)}15%,100%{transform:translateX(330px)}}
-@keyframes reveal2{0%,17%{transform:translateX(0)}28%,100%{transform:translateX(330px)}}
-@keyframes reveal3{0%,30%{transform:translateX(0)}44%,100%{transform:translateX(330px)}}
-@keyframes reveal4{0%,46%{transform:translateX(0)}56%,100%{transform:translateX(330px)}}
-@keyframes reveal5{0%,58%{transform:translateX(0)}70%,100%{transform:translateX(330px)}}
-.anim-a .cursor-a{transform:translate(414px,240px);animation:cursorMove 8s linear infinite}
-@keyframes cursorMove{
- 0%,4%{transform:translate(198px,104px);opacity:1}
- 15%{transform:translate(392px,104px)}
- 17%{transform:translate(198px,138px)}
- 28%{transform:translate(392px,138px)}
- 30%{transform:translate(240px,172px)}
- 44%{transform:translate(424px,172px)}
- 46%{transform:translate(198px,206px)}
- 56%{transform:translate(350px,206px)}
- 58%{transform:translate(240px,240px)}
- 70%,92%{transform:translate(414px,240px);opacity:1}
- 96%,100%{transform:translate(414px,240px);opacity:0}}
-.anim-a .cursor-a rect{animation:cursorBlink .8s steps(1,end) infinite}
-@keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:.15}}
-.anim-a .badge{transform-box:fill-box;transform-origin:50% 50%;animation:badgePop 8s cubic-bezier(.2,.9,.3,1.4) infinite}
-@keyframes badgePop{0%,70%{transform:scale(0) rotate(-14deg);opacity:0}
- 76%{transform:scale(1.14) rotate(3deg);opacity:1}
- 80%,92%{transform:scale(1) rotate(0deg);opacity:1}
- 96%,100%{transform:scale(.6);opacity:0}}
-.anim-a .spark{transform-box:fill-box;transform-origin:50% 50%;animation:sparkPop 8s ease-out infinite}
-.anim-a .spark.s2{animation-delay:.12s}.anim-a .spark.s3{animation-delay:.24s}
-@keyframes sparkPop{0%,72%{transform:scale(0);opacity:0}79%{transform:scale(1.25);opacity:1}88%,100%{transform:scale(.4);opacity:0}}
 /* ---- hoạt hình thẻ Bảng D1: kéo thả khối Scratch, bấm lá cờ ---- */
 .anim-d{width:100%}
 .anim-d .win-bg{fill:#f4f9ff}
@@ -246,7 +209,7 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 .anim-d .spark-d.sd2{animation-delay:.15s}.anim-d .spark-d.sd3{animation-delay:.3s}
 @keyframes sparkD{0%,81%{transform:scale(0);opacity:0}86%{transform:scale(1.3);opacity:1}93%,100%{transform:scale(.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  .anim-a *,.anim-d *{animation:none!important}
+  .anim-d *{animation:none!important}
 }
 
 /* ---- điện thoại ---- */
@@ -314,67 +277,58 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 
   <main class="cards">
     <a class="card a" href="tht-a/" aria-label="Mở Soạn đề Tin học trẻ Bảng A">
-      <span class="art"><span class="chip">Python</span><svg class="anim-a" viewBox="0 0 540 390" role="img" aria-label="Màn hình chiếu code Python của Bảng A đang chạy từng dòng lệnh">
-<defs>
-<linearGradient id="aSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cceaff"/><stop offset="1" stop-color="#bdeee3"/></linearGradient>
-<linearGradient id="aGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c453"/><stop offset="1" stop-color="#e79a12"/></linearGradient>
-<linearGradient id="aWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c55"/><stop offset="1" stop-color="#111d3d"/></linearGradient>
-<clipPath id="codeClip"><rect x="156" y="86" width="344" height="196" rx="12"/></clipPath>
-</defs>
-<path fill="url(#aSky)" opacity=".55" d="M58 332C8 228 58 58 190 50C282 58 312 16 412 38C512 60 534 212 472 302C422 368 332 350 252 346S100 388 58 332Z"/>
-<g fill="#eba126"><path d="M48 62Q50 77 64 79Q50 81 48 96Q46 81 32 79Q46 77 48 62Z"/><circle cx="508" cy="326" r="6"/><circle cx="58" cy="338" r="5"/></g>
-<ellipse cx="272" cy="362" rx="238" ry="12" fill="#30558b" opacity=".16"/>
-<!-- tờ đề thi nhỏ phía sau, không nhân vật -->
-<g transform="rotate(-5 108 210)">
-<rect x="38" y="94" width="142" height="230" rx="14" fill="#ffffff" stroke="#c7d8f2" stroke-width="2"/>
-<path d="M38 108a14 14 0 0 1 14-14h114a14 14 0 0 1 14 14v30H38Z" fill="#2f6ad9"/>
-<text x="109" y="123" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="15" fill="#fff">ĐỀ BẢNG A</text>
-<g stroke="#9db4d6" stroke-width="6" stroke-linecap="round"><path d="M76 164h78M76 184h58M76 222h78M76 242h48M76 280h70"/></g>
-<g font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="12" text-anchor="middle">
-<circle cx="58" cy="176" r="11" fill="#dbeafe"/><text x="58" y="180" fill="#1d4aa8">1</text>
-<circle cx="58" cy="234" r="11" fill="#fef3c7"/><text x="58" y="238" fill="#b45309">2</text>
-<circle cx="58" cy="292" r="11" fill="#dcfce7"/><text x="58" y="296" fill="#15803d">3</text>
-</g>
-</g>
-<!-- màn hình chiếu code lấy cảm hứng giao diện tht-a -->
-<g>
-<rect x="142" y="34" width="372" height="258" rx="20" fill="url(#aWin)" stroke="#2f6ad9" stroke-width="2.5"/>
-<path d="M142 54a20 20 0 0 1 20-20h332a20 20 0 0 1 20 20v24H142Z" fill="url(#aGold)"/>
-<circle cx="166" cy="56" r="6" fill="#fff" opacity=".92"/><circle cx="186" cy="56" r="6" fill="#fff" opacity=".62"/><circle cx="206" cy="56" r="6" fill="#fff" opacity=".38"/>
-<text x="346" y="63" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="16" letter-spacing=".04em" fill="#2d1e04">PYTHON 3.12 · PYODIDE</text>
-<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#64748b" text-anchor="end">
-<text x="178" y="122">1</text><text x="178" y="156">2</text><text x="178" y="190">3</text><text x="178" y="224">4</text><text x="178" y="258">5</text>
-</g>
-<g class="code-all" clip-path="url(#codeClip)">
-<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17.5" xml:space="preserve">
-<text x="198" y="122"><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Xin chào!"</tspan><tspan fill="#dbeafe">)</tspan></text>
-<text x="198" y="156"><tspan fill="#ff7b72">for</tspan><tspan fill="#dbeafe"> i </tspan><tspan fill="#ff7b72">in</tspan><tspan fill="#c792ea"> range</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#f3c46b">5</tspan><tspan fill="#dbeafe">):</tspan></text>
-<text x="240" y="190"><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Học vui"</tspan><tspan fill="#dbeafe">, i)</tspan></text>
-<text x="198" y="224"><tspan fill="#ff7b72">if</tspan><tspan fill="#dbeafe"> diem == </tspan><tspan fill="#f3c46b">10</tspan><tspan fill="#dbeafe">:</tspan></text>
-<text x="240" y="258"><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Giỏi quá!"</tspan><tspan fill="#dbeafe">)</tspan></text>
-</g>
-<rect class="cover cv1" x="196" y="99" width="310" height="30" fill="#16244a"/>
-<rect class="cover cv2" x="196" y="133" width="310" height="30" fill="#152343"/>
-<rect class="cover cv3" x="196" y="167" width="310" height="30" fill="#14213f"/>
-<rect class="cover cv4" x="196" y="201" width="310" height="30" fill="#13203c"/>
-<rect class="cover cv5" x="196" y="235" width="310" height="30" fill="#121e39"/>
-<g class="cursor-a"><rect x="0" y="0" width="9" height="22" rx="2.5" fill="#7ee787"/></g>
-</g>
-<path d="M160 276h336" stroke="#334a7d" stroke-width="2"/>
-<text x="166" y="288" font-family="Lexend,sans-serif" font-weight="700" font-size="12.5" fill="#93c5fd">Subtest 40/60</text>
-<text x="494" y="288" text-anchor="end" font-family="Lexend,sans-serif" font-weight="700" font-size="12.5" fill="#86efac">ST1: 4/4 · ST2: 6/6</text>
-</g>
-<!-- huy hiệu AC dưới màn hình -->
-<g class="badge">
-<rect x="316" y="308" width="156" height="44" rx="22" fill="#0f9f7b" stroke="#fff" stroke-width="3"/>
-<text x="394" y="337" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="21" fill="#fff">AC 10/10 ✓</text>
-</g>
-<g fill="#f5b921">
-<path class="spark" d="M302 300Q304 313 316 315Q304 317 302 330Q300 317 288 315Q300 313 302 300Z"/>
-<path class="spark s2" d="M488 298Q490 310 501 312Q490 314 488 326Q486 314 475 312Q486 310 488 298Z"/>
-<path class="spark s3" d="M394 292Q396 301 404 303Q396 305 394 314Q392 305 384 303Q392 301 394 292Z"/>
-</g>
-</svg></span>
+      <span class="art"><span class="chip">Python</span><svg class="w-hero-svg" viewBox="0 0 540 410" role="img" aria-label="Minh họa tờ đề thi Python và bảng chấm Subtest">
+            <defs>
+              <linearGradient id="gPri" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1d4aa8"/>
+                <stop offset="100%" stop-color="#2f6ad9"/>
+              </linearGradient>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e7a928"/>
+                <stop offset="100%" stop-color="#d99a1e"/>
+              </linearGradient>
+            </defs>
+            <circle cx="270" cy="200" r="175" fill="none" stroke="#8aa8e6" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 10"/>
+            <!-- Back card: Python grader -->
+            <g class="flo2" transform="rotate(5 390 190)">
+              <rect x="275" y="54" width="235" height="275" rx="16" fill="#16244a" stroke="#2f6ad9" stroke-width="1.5"/>
+              <rect x="275" y="54" width="235" height="36" rx="16" fill="url(#gGold)"/>
+              <rect x="275" y="74" width="235" height="16" fill="url(#gGold)"/>
+              <text x="392" y="77" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="13" fill="#2d1e04">PYTHON 3.12 · PYODIDE</text>
+              <rect x="295" y="108" width="120" height="8" rx="4" fill="#8bb5fa"/>
+              <rect x="295" y="126" width="185" height="7" rx="3.5" fill="#c5d1ea" opacity="0.7"/>
+              <rect x="309" y="144" width="150" height="7" rx="3.5" fill="#52deb4"/>
+              <rect x="309" y="162" width="132" height="7" rx="3.5" fill="#f3c46b"/>
+              <rect x="295" y="180" width="110" height="7" rx="3.5" fill="#8bb5fa"/>
+              <rect x="295" y="214" width="195" height="38" rx="10" fill="#14362d" stroke="#0f9f7b"/>
+              <text x="392" y="238" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="12" fill="#4ad4a4">AC 10/10 · Subtest 40/60</text>
+              <rect x="295" y="266" width="90" height="24" rx="8" fill="#233763"/>
+              <text x="340" y="282" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="11" fill="#c5d1ea">ST1: 4/4</text>
+              <rect x="400" y="266" width="90" height="24" rx="8" fill="#233763"/>
+              <text x="445" y="282" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" font-size="11" fill="#c5d1ea">ST2: 6/6</text>
+            </g>
+            <!-- Front card: Exam paper -->
+            <g class="flo1" transform="rotate(-4 145 210)">
+              <rect x="32" y="64" width="232" height="296" rx="16" fill="#ffffff" stroke="#cdd8ef" stroke-width="1.5"/>
+              <rect x="32" y="64" width="232" height="44" rx="16" fill="url(#gPri)"/>
+              <rect x="32" y="92" width="232" height="16" fill="url(#gPri)"/>
+              <text x="148" y="91" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="14" fill="#ffffff">ĐỀ THI BẢNG A</text>
+              <rect x="54" y="124" width="188" height="8" rx="4" fill="#16244a" opacity="0.82"/>
+              <rect x="84" y="140" width="128" height="6" rx="3" fill="#9fb0d4"/>
+              <circle cx="62" cy="176" r="11" fill="#eaf0fc"/><text x="62" y="180" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#1d4aa8">1</text>
+              <rect x="82" y="170" width="152" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="182" width="110" height="6" rx="3" fill="#cad4e8"/>
+              <circle cx="62" cy="222" r="11" fill="#eaf0fc"/><text x="62" y="226" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#1d4aa8">2</text>
+              <rect x="82" y="216" width="144" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="228" width="124" height="6" rx="3" fill="#cad4e8"/>
+              <circle cx="62" cy="268" r="11" fill="#fff5db"/><text x="62" y="272" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#b9780a">3</text>
+              <rect x="82" y="262" width="156" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="274" width="102" height="6" rx="3" fill="#cad4e8"/>
+              <circle cx="62" cy="314" r="11" fill="#fde8ec"/><text x="62" y="318" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="11" fill="#d4445a">4</text>
+              <rect x="82" y="308" width="148" height="7" rx="3.5" fill="#31426b" opacity="0.7"/>
+              <rect x="82" y="320" width="120" height="6" rx="3" fill="#cad4e8"/>
+            </g>
+          </svg></span>
       <h2>Bảng A</h2>
       <div class="stat"><b>2.000</b><span>bài lập trình Python</span></div>
       <p>Soạn đề Python theo cấp phường, thành phố, tỉnh; xuất Word, in PDF và chấm bài tự động theo test, Subtest ngay trên trình duyệt. Ngân hàng gồm 12 dạng thuật toán.</p>
