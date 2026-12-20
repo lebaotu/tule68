@@ -134,12 +134,12 @@ html[data-theme="dark"] .ws-kid{--ws-case:#92accd;--ws-sky:#263767;--ws-floor:#2
 .panel h2{position:relative;margin:0;text-align:center;font-size:clamp(1.3rem,3.4vw,1.7rem);font-weight:800}
 .panel h2 .g{background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .panel .sub{position:relative;margin:4px auto 0;text-align:center;color:var(--mut);font-weight:600;max-width:640px;line-height:1.5}
-.trio{position:relative;display:grid;grid-template-columns:1.15fr .9fr 1fr;gap:10px;align-items:end;margin-top:8px}
+.trio{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:end;margin-top:8px}
 .trio figure{margin:0;display:flex;align-items:flex-end;justify-content:center;min-height:0}
 .trio svg,.trio img{max-width:100%;max-height:300px;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 14px 20px rgba(20,50,110,.20))}
 .trio .cat{max-height:250px;width:100%}
-.trio figcaption{position:absolute;bottom:2px;font-family:'Baloo 2','Lexend',sans-serif;font-weight:800;font-size:.92rem;padding:4px 14px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--glass-bd);box-shadow:0 6px 16px rgba(30,60,120,.16)}
-.trio figure{position:relative;padding-bottom:34px}
+.trio figcaption{position:absolute;bottom:6px;left:0;width:100%;box-sizing:border-box;height:34px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-family:'Baloo 2','Lexend',sans-serif;font-weight:800;font-size:.92rem;padding:4px 14px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--glass-bd);box-shadow:0 6px 16px rgba(30,60,120,.16)}
+.trio figure{position:relative;padding-bottom:56px}
 .cap-a{color:var(--a)}.cap-d{color:var(--d)}.cap-m{color:var(--m)}
 /* thẻ tác giả chân trang (mẫu trang Link sản phẩm) */
 .author{display:flex;flex-direction:column;gap:5px;text-align:left;width:min(92vw,430px);margin:26px auto 8px;padding:13px 20px 13px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-bd);border-left:6px solid #f59e0b;box-shadow:var(--glass-sh);backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);font-size:15px;color:var(--mut)}
@@ -225,10 +225,11 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
   .hero{margin-top:18px}
   .cards{gap:18px;margin-top:22px}
   .card{border-radius:26px;padding:13px 13px 17px}
-  .trio{grid-template-columns:1.2fr .75fr 1fr;gap:4px}
+  .trio{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .trio svg,.trio img{max-height:190px}
   .trio .cat{max-height:140px}
-  .trio figcaption{font-size:.78rem;padding:3px 10px}
+  .trio figure{padding-bottom:52px}
+  .trio figcaption{font-size:.56rem;padding:3px 1px;height:31px;letter-spacing:-.02em}
   .panel{padding:16px 12px 10px;border-radius:26px}
 }
 @media (prefers-reduced-motion:reduce){
