@@ -149,42 +149,42 @@ html[data-theme="dark"] .author svg{stroke:#fbbf24}
 footer{position:relative;z-index:1;text-align:center;padding:6px 18px 26px;color:var(--foot);font-weight:600;line-height:1.6}
 footer b{color:var(--tx)}
 
-/* ---- hoạt hình thẻ Bảng A: học sinh gõ code Python ---- */
+/* ---- hoạt hình thẻ Bảng A: học sinh nhìn màn chiếu gõ code Python ---- */
 .anim-a{width:100%}
-.anim-a .hand-l{transform-box:fill-box;transform-origin:88% 12%;animation:tapL .46s ease-in-out infinite alternate}
-.anim-a .hand-r{transform-box:fill-box;transform-origin:88% 12%;animation:tapR .46s ease-in-out infinite alternate}
-@keyframes tapL{from{transform:rotate(0deg)}to{transform:rotate(-4.5deg)}}
-@keyframes tapR{from{transform:rotate(-4.5deg)}to{transform:rotate(0deg)}}
-.anim-a .head-bob{transform-box:fill-box;transform-origin:50% 92%;animation:headBob 2.2s ease-in-out infinite alternate}
-@keyframes headBob{from{transform:rotate(-1.1deg) translateY(0)}to{transform:rotate(1.3deg) translateY(2px)}}
+.anim-a .arm-l{transform-box:fill-box;transform-origin:6% 18%;animation:tapL .46s ease-in-out infinite alternate}
+.anim-a .arm-r{transform-box:fill-box;transform-origin:6% 18%;animation:tapR .46s ease-in-out infinite alternate}
+@keyframes tapL{from{transform:rotate(0deg)}to{transform:rotate(-3.4deg)}}
+@keyframes tapR{from{transform:rotate(-3.4deg)}to{transform:rotate(0deg)}}
+.anim-a .head-bob{transform-box:fill-box;transform-origin:42% 96%;animation:headBob 2.4s ease-in-out infinite alternate}
+@keyframes headBob{from{transform:rotate(-1deg) translateY(0)}to{transform:rotate(1.2deg) translateY(2px)}}
 .anim-a .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.4s ease-in-out infinite}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
 .anim-a .code-all{animation:codeFade 8s linear infinite}
 @keyframes codeFade{0%,92%{opacity:1}96%,100%{opacity:0}}
-.anim-a .cover{transform:translateX(232px)}
+.anim-a .cover{transform:translateX(200px)}
 .anim-a .cv1{animation:reveal1 8s steps(16,end) infinite}
 .anim-a .cv2{animation:reveal2 8s steps(15,end) infinite}
 .anim-a .cv3{animation:reveal3 8s steps(17,end) infinite}
 .anim-a .cv4{animation:reveal4 8s steps(12,end) infinite}
 .anim-a .cv5{animation:reveal5 8s steps(15,end) infinite}
-@keyframes reveal1{0%,4%{transform:translateX(0)}15%,100%{transform:translateX(232px)}}
-@keyframes reveal2{0%,17%{transform:translateX(0)}28%,100%{transform:translateX(232px)}}
-@keyframes reveal3{0%,30%{transform:translateX(0)}44%,100%{transform:translateX(232px)}}
-@keyframes reveal4{0%,46%{transform:translateX(0)}56%,100%{transform:translateX(232px)}}
-@keyframes reveal5{0%,58%{transform:translateX(0)}70%,100%{transform:translateX(232px)}}
-.anim-a .cursor-a{animation:cursorMove 8s linear infinite}
+@keyframes reveal1{0%,4%{transform:translateX(0)}15%,100%{transform:translateX(200px)}}
+@keyframes reveal2{0%,17%{transform:translateX(0)}28%,100%{transform:translateX(200px)}}
+@keyframes reveal3{0%,30%{transform:translateX(0)}44%,100%{transform:translateX(200px)}}
+@keyframes reveal4{0%,46%{transform:translateX(0)}56%,100%{transform:translateX(200px)}}
+@keyframes reveal5{0%,58%{transform:translateX(0)}70%,100%{transform:translateX(200px)}}
+.anim-a .cursor-a{transform:translate(490px,178px);animation:cursorMove 8s linear infinite}
 @keyframes cursorMove{
- 0%,4%{transform:translate(0,0);opacity:1}
- 15%{transform:translate(176px,0)}
- 17%{transform:translate(0,27px)}
- 28%{transform:translate(166px,27px)}
- 30%{transform:translate(37px,54px)}
- 44%{transform:translate(186px,54px)}
- 46%{transform:translate(0,81px)}
- 56%{transform:translate(130px,81px)}
- 58%{transform:translate(37px,108px)}
- 70%,92%{transform:translate(166px,108px);opacity:1}
- 96%,100%{transform:translate(166px,108px);opacity:0}}
+ 0%,4%{transform:translate(312px,74px);opacity:1}
+ 15%{transform:translate(458px,74px)}
+ 17%{transform:translate(312px,100px)}
+ 28%{transform:translate(458px,100px)}
+ 30%{transform:translate(344px,126px)}
+ 44%{transform:translate(498px,126px)}
+ 46%{transform:translate(312px,152px)}
+ 56%{transform:translate(425px,152px)}
+ 58%{transform:translate(344px,178px)}
+ 70%,92%{transform:translate(490px,178px);opacity:1}
+ 96%,100%{transform:translate(490px,178px);opacity:0}}
 .anim-a .cursor-a rect{animation:cursorBlink .8s steps(1,end) infinite}
 @keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:.15}}
 .anim-a .badge{transform-box:fill-box;transform-origin:50% 50%;animation:badgePop 8s cubic-bezier(.2,.9,.3,1.4) infinite}
@@ -223,21 +223,22 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 @keyframes drag3{0%,31%{transform:translate(-140px,2px) scale(.62);opacity:1}41%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
 @keyframes drag4{0%,45%{transform:translate(-140px,2px) scale(.62);opacity:1}55%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
 @keyframes drag5{0%,59%{transform:translate(-140px,2px) scale(.62);opacity:1}69%,93%{transform:translate(0,0) scale(1);opacity:1}97%,100%{transform:translate(0,0) scale(1);opacity:0}}
-.anim-d .cursor-d{animation:cursorDrag 11s ease-in-out infinite}
+.anim-d .cursor-d{transform:translate(476px,37px);animation:cursorDrag 11s ease-in-out infinite}
 @keyframes cursorDrag{
- 0%,3%{transform:translate(0,0);opacity:1}
- 13%{transform:translate(140px,-2px)}
- 17%{transform:translate(0,42px)}
- 27%{transform:translate(140px,40px)}
- 31%{transform:translate(0,84px)}
- 41%{transform:translate(140px,82px)}
- 45%{transform:translate(0,126px)}
- 55%{transform:translate(140px,124px)}
- 59%{transform:translate(0,168px)}
- 69%{transform:translate(140px,166px)}
- 74%,80%{transform:translate(386px,-58px)}
- 93%{transform:translate(386px,-58px);opacity:1}
- 97%,100%{transform:translate(386px,-58px);opacity:0}}
+ 0%,3%{transform:translate(96px,109px);opacity:1}
+ 13%{transform:translate(269px,114px)}
+ 17%{transform:translate(96px,151px)}
+ 27%{transform:translate(269px,156px)}
+ 31%{transform:translate(96px,189px)}
+ 41%{transform:translate(269px,194px)}
+ 45%{transform:translate(96px,227px)}
+ 55%{transform:translate(269px,232px)}
+ 59%{transform:translate(96px,265px)}
+ 69%{transform:translate(269px,270px)}
+ 74%,78%{transform:translate(476px,37px)}
+ 80%{transform:translate(478px,39px)}
+ 83%,93%{transform:translate(476px,37px);opacity:1}
+ 97%,100%{transform:translate(476px,37px);opacity:0}}
 .anim-d .click-ring{transform-box:fill-box;transform-origin:50% 50%;animation:clickRing 11s ease-out infinite}
 @keyframes clickRing{0%,78%{transform:scale(.3);opacity:0}80%{opacity:.9}86%,100%{transform:scale(1.9);opacity:0}}
 .anim-d .flag-btn{transform-box:fill-box;transform-origin:50% 50%;animation:flagPress 11s ease-in-out infinite}
@@ -324,84 +325,97 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 
   <main class="cards">
     <a class="card a" href="tht-a/" aria-label="Mở Soạn đề Tin học trẻ Bảng A">
-      <span class="art"><span class="chip">Python</span><svg class="anim-a" viewBox="0 0 540 390" role="img" aria-label="Học sinh ngồi gõ code Python, màn hình hiện dần từng dòng lệnh">
+      <span class="art"><span class="chip">Python</span><svg class="anim-a" viewBox="0 0 540 390" role="img" aria-label="Học sinh ngồi nhìn màn chiếu ở góc phải trên, tay gõ code Python trên laptop">
 <defs>
 <linearGradient id="aSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cceaff"/><stop offset="1" stop-color="#bdeee3"/></linearGradient>
-<clipPath id="codeClip"><rect x="250" y="138" width="258" height="158" rx="10"/></clipPath>
+<clipPath id="codeClip"><rect x="300" y="62" width="216" height="132" rx="10"/></clipPath>
 <linearGradient id="aGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7a928"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>
 </defs>
 <path fill="url(#aSky)" opacity=".55" d="M60 330C10 230 60 60 190 52C280 60 310 18 410 40C510 62 532 210 470 300C420 366 330 348 250 344S100 386 60 330Z"/>
-<circle cx="315" cy="200" r="172" fill="none" stroke="#8aa8e6" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 10"/>
-<g fill="#eba126"><path d="M52 66Q54 80 67 82Q54 84 52 98Q50 84 37 82Q50 80 52 66Z"/><circle cx="492" cy="300" r="6"/><circle cx="70" cy="180" r="5"/></g>
-<ellipse cx="272" cy="356" rx="238" ry="13" fill="#30558b" opacity=".16"/>
+<g fill="#eba126"><path d="M52 66Q54 80 67 82Q54 84 52 98Q50 84 37 82Q50 80 52 66Z"/><circle cx="500" cy="300" r="6"/><circle cx="64" cy="196" r="5"/></g>
+<ellipse cx="262" cy="360" rx="232" ry="12" fill="#30558b" opacity=".16"/>
+<!-- màn chiếu code: nâng cao góc phải trên, thoáng xa học sinh -->
+<g>
+<rect x="290" y="24" width="236" height="180" rx="16" fill="#16244a" stroke="#2f6ad9" stroke-width="2"/>
+<path d="M290 40a16 16 0 0 1 16-16h204a16 16 0 0 1 16 16v16H290Z" fill="url(#aGold)"/>
+<text x="408" y="45" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="13" fill="#2d1e04">PYTHON · BẢNG A</text>
+<circle cx="308" cy="41" r="4.5" fill="#fff" opacity=".85"/><circle cx="324" cy="41" r="4.5" fill="#fff" opacity=".55"/>
+<g class="code-all" clip-path="url(#codeClip)"><text x="312" y="88" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" xml:space="preserve"><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Xin chào!"</tspan><tspan fill="#dbeafe">)</tspan></text><rect class="cover cv1" x="310" y="72" width="200" height="21" fill="#16244a"/><text x="312" y="114" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" xml:space="preserve"><tspan fill="#ff7b72">for</tspan><tspan fill="#dbeafe"> i </tspan><tspan fill="#ff7b72">in</tspan><tspan fill="#c792ea"> range</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#f3c46b">5</tspan><tspan fill="#dbeafe">):</tspan></text><rect class="cover cv2" x="310" y="98" width="200" height="21" fill="#16244a"/><text x="312" y="140" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" xml:space="preserve"><tspan fill="#dbeafe">    </tspan><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Học vui"</tspan><tspan fill="#dbeafe">, i)</tspan></text><rect class="cover cv3" x="310" y="124" width="200" height="21" fill="#16244a"/><text x="312" y="166" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#dbeafe"> diem == </tspan><tspan fill="#f3c46b">10</tspan><tspan fill="#dbeafe">:</tspan></text><rect class="cover cv4" x="310" y="150" width="200" height="21" fill="#16244a"/><text x="312" y="192" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" xml:space="preserve"><tspan fill="#dbeafe">    </tspan><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Giỏi quá!"</tspan><tspan fill="#dbeafe">)</tspan></text><rect class="cover cv5" x="310" y="176" width="200" height="21" fill="#16244a"/>
+<g class="cursor-a"><rect x="0" y="0" width="8" height="17" rx="2" fill="#7ee787"/></g>
+</g>
+</g>
 <!-- ghế -->
-<g stroke="#24345f" stroke-width="4"><path d="M66 268L54 342M122 268L130 342" stroke-width="10"/>
-<path fill="#42999e" d="M40 160Q54 150 62 164L78 252H150Q166 253 162 267Q160 274 152 274H62Q52 274 50 260L32 174Q30 164 40 160Z"/></g>
+<g>
+<path d="M64 272L52 346M118 272L126 346" stroke="#5b8a8f" stroke-width="10" stroke-linecap="round"/>
+<path fill="#42999e" d="M38 168Q52 158 60 172L76 256H146Q162 257 158 271Q156 278 148 278H60Q50 278 48 264L30 182Q28 172 38 168Z"/>
+<path fill="#57b3b8" d="M42 176Q50 170 55 180L68 248H52Q46 248 44 238Z"/>
+</g>
 <!-- chân + giày -->
-<path fill="#22355f" d="M96 262L168 252Q196 250 198 272L196 300L160 300L158 282L110 288Q92 288 96 262Z"/>
-<path fill="#ef3648" stroke="#2a304c" stroke-width="2.4" d="M158 300h38q16 2 15 12q-26 8-53 2Z"/>
-<path fill="#fff" d="M158 308q26 6 52 2l1 5q-27 7-53 1Z"/>
+<path fill="#2c4470" d="M94 266L166 256Q194 254 196 276L194 304L158 304L156 286L108 292Q90 292 94 266Z"/>
+<path fill="#ef3648" d="M156 304h38q16 2 15 12q-26 8-53 2Z"/>
+<path fill="#fff" d="M156 312q26 6 52 2l1 5q-27 7-53 1Z"/>
 <!-- bàn -->
-<path d="M120 306L116 348M470 306L476 348" stroke="#c97b3d" stroke-width="13" stroke-linecap="round"/>
-<rect x="66" y="294" width="448" height="17" rx="8" fill="#e89a47" stroke="#844832" stroke-width="3"/>
-<rect x="66" y="294" width="448" height="7" rx="3.5" fill="#ffcb76"/>
-<!-- laptop -->
+<path d="M96 314L92 352M356 314L362 352" stroke="#c97b3d" stroke-width="12" stroke-linecap="round"/>
+<rect x="48" y="300" width="356" height="16" rx="8" fill="#e89a47"/>
+<rect x="48" y="300" width="356" height="7" rx="3.5" fill="#ffcb76"/>
+<!-- laptop trên bàn, lưng máy hướng về người xem -->
 <g>
-<rect x="248" y="104" width="262" height="192" rx="15" fill="#16244a" stroke="#2f6ad9" stroke-width="2"/>
-<path d="M248 119a15 15 0 0 1 15-15h232a15 15 0 0 1 15 15v17H248Z" fill="url(#aGold)"/>
-<text x="379" y="128" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="13" fill="#2d1e04">PYTHON · BẢNG A</text>
-<circle cx="266" cy="121" r="4.5" fill="#fff" opacity=".85"/><circle cx="282" cy="121" r="4.5" fill="#fff" opacity=".55"/>
-<g class="code-all" clip-path="url(#codeClip)"><text x="272" y="168" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15.5" xml:space="preserve"><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Xin chào!"</tspan><tspan fill="#dbeafe">)</tspan></text><rect class="cover cv1" x="270" y="151" width="232" height="23" fill="#16244a"/><text x="272" y="195" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15.5" xml:space="preserve"><tspan fill="#ff7b72">for</tspan><tspan fill="#dbeafe"> i </tspan><tspan fill="#ff7b72">in</tspan><tspan fill="#c792ea"> range</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#f3c46b">5</tspan><tspan fill="#dbeafe">):</tspan></text><rect class="cover cv2" x="270" y="178" width="232" height="23" fill="#16244a"/><text x="272" y="222" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15.5" xml:space="preserve"><tspan fill="#dbeafe">    </tspan><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Học vui"</tspan><tspan fill="#dbeafe">, i)</tspan></text><rect class="cover cv3" x="270" y="205" width="232" height="23" fill="#16244a"/><text x="272" y="249" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15.5" xml:space="preserve"><tspan fill="#ff7b72">if</tspan><tspan fill="#dbeafe"> diem == </tspan><tspan fill="#f3c46b">10</tspan><tspan fill="#dbeafe">:</tspan></text><rect class="cover cv4" x="270" y="232" width="232" height="23" fill="#16244a"/><text x="272" y="276" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15.5" xml:space="preserve"><tspan fill="#dbeafe">    </tspan><tspan fill="#c792ea">print</tspan><tspan fill="#dbeafe">(</tspan><tspan fill="#7ee787">"Giỏi quá!"</tspan><tspan fill="#dbeafe">)</tspan></text><rect class="cover cv5" x="270" y="259" width="232" height="23" fill="#16244a"/>
-<g class="cursor-a" transform="translate(272 0)"><rect x="2" y="153" width="9" height="18" rx="2" fill="#7ee787"/></g>
+<rect x="206" y="230" width="124" height="76" rx="10" fill="#274b8f"/>
+<rect x="206" y="230" width="124" height="76" rx="10" fill="none" stroke="#7fb0f2" stroke-width="2"/>
+<circle cx="268" cy="268" r="13" fill="#ffd166"/>
+<path d="M262 268l-6-5v10Z M274 268l6-5v10Z" fill="#274b8f"/>
+<path d="M196 306h144l14 10q2 6-8 6H190q-10 0-8-6Z" fill="#3c5a8f"/>
+<rect x="222" y="310" width="92" height="6" rx="3" fill="#16244a" opacity=".55"/>
+<circle class="key-dot" cx="244" cy="313" r="3.2" fill="#7ee787"/><circle class="key-dot kd2" cx="282" cy="313" r="3.2" fill="#f3c46b"/>
 </g>
-<path d="M232 296h294l16 13q2 6-8 6H224q-10 0-8-6Z" fill="#3c5a8f" stroke="#192e54" stroke-width="2.4"/>
-<g fill="#16244a" opacity=".55"><rect x="286" y="300" width="186" height="6" rx="3"/></g>
-<circle class="key-dot" cx="318" cy="303" r="3.4" fill="#7ee787"/><circle class="key-dot kd2" cx="356" cy="303" r="3.4" fill="#f3c46b"/>
-</g>
-<!-- thân học sinh -->
+<!-- thân học sinh: áo trắng khăn quàng, nét mềm như học sinh Bảng M1 -->
 <g>
-<path fill="#ffffff" stroke="#29395b" stroke-width="3" d="M104 196Q150 182 192 198L202 262Q202 278 150 278Q98 278 98 262Z"/>
-<path fill="#d6e5fa" d="M104 200L100 258Q100 274 140 277Q104 278 98 262L98 214Z"/>
-<path fill="#ff3341" stroke="#991c34" stroke-width="2.2" d="M128 194L150 208L172 194L164 214L154 218Q166 232 162 252Q152 242 150 226Q146 242 136 252Q134 232 146 218L136 214Z"/>
+<path fill="#ffffff" stroke="#b9c8e2" stroke-width="2.6" d="M100 202Q146 188 190 204L200 268Q200 284 148 284Q96 284 96 268Z"/>
+<path fill="#dbe9fb" d="M102 206L98 262Q98 280 136 283Q100 284 96 268L96 220Z"/>
+<path fill="#ff3341" d="M126 200L148 214L170 200L162 220L152 224Q164 238 160 258Q150 248 148 232Q144 248 134 258Q132 238 144 224L134 220Z"/>
 </g>
-<!-- tay gõ phím -->
-<g class="hand-r">
-<path fill="none" stroke="#ffdbb4" stroke-width="17" stroke-linecap="round" d="M196 224Q240 254 292 292"/>
-<path fill="#ffffff" stroke="#29395b" stroke-width="3" d="M176 202Q210 206 224 238L196 254Q178 232 176 202Z"/>
-<ellipse cx="298" cy="295" rx="17" ry="10" fill="#ffdbb4" stroke="#813e34" stroke-width="2.4"/>
-<path stroke="#ab553f" stroke-width="2" fill="none" d="M306 289v8M313 291v7"/>
+<!-- tay gõ phím: tay áo trắng viền mềm, cẳng tay da, bàn tay cùng tông -->
+<g class="arm-r">
+<path fill="none" stroke="#b9c8e2" stroke-width="31" stroke-linecap="round" d="M186 222Q214 246 236 268"/>
+<path fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round" d="M186 222Q214 246 236 268"/>
+<path fill="none" stroke="#e8b48c" stroke-width="19" stroke-linecap="round" d="M230 262Q258 290 282 304"/>
+<path fill="none" stroke="#ffdbb4" stroke-width="15" stroke-linecap="round" d="M230 262Q258 290 282 304"/>
+<ellipse cx="288" cy="307" rx="16" ry="9.5" fill="#ffdbb4" stroke="#e8b48c" stroke-width="2"/>
+<path stroke="#d99a6c" stroke-width="2" fill="none" stroke-linecap="round" d="M296 301v8M302 303v7"/>
 </g>
-<g class="hand-l">
-<path fill="none" stroke="#ffcca1" stroke-width="17" stroke-linecap="round" d="M182 238Q218 268 258 294"/>
-<path fill="#ffffff" stroke="#29395b" stroke-width="3" d="M162 216Q196 220 208 250L182 264Q164 244 162 216Z"/>
-<ellipse cx="264" cy="297" rx="17" ry="10" fill="#ffcca1" stroke="#813e34" stroke-width="2.4"/>
-<path stroke="#ab553f" stroke-width="2" fill="none" d="M272 291v8M279 293v7"/>
+<g class="arm-l">
+<path fill="none" stroke="#b9c8e2" stroke-width="31" stroke-linecap="round" d="M174 238Q196 258 214 276"/>
+<path fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round" d="M174 238Q196 258 214 276"/>
+<path fill="none" stroke="#e8b48c" stroke-width="19" stroke-linecap="round" d="M208 270Q230 292 244 306"/>
+<path fill="none" stroke="#ffcca1" stroke-width="15" stroke-linecap="round" d="M208 270Q230 292 244 306"/>
+<ellipse cx="250" cy="309" rx="16" ry="9.5" fill="#ffcca1" stroke="#e8b48c" stroke-width="2"/>
+<path stroke="#d99a6c" stroke-width="2" fill="none" stroke-linecap="round" d="M258 303v8M264 305v7"/>
 </g>
-<!-- đầu -->
+<!-- đầu quay 3/4 nhìn lên màn chiếu -->
 <g class="head-bob">
-<circle cx="98" cy="152" r="11" fill="#ffc18f" stroke="#853d31" stroke-width="2.4"/>
-<circle cx="202" cy="152" r="11" fill="#ffc18f" stroke="#853d31" stroke-width="2.4"/>
-<circle cx="150" cy="148" r="54" fill="#ffdbb4" stroke="#7d3c30" stroke-width="2.6"/>
-<ellipse cx="112" cy="170" rx="13" ry="8" fill="#ff897e" opacity=".55"/>
-<ellipse cx="188" cy="170" rx="13" ry="8" fill="#ff897e" opacity=".55"/>
+<circle cx="94" cy="158" r="11" fill="#ffc18f" stroke="#e8b48c" stroke-width="2.2"/>
+<circle cx="146" cy="150" r="54" fill="#ffdbb4" stroke="#e8b48c" stroke-width="2.4"/>
+<ellipse cx="186" cy="172" rx="13" ry="8" fill="#ff897e" opacity=".55"/>
+<ellipse cx="118" cy="174" rx="11" ry="7" fill="#ff897e" opacity=".4"/>
 <g class="eyes">
-<ellipse cx="128" cy="150" rx="8" ry="10.5" fill="#2b1a20"/><ellipse cx="172" cy="150" rx="8" ry="10.5" fill="#2b1a20"/>
-<circle cx="125" cy="146" r="3" fill="#fff"/><circle cx="169" cy="146" r="3" fill="#fff"/>
+<ellipse cx="150" cy="152" rx="7.5" ry="10" fill="#2b1a20"/><ellipse cx="182" cy="150" rx="7.5" ry="10" fill="#2b1a20"/>
+<circle cx="153" cy="148" r="2.8" fill="#fff"/><circle cx="185" cy="146" r="2.8" fill="#fff"/>
 </g>
-<path d="M114 132Q128 124 142 131M158 131Q172 124 186 132" fill="none" stroke="#53251e" stroke-width="4" stroke-linecap="round"/>
-<path d="M132 178Q150 194 170 177" fill="none" stroke="#842336" stroke-width="4.5" stroke-linecap="round"/>
-<path fill="#6a3226" stroke="#3c1d24" stroke-width="3" d="M96 142Q88 78 150 76Q214 78 204 144Q200 108 168 100Q176 116 162 124Q150 104 118 108Q100 112 96 142Z"/>
-<path fill="#bb6947" d="M112 96Q140 84 172 92Q142 88 118 102Z"/>
+<path d="M138 134Q150 127 162 133M170 132Q182 125 194 131" fill="none" stroke="#8a5a44" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M196 160q6 4 1 9" fill="none" stroke="#d99a6c" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M156 182Q172 196 188 181" fill="none" stroke="#c2504f" stroke-width="4.2" stroke-linecap="round"/>
+<path fill="#6a3226" d="M92 148Q84 80 148 78Q212 80 202 146Q198 110 166 102Q174 118 160 126Q148 106 116 110Q98 114 92 148Z"/>
+<path fill="#bb6947" d="M110 98Q138 86 170 94Q140 90 116 104Z"/>
 </g>
-<!-- huy hiệu AC -->
+<!-- huy hiệu AC dưới màn chiếu -->
 <g class="badge">
-<rect x="372" y="52" width="140" height="42" rx="21" fill="#0f9f7b" stroke="#fff" stroke-width="3"/>
-<text x="442" y="80" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="21" fill="#fff">AC 10/10 ✓</text>
+<rect x="380" y="218" width="136" height="40" rx="20" fill="#0f9f7b" stroke="#fff" stroke-width="3"/>
+<text x="448" y="245" text-anchor="middle" font-family="'Baloo 2',Lexend,sans-serif" font-weight="800" font-size="20" fill="#fff">AC 10/10 ✓</text>
 </g>
 <g fill="#f5b921">
-<path class="spark" d="M356 44Q358 56 369 58Q358 60 356 72Q354 60 343 58Q354 56 356 44Z"/>
-<path class="spark s2" d="M522 40Q524 50 533 52Q524 54 522 64Q520 54 511 52Q520 50 522 40Z"/>
-<path class="spark s3" d="M500 104Q502 113 510 115Q502 117 500 126Q498 117 490 115Q498 113 500 104Z"/>
+<path class="spark" d="M364 210Q366 222 377 224Q366 226 364 238Q362 226 351 224Q362 222 364 210Z"/>
+<path class="spark s2" d="M524 206Q526 216 535 218Q526 220 524 230Q522 220 513 218Q522 216 524 206Z"/>
+<path class="spark s3" d="M448 196Q450 205 458 207Q450 209 448 218Q446 209 438 207Q446 205 448 196Z"/>
 </g>
 </svg></span>
       <h2>Bảng A</h2>
@@ -458,7 +472,7 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
 <text x="443" y="328" text-anchor="middle" fill="#1d4aa8">Tệp .sb3 + đáp án</text>
 </g>
 <!-- con trỏ chuột -->
-<g class="cursor-d" transform="translate(92 100)">
+<g class="cursor-d">
 <path d="M0 0L0 30L8.5 23L13 34L18 32L13.5 21.5L24 21.5Z" fill="#17233b" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
 </g>
 </svg></span>
