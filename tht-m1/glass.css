@@ -63,3 +63,14 @@ html[data-theme=dark] #setDlg{background:linear-gradient(150deg,rgba(24,42,72,.9
 .set-row{flex-wrap:wrap}
 .set-row>b{flex:1 1 90px}
 @media(max-width:760px){.w-pill{display:none!important}.w-head{flex-wrap:nowrap;padding:10px 12px}.brand-hero img{width:44px!important;height:44px!important}.brand-hero .hnh1{font-size:.62rem!important}.brand-hero .hnh2{font-size:.92rem!important}}
+/* 21/12 sửa khoanh: logo không khung, thanh trên liền nền/status bar */
+html{background:#cdeee4}
+html[data-theme=dark]{background:#07231f}
+.brand,.brand-hero,.brand-home,.topbar .brand-home{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.brand img{border:0!important;box-shadow:none!important;background:transparent!important}
+.topbar,.w-head{border-bottom:0!important;box-shadow:none!important;margin-bottom:-1px;
+ background:linear-gradient(180deg,rgba(205,238,228,.92),rgba(205,238,228,.55) 72%,rgba(205,238,228,0))!important}
+html[data-theme=dark] .topbar,html[data-theme=dark] .w-head{
+ background:linear-gradient(180deg,rgba(7,35,31,.94),rgba(7,35,31,.6) 72%,rgba(7,35,31,0))!important}
+.topbar{padding-top:calc(8px + env(safe-area-inset-top))}
+.w-head{padding-top:calc(14px + env(safe-area-inset-top))}
