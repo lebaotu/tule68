@@ -79,3 +79,29 @@ html[data-theme=dark] .topbar,html[data-theme=dark] .w-head{
 button.round.theme{color:#0b5f4c!important}
 html[data-theme=dark] button.round.theme{color:#8ff0d2!important}
 button.round.theme svg.ic{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:2.1;fill:none;opacity:1}
+
+/* 21/12 iPad: hai thẻ trên cân cột, Phân bổ tràn hết hàng dưới */
+@media(min-width:761px){
+ #compose{grid-template-columns:minmax(320px,5fr) minmax(0,7fr);align-items:start}
+ #compose>.card:nth-child(3){grid-column:1/-1}
+ #compose>.quick-compose{display:flex;flex-direction:column}
+ #compose>.quick-compose #quickHint{margin-top:auto;padding-top:14px}
+ #topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+ #topics label{min-width:0}
+ #topics .topic-name{min-width:0;overflow-wrap:break-word}
+}
+@media(min-width:761px) and (max-width:1060px){
+ #compose{grid-template-columns:minmax(0,1fr)}
+ #topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(min-width:1061px){
+ #compose{grid-template-columns:minmax(340px,5fr) minmax(0,7fr);grid-template-areas:"quick info" "alloc alloc";align-items:stretch}
+ #compose>.quick-compose{grid-area:quick}
+ #compose>.card:nth-child(2){grid-area:info}
+ #compose>.card:nth-child(3){grid-area:alloc}
+ #compose>.quick-compose .fields{grid-template-columns:1fr}
+ #compose>.card:nth-child(2) .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #topics{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+ #topics input{width:66px}
+}
