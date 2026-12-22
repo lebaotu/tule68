@@ -31,6 +31,16 @@ async function inspect(bytes, p) {
     shape = [];
   for (const t of targets) {
     assert(t.costumes.length >= (p.n ? 2 : 1));
+    if (p.n && !t.isStage)
+      assert.deepEqual(
+        t.costumes.map((a) => a.name),
+        ['Một', 'Hai', 'Ba'],
+      );
+    if (p.n && t.isStage)
+      assert.deepEqual(
+        t.costumes.map((a) => a.name),
+        ['Ngày', 'Đêm'],
+      );
     const procedures = Object.values(t.blocks).filter((b) => b.opcode === 'procedures_prototype');
     for (const proto of procedures) {
       for (const field of JSON.parse(proto.mutation.argumentids)) assert(proto.inputs[field]);
@@ -292,6 +302,13 @@ function similarity(a, b) {
   for (const p of catalog) {
     console.log('Kiểm', p.id);
     load('data/' + p.id + '.js');
+    if (p.n) {
+      const row = pixarArt[p.id];
+      assert(row, p.id + ' thiếu bảng đồ họa');
+      load('do-hoa/pixar3d/phong-nen/' + row[1] + '.js');
+      for (const c of row[0]) load('do-hoa/pixar3d/nhan-vat/' + c + '.js');
+      assert(pixarReady(p), p.id + ' chưa nạp đủ hình Pixar');
+    }
     const lesson = lessons[p.id];
     scan(JSON.stringify(lesson));
     const { steps, scripts, fix } = lesson;
