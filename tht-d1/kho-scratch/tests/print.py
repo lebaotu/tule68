@@ -42,6 +42,11 @@ def chromium(out):
         assert page.locator('html').get_attribute('data-theme-pref')=='auto'
         page.locator('#more').click()
         assert page.locator('.card').count()==48
+        for scope,count in [('sample',10),('legacy',90),('all',100)]:
+            page.locator(f'[data-scope="{scope}"]').click()
+            assert page.locator('#total').inner_text()==f'{count} dự án'
+            if scope=='sample':
+                assert page.locator('.card .code').all_text_contents()==sorted(page.evaluate('Array.from(upgraded)'))
         for mode in range(3):
             page.select_option('#kind',index=mode)
             with page.expect_download(timeout=60000) as item:
@@ -57,7 +62,7 @@ def chromium(out):
                 page.locator(f'[data-download="{i}"]').click()
             assert item.value.suggested_filename.startswith('S059-'+str(i+1)+'-')
         page.locator('nav button').nth(1).click()
-        assert page.locator('#panel article').count()==8
+        assert page.locator('#panel article').count()==9
         page.set_viewport_size({'width':390,'height':844})
         for tab in range(5):
             page.locator('nav button').nth(tab).click()

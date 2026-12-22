@@ -309,7 +309,7 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
           height: 0,
           x: 6,
           y: 6 + 28 * monitors.length,
-          visible: true,
+          visible: !lesson.hiddenVars?.includes(v),
           sliderMin: 0,
           sliderMax: 100,
           isDiscrete: true,

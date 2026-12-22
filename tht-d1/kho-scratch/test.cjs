@@ -40,6 +40,77 @@ for (let i = 0; i < 10; i++)
     [1, 2, 3, 4, 5].map((l) => plan.filter((r) => +r[2] === i + 1 && +r[3] === l).length),
     [10, 10, 12, 10, 8],
   );
+// Dò mã trong bảng vật thể và đối chiếu cả tệp nhúng lẫn các SVG gốc.
+const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
+  .split('\n')
+  .filter((line) => /^\| [a-z]/.test(line))
+  .map((line) =>
+    line
+      .split('|')
+      .slice(1, -1)
+      .map((v) => v.trim()),
+  );
+const existing = inventory.filter((row) => row.length === 8);
+const forecast = inventory.filter((row) => row.length === 4);
+assert.equal(existing.length, 19);
+assert.equal(
+  existing.reduce((n, r) => n + Number(r[6]), 0),
+  22,
+);
+assert.equal(Object.keys(objects).length, existing.length);
+for (const [id, , , size, center, , count, project] of existing) {
+  const obj = objects['@' + id];
+  assert(obj, id);
+  assert.equal(obj.poses.length, +count);
+  assert.equal(size, obj.w + '×' + obj.h);
+  assert.equal(center, obj.w / 2 + ', ' + obj.h / 2);
+  assert(pixarArt[project][0].includes('@' + id));
+}
+const roles = new Map(
+  read('do-hoa/NHU_CAU_VAT_THE.md')
+    .split('\n')
+    .filter((line) => /^\| [^|]+ \| [a-z-]+ \|$/.test(line))
+    .map((line) =>
+      line
+        .split('|')
+        .slice(1, -1)
+        .map((s) => s.trim()),
+    ),
+);
+assert.equal(roles.size, 25);
+for (const name of roles.values()) assert(fs.existsSync('do-hoa/pixar3d/nhan-vat/' + name + '.js'));
+const plannedRows = plan.filter((_, i) => i % 50 >= 10);
+for (const i of [4, 9]) {
+  const normalized = plannedRows.map((row) => foldRule(row[i]));
+  assert.equal(new Set(normalized).size, 400);
+}
+function foldRule(text) {
+  return text.toLowerCase().replace(/\d+/g, '#').replace(/[.,!]/g, '').trim();
+}
+const refs = new Map();
+for (const [id, , , , , cast, items] of plannedRows) {
+  for (const name of cast.split(', ')) assert(roles.has(name.replace(/ [AB]$/, '')), id + ' ' + name);
+  if (items === '—') continue;
+  for (const name of items.split(', ')) {
+    const match = name.match(/^(.+?) (?:\(([a-z-]+)\)|\[dự kiến ([a-z-]+)\])$/);
+    assert(match, name);
+    const code = match[2] || match[3];
+    assert.equal(Boolean(objects['@' + code]), Boolean(match[2]), id + ' ' + code);
+    if (!refs.has(code)) refs.set(code, []);
+    refs.get(code).push(id);
+    assert(
+      forecast.some(([k, v]) => k === code && v === match[1]),
+      name,
+    );
+  }
+}
+assert.equal(refs.size, forecast.length);
+for (const [code, , state, list] of forecast) {
+  assert.equal(state, objects['@' + code] ? 'Đã có' : 'Chưa có');
+  assert.deepEqual(refs.get(code), list.split(', '));
+}
+assert.deepEqual(upgraded, pilot);
+
 const spaceUsers = [];
 
 const shapes = new Map(),
@@ -300,7 +371,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             last === 'Mình lên tới cờ rồi!',
           ];
         case 'S059': {
-          click(c, 20);
+          click(c, 16);
+          click(c, 4);
           saveFrame(1);
           const follows = Math.abs(c.x - a.x - 38) < 2 && Math.abs(c.y - a.y + 26) < 2;
           tick(110);
@@ -344,18 +416,18 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
           click();
           const lit = stage.currentCostume === 0 && last === 'Đọc được rồi!';
           click();
-          const slept = stage.currentCostume === 1 && last === 'Ngủ ngon, Cú!';
+          const slept = stage.currentCostume === 1 && last === 'Mình ngủ đây!';
           click();
           return [dark, lit, slept, stage.currentCostume === 0];
         }
         case 'S305': {
-          tick(165);
+          tick(235);
           const lost = last === 'Rùa thắng! Thử lại nhé!' && b.x >= 144;
           vm.greenFlag();
           tick(36);
-          for (let n = 0; n < 12; n++) {
+          for (let n = 0; n < 7; n++) {
             click(d, 5);
-            if (n === 5) saveFrame(1);
+            if (n === 3) saveFrame(1);
           }
           tick(16);
           return [
@@ -369,23 +441,41 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         }
         case 'S352': {
           click(c);
-          const wrong = +value('Điểm') === 0 && last === 'Hãy mở cửa mặt trời trước!';
-          click(b, 30);
+          const wrong = +value('Điểm') === 0 && last === 'Chờ qua cửa mặt trời trước nhé!';
+          for (let i = 0; i < 5; i++) {
+            click(b, 1);
+            click(c, 1);
+          }
+          const locked = +value('Điểm') === 0 && stage.currentCostume === 0;
+          tick(20);
           saveFrame(1);
           click(b);
           const first = +value('Điểm') === 1 && stage.currentCostume === 1;
           click(c, 38);
-          return [wrong, first, +value('Điểm') === 2, a.x === 66, last === 'Đủ hai điểm rồi!'];
+          click(c, 1);
+          return [wrong, locked, first, +value('Điểm') === 2, a.x === 66, log.includes('Đủ hai điểm rồi!')];
         }
         case 'S410': {
           click(f);
           const invalid = last === 'Chọn quãng đường lớn hơn 0 nhé!' && a.x === -165;
-          click(d, 42);
+          click(d, 5);
+          click(e, 5);
+          click(d, 5);
+          tick(27);
+          const held = +value('Km') === 3 && a.x === 0 && +value('Phút') === 15;
+          click(e, 2);
           saveFrame(1);
           tick(60);
           const short = +value('Phút') === 20 && log.includes('Nghỉ 5 phút');
           click(e, 110);
-          return [invalid, short, +value('Phút') === 45, a.x === 164, last === 'Đến trường sau 45 phút!'];
+          return [
+            invalid,
+            held,
+            short,
+            +value('Phút') === 45,
+            a.x === 164,
+            last === 'Đến trường sau 45 phút!',
+          ];
         }
         case 'S460':
           click(a, 87);
@@ -539,12 +629,28 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         vm.greenFlag();
         tick(36);
         vm.postIOData('keyboard', { key: 'ArrowRight', isDown: true });
-        tick(75);
+        tick(225);
         vm.postIOData('keyboard', { key: 'ArrowRight', isDown: false });
         assert.equal(last, 'Thỏ thắng!');
         const finish = [a.x, b.x, value('Giây')];
         click(d, 12);
         assert.deepEqual([a.x, b.x, value('Giây')], finish);
+        vm.greenFlag();
+        tick(3);
+        click(d, 3);
+        assert.equal(+value('Bước'), 0);
+        tick(30);
+        const offset = log.length;
+        for (let i = 0; i < 6; i++) click(d, 3);
+        for (let i = 0; i < 250 && b.x < 135; i++) tick();
+        assert.deepEqual([a.x, b.x], [105, 135]);
+        click(d, 20);
+        assert.deepEqual(log.slice(offset), ['Hòa nhau!']);
+        const tie = [a.x, b.x, value('Giây')];
+        assert.deepEqual(tie.slice(0, 2), [150, 150]);
+        click(d, 24);
+        assert.deepEqual([a.x, b.x, value('Giây')], tie);
+        assert.equal(+value('Đang đua'), 0);
       }
     }
     return good;
@@ -646,6 +752,12 @@ async function check(p) {
   stepsSeen.add(guide);
   const bytes = variants.map((_, i) => pack(p, i));
   const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
+  if (p.n)
+    assert.deepEqual(
+      Array.from(row[6].matchAll(/\(([a-z-]+)\)/g), (m) => '@' + m[1]),
+      pixarArt[p.id][0].filter((name) => name.startsWith('@')),
+      p.id,
+    );
   const planned = row[5]
     .split(', ')
     .concat(row[6] === '—' ? [] : row[6].split(', ').map((name) => name.replace(/ \(.+\)$/, '')));
@@ -671,11 +783,7 @@ async function check(p) {
   const count = full.targets.flatMap((t) => Object.values(t.blocks)).filter((b) => !b.shadow).length;
   const sizeOK = count >= min && count <= max && p.actors.length >= n;
   if (!sizeOK) weak.push(p.id);
-  if (
-    l.guide ||
-    ['S054', 'S303'].includes(p.id) ||
-    (Number(p.id.slice(1)) - 1) % 50 >= 10
-  )
+  if (l.guide || ['S054', 'S303'].includes(p.id) || (Number(p.id.slice(1)) - 1) % 50 >= 10)
     assert(sizeOK, p.id + ' ' + count);
   const key = JSON.stringify(full.shape);
   if (shapes.has(key)) repeated.push([shapes.get(key), p.id]);
@@ -756,7 +864,11 @@ async function check(p) {
     for (const id of pilot) assert(lessons[id]?.guide);
     assert(weak.every((id) => (Number(id.slice(1)) - 1) % 50 < 10 && !pilot.has(id)));
     if (!process.argv.includes('--sample'))
-      assert.equal(weak.length, 0, weak.length + ' bài chưa đủ số khối hoặc nhân vật theo mức. Xem danh sách weak.');
+      assert.equal(
+        weak.length,
+        0,
+        weak.length + ' bài chưa đủ số khối hoặc nhân vật theo mức. Xem danh sách weak.',
+      );
   }
   if (!process.env.ONLY && !failed.length) {
     if (process.env.RECORD)

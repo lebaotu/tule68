@@ -26,7 +26,7 @@ sample('S152', {
   guide: [
     [
       0,
-      'Thêm Bút vẽ ở góc trái dưới của Scratch. Xóa nét cũ rồi nhấc bút.',
+      'Cảnh mẫu đã khai báo Bút vẽ. Nếu chưa thấy nhóm này, bấm Thêm tiện ích và chọn Bút vẽ. Xóa nét cũ rồi nhấc bút.',
       'Bấm cờ không để lại vệt nối.',
       3,
     ],

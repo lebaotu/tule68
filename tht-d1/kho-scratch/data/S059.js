@@ -22,10 +22,7 @@ sample('S059', {
         ['=', ['var', 'Đã gửi'], 0],
         [
           ['set', 'Đã gửi', 1],
-          ['send', 'Cất cánh'],
-          ['back', 'Đêm'],
-          ['wear', 'Hai'],
-          ['send', 'Mở thư'],
+          ['together', 'Giao thư'],
         ],
       ],
     ],
@@ -45,18 +42,25 @@ sample('S059', {
       ['receive', 'Mở thư'],
       ['wear', 'Ba'],
       ['say', 'Cảm ơn bạn, mai mình gặp nhé!'],
-      ['wait', 0.7],
+      ['wait', 1.4],
+      ['say', ''],
       ['send', 'Hồi âm'],
     ],
     [0, ['receive', 'Hồi âm'], ['say', 'Hẹn mai nhé!']],
+    [2, ['receive', 'Giao thư'], ['send', 'Cất cánh'], ['back', 'Đêm'], ['wear', 'Hai'], ['send', 'Mở thư']],
   ],
   guide: [
     [0, 'Cho Chim sẻ đứng bên trái lúc ban ngày.', 'Chim mời em bấm thư.'],
     [1, 'Đặt thư sát mỏ chim và đóng nắp thư.', 'Biến Đã gửi trở về 0.'],
     [
       2,
-      'Chỉ gửi thư một lần. Đợi chuyến bay xong mới đổi trời và mở thư.',
+      'Khóa thư ngay lần bấm đầu. Phát tin Giao thư để việc giao thư vẫn tiếp tục nếu em bấm lại.',
       'Bấm thư lần nữa sẽ không gửi lại.',
+    ],
+    [
+      8,
+      'Khi nhận Giao thư, phát Cất cánh và đợi. Đến nơi mới đổi trời và mở thư.',
+      'Bấm lại giữa đường, thư vẫn tới nơi.',
     ],
     [3, 'Cho chim bay qua một điểm trên cao rồi đáp cạnh Mai.', 'Chim dừng bên trái Mai.'],
     [
@@ -66,7 +70,7 @@ sample('S059', {
     ],
     [5, 'Cho Mai trở lại dáng chờ thư.', 'Mai chưa nói gì khi mới bật cờ.'],
     [6, 'Khi thư mở, cho Mai nhảy vui rồi gửi lời hẹn.', 'Mai đáp sau khi trời chuyển tối.'],
-    [7, 'Cho chim trả lời Mai khi nhận tin hồi âm.', 'Em nhìn thấy lời hẹn của cả hai.'],
+    [7, 'Cho chim trả lời Mai khi nhận tin hồi âm.', 'Chim nói sau khi Mai dứt lời.'],
   ],
   score: [
     'Thư nằm sát mỏ chim lúc đầu',
@@ -84,6 +88,6 @@ sample('S059', {
       kind: 'omit',
       fix: 'Thư rời mỏ chim. Thêm lượt lướt 0,9 giây đến (3, 65) trước khi thư đến Mai.',
     },
-    { path: [2, 2, 2, 2], kind: 'omit', fix: 'Trời vẫn sáng. Đổi sang phông Đêm sau khi đợi tin Cất cánh.' },
+    { path: [8, 3], kind: 'omit', fix: 'Trời vẫn sáng. Đổi sang phông Đêm sau khi đợi tin Cất cánh.' },
   ],
 });

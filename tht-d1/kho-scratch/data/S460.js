@@ -1,7 +1,7 @@
 sample('S460', {
   positions: [
-    [-80, 54],
-    [126, 45],
+    [-92, -18],
+    [126, -18],
     [-156, -113],
     [-52, -113],
     [52, -113],
@@ -9,6 +9,7 @@ sample('S460', {
   ],
   sizes: [34, 36, 100, 100, 100, 100],
   vars: ['Trùng', 'Lượt', 'Có', 'Vị trí'],
+  hiddenVars: ['Lượt', 'Có', 'Vị trí'],
   lists: { Dãy: [] },
   given: [2, 3, 4, 5],
   notes: ['Chỉ nhận mỗi mã một lần. Báo lại vé trùng.', 'Tổng kết số vé hợp lệ và số vé trùng.'],
@@ -34,6 +35,7 @@ sample('S460', {
           ['use', 'Nhận', 'A'],
           ['use', 'Nhận', 'B'],
           ['use', 'Nhận', 'C'],
+          ['say', ''],
           ['send', 'Tổng'],
         ],
       ],
@@ -128,7 +130,7 @@ sample('S460', {
       fix: 'Vé A bị nhầm là vé cũ. So sánh bằng giữa từng phần tử của Dãy và Mã.',
     },
     {
-      path: [1, 2, 2, 4],
+      path: [1, 2, 2, 5],
       kind: 'omit',
       fix: 'Nhân viên không báo kết quả. Phát tin Tổng sau lần gọi Nhận cuối.',
     },

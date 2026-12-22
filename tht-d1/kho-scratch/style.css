@@ -188,6 +188,7 @@ input {
   isolation: isolate;
 }
 .hero:before {
+  pointer-events: none;
   content: '';
   position: absolute;
   inset: 0 calc(50% - 50vw) -30px;
@@ -718,3 +719,7 @@ th,
   #paper .expr::before { content:'('; }
   #paper .expr::after { content:')'; }
 }
+.scope { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.scope button { background:var(--surface); color:var(--ink); border:1px solid var(--border); }
+.scope button[aria-pressed="true"] { background:#2056a8; color:white; border-color:#2056a8; }
+@media print { .scope { display:none; } }

@@ -5,7 +5,7 @@ sample('S352', {
     [156, 48],
   ],
   sizes: [31, 100, 100],
-  vars: ['Điểm'],
+  vars: ['Điểm', 'Đang đi'],
   notes: [
     'Chỉ sang tầng đêm khi đã qua cửa đầu.',
     'Cho An qua khi trời sáng.',
@@ -16,6 +16,7 @@ sample('S352', {
       0,
       ['flag'],
       ['set', 'Điểm', 0],
+      ['set', 'Đang đi', 0],
       ['back', 'Ngày'],
       ['go', -160, -60],
       ['wear', 'Một'],
@@ -28,12 +29,13 @@ sample('S352', {
       ['click'],
       [
         'either',
-        ['=', ['var', 'Điểm'], 0],
+        ['=', ['+', ['var', 'Điểm'], ['var', 'Đang đi']], 0],
         [
+          ['set', 'Đang đi', 1],
           ['wear', 'Hai'],
           ['send', 'Qua ngày'],
         ],
-        [['tell', 'Cửa này đã mở!', 1]],
+        [['tell', 'Đã mở!', 0.4]],
       ],
     ],
     [
@@ -42,6 +44,7 @@ sample('S352', {
       ['glide', 0.7, -84, -46],
       ['back', 'Đêm'],
       ['add', 'Điểm', 1],
+      ['set', 'Đang đi', 0],
       ['say', 'Tìm cửa trăng nào!'],
     ],
     [
@@ -59,8 +62,8 @@ sample('S352', {
           [
             'either',
             ['=', ['var', 'Điểm'], 0],
-            [['tell', 'Hãy mở cửa mặt trời trước!', 1]],
-            [['tell', 'Em đã qua cả hai cửa!', 1]],
+            [['tell', 'Chờ qua cửa mặt trời trước nhé!', 0.5]],
+            [['tell', 'Đã qua!', 0.35]],
           ],
         ],
       ],
@@ -71,8 +74,8 @@ sample('S352', {
     [0, 'Đưa An về góc trái dưới trời sáng.', 'Điểm về 0, An nhắc tìm mặt trời.'],
     [1, 'Đóng cửa mặt trời khi bấm cờ.', 'Cửa có hình tròn vàng.'],
     [2, 'Đặt cửa trăng về dáng ban đầu.', 'Không cửa nào có dấu đúng.'],
-    [3, 'Chỉ mở cửa đầu khi chưa có điểm. Báo nếu em bấm lại.', 'Bấm hai lần vẫn chỉ có một điểm.'],
-    [4, 'Cho An đi đến cửa rồi chuyển sang đêm.', 'An nhắc tìm mặt trăng.'],
+    [3, 'Khi Điểm và Đang đi đều bằng 0, đặt Đang đi thành 1 ngay để khóa cửa ngày.', 'Bấm hai lần vẫn chỉ có một điểm.'],
+    [4, 'Đến cửa mới đổi sang đêm, cộng điểm và đặt Đang đi về 0.', 'An nhắc tìm mặt trăng.'],
     [
       5,
       'Kiểm tra điểm trước khi mở cửa trăng. Nhắc người đến sớm hoặc đã đi qua.',

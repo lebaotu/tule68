@@ -30,7 +30,7 @@ const criteria = {
   S157: ["Có hai hình vuông", "Không có đường nối giữa hai khung", "Khung phải lớn hơn khung trái", "Cửa có ô kính", "Kẻ thêm đường chia đôi mỗi khung."],
   S158: ["Có sáu tam giác", "Các cánh chung một đỉnh", "Bạn đổi dáng khi vẽ xong", "Hoa tám cánh", "Xoay 45 độ sau mỗi tam giác."],
   S159: ["Đường lên xuống xen kẽ", "Có sáu đỉnh nhọn", "Nét cuối ở phía phải", "Răng cao dần", "Tăng chiều dài cặp cạnh sau mỗi đỉnh."],
-  S160: ["Nét cong đi xuống rồi đi lên", "Hai đầu có cùng độ cao", "Bút dừng ở bên phải", "Đồ thị úp xuống", "Đổi dấu phần bình phương."],
+  S160: ["Nét cong đi xuống rồi đi lên", "Hai đầu có cùng độ cao", "Bút dừng ở bên phải", "Uốn cong xuống", "Lấy 0 trừ đi số vừa tính cho y."],
   S202: ["Nhập 6 được 3", "Nhập 10 được 5", "Lời nói khớp ô Mỗi", "Kẹo còn dư", "Tính phần dư khi chia số kẹo cho 2."],
   S203: ["Ô Phút hiện số nhập", "2 phút thành 120 giây", "6 phút thành 360 giây", "Đổi ngược ra phút", "Chia số giây cho 60."],
   S204: ["Nhập 6 còn 2", "Nhập 9 còn 1", "Lời báo có chữ Còn", "Đếm cả số nhóm", "Lấy phần nguyên của thương với 4."],

@@ -1,15 +1,44 @@
 # Kho Scratch D1 · Tiến độ
 
-## Đợt mẫu sau PR #53
+## PR #54 · Bổ sung sau lần thử ở `0f7860c`
 
 Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ sửa `tht-d1/kho-scratch/`. Dừng ở đợt mẫu để thầy dùng thử. Chờ thầy nhắn “mẫu đạt, chạy hết” trước khi làm đợt 1.
 
 - 100 bài có cảnh mẫu, bài hoàn chỉnh, bản tìm lỗi và hai phiếu A4. Tệp Scratch sinh tại máy khi tải. Tải theo loại, tối đa 25 bài một gói. Giữ hình của 10 mẫu đầu mỗi nhóm.
 - Viết lại S002, S059, S102, S152, S207, S253, S305, S352, S410, S460. S253 đổi từ “Đèn phím phải” sang “Đèn đọc sách” vì học sinh bấm đèn. S305 ở mức 4 và S352 ở mức 3 theo độ dài và số nhân vật. Chỉ S460 có sẵn lệnh của bốn vé trong cảnh mẫu.
-- `KE_HOACH_500.md` có 500 mã và tên riêng, mỗi nhóm 50 bài chia theo năm mức lần lượt 10, 10, 12, 10, 8. Có 400 bài mới ở bước lập kế hoạch. `do-hoa/NHU_CAU_VAT_THE.md` mô tả 20 mã vật thể với 23 hình SVG tạm.
+- `KE_HOACH_500.md` có 500 mã và tên riêng, mỗi nhóm 50 bài chia theo năm mức lần lượt 10, 10, 12, 10, 8. Có 400 bài mới ở bước lập kế hoạch. `do-hoa/NHU_CAU_VAT_THE.md` đối chiếu 19 mã vật thể với 22 SVG tạm. Trong 33 mã dùng ở 400 bài dự kiến, 12 mã đã có và 21 mã chưa có hình. Chưa giao thiết kế.
 - Mở `tht-d1/kho-scratch/index.html` sau khi tải và giải nén nhánh, giữ thư mục `tht-d1/assets` cạnh `kho-scratch`. Thử S059 để xem thư theo chim, S305 để đối chiếu nút Chạy với mũi tên phải và S460 để xem phần cho sẵn.
 
-## Kết quả kiểm thử
+## Bản sửa để nghiệm thu
+
+Trên trang chủ, chọn **Mẫu đã nâng cấp** để xem hoặc tải riêng 10 mẫu. Bộ lọc **Bài cũ chưa hoàn thiện** gồm 90 bài còn lại. Trạng thái có trên cả thẻ và trang chi tiết.
+
+Đã viết lại cách chơi và kết quả của 400 dòng dự kiến trong [kế hoạch](KE_HOACH_500.md). Trước đây mỗi kết quả trong 80 kết quả lặp năm lần. Hiện có 400 mô tả luật và 400 kết quả riêng sau khi bỏ khác biệt về số và dấu câu. Ví dụ, S015 điều khiển theo hai chặng ngang và dọc, S031 thay vị trí khúc quanh để so đường trước và sau, còn S039 giới hạn vùng đi an toàn giữa hai phao. Kiểm tra chuỗi giúp phát hiện trùng chữ. Sự khác biệt khi chơi của 400 ý tưởng còn cần kiểm chứng khi triển khai. S160 đổi thành “Đường cong chữ U” và dùng cách nói “X nhân với chính nó”. S431 dùng các hàng ô để so mức dùng điện.
+
+### Thử trên sân khấu
+
+[23 ảnh trong Scratch GUI](review/pr-54/San-khau-Scratch.pdf) · [80 phiếu A4](review/pr-54/Phieu-A4.pdf)
+
+Scratch GUI 5.3.0 trên Chromium 156 dùng WebGL qua SwiftShader. Playwright bấm cờ và gửi thao tác chuột, chạm tới sân khấu có hiển thị. Với S002, S059 và S305, mở cảnh mẫu trống lệnh và lắp chồng lệnh bằng Scratch Blocks theo bản chép riêng của hướng dẫn học sinh trong `tests/student_blocks.py`. Việc lắp khối được tự động hóa bằng XML. Bảy bài còn lại chạy từ bản hoàn chỉnh. Các ca này được thử theo từng nhóm.
+
+| Mã | Khối | Kết quả quan sát | Trang ảnh |
+|---|---:|---|---|
+| S002 | 15 | Bấm sai cờ trên sân khấu không làm bạn leo. Bấm cờ xanh khi đang leo đưa bạn về chân thang. Khi đến (100, 58), phép thử chạm của Scratch xác nhận bạn chạm cột cờ. | 1–4 |
+| S059 | 39 | Bấm Mai không gửi thư. Khởi động lại giữa chuyến trả thư về vị trí cũ. Bấm lại thư lúc đang bay vẫn giao xong. Mai cảm ơn rồi chim đáp. | 5–8 |
+| S102 | 13 | Chạm chuông, Nốt nhạc lên y = 50 rồi đáp lời. Chưa nghe trên loa thật. | 9 |
+| S152 | 15 | Cảnh mẫu khai báo `pen` nhưng phiên mới chưa hiện Bút vẽ khi không có khối. Hướng dẫn chỉ yêu cầu thêm nếu thiếu. Bản hoàn chỉnh vẽ hai đoạn vuông góc tới ngọc. | 10–11 |
+| S207 | 21 | Thẻ trống có lời nhắc. Chọn 12 rồi 4 cho kết quả 12 rồi 9. | 12 |
+| S253 | 15 | Bật, tắt và bật lại làm đổi ánh sáng và lời Cú. | 13 |
+| S305 | 50 | Bấm sớm không xuất phát. Chạy lại bằng cờ, thử cả Thỏ thắng, Rùa thắng và hòa. Mỗi lần bấm cộng 45 bước để dễ chạm. Cho Thỏ chạy sáu lần rồi bấm lần bảy khi Rùa ở x = 135. Cả hai dừng ở x = 150, chỉ báo hòa một lần. Bấm thêm không đổi vị trí, lời báo hay thời gian. | 14–18 |
+| S352 | 39 | Bấm cửa trăng trước rồi bấm nhanh xen kẽ hai cửa. Khi An đang đi, điểm vẫn là 0. Đến cửa đầu được 1, cửa sau được 2, bấm thêm không tăng. | 19–20 |
+| S410 | 44 | Thử 0 km, rồi đổi biển khi xe chạy và đang nghỉ. Chuyến 3 km vẫn mất 20 phút. Đến lớp mới đổi được sang 8 km, kết quả 45 phút. | 21–22 |
+| S460 | 92 | Chạm Rô-bốt, ba vé mới qua cửa và vé B trùng về hàng dưới. Đã dời nhân vật và ẩn các biến phụ để nhìn rõ vé. | 23 |
+
+PDF phiếu giữ nguyên trang in, có mục lục theo trình duyệt và mã. Các trang 1–20 là Chromium sáng, 21–40 Chromium tối, 41–60 WebKitGTK sáng và 61–80 WebKitGTK tối. Mỗi cặp gồm phiếu học sinh rồi phiếu giáo viên. Chồng lệnh dài của S305 nối từ cột trái sang phải ở ranh giới bước học.
+
+## Kết quả kiểm thử toàn kho
+
+`npm run test:sample` đạt trong phạm vi đợt mẫu. `npm test` toàn kho vẫn trả lỗi vì 88 bài cũ chưa đạt quy mô. Giữ nguyên các ngưỡng theo mức.
 
 | Mục | Số đạt | Cách kiểm |
 |---|---|---|
@@ -28,7 +57,16 @@ Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ s�
 
 ## Bài cần làm tiếp
 
-`npm test` chặn ở mục 8 với 88 bài dưới đây. Đây là các bài ngoài 10 mẫu viết lại, gồm cả những bài đầu nhóm đã giữ hình. Đợt 1 theo kế hoạch viết lại 80 bài còn lại của lô 90. Cần tiếp tục rà độ rõ của câu chuyện, lời hướng dẫn còn dùng chung mẫu câu, cách nhập nhiều giá trị và phản hồi khi nhập sai trên các bài cũ.
+**Chưa triển khai đợt tiếp theo.** Cả 20 bài có khối hỏi và đợi nhập đều nằm trong 88 bài thiếu quy mô. S054 và S303 đạt số khối và nhân vật nhưng vẫn thuộc 90 bài cũ.
+
+| Phạm vi dự kiến khi được duyệt | Thiếu quy mô | Có nhập câu trả lời | Việc cần xử lý |
+|---|---:|---:|---|
+| Đợt 1, 80 bài còn lại trong lô 90 | 78 | 19 | Viết lại theo lô 20, bổ sung vai và luật có ý nghĩa. Cho chọn bằng chạm, thử nhiều giá trị và phản hồi sai. |
+| 10 bài đầu nhóm giữ hình | 10 | 1 | Theo dõi riêng ngoài 80 bài trên. Giữ hình và rà quy mô, nhất là S201 cần cách trả lời bằng chạm. Chưa xếp thêm vào đợt nào. |
+
+20 mã còn nhập câu trả lời gồm S057, S201, S202, S203, S204, S205, S206, S208, S209, S210, S260, S304, S310, S353, S355, S357, S404, S405, S407 và S455.
+
+### 88 mã chưa đạt số khối hoặc số nhân vật
 
 - Nhóm 1 · S001, S003, S004, S005, S006, S007, S008, S009, S010
 - Nhóm 2 · S051, S052, S053, S055, S056, S057, S058, S060
@@ -43,7 +81,7 @@ Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ s�
 
 ## Giới hạn kiểm tra
 
-scratch-vm chạy không có bộ dựng hình và loa. Kiểm lời gọi âm thanh, nét bút, thời gian và va chạm bằng mô phỏng. Bấm nhân vật bằng sự kiện trong máy ảo nên chưa xác nhận vùng chạm thực. Chưa thử trực tiếp trên iPad, iPhone, Scratch Desktop, máy phòng Tin, loa và máy in giấy. WebKitGTK mở trực tiếp bằng `file://`. Chromium bị chặn mở đường dẫn tệp trong môi trường này nên Playwright đọc tài nguyên trên đĩa để đáp ứng yêu cầu localhost, không cần máy chủ hoặc mạng.
+Bộ kiểm tra 100 bài bằng scratch-vm mô phỏng âm thanh, nét bút, thời gian và va chạm. Chỉ 10 mẫu có thêm lượt thử trong Scratch GUI. Chạm dùng Playwright trên Chromium. WebKitGTK 2.52.6 dùng cho thử in. Chưa thử trực tiếp trên iPad, iPhone, Scratch Desktop, máy phòng Tin, loa và máy in giấy. WebKitGTK mở trực tiếp bằng `file://`. Chromium bị chặn mở đường dẫn tệp trong môi trường này nên Playwright đọc tài nguyên trên đĩa để đáp ứng yêu cầu localhost, không cần máy chủ hoặc mạng.
 
 ## Chạy lại
 
@@ -51,6 +89,19 @@ scratch-vm chạy không có bộ dựng hình và loa. Kiểm lời gọi âm t
 2. Kiểm in trên Linux cần GTK 3, PyGObject, WebKitGTK 4.1 cùng gói `gir1.2-webkit2-4.1`, máy in PDF “Print to File” của GTK và màn hình X hoặc Xvfb. Đặt `GTK_PYTHON` nếu trình Python có PyGObject khác `/usr/bin/python3`.
 3. `npm test` kiểm toàn kho và dừng khi có lỗi. `npm run test:vm` chạy riêng phần Scratch. `npm run test:sample` kiểm cả 100 bài và in phiếu, chỉ cho phép các bài cũ đã nêu thiếu quy mô. Chạy `python3 tests/print.py` để kiểm riêng phần in.
 4. Sau khi thay SVG, chạy `node vat-the.cjs`. Dùng `RECORD=1 npm run test:sample` khi cần dựng lại `frames.js` và ảnh ghép, rồi xem từng ảnh. Khi thêm bài thứ 11 mỗi nhóm, cần chia lại lô in trong `tests/` vì hiện mỗi nhóm có 10 bài.
+
+### Chạy lại trên Scratch GUI
+
+Cần thêm gói Scratch GUI độc lập trong thư mục tạm. Từ thư mục kho Scratch, dùng các lệnh dưới đây trên Linux. Ảnh chụp lưu ngoài Git. Có thể truyền mã sau `tests/stage.py` để chạy từng bài. Thử S152 trong phiên mới để kiểm tra riêng tiện ích. Thời điểm bấm trong ca hòa S305 phụ thuộc tốc độ trình duyệt.
+
+```sh
+export SCRATCH_GUI="$(mktemp -d)"
+export STAGE_DIR="$(mktemp -d)"
+npm pack scratch-gui@5.3.0 --pack-destination "$SCRATCH_GUI"
+tar -xzf "$SCRATCH_GUI/scratch-gui-5.3.0.tgz" -C "$SCRATCH_GUI"
+npm install --prefix "$SCRATCH_GUI" react@16.14.0 react-dom@16.14.0
+python3 -B tests/stage.py
+```
 
 <details>
 <summary>Nhật ký cũ của đợt 100 dự án trước PR #53</summary>

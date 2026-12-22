@@ -85,6 +85,13 @@ function picture(p, n) {
 const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
+let scope = 'all';
+const statusLabel = (p) => upgraded.has(p.id) ? 'Mẫu đã nâng cấp' : 'Bài cũ chưa hoàn thiện';
+const scopes = document.querySelectorAll('[data-scope]');
+for (const button of scopes) button.onclick = () => {
+  scope = button.dataset.scope;
+  browse();
+};
 let limit = 24,
   packs = [];
 $('#more').onclick = () => {
@@ -93,15 +100,17 @@ $('#more').onclick = () => {
 };
 function browse(more) {
   if (more !== true) limit = 24;
+  for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
+      (scope === 'all' || upgraded.has(p.id) === (scope === 'sample')) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&
       (!topic.value || p.topics.includes(topic.value)),
   );
   $('#total').textContent = rows.length + ' dự án';
-  $('#reset').hidden = ![query, group, level, grade, topic].some((el) => el.value);
+  $('#reset').hidden = scope === 'all' && ![query, group, level, grade, topic].some((el) => el.value);
   $('#more').hidden = rows.length <= limit;
   $('.packs').hidden = !rows.length;
   packs = [];
@@ -114,7 +123,7 @@ function browse(more) {
       .slice(0, limit)
       .map(
         (p) =>
-          `<a class="card" href="#${p.id}">${preview(p)}<span class="code">${p.id}</span><div class="info"><div class="small">Mức ${p.level} &nbsp; · &nbsp; ${p.topics[0]}</div><h3>${p.title}</h3>${meta(p)}<span class="arrow">${icon('next')}</span></div></a>`,
+          `<a class="card" href="#${p.id}">${preview(p)}<span class="code">${p.id}</span><div class="info"><div class="small">Mức ${p.level} · ${statusLabel(p)}</div><h3>${p.title}</h3>${meta(p)}<span class="arrow">${icon('next')}</span></div></a>`,
       )
       .join('') || '<p>Không tìm thấy dự án. Hãy thử xóa bộ lọc.</p>';
 }
@@ -123,6 +132,7 @@ $('#filters').onchange = (e) => {
   if (e.target !== query) browse();
 };
 $('#reset').onclick = () => {
+  scope = 'all';
   for (const el of [query, group, level, grade, topic]) el.value = '';
   browse();
 };
@@ -204,7 +214,7 @@ function steps(p, l) {
     .map(([script, from, to, what, check], i) => {
       const [actor, ...rows] = l.scripts[script];
       const location = from
-        ? 'Nối dưới “' +
+        ? 'Nối vào cuối chồng “' +
           spec[rows[0][0]][1]
             .replace('%2', rows[0][2] || '')
             .replace('%1', translations[rows[0][1]] || rows[0][1] || 'cờ xanh')
@@ -257,12 +267,15 @@ function worksheet(p, l, teacher) {
   const header = `<div class="sheet-id">HUỲNH NGỌC HUỆ &nbsp; / &nbsp; SCRATCH &nbsp; · &nbsp; ${teacher ? 'GIÁO VIÊN' : 'HỌC SINH'} &nbsp; · &nbsp; MỨC ${p.level} &nbsp; · &nbsp; ${duration(p)}</div>
     <h1>${p.id} &nbsp; ${p.title}</h1>`;
   if (teacher) {
-    const stacks = l.scripts
-      .filter(([i]) => !l.given?.includes(i))
-      .map(
-        ([i, ...rows]) =>
-          `<div class="stack"><b>${p.actors[i]}</b>${rows.map((r) => block(r)).join('')}</div>`,
-      );
+    const stacks = l.scripts.flatMap(([actor, ...rows], i) => {
+      if (l.given?.includes(actor)) return [];
+      const cut = l.printBreak?.[i];
+      const render = (part, label = '') =>
+        `<div class="stack"><b>${p.actors[actor]}${label}</b>${part.map((r) => block(r)).join('')}</div>`;
+      return cut
+        ? [render(rows.slice(0, cut), ' · nối tiếp ở cột phải'), render(rows.slice(cut), ' · tiếp theo cột trái')]
+        : [render(rows)];
+    });
     // WebKitGTK không dàn cột CSS khi in. Chia ở ranh giới chồng lệnh.
     const weight = stacks.map((s) => 1 + (s.match(/class="block /g) || []).length);
     const total = weight.reduce((a, b) => a + b);
@@ -325,7 +338,7 @@ function openProject(p) {
     $('#paper').innerHTML = worksheet(p, l, teacher);
   };
   prepare();
-  detail.innerHTML = `<div class="bar tools"><a href="#">${icon('back')} Kho dự án</a><button id="print">${icon('print')} In phiếu học sinh</button><button id="teacher">${icon('print')} In phiếu giáo viên</button></div><div class="heading"><div class="small">Nhóm ${p.index + 1} · ${groups[p.index]}</div><h1>${title}</h1></div><nav>${tabs.map((t) => '<button>' + t + '</button>').join('')}</nav><div id="panel"></div>`;
+  detail.innerHTML = `<div class="bar tools"><a href="#">${icon('back')} Kho dự án</a><button id="print">${icon('print')} In phiếu học sinh</button><button id="teacher">${icon('print')} In phiếu giáo viên</button></div><div class="heading"><div class="small">${statusLabel(p)} · Nhóm ${p.index + 1} · ${groups[p.index]}</div><h1>${title}</h1></div><nav>${tabs.map((t) => '<button>' + t + '</button>').join('')}</nav><div id="panel"></div>`;
   for (const id of ['print', 'teacher'])
     $('#' + id).onclick = async () => {
       prepare(id === 'teacher');

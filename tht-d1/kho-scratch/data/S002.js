@@ -2,18 +2,18 @@ sample('S002', {
   positions: [
     [-176, -98],
     [0, -63],
-    [158, 64],
+    [104, 64],
   ],
   sizes: [30, 100, 100],
   layers: [3, 1, 2],
   bell: true,
   notes: ['Giúp bạn lên đến lá cờ. Nhớ báo cho cả lớp khi đã tới.'],
   scripts: [
-    [0, ['flag'], ['go', -176, -98], ['wear', 'Một'], ['tell', 'Bấm vào mình để leo nhé!', 1]],
+    [0, ['flag'], ['go', -176, -98], ['wear', 'Hai'], ['tell', 'Bấm vào mình để leo nhé!', 1]],
     [
       0,
       ['click'],
-      ['wear', 'Hai'],
+      ['go', -176, -98],
       [
         'repeat',
         4,
@@ -28,20 +28,20 @@ sample('S002', {
   ],
   guide: [
     [0, 'Cho bạn đứng trước bậc thấp nhất và mời cả lớp cùng leo.', 'Hai chân ở dưới chân thang.'],
-    [1, 'Khi được bấm, đổi sang dáng bước đi.', 'Bạn nhỏ nhấc chân.', 2],
+    [1, 'Khi được bấm, trở lại chân thang để leo từ đầu.', 'Bấm lại cũng luôn bắt đầu từ chân thang.', 2],
     [
       1,
       'Mỗi bậc đi sang phải 69 và lên 39. Đặt tiếng chuông trong vòng lặp.',
       'Em nghe bốn tiếng, mỗi tiếng sau một lần lướt.',
       3,
     ],
-    [1, 'Ra ngoài vòng lặp, cho bạn vẫy tay chào ở đỉnh.', 'Bạn đứng bên cờ khi nói lời vui.'],
+    [1, 'Ra ngoài vòng lặp, cho bạn vẫy tay chào ở đỉnh.', 'Tại x = 100, y = 58, bạn chạm cột cờ.'],
   ],
   score: [
     'Bạn mời em leo từ chân thang',
     'Mỗi lần lướt lên đúng một bậc',
     'Có bốn tiếng chuông, mỗi bậc một tiếng',
-    'Bạn vẫy tay và nói khi đến cờ',
+    'Bạn chạm cột cờ, vẫy tay và nói lời vui',
   ],
   extra: [
     ['Xuống thang thật chậm', 'Lặp lại đường đi với hai số âm và thời gian dài hơn.'],
