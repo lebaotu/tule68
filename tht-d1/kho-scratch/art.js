@@ -1,0 +1,196 @@
+function svg(w, h, body) {
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' +
+    w +
+    '" height="' +
+    h +
+    '" viewBox="0 0 ' +
+    w +
+    ' ' +
+    h +
+    '">' +
+    body +
+    '</svg>'
+  );
+}
+const path = (d, c) => `<path fill="${c}" d="${d}"/>`;
+const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const box = (x, y, w, h, r, c) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const ink = '#23304b',
+  gold = '#ffbe22',
+  cream = '#fffae5',
+  red = '#fa5938',
+  green = '#38b878';
+const face = dot(31, 44, 3, ink) + dot(49, 44, 3, ink) + path('M35 50h10q-5 9-10 0', ink);
+const star = path('M40 4L51 26 76 30 58 48 62 73 40 61 18 73 22 48 4 30 29 26Z', gold) + face;
+const gem =
+  path('M5 30L20 10H60L75 30 40 71Z', '#00b9c1') +
+  path('M5 30H75L60 10H20Z', '#79fbe6') +
+  path('M22 30L40 71 58 30Z', '#1071b9') +
+  path('M22 30L40 10 58 30Z', cream);
+const arts = [
+  [
+    path('M4 48H77L63 66H21Z', red) +
+      box(37, 6, 4, 43, 0, ink) +
+      path('M34 7V44H5ZM45 16V44H70Z', cream) +
+      dot(30, 56, 3, cream) +
+      dot(47, 56, 3, cream),
+  ],
+  [
+    path('M39 50Q-11 26 9 9Q46 6 39 50M40 40Q41 0 74 8Q78 32 40 40', green) +
+      box(37, 28, 6, 37, 3, '#208853') +
+      path('M15 38H65L58 72H22Z', '#f89245') +
+      box(11, 34, 58, 7, 3, red) +
+      face,
+  ],
+  [
+    dot(40, 13, 9, red) +
+      dot(40, 63, 10, red) +
+      path('M8 62Q19 51 18 35C18 4 62 4 62 35Q61 51 72 62Z', gold) +
+      box(7, 59, 66, 7, 3, '#ed7922') +
+      path('M24 35Q25 21 37 21L35 27Q31 27 29 35Z', cream) +
+      face,
+  ],
+  [
+    box(10, 14, 19, 52, 6, ink) +
+      box(51, 14, 19, 52, 6, ink) +
+      box(5, 28, 70, 24, 9, red) +
+      box(24, 23, 31, 34, 6, cream) +
+      box(32, 26, 17, 28, 6, '#56c6de') +
+      dot(69, 35, 3, gold) +
+      dot(69, 45, 3, gold),
+  ],
+  [
+    dot(39, 45, 30, '#ff9513') +
+      path('M38 18Q38 0 67 7Q56 25 38 18', green) +
+      dot(24, 31, 5, '#ffcd55') +
+      face,
+  ],
+  [
+    box(35, 50, 10, 24, 3, ink) +
+      box(19, 69, 42, 6, 3, ink) +
+      dot(40, 34, 31, ink) +
+      dot(40, 34, 25, '#ff4230') +
+      dot(31, 24, 7, '#ffb890'),
+  ],
+  [path('M2 22H78L68 63H12Z', '#dc7436') + box(0, 18, 80, 12, 6, gold) + face, star],
+  [gem],
+  [
+    Array.from(
+      { length: 12 },
+      (_, i) => `<path transform="rotate(${i * 30} 40 40)" d="M36 11L40 1 44 11Z" fill="#ff8d19"/>`,
+    ).join('') +
+      dot(40, 40, 26, gold) +
+      face,
+  ],
+  [
+    box(6, 12, 68, 58, 9, ink) +
+      box(12, 19, 56, 35, 4, '#66dfd5') +
+      box(20, 58, 38, 6, 3, cream) +
+      path('M19 29h4v15h-4zm7 0h7v15h-7zm9 0h3v15h-3zm7 0h5v15h-5zm9 0h9v15h-9z', ink),
+    box(37, 8, 6, 20, 2, ink) +
+      dot(40, 9, 6, red) +
+      box(2, 34, 76, 20, 5, red) +
+      box(8, 20, 64, 49, 14, gold) +
+      box(15, 28, 50, 28, 10, ink) +
+      dot(28, 41, 5, cream) +
+      dot(52, 41, 5, cream),
+  ],
+];
+function sprite(index, i) {
+  return svg(80, 80, arts[index][i]);
+}
+const skies = [
+  '#67d2e2',
+  '#bceaa3',
+  '#af9de9',
+  '#b5e3d5',
+  '#ffd490',
+  '#a5d6fe',
+  '#323465',
+  '#215576',
+  '#fed79e',
+  '#a7def1',
+];
+const cloud = box(0, 12, 90, 18, 9, 'white') + dot(31, 14, 14, 'white') + dot(56, 11, 18, 'white');
+const waves = Array.from({ length: 24 }, (_, i) =>
+  box((i * 97) % 450, ((i * 41) % 134) + 215, 24, 5, 3, '#abeced'),
+).join('');
+const sky = `<g opacity=".75" transform="translate(40 70)">${cloud}</g><g opacity=".65" transform="translate(320 43)">${cloud}</g>`;
+const repeatArt = (shape, n) =>
+  Array.from(
+    { length: n },
+    (_, i) => `<g transform="translate(${(i * 137) % 480} ${(i * 59) % 350})">${shape}</g>`,
+  ).join('');
+const scenes = [
+  waves +
+    dot(218, 177, 53, '#ffe398') +
+    dot(208, 164, 38, green) +
+    dot(246, 176, 23, '#228e71') +
+    box(410, 115, 70, 12, 2, '#875341') +
+    box(433, 49, 5, 66, 1, ink) +
+    path('M438 49L476 63 438 77Z', red),
+  sky +
+    path('M0 230Q150 90 400 290L480 210V360H0Z', '#7bcb77') +
+    path('M0 280Q240 310 480 215V360H0Z', green) +
+    repeatArt(dot(0, 0, 4, cream), 19),
+  repeatArt(path('M0 0v27a9 6 0 1 0 4 5V10l15 4V5Z', '#d7cafe'), 21),
+  Array.from(
+    { length: 13 },
+    (_, i) => box(i * 40, 0, 1, 360, 0, '#e5fbdf') + box(0, i * 40 + 20, 480, 1, 0, '#e5fbdf'),
+  ).join(''),
+  box(0, 242, 480, 118, 0, '#ee9653') +
+    Array.from({ length: 12 }, (_, i) => box(i * 40, -10, 40, 85, 19, i % 2 ? cream : red)).join(''),
+  box(0, 0, 480, 180, 0, '#ffbbb0') +
+    box(0, 178, 480, 4, 0, cream) +
+    dot(413, 65, 31, gold) +
+    `<g transform="translate(47 270)">${cloud}</g>`,
+  repeatArt(dot(0, 0, 2, cream), 47) +
+    dot(410, 61, 31, '#ffe699') +
+    dot(397, 49, 28, skies[6]) +
+    box(0, 340, 480, 20, 0, '#6562aa'),
+  repeatArt(path('M0 0L12 22 0 43 -12 22Z', '#28698b'), 30) + box(0, 179, 480, 3, 0, '#4a91a7'),
+  sky +
+    box(0, 210, 480, 150, 0, '#42bcd0') +
+    waves +
+    path('M0 210L75 180 136 210ZM320 210L435 163 480 210Z', '#398e91'),
+  box(0, 227, 480, 52, 8, ink) +
+    Array.from({ length: 10 }, (_, i) => dot(24 + i * 48, 252, 17, '#607087')).join('') +
+    box(0, 279, 480, 81, 0, '#7798b2'),
+];
+function scene(index) {
+  return svg(480, 360, box(0, 0, 480, 360, 0, skies[index]) + scenes[index]);
+}
+function bell() {
+  const bytes = new Uint8Array(44 + 11025 * 2),
+    view = new DataView(bytes.buffer);
+  const tag = (at, s) => bytes.set(D1Zip.utf8Encode(s), at);
+  tag(0, 'RIFF');
+  tag(8, 'WAVEfmt ');
+  tag(36, 'data');
+  for (const [at, v] of [
+    [4, bytes.length - 8],
+    [16, 16],
+    [24, 22050],
+    [28, 44100],
+    [40, bytes.length - 44],
+  ])
+    view.setUint32(at, v, true);
+  for (const [at, v] of [
+    [20, 1],
+    [22, 1],
+    [32, 2],
+    [34, 16],
+  ])
+    view.setUint16(at, v, true);
+  for (let i = 0; i < 11025; i++) {
+    const t = i / 22050;
+    view.setInt16(
+      44 + 2 * i,
+      Math.exp(-11 * t) * (20000 * Math.sin(2 * Math.PI * 880 * t) + 6500 * Math.sin(2 * Math.PI * 1320 * t)),
+      true,
+    );
+  }
+  return bytes;
+}

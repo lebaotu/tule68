@@ -1,0 +1,12 @@
+{
+  "name": "kho-scratch-d1",
+  "private": true,
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "scratch-vm": "5.0.300",
+    "scratch-storage": "6.2.1",
+    "jszip": "3.10.2"
+  }
+}
