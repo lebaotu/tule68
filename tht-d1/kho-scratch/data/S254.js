@@ -1,9 +1,17 @@
 makeLesson('S254', {
   scripts: [
-    [0, ['flag'], ['go',0,0], ['dir', 0]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['go', 0, 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       [
         'either',
         ['>', ['mx'], 0],
@@ -31,4 +39,13 @@ makeLesson('S254', {
     [0, 0],
     [100, 60],
   ],
+  sizes: [27, 140],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Dùng dấu của x để chọn hướng đông hoặc tây rồi bay theo.',
+    call: 'Gió về phía nào?',
+    alt: 4,
+  },
 });

@@ -33,6 +33,12 @@ S107 · S108 · S109 · S110 · S153 · S154 · S155 · S156 · S157 · S158 · 
 
 Số bài từ mức 1 tới mức 5 lần lượt là 5, 6, 9, 0, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 3–5. Tăng nét bút lên 5 cho S153–S160, đặt lại Nốt trước khi phát tin ở S109. S203 đã thử 2 phút ra 120 giây và 6 phút ra 360 giây. In lại nhóm 4 rồi nhóm 3, 5 sau sửa.
 
+#### Lô 3/4 · 60/80 · [Ảnh sân khấu](review/dot-1/lo-3.jpg)
+
+S252 · S254 · S255 · S256 · S257 · S258 · S259 · S260 · S302 · S303 · S304 · S306 · S307 · S308 · S309 · S310 · S353 · S354 · S355 · S356
+
+Số bài từ mức 1 tới mức 5 lần lượt là 2, 8, 7, 3, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 6–8. Đã thử ca sai và đúng của S303, S307, S308, S353. S306 lệch 220 khi chọn sai và về 0 khi trúng. Chuyển lệnh đặt lại lên trước tin Bắt đầu để giữ trang phục cuối và thời gian đã đo.
+
 ### Kế hoạch riêng cho mười bài đầu nhóm
 
 Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.

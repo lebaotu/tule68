@@ -1,9 +1,17 @@
 makeLesson('S258', {
   scripts: [
-    [0, ['flag'], ['set', 'Màu', 0]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['set', 'Màu', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       [
         'repeat',
         4,
@@ -13,6 +21,24 @@ makeLesson('S258', {
         ],
       ],
       ['effect', 'COLOR', ['var', 'Màu']],
+      ['say', 'Pha xong màu!'],
+      ['send', 'Đích'],
+    ],
+    [1, ['click'], ['tell', 'Pha màu theo hướng', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: ['Màu'],
@@ -27,7 +53,17 @@ makeLesson('S258', {
   tests: { Màu: '80', effect: '80' },
   hint: 'Giới hạn:Dừng khi Màu đạt 60.',
   positions: [
-    [0, 0],
+    [0, -10],
+    [-167, -117],
     [100, 60],
   ],
+  sizes: [27, 25, 140],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 2,
+    guide: 'Đo bốn lần. Bên phải tăng 20, phía còn lại giảm 10.',
+    call: 'Pha màu theo hướng',
+    alt: 4,
+  },
 });

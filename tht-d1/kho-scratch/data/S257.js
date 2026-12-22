@@ -1,9 +1,18 @@
 makeLesson('S257', {
   scripts: [
-    [0, ['flag'], ['set', 'Bán kính', 130]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['set', 'Bán kính', 130],
+      ['set', 'Bình phương', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['set', 'Bình phương', ['+', ['×', ['mx'], ['mx']], ['×', ['my'], ['my']]]],
       [
         'either',
@@ -11,7 +20,10 @@ makeLesson('S257', {
         [['say', 'Trong']],
         [['say', 'Ngoài']],
       ],
+      ['send', 'Đích'],
     ],
+    [1, ['click'], ['tell', 'Trong vòng hay ngoài?', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['Bán kính', 'Bình phương'],
   lists: {},
@@ -28,7 +40,16 @@ makeLesson('S257', {
   tests: { 'Bình phương': '13600', say: 'Trong' },
   hint: 'Đổi tâm:Trừ tọa độ tâm trước khi bình phương.',
   positions: [
-    [0, 0],
+    [0, -10],
     [100, 60],
   ],
+  sizes: [27, 140],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Cộng x nhân x với y nhân y rồi so với 130 nhân 130.',
+    call: 'Trong vòng hay ngoài?',
+    alt: 4,
+  },
 });

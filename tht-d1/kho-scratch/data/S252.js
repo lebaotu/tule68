@@ -1,7 +1,8 @@
 makeLesson('S252', {
   scripts: [
-    [0, ['flag'], ['go', 0, 0]],
-    [0, ['key', 'space'], ['until', ['touch', '_edge_'], [['dx', 10]]], ['say', 'Tới cạnh']],
+    [0, ['flag'], ['go', 0, 0], ['say', 'Bấm Bạn nhỏ']],
+    [0, ['click'], ['until', ['touch', '_edge_'], [['dx', 10]]], ['say', 'Tới cạnh']],
+    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
   ],
   vars: [],
   lists: {},
@@ -12,7 +13,16 @@ makeLesson('S252', {
   tests: { say: 'Tới_cạnh', y: '0' },
   hint: 'Đi lên:Đổi x thành y.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Đi từng bước 10 cho tới khi chạm mép, rồi mới nói đã đến.',
+    call: 'Dừng sát biên',
+    alt: 4,
+  },
 });

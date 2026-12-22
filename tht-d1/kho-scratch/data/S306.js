@@ -1,9 +1,19 @@
 makeLesson('S306', {
   scripts: [
-    [0, ['flag'], ['wear', 'Một']],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['go', 0, -10],
+      ['wear', 'Một'],
+      ['set', 'Lệch', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['set', 'Lệch', ['math', 'abs', ['-', ['mx'], 100]]],
       [
         'either',
@@ -15,7 +25,10 @@ makeLesson('S306', {
         [['say', 'Xa']],
       ],
       ['x', ['mx']],
+      ['send', 'Đích'],
     ],
+    [1, ['click'], ['tell', 'Ước lượng khoảng ngang', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['Lệch'],
   lists: {},
@@ -29,7 +42,17 @@ makeLesson('S306', {
   tests: { Lệch: '0', wear: '2', x: '100' },
   hint: 'Thêm trục y:Cộng độ lệch hai trục.',
   positions: [
-    [0, 0],
+    [0, -10],
+    [-167, -117],
     [100, 60],
   ],
+  sizes: [27, 25, 140],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 2,
+    guide: 'Lấy khoảng cách ngang tới 100. Khoảng cách dưới 20 mới đúng.',
+    call: 'Ước lượng khoảng ngang',
+    alt: 4,
+  },
 });

@@ -1,13 +1,25 @@
 makeLesson('S302', {
   scripts: [
-    [0, ['flag'], ['set', 'Điểm', 0]],
     [
       0,
-      ['key', 'space'],
-      ['go', ['mx'], ['my']],
-      ['if', ['color', '#ff3366'], [['add', 'Điểm', 1]]],
-      ['say', ['var', 'Điểm']],
+      ['flag'],
+      ['go', 0, -10],
+      ['set', 'Điểm', 0],
+      ['say', 'Giữ giữa ô hồng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
     ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
+      ['go', ['mx'], ['my']],
+      ['if', ['touch', 'Ô hồng'], [['add', 'Điểm', 1]]],
+      ['say', ['var', 'Điểm']],
+      ['send', 'Đích'],
+    ],
+    [1, ['click'], ['tell', 'Tìm ô hồng', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['Điểm'],
   lists: {},
@@ -18,7 +30,16 @@ makeLesson('S302', {
   tests: { Điểm: '1', say: '1' },
   hint: 'Phạt trượt:Dùng nhánh nếu không.',
   positions: [
-    [0, 0],
+    [0, -10],
     [100, 60],
   ],
+  sizes: [27, 100],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Đi tới điểm chạm rồi xem có gặp ô hồng trước khi tăng điểm.',
+    call: 'Tìm ô hồng',
+    alt: 4,
+  },
 });

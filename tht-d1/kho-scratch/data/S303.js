@@ -1,9 +1,19 @@
 makeLesson('S303', {
   scripts: [
-    [0, ['flag'], ['dir',90], ['go', -150, 0]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['dir', 90],
+      ['go', -150, 0],
+      ['wear', 'Một'],
+      ['say', 'Chạm và giữ trên Bạn đồng hành'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['glide', 1, ['mx'], ['my']],
       [
         'either',
@@ -15,8 +25,11 @@ makeLesson('S303', {
         [['say', 'Thử lại']],
       ],
       ['turn', 30],
+      ['send', 'Đích'],
     ],
-    [1, ['flag'], ['dir',90], ['go', 100, 60]],
+    [1, ['flag'], ['dir', 90], ['go', 100, 60]],
+    [1, ['click'], ['tell', 'Tìm bạn đồng hành', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: [],
   lists: {},
@@ -27,7 +40,16 @@ makeLesson('S303', {
   tests: { say: 'Thắng', dir: '120', wear: '2' },
   hint: 'Bạn di chuyển:Thay điểm hẹn.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-110, 0],
+    [115, 35],
   ],
+  sizes: [27, 27],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 0,
+    guide: 'Lướt tới chỗ tay chỉ rồi kiểm tra có chạm bạn khi dừng.',
+    call: 'Tìm bạn đồng hành',
+    alt: 4,
+  },
 });
