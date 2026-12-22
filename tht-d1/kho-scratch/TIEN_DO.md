@@ -27,6 +27,12 @@ S003 · S004 · S005 · S006 · S007 · S008 · S009 · S010 · S052 · S053 · 
 
 Số bài từ mức 1 tới mức 5 lần lượt là 7, 8, 5, 0, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 1–3. Đã căn dốc S006 theo đường đi. S057 thử thẻ 2, đặt lại về 0 rồi chọn 6. S106 so tiếng Gõ với Sáo qua lời thoại.
 
+#### Lô 2/4 · 40/80 · [Ảnh sân khấu](review/dot-1/lo-2.jpg)
+
+S107 · S108 · S109 · S110 · S153 · S154 · S155 · S156 · S157 · S158 · S159 · S160 · S202 · S203 · S204 · S205 · S206 · S208 · S209 · S210
+
+Số bài từ mức 1 tới mức 5 lần lượt là 5, 6, 9, 0, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 3–5. Tăng nét bút lên 5 cho S153–S160, đặt lại Nốt trước khi phát tin ở S109. S203 đã thử 2 phút ra 120 giây và 6 phút ra 360 giây. In lại nhóm 4 rồi nhóm 3, 5 sau sửa.
+
 ### Kế hoạch riêng cho mười bài đầu nhóm
 
 Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.

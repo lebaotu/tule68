@@ -1,9 +1,9 @@
 makeLesson('S110', {
   scripts: [
-    [0, ['flag'], ['wipe', 'Dãy'], ['tempo', 110]],
+    [0, ['flag'], ['wipe', 'Dãy'], ['tempo', 110], ['say', 'Bấm Cú'], ['set', 'I', 0]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['push', 60, 'Dãy'],
       ['push', 64, 'Dãy'],
       ['push', 67, 'Dãy'],
@@ -18,6 +18,24 @@ makeLesson('S110', {
         ],
       ],
       ['say', 'Xong'],
+      ['send', 'Đích'],
+    ],
+    [2, ['click'], ['tell', 'Bắt đầu ở cuối Dãy, chơi một nốt rồi lùi chỉ số về đầu.', 3]],
+    [1, ['click'], ['tell', 'Bấm Cú', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: ['I'],
@@ -32,7 +50,17 @@ makeLesson('S110', {
   tests: { I: '0', tempo: '110', say: 'Xong' },
   hint: 'Đọc xuôi:Đếm từ 1 đến 4.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
+    [0, -127],
   ],
+  sizes: [27, 25, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Bắt đầu ở cuối Dãy, chơi một nốt rồi lùi chỉ số về đầu.',
+    call: 'Đọc nhạc từ phải',
+    alt: 4,
+  },
 });

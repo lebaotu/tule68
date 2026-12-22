@@ -1,9 +1,9 @@
 makeLesson('S159', {
   scripts: [
-    [0, ['flag'], ['clear'], ['go', -150, 0], ['dir', 45]],
+    [0, ['flag'], ['clear'], ['go', -150, 0], ['dir', 45], ['say', 'Bấm Thỏ'], ['width', 5]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['down'],
       [
         'repeat',
@@ -17,6 +17,25 @@ makeLesson('S159', {
       ],
       ['up'],
       ['dx', 5],
+      ['say', 'Đã nối nét!'],
+      ['send', 'Đích'],
+    ],
+    [2, ['click'], ['tell', 'Xoay qua lại sau mỗi nét chéo để sáu đỉnh cao bằng nhau.', 3]],
+    [1, ['click'], ['tell', 'Bấm Thỏ', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: [],
@@ -31,7 +50,17 @@ makeLesson('S159', {
   tests: { lines: '12', dir: '45', x: '151.98' },
   hint: 'Đỉnh nhọn:Thử hướng 30 và quay 120 độ.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
+    [0, -127],
   ],
+  sizes: [27, 25, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Xoay qua lại sau mỗi nét chéo để sáu đỉnh cao bằng nhau.',
+    call: 'Đếm đỉnh răng cưa',
+    alt: 4,
+  },
 });

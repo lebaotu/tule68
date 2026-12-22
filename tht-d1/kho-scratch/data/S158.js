@@ -1,9 +1,9 @@
 makeLesson('S158', {
   scripts: [
-    [0, ['flag'], ['clear'], ['go', 0, 0], ['dir', 90]],
+    [0, ['flag'], ['clear'], ['go', 0, 0], ['dir', 90], ['say', 'Bấm Ong'], ['wear', 'Một'], ['width', 5]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['down'],
       [
         'repeat',
@@ -22,6 +22,25 @@ makeLesson('S158', {
       ],
       ['up'],
       ['wear', 'Hai'],
+      ['say', 'Đã vẽ xong!'],
+      ['send', 'Đích'],
+    ],
+    [2, ['click'], ['tell', 'Vẽ ba cạnh khép một cánh. Xoay 60 độ quanh nhụy trước cánh sau.', 3]],
+    [1, ['click'], ['tell', 'Bấm Ong', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: [],
@@ -36,7 +55,17 @@ makeLesson('S158', {
   tests: { lines: '18', dir: '90', wear: '2' },
   hint: 'Hoa tám cánh:Chia đều 360 độ.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
+    [0, -127],
   ],
+  sizes: [27, 25, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Vẽ ba cạnh khép một cánh. Xoay 60 độ quanh nhụy trước cánh sau.',
+    call: 'Xếp sáu tam giác',
+    alt: 4,
+  },
 });

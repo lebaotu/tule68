@@ -111,9 +111,9 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S105 | Gam đi lên | 3 | 2 | Tăng cao độ từng hai bán âm. | Chim sẻ, Nốt nhạc | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Chim sẻ | Bạn báo số 68 |
 | S106 | Phím đàn đôi | 3 | 2 | Giữ để nghe Sáo, thả để nghe Gõ trước nốt kết. | Bạn nhỏ | Mốc vàng (moc) | Âm nhạc, Âm thanh, Chuột và chạm | Chạm và giữ mốc vàng | Cuối câu có nốt nhạc |
 | S107 | Đối đáp âm thanh | 3 | 2 | Nghe tiếng gõ rồi xem bạn đáp bằng hai nốt. | Bạn nhỏ, Bạn đồng hành | — | Âm nhạc, Âm thanh | Bấm Bạn nhỏ | Bạn thứ hai tiến gần bạn đầu |
-| S108 | Nhịp đổi tốc | 3 | 3 | Nghe ba lượt nhanh dần. | Ong | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Ong | Dáng diễn thay đổi lúc cuối |
-| S109 | Nhạc theo độ cao | 3 | 3 | Đưa chuột tới y bằng 60 để chọn nốt rồi nghe tiếng vọng thấp hơn. | Bướm | — | Âm nhạc, Âm thanh | Đặt con trỏ hoặc chạm trong hai giây đầu | Tiếng sáo vang cuối câu |
-| S110 | Đọc bản nhạc | 3 | 3 | Nghe bốn nốt trong danh sách từ cuối đến đầu. | Cú | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Cú | Bạn báo Xong |
+| S108 | Nhịp đổi tốc | 3 | 3 | Nghe ba lượt nhanh dần. | Ong, Nốt nhạc, Gợi ý | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Ong | Dáng diễn thay đổi lúc cuối |
+| S109 | Nhạc theo độ cao | 3 | 3 | Chạm mốc ở độ cao 60 để chọn nốt rồi nghe tiếng vọng thấp hơn. | Bướm, Nốt nhạc | Mốc vàng (moc) | Âm nhạc, Âm thanh | Chạm và giữ mốc vàng | Tiếng sáo vang cuối câu |
+| S110 | Đọc bản nhạc | 3 | 3 | Nghe bốn nốt trong danh sách từ cuối đến đầu. | Cú, Nốt nhạc, Gợi ý | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Cú | Bạn báo Xong |
 | S111 | Gọi giờ học | 3 | 1 | Chọn giờ vào lớp, chuông chỉ vang khi kim lần đầu chạm mốc. | Chuông, Đồng hồ | Trường học (truong) | Chuông hẹn | Chọn giờ vào lớp | Cả lớp nghe đúng một hồi |
 | S112 | Trống chào | 3 | 1 | Gõ trống, mỗi lần chào gồm một tiếng mạnh và một tiếng nhẹ. | Nốt nhạc, Bạn nhỏ | Trống [dự kiến trong-nhac] | Âm lượng | Gõ trống | Bạn cúi đầu ở tiếng nhẹ |
 | S113 | Ong vo ve | 3 | 1 | Giữ Ong, tiếng vo ve cao dần khi bay lên. | Ong, Nốt nhạc | Hoa [dự kiến hoa] | Cao độ | Giữ Ong | Ong hạ giọng lúc đậu hoa |
@@ -156,14 +156,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S150 | Đi biển đêm | 3 | 5 | Nghe hướng dẫn, nhịp cho hướng còn độ dài tiếng cho khoảng đi giữa hai phao. | Thuyền buồm, Chuông | Phao [dự kiến phao] | Giải mã âm | Nghe hướng dẫn | Hiện hải trình và đoạn hiểu nhầm đầu tiên |
 | S151 | Đường đua hình vuông | 4 | 2 | Bấm vào nhân vật để xe vạch một đường đua khép kín. | Xe | — | Bút vẽ, Vòng lặp, Góc | Bấm Xe | Di chuyển xe sau khi vẽ không thêm nét |
 | S152 | Góc vuông | 4 | 1 | Bút vẽ cần dẫn đường đến ngọc. Bấm Bút vẽ để kẻ hai đoạn vuông góc qua mốc vàng. | Bút vẽ, Ngọc | Mốc vàng (moc) | Bút vẽ, Góc | Bấm Bút vẽ | Bút dừng ở viên ngọc và báo tìm thấy |
-| S153 | Vạch qua đường | 4 | 1 | Vẽ năm vạch ngang rời nhau. | Xe nhỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Xe nhỏ | Bút dừng dưới vạch cuối |
-| S154 | Nét chữ Z | 4 | 1 | Nối góc bằng hai đoạn ngang và một đường chéo. | Bút vẽ | — | Bút vẽ, Góc | Bấm Bút vẽ | Nét cuối sang phải |
-| S155 | Ngôi sao năm cánh | 4 | 2 | Vẽ sao liền nét với góc quay 144 độ. | Giỏ sao | — | Bút vẽ, Góc, Vòng lặp | Bấm Giỏ sao | Nét cuối về đúng điểm đầu |
-| S156 | Xoắn ốc vuông | 4 | 2 | Tăng cạnh sau mỗi lần quay. | Rùa | — | Bút vẽ, Góc, Vòng lặp | Bấm Rùa | Cạnh sau dài hơn cạnh trước |
-| S157 | Khung cửa đôi | 4 | 2 | Dùng khối riêng vẽ hai khung cạnh nhau. | Bạn nhỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Bạn nhỏ | Khung phải lớn hơn khung trái |
-| S158 | Hoa sáu cánh | 4 | 3 | Xếp sáu tam giác quanh tâm. | Ong | — | Bút vẽ, Góc, Vòng lặp | Bấm Ong | Bạn đổi dáng khi vẽ xong |
-| S159 | Bậc răng cưa | 4 | 3 | Vẽ sáu đỉnh bằng các đoạn chéo xen kẽ. | Thỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Thỏ | Nét cuối ở phía phải |
-| S160 | Đường cong chữ U | 4 | 3 | Mỗi lần tăng X thêm 10, lấy X nhân với chính nó rồi chia cho 100 để tìm độ cao. Nối các điểm thành chữ U. | Rô-bốt | — | Bút vẽ, Góc, Vòng lặp | Bấm Rô-bốt | Bút dừng ở bên phải |
+| S153 | Vạch qua đường | 4 | 1 | Vẽ năm vạch ngang rời nhau. | Xe nhỏ, Bạn nhỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Xe nhỏ | Bút dừng dưới vạch cuối |
+| S154 | Nét chữ Z | 4 | 1 | Nối góc bằng hai đoạn ngang và một đường chéo. | Bút vẽ, Cú | — | Bút vẽ, Góc | Bấm Bút vẽ | Nét cuối sang phải |
+| S155 | Ngôi sao năm cánh | 4 | 2 | Vẽ sao liền nét với góc quay 144 độ. | Giỏ sao, Ngọc | — | Bút vẽ, Góc, Vòng lặp | Bấm Giỏ sao | Nét cuối về đúng điểm đầu |
+| S156 | Xoắn ốc vuông | 4 | 2 | Tăng cạnh sau mỗi lần quay. | Rùa, Cú | — | Bút vẽ, Góc, Vòng lặp | Bấm Rùa | Cạnh sau dài hơn cạnh trước |
+| S157 | Khung cửa đôi | 4 | 2 | Dùng khối riêng vẽ hai khung cạnh nhau. | Bạn nhỏ, Cú | — | Bút vẽ, Góc, Vòng lặp | Bấm Bạn nhỏ | Khung phải lớn hơn khung trái |
+| S158 | Hoa sáu cánh | 4 | 3 | Xếp sáu tam giác quanh tâm. | Ong, Cú, Gợi ý | — | Bút vẽ, Góc, Vòng lặp | Bấm Ong | Bạn đổi dáng khi vẽ xong |
+| S159 | Bậc răng cưa | 4 | 3 | Vẽ sáu đỉnh bằng các đoạn chéo xen kẽ. | Thỏ, Cú, Gợi ý | — | Bút vẽ, Góc, Vòng lặp | Bấm Thỏ | Nét cuối ở phía phải |
+| S160 | Đường cong chữ U | 4 | 3 | Mỗi lần tăng X thêm 10, lấy X nhân với chính nó rồi chia cho 100 để tìm độ cao. Nối các điểm thành chữ U. | Rô-bốt, Cú, Gợi ý | — | Bút vẽ, Góc, Vòng lặp | Bấm Rô-bốt | Bút dừng ở bên phải |
 | S161 | Nét gấp | 4 | 1 | Chạm mốc, kẻ ngang rồi gấp lên tại mốc. | Bút vẽ, Bạn nhỏ | Mốc vàng (moc) | Gấp nét | Chạm mốc | Nét gấp kết thúc phía trên tay bạn |
 | S162 | Cánh đầu tiên | 4 | 1 | Kéo đầu cánh, vẽ một cung đi và một cung về chung hai đầu. | Bút vẽ, Bướm | Hoa [dự kiến hoa] | Cung | Kéo đầu cánh | Khép được một cánh hoa |
 | S163 | Cột cờ | 4 | 1 | Chọn chân cột, kéo nét thẳng lên tới gốc lá cờ. | Bút vẽ, Bạn nhỏ | Cờ đỉnh (co) | Nét đứng | Chọn chân cột | Cờ đứng trên đường vừa vẽ |
@@ -205,15 +205,15 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S199 | Máy vẽ gương | 4 | 5 | Đặt nhiều trục, quay bản sao nét tay theo từng phần bằng nhau quanh tâm. | Bút vẽ, Bạn đồng hành | Mốc vàng (moc) | Quay hình | Đặt nhiều trục | Tranh tròn lặp đúng số phần đã chọn |
 | S200 | Tranh điểm ảnh | 4 | 5 | Tô từng ô, gom các ô cùng màu liền nhau và cho hoàn tác từng nét. | Bút vẽ, Rô-bốt, Thẻ số | — | Lưu ô màu | Tô từng ô | Phục dựng tranh từ dãy màu đã lưu |
 | S201 | Quầy bán cam | 5 | 2 | Bấm vào Cam rồi nhập số quả cam. Mỗi quả giá 3 nghìn đồng. | Cam | — | Biến, Phép tính, Hỏi đáp | Bấm Cam | Lời nói có đơn vị nghìn đồng |
-| S202 | Chia kẹo đôi | 5 | 1 | Chia đều số kẹo cho hai bạn. Hãy chọn số viên chẵn. | Bạn nhỏ | — | Phép tính, Biến, Hỏi đáp | Bấm Bạn nhỏ | Lời nói khớp ô Mỗi |
-| S203 | Đổi phút | 5 | 1 | Nhập số phút nguyên để đổi sang giây. | Đồng hồ | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Đồng hồ | 6 phút thành 360 giây |
-| S204 | Dư bao nhiêu | 5 | 1 | Xếp các bạn thành nhóm bốn và đếm số bạn còn lại. | Thỏ | — | Phép tính, Biến, Hỏi đáp | Bấm Thỏ | Lời báo có chữ Còn |
-| S205 | Tổng dãy đầu | 5 | 2 | Tính tổng từ 1 đến số em chọn. | Rùa | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Rùa | Nhập 6 được 21 |
-| S206 | Bội số gần nhất | 5 | 2 | Tìm bội của 5 gần số em chọn nhất. | Ếch | — | Phép tính, Biến, Hỏi đáp | Bấm Ếch | Ô Bội khớp lời nói |
+| S202 | Chia kẹo đôi | 5 | 1 | Chia đều số kẹo cho hai bạn. Hãy chọn số viên chẵn. Bấm cờ trước mỗi lượt. | Bạn nhỏ | Chọn 10 (chon10), Chọn 6 (chon6) | Phép tính, Biến, Hỏi đáp | Chọn thẻ 10 hoặc 6 | Lời nói khớp ô Mỗi |
+| S203 | Đổi phút | 5 | 1 | Chọn số phút nguyên để đổi sang giây. Bấm cờ trước mỗi lượt. | Đồng hồ | Chọn 2 (chon2), Chọn 6 (chon6) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 2 hoặc 6 | 6 phút thành 360 giây |
+| S204 | Dư bao nhiêu | 5 | 1 | Xếp các bạn thành nhóm bốn và đếm số bạn còn lại. Bấm cờ trước mỗi lượt. | Thỏ | Chọn 9 (chon9), Chọn 6 (chon6) | Phép tính, Biến, Hỏi đáp | Chọn thẻ 9 hoặc 6 | Lời báo có chữ Còn |
+| S205 | Tổng dãy đầu | 5 | 2 | Tính tổng từ 1 đến số em chọn. Bấm cờ trước mỗi lượt. | Rùa | Chọn 4 (chon4), Chọn 6 (chon6) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 4 hoặc 6 | Nhập 6 được 21 |
+| S206 | Bội số gần nhất | 5 | 2 | Tìm bội của 5 gần số em chọn nhất. Bấm cờ trước mỗi lượt. | Ếch | Chọn 9 (chon9), Chọn 6 (chon6) | Phép tính, Biến, Hỏi đáp | Chọn thẻ 9 hoặc 6 | Ô Bội khớp lời nói |
 | S207 | Chọn số lớn | 5 | 2 | Cáo giữ số 9. Bấm một thẻ để so số trên thẻ với 9. Thử cả thẻ trống và xem Cáo giúp em thế nào. | Cáo | Thẻ 4 (bon), Thẻ 12 (muoi-hai), Thẻ trống (trong) | So sánh, Biến, Điều kiện | Chọn thẻ | Thẻ trống nhắc em chọn lại |
-| S208 | Đếm ước số | 5 | 3 | Nhập số nguyên dương rồi đếm các ước của nó. | Ong | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Ong | Đếm xong mới nói |
-| S209 | Tách chữ số | 5 | 3 | Chọn chữ số hàng chục, ghép với 4 rồi tính tổng chữ số. | Rô-bốt | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Rô-bốt | Nhập 2 thì kết quả là 6 |
-| S210 | Dãy cộng liên tiếp | 5 | 3 | Chọn số lượt để cập nhật cặp 0 và 1 theo quy tắc cộng. | Chim sẻ | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Chim sẻ | Số kế tiếp B là 13 |
+| S208 | Đếm ước số | 5 | 3 | Chọn số nguyên dương rồi đếm các ước của nó. Bấm cờ trước mỗi lượt. | Ong | Chọn 7 (chon7), Chọn 6 (chon6) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 7 hoặc 6 | Đếm xong mới nói |
+| S209 | Tách chữ số | 5 | 3 | Chọn chữ số hàng chục, ghép với 4 rồi tính tổng chữ số. Bấm cờ trước mỗi lượt. | Rô-bốt | Chọn 2 (chon2), Chọn 6 (chon6) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 2 hoặc 6 | Nhập 2 thì kết quả là 6 |
+| S210 | Dãy cộng liên tiếp | 5 | 3 | Chọn số lượt để cập nhật cặp 0 và 1 theo quy tắc cộng. Bấm cờ trước mỗi lượt. | Chim sẻ | Chọn 4 (chon4), Chọn 6 (chon6) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 4 hoặc 6 | Số kế tiếp B là 13 |
 | S211 | Số liền sau | 5 | 1 | Chạm thẻ, cộng một rồi tìm thẻ kế tiếp trên dãy. | Thẻ số, Rô-bốt | — | Số kế | Chạm thẻ | Rô-bốt đặt thẻ vào đúng chỗ trống |
 | S212 | Chia bánh | 5 | 1 | Chọn số bạn, chia bánh thành từng phần bằng nhau. | Bạn nhỏ, Bạn đồng hành | Bánh [dự kiến banh] | Chia đều | Chọn số bạn | Hiện phần mỗi bạn được ăn |
 | S213 | Một giờ nữa | 5 | 1 | Chỉnh kim giờ, tiến một giờ và quay về 1 sau 12. | Đồng hồ, Bạn nhỏ | — | Vòng giờ | Chỉnh kim giờ | Kim chỉ giờ hẹn mới |

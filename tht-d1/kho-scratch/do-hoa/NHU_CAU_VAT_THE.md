@@ -107,13 +107,13 @@ Mỗi mã có một trạng thái. Tâm tính từ góc trên trái. Mốc vàng
 
 | Mã | Tên | Khung | Tâm | Vùng chạm | Bài |
 |---|---|---|---|---|---|
-| chon2 | Chọn 2 | 90×62 | 45, 31 | Phần tô trong khung | S057 |
-| chon4 | Chọn 4 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| chon2 | Chọn 2 | 90×62 | 45, 31 | Phần tô trong khung | S057, S203, S209 |
+| chon4 | Chọn 4 | 90×62 | 45, 31 | Phần tô trong khung | S205, S210 |
 | chon5 | Chọn 5 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
-| chon6 | Chọn 6 | 90×62 | 45, 31 | Phần tô trong khung | S057 |
-| chon7 | Chọn 7 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
-| chon9 | Chọn 9 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
-| chon10 | Chọn 10 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| chon6 | Chọn 6 | 90×62 | 45, 31 | Phần tô trong khung | S057, S202, S203, S204, S205, S206, S208, S209, S210 |
+| chon7 | Chọn 7 | 90×62 | 45, 31 | Phần tô trong khung | S208 |
+| chon9 | Chọn 9 | 90×62 | 45, 31 | Phần tô trong khung | S204, S206 |
+| chon10 | Chọn 10 | 90×62 | 45, 31 | Phần tô trong khung | S202 |
 | hong | Ô hồng | 94×94 | 47, 47 | Phần tô trong khung | Dự kiến |
 | doc | Dốc trượt | 180×210 | 90, 105 | Phần tô trong khung | S006 |
 | suoi | Suối | 120×120 | 60, 60 | Phần tô trong khung | S009 |

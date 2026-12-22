@@ -1,15 +1,42 @@
 makeLesson('S109', {
   scripts: [
-    [0, ['flag'], ['tempo', 80]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['tempo', 80],
+      ['set', 'Nốt', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['set', 'Nốt', ['+', 60, ['round', ['/', ['my'], 10]]]],
       ['note', ['var', 'Nốt'], 1],
       ['rest', 1],
       ['add', 'Nốt', -12],
       ['note', ['var', 'Nốt'], 1],
       ['play', 'Sáo'],
+      ['say', 'Hết giai điệu!'],
+      ['send', 'Đích'],
+    ],
+    [1, ['click'], ['tell', 'Thử tiếng vọng', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: ['Nốt'],
@@ -24,7 +51,17 @@ makeLesson('S109', {
   tests: { Nốt: '54', sounds: '1', tempo: '80' },
   hint: 'Vọng cao:Cộng 12 thay vì trừ.',
   positions: [
-    [0, 0],
+    [0, -10],
+    [-167, -117],
     [100, 60],
   ],
+  sizes: [27, 25, 140],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 2,
+    guide: 'Chia độ cao cho 10 rồi làm tròn. Hạ tiếng đáp xuống 12 nốt.',
+    call: 'Thử tiếng vọng',
+    alt: 4,
+  },
 });

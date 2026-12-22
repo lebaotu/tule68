@@ -516,7 +516,7 @@ function makeLesson(id, l) {
         top==='start'?'Cho bản sao thực hiện phần của mình.':
         top==='def'?'Tạo khối '+hat[1]+' với ô nhập '+hat[2]+'.':
         top==='receive'&&hat[1]==='Đích'?'Khi nhận tin Đích, đổi sắc để báo lượt chơi đã xong.':
-        last[0]==='send'&&last[1]==='Đã chọn'?'Ghi số trên thẻ vào biến Thẻ rồi phát tin Đã chọn.':
+        last[0]==='send'&&last[1]==='Đã chọn'?'Ghi số trên thẻ vào biến '+body[0][1]+' rồi phát tin Đã chọn.':
         actor!==0&&top==='click'?'Bấm '+who+' để xem lời nhắc cho bài “'+p.title+'”.':guide;
       step[3]=from?'Nối tiếp tới khối “'+describe(last)+'”. '+(i===1?guide:call+'.'):job;
       step[4]=i===1?l.score[3]:top==='flag'?p.control+'.':top==='click'?'Thử bấm '+who+'.':l.score[2];

@@ -1,9 +1,19 @@
 makeLesson('S160', {
   scripts: [
-    [0, ['flag'], ['clear'], ['dir',90], ['up'], ['go', -100, 100], ['set', 'X', -100]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['clear'],
+      ['dir', 90],
+      ['up'],
+      ['go', -100, 100],
+      ['set', 'X', -100],
+      ['say', 'Bấm Rô-bốt'],
+      ['width', 5],
+    ],
+    [
+      0,
+      ['click'],
       ['down'],
       [
         'repeat',
@@ -16,7 +26,12 @@ makeLesson('S160', {
       ['up'],
       ['dy', -40],
       ['turn', 90],
+      ['say', 'Đường cong chữ U!'],
+      ['send', 'Đích'],
     ],
+    [2, ['click'], ['tell', 'Tăng X thêm 10, nhân X với chính nó và chia 100 để lấy y.', 3]],
+    [1, ['click'], ['tell', 'Bấm Rô-bốt', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['X'],
   lists: {},
@@ -30,7 +45,17 @@ makeLesson('S160', {
   tests: { lines: '20', x: '100', y: '60', dir: '180' },
   hint: 'Lật đường cong:Lấy 0 trừ đi số vừa tính cho y.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
+    [0, -127],
   ],
+  sizes: [27, 25, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Tăng X thêm 10, nhân X với chính nó và chia 100 để lấy y.',
+    call: 'Hai đầu cao bằng nhau',
+    alt: 4,
+  },
 });
