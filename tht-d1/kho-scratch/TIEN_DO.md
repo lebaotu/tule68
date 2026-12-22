@@ -1,6 +1,6 @@
-# Kho Scratch • Chặng 1
+# Kho Scratch • Đợt 100 dự án
 
-Nhánh `codex/kho-scratch`. Dừng để thầy duyệt PR. Chưa làm Chặng 2.
+Nhánh codex/kho-scratch, PR #52. Chỉ làm 100 dự án. Mười mẫu giữ nguyên bản hoàn chỉnh.
 
 | Mã | Dự án | Nhóm |
 | --- | --- | --- |
@@ -15,7 +15,6 @@ Nhánh `codex/kho-scratch`. Dừng để thầy duyệt PR. Chưa làm Chặng 2
 | S401 | Một ngày bên biển | 9 |
 | S451 | Trạm phân loại | 10 |
 
-Mỗi nhóm giữ một dải 50 mã. Sau khi thầy nhắn “mẫu đạt, chạy hết”, lô tiếp theo dự kiến S002–S026. Bổ sung dữ liệu và phép kiểm riêng cho từng mã. Không đánh lại số các mẫu trên.
 
 ## Mở và kiểm tra
 
@@ -23,7 +22,8 @@ Giữ nguyên cấu trúc kho để trang đọc được logo và phông ở th
 
 Chạy trong thư mục này với Node.js 24, cài công cụ bằng `npm install --no-package-lock` rồi chạy `npm test`. Mỗi dòng cho một mã có ba nhóm kết quả theo thứ tự hoàn chỉnh, tìm lỗi, đã sửa. Mỗi bản tìm lỗi phải có ít nhất một giá trị false.
 
-- Đã chạy 30 lượt bằng scratch-vm 5.0.300. Cả 10 bản hoàn chỉnh đạt, 10 bản lỗi nạp được và sai như dự kiến, 10 bản sửa đúng một giá trị đạt lại. Dùng phím hoặc chuột giả lập và đồng hồ ảo. Đã kiểm cả lượt hết giờ của S351.
-- Đã kiểm CRC, mã băm tài nguyên, tham chiếu biến và danh sách, liên kết khối, độ phủ các bước, từ cấm nguyên từ và một số lỗi chính tả thường gặp. Không có cặp nào đạt ngưỡng giống 80% tính theo khoảng cách chỉnh sửa trên chuỗi mã khối và tên đầu vào.
-- Đã mở bằng file:// trong Chromium kiểm thử ngoại tuyến. Đã thử tìm không dấu, lọc nhóm, tải riêng, tải nhóm, ZIP toàn kho 20 tệp, các thẻ chi tiết, ẩn và hiện đáp án, chiếu từng bước và xuất 10 phiếu PDF, mỗi phiếu một trang A4.
-- Chưa phát hiện lỗi còn lại trong các phép kiểm đã chạy. VM không có bộ dựng hình và phát âm thật. Cảnh báo thiếu bộ dựng hình khi nạp trong Node là dự kiến. Phép kiểm ghi nhận lệnh phát âm, nét bút và dùng kích thước trang phục mô phỏng. Chưa kiểm trong ứng dụng Scratch thực, chưa nghe loa thật, chưa in giấy, chưa thử trên iPhone, iPad, MacBook hoặc máy phòng Tin thực tế.
+Kiểm từng lô trên toàn bộ mã đã thêm. Mỗi bài chạy ba lần bằng scratch-vm với phím, chuột và đồng hồ giả lập. Kiểm bản đúng, bản có lỗi phải trượt và bản sửa phải đạt. Dùng mô phỏng cảm biến giao nhau, kích thước, nét vẽ và âm thanh. Chưa thử Scratch trên máy thật.
+
+## Nhật ký
+
+- Lô 1 · 28/100 đã kiểm đạt, không còn lỗi kiểm tự động. Lô 2 thêm 18 bài, mỗi nhóm 1–2 bài. Mã mới gồm S002 S003 S052 S053 S102 S103 S152 S153 S202 S203 S252 S253 S302 S303 S352 S353 S402 S452.

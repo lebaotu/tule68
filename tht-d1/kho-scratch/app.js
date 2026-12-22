@@ -38,6 +38,7 @@ for (const i of [4, 5]) grade.add(new Option('Lớp ' + i, i));
 for (const t of new Set(catalog.flatMap((p) => p.topics))) topic.add(new Option(t, t));
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
 function preview(p) {
+ if(p.n)return '<div class="preview">'+illustrate(p,0,0).slice(0,-6)+'<g transform="translate(155 96) scale(2.1)">'+mascot(p,1,0)+'</g></svg></div>';
   const i = p.index;
   const coords = [
     [[106, 202]],
@@ -149,7 +150,7 @@ $('#bundle').onclick = async function () {
     this.disabled = false;
   }
 };
-const translations = {
+const translations = {_edge_:'cạnh',_mouse_:'con trỏ chuột',
   space: 'phím trắng',
   'right arrow': 'mũi tên phải',
   _myself_: 'bản thân tôi',
@@ -180,7 +181,7 @@ function block([key, ...args], expr = false) {
     )
     .join('');
   const cls =
-    opcode.split('_')[0] + (/^(event_when|control_start|procedures_definition)/.test(opcode) ? ' hat' : '');
+    (key==="param"?"procedures":opcode.startsWith("music")?"sound":opcode).split('_')[0] + (/^(event_when|control_start|procedures_definition)/.test(opcode) ? ' hat' : '');
   return expr
     ? `<span class="expr ${cls}">${text}</span>`
     : `<div class="block ${cls}">${text}${children}</div>`;
@@ -191,7 +192,7 @@ function steps(p, l) {
       const [actor, ...rows] = l.scripts[script];
       const location = from
         ? 'Nối dưới “' +
-          spec[rows[0][0]][1]
+          spec[rows[0][0]][1].replace('%2',rows[0][2]||'')
             .replace('%1', translations[rows[0][1]] || rows[0][1] || 'cờ xanh')
             .replace('⚑', 'cờ xanh') +
           '”'
@@ -253,7 +254,7 @@ function openProject(p) {
       () =>
         `<div class="controls"><button id="project">${icon('screen')} Chiếu từng bước</button><div id="pager"><button id="prev">Trước</button><button id="next">Tiếp</button><button id="exit">Thoát</button></div></div>${steps(p, l)}`,
       () =>
-        `<article><h2>Tìm một lỗi trong dự án</h2><p>Bấm cờ xanh. ${p.goal}</p><p>So sánh kết quả với phiếu chấm. Sửa một giá trị rồi chạy lại.</p>${download(true)}<details><summary>Xem đáp án</summary><p>${l.fix}</p></details></article>`,
+        `<article><h2>Tìm ${l.count||1} lỗi trong dự án</h2><p>Bấm cờ xanh. ${p.goal}</p><p>So sánh kết quả với phiếu chấm. Sửa từng lỗi rồi chạy lại.</p>${download(true)}<details><summary>Xem đáp án</summary><p>${l.fix}</p></details></article>`,
       () => extra(l),
       () => '<article>' + rubric(l) + '</article>',
     ];

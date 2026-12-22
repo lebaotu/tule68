@@ -76,6 +76,7 @@ async function run(p, bytes) {
   const vm = new VM(),
     r = vm.runtime;
   vm.attachStorage(new ScratchStorage());
+  if(p.n&&p.index===2){r.audioEngine={decodeSoundPlayer:async()=>({})};await vm.extensionManager.loadExtensionURL("music");r.audioEngine=null;}
   await vm.loadProject(bytes);
   const [stage, a, b] = r.targets;
   const value = (name) => stage.variables[variableId(name)].value;
@@ -97,7 +98,7 @@ async function run(p, bytes) {
       updateDrawableDirectionScale() {},
       updateDrawableEffect() {},
     };
-  if (p.id === 'S101')
+  if (p.index===2)
     a.sprite.soundBank = {
       playSound() {
         sounds++;
@@ -106,7 +107,7 @@ async function run(p, bytes) {
       setEffects() {},
       stop() {},
     };
-  if (p.id === 'S151')
+  if (p.index===3)
     r.renderer = {
       createPenSkin: () => 1,
       createDrawable: () => 1,
@@ -143,6 +144,24 @@ async function run(p, bytes) {
   try {
     vm.greenFlag();
     tick(5);
+    if(p.n){
+      const l=lessons[p.id];
+      // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
+      a.isTouchingObject=(target)=>target==='_edge_'?Math.abs(a.x)>=210:Math.hypot(a.x-b.x,a.y-b.y)<45;
+      a.isTouchingColor=()=>Math.abs(a.x-100)<30&&Math.abs(a.y-60)<30;
+      mouse(100,60);
+      vm.postIOData('keyboard',{key:'ArrowRight',isDown:true});
+      key();tick(50);
+      r.emit('ANSWER','6');await new Promise(resolve=>setImmediate(resolve));tick(240);
+      const state={x:a.x,y:a.y,dir:a.direction,other:b?.x,wear:a.currentCostume+1,back:stage.currentCostume+1,say:last,effect:a.effects.color,clones:r.targets.filter(t=>!t.isOriginal).length,lines:lines.length,sounds,tempo:stage.tempo,visible:+a.visible,list:stage.variables[listId('Dãy')]?.value.join(',')};
+      for(const v of l.vars)state[v]=value(v);
+      return Object.entries(l.tests).map(([k,v])=>{
+       v=v.replaceAll('_',' ');
+       const ok=k==='seen'?log.includes(v):String(state[k])===v||Math.abs(+state[k]-Number(v))<.01;
+       if(!ok&&process.env.DEBUG_TEST)console.log(p.id,k,v,state[k]);
+       return ok;
+      });
+    }
     switch (p.id) {
       case 'S001':
         key();
@@ -234,7 +253,7 @@ function similarity(a, b) {
   assert.doesNotMatch(read('style.css'), /blur\s*\(|backdrop-filter|https?:/i);
   assert.doesNotMatch(read('index.html') + read('app.js'), /https?:|fetch\s*\(/i);
   for (const p of catalog) {
-    load('data/' + p.id + '.js');
+    console.log('Kiểm',p.id);load('data/' + p.id + '.js');
     const lesson = lessons[p.id];
     scan(JSON.stringify(lesson));
     const { steps, scripts, fix } = lesson;
@@ -245,41 +264,24 @@ function similarity(a, b) {
         s.slice(1),
       ),
     );
-    let count = 0,
-      change;
-    JSON.parse(JSON.stringify(lesson), (_, v) => {
-      if (v?.correct === undefined) return v;
-      count++;
-      change = v;
-      assert(fix.includes(String(v.wrong).replace('-', '−')) && fix.includes(String(v.correct)));
-      return v.correct;
-    });
-    assert.equal(count, 1);
-    const complete = pack(p),
-      broken = pack(p, true);
-    const good = await run(p, complete),
-      bad = await run(p, broken);
-    // Sửa trực tiếp một ô trong project.json của tệp lỗi, giữ nguyên tài nguyên.
-    const archive = await Zip.loadAsync(broken);
-    const readProject = async (zip) => JSON.parse(await zip.file('project.json').async('string'));
-    const reference = await readProject(await Zip.loadAsync(complete)),
-      actual = await readProject(archive);
-    let edits = 0;
-    function repair(obj, ref) {
-      for (const k of Object.keys(obj)) {
-        if (obj[k] && typeof obj[k] === 'object') repair(obj[k], ref[k]);
-        else if (obj[k] !== ref[k]) {
-          assert.equal(obj[k], String(change.wrong));
-          obj[k] = String(change.correct);
-          edits++;
-        }
-      }
+    const count=lesson.count||1;
+    assert(count>=(p.level>=3?2:1)&&count<=3);
+    const complete=pack(p),broken=pack(p,true);
+    const good=await run(p,complete),bad=await run(p,broken);
+    // Phục hồi từng thao tác theo đường dẫn được dùng để in đáp án.
+    const repair=JSON.parse(JSON.stringify(lesson.bugs?distort(lesson):scripts),(_,v)=>v);
+    for(const {path,kind} of lesson.bugs||[]){
+      const i=path.at(-1),parent=a=>path.slice(0,-1).reduce((t,k)=>t[k],a);
+      const rows=parent(repair),old=parent(scripts);
+      if(kind==='omit')rows.splice(i,0,old[i]);
+      else if(kind==='swap')[rows[i],rows[i+1]]=[rows[i+1],rows[i]];
+      else if(kind==='out')rows[i][2].push(rows.splice(i+1,1)[0]);
+      else rows[i]=old[i];
     }
-    repair(actual, reference);
-    assert.equal(edits, 1);
-    assert.deepEqual(actual, reference);
-    archive.file('project.json', JSON.stringify(actual));
-    const fixed = await run(p, await archive.generateAsync({ type: 'uint8array' }));
+    const fixedBytes=pack(p,false,{...lesson,scripts:repair});
+    const project=async bytes=>(await Zip.loadAsync(bytes)).file('project.json').async('string');
+    assert.equal(await project(fixedBytes),await project(complete));
+    const fixed=await run(p,fixedBytes);
     console.log(p.id, good, bad, fixed);
     assert(good.length >= 2 && good.every(Boolean) && bad.includes(false) && fixed.every(Boolean), p.id);
   }

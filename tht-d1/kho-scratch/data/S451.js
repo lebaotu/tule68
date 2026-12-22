@@ -89,3 +89,5 @@ lessons.S451 = {
     'Kết thúc có 3 kiện nặng và chạy lại không cộng dồn',
   ],
 };
+
+lessons.S451.count=2; lessons.S451.bugs=[{kind:'omit',path:[1, 5]}]; lessons.S451.fix+=' Máy đọc không báo đã xong. Thêm câu nói Đã kiểm tra xong sau vòng lặp.';

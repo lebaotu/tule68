@@ -1,5 +1,23 @@
 // Mỗi hàng khai báo mã Scratch, nhãn hiển thị và các đầu vào theo thứ tự.
+const menus={COSTUME:'looks_costume',BACKDROP:'looks_backdrops',TOUCHINGOBJECTMENU:'sensing_touchingobjectmenu',KEY_OPTION:'sensing_keyoptions'};
 const spec = {
+ wear:['looks_switchcostumeto','đổi trang phục thành %1','COSTUME'],
+ back:['looks_switchbackdropto','đổi phông nền thành %1','BACKDROP'],
+ touch:['sensing_touchingobject','đang chạm %1?','TOUCHINGOBJECTMENU'],
+ color:['sensing_touchingcolor','đang chạm màu %1?','COLOR'],
+ held:['sensing_keypressed','phím %1 được bấm?','KEY_OPTION'],
+ push:['data_addtolist','thêm phần tử %1 vào trong %2','ITEM','#LIST'],
+ del:['data_deleteoflist','xóa phần tử thứ %1 của %2','INDEX','#LIST'],
+ wipe:['data_deletealloflist','xóa hết tất cả trong liệt kê %1','#LIST'],
+ param:['argument_reporter_string_number','%1','#VALUE'],
+ def:['procedures_definition','định nghĩa %1 %2','custom_block','label'],
+ use:['procedures_call','%1 %2','procedure','arg'],
+ note:['music_playNoteForBeats','phát nốt %1 trong %2 nhịp','NOTE','BEATS'],
+ rest:['music_restForBeats','nghỉ %1 nhịp','BEATS'],
+ tempo:['music_setTempo','đặt nhịp độ bằng %1','TEMPO'],
+ mod:['operator_mod','%1 chia lấy dư %2','NUM1','NUM2'],
+ round:['operator_round','làm tròn %1','NUM'],
+
   flag: ['event_whenflagclicked', 'Khi bấm vào ⚑'],
   key: ['event_whenkeypressed', 'khi bấm phím %1', '#KEY_OPTION'],
   receive: ['event_whenbroadcastreceived', 'khi nhận %1', '#BROADCAST_OPTION'],
@@ -92,17 +110,30 @@ function compile(scripts, actor, broken, messages) {
     const b = blocks[id];
     slots.forEach((slot, i) => {
       const v = choose(args[i], broken);
-      if (slot.startsWith('#')) {
+      if(slot==='label')return;
+      if(menus[slot]){
+        const sub=create(menus[slot],id,true);
+        blocks[sub].fields[slot]=[v]; b.inputs[slot]=[1,sub];
+      }else if(slot==='COLOR') b.inputs.COLOR=[1,[9,v]];
+      else if (slot.startsWith('#')) {
         const field = slot.slice(1);
-        const ref = { VARIABLE: variableId, LIST: listId, BROADCAST_OPTION: messageId }[field];
+        if(field==='BROADCAST_OPTION')messages[messageId(v)]=v; const ref = { VARIABLE: variableId, LIST: listId, BROADCAST_OPTION: messageId }[field];
         b.fields[field] = ref ? [v, ref(v)] : [v];
       } else if (slot.startsWith('SUBSTACK')) {
         b.inputs[slot] = [2, chain(v, id)];
       } else if (slot === 'custom_block' || slot === 'procedure') {
         const mutation = { tagName: 'mutation', children: [], proccode: v, argumentids: '[]', warp: 'false' };
-        if (key === 'define') {
+        const arg=key==='def'||key==='use';
+        if(arg){mutation.proccode+=' %s';mutation.argumentids='["arg"]'}
+        if (key === 'define'||key==='def') {
           const proto = create('procedures_prototype', id, true);
           blocks[proto].mutation = { ...mutation, argumentnames: '[]', argumentdefaults: '[]' };
+          if(arg){
+           const input=create('argument_reporter_string_number',proto,true);
+           blocks[input].fields.VALUE=[args[1]];
+           blocks[proto].inputs.arg=[1,input];
+           Object.assign(blocks[proto].mutation,{argumentnames:JSON.stringify([args[1]]),argumentdefaults:'[""]'});
+          }
           b.inputs[slot] = [1, proto];
         } else b.mutation = mutation;
       } else if (slot === 'BROADCAST_INPUT') {
@@ -113,7 +144,7 @@ function compile(scripts, actor, broken, messages) {
         blocks[sub].fields[slot] = [v];
         b.inputs[slot] = [1, sub];
       } else {
-        const string = /^(MESSAGE|QUESTION|VALUE|OPERAND.|STRING.)$/.test(slot);
+        const string = /^(ITEM|arg|MESSAGE|QUESTION|VALUE|OPERAND.|STRING.)$/.test(slot);
         const type = string ? 10 : slot === 'TIMES' ? 6 : slot === 'DIRECTION' ? 8 : 4;
         if (Array.isArray(v)) {
           const expr = v[0] === 'var' ? [12, v[1], variableId(v[1])] : build(v, id);
@@ -133,6 +164,7 @@ function compile(scripts, actor, broken, messages) {
   return blocks;
 }
 function pack(p, broken = false, lesson = lessons[p.id]) {
+  if(broken&&lesson.bugs)lesson={...lesson,scripts:distort(lesson)};
   const files = new Map(),
     messages = {},
     monitors = [];
@@ -144,7 +176,7 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
   }
   const targets = ['Stage', ...p.actors].map((name, i) => {
     const isStage = i === 0;
-    const art = isStage ? scene(p.index) : sprite(p.index, i - 1);
+    const art=p.n?illustrate(p,i,0):isStage ? scene(p.index) : sprite(p.index, i - 1);
     const target = {
       name,
       isStage,
@@ -165,6 +197,11 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
       volume: 100,
       layerOrder: i,
     };
+    if(p.n){
+       target.costumes[0].name=isStage?'Ngày':'Một';
+       target.costumes.push(asset(illustrate(p,i,1),'svg',isStage?'Đêm':'Hai',{bitmapResolution:1,rotationCenterX:isStage?240:40,rotationCenterY:isStage?180:40}));
+       if(i===1&&lesson.music)for(const [j,title] of ['Gõ','Sáo','Ting'].entries())target.sounds.push(asset(bell([196,523,1046][j]),'wav',title,{rate:22050,sampleCount:11025}));
+    }
     if (isStage) {
       Object.assign(target, {
         broadcasts: messages,
@@ -213,9 +250,56 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
   const project = {
     targets,
     monitors,
-    extensions: lesson.pen ? ['pen'] : [],
+    extensions: lesson.pen ? ['pen'] : lesson.music?['music']:[],
     meta: { semver: '3.0.0', vm: '5.0.300', agent: 'Kho Scratch D1' },
   };
   files.set('project.json', JSON.stringify(project));
   return D1Zip.buildZipBytes(Array.from(files, ([name, data]) => ({ name, data })));
+}
+// Các phép sửa theo đường dẫn tới khối, áp dụng từ cuối về đầu để giữ chỉ số.
+function distort(l){
+ const copy=JSON.parse(JSON.stringify(l.scripts));
+ for(const {path,kind,wrong} of [...l.bugs].reverse()){
+ const at=path.slice(0,-1).reduce((a,i)=>a[i],copy),i=path.at(-1);
+ if(kind==='omit')at.splice(i,1);
+ else if(kind==='swap')[at[i],at[i+1]]=[at[i+1],at[i]];
+ else if(kind==='out'){const row=at[i];at.splice(i+1,0,row[2].pop())}
+ else at[i]=wrong;
+ }
+ return copy;
+}
+function describe(row){
+ const [op,...args]=row;
+ if(op==='var')return args[0];
+ return spec[op][1].replace(/%(\d)/g,(_,n)=>{
+ const arg=choose(args[n-1],false);
+ return Array.isArray(arg)?'('+describe(arg)+')':({space:'cách',_edge_:'cạnh',_myself_:'bản thân tôi',_mouse_:'chuột',COLOR:'màu'}[arg]??arg)
+ }).replace('⚑','cờ xanh');
+}
+function makeLesson(id,l){
+ const p=catalog.find(x=>x.id===id);
+ const {scripts,bugs,hint,tests}=l;
+ const name={x:'Tọa độ x',y:'Tọa độ y',dir:'Hướng',say:'Lời nói',wear:'Số thứ tự trang phục',back:'Số thứ tự phông nền',lines:'Số đoạn vẽ',sounds:'Số âm thanh phát',clones:'Số bản sao',list:'Danh sách',tempo:'Nhịp độ',effect:'Hiệu ứng màu',seen:'Lời thoại đã xuất hiện',other:'Tọa độ x của bạn đồng hành',visible:'Hiện nhân vật'};
+ const answers=Object.entries(tests).map(([k,v])=>(name[k]||k)+' đạt kết quả “'+v.replaceAll('_',' ')+'”');
+ l.score=['Bấm cờ xanh rồi dùng phím cách để bắt đầu',answers[0],answers[1],answers[2]||p.goal.slice(15)];
+ const [task,tip]=hint.split(':');
+ l.extra=[[task,tip],['Thêm chế độ tự kiểm cho “'+p.title+'”.','Dùng điều kiện để báo đúng khi cả hai tiêu chí cùng đạt. '+answers.slice(0,2).join('. ')+'.']];
+ const ranges=scripts.map((s,i)=>[i,0,s.length-1]);
+ while(ranges.length<4){
+ const j=ranges.reduce((best,r,i)=>r[2]-r[1]>ranges[best][2]-ranges[best][1]?i:best,0);
+ const [i,a,b]=ranges[j],mid=Math.ceil((a+b)/2);
+ if(mid===b)throw Error(id);
+ ranges.splice(j,1,[i,a,mid],[i,mid,b]);
+ }
+ const why={flag:'chuẩn bị trạng thái ban đầu',key:'để người chơi chủ động bắt đầu',receive:'phản hồi đúng tín hiệu',start:'điều khiển riêng từng bản sao',def:'dùng lại cùng quy tắc với nhiều dữ liệu',repeat:'thực hiện đủ số lượt',until:'dừng khi đạt điều kiện',if:'chỉ thực hiện khi điều kiện đúng',either:'xử lý cả hai trường hợp',set:'lưu kết quả cho bước tiếp theo',say:'cho người xem biết kết quả',go:'xác định vị trí trên sân khấu',send:'đồng bộ hai chồng lệnh',ask:'lấy dữ liệu từ bàn phím',note:'tạo cao độ cho giai điệu',back:'báo hiệu chuyển cảnh',wear:'thay đổi dáng nhân vật',add:'cập nhật bộ đếm',down:'ghi lại đường đi',up:'di chuyển mà không thêm nét',wait:'giúp người xem theo kịp',wipe:'tránh dữ liệu cũ',use:'áp dụng quy tắc đã định nghĩa'};
+ l.steps=ranges.map(([i,a,b],j)=>{
+ const row=scripts[i][a+1],last=scripts[i][b];
+ return [i,a,b,'Ghép từ khối “'+describe(row)+'” để '+(why[row[0]]||'thực hiện nhiệm vụ của '+p.title)+'.',j===ranges.length-1?answers.join('. ')+'.':'Chạy thử chồng lệnh và kiểm tra đến khối “'+describe(last)+'”. '+(last[0]==='repeat'?'Đếm đủ '+describe(last).slice(8)+' lượt.':last[0]==='go'?'Đối chiếu hai tọa độ trên sân khấu.':'Quan sát '+p.actors[scripts[i][0]]+' khi khối sáng lên.')];
+ });
+ l.fix=bugs.map(({path,kind,wrong},j)=>{
+ const parent=path.slice(0,-1).reduce((a,i)=>a[i],scripts),i=path.at(-1),r=parent[i],label=describe(r);
+ const script=scripts[path[0]];
+ return (j+1)+'. '+p.actors[script[0]]+', chồng “'+describe(script[1])+'”. '+(kind==='omit'?'Thiếu thao tác nên kết quả chưa đủ. Thêm “'+label+'” sau “'+describe(parent[i-1]||script[1])+'”.':kind==='swap'?'Thứ tự bị đảo. Đặt “'+label+'” trước “'+describe(parent[i+1])+'” để thao tác đúng lúc.':kind==='out'?'Khối “'+describe(r[2].at(-1))+'” chỉ chạy một lần. Kéo vào cuối vòng lặp “'+label+'”.':'Đổi “'+describe(wrong)+'” thành “'+label+'” vì '+({condition:'điều kiện chọn sai trường hợp',variable:'đang dùng nhầm biến',message:'bên nhận không nhận được tin'}[kind])+'.');
+ }).join(' ');
+ lessons[id]=l;
 }

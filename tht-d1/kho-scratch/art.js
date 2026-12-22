@@ -162,7 +162,7 @@ const scenes = [
 function scene(index) {
   return svg(480, 360, box(0, 0, 480, 360, 0, skies[index]) + scenes[index]);
 }
-function bell() {
+function bell(freq=880) {
   const bytes = new Uint8Array(44 + 11025 * 2),
     view = new DataView(bytes.buffer);
   const tag = (at, s) => bytes.set(D1Zip.utf8Encode(s), at);
@@ -188,9 +188,26 @@ function bell() {
     const t = i / 22050;
     view.setInt16(
       44 + 2 * i,
-      Math.exp(-11 * t) * (20000 * Math.sin(2 * Math.PI * 880 * t) + 6500 * Math.sin(2 * Math.PI * 1320 * t)),
+      Math.exp(-11 * t) * (20000 * Math.sin(2 * Math.PI * freq * t) + 6500 * Math.sin(2 * Math.PI * (freq*1.5) * t)),
       true,
     );
   }
   return bytes;
+}
+function mascot(p,i,v){
+ const k=(p.n+3*p.index+i*4)%arts.length;
+ const body=arts[k][0],accent=[green,red,gold,ink][(k+p.n)%4];
+ const accessories=[dot(55,12,9,accent)+dot(55,12,4,cream),path('M18 13L22 1 35 10 50 1 59 14Z',accent),box(16,6,48,9,4,accent),path('M28 13L10 3V24L28 16 44 24V3Z',accent),star.replace('M40','M40')];
+ return (v?'<g transform="translate(80 0) scale(-1 1)">':'')+body+(v?box(12,66,56,10,4,accent):'<g transform="scale(.8)">'+accessories[(p.n+p.index)%4]+'</g>')+(v?'</g>':'');
+}
+function illustrate(p,i,v){
+ if(i)return svg(80,80,mascot(p,i,v));
+ const k=(p.n+p.index)%10;
+ const sky=v?'#253054':skies[k];
+ const land=['#4b9a97','#6173be','#cf7434','#337991','#9a6db8'][p.n%5];
+ let hills='';
+ for(let j=0;j<6;j++)hills+=dot(96*j,355,45+(p.n*23+j*13+p.index*11)%90,land);
+ return svg(480,360,box(0,0,480,360,0,sky)+dot(390,68,38,v?cream:gold)+hills+
+ repeatArt(k%2?dot(0,0,3,cream):path('M0 0l5 9 -5 9 -5-9Z',cream),7+p.n)+
+ (p.color?box(290,105,95,95,0,'#ff3366'):''));
 }

@@ -6,3 +6,4 @@
 - zip.js được chép nguyên từ ../js/zip.js trong cùng kho. Cấu trúc tệp đối chiếu với ../js/scratch-gen.js. Không đóng gói nhân vật hoặc âm thanh của thư viện Scratch. Tên khối đối chiếu với bản tiếng Việt của Scratch 3 trong scratch-l10n. Không phân phối thư viện dịch.
 - Các ảnh trong review/ chụp từ trang này bằng Chromium ở kích thước mô phỏng, bao gồm logo của trường. Chỉ dùng để duyệt giao diện.
 - scratch-vm, scratch-storage và jszip chỉ dùng cho kiểm thử ở môi trường phát triển. Không nạp các gói này khi mở trang.
+Các âm Gõ, Sáo và Ting được tổng hợp như Chuông với tần số cơ bản 196, 523 và 1046 Hz. Các nốt dùng phần mở rộng Âm nhạc có sẵn trong Scratch 3.

@@ -95,3 +95,5 @@ lessons.S301 = {
     'Giỏ báo đúng tổng số khi hết lượt',
   ],
 };
+
+lessons.S301.count=2; lessons.S301.bugs=[{kind:'omit',path:[1, 5]}]; lessons.S301.fix+=' Sao vẫn hiện sau lượt cuối. Thêm ẩn trước khi phát tin Kết quả.';

@@ -115,3 +115,25 @@ const catalog = [
   actors,
 }));
 const lessons = {};
+// Bài bổ sung
+catalog.push(
+{"id":"S002","index":0,"n":2,"title":"Bậc thang nhỏ","level":1,"grade":4,"time":15,"topics":["Toạ độ","Chuyển động","Vòng lặp"],"goal":"Nhấn phím cách. Leo bốn bậc từ góc trái.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S003","index":0,"n":3,"title":"Quay về nhà","level":1,"grade":4,"time":15,"topics":["Toạ độ","Chuyển động"],"goal":"Nhấn phím cách. Tiến lên rồi quay ngược về nhà.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S052","index":1,"n":2,"title":"Chào buổi tối","level":1,"grade":4,"time":15,"topics":["Hoạt cảnh","Trang phục","Phông nền"],"goal":"Nhấn phím cách. Đổi cảnh trước khi chúc ngủ ngon.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S053","index":1,"n":3,"title":"Thay áo diễn","level":1,"grade":4,"time":15,"topics":["Hoạt cảnh","Trang phục"],"goal":"Nhấn phím cách. Biến mất rồi xuất hiện với áo mới.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S102","index":2,"n":2,"title":"Ba tiếng gọi","level":1,"grade":4,"time":15,"topics":["Âm nhạc","Âm thanh"],"goal":"Nhấn phím cách. Nghe ba âm từ thấp tới cao.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S103","index":2,"n":3,"title":"Đô mi son","level":1,"grade":4,"time":15,"topics":["Âm nhạc","Âm thanh"],"goal":"Nhấn phím cách. Nghe hợp âm rải ở nhịp độ 90.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S152","index":3,"n":2,"title":"Góc vuông","level":1,"grade":4,"time":15,"topics":["Bút vẽ","Góc"],"goal":"Nhấn phím cách. Vẽ hai cạnh vuông góc.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S153","index":3,"n":3,"title":"Vạch qua đường","level":1,"grade":4,"time":15,"topics":["Bút vẽ","Góc","Vòng lặp"],"goal":"Nhấn phím cách. Vẽ năm vạch ngang rời nhau.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S202","index":4,"n":2,"title":"Chia kẹo đôi","level":1,"grade":4,"time":15,"topics":["Phép tính","Biến","Hỏi đáp"],"goal":"Nhấn phím cách. Nhập 6 viên để chia đều cho hai bạn.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S203","index":4,"n":3,"title":"Đổi phút","level":1,"grade":4,"time":15,"topics":["Phép tính","Biến","Vòng lặp","Hỏi đáp"],"goal":"Nhấn phím cách. Nhập số phút nguyên, thử 6 phút và đổi sang giây.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S252","index":5,"n":2,"title":"Dò mép sân","level":1,"grade":4,"time":15,"topics":["Cảm biến","Điều kiện"],"goal":"Nhấn phím cách. Đi sang phải đến khi chạm cạnh.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S253","index":5,"n":3,"title":"Đèn phím phải","level":1,"grade":4,"time":15,"topics":["Cảm biến","Điều kiện","Bàn phím"],"goal":"Nhấn phím cách. Giữ mũi tên phải khi bắt đầu để bật đèn.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S302","index":6,"n":2,"title":"Chạm ô hồng","level":2,"grade":4,"time":20,"topics":["Trò chơi","Điểm"],"goal":"Nhấn phím cách. Đặt chuột giữa ô hồng trước khi chơi để ghi điểm.","actors":["Bạn nhỏ"],"color":true},
+{"id":"S303","index":6,"n":3,"title":"Gặp bạn","level":2,"grade":4,"time":20,"topics":["Trò chơi","Điểm"],"goal":"Nhấn phím cách. Đặt chuột lên bạn đồng hành rồi bắt đầu.","actors":["Bạn nhỏ","Bạn đồng hành"],"color":false},
+{"id":"S352","index":7,"n":2,"title":"Cửa hai tầng","level":2,"grade":4,"time":20,"topics":["Thời gian","Màn chơi","Phông nền","Bàn phím"],"goal":"Nhấn phím cách. Giữ phím phải để mở tầng đêm và nhận hai điểm.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S353","index":7,"n":3,"title":"Đếm bản sao","level":2,"grade":4,"time":20,"topics":["Thời gian","Màn chơi","Bản sao","Vòng lặp","Hỏi đáp","Phông nền"],"goal":"Nhấn phím cách. Nhớ số bạn hiện ra rồi nhập 6 khi trời tối.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S402","index":8,"n":2,"title":"Ngày và đêm","level":1,"grade":4,"time":15,"topics":["Mô phỏng","Phép tính","Vòng lặp","Phông nền"],"goal":"Nhấn phím cách. Quan sát hoàng hôn khi đồng hồ chỉ 18 giờ.","actors":["Bạn nhỏ"],"color":false},
+{"id":"S452","index":9,"n":2,"title":"Tổng hai giỏ","level":3,"grade":5,"time":25,"topics":["Danh sách","Khối tự tạo","Thông báo"],"goal":"Nhấn phím cách. Ghi 3 và 7 quả vào danh sách rồi nhờ bạn báo tổng.","actors":["Bạn nhỏ","Bạn đồng hành"],"color":false}
+);
+catalog.sort((a,b)=>a.id.localeCompare(b.id));
