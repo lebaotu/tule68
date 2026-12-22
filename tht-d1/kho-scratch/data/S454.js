@@ -1,9 +1,20 @@
 makeLesson('S454', {
   scripts: [
-    [0, ['flag'], ['wipe', 'Dãy']],
-    [0, ['key', 'space'], ['use', 'Lọc', 2], ['use', 'Lọc', 5], ['use', 'Lọc', 8], ['send', 'Đếm']],
+    [0, ['flag'], ['wipe', 'Dãy'], ['say', 'Bấm Rô-bốt']],
+    [
+      0,
+      ['click'],
+      ['use', 'Lọc', 2],
+      ['use', 'Lọc', 5],
+      ['use', 'Lọc', 8],
+      ['send', 'Đếm'],
+      ['send', 'Đích'],
+    ],
     [0, ['def', 'Lọc', 'N'], ['if', ['=', ['mod', ['param', 'N'], 2], 0], [['push', ['param', 'N'], 'Dãy']]]],
     [1, ['receive', 'Đếm'], ['say', ['length', 'Dãy']]],
+    [2, ['click'], ['tell', 'Thử từng số bằng phép chia dư. Chỉ ghi số chẵn vào Dãy.', 3]],
+    [1, ['click'], ['tell', 'Bấm Rô-bốt', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: [],
   lists: { Dãy: [] },
@@ -17,7 +28,17 @@ makeLesson('S454', {
   tests: { list: '2,8', say: '2' },
   hint: 'Lọc bội ba:Đổi số chia.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [115, 35],
+    [0, -127],
   ],
+  sizes: [27, 27, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Thử từng số bằng phép chia dư. Chỉ ghi số chẵn vào Dãy.',
+    call: 'Giữ số chia hết cho hai',
+    alt: 4,
+  },
 });

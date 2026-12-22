@@ -86,15 +86,17 @@ const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
-const statusLabel = (p) => upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id]?'Đợt 1':'Bài cũ chưa hoàn thiện';
-const doneCount=Object.keys(roundOne).length;
-document.querySelector('[data-scope="round"]').textContent='Đợt 1 · '+doneCount;
-document.querySelector('[data-scope="legacy"]').textContent='Bài cũ · '+(90-doneCount);
+const statusLabel = (p) =>
+  upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id] ? 'Đợt 1' : 'Bài cũ chưa hoàn thiện';
+const doneCount = Object.keys(roundOne).length;
+document.querySelector('[data-scope="round"]').textContent = 'Đợt 1 · ' + doneCount;
+document.querySelector('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (90 - doneCount);
 const scopes = document.querySelectorAll('[data-scope]');
-for (const button of scopes) button.onclick = () => {
-  scope = button.dataset.scope;
-  browse();
-};
+for (const button of scopes)
+  button.onclick = () => {
+    scope = button.dataset.scope;
+    browse();
+  };
 let limit = 24,
   packs = [];
 $('#more').onclick = () => {
@@ -106,7 +108,12 @@ function browse(more) {
   for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
-      (scope === 'all' || (scope==='round'?!!roundOne[p.id]:scope==='sample'?upgraded.has(p.id):!upgraded.has(p.id)&&!roundOne[p.id])) &&
+      (scope === 'all' ||
+        (scope === 'round'
+          ? !!roundOne[p.id]
+          : scope === 'sample'
+            ? upgraded.has(p.id)
+            : !upgraded.has(p.id) && !roundOne[p.id])) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&
@@ -276,7 +283,10 @@ function worksheet(p, l, teacher) {
       const render = (part, label = '') =>
         `<div class="stack"><b>${p.actors[actor]}${label}</b>${part.map((r) => block(r)).join('')}</div>`;
       return cut
-        ? [render(rows.slice(0, cut), ' · nối tiếp ở cột phải'), render(rows.slice(cut), ' · tiếp theo cột trái')]
+        ? [
+            render(rows.slice(0, cut), ' · nối tiếp ở cột phải'),
+            render(rows.slice(cut), ' · tiếp theo cột trái'),
+          ]
         : [render(rows)];
     });
     // WebKitGTK không dàn cột CSS khi in. Chia ở ranh giới chồng lệnh.
@@ -296,7 +306,7 @@ function worksheet(p, l, teacher) {
       .join('');
     return (
       header +
-      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution">${code}</div>
+      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${l.round && p.level === 5 ? ' long-solution' : ''}">${code}</div>
       <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
       ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}`
     );

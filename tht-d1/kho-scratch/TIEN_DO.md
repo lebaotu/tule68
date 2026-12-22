@@ -39,6 +39,21 @@ S252 · S254 · S255 · S256 · S257 · S258 · S259 · S260 · S302 · S303 · 
 
 Số bài từ mức 1 tới mức 5 lần lượt là 2, 8, 7, 3, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 6–8. Đã thử ca sai và đúng của S303, S307, S308, S353. S306 lệch 220 khi chọn sai và về 0 khi trúng. Chuyển lệnh đặt lại lên trước tin Bắt đầu để giữ trang phục cuối và thời gian đã đo.
 
+#### Lô 4/4 · 80/80 · [Ảnh sân khấu](review/dot-1/lo-4.jpg)
+
+S357 · S358 · S359 · S360 · S402 · S403 · S404 · S405 · S406 · S407 · S408 · S409 · S452 · S453 · S454 · S455 · S456 · S457 · S458 · S459
+
+Số bài từ mức 1 tới mức 5 lần lượt là 3, 3, 6, 6, 2. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 8–10. S359 thử hết giờ và qua đủ ba trạm. S404 dùng thẻ 4 và 6 để nhận 40m và 60m. S406 có bóng co thật. Phiếu GV S458 và S459 từng tràn, đã giảm khoảng cách dọc giữa khối, giữ cỡ chữ và in lại hai giao diện trên cả hai trình duyệt.
+
+### Kết quả Đợt 1 chờ D kiểm
+
+- 80 bài, từ mức 1 đến 5 lần lượt 17, 25, 27, 9, 2. Có 41 bài bấm nhân vật, 19 bài chọn thẻ và 20 bài dùng vị trí hoặc giữ chuột. Tất cả đều dùng được mà không cần bàn phím. Mỗi bài có hai thử thách. Cả 80 bộ ba sinh tại chỗ, không lưu SB3 trong Git.
+- Mục 1–9 trong sổ kiểm đều qua kiểm tra tự động cho 80 bài, gồm 240 tệp và 118 lỗi cài riêng. Tiêu chí 3 kiểm theo dữ liệu bước và khối. Tiêu chí 9 kiểm trùng bằng cấu trúc và nội dung văn bản. D cần đánh giá thêm độ khác nhau khi dạy, nhất là các bài chung thao tác thẻ S202–S210 và nhóm danh sách S452–S459.
+- [Bảng 80 lượt thử](review/dot-1/SAN_KHAU.md) · [Nhật ký](review/dot-1/luot-choi.json). Mỗi mã ghi bốn trạng thái trước thử, sau thử khác, sau cờ mới và cuối bài. Mỗi trạng thái gồm nhân vật (tên, x, y, số trang phục tính từ 0), biến và lời thoại. Đã so vị trí, trang phục và biến lúc đặt lại với lúc đầu. Hình giữa bài chụp khi thao tác, có bài tính nhanh nên hình giống kết quả.
+- Mục 10 đạt 80/80. [Ảnh phiếu theo năm mức](review/dot-1/phieu.jpg) · [Danh mục PDF](review/dot-1/A4.md). Kiểm 400 trang mỗi trình duyệt trên mười nhóm. Trong 800 trang có 640 trang thuộc Đợt 1, 80 trang thuộc mẫu đã duyệt và 80 trang của bài cũ. Chưa in giấy, chưa thử iPad, iPhone hoặc Safari trên thiết bị thật. Không đánh giá âm sắc bằng tai.
+- Lệnh chạy lại gồm `node test.cjs --sample`, `python3 tests/print.py` và `ROUND_ONE=1 SCRATCH_GUI=/đường/dẫn/gui STAGE_DIR=/tmp/anh python3 -B tests/stage.py`. Cần Scratch GUI 5.3.0 đã giải nén với React và ReactDOM, Chromium có WebGL, WebKitGTK, Playwright và màn hình ảo nếu chạy không màn hình. Đặt GTK_PYTHON khi Python dùng cho GTK khác mặc định.
+- `npm test` còn chặn đúng mười bài ở bảng sau. Trong 88 bài thiếu kích thước ban đầu đã xử lý 78. Trong 20 bài cần bàn phím đã thay cách nhập cho 19 bài, còn S201. Không thay ngưỡng. Không làm 400 bài kế hoạch trong đợt này.
+
 ### Kế hoạch riêng cho mười bài đầu nhóm
 
 Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.

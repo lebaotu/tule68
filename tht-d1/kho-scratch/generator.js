@@ -59,6 +59,7 @@ const spec = {
   my: ['sensing_mousey', 'tọa độ y con trỏ chuột'],
   timer: ['sensing_timer', 'đồng hồ bấm giờ'],
   reset: ['sensing_resettimer', 'đặt lại đồng hồ bấm giờ'],
+  waitFor: ['control_wait_until', 'đợi đến khi %1', 'CONDITION'],
   wait: ['control_wait', 'đợi %1 giây', 'DURATION'],
   repeat: ['control_repeat', 'lặp lại %1', 'TIMES', 'SUBSTACK'],
   until: ['control_repeat_until', 'lặp lại cho đến khi %1', 'CONDITION', 'SUBSTACK'],
@@ -506,22 +507,60 @@ function makeLesson(id, l) {
                 : 'Quan sát ' + p.actors[scripts[i][0]] + ' khi khối sáng lên.')),
     ];
   });
-  if(l.round) {
-    const {guide,call,mode}=l.round;
-    const flagTask = l.pen?'Mở Bút vẽ, xóa nét cũ. ':l.music?'Mở nhóm Âm nhạc. ':'';
-    for(const [j,step] of l.steps.entries()){
-      const [i,from,to]=step, [actor,hat,...body]=scripts[i], who=p.actors[actor];
-      const top=hat[0],last=scripts[i][to];
-      const job=top==='flag'?flagTask+'Chuẩn bị '+who+' cho bài “'+p.title+'”.':
-        top==='start'?'Cho bản sao thực hiện phần của mình.':
-        top==='def'?'Tạo khối '+hat[1]+' với ô nhập '+hat[2]+'.':
-        top==='receive'&&hat[1]==='Đích'?'Khi nhận tin Đích, đổi sắc để báo lượt chơi đã xong.':
-        last[0]==='send'&&last[1]==='Đã chọn'?'Ghi số trên thẻ vào biến '+body[0][1]+' rồi phát tin Đã chọn.':
-        actor!==0&&top==='click'?'Bấm '+who+' để xem lời nhắc cho bài “'+p.title+'”.':guide;
-      step[3]=from?'Nối tiếp tới khối “'+describe(last)+'”. '+(i===1?guide:call+'.'):job;
-      step[4]=i===1?l.score[3]:top==='flag'?p.control+'.':top==='click'?'Thử bấm '+who+'.':l.score[2];
+  if (l.round) {
+    const { guide, call } = l.round;
+    const flagTask = l.pen ? 'Mở Bút vẽ, xóa nét cũ. ' : l.music ? 'Mở nhóm Âm nhạc. ' : '';
+    for (const step of l.steps) {
+      const [i, from, to] = step,
+        [actor, hat, ...body] = scripts[i],
+        who = p.actors[actor];
+      const top = hat[0],
+        last = scripts[i][to];
+      const job =
+        top === 'flag'
+          ? flagTask + 'Chuẩn bị ' + who + ' cho bài “' + p.title + '”.'
+          : top === 'start'
+            ? 'Cho bản sao thực hiện phần của mình.'
+            : top === 'def'
+              ? 'Tạo khối ' + hat[1] + ' với ô nhập ' + hat[2] + '.'
+              : top === 'receive' && hat[1] === 'Đích'
+                ? 'Khi nhận tin Đích, đổi sắc để báo lượt chơi đã xong.'
+                : last[0] === 'send' && last[1] === 'Đã chọn'
+                  ? 'Ghi số trên thẻ vào biến ' + body[0][1] + ' rồi phát tin Đã chọn.'
+                  : actor !== 0 && top === 'click'
+                    ? 'Bấm ' + who + ' để xem lời nhắc cho bài “' + p.title + '”.'
+                    : guide;
+      step[3] = from ? 'Nối tiếp tới khối “' + describe(last) + '”. ' + (i === 1 ? guide : call + '.') : job;
+      if (top === 'click' && actor !== 0) {
+        if (who === 'Đồng hồ' && body[0][0] === 'either')
+          step[3] = 'Nếu chưa đo, nhắc cách chơi. Khi có kết quả, đọc số giây đã ghi.';
+        if (who === 'Thẻ số' && body[0][0] === 'set')
+          step[3] = 'Đặt Đọc bằng 1. Đọc từng mục trong Dãy rồi tăng Đọc để sang mục sau.';
+        if (who === 'Chuông' && body[0][0] === 'either')
+          step[3] = 'Khi Dãy trống, nhắc cách bắt đầu. Khi đã có thẻ, báo số thẻ trong Dãy.';
+      }
+      if (actor !== 0 && top === 'receive' && hat[1] !== 'Đích')
+        step[3] = 'Khi nhận tin “' + hat[1] + '”, cho ' + who + ' thực hiện lệnh “' + describe(body[0]) + '”.';
+      step[4] =
+        i === 1
+          ? l.score[3]
+          : top === 'flag'
+            ? p.control + '.'
+            : top === 'click'
+              ? 'Thử bấm ' + who + '.'
+              : l.score[2];
     }
-    l.notes=p.actors.map((actor,i)=>i===0?p.goal:actor+' · '+call+'. '+p.control+'.');
+    if (id === 'S404') {
+      l.steps[0][3] = 'Đặt Cm về 0. Hiện lời nhắc trong ô Mét, chờ tới khi Cm lớn hơn 0.';
+      l.steps[1][3] = guide;
+      l.steps[1][4] = 'Thẻ 4 cho 40m. Bấm cờ lại, chọn 6 được 60m.';
+      for (const step of l.steps.slice(2)) {
+        const who = p.actors[scripts[step[0]][0]];
+        step[3] = 'Ở thẻ “' + who + '”, ghi số trên thẻ vào Cm khi em bấm.';
+        step[4] = 'Bấm cờ, chọn thẻ này và xem số mét thật.';
+      }
+    }
+    l.notes = p.actors.map((actor, i) => (i === 0 ? p.goal : actor + ' · ' + call + '. ' + p.control + '.'));
   }
   l.fix = bugs
     .map(({ path, kind, wrong }, j) => {

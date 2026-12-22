@@ -1,9 +1,9 @@
 makeLesson('S408', {
   scripts: [
-    [0, ['flag'], ['wipe', 'Dãy'], ['set', 'Giấy', 0]],
+    [0, ['flag'], ['wipe', 'Dãy'], ['set', 'Giấy', 0], ['say', 'Bấm Rô-bốt']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['push', 'Giấy', 'Dãy'],
       ['push', 'Nhựa', 'Dãy'],
       ['push', 'Giấy', 'Dãy'],
@@ -16,6 +16,24 @@ makeLesson('S408', {
         ],
       ],
       ['say', ['var', 'Giấy']],
+      ['send', 'Đích'],
+    ],
+    [2, ['click'], ['tell', 'Xem vật đầu danh sách, chỉ đếm giấy rồi bỏ vật đã xét.', 3]],
+    [1, ['click'], ['tell', 'Bấm Rô-bốt', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: ['Giấy'],
@@ -30,7 +48,17 @@ makeLesson('S408', {
   tests: { Giấy: '2', say: '2' },
   hint: 'Đếm nhựa:Thêm nhánh còn lại.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
+    [0, -127],
   ],
+  sizes: [27, 25, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Xem vật đầu danh sách, chỉ đếm giấy rồi bỏ vật đã xét.',
+    call: 'Tìm đúng hộp giấy',
+    alt: 4,
+  },
 });

@@ -1,9 +1,26 @@
 makeLesson('S452', {
   scripts: [
-    [0, ['flag'], ['wipe', 'Dãy'], ['set', 'Tổng', 0]],
-    [0, ['key', 'space'], ['use', 'Ghi', 3], ['use', 'Ghi', 7], ['send', 'Đọc']],
+    [0, ['flag'], ['wipe', 'Dãy'], ['set', 'Tổng', 0], ['say', 'Bấm Bạn nhỏ']],
+    [0, ['click'], ['use', 'Ghi', 3], ['use', 'Ghi', 7], ['send', 'Đọc'], ['send', 'Đích']],
     [0, ['def', 'Ghi', 'Số'], ['push', ['param', 'Số'], 'Dãy'], ['add', 'Tổng', ['param', 'Số']]],
     [1, ['receive', 'Đọc'], ['say', ['var', 'Tổng']]],
+    [2, ['click'], ['tell', 'Gọi khối nhận quả hai lần. Mỗi lần vừa lưu vừa cộng số quả.', 3]],
+    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
+    ],
   ],
   vars: ['Tổng'],
   lists: { Dãy: [] },
@@ -17,7 +34,17 @@ makeLesson('S452', {
   tests: { Tổng: '10', say: '10', list: '3,7' },
   hint: 'Giỏ thứ ba:Gọi Ghi thêm một lần.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [115, 35],
+    [0, -127],
   ],
+  sizes: [27, 27, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Gọi khối nhận quả hai lần. Mỗi lần vừa lưu vừa cộng số quả.',
+    call: 'Đếm cả hai giỏ',
+    alt: 4,
+  },
 });

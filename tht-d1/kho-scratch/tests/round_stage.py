@@ -40,10 +40,28 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
             hit(x,y,True,80)
         snap('mid')
         try:wait_done()
-        except Exception: print('TIMEOUT',code,flush=True)
+        except Exception as error: raise RuntimeError(code) from error
         if mode=='sensor':page.mouse.up()
         page.wait_for_timeout(100)
         result=status()
         snap('end')
         (out/(code+'.json')).write_text(json.dumps([initial,wrong,reset,result],ensure_ascii=False))
+        verify_round(case, [initial, wrong, reset, result])
         print(code,mode,result[0][1],result[1],result[2][-1:],flush=True)
+
+
+def verify_round(case, states):
+    """So các trạng thái nhìn thấy với kết quả của bài, độc lập với bộ chạy VM."""
+    initial, wrong, reset, result = states
+    code = case['id']
+    assert initial[:2] == reset[:2], (code, 'đặt lại', initial, reset)
+    if case['mode'] == 'click':
+        assert initial[:2] == wrong[:2], (code, 'bấm nền', wrong)
+    actors, variables, speech = result
+    values = dict(variables, x=actors[1][1], y=actors[1][2], wear=actors[1][3]+1,
+                  back=actors[0][3]+1, otherY=actors[2][2])
+    for key, expected in case['tests'].items():
+        if key == 'say':
+            assert str(expected).replace('_', ' ') in map(str, speech), (code, speech)
+        elif key in values and str(values[key]) != str(expected):
+            assert abs(float(values[key])-float(expected)) < .1, (code, key, values[key], expected)

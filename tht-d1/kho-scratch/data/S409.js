@@ -1,9 +1,9 @@
 makeLesson('S409', {
   scripts: [
-    [0, ['flag'], ['set', 'Mực', 10], ['wipe', 'Dãy']],
+    [0, ['flag'], ['set', 'Mực', 10], ['wipe', 'Dãy'], ['say', 'Bấm Cá'], ['set', 'I', 0]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['push', 3, 'Dãy'],
       ['push', -2, 'Dãy'],
       ['push', 5, 'Dãy'],
@@ -17,6 +17,24 @@ makeLesson('S409', {
         ],
       ],
       ['if', ['>', ['var', 'Mực'], 15], [['say', 'Cảnh báo']]],
+      ['send', 'Đích'],
+    ],
+    [2, ['click'], ['tell', 'Cộng cả số âm khi nước rút. Sau ba lần mới kiểm tra ngưỡng.', 3]],
+    [1, ['click'], ['tell', 'Bấm Cá', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: ['Mực', 'I'],
@@ -31,7 +49,17 @@ makeLesson('S409', {
   tests: { Mực: '16', I: '4', say: 'Cảnh_báo' },
   hint: 'Theo dõi đỉnh:Lưu mức cao nhất.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
+    [0, -127],
   ],
+  sizes: [27, 25, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Cộng cả số âm khi nước rút. Sau ba lần mới kiểm tra ngưỡng.',
+    call: 'Theo dõi nước lên xuống',
+    alt: 4,
+  },
 });

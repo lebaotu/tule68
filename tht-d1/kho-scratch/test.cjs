@@ -51,14 +51,29 @@ const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
       .map((v) => v.trim()),
   );
 const existing = inventory.filter((row) => row.length === 8);
+const temporary = inventory.filter((r) => r.length === 6);
+assert.equal(temporary.length, 13);
+assert.equal(fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length, temporary.length);
+assert.equal(Object.keys(objects).length, existing.length + temporary.length);
+for (const [code, title, size, center, area, ids] of temporary) {
+  const obj = objects['@' + code];
+  assert.equal(obj.title, title);
+  assert.equal(obj.poses.length, 1);
+  assert.equal(size, obj.w + '×' + obj.h);
+  assert.equal(center, obj.w / 2 + ', ' + obj.h / 2);
+  assert(area);
+  assert.deepEqual(ids.split(', ').sort(), Object.keys(roundOne).filter(id => pixarArt[id][0].includes('@' + code)).sort());
+}
+assert.equal(Object.keys(roundOne).length, 80);
 const forecast = inventory.filter((row) => row.length === 4);
 assert.equal(existing.length, 19);
 assert.equal(
   existing.reduce((n, r) => n + Number(r[6]), 0),
   22,
 );
-assert.equal(Object.values(objects).filter(o=>!o.title).length,existing.length);
-for(const [code,o] of Object.entries(objects)) if(o.title)assert.equal(read("do-hoa/pixar3d/dot-1/"+code.slice(1)+"-1.svg"),o.poses[0]);
+assert.equal(Object.values(objects).filter((o) => !o.title).length, existing.length);
+for (const [code, o] of Object.entries(objects))
+  if (o.title) assert.equal(read('do-hoa/pixar3d/dot-1/' + code.slice(1) + '-1.svg'), o.poses[0]);
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
   assert(obj, id);
@@ -494,22 +509,26 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     if (p.n) {
       const l = lessons[p.id];
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
-      a.isTouchingObject = (target) => target==='Ô hồng' ? Math.abs(a.x-100)<30 && Math.abs(a.y-60)<30 :
-        target === '_edge_' ? Math.abs(a.x) >= 210 : Math.hypot(a.x - b.x, a.y - b.y) < 45;
+      a.isTouchingObject = (target) =>
+        target === 'Ô hồng'
+          ? Math.abs(a.x - 100) < 30 && Math.abs(a.y - 60) < 30
+          : target === '_edge_'
+            ? Math.abs(a.x) >= 210
+            : Math.hypot(a.x - b.x, a.y - b.y) < 45;
       a.isTouchingColor = () => Math.abs(a.x - 100) < 30 && Math.abs(a.y - 60) < 30;
       const initial = { startX: a.x };
       for (const k of l.vars) initial['start' + k] = value(k);
       mouse(100, 60);
-      if(l.round?.mode==='cards'){
-        if(['S353','S357'].includes(p.id))tick(72);
-        click(sprites[l.round.target],1)
-      }else if(l.round?.mode!=='sensor')click(a,1);
-      const early = l.round?.mode==='sensor'||p.control.startsWith('Đặt') ? 60 : 3;
+      if (l.round?.mode === 'cards') {
+        if (['S353', 'S357'].includes(p.id)) tick(72);
+        click(sprites[l.round.target], 1);
+      } else if (l.round?.mode !== 'sensor') click(a, 1);
+      const early = l.round?.mode === 'sensor' || p.control.startsWith('Đặt') ? 60 : 3;
       tick(early);
       const middle = { midX: a.x, midY: a.y, midVisible: +a.visible };
       saveFrame(1);
       tick(88 - early);
-      if(!l.round)r.emit('ANSWER', '6');
+      if (!l.round) r.emit('ANSWER', '6');
       await new Promise((resolve) => setImmediate(resolve));
       tick(240);
       const state = {
@@ -734,7 +753,10 @@ async function check(p) {
   if (roundOne[p.id]) {
     assert(l.round);
     assert.equal(l.scripts[0][1][0], 'flag', p.id);
-    assert.deepEqual(row[5].split(', '), p.actors.filter((_,i)=>!pixarArt[p.id][0][i].startsWith('@')));
+    assert.deepEqual(
+      row[5].split(', '),
+      p.actors.filter((_, i) => !pixarArt[p.id][0][i].startsWith('@')),
+    );
     assert.equal(row[8], p.control);
     assert.equal(row[4], p.goal);
     assert(!/"(ask|key|held|answer)"/.test(JSON.stringify(l.scripts)));

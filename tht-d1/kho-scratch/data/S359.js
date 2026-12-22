@@ -1,9 +1,21 @@
 makeLesson('S359', {
   scripts: [
-    [0, ['flag'], ['set', 'Trạm', 0], ['go', -150, 0], ['back', 'Ngày']],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['dir', 90],
+      ['set', 'Trạm', 0],
+      ['go', -150, 0],
+      ['back', 'Ngày'],
+      ['set', 'Thời gian', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['reset'],
       [
         'until',
@@ -12,7 +24,7 @@ makeLesson('S359', {
           ['wait', 0.4],
           [
             'if',
-            ['held', 'right arrow'],
+            ['pressed'],
             [
               ['dx', 100],
               ['add', 'Trạm', 1],
@@ -22,9 +34,37 @@ makeLesson('S359', {
         ],
       ],
       ['say', ['var', 'Trạm']],
+      ['send', 'Đích'],
+      ['set', 'Thời gian', ['/', ['round', ['×', ['timer'], 10]], 10]],
+    ],
+    [1, ['click'], ['tell', 'Chạy trước khi hết giờ', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
+    ],
+    [
+      2,
+      ['click'],
+      [
+        'either',
+        ['=', ['var', 'Thời gian'], 0],
+        [['tell', 'Chạy trước khi hết giờ', 1]],
+        [['tell', ['join', ['var', 'Thời gian'], ' giây'], 2]],
+      ],
     ],
   ],
-  vars: ['Trạm'],
+  vars: ['Trạm', 'Thời gian'],
   lists: {},
   pen: false,
   music: false,
@@ -36,7 +76,19 @@ makeLesson('S359', {
   tests: { Trạm: '3', x: '150', back: '2', say: '3' },
   hint: 'Rút thời gian:Giảm giới hạn còn hai giây.',
   positions: [
-    [0, 0],
+    [0, -10],
+    [-167, -117],
+    [167, -123],
     [100, 60],
+    [50, -54],
   ],
+  sizes: [27, 25, 22, 140, 100],
+  layers: [5, 1, 2, 3, 4],
+  round: {
+    mode: 'sensor',
+    target: 3,
+    guide: 'Dừng khi đủ ba trạm hoặc hết bốn giây. Trạm hai đổi sang đêm.',
+    call: 'Chạy trước khi hết giờ',
+    alt: 4,
+  },
 });

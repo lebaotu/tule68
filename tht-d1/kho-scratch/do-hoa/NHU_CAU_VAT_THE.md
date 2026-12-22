@@ -103,19 +103,22 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 
 ## Đợt 1 · SVG tạm trong pixar3d/dot-1
 
-Mỗi mã có một trạng thái. Tâm tính từ góc trên trái. Mốc vàng dùng lại mã moc.
+Mỗi mã có một trạng thái. Tâm tính từ góc trên trái. Tổng hai thư mục có 32 mã và 35 SVG, trong đó 13 mã mới tách riêng để không ảnh hưởng hình M đang vẽ. Mỗi thẻ có một hình, đổi sắc bằng hiệu ứng Scratch. Mốc vàng dùng lại mã moc tại S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360. Tọa độ chuẩn của mốc là (100, 60), tâm đọc theo con trỏ, không dò màu.
+
+Thẻ số nhận bấm ở phần đặc. Ô hồng xét chạm nhân vật trên phần đặc. Dốc và suối là mốc hình học cho đường đi. Năm cổng có tâm x lần lượt là −90, −30, 30, 90, 150, tính điểm khi độ lệch so với y = 60 nhỏ hơn 25. Ba trạm đặt thẳng dưới các vị trí x = −50, 50, 150, đếm khi di chuyển đủ bước. Bóng nắng co theo độ cao, không xét va chạm. Giữ nguyên khung và tâm khi thay bằng hình 3D chibi.
 
 | Mã | Tên | Khung | Tâm | Vùng chạm | Bài |
 |---|---|---|---|---|---|
 | chon2 | Chọn 2 | 90×62 | 45, 31 | Phần tô trong khung | S057, S203, S209 |
-| chon4 | Chọn 4 | 90×62 | 45, 31 | Phần tô trong khung | S205, S210, S260, S310, S353, S355 |
+| chon4 | Chọn 4 | 90×62 | 45, 31 | Phần tô trong khung | S205, S210, S260, S310, S353, S355, S357, S404, S407, S455 |
 | chon5 | Chọn 5 | 90×62 | 45, 31 | Phần tô trong khung | S304 |
-| chon6 | Chọn 6 | 90×62 | 45, 31 | Phần tô trong khung | S057, S202, S203, S204, S205, S206, S208, S209, S210, S260, S304, S310, S353, S355 |
-| chon7 | Chọn 7 | 90×62 | 45, 31 | Phần tô trong khung | S208 |
+| chon6 | Chọn 6 | 90×62 | 45, 31 | Phần tô trong khung | S057, S202, S203, S204, S205, S206, S208, S209, S210, S260, S304, S310, S353, S355, S357, S404, S405, S407, S455 |
+| chon7 | Chọn 7 | 90×62 | 45, 31 | Phần tô trong khung | S208, S405 |
 | chon9 | Chọn 9 | 90×62 | 45, 31 | Phần tô trong khung | S204, S206 |
 | chon10 | Chọn 10 | 90×62 | 45, 31 | Phần tô trong khung | S202 |
 | hong | Ô hồng | 94×94 | 47, 47 | Phần tô trong khung | S259, S302, S307 |
-| doc | Dốc trượt | 180×210 | 90, 105 | Phần tô trong khung | S006 |
-| suoi | Suối | 120×120 | 60, 60 | Phần tô trong khung | S009 |
-| lan | Năm cổng | 330×58 | 165, 29 | Phần tô trong khung | S308 |
-| trams | Ba trạm | 280×50 | 140, 25 | Phần tô trong khung | Dự kiến |
+| doc | Dốc trượt | 180×210 | 90, 105 | Không xét chạm | S006 |
+| suoi | Suối | 120×120 | 60, 60 | Không xét chạm | S009 |
+| lan | Năm cổng | 330×58 | 165, 29 | Theo độ cao | S308 |
+| trams | Ba trạm | 280×50 | 140, 25 | Theo vị trí x | S359 |
+| bong-nang | Bóng nắng | 120×20 | 60, 10 | Không xét chạm | S406 |

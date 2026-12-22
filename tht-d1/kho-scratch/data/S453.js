@@ -1,9 +1,34 @@
 makeLesson('S453', {
   scripts: [
-    [0, ['flag'], ['wipe', 'Dãy']],
-    [0, ['key', 'space'], ['use', 'Xếp', 'A'], ['use', 'Xếp', 'B'], ['del', 1, 'Dãy'], ['send', 'Gọi']],
+    [0, ['flag'], ['wipe', 'Dãy'], ['say', 'Bấm Thỏ']],
+    [
+      0,
+      ['click'],
+      ['use', 'Xếp', 'A'],
+      ['use', 'Xếp', 'B'],
+      ['del', 1, 'Dãy'],
+      ['send', 'Gọi'],
+      ['send', 'Đích'],
+    ],
     [0, ['def', 'Xếp', 'Vé'], ['push', ['param', 'Vé'], 'Dãy']],
     [1, ['receive', 'Gọi'], ['say', ['item', 1, 'Dãy']]],
+    [2, ['click'], ['tell', 'Mời A rồi B vào hàng. Xóa người đứng đầu trước khi đọc tên kế tiếp.', 3]],
+    [1, ['click'], ['tell', 'Bấm Thỏ', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
+    ],
   ],
   vars: [],
   lists: { Dãy: [] },
@@ -17,7 +42,17 @@ makeLesson('S453', {
   tests: { list: 'B', say: 'B' },
   hint: 'Thêm lượt:Xóa tiếp sau khi gọi.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [115, 35],
+    [0, -127],
   ],
+  sizes: [27, 27, 20],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Mời A rồi B vào hàng. Xóa người đứng đầu trước khi đọc tên kế tiếp.',
+    call: 'Ai đến lượt?',
+    alt: 4,
+  },
 });
