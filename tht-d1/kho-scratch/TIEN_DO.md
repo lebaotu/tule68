@@ -31,3 +31,5 @@ Kiểm từng lô trên toàn bộ mã đã thêm. Mỗi bài chạy ba lần b�
 - Lô 2 · 46/100 đã kiểm đạt, không còn lỗi kiểm tự động. Lô 3 bổ sung 18 bài, ưu tiên các nhóm chưa đủ 5 bài. Mã mới gồm S004 S005 S054 S055 S104 S105 S154 S155 S204 S205 S254 S255 S304 S354 S403 S404 S453 S454.
 
 - Lô 3 · 64/100 đã kiểm đạt, không còn lỗi kiểm tự động. Lô 4 thêm 18 bài, mỗi nhóm 1–2 bài. Mã mới gồm S006 S007 S056 S057 S106 S107 S156 S157 S206 S256 S305 S306 S355 S356 S405 S406 S455 S456.
+
+- Lô 4 · 82/100 đã kiểm đạt, không còn lỗi kiểm tự động. Lô cuối thêm S010, S060 và hai mã còn lại mỗi nhóm 3 đến 10. Mã mới gồm S008 S009 S058 S059 S108 S158 S207 S208 S257 S258 S307 S308 S357 S358 S407 S408 S457 S458.
