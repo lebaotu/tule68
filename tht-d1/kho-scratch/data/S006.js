@@ -1,7 +1,31 @@
 makeLesson('S006', {
   scripts: [
-    [0, ['flag'], ['go', -150, 100]],
-    [0, ['key', 'space'], ['glide', 1, 20, -100], ['dx', 120], ['wear', 'Hai']],
+    [0, ['flag'], ['go', -150, 100], ['say', 'Bấm Bạn nhỏ'], ['wear', 'Một']],
+    [
+      0,
+      ['click'],
+      ['glide', 1, 20, -100],
+      ['dx', 120],
+      ['wear', 'Hai'],
+      ['say', 'Trượt tới đích!'],
+      ['send', 'Đích'],
+    ],
+    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
+    ],
   ],
   vars: [],
   lists: {},
@@ -12,7 +36,16 @@ makeLesson('S006', {
   tests: { x: '140', y: '-100', wear: '2' },
   hint: 'Quay về:Lướt ngược hai đoạn.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-65, -35],
   ],
+  sizes: [27, 100],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Lướt hết dốc mới chạy ngang sang bên phải và đổi dáng.',
+    call: 'Đích ở cuối dốc',
+    alt: 4,
+  },
 });

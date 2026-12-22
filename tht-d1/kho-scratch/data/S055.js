@@ -1,9 +1,9 @@
 makeLesson('S055', {
   scripts: [
-    [0, ['flag'], ['set', 'Màu', 0], ['dir',90]],
+    [0, ['flag'], ['set', 'Màu', 0], ['dir', 90], ['say', 'Bấm Bướm']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       [
         'repeat',
         3,
@@ -14,7 +14,11 @@ makeLesson('S055', {
           ['turn', 60],
         ],
       ],
+      ['say', 'Ba lần đổi sắc!'],
+      ['send', 'Đích'],
     ],
+    [1, ['click'], ['tell', 'Bấm Bướm', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['Màu'],
   lists: {},
@@ -25,7 +29,16 @@ makeLesson('S055', {
   tests: { effect: '90', dir: '-90' },
   hint: 'Quay tròn:Tính góc xoay cho ba lần.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-167, -117],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Mỗi lần xoay, tăng màu thêm 30 và nhìn hướng cánh sau ba lượt.',
+    call: 'Xem ba sắc cánh',
+    alt: 4,
+  },
 });

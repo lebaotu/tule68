@@ -10,7 +10,7 @@ for (const f of [
   'criteria.js',
 ])
   load(f);
-const picks = Array.from(upgraded).map((id) => catalog.find((p) => p.id === id));
+const picks = Array.from(process.env.ROUND_ONE ? Object.keys(roundOne) : upgraded).map((id) => catalog.find((p) => p.id === id));
 for (const p of picks) {
   load('data/' + p.id + '.js');
   const [chars, bg] = pixarArt[p.id];
@@ -22,4 +22,9 @@ for (const p of picks) {
   const modes = ['S002', 'S059', 'S305'].includes(p.id) ? [0] : p.id === 'S152' ? [0, 1] : [1];
   for (const mode of modes)
     fs.writeFileSync(require('node:path').join(process.argv[2], fileName(p, mode)), pack(p, mode));
+}
+
+if (process.env.ROUND_ONE) {
+  const records = picks.map(({id})=>({id,...lessons[id].round,tests:lessons[id].tests}));
+  fs.writeFileSync(require('node:path').join(process.argv[2],'round.json'), JSON.stringify(records));
 }

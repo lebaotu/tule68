@@ -1,5 +1,53 @@
 # Kho Scratch D1 · Tiến độ
 
+## Đợt 1 · Sau khi thầy duyệt 10 mẫu ở PR #54
+
+Nhánh `codex/kho-scratch-dot-1` từ `main` tại `ec1a61d`. Chỉ tính bài đã qua đợt mẫu và các lô bên dưới. Giữ nguyên 10 bài thầy đã duyệt. M làm hình mẫu trên nhánh riêng. Bộ lọc Đợt 1 tách các bài làm lần này khỏi mẫu đã duyệt và bài cũ. Ba tệp SB3 sinh tại máy từ cùng dữ liệu với khối trên phiếu.
+
+### Cách đọc sổ kiểm
+
+Mỗi lô dùng `npm run test:sample` trên toàn bộ kho hiện có, với `PRINT_GROUPS` chỉ định các nhóm in (đánh số từ 0). Chế độ này vẫn bắt buộc đúng kích thước với từng bài Đợt 1. `npm test` giữ chốt cho toàn kho. Hai nhóm giao giữa các lô được in lại khi đủ bài.
+
+1. Nạp và kiểm tra ba tệp, tài nguyên, biến và các chồng lệnh.
+2. Kiểm cảnh khởi đầu. Đợt 1 để trống lệnh cả ở mức 4 và 5.
+3. Ráp các đoạn theo thứ tự bước, so với bài hoàn chỉnh bằng mã. Chưa có người học tự dựng lại 80 bài.
+4. Chạy hai lượt trong Scratch VM. Đối chiếu điều kiện của từng bài.
+5. Kiểm phản hồi đầu lượt trong giây đầu.
+6. Kiểm điều khiển không cần bàn phím. Đối chiếu thêm trong Scratch GUI bằng Playwright và WebGL phần mềm. Bấm ngoài nhân vật, thử thẻ trái hoặc để tay lệch mục tiêu, bấm cờ lại rồi chạm nhân vật, thử thẻ phải hoặc giữ chuột. Một số thẻ trái là dữ liệu hợp lệ khác. Cú bấm nền ở bài một nút chỉ kiểm tra bài chưa chạy.
+7. Cài riêng từng lỗi và đối chiếu khi sửa.
+8. Đếm khối, nhân vật, so mã vật thể với kế hoạch.
+9. So khung lệnh, bước, thử thách và từ cấm. Phép so khung không đánh giá được độ khác biệt sư phạm.
+10. In PDF phiếu HS và GV sáng, tối bằng Chromium và WebKitGTK. Kiểm số trang, kích thước, chữ ở mép và mảng đen. Mỗi bài có tám lượt xuất.
+
+### Nhật ký từng lô
+
+#### Lô 1/4 · 20/80 · [Ảnh sân khấu](review/dot-1/lo-1.jpg)
+
+S003 · S004 · S005 · S006 · S007 · S008 · S009 · S010 · S052 · S053 · S054 · S055 · S056 · S057 · S058 · S060 · S103 · S104 · S105 · S106
+
+Số bài từ mức 1 tới mức 5 lần lượt là 7, 8, 5, 0, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 1–3. Đã căn dốc S006 theo đường đi. S057 thử thẻ 2, đặt lại về 0 rồi chọn 6. S106 so tiếng Gõ với Sáo qua lời thoại.
+
+### Kế hoạch riêng cho mười bài đầu nhóm
+
+Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.
+
+| Mã | Việc cần làm và ca kiểm |
+|---|---|
+| S001 | Đặt bến nhận tàu. Thử đi sai thứ tự hai chặng và cập đúng bến. |
+| S051 | Cho mầm phản ứng theo nắng và nước. Kiểm tra thiếu nước rồi tưới đủ. |
+| S101 | Cho bạn nhắc lại hai tiếng chuông. So nhịp đúng và bấm quá sớm. |
+| S151 | Cho xe về đúng vạch sau bốn góc. Kiểm tra sai góc và xóa nét khi chạy lại. |
+| S201 | Thay ô nhập bằng nút thêm, bớt cam. Kiểm giỏ rỗng, giá từng quả và tổng tiền. |
+| S251 | Kéo nhiệt kế qua ngưỡng, kiểm cả lúc tăng và hạ nhiệt. |
+| S301 | Tách lượt hứng trúng và bỏ lỡ. Chặn tính hai lần trên một sao. |
+| S351 | Tách hai tầng, khóa chuyển cảnh khi hết giờ. Thử nhặt viên cuối sát hạn. |
+| S401 | Điều khiển từng giờ, đổi ánh sáng ở mốc trưa và chiều. Chặn tăng sau 18 giờ. |
+| S451 | Tách đọc, phân loại, thống kê. Kiểm giá trị đúng ngưỡng, dãy trống và lượt mới. |
+
+---
+
+## Lịch sử trước khi gộp PR #54
+
 ## PR #54 · Bổ sung sau lần thử ở `0f7860c`
 
 Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ sửa `tht-d1/kho-scratch/`. Dừng ở đợt mẫu để thầy dùng thử. Chờ thầy nhắn “mẫu đạt, chạy hết” trước khi làm đợt 1.

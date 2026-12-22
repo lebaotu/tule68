@@ -100,3 +100,22 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 | Bướm | buom |
 | Giỏ sao | gio-sao |
 | Ổ khóa | o-khoa |
+
+## Đợt 1 · SVG tạm trong pixar3d/dot-1
+
+Mỗi mã có một trạng thái. Tâm tính từ góc trên trái. Mốc vàng dùng lại mã moc.
+
+| Mã | Tên | Khung | Tâm | Vùng chạm | Bài |
+|---|---|---|---|---|---|
+| chon2 | Chọn 2 | 90×62 | 45, 31 | Phần tô trong khung | S057 |
+| chon4 | Chọn 4 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| chon5 | Chọn 5 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| chon6 | Chọn 6 | 90×62 | 45, 31 | Phần tô trong khung | S057 |
+| chon7 | Chọn 7 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| chon9 | Chọn 9 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| chon10 | Chọn 10 | 90×62 | 45, 31 | Phần tô trong khung | Dự kiến |
+| hong | Ô hồng | 94×94 | 47, 47 | Phần tô trong khung | Dự kiến |
+| doc | Dốc trượt | 180×210 | 90, 105 | Phần tô trong khung | S006 |
+| suoi | Suối | 120×120 | 60, 60 | Phần tô trong khung | S009 |
+| lan | Năm cổng | 330×58 | 165, 29 | Phần tô trong khung | Dự kiến |
+| trams | Ba trạm | 280×50 | 140, 25 | Phần tô trong khung | Dự kiến |

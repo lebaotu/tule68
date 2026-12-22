@@ -1,9 +1,9 @@
 makeLesson('S105', {
   scripts: [
-    [0, ['flag'], ['set', 'Nốt', 60]],
+    [0, ['flag'], ['set', 'Nốt', 60], ['say', 'Bấm Chim sẻ']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       [
         'repeat',
         4,
@@ -13,6 +13,23 @@ makeLesson('S105', {
         ],
       ],
       ['say', ['var', 'Nốt']],
+      ['send', 'Đích'],
+    ],
+    [1, ['click'], ['tell', 'Bấm Chim sẻ', 1.3]],
+    [
+      1,
+      ['receive', 'Đích'],
+      ['effect', 'COLOR', 45],
+      [
+        'repeat',
+        2,
+        [
+          ['grow', 6],
+          ['wait', 0.15],
+          ['grow', -6],
+          ['wait', 0.15],
+        ],
+      ],
     ],
   ],
   vars: ['Nốt'],
@@ -24,7 +41,16 @@ makeLesson('S105', {
   tests: { Nốt: '68', say: '68' },
   hint: 'Đi xuống:Trừ hai sau mỗi nốt.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-30, 30],
+    [-167, -117],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Chơi cao độ hiện tại rồi cộng 2 để nốt sau cao hơn.',
+    call: 'Nghe bốn nốt lên',
+    alt: 4,
+  },
 });

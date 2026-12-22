@@ -6,14 +6,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 |---|---|---|---|---|---|---|---|---|---|
 | S001 | Tàu qua đảo | 1 | 1 | Bấm vào nhân vật để tàu đi sang phải rồi cập bến phía trên. | Tàu | — | Toạ độ, Chuyển động | Bấm Tàu | Báo đã cập bến khi dừng |
 | S002 | Bậc thang nhỏ | 1 | 1 | Bạn nhỏ muốn chạm cột cờ trên bậc cuối. Bấm vào bạn để leo bốn bậc và nghe chuông ở mỗi bước. | Bạn nhỏ | Cầu thang (bac), Cờ đỉnh (co) | Vòng lặp, Toạ độ, Âm thanh | Bấm Bạn nhỏ | Bạn chạm cột cờ, vẫy tay và nói lời vui |
-| S003 | Quay về nhà | 1 | 1 | Tiến lên rồi quay ngược về nhà. | Thỏ | — | Toạ độ, Chuyển động | Bấm Thỏ | Trở lại giữa sân |
-| S004 | Gương bên sông | 1 | 1 | Đặt chuột tại (100, 60) để soi qua trục ngang. | Bạn đồng hành | — | Toạ độ, Chuyển động | Đặt con trỏ hoặc chạm trong hai giây đầu | Điểm mới nằm bên kia đường giữa |
-| S005 | Bước dài dần | 1 | 2 | Mỗi bước đi xa hơn 10 đơn vị. | Rùa | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Rùa | Dừng tại x bằng 50 |
-| S006 | Cầu trượt | 1 | 2 | Trượt từ trên cao rồi đi ngang đến đích. | Bạn nhỏ | — | Toạ độ, Chuyển động | Bấm Bạn nhỏ | Đổi dáng ở đích |
+| S003 | Quay về nhà | 1 | 1 | Tiến lên rồi quay ngược về nhà. | Thỏ, Rùa | — | Toạ độ, Chuyển động | Bấm Thỏ | Trở lại giữa sân |
+| S004 | Gương bên sông | 1 | 1 | Giữ tâm mốc (100, 60) để soi qua trục ngang. | Bạn đồng hành | Mốc vàng (moc) | Toạ độ, Chuyển động | Chạm và giữ mốc vàng | Điểm mới nằm bên kia đường giữa |
+| S005 | Bước dài dần | 1 | 2 | Mỗi bước đi xa hơn 10 đơn vị. | Rùa, Thỏ | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Rùa | Dừng tại x bằng 50 |
+| S006 | Cầu trượt | 1 | 2 | Trượt từ trên cao rồi đi ngang đến đích. | Bạn nhỏ | Dốc trượt (doc) | Toạ độ, Chuyển động | Bấm Bạn nhỏ | Đổi dáng ở đích |
 | S007 | Hai bạn đổi chỗ | 1 | 2 | Quan sát hai bạn đổi vị trí theo tín hiệu. | Bạn nhỏ, Bạn đồng hành | — | Toạ độ, Chuyển động | Bấm Bạn nhỏ | Bạn phải về chỗ bạn trái |
-| S008 | Quỹ đạo tròn | 1 | 3 | Đi nửa vòng tròn bán kính 100. | Chim sẻ | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Chim sẻ | Dừng bên trái ở góc 180 độ |
-| S009 | Nhảy qua suối | 1 | 3 | Theo dõi vận tốc dọc giảm đều trong cú nhảy. | Ếch | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Ếch | Hạ xuống ngang chỗ bắt đầu |
-| S010 | Bám đích mềm | 1 | 3 | Đặt chuột tại (100, 60). Mỗi lần đi nửa quãng đường còn lại. | Ong | — | Toạ độ, Chuyển động, Vòng lặp | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn đổi hướng khi dừng |
+| S008 | Quỹ đạo tròn | 1 | 3 | Đi nửa vòng tròn bán kính 100. | Chim sẻ, Mặt Trời, Gợi ý | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Chim sẻ | Dừng bên trái ở góc 180 độ |
+| S009 | Nhảy qua suối | 1 | 3 | Giúp Ếch nhảy qua suối và hạ xuống bờ bên kia. | Ếch, Cá | Suối (suoi) | Toạ độ, Chuyển động, Vòng lặp | Bấm Ếch | Hạ xuống ngang chỗ bắt đầu |
+| S010 | Bám đích mềm | 1 | 3 | Giữ tâm mốc (100, 60). Mỗi lần đi nửa quãng đường còn lại. | Ong, Bướm | Mốc vàng (moc) | Toạ độ, Chuyển động, Vòng lặp | Chạm và giữ mốc vàng | Bạn đổi hướng khi dừng |
 | S011 | Bước đầu | 1 | 1 | Bấm Thỏ, đi ngang một lần đúng bằng chiều dài lá cờ rồi dừng. | Thỏ, Rùa | Cờ đỉnh (co) | Bước đi | Bấm Thỏ | Rùa giơ cờ ở cuối bước |
 | S012 | Bóng đôi | 1 | 1 | Kéo Chim sẻ, Bướm giữ cùng độ cao ở phía đối diện. | Chim sẻ, Bướm | Mốc vàng (moc) | Đối xứng | Kéo Chim sẻ | Hai cánh khép tại trục giữa |
 | S013 | Hương đầu mùa | 1 | 1 | Chạm hoa, Ong hướng về hoa rồi mới bay. | Ong, Bướm | Hoa [dự kiến hoa] | Hướng | Chạm hoa | Ong đậu theo hướng vừa chọn |
@@ -55,15 +55,15 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S049 | Bóng theo gió | 1 | 5 | Chỉnh gió từng đoạn, cộng sức gió vào đà bóng rồi giảm đà khi chạm đất. | Bạn nhỏ, Bạn đồng hành | Bóng [dự kiến bong] | Gió và đà | Chỉnh gió từng đoạn | Đánh dấu các lần nảy và chỗ dừng |
 | S050 | Bản đồ của em | 1 | 5 | Vạch đường, lưu lần đổi hướng và độ dài mỗi đoạn rồi đi ngược. | Rô-bốt, Bạn nhỏ | Trường học (truong) | Lưu đường đi | Vạch đường | Rô-bốt trở về cổng và đọc lộ trình |
 | S051 | Mầm cây thức giấc | 2 | 1 | Bấm vào nhân vật để đánh thức mầm cây và đọc lời chào của cây. | Mầm | — | Kích thước, Hội thoại | Bấm Mầm | Câu kết xuất hiện sau khi lớn xong |
-| S052 | Chào buổi tối | 2 | 1 | Đổi cảnh trước khi chúc ngủ ngon. | Cú | — | Hoạt cảnh, Trang phục, Phông nền | Bấm Cú | Bạn chúc ngủ ngon |
-| S053 | Thay áo diễn | 2 | 1 | Biến mất rồi xuất hiện với áo mới. | Bạn đồng hành | — | Hoạt cảnh, Trang phục | Bấm Bạn đồng hành | Bạn xuất hiện trong dáng mới |
+| S052 | Chào buổi tối | 2 | 1 | Đổi cảnh trước khi chúc ngủ ngon. | Cú, Đèn | — | Hoạt cảnh, Trang phục, Phông nền | Bấm Cú | Bạn chúc ngủ ngon |
+| S053 | Thay áo diễn | 2 | 1 | Biến mất rồi xuất hiện với áo mới. | Bạn đồng hành, Cú | — | Hoạt cảnh, Trang phục | Bấm Bạn đồng hành | Bạn xuất hiện trong dáng mới |
 | S054 | Lời mời | 2 | 1 | Theo dõi hai bạn rủ nhau đi học. | Bạn nhỏ, Bạn đồng hành | — | Hoạt cảnh, Trang phục | Bấm Bạn nhỏ | Bạn kia nhận lời và bước tới |
-| S055 | Ảo thuật màu | 2 | 2 | Đếm ba lần đổi sắc khi xoay. | Bướm | — | Hoạt cảnh, Trang phục, Vòng lặp | Bấm Bướm | Kết thúc sau nửa vòng |
+| S055 | Ảo thuật màu | 2 | 2 | Đếm ba lần đổi sắc khi xoay. | Bướm, Ong | — | Hoạt cảnh, Trang phục, Vòng lặp | Bấm Bướm | Kết thúc sau nửa vòng |
 | S056 | Bức màn bí mật | 2 | 2 | Chờ màn đêm rồi tìm bạn vừa xuất hiện. | Cáo, Bạn đồng hành | — | Hoạt cảnh, Trang phục, Phông nền | Bấm Cáo | Bạn thứ hai nói Đây rồi |
-| S057 | Chuyện hai ngả | 2 | 2 | Chọn số từ 5 trở lên để lên núi, nhỏ hơn 5 để xuống biển. | Bạn nhỏ | — | Hoạt cảnh, Trang phục, Hỏi đáp | Bấm Bạn nhỏ | Chọn 2 thì bạn đi xuống |
-| S058 | Sân khấu đếm ngược | 2 | 3 | Đợi ba nhịp trước khi màn diễn mở. | Rô-bốt | — | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Rô-bốt | Có lời báo Bắt đầu |
+| S057 | Chuyện hai ngả | 2 | 2 | Thẻ 6 dẫn lên núi, thẻ 2 dẫn xuống biển. Bấm cờ trước mỗi lượt. | Bạn nhỏ | Chọn 2 (chon2), Chọn 6 (chon6) | Hoạt cảnh, Trang phục, Hỏi đáp | Chọn thẻ 2 hoặc 6 | Chọn 2 thì bạn đi xuống |
+| S058 | Sân khấu đếm ngược | 2 | 3 | Đợi ba nhịp trước khi màn diễn mở. | Rô-bốt, Chuông, Gợi ý | — | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Rô-bốt | Có lời báo Bắt đầu |
 | S059 | Lá thư đêm | 2 | 3 | Chim sẻ cần giao thư trước khi trời tối. Bấm lá thư để xem chim mang thư đến cho Mai và nghe Mai hồi âm. | Chim sẻ, Mai | Lá thư (thu) | Thông báo, Hội thoại, Phông nền | Bấm Lá thư | Mai cảm ơn, Chim sẻ hẹn gặp lại |
-| S060 | Chuyện bốn mùa | 2 | 3 | Theo dõi bốn cảnh đổi màu và lời kết của bạn. | Bạn nhỏ, Bạn đồng hành | — | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Bạn nhỏ | Có lời hẹn mùa xuân |
+| S060 | Chuyện bốn mùa | 2 | 3 | Theo dõi bốn cảnh đổi màu và lời kết của bạn. | Bạn nhỏ, Bạn đồng hành, Gợi ý | — | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Bạn nhỏ | Có lời hẹn mùa xuân |
 | S061 | Sau cơn mưa | 2 | 1 | Chạm giọt cuối, mầm đổi dáng sau khi nước ngấm. | Mầm cây, Ong | Giọt nước [dự kiến nuoc], Hoa [dự kiến hoa] | Đổi dáng | Chạm giọt cuối | Hoa hé dưới nắng |
 | S062 | Trang đầu | 2 | 1 | Mở sách, chữ hiện theo thứ tự đọc từ trái qua phải. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Hiện chữ | Mở sách | Cú đọc tựa khi đủ chữ |
 | S063 | Ai sau rèm | 2 | 1 | Kéo rèm, chỉ hé một phần để đoán bạn đứng sau. | Thỏ, Cáo | Rèm [dự kiến rem] | Che hình | Kéo rèm | Vén hết rèm và đối chiếu dự đoán |
@@ -106,10 +106,10 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S100 | Hòm thư lớp | 2 | 5 | Gửi thư theo tên, mỗi người có hộp riêng và thư trả lời nối với thư gốc. | Bạn nhỏ, Bạn đồng hành | Lá thư (thu) | Chuỗi thư | Gửi thư theo tên | Hiện những lời nhắn còn chờ hồi âm |
 | S101 | Tiếng chuông đôi | 3 | 1 | Bấm vào nhân vật để gõ hai tiếng chuông. Đếm số lần chuông rung. | Chuông | — | Âm thanh, Vòng lặp | Bấm Chuông | Chuông thẳng lại và báo hết ô nhịp |
 | S102 | Ba tiếng gọi | 3 | 1 | Chuông gọi Nốt nhạc lên sân khấu. Bấm Chuông và nghe ba tiếng cao dần trước khi Nốt nhạc nhảy lên. | Chuông, Nốt nhạc | — | Âm thanh, Thông báo | Bấm Chuông | Nốt nhạc nhảy lên và đáp lời |
-| S103 | Đô mi son | 3 | 1 | Nghe hợp âm rải ở nhịp độ 90. | Bạn đồng hành | — | Âm nhạc, Âm thanh | Bấm Bạn đồng hành | Kết bằng nốt Son |
-| S104 | Nhịp và nghỉ | 3 | 1 | Nghe hai cặp tiếng gõ ngăn bằng khoảng nghỉ. | Rô-bốt | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Rô-bốt | Bạn đổi dáng khi nhạc dứt |
-| S105 | Gam đi lên | 3 | 2 | Tăng cao độ từng hai bán âm. | Chim sẻ | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Chim sẻ | Bạn báo số 68 |
-| S106 | Phím đàn đôi | 3 | 2 | Giữ chuột để chọn tiếng sáo thay cho tiếng gõ. | Bạn nhỏ | — | Âm nhạc, Âm thanh, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Cuối câu có nốt nhạc |
+| S103 | Đô mi son | 3 | 1 | Nghe hợp âm rải ở nhịp độ 90. | Bạn đồng hành, Nốt nhạc | — | Âm nhạc, Âm thanh | Bấm Bạn đồng hành | Kết bằng nốt Son |
+| S104 | Nhịp và nghỉ | 3 | 1 | Nghe hai cặp tiếng gõ ngăn bằng khoảng nghỉ. | Rô-bốt, Nốt nhạc | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Rô-bốt | Bạn đổi dáng khi nhạc dứt |
+| S105 | Gam đi lên | 3 | 2 | Tăng cao độ từng hai bán âm. | Chim sẻ, Nốt nhạc | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Chim sẻ | Bạn báo số 68 |
+| S106 | Phím đàn đôi | 3 | 2 | Giữ để nghe Sáo, thả để nghe Gõ trước nốt kết. | Bạn nhỏ | Mốc vàng (moc) | Âm nhạc, Âm thanh, Chuột và chạm | Chạm và giữ mốc vàng | Cuối câu có nốt nhạc |
 | S107 | Đối đáp âm thanh | 3 | 2 | Nghe tiếng gõ rồi xem bạn đáp bằng hai nốt. | Bạn nhỏ, Bạn đồng hành | — | Âm nhạc, Âm thanh | Bấm Bạn nhỏ | Bạn thứ hai tiến gần bạn đầu |
 | S108 | Nhịp đổi tốc | 3 | 3 | Nghe ba lượt nhanh dần. | Ong | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Ong | Dáng diễn thay đổi lúc cuối |
 | S109 | Nhạc theo độ cao | 3 | 3 | Đưa chuột tới y bằng 60 để chọn nốt rồi nghe tiếng vọng thấp hơn. | Bướm | — | Âm nhạc, Âm thanh | Đặt con trỏ hoặc chạm trong hai giây đầu | Tiếng sáo vang cuối câu |

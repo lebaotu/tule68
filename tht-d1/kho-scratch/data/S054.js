@@ -1,9 +1,10 @@
 makeLesson('S054', {
   scripts: [
     [0, ['flag'], ['say', 'Chào bạn']],
-    [0, ['key', 'space'], ['say', 'Đi học nhé'], ['wait', 1], ['send', 'Mời']],
+    [0, ['click'], ['say', 'Đi học nhé'], ['wait', 1], ['send', 'Mời']],
     [1, ['receive', 'Mời'], ['say', 'Đi thôi'], ['dx', -40]],
     [1, ['flag'], ['go', 100, 60]],
+    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
   ],
   vars: [],
   lists: {},
@@ -14,7 +15,16 @@ makeLesson('S054', {
   tests: { say: 'Đi_thôi', other: '60' },
   hint: 'Hẹn giờ:Thêm câu hỏi về giờ đi.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-110, 0],
+    [115, 35],
   ],
+  sizes: [27, 27],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Mời bạn đi học rồi chờ lời đáp trước khi hai bạn lại gần.',
+    call: 'Rủ bạn đến trường',
+    alt: 4,
+  },
 });

@@ -57,7 +57,8 @@ assert.equal(
   existing.reduce((n, r) => n + Number(r[6]), 0),
   22,
 );
-assert.equal(Object.keys(objects).length, existing.length);
+assert.equal(Object.values(objects).filter(o=>!o.title).length,existing.length);
+for(const [code,o] of Object.entries(objects)) if(o.title)assert.equal(read("do-hoa/pixar3d/dot-1/"+code.slice(1)+"-1.svg"),o.poses[0]);
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
   assert(obj, id);
@@ -493,19 +494,22 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     if (p.n) {
       const l = lessons[p.id];
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
-      a.isTouchingObject = (target) =>
+      a.isTouchingObject = (target) => target==='Ô hồng' ? Math.abs(a.x-100)<30 && Math.abs(a.y-60)<30 :
         target === '_edge_' ? Math.abs(a.x) >= 210 : Math.hypot(a.x - b.x, a.y - b.y) < 45;
       a.isTouchingColor = () => Math.abs(a.x - 100) < 30 && Math.abs(a.y - 60) < 30;
       const initial = { startX: a.x };
       for (const k of l.vars) initial['start' + k] = value(k);
       mouse(100, 60);
-      click(a, 1);
-      const early = p.control.startsWith('Đặt') ? 60 : 3;
+      if(l.round?.mode==='cards'){
+        if(['S353','S357'].includes(p.id))tick(72);
+        click(sprites[l.round.target],1)
+      }else if(l.round?.mode!=='sensor')click(a,1);
+      const early = l.round?.mode==='sensor'||p.control.startsWith('Đặt') ? 60 : 3;
       tick(early);
       const middle = { midX: a.x, midY: a.y, midVisible: +a.visible };
       saveFrame(1);
       tick(88 - early);
-      r.emit('ANSWER', '6');
+      if(!l.round)r.emit('ANSWER', '6');
       await new Promise((resolve) => setImmediate(resolve));
       tick(240);
       const state = {
@@ -727,6 +731,14 @@ async function check(p) {
   const row = plan[Number(p.id.slice(1)) - 1];
   assert.equal(p.title, row[1]);
   assert.equal(p.level, +row[3]);
+  if (roundOne[p.id]) {
+    assert(l.round);
+    assert.equal(l.scripts[0][1][0], 'flag', p.id);
+    assert.deepEqual(row[5].split(', '), p.actors.filter((_,i)=>!pixarArt[p.id][0][i].startsWith('@')));
+    assert.equal(row[8], p.control);
+    assert.equal(row[4], p.goal);
+    assert(!/"(ask|key|held|answer)"/.test(JSON.stringify(l.scripts)));
+  }
   if (pilot.has(p.id)) assert(l.guide);
   if (l.scripts.some((s) => s[1][1] === 'space')) {
     spaceUsers.push(p.id);
@@ -754,7 +766,7 @@ async function check(p) {
   const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
   if (p.n)
     assert.deepEqual(
-      Array.from(row[6].matchAll(/\(([a-z-]+)\)/g), (m) => '@' + m[1]),
+      Array.from(row[6].matchAll(/\(([a-z0-9-]+)\)/g), (m) => '@' + m[1]),
       pixarArt[p.id][0].filter((name) => name.startsWith('@')),
       p.id,
     );
@@ -783,7 +795,7 @@ async function check(p) {
   const count = full.targets.flatMap((t) => Object.values(t.blocks)).filter((b) => !b.shadow).length;
   const sizeOK = count >= min && count <= max && p.actors.length >= n;
   if (!sizeOK) weak.push(p.id);
-  if (l.guide || ['S054', 'S303'].includes(p.id) || (Number(p.id.slice(1)) - 1) % 50 >= 10)
+  if (l.round || l.guide || ['S054', 'S303'].includes(p.id) || (Number(p.id.slice(1)) - 1) % 50 >= 10)
     assert(sizeOK, p.id + ' ' + count);
   const key = JSON.stringify(full.shape);
   if (shapes.has(key)) repeated.push([shapes.get(key), p.id]);

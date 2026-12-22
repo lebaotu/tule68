@@ -86,7 +86,10 @@ const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
-const statusLabel = (p) => upgraded.has(p.id) ? 'Mẫu đã nâng cấp' : 'Bài cũ chưa hoàn thiện';
+const statusLabel = (p) => upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id]?'Đợt 1':'Bài cũ chưa hoàn thiện';
+const doneCount=Object.keys(roundOne).length;
+document.querySelector('[data-scope="round"]').textContent='Đợt 1 · '+doneCount;
+document.querySelector('[data-scope="legacy"]').textContent='Bài cũ · '+(90-doneCount);
 const scopes = document.querySelectorAll('[data-scope]');
 for (const button of scopes) button.onclick = () => {
   scope = button.dataset.scope;
@@ -103,7 +106,7 @@ function browse(more) {
   for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
-      (scope === 'all' || upgraded.has(p.id) === (scope === 'sample')) &&
+      (scope === 'all' || (scope==='round'?!!roundOne[p.id]:scope==='sample'?upgraded.has(p.id):!upgraded.has(p.id)&&!roundOne[p.id])) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&

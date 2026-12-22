@@ -1,9 +1,9 @@
 makeLesson('S104', {
   scripts: [
-    [0, ['flag'], ['tempo', 120]],
+    [0, ['flag'], ['tempo', 120], ['say', 'Bấm Rô-bốt'], ['wear', 'Một']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       [
         'repeat',
         2,
@@ -14,7 +14,9 @@ makeLesson('S104', {
         ],
       ],
       ['wear', 'Hai'],
+      ['say', 'Đủ hai lượt!'],
     ],
+    [1, ['click'], ['tell', 'Bấm Rô-bốt', 1.3]],
   ],
   vars: [],
   lists: {},
@@ -25,7 +27,16 @@ makeLesson('S104', {
   tests: { sounds: '4', wear: '2' },
   hint: 'Nghỉ dài:Tăng số nhịp nghỉ.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-30, 30],
+    [-167, -117],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Gõ tiếng đầu, nghỉ một nhịp rồi phát Ting. Chơi hai lượt.',
+    call: 'Đừng bỏ nhịp nghỉ',
+    alt: 4,
+  },
 });

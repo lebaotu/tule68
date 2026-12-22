@@ -506,6 +506,23 @@ function makeLesson(id, l) {
                 : 'Quan sát ' + p.actors[scripts[i][0]] + ' khi khối sáng lên.')),
     ];
   });
+  if(l.round) {
+    const {guide,call,mode}=l.round;
+    const flagTask = l.pen?'Mở Bút vẽ, xóa nét cũ. ':l.music?'Mở nhóm Âm nhạc. ':'';
+    for(const [j,step] of l.steps.entries()){
+      const [i,from,to]=step, [actor,hat,...body]=scripts[i], who=p.actors[actor];
+      const top=hat[0],last=scripts[i][to];
+      const job=top==='flag'?flagTask+'Chuẩn bị '+who+' cho bài “'+p.title+'”.':
+        top==='start'?'Cho bản sao thực hiện phần của mình.':
+        top==='def'?'Tạo khối '+hat[1]+' với ô nhập '+hat[2]+'.':
+        top==='receive'&&hat[1]==='Đích'?'Khi nhận tin Đích, đổi sắc để báo lượt chơi đã xong.':
+        last[0]==='send'&&last[1]==='Đã chọn'?'Ghi số trên thẻ vào biến Thẻ rồi phát tin Đã chọn.':
+        actor!==0&&top==='click'?'Bấm '+who+' để xem lời nhắc cho bài “'+p.title+'”.':guide;
+      step[3]=from?'Nối tiếp tới khối “'+describe(last)+'”. '+(i===1?guide:call+'.'):job;
+      step[4]=i===1?l.score[3]:top==='flag'?p.control+'.':top==='click'?'Thử bấm '+who+'.':l.score[2];
+    }
+    l.notes=p.actors.map((actor,i)=>i===0?p.goal:actor+' · '+call+'. '+p.control+'.');
+  }
   l.fix = bugs
     .map(({ path, kind, wrong }, j) => {
       const parent = path.slice(0, -1).reduce((a, i) => a[i], scripts),

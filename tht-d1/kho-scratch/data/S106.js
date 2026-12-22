@@ -1,12 +1,20 @@
 makeLesson('S106', {
   scripts: [
-    [0, ['flag'], ['tempo', 75]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['tempo', 75],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       [
         'either',
-        ['held', 'right arrow'],
+        ['pressed'],
         [
           ['play', 'Sáo'],
           ['say', 'Sáo'],
@@ -17,7 +25,10 @@ makeLesson('S106', {
         ],
       ],
       ['note', 72, 1],
+      ['send', 'Đích'],
     ],
+    [1, ['click'], ['tell', 'Chọn tiếng mở đầu', 1.3]],
+    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: [],
   lists: {},
@@ -28,7 +39,16 @@ makeLesson('S106', {
   tests: { sounds: '1', say: 'Sáo', tempo: '75' },
   hint: 'Hợp tấu:Phát thêm âm kết.',
   positions: [
-    [0, 0],
+    [0, -10],
     [100, 60],
   ],
+  sizes: [27, 140],
+  layers: [2, 1],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Giữ tay để chọn Sáo hoặc thả tay nghe Gõ. Kết bằng cùng một nốt.',
+    call: 'Chọn tiếng mở đầu',
+    alt: 4,
+  },
 });
