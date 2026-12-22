@@ -27,3 +27,5 @@ Kiểm từng lô trên toàn bộ mã đã thêm. Mỗi bài chạy ba lần b�
 ## Nhật ký
 
 - Lô 1 · 28/100 đã kiểm đạt, không còn lỗi kiểm tự động. Lô 2 thêm 18 bài, mỗi nhóm 1–2 bài. Mã mới gồm S002 S003 S052 S053 S102 S103 S152 S153 S202 S203 S252 S253 S302 S303 S352 S353 S402 S452.
+
+- Lô 2 · 46/100 đã kiểm đạt, không còn lỗi kiểm tự động. Lô 3 bổ sung 18 bài, ưu tiên các nhóm chưa đủ 5 bài. Mã mới gồm S004 S005 S054 S055 S104 S105 S154 S155 S204 S205 S254 S255 S304 S354 S403 S404 S453 S454.
