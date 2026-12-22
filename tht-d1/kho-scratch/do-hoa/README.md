@@ -26,3 +26,10 @@
 
 Chỉ thêm thư mục `do-hoa/`. Không sửa `generator.js`, dữ liệu và giao diện chính;
 phần ghép hình vào bài để Codex làm sau khi thầy duyệt mẫu.
+
+## Bộ Pixar 3D chibi thầy đã duyệt (22/12/2026)
+
+- `pixar3d/nhan-vat/`: 18 trang phục của 6 nhân vật, khung 320 x 320, nền trong suốt, chân chạm mốc chung. Mỗi tệp SVG chứa PNG tối ưu 192 màu; dung lượng khoảng 20–32 KB/tệp.
+- `pixar3d/phong-nen/`: 4 phông 480 x 360; mỗi tệp SVG chứa JPEG tối ưu, khoảng 42–58 KB/tệp.
+- `pixar3d/manifest.json`: dung lượng và kiểm alpha từng tệp; 4 góc nhân vật đều alpha 0.
+- Tổng bộ Pixar khoảng 634 KB. Bộ SVG phẳng cũ giữ để đối chiếu, phần ghép vào bài ưu tiên bộ Pixar 3D chibi.
