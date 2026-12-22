@@ -231,3 +231,147 @@ function illustrate(p, i, v) {
       (p.color ? box(290, 105, 95, 95, 0, '#ff3366') : ''),
   );
 }
+
+// Bộ đồ họa Pixar 3D chibi ghép theo bảng 90 bài (do-hoa/BANG_DO_HOA_90_BAI.md).
+// Mười bài mẫu S001...S451 không có trong bảng nên giữ nguyên hình gốc.
+const pixarArt = {
+  S002: [['ban-nho'], 'san-truong'],
+  S003: [['tho'], 'dong-co'],
+  S004: [['ban-dong-hanh'], 'bo-song'],
+  S005: [['rua'], 'duong-pho'],
+  S006: [['ban-nho'], 'san-choi'],
+  S007: [['ban-nho','ban-dong-hanh'], 'lop-hoc'],
+  S008: [['chim-se'], 'vu-tru'],
+  S009: [['ech'], 'nui-rung'],
+  S010: [['ong'], 'khu-vuon'],
+  S052: [['cu'], 'thanh-pho-dem'],
+  S053: [['ban-dong-hanh'], 'san-khau-nhac'],
+  S054: [['ban-nho','ban-dong-hanh'], 'duong-den-truong'],
+  S055: [['buom'], 'khu-vuon'],
+  S056: [['cao','ban-dong-hanh'], 'san-khau-nhac'],
+  S057: [['ban-nho'], 'nui-rung'],
+  S058: [['ro-bot-nho'], 'san-khau-nhac'],
+  S059: [['chim-se','ban-dong-hanh'], 'thanh-pho-dem'],
+  S060: [['ban-nho','ban-dong-hanh'], 'khu-vuon'],
+  S102: [['chuong'], 'thu-vien'],
+  S103: [['ban-dong-hanh'], 'san-khau-nhac'],
+  S104: [['ro-bot-nho'], 'lop-hoc'],
+  S105: [['chim-se'], 'san-khau-nhac'],
+  S106: [['ban-nho'], 'phong-nhac'],
+  S107: [['ban-nho','ban-dong-hanh'], 'san-khau-nhac'],
+  S108: [['ong'], 'khu-vuon'],
+  S109: [['buom'], 'dong-co'],
+  S110: [['cu'], 'thu-vien'],
+  S152: [['but-ve'], 'lop-hoc'],
+  S153: [['xe-nho'], 'duong-pho'],
+  S154: [['but-ve'], 'bang-lop-hoc'],
+  S155: [['gio-sao'], 'vu-tru'],
+  S156: [['rua'], 'bai-bien'],
+  S157: [['ban-nho'], 'duong-pho'],
+  S158: [['ong'], 'khu-vuon'],
+  S159: [['tho'], 'nui-rung'],
+  S160: [['ro-bot-nho'], 'phong-thi-nghiem'],
+  S202: [['ban-nho'], 'cho-que'],
+  S203: [['dong-ho'], 'lop-hoc'],
+  S204: [['tho'], 'trang-trai'],
+  S205: [['rua'], 'bo-song'],
+  S206: [['ech'], 'ao-sen'],
+  S207: [['cao'], 'lop-hoc'],
+  S208: [['ong'], 'khu-vuon'],
+  S209: [['ro-bot-nho'], 'phong-thi-nghiem'],
+  S210: [['chim-se'], 'dong-co'],
+  S252: [['ban-nho'], 'san-truong'],
+  S253: [['den'], 'lop-hoc'],
+  S254: [['chim-se'], 'dong-co'],
+  S255: [['ro-bot-nho'], 'phong-thi-nghiem'],
+  S256: [['ban-dong-hanh'], 'thanh-pho-dem'],
+  S257: [['tho'], 'khu-vuon'],
+  S258: [['buom'], 'khu-vuon'],
+  S259: [['ban-nho'], 'san-choi'],
+  S260: [['cu'], 'thanh-pho-dem'],
+  S302: [['ban-nho'], 'san-choi'],
+  S303: [['ban-nho','ban-dong-hanh'], 'san-truong'],
+  S304: [['ro-bot-nho'], 'phong-thi-nghiem'],
+  S305: [['tho'], 'san-truong'],
+  S306: [['cao'], 'duong-pho'],
+  S307: [['ban-dong-hanh'], 'san-choi'],
+  S308: [['chim-se'], 'nui-rung'],
+  S309: [['ban-nho','ban-dong-hanh'], 'lop-hoc'],
+  S310: [['ro-bot-nho'], 'vu-tru'],
+  S352: [['ban-nho'], 'thanh-pho-dem'],
+  S353: [['tho'], 'dong-co'],
+  S354: [['chim-se'], 'vu-tru'],
+  S355: [['thuyen-buom'], 'bien-dao'],
+  S356: [['ban-dong-hanh'], 'vu-tru'],
+  S357: [['ban-nho'], 'san-khau-nhac'],
+  S358: [['ro-bot-nho'], 'thanh-pho-dem'],
+  S359: [['tho'], 'san-truong'],
+  S360: [['cu'], 'bien-dao'],
+  S402: [['ban-nho'], 'bai-bien'],
+  S403: [['mam-cay'], 'khu-vuon'],
+  S404: [['ban-dong-hanh'], 'thu-vien'],
+  S405: [['rua'], 'lop-hoc'],
+  S406: [['ban-nho'], 'san-truong'],
+  S407: [['tho'], 'khu-vuon'],
+  S408: [['ro-bot-nho'], 'san-truong'],
+  S409: [['ca'], 'bo-song'],
+  S410: [['xe-nho'], 'duong-pho'],
+  S452: [['ban-nho','ban-dong-hanh'], 'cho-que'],
+  S453: [['tho','rua'], 'nha-ga'],
+  S454: [['ro-bot-nho','ban-dong-hanh'], 'phong-thi-nghiem'],
+  S455: [['ong','ban-dong-hanh'], 'khu-vuon'],
+  S456: [['ban-dong-hanh','ban-nho'], 'nha-ga'],
+  S457: [['ban-nho','ban-dong-hanh'], 'san-truong'],
+  S458: [['cao','ban-dong-hanh'], 'thu-vien'],
+  S459: [['ban-nho','ban-dong-hanh'], 'lop-hoc'],
+  S460: [['ro-bot-nho','ban-dong-hanh'], 'nha-ga'],
+};
+const pixarCache = {};
+const pixarPoses = ['1-dung-vay', '2-buoc', '3-nhay-vui'];
+function pixarPaths(p) {
+  const row = pixarArt[p.id];
+  if (!row) return null;
+  return {
+    stage: 'do-hoa/pixar3d/phong-nen/' + row[1] + '.svg',
+    actors: row[0].map((c) => pixarPoses.map((v) => 'do-hoa/pixar3d/nhan-vat/' + c + '-' + v + '.svg')),
+  };
+}
+function pixarReady(p) {
+  const paths = pixarPaths(p);
+  return !!paths && [paths.stage, ...paths.actors.flat()].every((f) => pixarCache[f]);
+}
+const pixarLoading = {};
+function loadPixarScript(src) {
+  return (pixarLoading[src] ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => {
+      delete pixarLoading[src];
+      reject();
+    };
+    document.head.append(script);
+  }));
+}
+function loadPixarArt(p) {
+  const row = pixarArt[p.id];
+  if (!row || pixarReady(p)) return Promise.resolve();
+  // Nạp bằng thẻ script như dữ liệu bài học để mở offline file:// vẫn có hình.
+  const srcs = [
+    'do-hoa/pixar3d/phong-nen/' + row[1] + '.js',
+    ...row[0].map((c) => 'do-hoa/pixar3d/nhan-vat/' + c + '.js'),
+  ];
+  return Promise.all(srcs.map(loadPixarScript)).then(() => {
+    if (!pixarReady(p)) throw Error(p.id);
+  });
+}
+function pixarStage(p, night) {
+  let art = pixarCache[pixarPaths(p).stage].trim();
+  const extra =
+    (p.color ? '<rect x="290" y="105" width="95" height="95" fill="#ff3366"/>' : '') +
+    (night ? '<rect width="480" height="360" fill="#101a3a" opacity="0.55"/>' : '');
+  return extra ? art.replace('</svg>', extra + '</svg>') : art;
+}
+function pixarCostume(p, actor, pose) {
+  return pixarCache[pixarPaths(p).actors[actor][pose]].trim();
+}

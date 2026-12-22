@@ -189,7 +189,16 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
   }
   const targets = ['Stage', ...p.actors].map((name, i) => {
     const isStage = i === 0;
-    const art = p.n ? illustrate(p, i, 0) : isStage ? scene(p.index) : sprite(p.index, i - 1);
+    const pixar = p.n && typeof pixarReady === 'function' && pixarReady(p);
+    const art = pixar
+      ? isStage
+        ? pixarStage(p, false)
+        : pixarCostume(p, i - 1, 0)
+      : p.n
+        ? illustrate(p, i, 0)
+        : isStage
+          ? scene(p.index)
+          : sprite(p.index, i - 1);
     const target = {
       name,
       isStage,
@@ -202,8 +211,8 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
       costumes: [
         asset(art, 'svg', isStage ? 'Sân khấu' : name, {
           bitmapResolution: 1,
-          rotationCenterX: isStage ? 240 : 40,
-          rotationCenterY: isStage ? 180 : 40,
+          rotationCenterX: isStage ? 240 : pixar ? 160 : 40,
+          rotationCenterY: isStage ? 180 : pixar ? 160 : 40,
         }),
       ],
       sounds: [],
@@ -213,12 +222,20 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
     if (p.n) {
       target.costumes[0].name = isStage ? 'Ngày' : 'Một';
       target.costumes.push(
-        asset(illustrate(p, i, 1), 'svg', isStage ? 'Đêm' : 'Hai', {
+        asset(pixar ? (isStage ? pixarStage(p, true) : pixarCostume(p, i - 1, 1)) : illustrate(p, i, 1), 'svg', isStage ? 'Đêm' : 'Hai', {
           bitmapResolution: 1,
-          rotationCenterX: isStage ? 240 : 40,
-          rotationCenterY: isStage ? 180 : 40,
+          rotationCenterX: isStage ? 240 : pixar ? 160 : 40,
+          rotationCenterY: isStage ? 180 : pixar ? 160 : 40,
         }),
       );
+      if (pixar && !isStage)
+        target.costumes.push(
+          asset(pixarCostume(p, i - 1, 2), 'svg', 'Ba', {
+            bitmapResolution: 1,
+            rotationCenterX: 160,
+            rotationCenterY: 160,
+          }),
+        );
       if (i === 1 && lesson.music)
         for (const [j, title] of ['Gõ', 'Sáo', 'Ting'].entries())
           target.sounds.push(
@@ -259,7 +276,7 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
       Object.assign(target, {
         x,
         y,
-        size: 100,
+        size: pixar ? 40 : 100,
         direction: 90,
         visible: true,
         draggable: false,

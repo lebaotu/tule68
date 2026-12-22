@@ -38,6 +38,16 @@ for (const i of [4, 5]) grade.add(new Option('Lớp ' + i, i));
 for (const t of new Set(catalog.flatMap((p) => p.topics))) topic.add(new Option(t, t));
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
 function preview(p) {
+  if (p.n && pixarArt[p.id]) {
+    const paths = pixarPaths(p);
+    const chars = paths.actors
+      .map(
+        (poses, j) =>
+          `<img class="pixar-char" alt="" src="${poses[0]}" style="left:${paths.actors.length > 1 ? 18 + j * 38 : 36}%">`,
+      )
+      .join('');
+    return `<div class="preview"><img class="pixar-bg" alt="" src="${paths.stage}">${chars}</div>`;
+  }
   if (p.n)
     return (
       '<div class="preview">' +
@@ -127,11 +137,12 @@ $('#reset').onclick = () => {
 browse();
 const loading = {};
 function ensure(p) {
-  if (lessons[p.id]) return Promise.resolve();
+  if (lessons[p.id]) return loadPixarArt(p).catch(() => {});
+  const artReady = loadPixarArt(p).catch(() => {});
   return (loading[p.id] ??= new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'data/' + p.id + '.js';
-    script.onload = () => (lessons[p.id] ? resolve() : reject());
+    script.onload = () => (lessons[p.id] ? artReady.then(resolve) : reject());
     script.onerror = () => {
       delete loading[p.id];
       reject();

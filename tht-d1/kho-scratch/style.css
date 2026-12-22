@@ -728,3 +728,13 @@ th,
   top: 50%;
   transform: translateY(-50%);
 }
+
+.preview { position: relative; }
+.preview .pixar-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview .pixar-char {
+  position: absolute;
+  bottom: 4%;
+  width: 30%;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(60, 30, 0, 0.35));
+}
