@@ -1,6 +1,6 @@
 makeLesson('S303', {
   scripts: [
-    [0, ['flag'], ['go', -150, 0]],
+    [0, ['flag'], ['dir',90], ['go', -150, 0]],
     [
       0,
       ['key', 'space'],
@@ -16,7 +16,7 @@ makeLesson('S303', {
       ],
       ['turn', 30],
     ],
-    [1, ['flag'], ['go', 100, 60]],
+    [1, ['flag'], ['dir',90], ['go', 100, 60]],
   ],
   vars: [],
   lists: {},

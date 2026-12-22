@@ -9,7 +9,7 @@ lessons.S451 = {
     [0, ['flag'], ['set', 'Thứ tự', 1], ['set', 'Số kiện nặng', 0]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['set', 'Thứ tự', 1],
       ['set', 'Số kiện nặng', 0],
       [
@@ -71,7 +71,7 @@ lessons.S451 = {
       0,
       5,
       'Trở lại Máy đọc. Đặt lại biến rồi lặp theo độ dài danh sách. Gọi khối trước khi tăng chỉ số để không bỏ kiện đầu.',
-      'Nhấn phím cách, máy đọc đủ năm số và rô-bốt đếm được 3 kiện nặng.',
+      'Bấm vào nhân vật, máy đọc đủ năm số và rô-bốt đếm được 3 kiện nặng.',
     ],
   ],
   fix: 'Trong định nghĩa Kiểm tra kiện của Máy đọc, so sánh lớn hơn 5 bỏ qua kiện đúng 5 kg. Vì số đo là số nguyên, sửa 5 thành 4 trong phép so sánh.',

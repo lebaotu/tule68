@@ -2,10 +2,10 @@ lessons.S101 = {
   vars: ['Nhịp'],
   bell: true,
   scripts: [
-    [0, ['flag'], ['set', 'Nhịp', 0], ['dir', 90]],
+    [0, ['flag'], ['set', 'Nhịp', 0], ['dir', 90], ['tell', 'Bấm chuông để nghe!', 1]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['set', 'Nhịp', 0],
       [
         'repeat',
@@ -25,7 +25,7 @@ lessons.S101 = {
     [
       0,
       0,
-      3,
+      4,
       'Tạo biến Nhịp và đặt hướng ban đầu để chuông đứng thẳng.',
       'Bấm cờ xanh, Nhịp bằng 0 và hướng bằng 90.',
     ],
@@ -33,8 +33,8 @@ lessons.S101 = {
       1,
       0,
       2,
-      'Đưa bộ đếm về 0 khi nhấn phím cách để mỗi lượt có số riêng.',
-      'Thử đổi Nhịp rồi nhấn phím cách để kiểm tra việc đặt lại.',
+      'Đưa bộ đếm về 0 khi bấm vào nhân vật để mỗi lượt có số riêng.',
+      'Thử đổi Nhịp rồi bấm vào nhân vật để kiểm tra việc đặt lại.',
     ],
     [
       1,
@@ -45,7 +45,7 @@ lessons.S101 = {
     ],
     [1, 3, 4, 'Thêm lời báo ngoài vòng lặp để đánh dấu hết ô nhịp.', 'Chuông thẳng đứng khi hiện lời báo.'],
   ],
-  fix: 'Ở chồng lệnh phím cách của Chuông, lặp 3 lần tạo dư một tiếng. Đổi số lần lặp từ 3 thành 2.',
+  fix: 'Ở chồng lệnh bấm vào nhân vật của Chuông, lặp 3 lần tạo dư một tiếng. Đổi số lần lặp từ 3 thành 2.',
   extra: [
     ['Tạo khoảng nghỉ dài hơn.', 'Đổi thời gian đợi thành nửa giây.'],
     ['Gõ một tiếng mạnh và một tiếng nhẹ.', 'Đặt âm lượng theo giá trị Nhịp trước khi phát.'],

@@ -15,7 +15,7 @@ makeLesson('S353', {
       ['wait', 1],
       ['back', 'Đêm'],
       ['ask', 'Mấy bạn?'],
-      ['if', ['=', ['answer'], 6], [['show'], ['say', 'Đúng']]],
+      ['if', ['=', ['answer'], 6], [['go', 0, 0], ['show'], ['say', 'Đúng']]],
     ],
     [0, ['start'], ['show'], ['wait', 1], ['remove']],
   ],

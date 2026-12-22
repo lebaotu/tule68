@@ -1,10 +1,10 @@
 lessons.S201 = {
   vars: ['Số quả', 'Tiền'],
   scripts: [
-    [0, ['flag'], ['set', 'Số quả', 0], ['set', 'Tiền', 0]],
+    [0, ['flag'], ['set', 'Số quả', 0], ['set', 'Tiền', 0], ['tell', 'Bấm cam để mua!', 1]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['ask', 'Bạn mua mấy quả cam?'],
       ['set', 'Số quả', ['answer']],
       ['set', 'Tiền', ['×', ['var', 'Số quả'], fault(3, 2)]],
@@ -15,7 +15,7 @@ lessons.S201 = {
     [
       0,
       0,
-      3,
+      4,
       'Tạo hai biến để ghi số quả và tiền tính theo nghìn đồng. Xóa số cũ đầu lượt.',
       'Bấm cờ xanh, cả hai ô đều hiện 0.',
     ],
@@ -23,7 +23,7 @@ lessons.S201 = {
       1,
       0,
       3,
-      'Hỏi số quả khi nhấn phím cách và lưu câu trả lời để dùng cho phép tính.',
+      'Hỏi số quả khi bấm vào nhân vật và lưu câu trả lời để dùng cho phép tính.',
       'Nhập 4 rồi nhấn Enter, Số quả hiện 4.',
     ],
     [1, 3, 4, 'Nhân số quả với đơn giá 3 để tính số nghìn đồng phải trả.', 'Mua 4 quả thì Tiền bằng 12.'],

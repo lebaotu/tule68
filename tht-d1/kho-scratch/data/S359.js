@@ -29,7 +29,7 @@ makeLesson('S359', {
   pen: false,
   music: false,
   bugs: [
-    { path: [1, 3, 2, 2, 1], kind: 'condition', wrong: ['>', ['var', 'Trạm'], 2] },
+    { path: [1, 3, 2, 2, 1], kind: 'condition', wrong: ['>', ['var', 'Trạm'], 3] },
     { path: [1, 4], kind: 'omit' },
   ],
   count: 2,

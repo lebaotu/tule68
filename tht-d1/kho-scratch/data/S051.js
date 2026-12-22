@@ -3,7 +3,7 @@ lessons.S051 = {
     [0, ['flag'], ['size', 50], ['say', 'Mình đang ngủ…']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['say', 'Nắng lên rồi!'],
       [
         'repeat',
@@ -28,8 +28,8 @@ lessons.S051 = {
       1,
       0,
       2,
-      'Gắn câu báo nắng với phím cách để người xem chọn lúc đánh thức mầm.',
-      'Nhấn phím cách, câu nói đổi ngay.',
+      'Gắn câu báo nắng với lần bấm vào mầm để người xem chọn lúc đánh thức mầm.',
+      'Bấm vào nhân vật, câu nói đổi ngay.',
     ],
     [
       1,
@@ -53,7 +53,7 @@ lessons.S051 = {
   ],
   score: [
     'Mầm bắt đầu ở 50%',
-    'Nhấn phím cách thấy câu báo nắng',
+    'Bấm vào nhân vật thấy câu báo nắng',
     'Mầm lớn dần đến 150% trong khoảng một giây',
     'Câu kết xuất hiện sau khi lớn xong',
   ],

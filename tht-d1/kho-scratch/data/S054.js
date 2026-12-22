@@ -3,6 +3,7 @@ makeLesson('S054', {
     [0, ['flag'], ['say', 'Chào bạn']],
     [0, ['key', 'space'], ['say', 'Đi học nhé'], ['wait', 1], ['send', 'Mời']],
     [1, ['receive', 'Mời'], ['say', 'Đi thôi'], ['dx', -40]],
+    [1, ['flag'], ['go', 100, 60]],
   ],
   vars: [],
   lists: {},

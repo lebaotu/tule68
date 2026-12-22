@@ -2,10 +2,10 @@ lessons.S151 = {
   pen: true,
   positions: [[-80, 80]],
   scripts: [
-    [0, ['flag'], ['clear'], ['up'], ['go', -80, 80], ['dir', 90]],
+    [0, ['flag'], ['clear'], ['up'], ['go', -80, 80], ['dir', 90], ['tell', 'Bấm xe để vẽ!', 1]],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       ['width', 5],
       ['down'],
       [
@@ -24,7 +24,7 @@ lessons.S151 = {
     [
       0,
       0,
-      5,
+      6,
       'Thêm tiện ích Bút vẽ. Xóa nét cũ và nhấc bút trước khi đưa xe tới góc trái trên để tránh nét thừa.',
       'Bấm cờ xanh, sân sạch và xe hướng sang phải.',
     ],
@@ -32,7 +32,7 @@ lessons.S151 = {
       1,
       0,
       3,
-      'Chọn độ dày 5 rồi đặt bút khi nhấn phím cách để bắt đầu vẽ.',
+      'Chọn độ dày 5 rồi đặt bút khi bấm vào nhân vật để bắt đầu vẽ.',
       'Thử kéo xe sau khi đặt bút, xem có nét rồi bấm cờ xanh.',
     ],
     [

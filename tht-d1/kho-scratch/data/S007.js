@@ -3,6 +3,7 @@ makeLesson('S007', {
     [0, ['flag'], ['go', -100, 60]],
     [0, ['key', 'space'], ['send', 'Đi'], ['glide', 1, 100, 60]],
     [1, ['receive', 'Đi'], ['glide', 1, -100, 60]],
+    [1, ['flag'], ['go', 100, 60]],
   ],
   vars: [],
   lists: {},

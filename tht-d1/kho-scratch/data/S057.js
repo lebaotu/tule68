@@ -1,6 +1,6 @@
 makeLesson('S057', {
   scripts: [
-    [0, ['flag'], ['wear', 'Một']],
+    [0, ['flag'], ['wear', 'Một'], ['go',0,0]],
     [
       0,
       ['key', 'space'],

@@ -31,7 +31,7 @@
           <div>
             <div class="eyebrow">TIN HỌC TRẺ &nbsp; / &nbsp; BẢNG D1</div>
             <h1>Kho dự án <em>Scratch</em></h1>
-            <p>Tải bài mẫu, ghép từng khối lệnh và thử tài tìm lỗi.</p>
+            <p>Tải cảnh mẫu, ghép từng khối lệnh và thử tài tìm lỗi.</p>
           </div>
           <img src="hero.svg" alt="" width="388" height="190" />
         </div>
@@ -55,9 +55,13 @@
         </div>
         <div class="bar result">
           <h2 id="total" aria-live="polite"></h2>
-          <button id="reset">Xóa bộ lọc</button><button id="bundle"></button>
+          <button id="reset">Xóa bộ lọc</button><div class="packs">
+            <select id="packRange" aria-label="Chọn gói dự án"></select>
+            <select id="kind" aria-label="Loại dự án"><option>Cảnh mẫu</option><option>Hoàn chỉnh</option><option>Tìm lỗi</option></select>
+            <button id="bundle">Tải gói ZIP</button>
+          </div>
         </div>
-        <div id="cards"></div>
+        <div id="cards"></div><button id="more">Xem thêm</button>
       </section>
       <section id="detail" hidden></section>
       <section id="paper"></section>
@@ -67,8 +71,11 @@
     </footer>
     <script src="zip.js"></script>
     <script src="catalog.js"></script>
+    <script src="criteria.js"></script>
     <script src="generator.js"></script>
+    <script src="do-hoa/pixar3d/vat-the/index.js"></script>
     <script src="art.js"></script>
+    <script src="frames.js"></script>
     <script src="app.js"></script>
     <script src="glass.js"></script>
   </body>
