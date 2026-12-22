@@ -1,6 +1,6 @@
 makeLesson('S010', {
   scripts: [
-    [0, ['flag'], ['go', 0, 0]],
+    [0, ['flag'], ['dir',90], ['go', 0, 0]],
     [
       0,
       ['key', 'space'],

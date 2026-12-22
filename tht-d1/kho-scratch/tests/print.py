@@ -1,0 +1,110 @@
+"""In cả hai phiếu ở hai giao diện, kiểm tra PDF và lưu ảnh đối chiếu."""
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+import shutil, os, tempfile, subprocess, zipfile, json, sys
+import fitz
+import numpy as np
+from playwright.sync_api import sync_playwright
+
+def route(page):
+    base=Path('..').resolve()
+    def local(req):
+        name=(base/unquote(urlsplit(req.request.url).path).lstrip('/')).resolve()
+        if name.is_relative_to(base) and name.is_file():
+            req.fulfill(path=name)
+        else:
+            req.abort()
+    page.route('http://localhost/**',local)
+
+def review(page,i):
+    page.emulate_media(media='screen')
+    page.evaluate("""i=>{
+        const board=document.createElement('div');
+        board.id='board';
+        board.style='padding:14px;width:952px;background:#fff;color:#182b49;display:grid;grid-template-columns:150px repeat(3,1fr);gap:9px;align-items:center;font-weight:bold';
+        board.innerHTML='<div>Nhóm '+(i+1)+'</div><div>01 · Cảnh mẫu</div><div>02 · Đang chạy</div><div>03 · Kết quả</div>'+
+          catalog.filter(p=>p.index===i).map(p=>'<div>'+p.id+'<br>'+p.title+'</div>'+[0,1,2].map(n=>picture(p,n)).join('')).join('');
+        document.body.prepend(board);
+    }""",i)
+    page.locator('#board').screenshot(path=f'review/nhom-{i+1:02d}.jpg',quality=90)
+    page.locator('#board').evaluate('board=>board.remove()')
+    page.emulate_media(media='print')
+
+def chromium(out):
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=shutil.which('chromium'))
+        page=browser.new_page(viewport={'width':1100,'height':970})
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(e))
+        route(page)
+        page.goto('http://localhost/kho-scratch/index.html')
+        assert page.locator('.card').count()==24
+        assert page.locator('html').get_attribute('data-theme-pref')=='auto'
+        page.locator('#more').click()
+        assert page.locator('.card').count()==48
+        for scope,count in [('sample',10),('legacy',90),('all',100)]:
+            page.locator(f'[data-scope="{scope}"]').click()
+            assert page.locator('#total').inner_text()==f'{count} dự án'
+            if scope=='sample':
+                assert page.locator('.card .code').all_text_contents()==sorted(page.evaluate('Array.from(upgraded)'))
+        for mode in range(3):
+            page.select_option('#kind',index=mode)
+            with page.expect_download(timeout=60000) as item:
+                page.locator('#bundle').click()
+            with zipfile.ZipFile(item.value.path()) as z:
+                assert len(z.namelist())==25 and all(f'-{mode+1}-' in n for n in z.namelist())
+        page.locator('#query').fill('S059')
+        assert page.locator('.card').count()==1
+        page.locator('.card').click()
+        page.wait_for_selector('[data-download]',timeout=5000)
+        for i in range(3):
+            with page.expect_download() as item:
+                page.locator(f'[data-download="{i}"]').click()
+            assert item.value.suggested_filename.startswith('S059-'+str(i+1)+'-')
+        page.locator('nav button').nth(1).click()
+        assert page.locator('#panel article').count()==9
+        page.set_viewport_size({'width':390,'height':844})
+        for tab in range(5):
+            page.locator('nav button').nth(tab).click()
+            assert page.evaluate('document.documentElement.scrollWidth')<=390
+        page.set_viewport_size({'width':1100,'height':970})
+        page.add_script_tag(content=Path('tests/sheets.js').read_text())
+        page.emulate_media(media='print')
+        for theme in ('light','dark'):
+            for i in range(10):
+                ids=page.evaluate('([g,t])=>sheets(g,t)',[i,theme])
+                assert len(ids)==10
+                page.pdf(path=out/f'chromium-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
+                if theme=='light' and os.environ.get('RECORD'):review(page,i)
+        assert not errors,errors
+        browser.close()
+
+def verify(out,engine):
+    for theme in ('light','dark'):
+        for i in range(10):
+            file=out/f'{engine}-{theme}-{i}.pdf'
+            with fitz.open(file) as doc:
+                assert len(doc)==20,(file,len(doc))
+                for j,page in enumerate(doc):
+                    code=f'S{50*i+j//2+1:03d}'
+                    assert abs(page.rect.width-595)<2 and abs(page.rect.height-842)<2
+                    text=page.get_text()
+                    assert code in text,(file,code,text[:90])
+                    assert ('Gợi ý thử thách' if j%2 else 'Em tự chấm') in text,(file,code,text[-120:])
+                    for x,y,r,b,*_ in page.get_text('words'):
+                        assert x>8 and r<587 and y>8 and b<834,(file,code,x,y,r,b)
+                    pix=page.get_pixmap(colorspace=fitz.csGRAY)
+                    pixels=np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.width)
+                    assert (pixels<60).mean()<.12,(file,code)
+                    if j%2==0:
+                        assert not np.any(np.convolve((pixels[340:,40:-40]<80).mean(axis=1),np.ones(8),'valid')>5),(file,code)
+    print(engine,'· 400 trang A4 đạt')
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        out=Path(os.getenv('PDF_DIR',tmp))
+        if 'check' not in sys.argv:
+            if 'chromium' not in sys.argv:
+                subprocess.run([os.getenv('GTK_PYTHON','/usr/bin/python3'),'tests/webkit.py',str(out)],check=True,timeout=420)
+            if 'webkit' not in sys.argv:chromium(out)
+        for engine in ('chromium','webkit'):
+            if len(sys.argv)==1 or engine in sys.argv:verify(out,engine)

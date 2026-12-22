@@ -235,7 +235,7 @@ function illustrate(p, i, v) {
 // Bộ đồ họa Pixar 3D chibi ghép theo bảng 90 bài (do-hoa/BANG_DO_HOA_90_BAI.md).
 // Mười bài mẫu S001...S451 không có trong bảng nên giữ nguyên hình gốc.
 const pixarArt = {
-  S002: [['ban-nho'], 'san-truong'],
+  S002: [['ban-nho', '@bac', '@co'], 'san-truong'],
   S003: [['tho'], 'dong-co'],
   S004: [['ban-dong-hanh'], 'bo-song'],
   S005: [['rua'], 'duong-pho'],
@@ -251,9 +251,9 @@ const pixarArt = {
   S056: [['cao','ban-dong-hanh'], 'san-khau-nhac'],
   S057: [['ban-nho'], 'nui-rung'],
   S058: [['ro-bot-nho'], 'san-khau-nhac'],
-  S059: [['chim-se','ban-dong-hanh'], 'thanh-pho-dem'],
+  S059: [['chim-se', 'ban-dong-hanh', '@thu'], 'dong-co'],
   S060: [['ban-nho','ban-dong-hanh'], 'khu-vuon'],
-  S102: [['chuong'], 'thu-vien'],
+  S102: [['chuong', 'not-nhac'], 'san-khau-nhac'],
   S103: [['ban-dong-hanh'], 'san-khau-nhac'],
   S104: [['ro-bot-nho'], 'lop-hoc'],
   S105: [['chim-se'], 'san-khau-nhac'],
@@ -262,7 +262,7 @@ const pixarArt = {
   S108: [['ong'], 'khu-vuon'],
   S109: [['buom'], 'dong-co'],
   S110: [['cu'], 'thu-vien'],
-  S152: [['but-ve'], 'lop-hoc'],
+  S152: [['but-ve', '@moc', 'vien-ngoc'], 'bang-lop-hoc'],
   S153: [['xe-nho'], 'duong-pho'],
   S154: [['but-ve'], 'bang-lop-hoc'],
   S155: [['gio-sao'], 'vu-tru'],
@@ -276,12 +276,12 @@ const pixarArt = {
   S204: [['tho'], 'trang-trai'],
   S205: [['rua'], 'bo-song'],
   S206: [['ech'], 'ao-sen'],
-  S207: [['cao'], 'lop-hoc'],
+  S207: [['cao', '@bon', '@muoi-hai', '@trong'], 'lop-hoc'],
   S208: [['ong'], 'khu-vuon'],
   S209: [['ro-bot-nho'], 'phong-thi-nghiem'],
   S210: [['chim-se'], 'dong-co'],
   S252: [['ban-nho'], 'san-truong'],
-  S253: [['den'], 'lop-hoc'],
+  S253: [['den', 'cu'], 'thu-vien'],
   S254: [['chim-se'], 'dong-co'],
   S255: [['ro-bot-nho'], 'phong-thi-nghiem'],
   S256: [['ban-dong-hanh'], 'thanh-pho-dem'],
@@ -292,13 +292,13 @@ const pixarArt = {
   S302: [['ban-nho'], 'san-choi'],
   S303: [['ban-nho','ban-dong-hanh'], 'san-truong'],
   S304: [['ro-bot-nho'], 'phong-thi-nghiem'],
-  S305: [['tho'], 'san-truong'],
+  S305: [['tho', 'rua', '@dich', '@chay'], 'san-truong'],
   S306: [['cao'], 'duong-pho'],
   S307: [['ban-dong-hanh'], 'san-choi'],
   S308: [['chim-se'], 'nui-rung'],
   S309: [['ban-nho','ban-dong-hanh'], 'lop-hoc'],
   S310: [['ro-bot-nho'], 'vu-tru'],
-  S352: [['ban-nho'], 'thanh-pho-dem'],
+  S352: [['ban-nho', '@ngay', '@dem'], 'dong-co'],
   S353: [['tho'], 'dong-co'],
   S354: [['chim-se'], 'vu-tru'],
   S355: [['thuyen-buom'], 'bien-dao'],
@@ -315,7 +315,7 @@ const pixarArt = {
   S407: [['tho'], 'khu-vuon'],
   S408: [['ro-bot-nho'], 'san-truong'],
   S409: [['ca'], 'bo-song'],
-  S410: [['xe-nho'], 'duong-pho'],
+  S410: [['xe-nho', '@tram', '@truong', '@ba', '@tam', '@khong'], 'duong-pho'],
   S452: [['ban-nho','ban-dong-hanh'], 'cho-que'],
   S453: [['tho','rua'], 'nha-ga'],
   S454: [['ro-bot-nho','ban-dong-hanh'], 'phong-thi-nghiem'],
@@ -324,7 +324,7 @@ const pixarArt = {
   S457: [['ban-nho','ban-dong-hanh'], 'san-truong'],
   S458: [['cao','ban-dong-hanh'], 'thu-vien'],
   S459: [['ban-nho','ban-dong-hanh'], 'lop-hoc'],
-  S460: [['ro-bot-nho','ban-dong-hanh'], 'nha-ga'],
+  S460: [['ro-bot-nho', 'ban-dong-hanh', '@ve-b', '@ve-a', '@ve-b', '@ve-c'], 'nha-ga'],
 };
 const pixarCache = {};
 const pixarPoses = ['1-dung-vay', '2-buoc', '3-nhay-vui'];
@@ -333,7 +333,7 @@ function pixarPaths(p) {
   if (!row) return null;
   return {
     stage: 'do-hoa/pixar3d/phong-nen/' + row[1] + '.svg',
-    actors: row[0].map((c) => pixarPoses.map((v) => 'do-hoa/pixar3d/nhan-vat/' + c + '-' + v + '.svg')),
+    actors: row[0].map((c) => objects[c] ? objects[c].poses.map((_, i) => 'do-hoa/pixar3d/vat-the/' + c.slice(1) + '-' + (i+1) + '.svg') : pixarPoses.map((v) => 'do-hoa/pixar3d/nhan-vat/' + c + '-' + v + '.svg')),
   };
 }
 function pixarReady(p) {
@@ -359,7 +359,7 @@ function loadPixarArt(p) {
   // Nạp bằng thẻ script như dữ liệu bài học để mở offline file:// vẫn có hình.
   const srcs = [
     'do-hoa/pixar3d/phong-nen/' + row[1] + '.js',
-    ...row[0].map((c) => 'do-hoa/pixar3d/nhan-vat/' + c + '.js'),
+     ...row[0].filter(c => !objects[c]).map((c) => 'do-hoa/pixar3d/nhan-vat/' + c + '.js'),
   ];
   return Promise.all(srcs.map(loadPixarScript)).then(() => {
     if (!pixarReady(p)) throw Error(p.id);
@@ -374,4 +374,12 @@ function pixarStage(p, night) {
 }
 function pixarCostume(p, actor, pose) {
   return pixarCache[pixarPaths(p).actors[actor][pose]].trim();
+}
+function prop(p, i) {
+  return objects[pixarArt[p.id]?.[0][i]];
+}
+for (const [code, obj] of Object.entries(objects)) {
+  obj.poses.forEach((art, i) => {
+    pixarCache['do-hoa/pixar3d/vat-the/' + code.slice(1) + '-' + (i+1) + '.svg'] = art;
+  });
 }

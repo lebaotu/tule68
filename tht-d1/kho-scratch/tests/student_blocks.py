@@ -1,0 +1,248 @@
+"""Chép lại các bước học sinh thành khối Scratch Blocks, độc lập với bộ sinh tệp."""
+
+from xml.sax.saxutils import escape
+
+
+def block(op, *args):
+    return '<block type="' + op + '">' + "".join(args) + "</block>"
+
+
+def stack(*rows):
+    out = rows[-1]
+    for r in rows[-2::-1]:
+        out = r[:-8] + "<next>" + out + "</next></block>"
+    return out
+
+
+def field(k, v, attr=""):
+    return f'<field name="{k}" {attr}>{escape(str(v))}</field>'
+
+
+def val(k, v, kind="math_number", f="NUM"):
+    if isinstance(v, str) and v.startswith("<block "):
+        return f'<value name="{k}">{v}</value>'
+    return f'<value name="{k}"><shadow type="{kind}">{field(f,v)}</shadow></value>'
+
+
+def txt(k, v):
+    return val(k, v, "text", "TEXT")
+
+
+def sub(*r, key="SUBSTACK"):
+    return f'<statement name="{key}">{stack(*r)}</statement>'
+
+
+def choose(c, yes, no=None):
+    return block(
+        "control_if_else" if no else "control_if",
+        val("CONDITION", c),
+        sub(*yes),
+        sub(*no, key="SUBSTACK2") if no else "",
+    )
+
+
+flag = block("event_whenflagclicked")
+click = block("event_whenthisspriteclicked")
+
+
+def go(x, y):
+    return block("motion_gotoxy", val("X", x), val("Y", y))
+
+
+def glide(t, x, y):
+    return block("motion_glidesecstoxy", val("SECS", t), val("X", x), val("Y", y))
+
+
+def say(s):
+    return block("looks_say", txt("MESSAGE", s))
+
+
+def wait(t):
+    return block("control_wait", val("DURATION", t))
+
+
+def wear(n):
+    return block("looks_switchcostumeto", val("COSTUME", n, "looks_costume", "COSTUME"))
+
+
+def back(n):
+    return block("looks_switchbackdropto", val("BACKDROP", n, "looks_backdrops", "BACKDROP"))
+
+
+def num(op, a, b):
+    return block("operator_" + op, val("NUM1", a), val("NUM2", b))
+
+
+def cond(op, a, b):
+    return block("operator_" + op, txt("OPERAND1", a), txt("OPERAND2", b))
+
+
+def var(v):
+    return field("VARIABLE", v, f'id="v_{v}" variabletype=""')
+
+
+def read(v):
+    return block("data_variable", var(v))
+
+
+def setv(v, n):
+    return block("data_setvariableto", var(v), txt("VALUE", n))
+
+
+def add(v, n):
+    return block("data_changevariableby", var(v), val("VALUE", n))
+
+
+def msg(n):
+    return field("BROADCAST_OPTION", n, f'id="m_{n}" variabletype="broadcast_msg"')
+
+
+def send(n, wait=True):
+    return block(
+        "event_broadcastandwait" if wait else "event_broadcast",
+        '<value name="BROADCAST_INPUT"><shadow type="event_broadcast_menu">' + msg(n) + "</shadow></value>",
+    )
+
+
+def receive(n):
+    return block("event_whenbroadcastreceived", msg(n))
+
+
+def dx(n):
+    return block("motion_changexby", val("DX", n))
+
+
+def equals(v, n):
+    return cond("equals", read(v), n)
+
+
+x = block("motion_xposition")
+y = block("motion_yposition")
+cross = cond("gt", x, 143)
+recipes = {
+    "S002": [
+        (
+            "Bạn nhỏ",
+            flag,
+            go(-176, -98),
+            wear("Hai"),
+            block("looks_sayforsecs", txt("MESSAGE", "Bấm vào mình để leo nhé!"), val("SECS", 1)),
+        ),
+        (
+            "Bạn nhỏ",
+            click,
+            go(-176, -98),
+            block(
+                "control_repeat",
+                val("TIMES", 4, "math_whole_number"),
+                sub(
+                    glide(0.45, num("add", x, 69), num("add", y, 39)),
+                    block(
+                        "sound_playuntildone",
+                        val("SOUND_MENU", "Chuông", "sound_sounds_menu", "SOUND_MENU"),
+                    ),
+                ),
+            ),
+            wear("Một"),
+            say("Mình lên tới cờ rồi!"),
+        ),
+    ],
+    "S059": [
+        ("Chim sẻ", flag, go(-165, 2), back("Ngày"), wear("Một"), say("Bấm lá thư nhé!")),
+        ("Lá thư", flag, setv("Đã gửi", 0), go(-127, -24), wear("Một")),
+        ("Lá thư", click, choose(equals("Đã gửi", 0), [setv("Đã gửi", 1), send("Giao thư", False)])),
+        ("Lá thư", receive("Giao thư"), send("Cất cánh"), back("Đêm"), wear("Hai"), send("Mở thư")),
+        (
+            "Chim sẻ",
+            receive("Cất cánh"),
+            say(""),
+            wear("Hai"),
+            glide(0.9, -35, 91),
+            glide(0.9, 75, 4),
+            wear("Một"),
+        ),
+        ("Lá thư", receive("Cất cánh"), glide(0.9, 3, 65), glide(0.9, 113, -22)),
+        ("Mai", flag, wear("Một"), say("")),
+        (
+            "Mai",
+            receive("Mở thư"),
+            wear("Ba"),
+            say("Cảm ơn bạn, mai mình gặp nhé!"),
+            wait(1.4),
+            say(""),
+            send("Hồi âm"),
+        ),
+        ("Chim sẻ", receive("Hồi âm"), say("Hẹn mai nhé!")),
+    ],
+    "S305": [
+        ("Rùa", flag, go(-165, -48)),
+        ("Rùa", receive("Nhịp"), dx(15), choose(cross, [setv("Rùa tới", 1)])),
+        ("Chạy", click, choose(equals("Đang đua", 1), [add("Bước", 45)])),
+        (
+            "Thỏ",
+            flag,
+            setv("Đang đua", 0),
+            setv("Giây", 0),
+            setv("Bước", 0),
+            setv("Rùa tới", 0),
+            go(-165, 39),
+            say("Chuẩn bị…"),
+            wait(1),
+            say("Chạy!"),
+            block("sensing_resettimer"),
+            setv("Đang đua", 1),
+            block(
+                "control_repeat_until",
+                val("CONDITION", cond("or", cross, equals("Rùa tới", 1))),
+                sub(
+                    wait(0.2),
+                    choose(
+                        block(
+                            "sensing_keypressed",
+                            val("KEY_OPTION", "right arrow", "sensing_keyoptions", "KEY_OPTION"),
+                        ),
+                        [add("Bước", 18)],
+                    ),
+                    dx(read("Bước")),
+                    setv("Bước", 0),
+                    send("Nhịp"),
+                    setv(
+                        "Giây",
+                        num(
+                            "divide",
+                            block(
+                                "operator_round", val("NUM", num("multiply", block("sensing_timer"), 10))
+                            ),
+                            10,
+                        ),
+                    ),
+                ),
+            ),
+            setv("Đang đua", 0),
+            setv("Bước", 0),
+            choose(
+                cross,
+                [choose(equals("Rùa tới", 1), [say("Hòa nhau!")], [say("Thỏ thắng!")])],
+                [say("Rùa thắng! Thử lại nhé!")],
+            ),
+        ),
+    ],
+}
+
+
+def assemble(page, code):
+    assert page.evaluate("vm.runtime.targets.every(t=>!t.blocks.getScripts().length)")
+    counts = {}
+    for name, *rows in recipes[code]:
+        page.evaluate("n=>vm.setEditingTarget(vm.runtime.targets.find(t=>t.getName()===n).id)", name)
+        page.wait_for_timeout(210)
+        assert page.evaluate("vm.editingTarget.getName()") == name
+        xml = stack(*rows).replace("<block ", f'<block x="{290+430*counts.get(name,0)}" y="50" ', 1)
+        page.evaluate(
+            """xml=>{const w=Blockly.getMainWorkspace();Blockly.Xml.domToWorkspace(Blockly.Xml.textToDom('<xml>'+xml+'</xml>'),w)}""",
+            xml,
+        )
+        counts[name] = counts.get(name, 0) + 1
+        page.wait_for_timeout(200)
+        assert page.evaluate("vm.editingTarget.blocks.getScripts().length") == counts[name], name
+    print("Blockly", code, counts)

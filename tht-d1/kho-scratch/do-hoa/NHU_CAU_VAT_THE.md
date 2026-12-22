@@ -1,0 +1,102 @@
+# Vật thể cho Kho Scratch
+
+Kích thước theo pixel, tâm đo từ góc trên trái. Mỗi mã có tệp `mã-1.svg`, `mã-2.svg` nếu có trạng thái thứ hai. Thay hình xong chạy `node vat-the.cjs` để đồng bộ bản ngoại tuyến. Giữ vùng bấm đặc, hình đua xét tâm theo trục x.
+
+## Tài nguyên hiện có
+
+Có **19 mã vật thể và 22 tệp SVG** trong `pixar3d/vat-the/`. Ba mã `thu`, `ngay`, `dem` có hai trạng thái. 16 mã còn lại mỗi mã một hình. Hai vé B ở S460 cùng dùng `ve-b`. Tệp `index.js` chỉ nhúng lại các SVG. Cột Bài dưới đây chỉ ghi dự án đã triển khai.
+
+| Mã | Tên | Mô tả | Khung | Tâm | Vùng bấm | Trạng thái | Bài |
+|---|---|---|---|---|---|---|---|
+| bac | Cầu thang | Bốn bậc rộng 69, cao 39 | 280×160 | 140, 80 | 280×160, trừ phần trong suốt | 1 | S002 |
+| co | Cờ đỉnh | Cờ đỏ trên bậc bốn | 50×96 | 25, 48 | 50×96, trừ phần trong suốt | 1 | S002 |
+| thu | Lá thư | Đóng dấu đỏ, mở thấy lời nhắn | 76×74 | 38, 37 | 76×74, trừ phần trong suốt | 2 | S059 |
+| moc | Mốc vàng | Tâm điểm rẽ | 32×32 | 16, 16 | 32×32, trừ phần trong suốt | 1 | S152 |
+| bon | Thẻ 4 | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S207 |
+| muoi-hai | Thẻ 12 | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S207 |
+| trong | Thẻ trống | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S207 |
+| chay | Nút Chạy | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S305 |
+| ba | Biển 3 km | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S410 |
+| tam | Biển 8 km | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S410 |
+| khong | Biển 0 km | Mặt bấm bo góc | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S410 |
+| ve-a | Vé A | Vé có đường xé | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S460 |
+| ve-b | Vé B | Vé có đường xé | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S460 |
+| ve-c | Vé C | Vé có đường xé | 88×60 | 44, 30 | 88×60, trừ phần trong suốt | 1 | S460 |
+| dich | Vạch đích | Ô trắng đen, mép trái x = 144 | 32×224 | 16, 112 | 32×224, trừ phần trong suốt | 1 | S305 |
+| ngay | Cửa mặt trời | Đóng, mở có dấu đúng | 88×120 | 44, 60 | 88×120, trừ phần trong suốt | 2 | S352 |
+| dem | Cửa trăng | Đóng, mở có dấu đúng | 88×120 | 44, 60 | 88×120, trừ phần trong suốt | 2 | S352 |
+| tram | Trạm nghỉ | Biển nghỉ năm phút | 90×90 | 45, 45 | 90×90, trừ phần trong suốt | 1 | S410 |
+| truong | Trường học | Mái đỏ có đồng hồ | 112×106 | 56, 53 | 112×106, trừ phần trong suốt | 1 | S410 |
+
+## Đối chiếu 400 bài dự kiến
+
+Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là nhu cầu dự kiến, chưa có tệp và chưa giao thiết kế. Mã `trong` chỉ thẻ trống. Nhạc cụ trống dùng mã riêng `trong-nhac`.
+
+| Mã | Vật thể | Tài nguyên | Bài dự kiến |
+|---|---|---|---|
+| bac | Cầu thang | Đã có | S038, S174, S361, S369, S377, S385, S393 |
+| ban | Bàn | Chưa có | S412, S444 |
+| banh | Bánh | Chưa có | S212, S236 |
+| binh | Bình | Chưa có | S216, S224, S232, S240, S248, S275, S285, S397, S414, S425, S433, S441 |
+| bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S265, S273, S289, S297, S313, S321, S329, S345 |
+| chay | Nút Chạy | Đã có | S014, S286, S382 |
+| co | Cờ đỉnh | Đã có | S011, S020, S027, S035, S043, S163, S171, S179, S187, S195, S394, S435, S474 |
+| cong | Công tắc | Chưa có | S293, S376, S400, S415, S423, S431, S439, S447 |
+| dem | Cửa trăng | Đã có | S067, S070, S075, S091, S237, S287, S368, S378, S384 |
+| dich | Vạch đích | Đã có | S022, S140, S164, S172, S196, S268, S276, S292, S297, S300, S337, S345, S462, S470, S478, S494 |
+| giay | Giấy | Chưa có | S417, S433, S441, S449 |
+| hoa | Hoa | Chưa có | S013, S021, S029, S037, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S214, S222, S230, S234, S238, S246, S263, S295, S314, S322, S330, S338, S346, S364, S372, S380, S388, S396, S443 |
+| hop | Hòm | Chưa có | S316, S418, S450 |
+| la | Lá sen | Chưa có | S016, S024, S032, S040, S048, S114, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
+| may | Mây | Chưa có | S119, S324, S381 |
+| mic | Nút thu | Chưa có | S141 |
+| moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S411, S429, S466, S482, S490 |
+| na | Mặt nạ | Chưa có | S071, S079, S087 |
+| ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378, S386 |
+| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S181, S197, S216, S224, S232, S248, S267, S275, S283, S285, S291, S299, S365, S373, S379, S389, S397, S414, S419, S424, S443, S448, S449, S475 |
+| phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S317, S325, S333, S341, S349, S392, S422, S430, S438, S446, S467, S483, S491, S499 |
+| qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S480, S488, S496 |
+| rem | Rèm | Chưa có | S063, S095, S099, S170 |
+| sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S318, S326, S334, S342, S350, S437, S445, S463, S471, S479, S481, S487, S489, S495, S497 |
+| tem | Tem | Chưa có | S274, S298 |
+| thu | Lá thư | Đã có | S068, S076, S084, S090, S092, S100, S266, S274, S282, S290, S298, S316, S332, S340, S348 |
+| thuoc | Thước | Chưa có | S412, S420, S428, S436, S444 |
+| tram | Trạm nghỉ | Đã có | S014, S030, S046, S081, S089, S097, S134, S247, S367, S375, S383, S391, S399, S493, S498 |
+| trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S136, S144, S148 |
+| trung | Trứng | Chưa có | S416, S432, S440 |
+| truong | Trường học | Đã có | S018, S026, S042, S050, S111, S166, S177, S182, S190, S198, S229, S271, S436, S444, S465, S466, S473, S490, S497 |
+| ve-a | Vé A | Đã có | S065, S215, S223, S231, S239, S395, S461, S485 |
+| ve-b | Vé B | Đã có | S073, S469, S477 |
+
+
+## Nhân vật dùng lại
+
+Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chuông, Đồng hồ, Đèn và Ổ khóa đã nằm ở `nhan-vat/`. Dùng lại các bộ này khi lập kế hoạch. Tên A và B chỉ hai vai cùng dùng một bộ hình.
+
+| Nhân vật | Mã trong nhan-vat |
+|---|---|
+| Thỏ | tho |
+| Rùa | rua |
+| Bạn nhỏ | ban-nho |
+| Bạn đồng hành | ban-dong-hanh |
+| Ong | ong |
+| Cá | ca |
+| Ếch | ech |
+| Thuyền buồm | thuyen-buom |
+| Xe nhỏ | xe-nho |
+| Rô-bốt | ro-bot-nho |
+| Cáo | cao |
+| Cú | cu |
+| Chim sẻ | chim-se |
+| Đèn | den |
+| Mầm cây | mam-cay |
+| Nốt nhạc | not-nhac |
+| Chuông | chuong |
+| Bút vẽ | but-ve |
+| Mặt Trời | mat-troi |
+| Đồng hồ | dong-ho |
+| Ngọc | vien-ngoc |
+| Thẻ số | the-so |
+| Bướm | buom |
+| Giỏ sao | gio-sao |
+| Ổ khóa | o-khoa |

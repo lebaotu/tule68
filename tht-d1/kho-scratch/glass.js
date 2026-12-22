@@ -13,8 +13,8 @@
   var GLASS_NAME = { full: 'Đầy đủ', balanced: 'Cân bằng', light: 'Nhẹ (gốc)' };
 
   function themePref() {
-    var p = get('khoTheme', get('tht-d1-theme', 'light'));
-    return (p === 'light' || p === 'dark' || p === 'auto') ? p : 'light';
+    var p = get('khoTheme', 'auto');
+    return (p === 'light' || p === 'dark' || p === 'auto') ? p : 'auto';
   }
   function applyTheme(pref) {
     set('khoTheme', pref); set('tht-d1-theme', pref);

@@ -1,6 +1,6 @@
 makeLesson('S160', {
   scripts: [
-    [0, ['flag'], ['clear'], ['up'], ['go', -100, 100], ['set', 'X', -100]],
+    [0, ['flag'], ['clear'], ['dir',90], ['up'], ['go', -100, 100], ['set', 'X', -100]],
     [
       0,
       ['key', 'space'],
@@ -28,7 +28,7 @@ makeLesson('S160', {
   ],
   count: 2,
   tests: { lines: '20', x: '100', y: '60', dir: '180' },
-  hint: 'Lật đồ thị:Đổi dấu tung độ.',
+  hint: 'Lật đường cong:Lấy 0 trừ đi số vừa tính cho y.',
   positions: [
     [0, 0],
     [100, 60],

@@ -1,3 +1,4 @@
+const escapeText = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const $ = (s) => document.querySelector(s);
 const symbols = {
   sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
@@ -17,7 +18,7 @@ $('#mode span').innerHTML = icon('sun');
 $('.search span').innerHTML = icon('find');
 const theme = $('#theme');
 try {
-  theme.value = localStorage.khoTheme || 'light';
+  theme.value = localStorage.khoTheme || 'auto';
 } catch {}
 function setTheme() {
   document.documentElement.dataset.theme = theme.value;
@@ -37,112 +38,112 @@ for (let i = 1; i <= 5; i++) level.add(new Option('Mức ' + i, i));
 for (const i of [4, 5]) grade.add(new Option('Lớp ' + i, i));
 for (const t of new Set(catalog.flatMap((p) => p.topics))) topic.add(new Option(t, t));
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
+const duration = (p) =>
+  p.level === 5
+    ? '2–3 tiết'
+    : p.level === 4
+      ? '2 tiết'
+      : Math.max([0, 15, 20, 30][p.level], p.time) + ' phút';
 function preview(p) {
-  if (p.n && pixarArt[p.id]) {
-    const paths = pixarPaths(p);
-    const chars = paths.actors
-      .map(
-        (poses, j) =>
-          `<img class="pixar-char" alt="" src="${poses[0]}" style="left:${paths.actors.length > 1 ? 18 + j * 38 : 36}%">`,
-      )
-      .join('');
-    return `<div class="preview"><img class="pixar-bg" alt="" src="${paths.stage}">${chars}</div>`;
-  }
-  if (p.n)
-    return (
-      '<div class="preview">' +
-      illustrate(p, 0, 0).slice(0, -6) +
-      '<g transform="translate(155 96) scale(2.1)">' +
-      mascot(p, 1, 0) +
-      '</g></svg></div>'
-    );
-  const i = p.index;
-  const coords = [
-    [[106, 202]],
-    [[240, 180]],
-    [[240, 180]],
-    [[322, 116]],
-    [[240, 180]],
-    [[240, 180]],
-    [
-      [240, 251],
-      [240, 142],
-    ],
-    [
-      [110, 196],
-      [240, 196],
-      [370, 196],
-    ],
-    [[240, 150]],
-    [
-      [157, 181],
-      [316, 181],
-    ],
-  ][i];
-  const scale = [1.9, 2.35, 2.45, 1.18, 2.2, 2.35, 1.5, 1.25, 2.4, 1.72][i];
-  const marks = [
-    'M165 226H380V105',
-    '',
-    '',
-    'M320 100H160V260H320V100',
-    '',
-    '',
-    '',
-    '',
-    'M38 210Q240-47 442 210',
-    '',
-  ];
-  const art =
-    scene(i).slice(0, -6) +
-    (marks[i]
-      ? `<path d="${marks[i]}" stroke="${i === 3 ? '#3281c5' : 'white'}" stroke-width="6" stroke-dasharray="12 9" fill="none"/>`
-      : '') +
-    coords
-      .map(
-        ([x, y], j) =>
-          `<g transform="translate(${x} ${y}) scale(${scale}) translate(-40 -40)">${arts[i][i === 7 ? 0 : j]}</g>`,
-      )
-      .join('') +
-    '</svg>';
-  return '<div class="preview">' + art + '</div>';
+  if (!p.n) return picture(p, 0);
+  const paths = pixarPaths(p);
+  const sprites = frames[p.id][0].actors.map(([i, x, y, pose, size]) => {
+    const w = ((prop(p, i)?.w || 320) * size) / 100;
+    return `<img loading="lazy" alt="" src="${paths.actors[i][pose]}" style="position:absolute;width:${(100 * w) / 480}%;left:${(240 + x) / 4.8}%;top:${(180 - y) / 3.6}%;transform:translate(-50%,-50%);z-index:${prop(p, i) ? 1 : 2}">`;
+  });
+  return `<div class="preview"><img class="pixar-bg" style="filter:brightness(${frames[p.id][0].back ? 0.55 : 1})" loading="lazy" alt="" src="${paths.stage}">${sprites.join('')}</div>`;
+}
+// Tọa độ lấy từ lần chạy scratch-vm. Hình dùng chung với bản tải.
+function picture(p, n) {
+  const frame = frames[p.id][n],
+    l = lessons[p.id];
+  const stage = p.n ? pixarStage(p, frame.back === 1) : scene(p.index);
+  const lines = frame.lines
+    .map(
+      ([x, y, u, v]) =>
+        `<path d="M${240 + x} ${180 - y}L${240 + u} ${180 - v}" stroke="#1948b9" stroke-width="6" stroke-linecap="round"/>`,
+    )
+    .join('');
+  const order = ([i]) => l?.layers?.[i] ?? i;
+  const actors = frame.actors
+    .slice()
+    .sort((a, b) => order(a) - order(b))
+    .map(([i, x, y, pose, size, angle, color]) => {
+      const obj = prop(p, i),
+        w = obj?.w || (p.n ? 320 : 80),
+        h = obj?.h || w;
+      const data = p.n ? pixarCostume(p, i, pose) : sprite(p.index, i);
+      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${data}</g>`;
+    })
+    .join('');
+  const label = frame.note || frame.vars.join(' · ');
+  const caption = label
+    ? `<rect x="8" y="6" width="464" height="35" rx="12" fill="white" opacity=".94"/><text x="240" y="30" text-anchor="middle" fill="#142348" font-weight="bold" font-family="sans-serif" font-size="${Math.min(20, 750 / label.length)}">${escapeText(label)}</text>`
+    : '';
+  return '<div class="preview">' + stage.slice(0, -6) + lines + actors + caption + '</svg></div>';
 }
 const meta = (p) =>
-  `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${p.time} phút</div>`;
+  `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
-function browse() {
+let scope = 'all';
+const statusLabel = (p) => upgraded.has(p.id) ? 'Mẫu đã nâng cấp' : 'Bài cũ chưa hoàn thiện';
+const scopes = document.querySelectorAll('[data-scope]');
+for (const button of scopes) button.onclick = () => {
+  scope = button.dataset.scope;
+  browse();
+};
+let limit = 24,
+  packs = [];
+$('#more').onclick = () => {
+  limit += 24;
+  browse(true);
+};
+function browse(more) {
+  if (more !== true) limit = 24;
+  for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
+      (scope === 'all' || upgraded.has(p.id) === (scope === 'sample')) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&
       (!topic.value || p.topics.includes(topic.value)),
   );
   $('#total').textContent = rows.length + ' dự án';
-  $('#reset').hidden = ![query, group, level, grade, topic].some((el) => el.value);
-  $('#bundle').innerHTML = icon('down') + (group.value ? 'Tải cả nhóm' : 'Tải tất cả') + ' (.zip)';
+  $('#reset').hidden = scope === 'all' && ![query, group, level, grade, topic].some((el) => el.value);
+  $('#more').hidden = rows.length <= limit;
+  $('.packs').hidden = !rows.length;
+  packs = [];
+  for (let i = 0; i < rows.length; i += 25) packs.push(rows.slice(i, i + 25));
+  $('#packRange').replaceChildren(
+    ...packs.map((a, i) => new Option(a[0].id + ' – ' + a.at(-1).id + ' (' + a.length + ' bài)', i)),
+  );
   $('#cards').innerHTML =
     rows
+      .slice(0, limit)
       .map(
         (p) =>
-          `<a class="card" href="#${p.id}">${preview(p)}<span class="code">${p.id}</span><div class="info"><div class="small">Mức ${p.level} &nbsp; · &nbsp; ${p.topics[0]}</div><h3>${p.title}</h3>${meta(p)}<span class="arrow">${icon('next')}</span></div></a>`,
+          `<a class="card" href="#${p.id}">${preview(p)}<span class="code">${p.id}</span><div class="info"><div class="small">Mức ${p.level} · ${statusLabel(p)}</div><h3>${p.title}</h3>${meta(p)}<span class="arrow">${icon('next')}</span></div></a>`,
       )
       .join('') || '<p>Không tìm thấy dự án. Hãy thử xóa bộ lọc.</p>';
 }
 $('#filters').oninput = browse;
-$('#filters').onchange = browse;
+$('#filters').onchange = (e) => {
+  if (e.target !== query) browse();
+};
 $('#reset').onclick = () => {
+  scope = 'all';
   for (const el of [query, group, level, grade, topic]) el.value = '';
   browse();
 };
 browse();
 const loading = {};
 function ensure(p) {
-  if (lessons[p.id]) return loadPixarArt(p).catch(() => {});
-  const artReady = loadPixarArt(p).catch(() => {});
+  if (lessons[p.id]) return loadPixarArt(p);
   return (loading[p.id] ??= new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = 'data/' + p.id + '.js';
-    script.onload = () => (lessons[p.id] ? artReady.then(resolve) : reject());
+    script.onload = () => (lessons[p.id] ? loadPixarArt(p).then(resolve, reject) : reject());
     script.onerror = () => {
       delete loading[p.id];
       reject();
@@ -153,15 +154,16 @@ function ensure(p) {
 const save = (bytes, name) => D1Zip.downloadBlob(new Blob([bytes], { type: 'application/zip' }), name);
 $('#bundle').onclick = async function () {
   this.disabled = true;
-  const entries = [],
-    name = group.value || 'tat-ca';
+  const chosen = packs[$('#packRange').selectedIndex],
+    mode = $('#kind').selectedIndex;
   try {
-    for (const p of groupProjects()) {
+    if (!chosen?.length || chosen.length > 25) throw Error();
+    const entries = [];
+    for (const p of chosen) {
       await ensure(p);
-      for (const bad of [false, true])
-        entries.push({ name: p.id + (bad ? '-tim-loi' : '') + '.sb3', data: pack(p, bad) });
+      entries.push({ name: fileName(p, mode), data: pack(p, mode) });
     }
-    save(D1Zip.buildZipBytes(entries), 'Scratch-' + name + '.zip');
+    save(D1Zip.buildZipBytes(entries), chosen[0].id + '-' + chosen.at(-1).id + '-' + variants[mode] + '.zip');
   } catch {
     alert('Không thể tạo tệp. Kiểm tra thư mục data rồi thử lại.');
   } finally {
@@ -171,14 +173,14 @@ $('#bundle').onclick = async function () {
 const translations = {
   _edge_: 'cạnh',
   _mouse_: 'con trỏ chuột',
-  space: 'phím trắng',
+  space: 'trắng',
+  number: 'số',
   'right arrow': 'mũi tên phải',
   _myself_: 'bản thân tôi',
   COLOR: 'màu',
   floor: 'làm tròn xuống',
   abs: 'giá trị tuyệt đối',
 };
-const escapeText = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 function block([key, ...args], expr = false) {
   if (key === 'var') return '<span class="expr data">' + args[0] + '</span>';
   const [opcode, label, ...slots] = spec[key];
@@ -212,7 +214,7 @@ function steps(p, l) {
     .map(([script, from, to, what, check], i) => {
       const [actor, ...rows] = l.scripts[script];
       const location = from
-        ? 'Nối dưới “' +
+        ? 'Nối vào cuối chồng “' +
           spec[rows[0][0]][1]
             .replace('%2', rows[0][2] || '')
             .replace('%1', translations[rows[0][1]] || rows[0][1] || 'cờ xanh')
@@ -256,33 +258,117 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') present(step + 1);
   if (e.key === 'ArrowLeft') present(step - 1);
 });
+function supplied(p, l) {
+  return l.given?.length
+    ? 'Đã có lệnh cho ' + l.given.map((i) => p.actors[i]).join(', ') + '. Em lập trình các nhân vật còn lại.'
+    : 'Cảnh mẫu chưa có lệnh. Mở ghi chú trên từng nhân vật để bắt đầu.';
+}
+function worksheet(p, l, teacher) {
+  const header = `<div class="sheet-id">HUỲNH NGỌC HUỆ &nbsp; / &nbsp; SCRATCH &nbsp; · &nbsp; ${teacher ? 'GIÁO VIÊN' : 'HỌC SINH'} &nbsp; · &nbsp; MỨC ${p.level} &nbsp; · &nbsp; ${duration(p)}</div>
+    <h1>${p.id} &nbsp; ${p.title}</h1>`;
+  if (teacher) {
+    const stacks = l.scripts.flatMap(([actor, ...rows], i) => {
+      if (l.given?.includes(actor)) return [];
+      const cut = l.printBreak?.[i];
+      const render = (part, label = '') =>
+        `<div class="stack"><b>${p.actors[actor]}${label}</b>${part.map((r) => block(r)).join('')}</div>`;
+      return cut
+        ? [render(rows.slice(0, cut), ' · nối tiếp ở cột phải'), render(rows.slice(cut), ' · tiếp theo cột trái')]
+        : [render(rows)];
+    });
+    // WebKitGTK không dàn cột CSS khi in. Chia ở ranh giới chồng lệnh.
+    const weight = stacks.map((s) => 1 + (s.match(/class="block /g) || []).length);
+    const total = weight.reduce((a, b) => a + b);
+    let split = 1,
+      best = Infinity;
+    for (let k = 1; k < weight.length; k++) {
+      const gap = Math.abs(total - 2 * weight.slice(0, k).reduce((a, b) => a + b));
+      if (gap < best) {
+        split = k;
+        best = gap;
+      }
+    }
+    const code = [stacks.slice(0, split), stacks.slice(split)]
+      .map((col) => '<div>' + col.join('') + '</div>')
+      .join('');
+    return (
+      header +
+      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution">${code}</div>
+      <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
+      ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}`
+    );
+  }
+  const hints = new Set();
+  function collect(row) {
+    if (!Array.isArray(row)) return;
+    if (
+      typeof row[0] === 'string' &&
+      spec[row[0]] &&
+      !['flag', 'say', 'tell', 'receive', 'click', 'go'].includes(row[0])
+    )
+      hints.add(spec[row[0]][1].replace(/%\d/g, '…').replace('⚑', 'cờ xanh'));
+    row.forEach(collect);
+  }
+  l.scripts.forEach(collect);
+  const tasks = [
+    'Bấm cờ xanh. ' + (p.control ? p.control + '. ' : '') + p.goal,
+    ...l.score.slice(1, 3),
+    'Chạy lại từ đầu và đối chiếu với hình kết quả.',
+  ];
+  return (
+    header +
+    `<p class="identity">Họ tên ........................................................... Lớp .............. Ngày ......... / ......... / ............</p>
+    <div class="pair">${[0, 2].map((n) => `<figure>${picture(p, n)}<figcaption>${n ? 'Kết quả cần đạt' : 'Cảnh lúc đầu'}</figcaption></figure>`).join('')}</div>
+    <h2>Nhiệm vụ</h2><p>${supplied(p, l)}</p>
+    ${tasks.map((t) => `<div class="task"><i></i>${t}</div>`).join('')}
+    <p class="tips"><b>Khối gợi ý</b> &nbsp; ${[...hints]
+      .slice(-3)
+      .map((t) => `<span>${escapeText(t)}</span>`)
+      .join(' ')}</p>
+    <h2>Kế hoạch của em</h2><div class="rule">Khi nào?</div><div class="rule">Nhân vật làm gì?</div>
+    <h2>Tìm lỗi</h2><div class="rule">Em thấy gì?</div><div class="rule">Em sửa thế nào?</div>
+    <h2>Em tự chấm</h2>${rubric(l)}`
+  );
+}
 function openProject(p) {
   const l = lessons[p.id];
   const tags = `Mức ${p.level} · ${p.topics.join(' · ')}`;
   const title = `${p.id} · ${p.title}`;
-  $('#paper').innerHTML =
-    `<b>HUỲNH NGỌC HUỆ &nbsp; / &nbsp; PHIẾU THỰC HÀNH SCRATCH</b><h1>${title}</h1><p>${tags} · ${p.time} phút</p><p>Họ và tên ................................................................. Lớp ...........</p><h2>Nhiệm vụ</h2><p>Bấm cờ xanh. ${p.goal}</p><h2>Tìm lỗi</h2><p>Chạy bản tìm lỗi. Ghi điều em quan sát được và cách sửa.</p><div class="lines"></div><h2>Thử thách</h2>${extra(l)}<h2>Phiếu chấm</h2>${rubric(l)}<p>Nhận xét ...............................................................................................</p>`;
-  detail.innerHTML = `<div class="bar tools"><a href="#">${icon('back')} Kho dự án</a><button id="print">${icon('print')} In phiếu A4</button></div><div class="heading"><div class="small">Nhóm ${p.index + 1} · ${groups[p.index]}</div><h1>${title}</h1></div><nav>${tabs.map((t) => '<button>' + t + '</button>').join('')}</nav><div id="panel"></div>`;
-  $('#print').onclick = () => window.print();
+  const prepare = (teacher = false) => {
+    $('#paper').innerHTML = worksheet(p, l, teacher);
+  };
+  prepare();
+  detail.innerHTML = `<div class="bar tools"><a href="#">${icon('back')} Kho dự án</a><button id="print">${icon('print')} In phiếu học sinh</button><button id="teacher">${icon('print')} In phiếu giáo viên</button></div><div class="heading"><div class="small">${statusLabel(p)} · Nhóm ${p.index + 1} · ${groups[p.index]}</div><h1>${title}</h1></div><nav>${tabs.map((t) => '<button>' + t + '</button>').join('')}</nav><div id="panel"></div>`;
+  for (const id of ['print', 'teacher'])
+    $('#' + id).onclick = async () => {
+      prepare(id === 'teacher');
+      await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      window.print();
+    };
+  window.onafterprint = () => prepare();
   const buttons = [...detail.querySelectorAll('nav button')];
   function select(i) {
     exitShow();
     buttons.forEach((el, j) => el.setAttribute('aria-pressed', i === j));
-    const download = (bad) =>
-      `<button class="primary" id="download">${icon('down')} Tải ${bad ? 'bản tìm lỗi' : 'dự án'} (.sb3)</button>`;
+    const download = (mode) =>
+      `<button data-download="${mode}" class="${mode === 0 ? 'primary' : ''}">${icon('down')} ${['Tải cảnh mẫu cho học sinh', 'Tải bài hoàn chỉnh', 'Tải bản tìm lỗi'][mode]}</button>`;
     const views = [
       () =>
-        `<article class="overview">${preview(p)}<div>${meta(p)}<h2>${tags}</h2><p>Bấm cờ xanh. ${p.goal}</p><p>Mở Scratch, chọn <b>Tập tin → Tải từ máy tính</b> rồi chọn tệp vừa tải.</p>${download(false)}</div></article>`,
+        `<article class="overview"><div>${picture(p, 0)}<p>${supplied(p, l)}</p></div><div>${meta(p)}<h2>${tags}</h2><p>Bấm cờ xanh. ${p.control ? p.control + '. ' : ''}${p.goal}</p><p>Mở Scratch, chọn <b>Tập tin → Tải từ máy tính</b> rồi chọn tệp vừa tải.</p><div class="downloads">${variants.map((_, i) => download(i)).join('')}</div></div></article>`,
       () =>
-        `<div class="controls"><button id="project">${icon('screen')} Chiếu từng bước</button><div id="pager"><button id="prev">Trước</button><button id="next">Tiếp</button><button id="exit">Thoát</button></div></div>${steps(p, l)}`,
+        `<div class="controls"><button id="project">${icon('screen')} Chiếu từng bước</button><div id="pager"><button id="prev">Trước</button><button id="next">Tiếp</button><button id="exit">Thoát</button></div></div><p>${supplied(p, l)}</p>${steps(p, l)}`,
       () =>
-        `<article><h2>Tìm ${l.count || 1} lỗi trong dự án</h2><p>Bấm cờ xanh. ${p.goal}</p><p>So sánh kết quả với phiếu chấm. Sửa từng lỗi rồi chạy lại.</p>${download(true)}<details><summary>Xem đáp án</summary><p>${l.fix}</p></details></article>`,
+        `<article><h2>Tìm ${l.count || 1} lỗi trong dự án</h2><p>Bấm cờ xanh. ${p.control ? p.control + '. ' : ''}${p.goal}</p><p>So sánh kết quả với phiếu chấm. Sửa từng lỗi rồi chạy lại.</p>${download(2)}<details><summary>Xem đáp án</summary><p>${l.fix}</p></details></article>`,
       () => extra(l),
       () => '<article>' + rubric(l) + '</article>',
     ];
     $('#panel').innerHTML = views[i]();
-    if (i === 0 || i === 2)
-      $('#download').onclick = () => save(pack(p, i === 2), p.id + (i === 2 ? '-tim-loi' : '') + '.sb3');
+    for (const el of detail.querySelectorAll('[data-download]'))
+      el.onclick = () => {
+        const mode = Number(el.dataset.download);
+        save(pack(p, mode), fileName(p, mode));
+      };
     if (i === 1) {
       $('#project').onclick = () => {
         document.body.classList.add('show');

@@ -2,10 +2,10 @@ lessons.S401 = {
   vars: ['Giờ', 'Góc'],
   positions: [[-170, -30]],
   scripts: [
-    [0, ['flag'], ['set', 'Giờ', 6], ['set', 'Góc', 0], ['go', -170, -30]],
+    [0, ['flag'], ['set', 'Giờ', 6], ['set', 'Góc', 0], ['go', -170, -30], ['tell', 'Bấm để đổi giờ!', 1]],
     [
       0,
-      ['key', 'right arrow'],
+      ['click'],
       [
         'if',
         ['<', ['var', 'Giờ'], 18],
@@ -34,12 +34,12 @@ lessons.S401 = {
       'Tạo Giờ và Góc. Chọn 6 giờ làm lúc bắt đầu để mô phỏng ban ngày dài 12 giờ.',
       'Bấm cờ xanh, Giờ bằng 6 và Góc bằng 0.',
     ],
-    [0, 3, 4, 'Đặt Mặt Trời ở chân trời bên trái để biểu diễn bình minh.', 'Kiểm tra vị trí (−170, −30).'],
+    [0, 3, 5, 'Đặt Mặt Trời ở chân trời bên trái để biểu diễn bình minh.', 'Kiểm tra vị trí (−170, −30).'],
     [
       1,
       0,
       2,
-      'Chia nửa vòng 180 độ thành 12 phần. Mỗi lần bấm mũi tên phải tăng 1 giờ và 15 độ rồi phát tin.',
+      'Chia nửa vòng 180 độ thành 12 phần. Mỗi lần bấm Mặt Trời tăng 1 giờ và 15 độ rồi phát tin.',
       'Sau sáu lần nhấn, Giờ bằng 12 và Góc bằng 90.',
     ],
     [

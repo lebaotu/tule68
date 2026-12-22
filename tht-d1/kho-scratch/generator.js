@@ -6,6 +6,11 @@ const menus = {
   KEY_OPTION: 'sensing_keyoptions',
 };
 const spec = {
+  click: ['event_whenthisspriteclicked', 'khi bấm vào nhân vật này'],
+  tell: ['looks_sayforsecs', 'nói %1 trong %2 giây', 'MESSAGE', 'SECS'],
+  pressed: ['sensing_mousedown', 'chuột được nhấn?'],
+  sky: ['looks_backdropnumbername', 'phông nền %1', '#NUMBER_NAME'],
+  together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
   wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],
   back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
   touch: ['sensing_touchingobject', 'đang chạm %1?', 'TOUCHINGOBJECTMENU'],
@@ -176,7 +181,11 @@ function compile(scripts, actor, broken, messages) {
     }
   return blocks;
 }
-function pack(p, broken = false, lesson = lessons[p.id]) {
+const variants = ['1-canh-mau', '2-hoan-chinh', '3-tim-loi'];
+const fileName = (p, mode) => p.id + '-' + variants[mode] + '.sb3';
+function pack(p, mode = 1, lesson = lessons[p.id]) {
+  const broken = mode === 2;
+  const starter = mode === 0;
   if (broken && lesson.bugs) lesson = { ...lesson, scripts: distort(lesson) };
   const files = new Map(),
     messages = {},
@@ -190,6 +199,11 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
   const targets = ['Stage', ...p.actors].map((name, i) => {
     const isStage = i === 0;
     const pixar = p.n && typeof pixarReady === 'function' && pixarReady(p);
+    if (p.n && !pixar) throw Error('Thiếu hình ' + p.id);
+    const obj = prop(p, i - 1);
+    const cx = isStage ? 240 : obj ? obj.w / 2 : pixar ? 160 : 40;
+    const cy = isStage ? 180 : obj ? obj.h / 2 : pixar ? 160 : 40;
+    const coding = lesson.scripts.some((s) => s[0] === i - 1) && !lesson.given?.includes(i - 1);
     const art = pixar
       ? isStage
         ? pixarStage(p, false)
@@ -199,36 +213,62 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
         : isStage
           ? scene(p.index)
           : sprite(p.index, i - 1);
+    const blocks = isStage ? {} : compile(lesson.scripts, i - 1, broken, messages);
     const target = {
       name,
       isStage,
       variables: {},
       lists: {},
       broadcasts: {},
-      blocks: isStage ? {} : compile(lesson.scripts, i - 1, broken, messages),
-      comments: {},
+      blocks: starter && coding ? {} : blocks,
+      comments:
+        starter && coding
+          ? {
+              ['todo' + i]: {
+                blockId: null,
+                x: 24,
+                y: 24,
+                width: 238,
+                height: 94,
+                minimized: false,
+                text:
+                  lesson.notes?.[i - 1] ||
+                  name +
+                    ' · ' +
+                    p.title +
+                    '\n' +
+                    (i === 1 ? p.goal : 'Theo dõi tín hiệu của bạn và đáp lại đúng lúc.'),
+              },
+            }
+          : {},
       currentCostume: 0,
       costumes: [
         asset(art, 'svg', isStage ? 'Sân khấu' : name, {
           bitmapResolution: 1,
-          rotationCenterX: isStage ? 240 : pixar ? 160 : 40,
-          rotationCenterY: isStage ? 180 : pixar ? 160 : 40,
+          rotationCenterX: cx,
+          rotationCenterY: cy,
         }),
       ],
       sounds: [],
       volume: 100,
-      layerOrder: i,
+      layerOrder: lesson.layers?.[i - 1] ?? i,
     };
     if (p.n) {
       target.costumes[0].name = isStage ? 'Ngày' : 'Một';
-      target.costumes.push(
-        asset(pixar ? (isStage ? pixarStage(p, true) : pixarCostume(p, i - 1, 1)) : illustrate(p, i, 1), 'svg', isStage ? 'Đêm' : 'Hai', {
-          bitmapResolution: 1,
-          rotationCenterX: isStage ? 240 : pixar ? 160 : 40,
-          rotationCenterY: isStage ? 180 : pixar ? 160 : 40,
-        }),
-      );
-      if (pixar && !isStage)
+      if (!obj || obj.poses.length > 1)
+        target.costumes.push(
+          asset(
+            pixar ? (isStage ? pixarStage(p, true) : pixarCostume(p, i - 1, 1)) : illustrate(p, i, 1),
+            'svg',
+            isStage ? 'Đêm' : 'Hai',
+            {
+              bitmapResolution: 1,
+              rotationCenterX: cx,
+              rotationCenterY: cy,
+            },
+          ),
+        );
+      if (pixar && !isStage && !obj)
         target.costumes.push(
           asset(pixarCostume(p, i - 1, 2), 'svg', 'Ba', {
             bitmapResolution: 1,
@@ -244,6 +284,11 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
     }
     if (isStage) {
       Object.assign(target, {
+        currentCostume: lesson.scripts.some(
+          (s) => s[1][0] === 'flag' && s[2]?.[0] === 'back' && s[2][1] === 'Đêm',
+        )
+          ? 1
+          : 0,
         broadcasts: messages,
         tempo: 60,
         videoTransparency: 50,
@@ -264,7 +309,7 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
           height: 0,
           x: 6,
           y: 6 + 28 * monitors.length,
-          visible: true,
+          visible: !lesson.hiddenVars?.includes(v),
           sliderMin: 0,
           sliderMax: 100,
           isDiscrete: true,
@@ -276,13 +321,27 @@ function pack(p, broken = false, lesson = lessons[p.id]) {
       Object.assign(target, {
         x,
         y,
-        size: pixar ? 40 : 100,
+        size: lesson.sizes?.[i - 1] || (pixar && !obj ? 40 : 100),
         direction: 90,
         visible: true,
         draggable: false,
-        rotationStyle: 'all around',
+        rotationStyle: lesson.upright ? "don't rotate" : 'all around',
       });
-      if (lesson.bell)
+      // Dùng cả vị trí mở đầu đã ghi trong chồng cờ của bài cũ.
+      for (const [actor, hat, ...rows] of lesson.scripts) {
+        if (actor !== i - 1 || hat[0] !== 'flag') continue;
+        for (const [op, v, w] of rows) {
+          if (op === 'go' && Number.isFinite(v) && Number.isFinite(w)) Object.assign(target, { x: v, y: w });
+          else if (op === 'dir' && Number.isFinite(v)) target.direction = v;
+          else if (op === 'size' && Number.isFinite(v)) target.size = v;
+          else if (op === 'hide' || op === 'show') target.visible = op === 'show';
+          else if (
+            !['clear', 'up', 'set', 'reset', 'wipe', 'wear', 'back', 'say', 'width', 'effect'].includes(op)
+          )
+            break;
+        }
+      }
+      if (lesson.bell && i === 1)
         target.sounds.push(asset(bell(), 'wav', 'Chuông', { rate: 22050, sampleCount: 11025 }));
     }
     return target;
@@ -319,49 +378,48 @@ function describe(row) {
       const arg = choose(args[n - 1], false);
       return Array.isArray(arg)
         ? '(' + describe(arg) + ')'
-        : ({ space: 'cách', _edge_: 'cạnh', _myself_: 'bản thân tôi', _mouse_: 'chuột', COLOR: 'màu' }[arg] ??
-            arg);
+        : ({
+            space: 'trắng',
+            'right arrow': 'mũi tên phải',
+            number: 'số',
+            floor: 'làm tròn xuống',
+            abs: 'giá trị tuyệt đối',
+            _edge_: 'cạnh',
+            _myself_: 'bản thân tôi',
+            _mouse_: 'chuột',
+            COLOR: 'màu',
+          }[arg] ?? arg);
     })
     .replace('⚑', 'cờ xanh');
 }
 function makeLesson(id, l) {
   const p = catalog.find((x) => x.id === id);
-  const { scripts, bugs, hint, tests } = l;
-  const name = {
-    x: 'Tọa độ x',
-    y: 'Tọa độ y',
-    dir: 'Hướng',
-    say: 'Lời nói',
-    wear: 'Số thứ tự trang phục',
-    back: 'Số thứ tự phông nền',
-    lines: 'Số đoạn vẽ',
-    sounds: 'Số âm thanh phát',
-    clones: 'Số bản sao',
-    list: 'Danh sách',
-    tempo: 'Nhịp độ',
-    effect: 'Hiệu ứng màu',
-    seen: 'Lời thoại đã xuất hiện',
-    otherY: 'Tọa độ y của bạn đồng hành',
-    other: 'Tọa độ x của bạn đồng hành',
-    visible: 'Hiện nhân vật',
-  };
-  const answers = Object.entries(tests).map(
-    ([k, v]) => (name[k] || k) + ' đạt kết quả “' + v.replaceAll('_', ' ') + '”',
-  );
-  l.score = [
-    'Bấm cờ xanh rồi dùng phím cách để bắt đầu',
-    answers[0],
-    answers[1],
-    answers[2] || p.goal.replace('Nhấn phím cách. ', ''),
-  ];
+  const { scripts, bugs, hint } = l;
+  // Với bài cần vị trí chuột, cho học sinh thời gian đặt tay sau cờ xanh.
+  const timed = scripts[0].some((r) => r[0] === 'hide');
+  const flag = scripts[0];
+  const start = scripts.find((s) => s[1][0] === 'key');
+  if (start) {
+    const automatic = timed || /\["(mx|my|held)"/.test(JSON.stringify(scripts));
+    start[1] = automatic ? ['receive', 'Bắt đầu'] : ['click'];
+    if (automatic) {
+      flag.push(['say', 'Chuẩn bị trong 2 giây!'], ['wait', 2], ['say', ''], ['send', 'Bắt đầu']);
+      p.control = timed ? 'Chờ hai giây' : 'Đặt con trỏ hoặc chạm trong hai giây đầu';
+    } else {
+      if (!flag.some((r) => r[0] === 'say')) flag.push(['tell', 'Bấm vào mình nhé!', 1]);
+      p.control = 'Bấm ' + p.actors[start[0]];
+    }
+    function touchInput(rows) {
+      if (!Array.isArray(rows)) return;
+      if (rows[0] === 'held') rows.splice(0, 2, 'pressed');
+      else rows.forEach(touchInput);
+    }
+    touchInput(scripts);
+    for (const bug of bugs) touchInput(bug.wrong);
+  }
   const [task, tip] = hint.split(':');
-  l.extra = [
-    [task, tip],
-    [
-      'Thêm chế độ tự kiểm cho “' + p.title + '”.',
-      'Dùng điều kiện để báo đúng khi cả hai tiêu chí cùng đạt. ' + answers.slice(0, 2).join('. ') + '.',
-    ],
-  ];
+  l.score = [p.goal, ...criteria[id].slice(0, 3)];
+  l.extra = [[task + ' · ' + p.title, tip], criteria[id].slice(3)];
   const ranges = scripts.map((s, i) => [i, 0, s.length - 1]);
   while (ranges.length < 4) {
     const j = ranges.reduce((best, r, i) => (r[2] - r[1] > ranges[best][2] - ranges[best][1] ? i : best), 0);
@@ -372,7 +430,7 @@ function makeLesson(id, l) {
   }
   const why = {
     flag: 'chuẩn bị trạng thái ban đầu',
-    key: 'giúp người chơi chủ động bắt đầu',
+    click: 'bắt đầu khi em bấm nhân vật',
     receive: 'phản hồi đúng tín hiệu',
     start: 'điều khiển riêng từng bản sao',
     def: 'dùng lại cùng quy tắc với nhiều dữ liệu',
@@ -414,7 +472,7 @@ function makeLesson(id, l) {
     const row = scripts[i][a + 1],
       last = scripts[i][b];
     const [op, first, second] = last;
-    const shown = (v) => (Array.isArray(v) && typeof v[0]==="string" ? describe(v) : v);
+    const shown = (v) => (Array.isArray(v) && typeof v[0] === 'string' ? describe(v) : v);
     const checks = {
       set: 'Đọc biến ' + first + ' và đối chiếu với ' + shown(second) + '.',
       say: 'So sánh lời thoại với nội dung trong ô nói.',
@@ -436,7 +494,7 @@ function makeLesson(id, l) {
       b,
       'Ghép từ khối “' + describe(row) + '” để ' + (why[row[0]] || 'thực hiện nhiệm vụ của ' + p.title) + '.',
       j === ranges.length - 1
-        ? answers.join('. ') + '.'
+        ? l.score.slice(1).join('. ') + '.'
         : 'Chạy thử chồng lệnh và kiểm tra đến khối “' +
           describe(last) +
           '”. ' +
@@ -497,5 +555,22 @@ function makeLesson(id, l) {
       );
     })
     .join(' ');
+  lessons[id] = l;
+}
+
+// Mỗi đoạn trong Từng bước tham chiếu một phần liên tiếp của chồng lệnh.
+// Không chép lại mã đáp án trong bài giảng hoặc phiếu.
+function sample(id, l) {
+  const p = catalog.find((p) => p.id === id);
+  const offsets = l.scripts.map(() => 0);
+  l.steps = l.guide.map(([i, what, check, end = l.scripts[i].length - 1]) => {
+    const from = offsets[i];
+    offsets[i] = end;
+    return [i, from, end, what, check];
+  });
+  l.count = l.bugs.length;
+  l.vars ??= [];
+  l.upright = true;
+  l.fix = l.bugs.map(({ path, fix }) => p.actors[l.scripts[path[0]][0]] + ' · ' + fix).join(' ');
   lessons[id] = l;
 }

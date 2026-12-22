@@ -5,10 +5,117 @@ const VM = require('scratch-vm'),
   { ScratchStorage } = require('scratch-storage'),
   Zip = require('jszip');
 process.chdir(__dirname);
+if (!process.env.DEBUG_TEST) require('minilog').disable();
 const read = (f) => fs.readFileSync(f, 'utf8');
 const load = (f) => require('node:vm').runInThisContext(read(f), { filename: f });
-for (const f of ['zip.js', 'generator.js', 'art.js', 'catalog.js']) load(f);
-const shapes = new Map();
+for (const f of [
+  'zip.js',
+  'generator.js',
+  'do-hoa/pixar3d/vat-the/index.js',
+  'art.js',
+  'catalog.js',
+  'criteria.js',
+])
+  load(f);
+const pilot = new Set('S002 S059 S102 S152 S207 S253 S305 S352 S410 S460'.split(' '));
+const plan = read('KE_HOACH_500.md')
+  .split('\n')
+  .filter((s) => s.startsWith('| S'))
+  .map((row) =>
+    row
+      .split('|')
+      .slice(1, -1)
+      .map((s) => s.trim()),
+  );
+assert.equal(plan.length, 500);
+assert.equal(new Set(plan.map((r) => r[1])).size, 500);
+for (let i = 0; i < 500; i++) {
+  const row = plan[i];
+  assert(row.length === 10 && row.every(Boolean));
+  assert.equal(row[0], 'S' + String(i + 1).padStart(3, '0'));
+  assert.equal(+row[2], Math.floor(i / 50) + 1);
+}
+for (let i = 0; i < 10; i++)
+  assert.deepEqual(
+    [1, 2, 3, 4, 5].map((l) => plan.filter((r) => +r[2] === i + 1 && +r[3] === l).length),
+    [10, 10, 12, 10, 8],
+  );
+// Dò mã trong bảng vật thể và đối chiếu cả tệp nhúng lẫn các SVG gốc.
+const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
+  .split('\n')
+  .filter((line) => /^\| [a-z]/.test(line))
+  .map((line) =>
+    line
+      .split('|')
+      .slice(1, -1)
+      .map((v) => v.trim()),
+  );
+const existing = inventory.filter((row) => row.length === 8);
+const forecast = inventory.filter((row) => row.length === 4);
+assert.equal(existing.length, 19);
+assert.equal(
+  existing.reduce((n, r) => n + Number(r[6]), 0),
+  22,
+);
+assert.equal(Object.keys(objects).length, existing.length);
+for (const [id, , , size, center, , count, project] of existing) {
+  const obj = objects['@' + id];
+  assert(obj, id);
+  assert.equal(obj.poses.length, +count);
+  assert.equal(size, obj.w + '×' + obj.h);
+  assert.equal(center, obj.w / 2 + ', ' + obj.h / 2);
+  assert(pixarArt[project][0].includes('@' + id));
+}
+const roles = new Map(
+  read('do-hoa/NHU_CAU_VAT_THE.md')
+    .split('\n')
+    .filter((line) => /^\| [^|]+ \| [a-z-]+ \|$/.test(line))
+    .map((line) =>
+      line
+        .split('|')
+        .slice(1, -1)
+        .map((s) => s.trim()),
+    ),
+);
+assert.equal(roles.size, 25);
+for (const name of roles.values()) assert(fs.existsSync('do-hoa/pixar3d/nhan-vat/' + name + '.js'));
+const plannedRows = plan.filter((_, i) => i % 50 >= 10);
+for (const i of [4, 9]) {
+  const normalized = plannedRows.map((row) => foldRule(row[i]));
+  assert.equal(new Set(normalized).size, 400);
+}
+function foldRule(text) {
+  return text.toLowerCase().replace(/\d+/g, '#').replace(/[.,!]/g, '').trim();
+}
+const refs = new Map();
+for (const [id, , , , , cast, items] of plannedRows) {
+  for (const name of cast.split(', ')) assert(roles.has(name.replace(/ [AB]$/, '')), id + ' ' + name);
+  if (items === '—') continue;
+  for (const name of items.split(', ')) {
+    const match = name.match(/^(.+?) (?:\(([a-z-]+)\)|\[dự kiến ([a-z-]+)\])$/);
+    assert(match, name);
+    const code = match[2] || match[3];
+    assert.equal(Boolean(objects['@' + code]), Boolean(match[2]), id + ' ' + code);
+    if (!refs.has(code)) refs.set(code, []);
+    refs.get(code).push(id);
+    assert(
+      forecast.some(([k, v]) => k === code && v === match[1]),
+      name,
+    );
+  }
+}
+assert.equal(refs.size, forecast.length);
+for (const [code, , state, list] of forecast) {
+  assert.equal(state, objects['@' + code] ? 'Đã có' : 'Chưa có');
+  assert.deepEqual(refs.get(code), list.split(', '));
+}
+assert.deepEqual(upgraded, pilot);
+
+const spaceUsers = [];
+
+const shapes = new Map(),
+  frames = {},
+  quiet = new Set();
 function scan(text) {
   const words =
     text
@@ -30,17 +137,21 @@ async function inspect(bytes, p) {
   const stage = targets[0],
     shape = [];
   for (const t of targets) {
-    assert(t.costumes.length >= (p.n ? 2 : 1));
-    if (p.n && !t.isStage)
-      assert.deepEqual(
-        t.costumes.map((a) => a.name),
-        ['Một', 'Hai', 'Ba'],
-      );
-    if (p.n && t.isStage)
-      assert.deepEqual(
-        t.costumes.map((a) => a.name),
-        ['Ngày', 'Đêm'],
-      );
+    if (prop(p, targets.indexOf(t) - 1))
+      assert.equal(t.costumes.length, prop(p, targets.indexOf(t) - 1).poses.length);
+    else {
+      assert(t.costumes.length >= (p.n ? 2 : 1));
+      if (p.n && !t.isStage)
+        assert.deepEqual(
+          t.costumes.map((a) => a.name),
+          ['Một', 'Hai', 'Ba'],
+        );
+      if (p.n && t.isStage)
+        assert.deepEqual(
+          t.costumes.map((a) => a.name),
+          ['Ngày', 'Đêm'],
+        );
+    }
     const procedures = Object.values(t.blocks).filter((b) => b.opcode === 'procedures_prototype');
     for (const proto of procedures) {
       for (const field of JSON.parse(proto.mutation.argumentids)) assert(proto.inputs[field]);
@@ -91,10 +202,9 @@ async function inspect(bytes, p) {
       }
     assert.equal(seen.size, Object.keys(t.blocks).length);
   }
-  shapes.set(p.id, shape);
+  return { shape, targets };
 }
-async function run(p, bytes) {
-  await inspect(bytes, p);
+async function run(p, bytes, capture = false, twice = false, starter = false) {
   const vm = new VM(),
     r = vm.runtime;
   vm.attachStorage(new ScratchStorage());
@@ -104,7 +214,25 @@ async function run(p, bytes) {
     r.audioEngine = null;
   }
   await vm.loadProject(bytes);
+  if (starter) {
+    vm.quit();
+    return;
+  }
   const [stage, a, b] = r.targets;
+  let notes = 0,
+    maxList = 0;
+  const proto = r._primitives.music_playNoteForBeats;
+  if (proto)
+    r._primitives.music_playNoteForBeats = (...args) => {
+      if (!args[1].stackFrame.timer) notes++;
+      return proto(...args);
+    };
+  const addToList = r._primitives.data_addtolist;
+  r._primitives.data_addtolist = (...args) => {
+    const result = addToList(...args);
+    maxList = Math.max(maxList, stage.variables[listId('Dãy')]?.value.length || 0);
+    return result;
+  };
   const value = (name) => stage.variables[variableId(name)].value;
   let time = Date.now(),
     last = '',
@@ -124,7 +252,7 @@ async function run(p, bytes) {
       updateDrawableDirectionScale() {},
       updateDrawableEffect() {},
     };
-  if (p.index === 2)
+  if (p.index === 2 || p.id === 'S002')
     a.sprite.soundBank = {
       playSound() {
         sounds++;
@@ -133,13 +261,24 @@ async function run(p, bytes) {
       setEffects() {},
       stop() {},
     };
+  a.getBoundsForBubble = () => ({ left: a.x - 25, right: a.x + 25, top: a.y + 25, bottom: a.y - 25 });
   if (p.index === 3)
     r.renderer = {
+      pick: () => null,
+      createTextSkin: () => 1,
+      updateTextSkin() {},
+      getNativeSize: () => [480, 360],
+      getCurrentSkinSize: () => [40, 24],
+      updateDrawablePosition() {},
+      destroyDrawable() {},
+      destroySkin() {},
       createPenSkin: () => 1,
       createDrawable: () => 1,
       updateDrawableSkinId() {},
       penPoint() {},
-      penClear() {},
+      penClear() {
+        lines.length = 0;
+      },
       penLine(...args) {
         lines.push(args.slice(2));
       },
@@ -159,31 +298,221 @@ async function run(p, bytes) {
       r._step();
     }
   }
-  function key(key = ' ') {
-    for (const isDown of [true, false]) vm.postIOData('keyboard', { key, isDown });
-    tick(3);
-  }
   function mouse(x, y = 0) {
-    vm.postIOData('mouse', { canvasWidth: 480, canvasHeight: 360, x: x + 240, y: 180 - y });
+    vm.postIOData('mouse', { isDown: true, canvasWidth: 480, canvasHeight: 360, x: x + 240, y: 180 - y });
     tick(5);
   }
-  try {
+  const lesson = lessons[p.id];
+  const sprites = r.targets.slice(1);
+  const [, , c, d, e, f] = sprites;
+  const click = (t = a, n = 4) => {
+    r.startHats('event_whenthisspriteclicked', null, t);
+    tick(n);
+  };
+  const frame = () => ({
+    back: stage.currentCostume,
+    actors: r.targets
+      .slice(1)
+      .filter((t) => t.visible)
+      .map((t) => [
+        p.actors.indexOf(t.getName()),
+        Math.round(t.x),
+        Math.round(t.y),
+        t.currentCostume,
+        t.size,
+        lesson.upright ? 0 : t.direction - 90,
+        t.effects.color,
+      ]),
+    lines: lines.map((row) => row.map(Math.round)),
+    note: /^(Bấm|Chuẩn bị)|[?]$/.test(last) ? '' : last,
+    vars: (lesson.vars || [])
+      .slice(0, 3)
+      .map((k) => k + ' ' + (+value(k) === +value(k) ? Math.round(value(k) * 100) / 100 : value(k))),
+  });
+  const saveFrame = (i) => {
+    if (capture) {
+      const shot = frame();
+      if (i === 2 && !shot.note && !shot.vars.length) shot.note = lesson.score[3];
+      if (i === 1 && !lesson.guide && p.n) shot.note = lesson.score[1];
+      if (i === 2 && p.n && !lesson.guide && /^\d+$/.test(shot.note))
+        shot.note = lesson.score[3] + ' · ' + shot.note;
+      if (i === 1 && p.id === 'S253') shot.note = last;
+      if (i === 1 && !shot.note && !shot.vars.length) shot.note = lesson.score[1];
+      (frames[p.id] ??= [])[i] = shot;
+    }
+  };
+  async function play() {
+    notes = 0;
+    maxList = 0;
+    sounds = 0;
+    lines.length = 0;
+    last = '';
+    log.length = 0;
+    const before = frame();
     vm.greenFlag();
     tick(5);
+    saveFrame(1);
+    if (capture && !log.length && !sounds && JSON.stringify(before) === JSON.stringify(frame())) {
+      tick(20);
+      saveFrame(1);
+      if (!log.length && !sounds && JSON.stringify(before) === JSON.stringify(frame())) quiet.add(p.id);
+    }
+    if (lesson.guide) {
+      switch (p.id) {
+        case 'S002':
+          click(a, 32);
+          saveFrame(1);
+          tick(130);
+          return [
+            a.x === 100,
+            a.y === 58,
+            sounds === 4,
+            a.currentCostume === 0,
+            last === 'Mình lên tới cờ rồi!',
+          ];
+        case 'S059': {
+          click(c, 16);
+          click(c, 4);
+          saveFrame(1);
+          const follows = Math.abs(c.x - a.x - 38) < 2 && Math.abs(c.y - a.y + 26) < 2;
+          tick(110);
+          return [
+            follows,
+            c.x === 113,
+            c.currentCostume === 1,
+            stage.currentCostume === 1,
+            log.includes('Cảm ơn bạn, mai mình gặp nhé!'),
+            last === 'Hẹn mai nhé!',
+          ];
+        }
+        case 'S102':
+          click(a, 8);
+          saveFrame(1);
+          tick(30);
+          return [sounds === 3, b.y === 50, last === 'Mình nghe đủ rồi!'];
+        case 'S152':
+          click(a, 7);
+          saveFrame(1);
+          tick(25);
+          return [
+            lines.length === 2,
+            Math.abs(a.x - 84) < 0.01,
+            Math.abs(a.y + 95) < 0.01,
+            a.direction === 180,
+            last === 'Tìm thấy ngọc rồi!',
+          ];
+        case 'S207': {
+          click(d);
+          const rejected = log.includes('Thẻ trống! Chọn thẻ có số nhé.') && +value('Thẻ') === 0;
+          click(b);
+          saveFrame(1);
+          const small = +value('Lớn') === 9 && last === 'Số lớn là 9';
+          click(c);
+          return [rejected, small, +value('Lớn') === 12, last === 'Số lớn là 12'];
+        }
+        case 'S253': {
+          const dark = stage.currentCostume === 1;
+          saveFrame(1);
+          click();
+          const lit = stage.currentCostume === 0 && last === 'Đọc được rồi!';
+          click();
+          const slept = stage.currentCostume === 1 && last === 'Mình ngủ đây!';
+          click();
+          return [dark, lit, slept, stage.currentCostume === 0];
+        }
+        case 'S305': {
+          tick(235);
+          const lost = last === 'Rùa thắng! Thử lại nhé!' && b.x >= 144;
+          vm.greenFlag();
+          tick(36);
+          for (let n = 0; n < 7; n++) {
+            click(d, 5);
+            if (n === 3) saveFrame(1);
+          }
+          tick(16);
+          return [
+            lost,
+            a.x >= 144,
+            b.x < 144,
+            +value('Giây') > 0,
+            +value('Đang đua') === 0,
+            last === 'Thỏ thắng!',
+          ];
+        }
+        case 'S352': {
+          click(c);
+          const wrong = +value('Điểm') === 0 && last === 'Chờ qua cửa mặt trời trước nhé!';
+          for (let i = 0; i < 5; i++) {
+            click(b, 1);
+            click(c, 1);
+          }
+          const locked = +value('Điểm') === 0 && stage.currentCostume === 0;
+          tick(20);
+          saveFrame(1);
+          click(b);
+          const first = +value('Điểm') === 1 && stage.currentCostume === 1;
+          click(c, 38);
+          click(c, 1);
+          return [wrong, locked, first, +value('Điểm') === 2, a.x === 66, log.includes('Đủ hai điểm rồi!')];
+        }
+        case 'S410': {
+          click(f);
+          const invalid = last === 'Chọn quãng đường lớn hơn 0 nhé!' && a.x === -165;
+          click(d, 5);
+          click(e, 5);
+          click(d, 5);
+          tick(27);
+          const held = +value('Km') === 3 && a.x === 0 && +value('Phút') === 15;
+          click(e, 2);
+          saveFrame(1);
+          tick(60);
+          const short = +value('Phút') === 20 && log.includes('Nghỉ 5 phút');
+          click(e, 110);
+          return [
+            invalid,
+            held,
+            short,
+            +value('Phút') === 45,
+            a.x === 164,
+            last === 'Đến trường sau 45 phút!',
+          ];
+        }
+        case 'S460':
+          click(a, 87);
+          saveFrame(1);
+          tick(170);
+          return [
+            stage.variables[listId('Dãy')].value.join() === 'B,A,C',
+            +value('Trùng') === 1,
+            c.y === 100 && d.y === 100 && e.y === -113 && f.y === 100,
+            last === '3 vé mới, 1 vé trùng',
+          ];
+      }
+    }
+
     if (p.n) {
       const l = lessons[p.id];
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
       a.isTouchingObject = (target) =>
         target === '_edge_' ? Math.abs(a.x) >= 210 : Math.hypot(a.x - b.x, a.y - b.y) < 45;
       a.isTouchingColor = () => Math.abs(a.x - 100) < 30 && Math.abs(a.y - 60) < 30;
+      const initial = { startX: a.x };
+      for (const k of l.vars) initial['start' + k] = value(k);
       mouse(100, 60);
-      vm.postIOData('keyboard', { key: 'ArrowRight', isDown: true });
-      key();
-      tick(50);
+      click(a, 1);
+      const early = p.control.startsWith('Đặt') ? 60 : 3;
+      tick(early);
+      const middle = { midX: a.x, midY: a.y, midVisible: +a.visible };
+      saveFrame(1);
+      tick(88 - early);
       r.emit('ANSWER', '6');
       await new Promise((resolve) => setImmediate(resolve));
       tick(240);
       const state = {
+        ...initial,
+        ...middle,
+        maxList,
+        notes,
         x: a.x,
         y: a.y,
         dir: a.direction,
@@ -201,8 +530,8 @@ async function run(p, bytes) {
         list: stage.variables[listId('Dãy')]?.value.join(','),
       };
       for (const v of l.vars) state[v] = value(v);
-      return Object.entries(l.tests).map(([k, v]) => {
-        v = v.replaceAll('_', ' ');
+      return Object.entries({ ...l.tests, ...checkpoints[p.id] }).map(([k, v]) => {
+        v = String(v).replaceAll('_', ' ');
         const ok =
           k === 'seen' ? log.includes(v) : String(state[k]) === v || Math.abs(+state[k] - Number(v)) < 0.01;
         if (!ok && process.env.DEBUG_TEST) console.log(p.id, k, v, state[k]);
@@ -211,25 +540,26 @@ async function run(p, bytes) {
     }
     switch (p.id) {
       case 'S001':
-        key();
+        click();
         tick(32);
+        saveFrame(1);
         const east = a.x === 140 && a.y < 0;
         tick(35);
         return [east, a.y === 80, last === 'Đã cập bến!'];
       case 'S051':
-        key();
+        click();
         tick(50);
         return [a.size === 150, log.includes('Nắng lên rồi!'), last === 'Mình đã lớn!'];
       case 'S101':
-        key();
+        click();
         tick(100);
         return [sounds === 2, value('Nhịp') === 2, a.direction === 90, last === 'Hết một ô nhịp!'];
       case 'S151':
-        key();
+        click();
         tick(50);
         return [lines.length === 4, Math.abs(a.x + 80) < 0.01, Math.abs(a.y - 80) < 0.01, a.direction === 90];
       case 'S201':
-        key();
+        click();
         r.emit('ANSWER', '4');
         await new Promise((resolve) => setImmediate(resolve));
         tick(5);
@@ -243,7 +573,7 @@ async function run(p, bytes) {
       case 'S301':
         for (let i = 0; i < 260; i++) {
           const x = value('Điểm') === 1 && i < 110 ? (b.x > 0 ? -200 : 200) : b.x;
-          vm.postIOData('mouse', { canvasWidth: 480, canvasHeight: 360, x: x + 240, y: 180 });
+          vm.postIOData('mouse', { isDown: true, canvasWidth: 480, canvasHeight: 360, x: x + 240, y: 180 });
           tick();
         }
         return [a.y === -120, !b.visible, value('Điểm') === 2, last === 'Bạn hứng được 2 sao!'];
@@ -252,22 +582,29 @@ async function run(p, bytes) {
         const first = clones() === 3;
         for (const x of [-130, 0, 130]) mouse(x, -70);
         tick(10);
+        saveFrame(1);
         const second = +value('Tầng') === 2 && clones() === 3;
         for (const x of [-130, 0, 130]) mouse(x, 70);
         tick(10);
         const won = value('Điểm') === 6 && last === 'Đủ sáu viên!';
+        saveFrame(2);
         mouse(200, 140);
         vm.greenFlag();
         tick(620);
         return [first, second, won, last === 'Hết giờ!' && clones() === 0];
       }
       case 'S401':
-        for (let i = 0; i < 6; i++) key('ArrowRight');
+        for (let i = 0; i < 6; i++) click();
+        saveFrame(1);
         const noon = Math.abs(a.x) < 0.01 && a.y === 120;
-        for (let i = 0; i < 7; i++) key('ArrowRight');
-        return [noon, value('Giờ') === 18, Math.abs(a.x - 170) < 0.01];
+        for (let i = 0; i < 7; i++) click();
+        const sunset = value('Giờ') === 18 && Math.abs(a.x - 170) < 0.01;
+        saveFrame(2);
+        vm.greenFlag();
+        tick(5);
+        return [noon, sunset, a.x === -170];
       case 'S451':
-        key();
+        click();
         tick(90);
         return [
           value('Thứ tự') === 6,
@@ -278,6 +615,45 @@ async function run(p, bytes) {
       default:
         throw Error(p.id);
     }
+  }
+  try {
+    saveFrame(0);
+    const good = await play();
+    if (!['S351', 'S401'].includes(p.id)) saveFrame(2);
+    capture = false;
+    if (twice) {
+      const again = await play();
+      if (!again.every(Boolean)) console.log('Lượt hai', p.id, again);
+      assert(again.every(Boolean), p.id);
+      if (p.id === 'S305') {
+        vm.greenFlag();
+        tick(36);
+        vm.postIOData('keyboard', { key: 'ArrowRight', isDown: true });
+        tick(225);
+        vm.postIOData('keyboard', { key: 'ArrowRight', isDown: false });
+        assert.equal(last, 'Thỏ thắng!');
+        const finish = [a.x, b.x, value('Giây')];
+        click(d, 12);
+        assert.deepEqual([a.x, b.x, value('Giây')], finish);
+        vm.greenFlag();
+        tick(3);
+        click(d, 3);
+        assert.equal(+value('Bước'), 0);
+        tick(30);
+        const offset = log.length;
+        for (let i = 0; i < 6; i++) click(d, 3);
+        for (let i = 0; i < 250 && b.x < 135; i++) tick();
+        assert.deepEqual([a.x, b.x], [105, 135]);
+        click(d, 20);
+        assert.deepEqual(log.slice(offset), ['Hòa nhau!']);
+        const tie = [a.x, b.x, value('Giây')];
+        assert.deepEqual(tie.slice(0, 2), [150, 150]);
+        click(d, 24);
+        assert.deepEqual([a.x, b.x, value('Giây')], tie);
+        assert.equal(+value('Đang đua'), 0);
+      }
+    }
+    return good;
   } finally {
     Date.now = realNow;
     r.renderer = null;
@@ -286,83 +662,234 @@ async function run(p, bytes) {
     vm.quit();
   }
 }
-function similarity(a, b) {
-  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  a.forEach((s, i) => {
-    const next = [i + 1];
-    b.forEach((t, j) => next.push(Math.min(row[j] + (s !== t), row[j + 1] + 1, next[j] + 1)));
-    row = next;
-  });
-  return 1 - row[b.length] / Math.max(a.length, b.length);
+// Quan sát độc lập ngay sau cờ, giữa đường đi hoặc ở đích.
+const checkpoints = {
+  S003: { midX: 130 },
+  S004: { midY: 60 },
+  S005: { startX: -100 },
+  S007: { startX: -100 },
+  S052: { seen: 'Chào_ngày_mới' },
+  S053: { midVisible: 0 },
+  S054: { seen: 'Đi_học_nhé' },
+  S055: { Màu: 90 },
+  S057: { wear: 2 },
+  S103: { notes: 3 },
+  S104: { tempo: 120 },
+  S105: { notes: 4 },
+  S107: { notes: 2 },
+  S153: { x: -80 },
+  S154: { x: 90 },
+  S156: { dir: 90 },
+  S157: { y: 60 },
+  S202: { seen: 'Bao_nhiêu_viên?' },
+  S203: { say: 360 },
+  S204: { seen: 'Số_bạn?' },
+  S205: { seen: 'Đến_số_nào?' },
+  S206: { say: 5 },
+  S252: { x: 210 },
+  S254: { dir: 90 },
+  S255: { startNhịp: 0 },
+  S256: { say: 1 },
+  S257: { 'Bán kính': 130 },
+  S258: { startMàu: 0 },
+  S302: { x: 100 },
+  S304: { seen: 'Mã_số?' },
+  S307: { wear: 2 },
+  S354: { startĐiểm: 0 },
+  S402: { startGiờ: 16 },
+  S403: { startNước: 10 },
+  S404: { say: '60m' },
+  S405: { list: 'Hai,Ba,Tư,Năm,Sáu,Bảy,Chủ_nhật' },
+  S407: { Rộng: 4 },
+  S408: { list: '' },
+  S453: { maxList: 2 },
+  S454: { maxList: 2 },
+  S456: { list: '' },
+};
+
+const bounds = [[0], [8, 15, 2], [15, 28, 2], [25, 45, 3], [40, 75, 4], [60, 120, 5]];
+const stepsSeen = new Set(),
+  challenges = new Set();
+const weak = [],
+  repeated = [],
+  failed = [];
+let bugCount = 0;
+async function check(p) {
+  load('data/' + p.id + '.js');
+  const l = lessons[p.id];
+  if (p.n) {
+    const [chars, bg] = pixarArt[p.id];
+    load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
+    for (const name of chars) if (!objects[name]) load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
+    assert(pixarReady(p));
+  }
+  scan(JSON.stringify(l));
+  const row = plan[Number(p.id.slice(1)) - 1];
+  assert.equal(p.title, row[1]);
+  assert.equal(p.level, +row[3]);
+  if (pilot.has(p.id)) assert(l.guide);
+  if (l.scripts.some((s) => s[1][1] === 'space')) {
+    spaceUsers.push(p.id);
+    assert(l.scripts.some((s) => s[1][0] === 'click'));
+  }
+  assert(l.steps.length >= 4 && l.steps.length <= 10 && l.extra.length === 2 && l.score.length === 4);
+  const given = l.given || [];
+  if (p.level <= 3) assert(!given.length);
+  const rebuilt = l.scripts.map((s) => (given.includes(s[0]) ? s : [s[0]]));
+  for (const [i, start, end] of l.steps) {
+    assert(!given.includes(l.scripts[i][0]));
+    assert.equal(rebuilt[i].length - 1, start);
+    assert(end > start);
+    rebuilt[i].push(...l.scripts[i].slice(start + 1, end + 1));
+  }
+  assert.deepEqual(rebuilt, l.scripts);
+  for (const [title] of l.extra) {
+    assert(!challenges.has(title), title);
+    challenges.add(title);
+  }
+  const guide = l.steps.map((row) => row.slice(3)).join();
+  assert(!stepsSeen.has(guide));
+  stepsSeen.add(guide);
+  const bytes = variants.map((_, i) => pack(p, i));
+  const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
+  if (p.n)
+    assert.deepEqual(
+      Array.from(row[6].matchAll(/\(([a-z-]+)\)/g), (m) => '@' + m[1]),
+      pixarArt[p.id][0].filter((name) => name.startsWith('@')),
+      p.id,
+    );
+  const planned = row[5]
+    .split(', ')
+    .concat(row[6] === '—' ? [] : row[6].split(', ').map((name) => name.replace(/ \(.+\)$/, '')));
+  assert.deepEqual(
+    planned.sort(),
+    full.targets
+      .slice(1)
+      .map((t) => t.name)
+      .sort(),
+  );
+  for (const [i, t] of start.targets.entries()) {
+    const target = full.targets[i];
+    const { comments, blocks, ...rest } = t;
+    const { comments: _, blocks: answer, ...assets } = target;
+    assert.deepEqual(rest, assets);
+    assert.deepEqual(blocks, given.includes(i - 1) ? answer : {});
+    const assembled = given.includes(i - 1) || i === 0 ? blocks : compile(rebuilt, i - 1, false, {});
+    assert.deepEqual(assembled, answer);
+    if (!given.includes(i - 1) && Object.keys(answer).length) assert(Object.values(comments)[0].text);
+  }
+  await run(p, bytes[0], false, false, true);
+  const [min, max, n] = bounds[p.level];
+  const count = full.targets.flatMap((t) => Object.values(t.blocks)).filter((b) => !b.shadow).length;
+  const sizeOK = count >= min && count <= max && p.actors.length >= n;
+  if (!sizeOK) weak.push(p.id);
+  if (l.guide || ['S054', 'S303'].includes(p.id) || (Number(p.id.slice(1)) - 1) % 50 >= 10)
+    assert(sizeOK, p.id + ' ' + count);
+  const key = JSON.stringify(full.shape);
+  if (shapes.has(key)) repeated.push([shapes.get(key), p.id]);
+  shapes.set(key, p.id);
+  const good = await run(p, bytes[1], true, true);
+  assert(good.every(Boolean), p.id + JSON.stringify(good));
+  assert(good.length >= 3);
+  const broken = await run(p, bytes[2]);
+  assert(broken.includes(false), 'Bản tìm lỗi ' + p.id);
+  const bugs = l.bugs || [];
+  const faults = JSON.stringify(l.scripts).match(/"correct":/g)?.length || 0;
+  assert.equal(bugs.length + faults, l.count || 1);
+  assert((l.count || 1) <= 3);
+  for (const [j, bug] of [...bugs, ...Array(faults).fill(null)].entries()) {
+    const partial = { ...l, bugs: bug ? [bug] : [] };
+    const isolated = pack(p, 2, {
+      ...partial,
+      scripts: bug ? JSON.parse(JSON.stringify(l.scripts), (_, v) => choose(v, false)) : l.scripts,
+    });
+    const result = await run(p, isolated);
+    assert(result.includes(false), p.id + ' lỗi ' + (j + 1) + ' không lộ');
+    bugCount++;
+  }
+  const repair = distort({ ...l, bugs });
+  for (const { path, kind } of bugs) {
+    const i = path.at(-1),
+      parent = (a) => path.slice(0, -1).reduce((t, k) => t[k], a);
+    const rows = parent(repair),
+      old = parent(l.scripts);
+    if (kind === 'omit') rows.splice(i, 0, old[i]);
+    else if (kind === 'swap') [rows[i], rows[i + 1]] = [rows[i + 1], rows[i]];
+    else if (kind === 'out') rows[i][2].push(rows.splice(i + 1, 1)[0]);
+    else rows[i] = old[i];
+  }
+  assert.deepEqual(repair, l.scripts);
+  const fixed = pack(p, 1, { ...l, scripts: repair });
+  assert.deepEqual((await inspect(fixed, p)).targets, full.targets);
+  assert((await run(p, fixed)).every(Boolean));
+  console.log(p.id, count, good.length, 'điều kiện');
 }
 (async () => {
-  for (const f of ['app.js', 'index.html', 'catalog.js', 'generator.js', 'art.js']) scan(read(f));
-  assert.doesNotMatch(read('style.css'), /blur\s*\(|backdrop-filter|https?:/i);
+  for (const file of [
+    'app.js',
+    'catalog.js',
+    'generator.js',
+    'art.js',
+    'index.html',
+    'criteria.js',
+    'KE_HOACH_500.md',
+  ])
+    scan(read(file));
+  assert.doesNotMatch(read('style.css'), /repeating-linear-gradient|backdrop-filter|https?:/i);
   assert.doesNotMatch(read('index.html') + read('app.js'), /https?:|fetch\s*\(/i);
   for (const p of catalog) {
-    console.log('Kiểm', p.id);
-    load('data/' + p.id + '.js');
-    if (p.n) {
-      const row = pixarArt[p.id];
-      assert(row, p.id + ' thiếu bảng đồ họa');
-      load('do-hoa/pixar3d/phong-nen/' + row[1] + '.js');
-      for (const c of row[0]) load('do-hoa/pixar3d/nhan-vat/' + c + '.js');
-      assert(pixarReady(p), p.id + ' chưa nạp đủ hình Pixar');
-    }
-    const lesson = lessons[p.id];
-    scan(JSON.stringify(lesson));
-    const { steps, scripts, fix } = lesson;
-    assert(steps.length >= 4 && steps.length <= 10 && lesson.extra.length === 2 && lesson.score.length === 4);
-    scripts.forEach((s, i) =>
-      assert.deepEqual(
-        steps.filter(([index]) => index === i).flatMap(([, start, end]) => s.slice(1).slice(start, end)),
-        s.slice(1),
-      ),
-    );
-    const count = lesson.count || 1;
-    const numeric = JSON.stringify(scripts).match(/"correct":/g)?.length || 0;
-    assert.equal(count, numeric + (lesson.bugs?.length || 0));
-    assert(count >= (p.level >= 3 ? 2 : 1) && count <= 3);
-    const complete = pack(p),
-      broken = pack(p, true);
-    const good = await run(p, complete),
-      bad = await run(p, broken);
-    // Phục hồi từng thao tác theo đường dẫn được dùng để in đáp án.
-    const repair = JSON.parse(JSON.stringify(lesson.bugs ? distort(lesson) : scripts), (_, v) => v);
-    for (const { path, kind } of lesson.bugs || []) {
-      const i = path.at(-1),
-        parent = (a) => path.slice(0, -1).reduce((t, k) => t[k], a);
-      const rows = parent(repair),
-        old = parent(scripts);
-      if (kind === 'omit') rows.splice(i, 0, old[i]);
-      else if (kind === 'swap') [rows[i], rows[i + 1]] = [rows[i + 1], rows[i]];
-      else if (kind === 'out') rows[i][2].push(rows.splice(i + 1, 1)[0]);
-      else rows[i] = old[i];
-    }
-    const fixedBytes = pack(p, false, { ...lesson, scripts: repair });
-    const project = async (bytes) => (await Zip.loadAsync(bytes)).file('project.json').async('string');
-    assert.equal(await project(fixedBytes), await project(complete));
-    const fixed = await run(p, fixedBytes);
-    console.log(p.id, good, bad, fixed);
-    assert(good.length >= 2 && good.every(Boolean) && bad.includes(false) && fixed.every(Boolean), p.id);
-  }
-  for (let g = 0; g < 10; g++) {
-    const group = catalog.filter((p) => p.index === g);
-    assert.deepEqual(
-      group.map((p) => p.id),
-      Array.from({ length: 10 }, (_, i) => 'S' + String(g * 50 + i + 1).padStart(3, '0')),
-    );
-    assert(group.filter((p) => !lessons[p.id].bugs?.length).length <= group.length / 4);
-    for (let i = 2; i < group.length; i++) {
-      for (const target of [0, 1])
-        assert.notEqual(illustrate(group[i], target, 0), illustrate(group[i - 1], target, 0));
+    if (process.env.ONLY && !process.env.ONLY.includes(p.id)) continue;
+    try {
+      await check(p);
+    } catch (e) {
+      failed.push(p.id);
+      console.error(
+        'FAIL',
+        p.id,
+        String(e).slice(0, 350),
+        (e.stack || '')
+          .split('\n')
+          .filter((x) => x.includes('test.cjs'))
+          .slice(0, 2),
+      );
     }
   }
-  const pairs = [];
-  for (const [id, a] of shapes)
-    for (const [other, b] of shapes) if (id < other && similarity(a, b) >= 0.8) pairs.push([id, other]);
-  console.log('Cặp giống từ 80%:', pairs);
-  assert.equal(pairs.length, 0);
+  console.log({ weak, repeated, quiet: [...quiet], failed, bugCount });
+  if (failed.length) process.exitCode = 1;
+  assert.equal(repeated.length, 0);
+  assert.equal(quiet.size, 0);
+  assert(spaceUsers.length <= catalog.length * 0.15);
+  if (!process.env.ONLY) {
+    assert.equal(new Set(catalog.map((p) => p.id)).size, catalog.length);
+    for (const id of pilot) assert(lessons[id]?.guide);
+    assert(weak.every((id) => (Number(id.slice(1)) - 1) % 50 < 10 && !pilot.has(id)));
+    if (!process.argv.includes('--sample'))
+      assert.equal(
+        weak.length,
+        0,
+        weak.length + ' bài chưa đủ số khối hoặc nhân vật theo mức. Xem danh sách weak.',
+      );
+  }
+  if (!process.env.ONLY && !failed.length) {
+    if (process.env.RECORD)
+      fs.writeFileSync(
+        'frames.js',
+        'const frames = {\n' +
+          Object.entries(frames)
+            .map(([k, v]) => '  ' + k + ': ' + JSON.stringify(v))
+            .join(',\n') +
+          '\n};\n',
+      );
+    else {
+      const saved = require('node:vm').runInNewContext(read('frames.js') + ';JSON.stringify(frames)');
+      const existing = JSON.parse(saved);
+      assert.equal(Object.keys(existing).length, catalog.length);
+      for (const p of catalog) {
+        assert.equal(existing[p.id].length, 3);
+        assert.deepEqual(existing[p.id][0], frames[p.id][0], p.id + ' · Cảnh mẫu đã thay đổi');
+      }
+    }
+  }
 })().catch((e) => {
   console.error(e);
   process.exitCode = 1;

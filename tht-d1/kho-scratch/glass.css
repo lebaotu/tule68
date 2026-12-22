@@ -69,6 +69,7 @@ footer {
   border: 1px solid var(--g-brd); color: var(--g-ink);
   box-shadow: inset 0 1px 0 var(--g-brd), var(--g-shadow);
 }
+.card { background: var(--g-input); }
 .card:hover { border-color: #d99a1e; }
 html[data-glass='light'] .card, html[data-glass='light'] article,
 html[data-glass='light'] #filters { background: var(--g-input); }
