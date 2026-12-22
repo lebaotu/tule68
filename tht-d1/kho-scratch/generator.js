@@ -1,0 +1,484 @@
+// Mỗi hàng khai báo mã Scratch, nhãn hiển thị và các đầu vào theo thứ tự.
+const menus = {
+  COSTUME: 'looks_costume',
+  BACKDROP: 'looks_backdrops',
+  TOUCHINGOBJECTMENU: 'sensing_touchingobjectmenu',
+  KEY_OPTION: 'sensing_keyoptions',
+};
+const spec = {
+  wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],
+  back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
+  touch: ['sensing_touchingobject', 'đang chạm %1?', 'TOUCHINGOBJECTMENU'],
+  color: ['sensing_touchingcolor', 'đang chạm màu %1?', 'COLOR'],
+  held: ['sensing_keypressed', 'phím %1 được bấm?', 'KEY_OPTION'],
+  push: ['data_addtolist', 'thêm phần tử %1 vào trong %2', 'ITEM', '#LIST'],
+  del: ['data_deleteoflist', 'xóa phần tử thứ %1 của %2', 'INDEX', '#LIST'],
+  wipe: ['data_deletealloflist', 'xóa hết tất cả trong liệt kê %1', '#LIST'],
+  param: ['argument_reporter_string_number', '%1', '#VALUE'],
+  def: ['procedures_definition', 'định nghĩa %1 %2', 'custom_block', 'label'],
+  use: ['procedures_call', '%1 %2', 'procedure', 'arg'],
+  note: ['music_playNoteForBeats', 'phát nốt %1 trong %2 nhịp', 'NOTE', 'BEATS'],
+  rest: ['music_restForBeats', 'nghỉ %1 nhịp', 'BEATS'],
+  tempo: ['music_setTempo', 'đặt nhịp độ bằng %1', 'TEMPO'],
+  mod: ['operator_mod', '%1 chia lấy dư %2', 'NUM1', 'NUM2'],
+  round: ['operator_round', 'làm tròn %1', 'NUM'],
+
+  flag: ['event_whenflagclicked', 'Khi bấm vào ⚑'],
+  key: ['event_whenkeypressed', 'khi bấm phím %1', '#KEY_OPTION'],
+  receive: ['event_whenbroadcastreceived', 'khi nhận %1', '#BROADCAST_OPTION'],
+  send: ['event_broadcastandwait', 'phát tin %1 và đợi', 'BROADCAST_INPUT'],
+  go: ['motion_gotoxy', 'đi tới điểm x: %1 y: %2', 'X', 'Y'],
+  glide: ['motion_glidesecstoxy', 'lướt trong %1 giây tới điểm x: %2 y: %3', 'SECS', 'X', 'Y'],
+  x: ['motion_setx', 'đặt x bằng %1', 'X'],
+  dx: ['motion_changexby', 'thay đổi x một lượng %1', 'DX'],
+  dy: ['motion_changeyby', 'thay đổi y một lượng %1', 'DY'],
+  pos: ['motion_xposition', 'tọa độ x'],
+  height: ['motion_yposition', 'tọa độ y'],
+  dir: ['motion_pointindirection', 'đặt hướng bằng %1', 'DIRECTION'],
+  move: ['motion_movesteps', 'di chuyển %1 bước', 'STEPS'],
+  turn: ['motion_turnright', 'xoay ↻ %1 độ', 'DEGREES'],
+  say: ['looks_say', 'nói %1', 'MESSAGE'],
+  show: ['looks_show', 'hiện'],
+  hide: ['looks_hide', 'ẩn'],
+  size: ['looks_setsizeto', 'đặt kích thước thành %1 %', 'SIZE'],
+  grow: ['looks_changesizeby', 'đổi kích thước một lượng %1', 'CHANGE'],
+  effect: ['looks_seteffectto', 'đặt hiệu ứng %1 bằng %2', '#EFFECT', 'VALUE'],
+  play: ['sound_playuntildone', 'phát âm thanh %1 đến hết', 'SOUND_MENU'],
+  clear: ['pen_clear', 'Xóa tất cả'],
+  up: ['pen_penUp', 'nhấc bút'],
+  down: ['pen_penDown', 'đặt bút'],
+  width: ['pen_setPenSizeTo', 'đặt kích thước bút vẽ bằng %1', 'SIZE'],
+  ask: ['sensing_askandwait', 'hỏi %1 và đợi', 'QUESTION'],
+  answer: ['sensing_answer', 'trả lời'],
+  mx: ['sensing_mousex', 'tọa độ x con trỏ chuột'],
+  my: ['sensing_mousey', 'tọa độ y con trỏ chuột'],
+  timer: ['sensing_timer', 'đồng hồ bấm giờ'],
+  reset: ['sensing_resettimer', 'đặt lại đồng hồ bấm giờ'],
+  wait: ['control_wait', 'đợi %1 giây', 'DURATION'],
+  repeat: ['control_repeat', 'lặp lại %1', 'TIMES', 'SUBSTACK'],
+  until: ['control_repeat_until', 'lặp lại cho đến khi %1', 'CONDITION', 'SUBSTACK'],
+  loop: ['control_forever', 'liên tục', 'SUBSTACK'],
+  if: ['control_if', 'nếu %1 thì', 'CONDITION', 'SUBSTACK'],
+  either: ['control_if_else', 'nếu %1 thì', 'CONDITION', 'SUBSTACK', 'SUBSTACK2'],
+  clone: ['control_create_clone_of', 'tạo bản sao của %1', 'CLONE_OPTION'],
+  start: ['control_start_as_clone', 'khi tôi bắt đầu là một bản sao'],
+  remove: ['control_delete_this_clone', 'xóa bản sao này'],
+  set: ['data_setvariableto', 'đặt %1 thành %2', '#VARIABLE', 'VALUE'],
+  add: ['data_changevariableby', 'thay đổi %1 một lượng %2', '#VARIABLE', 'VALUE'],
+  item: ['data_itemoflist', 'phần tử thứ %1 của %2', 'INDEX', '#LIST'],
+  length: ['data_lengthoflist', 'kích thước của %1', '#LIST'],
+  define: ['procedures_definition', 'định nghĩa %1', 'custom_block'],
+  call: ['procedures_call', '%1', 'procedure'],
+  join: ['operator_join', 'kết hợp %1 %2', 'STRING1', 'STRING2'],
+  math: ['operator_mathop', '%1 của %2', '#OPERATOR', 'NUM'],
+  random: ['operator_random', 'lấy ngẫu nhiên từ %1 đến %2', 'FROM', 'TO'],
+};
+for (const [sign, name] of Object.entries({
+  '+': 'add',
+  '-': 'subtract',
+  '×': 'multiply',
+  '/': 'divide',
+  '>': 'gt',
+  '<': 'lt',
+  '=': 'equals',
+  hoặc: 'or',
+})) {
+  const prefix = ['+', '-', '×', '/'].includes(sign) ? 'NUM' : 'OPERAND';
+  spec[sign] = ['operator_' + name, '%1 ' + sign + ' %2', prefix + '1', prefix + '2'];
+}
+const fault = (correct, wrong) => ({ correct, wrong });
+const choose = (arg, broken) => (arg?.correct !== undefined ? arg[broken ? 'wrong' : 'correct'] : arg);
+const variableId = (name) => 'v_' + name;
+const listId = (name) => 'l_' + name;
+const messageId = (name) => 'm_' + name;
+function compile(scripts, actor, broken, messages) {
+  const blocks = {};
+  let count = 0;
+  function create(opcode, parent, shadow = false) {
+    const id = 'a' + actor + 'b' + ++count;
+    blocks[id] = { opcode, parent, shadow, topLevel: !parent, next: null, inputs: {}, fields: {} };
+    return id;
+  }
+  function chain(rows, parent) {
+    let first, last;
+    for (const row of rows) {
+      const id = build(row, last || parent);
+      if (last) blocks[last].next = id;
+      else first = id;
+      last = id;
+    }
+    return first;
+  }
+  function build([key, ...args], parent) {
+    const [opcode, , ...slots] = spec[key];
+    const id = create(opcode, parent);
+    const b = blocks[id];
+    slots.forEach((slot, i) => {
+      const v = choose(args[i], broken);
+      if (slot === 'label') return;
+      if (menus[slot]) {
+        const sub = create(menus[slot], id, true);
+        blocks[sub].fields[slot] = [v];
+        b.inputs[slot] = [1, sub];
+      } else if (slot === 'COLOR') b.inputs.COLOR = [1, [9, v]];
+      else if (slot.startsWith('#')) {
+        const field = slot.slice(1);
+        if (field === 'BROADCAST_OPTION') messages[messageId(v)] = v;
+        const ref = { VARIABLE: variableId, LIST: listId, BROADCAST_OPTION: messageId }[field];
+        b.fields[field] = ref ? [v, ref(v)] : [v];
+      } else if (slot.startsWith('SUBSTACK')) {
+        b.inputs[slot] = [2, chain(v, id)];
+      } else if (slot === 'custom_block' || slot === 'procedure') {
+        const mutation = { tagName: 'mutation', children: [], proccode: v, argumentids: '[]', warp: 'false' };
+        const arg = key === 'def' || key === 'use';
+        if (arg) {
+          mutation.proccode += ' %s';
+          mutation.argumentids = '["arg"]';
+        }
+        if (key === 'define' || key === 'def') {
+          const proto = create('procedures_prototype', id, true);
+          blocks[proto].mutation = { ...mutation, argumentnames: '[]', argumentdefaults: '[]' };
+          if (arg) {
+            const input = create('argument_reporter_string_number', proto, true);
+            blocks[input].fields.VALUE = [args[1]];
+            blocks[proto].inputs.arg = [1, input];
+            Object.assign(blocks[proto].mutation, {
+              argumentnames: JSON.stringify([args[1]]),
+              argumentdefaults: '[""]',
+            });
+          }
+          b.inputs[slot] = [1, proto];
+        } else b.mutation = mutation;
+      } else if (slot === 'BROADCAST_INPUT') {
+        messages[messageId(v)] = v;
+        b.inputs[slot] = [1, [11, v, messageId(v)]];
+      } else if (slot === 'CLONE_OPTION' || slot === 'SOUND_MENU') {
+        const sub = create(key === 'clone' ? 'control_create_clone_of_menu' : 'sound_sounds_menu', id, true);
+        blocks[sub].fields[slot] = [v];
+        b.inputs[slot] = [1, sub];
+      } else {
+        const string = /^(ITEM|arg|MESSAGE|QUESTION|VALUE|OPERAND.|STRING.)$/.test(slot);
+        const type = string ? 10 : slot === 'TIMES' ? 6 : slot === 'DIRECTION' ? 8 : 4;
+        if (Array.isArray(v)) {
+          const expr = v[0] === 'var' ? [12, v[1], variableId(v[1])] : build(v, id);
+          b.inputs[slot] =
+            slot === 'CONDITION' || key === 'hoặc' ? [2, expr] : [3, expr, [type, string ? '' : '0']];
+        } else b.inputs[slot] = [1, [type, String(v)]];
+      }
+    });
+    return id;
+  }
+  let x = 36;
+  for (const [index, ...rows] of scripts)
+    if (index === actor) {
+      Object.assign(blocks[chain(rows, null)], { x, y: 40 });
+      x += Math.max(410, JSON.stringify(rows).length * 3);
+    }
+  return blocks;
+}
+function pack(p, broken = false, lesson = lessons[p.id]) {
+  if (broken && lesson.bugs) lesson = { ...lesson, scripts: distort(lesson) };
+  const files = new Map(),
+    messages = {},
+    monitors = [];
+  function asset(data, format, name, props) {
+    const assetId = typeof data === 'string' ? D1Zip.md5Str(data) : D1Zip.md5Bytes(data);
+    const md5ext = assetId + '.' + format;
+    files.set(md5ext, data);
+    return { assetId, md5ext, dataFormat: format, name, ...props };
+  }
+  const targets = ['Stage', ...p.actors].map((name, i) => {
+    const isStage = i === 0;
+    const art = p.n ? illustrate(p, i, 0) : isStage ? scene(p.index) : sprite(p.index, i - 1);
+    const target = {
+      name,
+      isStage,
+      variables: {},
+      lists: {},
+      broadcasts: {},
+      blocks: isStage ? {} : compile(lesson.scripts, i - 1, broken, messages),
+      comments: {},
+      currentCostume: 0,
+      costumes: [
+        asset(art, 'svg', isStage ? 'Sân khấu' : name, {
+          bitmapResolution: 1,
+          rotationCenterX: isStage ? 240 : 40,
+          rotationCenterY: isStage ? 180 : 40,
+        }),
+      ],
+      sounds: [],
+      volume: 100,
+      layerOrder: i,
+    };
+    if (p.n) {
+      target.costumes[0].name = isStage ? 'Ngày' : 'Một';
+      target.costumes.push(
+        asset(illustrate(p, i, 1), 'svg', isStage ? 'Đêm' : 'Hai', {
+          bitmapResolution: 1,
+          rotationCenterX: isStage ? 240 : 40,
+          rotationCenterY: isStage ? 180 : 40,
+        }),
+      );
+      if (i === 1 && lesson.music)
+        for (const [j, title] of ['Gõ', 'Sáo', 'Ting'].entries())
+          target.sounds.push(
+            asset(bell([196, 523, 1046][j]), 'wav', title, { rate: 22050, sampleCount: 11025 }),
+          );
+    }
+    if (isStage) {
+      Object.assign(target, {
+        broadcasts: messages,
+        tempo: 60,
+        videoTransparency: 50,
+        videoState: 'off',
+        textToSpeechLanguage: null,
+      });
+      for (const v of lesson.vars || []) {
+        const id = variableId(v);
+        target.variables[id] = [v, 0];
+        monitors.push({
+          id,
+          mode: 'default',
+          opcode: 'data_variable',
+          params: { VARIABLE: v },
+          spriteName: null,
+          value: 0,
+          width: 0,
+          height: 0,
+          x: 6,
+          y: 6 + 28 * monitors.length,
+          visible: true,
+          sliderMin: 0,
+          sliderMax: 100,
+          isDiscrete: true,
+        });
+      }
+      for (const [v, values] of Object.entries(lesson.lists || {})) target.lists[listId(v)] = [v, values];
+    } else {
+      const [x, y] = lesson.positions?.[i - 1] || [0, 0];
+      Object.assign(target, {
+        x,
+        y,
+        size: 100,
+        direction: 90,
+        visible: true,
+        draggable: false,
+        rotationStyle: 'all around',
+      });
+      if (lesson.bell)
+        target.sounds.push(asset(bell(), 'wav', 'Chuông', { rate: 22050, sampleCount: 11025 }));
+    }
+    return target;
+  });
+  const project = {
+    targets,
+    monitors,
+    extensions: lesson.pen ? ['pen'] : lesson.music ? ['music'] : [],
+    meta: { semver: '3.0.0', vm: '5.0.300', agent: 'Kho Scratch D1' },
+  };
+  files.set('project.json', JSON.stringify(project));
+  return D1Zip.buildZipBytes(Array.from(files, ([name, data]) => ({ name, data })));
+}
+// Các phép sửa theo đường dẫn tới khối, áp dụng từ cuối về đầu để giữ chỉ số.
+function distort(l) {
+  const copy = JSON.parse(JSON.stringify(l.scripts));
+  for (const { path, kind, wrong } of [...l.bugs].reverse()) {
+    const at = path.slice(0, -1).reduce((a, i) => a[i], copy),
+      i = path.at(-1);
+    if (kind === 'omit') at.splice(i, 1);
+    else if (kind === 'swap') [at[i], at[i + 1]] = [at[i + 1], at[i]];
+    else if (kind === 'out') {
+      const row = at[i];
+      at.splice(i + 1, 0, row[2].pop());
+    } else at[i] = wrong;
+  }
+  return copy;
+}
+function describe(row) {
+  const [op, ...args] = row;
+  if (op === 'var') return args[0];
+  return spec[op][1]
+    .replace(/%(\d)/g, (_, n) => {
+      const arg = choose(args[n - 1], false);
+      return Array.isArray(arg)
+        ? '(' + describe(arg) + ')'
+        : ({ space: 'cách', _edge_: 'cạnh', _myself_: 'bản thân tôi', _mouse_: 'chuột', COLOR: 'màu' }[arg] ??
+            arg);
+    })
+    .replace('⚑', 'cờ xanh');
+}
+function makeLesson(id, l) {
+  const p = catalog.find((x) => x.id === id);
+  const { scripts, bugs, hint, tests } = l;
+  const name = {
+    x: 'Tọa độ x',
+    y: 'Tọa độ y',
+    dir: 'Hướng',
+    say: 'Lời nói',
+    wear: 'Số thứ tự trang phục',
+    back: 'Số thứ tự phông nền',
+    lines: 'Số đoạn vẽ',
+    sounds: 'Số âm thanh phát',
+    clones: 'Số bản sao',
+    list: 'Danh sách',
+    tempo: 'Nhịp độ',
+    effect: 'Hiệu ứng màu',
+    seen: 'Lời thoại đã xuất hiện',
+    otherY: 'Tọa độ y của bạn đồng hành',
+    other: 'Tọa độ x của bạn đồng hành',
+    visible: 'Hiện nhân vật',
+  };
+  const answers = Object.entries(tests).map(
+    ([k, v]) => (name[k] || k) + ' đạt kết quả “' + v.replaceAll('_', ' ') + '”',
+  );
+  l.score = [
+    'Bấm cờ xanh rồi dùng phím cách để bắt đầu',
+    answers[0],
+    answers[1],
+    answers[2] || p.goal.replace('Nhấn phím cách. ', ''),
+  ];
+  const [task, tip] = hint.split(':');
+  l.extra = [
+    [task, tip],
+    [
+      'Thêm chế độ tự kiểm cho “' + p.title + '”.',
+      'Dùng điều kiện để báo đúng khi cả hai tiêu chí cùng đạt. ' + answers.slice(0, 2).join('. ') + '.',
+    ],
+  ];
+  const ranges = scripts.map((s, i) => [i, 0, s.length - 1]);
+  while (ranges.length < 4) {
+    const j = ranges.reduce((best, r, i) => (r[2] - r[1] > ranges[best][2] - ranges[best][1] ? i : best), 0);
+    const [i, a, b] = ranges[j],
+      mid = Math.ceil((a + b) / 2);
+    if (mid === b) throw Error(id);
+    ranges.splice(j, 1, [i, a, mid], [i, mid, b]);
+  }
+  const why = {
+    flag: 'chuẩn bị trạng thái ban đầu',
+    key: 'giúp người chơi chủ động bắt đầu',
+    receive: 'phản hồi đúng tín hiệu',
+    start: 'điều khiển riêng từng bản sao',
+    def: 'dùng lại cùng quy tắc với nhiều dữ liệu',
+    repeat: 'thực hiện đủ số lượt',
+    until: 'dừng khi đạt điều kiện',
+    if: 'chỉ thực hiện khi điều kiện đúng',
+    either: 'xử lý cả hai trường hợp',
+    set: 'lưu kết quả cho bước tiếp theo',
+    say: 'cho người xem biết kết quả',
+    go: 'xác định vị trí trên sân khấu',
+    send: 'đồng bộ hai chồng lệnh',
+    ask: 'lấy dữ liệu từ bàn phím',
+    note: 'tạo cao độ cho giai điệu',
+    back: 'báo hiệu chuyển cảnh',
+    wear: 'thay đổi dáng nhân vật',
+    add: 'cập nhật bộ đếm',
+    down: 'ghi lại đường đi',
+    up: 'di chuyển mà không thêm nét',
+    wait: 'giúp người xem theo kịp',
+    wipe: 'tránh dữ liệu cũ',
+    move: 'tiến theo hướng hiện tại',
+    dx: 'dịch ngang mà vẫn giữ nguyên độ cao',
+    dy: 'thay đổi độ cao mà vẫn giữ nguyên vị trí ngang',
+    turn: 'đổi hướng trước khi đi tiếp',
+    dir: 'chọn hướng xuất phát',
+    glide: 'giúp người xem thấy đường đi đến đích',
+    play: 'nghe hết âm trước khi chuyển sang thao tác kế tiếp',
+    tempo: 'quy định số nhịp trong một phút',
+    hide: 'giấu nhân vật trong lúc chuyển cảnh',
+    show: 'đưa nhân vật trở lại sân khấu',
+    effect: 'biểu diễn trạng thái bằng màu sắc',
+    clear: 'xóa nét cũ trước khi vẽ',
+    push: 'lưu các phần tử theo thứ tự',
+    del: 'loại phần tử đã xử lý',
+    reset: 'bắt đầu tính thời gian từ 0',
+    use: 'áp dụng quy tắc đã định nghĩa',
+  };
+  l.steps = ranges.map(([i, a, b], j) => {
+    const row = scripts[i][a + 1],
+      last = scripts[i][b];
+    const [op, first, second] = last;
+    const shown = (v) => (Array.isArray(v) && typeof v[0]==="string" ? describe(v) : v);
+    const checks = {
+      set: 'Đọc biến ' + first + ' và đối chiếu với ' + shown(second) + '.',
+      say: 'So sánh lời thoại với nội dung trong ô nói.',
+      wear: 'Kiểm tra trang phục hiện tại có tên ' + first + '.',
+      back: 'Quan sát phông ' + first + ' trên sân khấu.',
+      dx: 'So với trước đó, x thay đổi ' + shown(first) + ' còn y giữ nguyên.',
+      dy: 'So với trước đó, y thay đổi ' + shown(first) + ' còn x giữ nguyên.',
+      push: 'Mở danh sách ' + second + ' và xem phần tử cuối.',
+      hide: 'Kiểm tra nhân vật đã biến mất.',
+      show: 'Kiểm tra nhân vật đã xuất hiện.',
+      play: 'Nghe trọn âm ' + first + ' trước khi chuyển bước.',
+      if: 'Thử một lần thỏa điều kiện và một lần không thỏa, so sánh kết quả.',
+      either: 'Đổi dữ liệu để lần lượt chạy cả hai nhánh.',
+      wipe: 'Kiểm tra danh sách ' + first + ' đã trống.',
+    };
+    return [
+      i,
+      a,
+      b,
+      'Ghép từ khối “' + describe(row) + '” để ' + (why[row[0]] || 'thực hiện nhiệm vụ của ' + p.title) + '.',
+      j === ranges.length - 1
+        ? answers.join('. ') + '.'
+        : 'Chạy thử chồng lệnh và kiểm tra đến khối “' +
+          describe(last) +
+          '”. ' +
+          (checks[op] ||
+            (last[0] === 'repeat'
+              ? 'Đếm đủ ' + describe(last).slice(8) + ' lượt.'
+              : last[0] === 'go'
+                ? 'Đối chiếu hai tọa độ trên sân khấu.'
+                : 'Quan sát ' + p.actors[scripts[i][0]] + ' khi khối sáng lên.')),
+    ];
+  });
+  l.fix = bugs
+    .map(({ path, kind, wrong }, j) => {
+      const parent = path.slice(0, -1).reduce((a, i) => a[i], scripts),
+        i = path.at(-1),
+        r = parent[i],
+        label = describe(r);
+      const script = scripts[path[0]];
+      return (
+        j +
+        1 +
+        '. ' +
+        p.actors[script[0]] +
+        ', chồng “' +
+        describe(script[1]) +
+        '”. ' +
+        (kind === 'omit'
+          ? (r[0] === 'set' && script[1][0] === 'flag'
+              ? 'Quên đặt lại biến khi bắt đầu nên lần chạy sau có thể dùng số cũ. Thêm “'
+              : 'Thiếu thao tác nên kết quả chưa đủ. Thêm “') +
+            label +
+            '” sau “' +
+            describe(parent[i - 1] || script[1]) +
+            '”.'
+          : kind === 'swap'
+            ? 'Thứ tự bị đảo. Đặt “' +
+              label +
+              '” trước “' +
+              describe(parent[i + 1]) +
+              '” để thao tác đúng lúc.'
+            : kind === 'out'
+              ? 'Khối “' +
+                describe(r[2].at(-1)) +
+                '” chỉ chạy một lần. Kéo vào cuối vòng lặp “' +
+                label +
+                '”.'
+              : 'Đổi “' +
+                describe(wrong) +
+                '” thành “' +
+                label +
+                '” vì ' +
+                {
+                  condition: 'điều kiện chọn sai trường hợp',
+                  variable: 'đang dùng nhầm biến',
+                  message: 'bên nhận không nhận được tin',
+                }[kind] +
+                '.')
+      );
+    })
+    .join(' ');
+  lessons[id] = l;
+}

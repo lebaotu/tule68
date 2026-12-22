@@ -1,0 +1,31 @@
+makeLesson('S405', {
+  scripts: [
+    [0, ['flag'], ['wipe', 'Dãy']],
+    [
+      0,
+      ['key', 'space'],
+      ['push', 'Hai', 'Dãy'],
+      ['push', 'Ba', 'Dãy'],
+      ['push', 'Tư', 'Dãy'],
+      ['push', 'Năm', 'Dãy'],
+      ['push', 'Sáu', 'Dãy'],
+      ['push', 'Bảy', 'Dãy'],
+      ['push', 'Chủ nhật', 'Dãy'],
+      ['ask', 'Sau mấy ngày?'],
+      ['set', 'Vị', ['+', 1, ['mod', ['answer'], 7]]],
+      ['say', ['item', ['var', 'Vị'], 'Dãy']],
+    ],
+  ],
+  vars: ['Vị'],
+  lists: { Dãy: [] },
+  pen: false,
+  music: false,
+  bugs: [{ path: [1, 8], kind: 'omit' }],
+  count: 1,
+  tests: { Vị: '7', say: 'Chủ_nhật' },
+  hint: 'Tuần mới:Thử sau 8 ngày.',
+  positions: [
+    [0, 0],
+    [100, 60],
+  ],
+});

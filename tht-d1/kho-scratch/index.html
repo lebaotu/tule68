@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kho dự án Scratch • Huỳnh Ngọc Huệ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#"
+          ><img src="../assets/logo-truong.png" width="54" height="54" alt="" /><span
+            >TRƯỜNG TIỂU HỌC<strong>HUỲNH NGỌC HUỆ</strong></span
+          ></a
+        >
+        <label id="mode"
+          ><span></span
+          ><select aria-label="Giao diện" id="theme">
+            <option value="light">Sáng</option>
+            <option value="dark">Tối</option>
+            <option value="auto">Tự động</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">TIN HỌC TRẺ &nbsp; / &nbsp; BẢNG D1</div>
+            <h1>Kho dự án <em>Scratch</em></h1>
+            <p>Tải bài mẫu, ghép từng khối lệnh và thử tài tìm lỗi.</p>
+          </div>
+          <img src="hero.svg" alt="" width="388" height="190" />
+        </div>
+        <div id="filters">
+          <label class="search"
+            ><span></span
+            ><input type="search" id="query" placeholder="Tìm tên hoặc mã dự án" aria-label="Tìm dự án"
+          /></label>
+          <select id="group" aria-label="Nhóm">
+            <option value="">Tất cả nhóm</option>
+          </select>
+          <select id="level" aria-label="Mức">
+            <option value="">Mọi mức</option>
+          </select>
+          <select id="grade" aria-label="Lớp">
+            <option value="">Mọi lớp</option>
+          </select>
+          <select id="topic" aria-label="Kiến thức">
+            <option value="">Kiến thức</option>
+          </select>
+        </div>
+        <div class="bar result">
+          <h2 id="total" aria-live="polite"></h2>
+          <button id="reset">Xóa bộ lọc</button><button id="bundle"></button>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="detail" hidden></section>
+      <section id="paper"></section>
+    </main>
+    <footer>
+      <div class="wrap bar"><span>Tác giả: Lê Bảo Tú</span><span>Chức vụ: Giáo viên Tin học</span></div>
+    </footer>
+    <script src="zip.js"></script>
+    <script src="catalog.js"></script>
+    <script src="generator.js"></script>
+    <script src="art.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
