@@ -118,4 +118,7 @@ lessons.S351 = {
   ],
 };
 
-lessons.S351.count=2; lessons.S351.bugs=[{kind:'omit',path:[0, 9]}]; lessons.S351.fix+=' Thiếu thông báo kết quả. Sau khi hiện Ngọc, thêm khối nếu Điểm bằng 6 thì nói Đủ sáu viên, nếu không nói Hết giờ.';
+lessons.S351.count = 2;
+lessons.S351.bugs = [{ kind: 'omit', path: [0, 9] }];
+lessons.S351.fix +=
+  ' Thiếu thông báo kết quả. Sau khi hiện Ngọc, thêm khối nếu Điểm bằng 6 thì nói Đủ sáu viên, nếu không nói Hết giờ.';

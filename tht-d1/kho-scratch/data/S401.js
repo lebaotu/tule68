@@ -63,4 +63,7 @@ lessons.S401 = {
   ],
 };
 
-lessons.S401.count=2; lessons.S401.bugs=[{kind:'omit',path:[0, 4]}]; lessons.S401.fix+=' Mặt Trời không về chân trời khi chơi lại. Sau phần đặt Góc, thêm lệnh đi tới (−170, −30).';
+lessons.S401.count = 2;
+lessons.S401.bugs = [{ kind: 'omit', path: [0, 4] }];
+lessons.S401.fix +=
+  ' Mặt Trời không về chân trời khi chơi lại. Sau phần đặt Góc, thêm lệnh đi tới (−170, −30).';

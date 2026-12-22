@@ -30,7 +30,11 @@ async function inspect(bytes, p) {
   const stage = targets[0],
     shape = [];
   for (const t of targets) {
-    assert(t.costumes.length);
+    assert(t.costumes.length >= (p.n ? 2 : 1));
+    const procedures = Object.values(t.blocks).filter((b) => b.opcode === 'procedures_prototype');
+    for (const proto of procedures) {
+      for (const field of JSON.parse(proto.mutation.argumentids)) assert(proto.inputs[field]);
+    }
     for (const a of [...t.costumes, ...t.sounds]) {
       const data = await zip.file(a.md5ext).async('nodebuffer');
       assert.equal(crypto.createHash('md5').update(data).digest('hex'), a.assetId);
@@ -47,8 +51,16 @@ async function inspect(bytes, p) {
       seen.add(id);
       assert.equal(b.parent, parent);
       shape.push(b.opcode);
+      if (b.opcode === 'procedures_call') {
+        const definition = procedures.find((d) => d.mutation.proccode === b.mutation.proccode);
+        assert(definition);
+        for (const field of JSON.parse(definition.mutation.argumentids)) assert(b.inputs[field]);
+      }
       for (const [k, values] of Object.entries(b.fields)) {
         const [name, ref] = values;
+        if (k === 'COSTUME') assert(t.costumes.some((a) => a.name === name));
+        if (k === 'BACKDROP') assert(stage.costumes.some((a) => a.name === name));
+        if (k === 'TOUCHINGOBJECTMENU' && !name.startsWith('_')) assert(targets.some((a) => a.name === name));
         if (k === 'VARIABLE') assert.equal(stage.variables[ref][0], name);
         if (k === 'LIST') assert.equal(stage.lists[ref][0], name);
         if (k === 'SOUND_MENU') assert(t.sounds.some((a) => a.name === name));
@@ -76,7 +88,11 @@ async function run(p, bytes) {
   const vm = new VM(),
     r = vm.runtime;
   vm.attachStorage(new ScratchStorage());
-  if(p.n&&p.index===2){r.audioEngine={decodeSoundPlayer:async()=>({})};await vm.extensionManager.loadExtensionURL("music");r.audioEngine=null;}
+  if (p.n && p.index === 2) {
+    r.audioEngine = { decodeSoundPlayer: async () => ({}) };
+    await vm.extensionManager.loadExtensionURL('music');
+    r.audioEngine = null;
+  }
   await vm.loadProject(bytes);
   const [stage, a, b] = r.targets;
   const value = (name) => stage.variables[variableId(name)].value;
@@ -98,7 +114,7 @@ async function run(p, bytes) {
       updateDrawableDirectionScale() {},
       updateDrawableEffect() {},
     };
-  if (p.index===2)
+  if (p.index === 2)
     a.sprite.soundBank = {
       playSound() {
         sounds++;
@@ -107,7 +123,7 @@ async function run(p, bytes) {
       setEffects() {},
       stop() {},
     };
-  if (p.index===3)
+  if (p.index === 3)
     r.renderer = {
       createPenSkin: () => 1,
       createDrawable: () => 1,
@@ -144,22 +160,43 @@ async function run(p, bytes) {
   try {
     vm.greenFlag();
     tick(5);
-    if(p.n){
-      const l=lessons[p.id];
+    if (p.n) {
+      const l = lessons[p.id];
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
-      a.isTouchingObject=(target)=>target==='_edge_'?Math.abs(a.x)>=210:Math.hypot(a.x-b.x,a.y-b.y)<45;
-      a.isTouchingColor=()=>Math.abs(a.x-100)<30&&Math.abs(a.y-60)<30;
-      mouse(100,60);
-      vm.postIOData('keyboard',{key:'ArrowRight',isDown:true});
-      key();tick(50);
-      r.emit('ANSWER','6');await new Promise(resolve=>setImmediate(resolve));tick(240);
-      const state={x:a.x,y:a.y,dir:a.direction,other:b?.x,wear:a.currentCostume+1,back:stage.currentCostume+1,say:last,effect:a.effects.color,clones:r.targets.filter(t=>!t.isOriginal).length,lines:lines.length,sounds,tempo:stage.tempo,visible:+a.visible,list:stage.variables[listId('Dãy')]?.value.join(',')};
-      for(const v of l.vars)state[v]=value(v);
-      return Object.entries(l.tests).map(([k,v])=>{
-       v=v.replaceAll('_',' ');
-       const ok=k==='seen'?log.includes(v):String(state[k])===v||Math.abs(+state[k]-Number(v))<.01;
-       if(!ok&&process.env.DEBUG_TEST)console.log(p.id,k,v,state[k]);
-       return ok;
+      a.isTouchingObject = (target) =>
+        target === '_edge_' ? Math.abs(a.x) >= 210 : Math.hypot(a.x - b.x, a.y - b.y) < 45;
+      a.isTouchingColor = () => Math.abs(a.x - 100) < 30 && Math.abs(a.y - 60) < 30;
+      mouse(100, 60);
+      vm.postIOData('keyboard', { key: 'ArrowRight', isDown: true });
+      key();
+      tick(50);
+      r.emit('ANSWER', '6');
+      await new Promise((resolve) => setImmediate(resolve));
+      tick(240);
+      const state = {
+        x: a.x,
+        y: a.y,
+        dir: a.direction,
+        otherY: b?.y,
+        other: b?.x,
+        wear: a.currentCostume + 1,
+        back: stage.currentCostume + 1,
+        say: last,
+        effect: a.effects.color,
+        clones: r.targets.filter((t) => !t.isOriginal).length,
+        lines: lines.length,
+        sounds,
+        tempo: stage.tempo,
+        visible: +a.visible,
+        list: stage.variables[listId('Dãy')]?.value.join(','),
+      };
+      for (const v of l.vars) state[v] = value(v);
+      return Object.entries(l.tests).map(([k, v]) => {
+        v = v.replaceAll('_', ' ');
+        const ok =
+          k === 'seen' ? log.includes(v) : String(state[k]) === v || Math.abs(+state[k] - Number(v)) < 0.01;
+        if (!ok && process.env.DEBUG_TEST) console.log(p.id, k, v, state[k]);
+        return ok;
       });
     }
     switch (p.id) {
@@ -253,7 +290,8 @@ function similarity(a, b) {
   assert.doesNotMatch(read('style.css'), /blur\s*\(|backdrop-filter|https?:/i);
   assert.doesNotMatch(read('index.html') + read('app.js'), /https?:|fetch\s*\(/i);
   for (const p of catalog) {
-    console.log('Kiểm',p.id);load('data/' + p.id + '.js');
+    console.log('Kiểm', p.id);
+    load('data/' + p.id + '.js');
     const lesson = lessons[p.id];
     scan(JSON.stringify(lesson));
     const { steps, scripts, fix } = lesson;
@@ -264,26 +302,44 @@ function similarity(a, b) {
         s.slice(1),
       ),
     );
-    const count=lesson.count||1;
-    assert(count>=(p.level>=3?2:1)&&count<=3);
-    const complete=pack(p),broken=pack(p,true);
-    const good=await run(p,complete),bad=await run(p,broken);
+    const count = lesson.count || 1;
+    const numeric = JSON.stringify(scripts).match(/"correct":/g)?.length || 0;
+    assert.equal(count, numeric + (lesson.bugs?.length || 0));
+    assert(count >= (p.level >= 3 ? 2 : 1) && count <= 3);
+    const complete = pack(p),
+      broken = pack(p, true);
+    const good = await run(p, complete),
+      bad = await run(p, broken);
     // Phục hồi từng thao tác theo đường dẫn được dùng để in đáp án.
-    const repair=JSON.parse(JSON.stringify(lesson.bugs?distort(lesson):scripts),(_,v)=>v);
-    for(const {path,kind} of lesson.bugs||[]){
-      const i=path.at(-1),parent=a=>path.slice(0,-1).reduce((t,k)=>t[k],a);
-      const rows=parent(repair),old=parent(scripts);
-      if(kind==='omit')rows.splice(i,0,old[i]);
-      else if(kind==='swap')[rows[i],rows[i+1]]=[rows[i+1],rows[i]];
-      else if(kind==='out')rows[i][2].push(rows.splice(i+1,1)[0]);
-      else rows[i]=old[i];
+    const repair = JSON.parse(JSON.stringify(lesson.bugs ? distort(lesson) : scripts), (_, v) => v);
+    for (const { path, kind } of lesson.bugs || []) {
+      const i = path.at(-1),
+        parent = (a) => path.slice(0, -1).reduce((t, k) => t[k], a);
+      const rows = parent(repair),
+        old = parent(scripts);
+      if (kind === 'omit') rows.splice(i, 0, old[i]);
+      else if (kind === 'swap') [rows[i], rows[i + 1]] = [rows[i + 1], rows[i]];
+      else if (kind === 'out') rows[i][2].push(rows.splice(i + 1, 1)[0]);
+      else rows[i] = old[i];
     }
-    const fixedBytes=pack(p,false,{...lesson,scripts:repair});
-    const project=async bytes=>(await Zip.loadAsync(bytes)).file('project.json').async('string');
-    assert.equal(await project(fixedBytes),await project(complete));
-    const fixed=await run(p,fixedBytes);
+    const fixedBytes = pack(p, false, { ...lesson, scripts: repair });
+    const project = async (bytes) => (await Zip.loadAsync(bytes)).file('project.json').async('string');
+    assert.equal(await project(fixedBytes), await project(complete));
+    const fixed = await run(p, fixedBytes);
     console.log(p.id, good, bad, fixed);
     assert(good.length >= 2 && good.every(Boolean) && bad.includes(false) && fixed.every(Boolean), p.id);
+  }
+  for (let g = 0; g < 10; g++) {
+    const group = catalog.filter((p) => p.index === g);
+    assert.deepEqual(
+      group.map((p) => p.id),
+      Array.from({ length: 10 }, (_, i) => 'S' + String(g * 50 + i + 1).padStart(3, '0')),
+    );
+    assert(group.filter((p) => !lessons[p.id].bugs?.length).length <= group.length / 4);
+    for (let i = 2; i < group.length; i++) {
+      for (const target of [0, 1])
+        assert.notEqual(illustrate(group[i], target, 0), illustrate(group[i - 1], target, 0));
+    }
   }
   const pairs = [];
   for (const [id, a] of shapes)

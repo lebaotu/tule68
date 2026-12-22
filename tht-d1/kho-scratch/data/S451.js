@@ -90,4 +90,6 @@ lessons.S451 = {
   ],
 };
 
-lessons.S451.count=2; lessons.S451.bugs=[{kind:'omit',path:[1, 5]}]; lessons.S451.fix+=' Máy đọc không báo đã xong. Thêm câu nói Đã kiểm tra xong sau vòng lặp.';
+lessons.S451.count = 2;
+lessons.S451.bugs = [{ kind: 'omit', path: [1, 5] }];
+lessons.S451.fix += ' Máy đọc không báo đã xong. Thêm câu nói Đã kiểm tra xong sau vòng lặp.';
