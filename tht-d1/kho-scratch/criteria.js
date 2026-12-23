@@ -226,7 +226,7 @@ const criteria = {
   S202: [
     'Chọn 6 được 3',
     'Chọn 10 được 5',
-    'Lời nói khớp ô Mỗi',
+    'Hai đĩa cùng số kẹo như bạn đọc',
     'Kẹo còn dư',
     'Tính phần dư khi chia số kẹo cho 2.',
   ],
@@ -274,7 +274,7 @@ const criteria = {
   ],
   S210: [
     'Bắt đầu với 0 và 1',
-    'Sau sáu lượt A là 8',
+    'Ở chấm đỏ A bằng 8',
     'Số kế tiếp B là 13',
     'Ghi nhật ký dãy',
     'Thêm A vào danh sách sau từng lượt.',

@@ -6,6 +6,8 @@ Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng l
 
 - **32/80** · S003, S004, S005, S006, S007, S008, S009, S010, S052, S053, S054, S055, S056, S057, S058, S060, S103, S104, S105, S106, S107, S108, S109, S110, S153, S154, S155, S156, S157, S158, S159, S160. Đã chạy sân khấu 32 bài từ chuyển động tới bút vẽ. Thêm mốc trực quan, sửa hành động của nhân vật phụ và hướng dẫn chơi lại. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
 
+- **42/80** · S202, S203, S204, S205, S206, S208, S209, S210, S252, S254. S202 chia kẹo thật, S203–S210 dùng vị trí tay, bậc số và từng lần chạm. Kiểm cả hai giá trị và thử bấm lại. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
 ### Nhật ký trước khi D kiểm
 
 

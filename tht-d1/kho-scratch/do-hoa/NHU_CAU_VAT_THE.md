@@ -103,14 +103,14 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 
 ## Đợt 1 · Tài nguyên tạm
 
-Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 19 mã, 19 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
+Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 25 mã, 29 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
 
 | Mã | Tên | Khung | Tâm | Trạng thái | Vùng chạm | Bài |
 |---|---|---|---|---|---|---|
 | chon2 | Chọn 2 | 90×62 | 45, 31 | Chọn 2 | Phần tô đặc | S057, S203, S209 |
-| chon4 | Chọn 4 | 90×62 | 45, 31 | Chọn 4 | Phần tô đặc | S205, S210, S260, S310, S353, S355, S357, S404, S407, S455 |
+| chon4 | Chọn 4 | 90×62 | 45, 31 | Chọn 4 | Phần tô đặc | S205, S209, S260, S310, S353, S355, S357, S404, S407, S455 |
 | chon5 | Chọn 5 | 90×62 | 45, 31 | Chọn 5 | Phần tô đặc | S304 |
-| chon6 | Chọn 6 | 90×62 | 45, 31 | Chọn 6 | Phần tô đặc | S057, S202, S203, S204, S205, S206, S208, S209, S210, S260, S304, S310, S353, S355, S357, S404, S405, S407, S455 |
+| chon6 | Chọn 6 | 90×62 | 45, 31 | Chọn 6 | Phần tô đặc | S057, S202, S203, S204, S205, S206, S208, S209, S260, S304, S310, S353, S355, S357, S404, S405, S407, S455 |
 | chon7 | Chọn 7 | 90×62 | 45, 31 | Chọn 7 | Phần tô đặc | S208, S405 |
 | chon9 | Chọn 9 | 90×62 | 45, 31 | Chọn 9 | Phần tô đặc | S204, S206 |
 | chon10 | Chọn 10 | 90×62 | 45, 31 | Chọn 10 | Phần tô đặc | S202 |
@@ -124,7 +124,13 @@ Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 19 mã, 19 SVG. Tâ
 | rem-do | Rèm sân khấu | 134×145 | 67, 72.5 | Rèm sân khấu | Theo phần hình đặc | S053, S056 |
 | nui | Núi | 110×68 | 55, 34 | Núi | Theo phần hình đặc | S057 |
 | bien | Biển | 114×60 | 57, 30 | Biển | Theo phần hình đặc | S057 |
-| dau | Điểm hẹn | 44×44 | 22, 22 | Điểm hẹn | Theo phần hình đặc | S008, S058, S108, S110, S154, S158, S159, S160 |
+| dau | Điểm hẹn | 44×44 | 22, 22 | Điểm hẹn | Theo phần hình đặc | S008, S058, S108, S110, S154, S158, S159, S160, S210 |
 | mua | Bốn mùa | 286×44 | 143, 22 | Bốn mùa | Theo phần hình đặc | S060 |
+| keo-do | Kẹo | 376×82 | 188, 41 | Chờ chia / Hai phần năm viên / Hai phần ba viên | Theo phần hình đặc | S202 |
+| to-bon | Nhóm bốn | 360×66 | 180, 33 | Hai nhóm dư một / Một nhóm dư hai / Chờ xếp | Theo phần hình đặc | S204 |
+| bac-tong | Đường cộng | 344×100 | 172, 50 | Đường cộng | Theo phần hình đặc | S205 |
+| la-so | Lá năm và mười | 296×56 | 148, 28 | Lá năm và mười | Theo phần hình đặc | S206 |
+| uoc-so | Hàng số | 357×44 | 178.5, 22 | Hàng số | Theo phần hình đặc | S208 |
+| tinh-cap | Cặp số | 176×54 | 88, 27 | Cặp số | Theo phần hình đặc | S210 |
 
 Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.

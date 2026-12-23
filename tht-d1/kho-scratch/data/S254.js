@@ -3,10 +3,10 @@ makeLesson('S254', {
     [
       0,
       ['flag'],
+      ['dir', 90],
       ['go', 0, 0],
       ['say', 'Chạm và giữ mốc vàng'],
       ['wait', 2],
-      ['say', ''],
       ['send', 'Bắt đầu'],
     ],
     [

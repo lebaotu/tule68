@@ -52,7 +52,7 @@ const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
   );
 const existing = inventory.filter((row) => row.length === 8);
 const temporary = inventory.filter((r) => r.length === 7);
-assert.equal(temporary.length, 19);
+assert.equal(temporary.length, 25);
 assert.equal(fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length, temporary.reduce((n,r)=>n+r[4].split(' / ').length,0));
 assert.equal(Object.keys(objects).length, existing.length + temporary.length);
 for (const [code, title, size, center, states, area, ids] of temporary) {
