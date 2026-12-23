@@ -160,3 +160,26 @@ Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 51 mã, 66 SVG. Tâ
 | diem-9 | Điểm 9 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
 
 Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.
+
+## Đợt 1b · Danh sách riêng để D rà
+
+Giữ bộ hình gốc của 10 bài đầu nhóm. Dùng lại ba mã của M với tâm, khung và bản SVG gốc. Các bảng Đợt mẫu và Đợt 1 ở trên vẫn thống kê theo lô cũ.
+
+- S151 dùng `dich`, 32×224, tâm (16, 112), một trạng thái. Xe về tâm vạch ở (−80, 80). Vạch hiển thị ở 40%.
+- S351 dùng `cong-do`, 94×98, tâm (47, 49), hai trạng thái đóng và mở. Cổng chỉ đổi khi đủ ba điểm trong hạn. Ngọc dùng khoảng cách đến con trỏ dưới 25 bước.
+- S401 dùng `bong-nang`, 120×20, tâm (60, 10), một trạng thái. Bóng co giãn theo giờ, không bắt chạm.
+
+Các chi tiết cần thêm trong phong cách cũ được dựng trong `art.js`. Không còn vật thiếu để chơi. Danh sách dưới đây giúp D đối chiếu nếu muốn thay hình về sau. Mỗi hình có khung 80×80, tâm (40, 40), một trạng thái và dùng riêng trong 10 bài này. Các tên tham chiếu bên dưới không cộng vào 70 mã và 88 SVG của M.
+
+| Bài | Chi tiết | Vị trí và vùng tương tác |
+|---|---|---|
+| S001 | Bến có cờ | Tách bến khỏi phông. Bấm phần đặc của cờ, chữ hoặc cầu tàu tại (174, 100). Tàu chạm bến khi tới (140, 80). |
+| S051 | Giọt nước | Bấm phần đặc ở (−139, 40). Mặt Trời lấy từ S401. |
+| S151 | Góc 60 và Góc 90 | Hai mặt nút bo góc, vùng đặc x từ 1 đến 79 và y từ 10 đến 70 trong khung. |
+| S201 | Thêm, Bớt và Giỏ | Dùng lại khuôn nút của S151. Giỏ lấy từ S301, thêm nhãn, chỉ báo số quả. |
+| S251 | Nhiệt kế | Khi nhấn giữ trên sân khấu, nhiệt kế di chuyển theo chiều dọc ở x = −78. Mốc y = 0 ứng với 30 °C. |
+| S351 | Đồng hồ | Biểu tượng ở (177, 135), đọc số giây tại ô Còn lại. Không bắt chạm. |
+| S401 | Mây | Trôi sang trái theo giờ. Không bắt chạm. |
+| S451 | Kiện, Giỏ nhẹ, Giỏ nặng và Dãy trống | Kiện tới x = −160 hoặc 160 theo khối lượng. Hai giỏ dùng thân giỏ S301, có nhãn riêng. Nút Trống ở (−46, 126) dùng khuôn nút S151. |
+
+S101 và S351 dùng lại bạn máy của S451. S301 dùng đèn của S251. Đèn, giỏ và bạn máy giữ nguyên hình cơ sở.

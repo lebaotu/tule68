@@ -1,60 +1,59 @@
-lessons.S051 = {
+sample('S051', {
+  vars: ['Nước'],
+  positions: [
+    [0, -50],
+    [137, 58],
+    [-139, 40],
+  ],
+  hints: ['size', 'send', 'either'],
+  notes: [
+    'Hỏi xem đất đã có nước khi nắng lên.',
+    'Gọi mầm thức giấc.',
+    'Tưới cho mầm và ghi lại lượng nước.',
+  ],
   scripts: [
-    [0, ['flag'], ['size', 50], ['say', 'Mình đang ngủ…']],
+    [0, ['flag'], ['size', 50], ['set', 'Nước', 0], ['say', 'Đất còn khô!']],
+    [2, ['click'], ['set', 'Nước', 1]],
+    [1, ['click'], ['say', 'Nắng lên rồi!'], ['send', 'Nắng']],
     [
       0,
-      ['click'],
-      ['say', 'Nắng lên rồi!'],
+      ['receive', 'Nắng'],
       [
-        'repeat',
-        10,
+        'either',
+        ['=', ['var', 'Nước'], 1],
         [
-          ['grow', fault(10, -2)],
-          ['wait', 0.1],
+          ['size', 150],
+          ['say', 'Mình đã lớn!'],
         ],
+        [['say', 'Mình cần nước!']],
       ],
-      ['say', 'Mình đã lớn!'],
     ],
   ],
-  steps: [
+  guide: [
+    [0, 'Cho mầm nhỏ bằng nửa ban đầu. Đặt Nước về 0 để đất khô mỗi khi bấm cờ.', 'Mầm nhỏ, ô Nước hiện 0.'],
+    [1, 'Chọn Giọt nước. Dùng 1 để ghi nhớ đất đã đủ ẩm.', 'Bấm hai lần vào giọt nước, ô Nước vẫn là 1.'],
+    [2, 'Chọn Mặt Trời. Tạo tin Nắng để đánh thức cây sau lời chào.', 'Mặt Trời lên tiếng khi em bấm.'],
     [
-      0,
-      0,
       3,
-      'Thu nhỏ mầm và thêm lời mở đầu để kể chuyện trước bình minh.',
-      'Bấm cờ xanh, mầm có kích thước 50% và nói đang ngủ.',
-    ],
-    [
-      1,
-      0,
-      2,
-      'Gắn câu báo nắng với lần bấm vào mầm để người xem chọn lúc đánh thức mầm.',
-      'Bấm vào nhân vật, câu nói đổi ngay.',
-    ],
-    [
-      1,
-      2,
-      3,
-      'Tăng dần kích thước trong vòng lặp. Khoảng đợi giúp mắt thấy từng lần lớn lên.',
-      'Sau mười lần, kích thước đạt 150%.',
-    ],
-    [
-      1,
-      3,
-      4,
-      'Đặt câu kết ngoài vòng lặp để mầm chỉ nói khi lớn xong.',
-      'Câu cuối giữ nguyên đến khi bấm cờ xanh.',
+      'Chọn Mầm. Khi nhận nắng, kiểm tra nước trước khi lớn. Dùng đặt kích thước để mầm không lớn mãi.',
+      'Bấm cờ rồi gọi nắng, mầm xin nước. Tưới và gọi lại nắng, mầm lớn.',
     ],
   ],
-  fix: 'Trong vòng lặp của Mầm, lượng đổi −2 làm cây nhỏ đi. Đổi −2 thành 10 để tăng từ 50% lên 150% sau mười lần.',
+  bugs: [
+    {
+      path: [3, 2, 1, 2],
+      wrong: 0,
+      fix: 'Khi nhận Nắng, kiểm tra Nước bằng 1 thay vì 0. Đất khô chưa nuôi được mầm.',
+    },
+  ],
   extra: [
-    ['Cho cây lớn chậm gấp đôi.', 'Tăng thời gian đợi lên 0,2 giây.'],
-    ['Giữ cây không vượt quá 150% khi nhấn nhiều lần.', 'Kiểm tra kích thước trước mỗi lần tăng.'],
+    ['Mầm cần hai giọt', 'Tăng Nước từng giọt và kiểm tra lớn hơn 1.'],
+    ['Nắng làm khô đất', 'Sau khi mầm lớn, đặt lại Nước và hỏi xem lần nắng kế tiếp cần gì.'],
   ],
   score: [
-    'Mầm bắt đầu ở 50%',
-    'Bấm vào nhân vật thấy câu báo nắng',
-    'Mầm lớn dần đến 150% trong khoảng một giây',
-    'Câu kết xuất hiện sau khi lớn xong',
+    'Mầm nhỏ và đất khô lúc đầu',
+    'Thiếu nước thì mầm xin tưới',
+    'Có nước và nắng mới lớn',
+    'Gọi nắng lại vẫn ở 150%',
   ],
-};
+});

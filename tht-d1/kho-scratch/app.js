@@ -66,7 +66,7 @@ function inlineProp(svg) {
 function picture(p, n) {
   const frame = frames[p.id][n],
     l = lessons[p.id];
-  const stage = p.n ? pixarStage(p, frame.back === 1) : scene(p.index);
+  const stage = p.n ? pixarStage(p, frame.back === 1) : scene(p.index, frame.back);
   const lines = frame.lines
     .map(
       ([x, y, u, v]) =>
@@ -81,7 +81,7 @@ function picture(p, n) {
       const obj = prop(p, i),
         w = obj?.w || (p.n ? 320 : 80),
         h = obj?.h || w;
-      const data = p.n ? pixarCostume(p, i, pose) : sprite(p.index, i);
+      const data = p.n ? pixarCostume(p, i, pose) : sprite(p.index, i, pose);
       return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${obj ? inlineProp(data) : data}</g>`;
     })
     .join('');
@@ -95,11 +95,19 @@ const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
-const statusLabel = (p) =>
-  upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id] ? 'Đợt 1' : 'Bài cũ chưa hoàn thiện';
-const doneCount = Object.keys(roundOne).length;
-document.querySelector('[data-scope="round"]').textContent = 'Đợt 1 · ' + doneCount;
-document.querySelector('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (90 - doneCount);
+const batchLabels = { sample: 'Mẫu đã duyệt', 1: 'Đợt 1', '1b': 'Đợt 1b' };
+const statusLabel = (p) => batchLabels[completionBatch.get(p.id)] ?? 'Bài cũ';
+const matchesScope = {
+  all: () => true,
+  sample: (p) => completionBatch.get(p.id) === 'sample',
+  round: (p) => ['1', '1b'].includes(completionBatch.get(p.id)),
+  legacy: (p) => !completionBatch.has(p.id),
+};
+const doneCount = catalog.length - catalog.filter(matchesScope.legacy).length;
+$('[data-scope="all"]').textContent = `Tất cả · ${doneCount}/${catalog.length} đã hoàn thiện`;
+$('[data-scope="sample"]').textContent = 'Mẫu đã nâng cấp · ' + catalog.filter(matchesScope.sample).length;
+$('[data-scope="round"]').textContent = 'Đợt 1 và 1b · ' + catalog.filter(matchesScope.round).length;
+$('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (catalog.length - doneCount);
 const scopes = document.querySelectorAll('[data-scope]');
 for (const button of scopes)
   button.onclick = () => {
@@ -117,12 +125,7 @@ function browse(more) {
   for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
-      (scope === 'all' ||
-        (scope === 'round'
-          ? !!roundOne[p.id]
-          : scope === 'sample'
-            ? upgraded.has(p.id)
-            : !upgraded.has(p.id) && !roundOne[p.id])) &&
+      matchesScope[scope](p) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&
@@ -315,7 +318,7 @@ function worksheet(p, l, teacher) {
       .join('');
     return (
       header +
-      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${l.round && p.level === 5 ? ' long-solution' : ''}">${code}</div>
+      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${(l.round && p.level === 5) || (!p.n && p.level >= 4) ? ' long-solution' : ''}">${code}</div>
       <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
       ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}`
     );
@@ -331,7 +334,8 @@ function worksheet(p, l, teacher) {
       hints.add(spec[row[0]][1].replace(/%\d/g, '…').replace('⚑', 'cờ xanh'));
     row.forEach(collect);
   }
-  l.scripts.forEach(collect);
+  if (l.hints) l.hints.forEach((key) => collect([key]));
+  else l.scripts.forEach(collect);
   const tasks = [
     'Bấm cờ xanh. ' + (p.control ? p.control + '. ' : '') + p.goal,
     ...l.score.slice(1, 3),

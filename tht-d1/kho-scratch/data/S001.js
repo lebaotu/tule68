@@ -1,48 +1,59 @@
-lessons.S001 = {
-  positions: [[-160, -80]],
+sample('S001', {
+  positions: [
+    [-160, -80],
+    [174, 100],
+  ],
+  sizes: [100, 90],
+  layers: [2, 1],
+  hints: ['glide', 'pos', 'either'],
+  notes: ['Lái tàu qua đảo và lắng nghe tín hiệu từ bến.', 'Gọi tàu khi hành khách chọn bến.'],
   scripts: [
-    [0, ['flag'], ['go', -160, -80], ['tell', 'Bấm tàu để rời đảo!', 1]],
-    [0, ['click'], ['glide', 1, 140, -80], ['glide', 1, 140, fault(80, 0)], ['say', 'Đã cập bến!']],
-  ],
-  steps: [
+    [0, ['flag'], ['go', -160, -80], ['say', 'Bấm tàu trước nhé!']],
+    [0, ['click'], ['glide', 1, 140, ['height']]],
+    [1, ['click'], ['send', 'Gọi tàu']],
     [
       0,
-      0,
-      3,
-      'Đặt tàu ở góc dưới bên trái để mỗi chuyến có cùng điểm xuất phát.',
-      'Bấm cờ xanh, kiểm tra x = −160 và y = −80.',
-    ],
-    [
-      1,
-      0,
-      2,
-      'Tạo một chồng lệnh mới. Giữ y không đổi để tàu đi ngang khi bấm vào nhân vật.',
-      'Sau một giây, tàu ở bên phải và vẫn ngang hàng với điểm đầu.',
-    ],
-    [
-      1,
-      2,
-      3,
-      'Nối thêm đoạn lướt giữ nguyên x để tàu rẽ lên bến.',
-      'Tàu dừng tại (140, 80), ngay trước lá cờ.',
-    ],
-    [
-      1,
-      3,
-      4,
-      'Thêm lời báo sau cùng để hành khách biết đã tới nơi.',
-      'Tàu chỉ nói khi kết thúc cả hai đoạn.',
+      ['receive', 'Gọi tàu'],
+      [
+        'either',
+        ['=', ['pos'], 140],
+        [
+          ['glide', 1, 140, 80],
+          ['say', 'Đã cập bến!'],
+        ],
+        [['say', 'Hãy đi ngang trước!']],
+      ],
     ],
   ],
-  fix: 'Ở lệnh lướt thứ hai của Tàu, y bằng 0 nên tàu dừng giữa sân. Đổi y từ 0 thành 80, giữ x bằng 140.',
+  guide: [
+    [0, 'Đặt tàu bên trái, thấp hơn đảo. Cho tàu nhắc việc cần làm.', 'Bấm cờ. Tàu ở (−160, −80).'],
+    [
+      1,
+      'Giữ tọa độ y hiện tại để tàu đi ngang. Nếu bấm sau khi đến nơi, tàu vẫn ở trên bến.',
+      'Bấm tàu. Sau một giây, tàu ở (140, −80).',
+    ],
+    [
+      2,
+      'Chọn Bến. Tạo tin Gọi tàu để bến liên lạc với tàu khi được bấm.',
+      'Bấm bến. Tàu chưa rẽ vì chưa có lệnh nhận tin.',
+    ],
+    [
+      3,
+      'Trở lại Tàu. Chỉ rẽ lên khi đã đi hết chặng ngang. Đặt lời nhắc sai thứ tự vào nhánh nếu không.',
+      'Thử bến trước. Sau đó bấm tàu, chờ tàu dừng rồi bấm bến.',
+    ],
+  ],
+  bugs: [
+    { path: [3, 2, 2, 0, 3], wrong: 0, fix: 'Ở nhánh rẽ lên, đổi y của lệnh lướt từ 0 thành 80 để đến bến.' },
+  ],
   extra: [
-    ['Cho tàu quay về.', 'Đảo thứ tự hai chặng và kết thúc tại điểm xuất phát.'],
-    ['Cho đi vòng quanh đảo theo hình chữ nhật.', 'Thêm hai đỉnh với x bằng −160.'],
+    ['Ghé phao giữa đường', 'Dừng ở (0, −80) nửa giây trước khi đi tiếp.'],
+    ['Chuyến về qua đảo', 'Tạo tin trở về để đi xuống trước rồi mới rẽ trái.'],
   ],
   score: [
-    'Xuất phát đúng (−160, −80)',
-    'Đi ngang đến (140, −80) trong một giây',
-    'Rẽ lên và dừng tại (140, 80)',
-    'Báo đã cập bến khi dừng',
+    'Tàu bắt đầu ở góc trái dưới',
+    'Chọn bến sớm có lời nhắc',
+    'Đi ngang rồi rẽ lên ở x = 140',
+    'Dừng ở (140, 80) và báo cập bến',
   ],
-};
+});

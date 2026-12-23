@@ -1,5 +1,20 @@
-lessons.S351 = {
+sample('S351', {
   vars: ['Tầng', 'Điểm', 'Còn lại'],
+  positions: [
+    [-130, -70],
+    [158, -8],
+    [177, 135],
+    [0, 0],
+  ],
+  sizes: [75, 78, 60, 70],
+  layers: [4, 3, 2, 1],
+  hints: ['clone', 'distance', 'timer'],
+  notes: [
+    'Tạo ba ngọc mỗi tầng và khóa điểm đúng hạn.',
+    'Báo kết quả chung.',
+    'Theo dõi số giây còn lại.',
+    'Chỉ mở khi kịp qua tầng.',
+  ],
   scripts: [
     [
       0,
@@ -8,117 +23,125 @@ lessons.S351 = {
       ['set', 'Điểm', 0],
       ['set', 'Tầng', 1],
       ['set', 'Còn lại', 20],
+      ['back', 'Tầng dưới'],
       ['reset'],
+      ['send', 'Rải ngọc'],
+      ['waitFor', ['hoặc', ['=', ['var', 'Điểm'], 3], ['>', ['timer'], 20]]],
       [
-        'until',
-        ['hoặc', ['=', ['var', 'Điểm'], 6], ['<', ['var', 'Còn lại'], 1]],
+        'if',
+        ['<', ['timer'], 20],
         [
-          ['go', -130, ['-', ['×', 140, ['var', 'Tầng']], 210]],
-          [
-            'repeat',
-            3,
-            [
-              ['clone', '_myself_'],
-              ['dx', 130],
-            ],
-          ],
-          [
-            'until',
-            ['hoặc', ['=', ['var', 'Điểm'], ['×', 3, ['var', 'Tầng']]], ['<', ['var', 'Còn lại'], 1]],
-            [['wait', 0.05]],
-          ],
-          ['if', ['=', ['var', 'Điểm'], 3], [['set', 'Tầng', 2]]],
+          ['set', 'Tầng', 2],
+          ['back', 'Tầng trên'],
+          ['send', 'Mở cổng'],
+          ['send', 'Rải ngọc'],
+          ['waitFor', ['hoặc', ['=', ['var', 'Điểm'], 6], ['>', ['timer'], 20]]],
         ],
       ],
-      ['go', 0, 0],
-      ['show'],
-      ['either', ['=', ['var', 'Điểm'], 6], [['say', 'Đủ sáu viên!']], [['say', 'Hết giờ!']]],
+      ['send', 'Chốt điểm'],
+    ],
+    [
+      0,
+      ['receive', 'Rải ngọc'],
+      ['go', -130, ['-', ['×', 140, ['var', 'Tầng']], 210]],
+      [
+        'repeat',
+        3,
+        [
+          ['clone', '_myself_'],
+          ['dx', 130],
+        ],
+      ],
     ],
     [
       0,
       ['start'],
       ['show'],
-      [
-        'until',
-        [
-          'hoặc',
-          ['<', ['var', 'Còn lại'], 1],
-          [
-            '<',
-            ['+', ['math', 'abs', ['-', ['pos'], ['mx']]], ['math', 'abs', ['-', ['height'], ['my']]]],
-            40,
-          ],
-        ],
-        [['wait', 0.03]],
-      ],
-      ['if', ['>', ['var', 'Còn lại'], 0], [['add', 'Điểm', fault(1, 0)]]],
+      ['waitFor', ['hoặc', ['>', ['timer'], 20], ['<', ['distance', '_mouse_'], 25]]],
+      ['if', ['<', ['timer'], 20], [['add', 'Điểm', 1]]],
       ['remove'],
     ],
+    [1, ['flag'], ['say', 'Chạm ba ngọc bên dưới!']],
+    [3, ['flag'], ['wear', 'Một']],
+    [3, ['receive', 'Mở cổng'], ['wear', 'Hai']],
     [
-      0,
+      2,
       ['flag'],
-      ['wait', 0.05],
+      ['wait', 0.1],
       [
         'until',
-        ['hoặc', ['=', ['var', 'Điểm'], 6], ['<', ['var', 'Còn lại'], 1]],
+        ['hoặc', ['=', ['var', 'Điểm'], 6], ['>', ['timer'], 20]],
         [
           ['set', 'Còn lại', ['-', 20, ['math', 'floor', ['timer']]]],
           ['wait', 0.05],
         ],
       ],
+      ['if', ['<', ['var', 'Điểm'], 6], [['set', 'Còn lại', 0]]],
+    ],
+    [1, ['receive', 'Mở cổng'], ['say', 'Tiếp tục ở tầng trên!']],
+    [
+      1,
+      ['receive', 'Chốt điểm'],
+      ['either', ['=', ['var', 'Điểm'], 6], [['say', 'Đủ sáu viên!']], [['say', 'Hết giờ!']]],
     ],
   ],
-  steps: [
+  guide: [
     [
       0,
-      0,
-      6,
-      'Ẩn Ngọc gốc để dùng làm khuôn. Đặt tầng, điểm và thời gian trước khi tạo bản sao.',
-      'Cờ xanh đưa Điểm về 0, Tầng về 1 và Còn lại về 20.',
-    ],
-    [
-      0,
-      6,
+      'Chọn Ngọc. Ẩn bản gốc, đặt lại ba biến, chọn phông dưới và đặt lại đồng hồ. Chỉ dùng một hạn cho cả hai tầng.',
+      'Bấm cờ, Điểm là 0 và còn 20 giây.',
       7,
-      'Lặp hai tầng, mỗi tầng tạo ba bản sao cách nhau 130 bước. Chờ đủ điểm hoặc hết giờ để rời tầng.',
-      'Tầng đầu có ba viên ở y = −70. Tầng sau ở y = 70.',
     ],
     [
       1,
-      0,
-      5,
-      'Tạo chồng lệnh riêng cho bản sao. Cộng hai khoảng cách ngang và dọc để nhận biết chuột ở gần. Chỉ ghi điểm khi còn giờ rồi xóa bản sao.',
-      'Rê chuột qua một viên, viên đó biến mất và điểm tăng đúng 1.',
+      'Tạo tin Rải ngọc. Lấy tầng nhân 140 rồi trừ 210 để chọn hàng. Tạo ba bản sao cách nhau 130 bước.',
+      'Ở tầng 1, hàng ngọc có y = −70. Bản gốc đang ẩn.',
     ],
     [
       2,
-      0,
-      3,
-      'Thêm một chồng cờ xanh để cập nhật số giây còn lại song song. Làm tròn xuống số giây đã qua.',
-      'Đợi ba giây, ô Còn lại hiện khoảng 17.',
+      'Cho mỗi bản sao hiện lên. Chờ đến khi con trỏ cách tâm dưới 25 bước hoặc hết giờ. Kiểm tra đồng hồ lần nữa trước khi tính điểm rồi xóa bản sao.',
+      'Khi thử phát Rải ngọc, giữ tay trên một viên chỉ được một điểm.',
+    ],
+    [4, 'Đóng Cổng bằng trang phục Một khi bấm cờ.', 'Cửa chắn lối đi.'],
+    [5, 'Tạo tin Mở cổng và đổi sang trang phục Hai.', 'Thử chạy chồng lệnh, thấy lối đi mở.'],
+    [3, 'Để Bạn máy chỉ hàng cần tìm lúc bắt đầu.', 'Lời nhắc hướng về tầng dưới.'],
+    [
+      7,
+      'Khi cổng mở, đổi lời nhắc để người chơi chuyển tay lên trên.',
+      'Thử phát tin Mở cổng và đọc lời mới.',
+    ],
+    [
+      6,
+      'Ở Đồng hồ, lấy 20 trừ số giây đã trôi qua, bỏ phần lẻ. Dừng đếm khi đủ sáu viên hoặc hết giờ.',
+      'Hết hạn khi chưa đủ điểm, ô Còn lại hiện 0.',
+    ],
+    [
+      8,
+      'Tạo tin Chốt điểm. Bạn máy chỉ chúc mừng khi đã nhặt đủ sáu viên.',
+      'Thử với Điểm bằng 5 và 6, lời báo phải khác nhau.',
     ],
     [
       0,
-      7,
-      10,
-      'Trở về chồng đầu. Hiện Ngọc gốc ở giữa để báo kết quả dựa trên tổng điểm.',
-      'Thu đủ sáu viên thấy lời khen. Chơi lại và chờ 20 giây để thấy lời báo hết giờ.',
+      'Nối tiếp chồng cờ của Ngọc. Rải ba viên, chờ đủ ba hoặc hết giờ. Chỉ lên tầng nếu còn hạn. Rải tiếp, chờ rồi chốt điểm ngoài nhánh nếu.',
+      'Thử để hết giờ ở tầng 1. Bấm cờ và nhặt cả sáu trước hạn.',
     ],
   ],
-  fix: 'Trong chồng lệnh của bản sao Ngọc, tăng Điểm một lượng 0 khiến tầng đầu không thể hoàn thành. Thay 0 bằng 1 ở lệnh thay đổi Điểm.',
+  bugs: [
+    { path: [1, 3, 1], wrong: 2, fix: 'Lặp tạo bản sao 3 lần thay vì 2 để đủ ngọc mỗi tầng.' },
+    {
+      path: [0, 10, 2, 0, 2],
+      wrong: 1,
+      fix: 'Khi qua cổng, đặt Tầng thành 2 để ba viên mới xuất hiện ở hàng trên.',
+    },
+  ],
   extra: [
-    ['Rút thời gian còn 15 giây.', 'Đổi cả số ban đầu và số dùng để trừ thời gian đã qua.'],
-    ['Thêm tầng thứ ba.', 'Dùng ba độ cao −100, 0, 100 và cập nhật mốc điểm cuối thành 9.'],
+    ['Xếp ngọc sát nhau hơn', 'Giảm khoảng cách còn 100 và đặt viên đầu ở x = −100.'],
+    ['Báo sắp hết giờ', 'Khi còn năm giây, đổi màu đồng hồ đúng một lần.'],
   ],
   score: [
-    'Ba viên xuất hiện ở tầng 1',
-    'Thu một viên được một điểm và viên đó biến mất',
-    'Đủ 3 điểm sang tầng 2, đủ 6 điểm báo thắng',
-    'Hết 20 giây khi chưa đủ điểm thì báo hết giờ',
+    'Ba ngọc mỗi tầng, mỗi viên tính một lần',
+    'Kịp ba điểm mới lên tầng trên',
+    'Sau 20 giây không thể nhặt thêm',
+    'Nhặt đủ sáu trước hạn thì thắng',
   ],
-};
-
-lessons.S351.count = 2;
-lessons.S351.bugs = [{ kind: 'omit', path: [0, 10] }];
-lessons.S351.fix +=
-  ' Thiếu thông báo kết quả. Sau khi hiện Ngọc, thêm khối nếu Điểm bằng 6 thì nói Đủ sáu viên, nếu không nói Hết giờ.';
+});
