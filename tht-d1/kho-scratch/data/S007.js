@@ -1,11 +1,19 @@
 makeLesson('S007', {
   scripts: [
     [0, ['flag'], ['go', -100, 60], ['say', 'Bấm Bạn nhỏ']],
-    [0, ['click'], ['send', 'Đi'], ['glide', 1, 100, 60], ['say', 'Đã đổi chỗ!'], ['send', 'Đích']],
+    [
+      0,
+      ['click'],
+      ['together', 'Đi'],
+      ['wait', 0.2],
+      ['glide', 1, 100, 60],
+      ['say', 'Đã đổi chỗ!'],
+      ['send', 'Đích'],
+    ],
     [1, ['receive', 'Đi'], ['glide', 1, -100, 60]],
     [1, ['flag'], ['go', 100, 60]],
-    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+    [1, ['receive', 'Đích'], ['wear', 'Hai']],
+    [1, ['flag'], ['wear', 'Một']],
   ],
   vars: [],
   lists: {},
@@ -24,7 +32,7 @@ makeLesson('S007', {
   round: {
     mode: 'click',
     target: 0,
-    guide: 'Cho bạn bên phải đi trước. Đợi bạn tới rồi mới sang chỗ bạn.',
+    guide: 'Phát tin Đi rồi chờ ngắn để hai bạn lướt qua nhau.',
     call: 'Đổi chỗ theo lượt',
     alt: 4,
   },

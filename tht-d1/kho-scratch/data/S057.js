@@ -1,6 +1,6 @@
 makeLesson('S057', {
   scripts: [
-    [0, ['flag'], ['wear', 'Một'], ['go', 0, 0], ['say', 'Chọn số?'], ['set', 'Thẻ', 0]],
+    [0, ['flag'], ['wear', 'Một'], ['go', 0, 0], ['say', '2 đi biển, 6 lên núi'], ['set', 'Thẻ', 0]],
     [
       0,
       ['receive', 'Đã chọn'],
@@ -9,19 +9,18 @@ makeLesson('S057', {
         ['>', ['var', 'Thẻ'], 4],
         [
           ['say', 'Lên núi'],
-          ['dy', 90],
+          ['go', -77, 90],
           ['wear', 'Hai'],
         ],
         [
-          ['dy', -90],
+          ['wear', 'Một'],
+          ['go', 83, -90],
           ['say', 'Xuống biển'],
         ],
       ],
-      ['send', 'Đích'],
     ],
     [1, ['click'], ['set', 'Thẻ', 2], ['send', 'Đã chọn']],
     [2, ['click'], ['set', 'Thẻ', 6], ['send', 'Đã chọn']],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['Thẻ'],
   lists: {},
@@ -33,11 +32,13 @@ makeLesson('S057', {
   hint: 'Ngã ba:Thêm lựa chọn bằng 5.',
   positions: [
     [0, -10],
-    [-82, -122],
-    [82, -122],
+    [-143, -119],
+    [142, -119],
+    [-77, 90],
+    [83, -53],
   ],
-  sizes: [27, 100, 100],
-  layers: [3, 1, 2],
+  sizes: [27, 100, 100, 100, 100],
+  layers: [5, 1, 2, 3, 4],
   round: {
     mode: 'cards',
     target: 2,

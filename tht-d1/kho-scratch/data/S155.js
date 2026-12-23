@@ -9,6 +9,7 @@ makeLesson('S155', {
         'repeat',
         5,
         [
+          ['wait', 0.13],
           ['move', 160],
           ['turn', 144],
         ],
@@ -17,8 +18,8 @@ makeLesson('S155', {
       ['say', 'Vẽ xong rồi!'],
       ['send', 'Đích'],
     ],
-    [1, ['click'], ['tell', 'Bấm Giỏ sao', 1.3]],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+    [1, ['flag'], ['go', -175, -119]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, 0, 20]],
   ],
   vars: [],
   lists: {},
@@ -30,7 +31,7 @@ makeLesson('S155', {
   hint: 'Xoay sao:Thử hướng đầu khác.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [-175, -119],
   ],
   sizes: [27, 25],
   layers: [2, 1],

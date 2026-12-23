@@ -1,11 +1,11 @@
 makeLesson('S056', {
   scripts: [
     [0, ['flag'], ['back', 'Ngày'], ['show'], ['say', 'Bấm Cáo']],
-    [0, ['click'], ['hide'], ['wait', 1], ['back', 'Đêm'], ['send', 'Ra'], ['send', 'Đích']],
+    [0, ['click'], ['hide'], ['wait', 1], ['back', 'Đêm'], ['send', 'Ra']],
     [1, ['flag'], ['hide']],
     [1, ['receive', 'Ra'], ['show'], ['say', 'Đây rồi']],
-    [1, ['click'], ['tell', 'Bấm Cáo', 1.3]],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+    [2, ['flag'], ['show']],
+    [2, ['receive', 'Ra'], ['hide']],
   ],
   vars: [],
   lists: {},
@@ -18,9 +18,10 @@ makeLesson('S056', {
   positions: [
     [-110, 0],
     [115, 35],
+    [115, 35],
   ],
-  sizes: [27, 27],
-  layers: [2, 1],
+  sizes: [27, 27, 100],
+  layers: [3, 1, 2],
   round: {
     mode: 'click',
     target: 0,

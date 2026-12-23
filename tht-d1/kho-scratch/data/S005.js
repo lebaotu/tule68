@@ -8,6 +8,7 @@ makeLesson('S005', {
         'repeat',
         5,
         [
+          ['wait', 0.38],
           ['add', 'Bước', 10],
           ['dx', ['var', 'Bước']],
         ],
@@ -15,22 +16,8 @@ makeLesson('S005', {
       ['say', 'Năm bước dài dần!'],
       ['send', 'Đích'],
     ],
-    [1, ['click'], ['tell', 'Bấm Rùa', 1.3]],
-    [
-      1,
-      ['receive', 'Đích'],
-      ['effect', 'COLOR', 45],
-      [
-        'repeat',
-        2,
-        [
-          ['grow', 6],
-          ['wait', 0.15],
-          ['grow', -6],
-          ['wait', 0.15],
-        ],
-      ],
-    ],
+    [1, ['receive', 'Đích'], ['wear', 'Ba']],
+    [1, ['flag'], ['wear', 'Một']],
   ],
   vars: ['Bước'],
   lists: {},
@@ -42,7 +29,7 @@ makeLesson('S005', {
   hint: 'Giảm tốc:Bắt đầu từ 50 rồi trừ dần.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [50, -74],
   ],
   sizes: [27, 25],
   layers: [2, 1],

@@ -18,6 +18,7 @@ makeLesson('S156', {
         'repeat',
         12,
         [
+          ['wait', 0.13],
           ['move', ['var', 'Cạnh']],
           ['turn', 90],
           ['add', 'Cạnh', 10],
@@ -27,8 +28,8 @@ makeLesson('S156', {
       ['say', 'Xong vòng xoắn!'],
       ['send', 'Đích'],
     ],
-    [1, ['click'], ['tell', 'Bấm Rùa', 1.3]],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+    [1, ['flag'], ['go', -175, -119]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, -60, 60]],
   ],
   vars: ['Cạnh'],
   lists: {},
@@ -40,7 +41,7 @@ makeLesson('S156', {
   hint: 'Xoắn tam giác:Quay 120 độ.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [-175, -119],
   ],
   sizes: [27, 25],
   layers: [2, 1],

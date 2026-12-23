@@ -51,14 +51,14 @@ const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
       .map((v) => v.trim()),
   );
 const existing = inventory.filter((row) => row.length === 8);
-const temporary = inventory.filter((r) => r.length === 6);
-assert.equal(temporary.length, 13);
-assert.equal(fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length, temporary.length);
+const temporary = inventory.filter((r) => r.length === 7);
+assert.equal(temporary.length, 19);
+assert.equal(fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length, temporary.reduce((n,r)=>n+r[4].split(' / ').length,0));
 assert.equal(Object.keys(objects).length, existing.length + temporary.length);
-for (const [code, title, size, center, area, ids] of temporary) {
+for (const [code, title, size, center, states, area, ids] of temporary) {
   const obj = objects['@' + code];
   assert.equal(obj.title, title);
-  assert.equal(obj.poses.length, 1);
+  assert.equal(obj.poses.length, states.split(' / ').length);
   assert.equal(size, obj.w + '×' + obj.h);
   assert.equal(center, obj.w / 2 + ', ' + obj.h / 2);
   assert(area);
@@ -73,7 +73,7 @@ assert.equal(
 );
 assert.equal(Object.values(objects).filter((o) => !o.title).length, existing.length);
 for (const [code, o] of Object.entries(objects))
-  if (o.title) assert.equal(read('do-hoa/pixar3d/dot-1/' + code.slice(1) + '-1.svg'), o.poses[0]);
+  if(o.title)o.poses.forEach((svg,i)=>assert.equal(read('do-hoa/pixar3d/dot-1/'+code.slice(1)+'-'+(i+1)+'.svg').trim(),svg));
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
   assert(obj, id);
@@ -522,7 +522,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       if (l.round?.mode === 'cards') {
         if (['S353', 'S357'].includes(p.id)) tick(72);
         click(sprites[l.round.target], 1);
-      } else if (l.round?.mode !== 'sensor') click(a, 1);
+      } else if (l.round?.mode !== 'sensor') { for(let j=0;j<(l.round?.taps||1);j++)click(sprites[l.round?.target||0], 1); }
       const early = l.round?.mode === 'sensor' || p.control.startsWith('Đặt') ? 60 : 3;
       tick(early);
       const middle = { midX: a.x, midY: a.y, midVisible: +a.visible };

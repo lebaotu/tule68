@@ -4,7 +4,6 @@ makeLesson('S054', {
     [0, ['click'], ['say', 'Đi học nhé'], ['wait', 1], ['send', 'Mời']],
     [1, ['receive', 'Mời'], ['say', 'Đi thôi'], ['dx', -40]],
     [1, ['flag'], ['go', 100, 60]],
-    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
   ],
   vars: [],
   lists: {},

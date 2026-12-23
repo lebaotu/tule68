@@ -4,6 +4,7 @@ import json
 def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
     cases=json.loads((folder/'round.json').read_text())
     page.evaluate("""()=>{window.said=[];vm.runtime.on('SAY',(t,k,s)=>{if(s)window.said.push(s)})}""")
+    failures=[]
     for case in cases:
         code=case['id']
         if wanted and code not in wanted: continue
@@ -15,6 +16,18 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
             page.wait_for_function("()=>!vm.runtime.threads.some(t=>!t.updateMonitor)",timeout=17000)
         def pointer(x,y):
             page.mouse.move(canvas['x']+(240+x)*canvas['width']/480,canvas['y']+(180-y)*canvas['height']/360)
+        if mode=='cards':
+            start()
+            if code in ['S353','S357']: page.wait_for_timeout(1900)
+            startCards=status()[0]
+            _,x,y,_=startCards[case['target']]
+            _,x2,y2,_=startCards[case['target']+1]
+            hit(x,y,False,45)
+            hit(x2,y2,False,45)
+            hit(x2,y2,False,45)
+            wait_done()
+            rapid=status()
+            (out/(code+'-rapid.json')).write_text(json.dumps(rapid,ensure_ascii=False))
         start()
         initial=status()
         if mode=='sensor':
@@ -22,10 +35,19 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
             wait_done()
         elif mode=='cards':
             if code in ['S353','S357']:page.wait_for_timeout(1900)
-            hit(-82,-122,False,160)
+            _,wx,wy,_=initial[0][case['target']]
+            hit(wx,wy,False,160)
             wait_done()
         else:hit(201,140,False,180)
         wrong=status()
+        if mode=='cards':
+            snap('other')
+            expected=case.get('alternatives',{})
+            if case.get('lock') and (rapid[0][1][3]!=wrong[0][1][3] or any(str(rapid[1][k])!=str(v) for k,v in wrong[1].items() if k!='Thời gian')):
+                failures.append(code+' chọn liên tiếp')
+            if code=='S260':
+                assert [r[3] for r in wrong[0]]==[0,0,0,0,1,0] and wrong[1]['Khóa']=='1',wrong
+
         start()
         reset=status()
         if mode!='sensor':snap('start')
@@ -39,6 +61,9 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
             _,x,y,_=reset[0][1+case['target']]
             hit(x,y,True,80)
         snap('mid')
+        for _ in range(case.get('taps',1)-1):
+            _,x,y,_=status()[0][1+case['target']]
+            hit(x,y,True,170)
         try:wait_done()
         except Exception as error: raise RuntimeError(code) from error
         if mode=='sensor':page.mouse.up()
@@ -46,9 +71,18 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
         result=status()
         snap('end')
         (out/(code+'.json')).write_text(json.dumps([initial,wrong,reset,result],ensure_ascii=False))
-        verify_round(case, [initial, wrong, reset, result])
+        try:
+            verify_round(case, [initial, wrong, reset, result])
+            if mode=='cards' and not case.get('lock'):
+                verify_round(case, [initial, wrong, reset, rapid])
+            if code=='S260': assert [r[3] for r in result[0]]==[1,1,0,0,1,1]
+        except AssertionError as err:
+            failures.append(code)
+            print('FAIL',code,err,flush=True)
         print(code,mode,result[0][1],result[1],result[2][-1:],flush=True)
 
+
+    assert not failures,failures
 
 def verify_round(case, states):
     """So các trạng thái nhìn thấy với kết quả của bài, độc lập với bộ chạy VM."""

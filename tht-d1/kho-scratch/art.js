@@ -228,6 +228,9 @@ function illustrate(p, i, v) {
       dot(390, 68, 38, v ? cream : gold) +
       hills +
       repeatArt(k % 2 ? dot(0, 0, 3, cream) : path('M0 0l5 9 -5 9 -5-9Z', cream), 7 + p.n) +
+      (p.n && typeof roundOne !== 'undefined' && roundOne[p.id]
+        ? '<rect x="108" y="337" width="264" height="22" rx="10" fill="#123147"/><text x="240" y="353" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">Lượt mới: bấm cờ xanh</text>'
+        : '') +
       (p.color ? box(290, 105, 95, 95, 0, '#ff3366') : ''),
   );
 }
@@ -236,41 +239,41 @@ function illustrate(p, i, v) {
 // Mười bài mẫu S001...S451 không có trong bảng nên giữ nguyên hình gốc.
 const pixarArt = {
   S002: [['ban-nho', '@bac', '@co'], 'san-truong'],
-  S003: [['tho', 'rua'], 'dong-co'],
+  S003: [['tho', '@nha'], 'dong-co'],
   S004: [['ban-dong-hanh', '@moc'], 'bo-song'],
   S005: [['rua', 'tho'], 'duong-pho'],
   S006: [['ban-nho', '@doc'], 'san-choi'],
   S007: [['ban-nho', 'ban-dong-hanh'], 'lop-hoc'],
-  S008: [['chim-se', 'mat-troi', 'the-so'], 'vu-tru'],
+  S008: [['chim-se', 'mat-troi', '@dau'], 'vu-tru'],
   S009: [['ech', 'ca', '@suoi'], 'nui-rung'],
   S010: [['ong', 'buom', '@moc'], 'khu-vuon'],
   S052: [['cu', 'den'], 'thanh-pho-dem'],
-  S053: [['ban-dong-hanh', 'cu'], 'san-khau-nhac'],
+  S053: [['ban-dong-hanh', '@rem-do'], 'san-khau-nhac'],
   S054: [['ban-nho', 'ban-dong-hanh'], 'duong-den-truong'],
   S055: [['buom', 'ong'], 'khu-vuon'],
-  S056: [['cao', 'ban-dong-hanh'], 'san-khau-nhac'],
-  S057: [['ban-nho', '@chon2', '@chon6'], 'nui-rung'],
-  S058: [['ro-bot-nho', 'chuong', 'the-so'], 'san-khau-nhac'],
+  S056: [['cao', 'ban-dong-hanh', '@rem-do'], 'san-khau-nhac'],
+  S057: [['ban-nho', '@chon2', '@chon6', '@nui', '@bien'], 'nui-rung'],
+  S058: [['ro-bot-nho', 'chuong', '@dau'], 'san-khau-nhac'],
   S059: [['chim-se', 'ban-dong-hanh', '@thu'], 'dong-co'],
-  S060: [['ban-nho', 'ban-dong-hanh', 'the-so'], 'khu-vuon'],
+  S060: [['ban-nho', 'ban-dong-hanh', '@mua'], 'khu-vuon'],
   S102: [['chuong', 'not-nhac'], 'san-khau-nhac'],
   S103: [['ban-dong-hanh', 'not-nhac'], 'san-khau-nhac'],
   S104: [['ro-bot-nho', 'not-nhac'], 'lop-hoc'],
   S105: [['chim-se', 'not-nhac'], 'san-khau-nhac'],
   S106: [['ban-nho', '@moc'], 'phong-nhac'],
   S107: [['ban-nho', 'ban-dong-hanh'], 'san-khau-nhac'],
-  S108: [['ong', 'not-nhac', 'the-so'], 'khu-vuon'],
+  S108: [['ong', 'not-nhac', '@dau'], 'khu-vuon'],
   S109: [['buom', 'not-nhac', '@moc'], 'dong-co'],
-  S110: [['cu', 'not-nhac', 'the-so'], 'thu-vien'],
+  S110: [['cu', 'not-nhac', '@dau'], 'thu-vien'],
   S152: [['but-ve', '@moc', 'vien-ngoc'], 'bang-lop-hoc'],
   S153: [['xe-nho', 'ban-nho'], 'duong-pho'],
-  S154: [['but-ve', 'cu'], 'bang-lop-hoc'],
+  S154: [['but-ve', '@dau'], 'bang-lop-hoc'],
   S155: [['gio-sao', 'vien-ngoc'], 'vu-tru'],
   S156: [['rua', 'cu'], 'bai-bien'],
   S157: [['ban-nho', 'cu'], 'duong-pho'],
-  S158: [['ong', 'cu', 'the-so'], 'khu-vuon'],
-  S159: [['tho', 'cu', 'the-so'], 'nui-rung'],
-  S160: [['ro-bot-nho', 'cu', 'the-so'], 'phong-thi-nghiem'],
+  S158: [['ong', 'cu', '@dau'], 'khu-vuon'],
+  S159: [['tho', 'cu', '@dau'], 'nui-rung'],
+  S160: [['ro-bot-nho', 'cu', '@dau'], 'phong-thi-nghiem'],
   S202: [['ban-nho', '@chon10', '@chon6'], 'cho-que'],
   S203: [['dong-ho', '@chon2', '@chon6'], 'lop-hoc'],
   S204: [['tho', '@chon9', '@chon6'], 'trang-trai'],
@@ -380,6 +383,9 @@ function loadPixarArt(p) {
 function pixarStage(p, night) {
   let art = pixarCache[pixarPaths(p).stage].trim();
   const extra =
+    (p.n && typeof roundOne !== 'undefined' && roundOne[p.id]
+      ? '<rect x="108" y="337" width="264" height="22" rx="10" fill="#123147"/><text x="240" y="353" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">Lượt mới: bấm cờ xanh</text>'
+      : '') +
     (p.color ? '<rect x="290" y="105" width="95" height="95" fill="#ff3366"/>' : '') +
     (night ? '<rect width="480" height="360" fill="#101a3a" opacity="0.55"/>' : '');
   return extra ? art.replace('</svg>', extra + '</svg>') : art;
@@ -501,6 +507,57 @@ Object.assign(objects, {
     ],
     title: 'Bóng nắng',
   },
+  '@nha': {
+    title: 'Nhà Thỏ',
+    w: 88,
+    h: 72,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="88" height="72" viewBox="0 0 88 72"><rect x="10" y="28" width="68" height="41" rx="8" fill="#ffce78" stroke="#17344b" stroke-width="2"/><path d="M3 32L44 3L85 32Z" fill="#e95948" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><rect x="34" y="40" width="20" height="29" rx="8" fill="#905232" stroke="#17344b" stroke-width="2"/></svg>',
+    ],
+  },
+  '@rem-do': {
+    title: 'Rèm sân khấu',
+    w: 134,
+    h: 145,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="134" height="145" viewBox="0 0 134 145"><rect x="3" y="2" width="128" height="140" rx="8" fill="#c42356" stroke="#17344b" stroke-width="2"/><rect x="6" y="6" width="17" height="132" rx="8" fill="#f25160" stroke="#17344b" stroke-width="2"/><rect x="27" y="6" width="17" height="132" rx="8" fill="#f25160" stroke="#17344b" stroke-width="2"/><rect x="48" y="6" width="17" height="132" rx="8" fill="#f25160" stroke="#17344b" stroke-width="2"/><rect x="69" y="6" width="17" height="132" rx="8" fill="#f25160" stroke="#17344b" stroke-width="2"/><rect x="90" y="6" width="17" height="132" rx="8" fill="#f25160" stroke="#17344b" stroke-width="2"/><rect x="111" y="6" width="17" height="132" rx="8" fill="#f25160" stroke="#17344b" stroke-width="2"/></svg>',
+    ],
+  },
+  '@nui': {
+    title: 'Núi',
+    w: 110,
+    h: 68,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="110" height="68" viewBox="0 0 110 68"><path d="M3 64L44 3L65 35L82 14L108 64Z" fill="#5bc496" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><path d="M30 25L44 3L58 25Z" fill="#fff" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/></svg>',
+    ],
+  },
+  '@bien': {
+    title: 'Biển',
+    w: 114,
+    h: 60,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="60" viewBox="0 0 114 60"><path d="M3 22 Q18 1 30 22 T56 22 T83 22 T111 22 V57H3Z" fill="#28c5fe" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/></svg>',
+    ],
+  },
+  '@dau': {
+    title: 'Điểm hẹn',
+    w: 44,
+    h: 44,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" stroke="#17344b" stroke-width="2" fill="#ffd544"/><circle cx="22" cy="22" r="10" stroke="#17344b" stroke-width="2" fill="#ea4767"/></svg>',
+    ],
+  },
+  '@mua': {
+    title: 'Bốn mùa',
+    w: 286,
+    h: 44,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="286" height="44" viewBox="0 0 286 44"><rect x="2" y="2" width="68" height="40" rx="8" fill="#9bebb8" stroke="#17344b" stroke-width="2"/><text x="36" y="29" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#132947">Xuân</text><rect x="73" y="2" width="68" height="40" rx="8" fill="#ffcd5a" stroke="#17344b" stroke-width="2"/><text x="107" y="29" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#132947">Hạ</text><rect x="144" y="2" width="68" height="40" rx="8" fill="#ff9572" stroke="#17344b" stroke-width="2"/><text x="178" y="29" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#132947">Thu</text><rect x="215" y="2" width="68" height="40" rx="8" fill="#a6dbff" stroke="#17344b" stroke-width="2"/><text x="249" y="29" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="17" fill="#132947">Đông</text></svg>',
+    ],
+  },
 });
 for (const [key, o] of Object.entries(objects))
-  if (o.title) pixarCache['do-hoa/pixar3d/dot-1/' + key.slice(1) + '-1.svg'] = o.poses[0];
+  if (o.title)
+    o.poses.forEach(
+      (svg, i) => (pixarCache['do-hoa/pixar3d/dot-1/' + key.slice(1) + '-' + (i + 1) + '.svg'] = svg),
+    );

@@ -7,7 +7,7 @@ makeLesson('S153', {
       ['repeat', 5, [['down'], ['dx', 160], ['up'], ['dx', -160], ['dy', -35]]],
       ['say', 'Xong đường vẽ!'],
     ],
-    [1, ['click'], ['tell', 'Bấm Xe nhỏ', 1.3]],
+    [1, ['click'], ['tell', 'Chờ xe vẽ đủ năm vạch mới qua đường.', 2]],
   ],
   vars: [],
   lists: {},
@@ -19,7 +19,7 @@ makeLesson('S153', {
   hint: 'Vạch dày:Tăng cỡ bút.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [128, -95],
   ],
   sizes: [27, 25],
   layers: [2, 1],

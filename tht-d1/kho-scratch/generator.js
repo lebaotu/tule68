@@ -122,7 +122,7 @@ function compile(scripts, actor, broken, messages) {
     slots.forEach((slot, i) => {
       const v = choose(args[i], broken);
       if (slot === 'label') return;
-      if (menus[slot]) {
+      if (menus[slot] && !Array.isArray(v)) {
         const sub = create(menus[slot], id, true);
         blocks[sub].fields[slot] = [v];
         b.inputs[slot] = [1, sub];
@@ -269,6 +269,9 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
             },
           ),
         );
+      if (obj && obj.poses.length > 2) {
+        target.costumes.push(asset(pixarCostume(p,i-1,2),'svg','Ba',{bitmapResolution:1, rotationCenterX:cx, rotationCenterY:cy}));
+      }
       if (pixar && !isStage && !obj)
         target.costumes.push(
           asset(pixarCostume(p, i - 1, 2), 'svg', 'Ba', {

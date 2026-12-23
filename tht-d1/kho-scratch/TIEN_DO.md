@@ -1,5 +1,14 @@
 # Kho Scratch D1 · Tiến độ
 
+## PR #55 · Sửa theo kiểm tra của D sau 2e920bd
+
+Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng lượt sửa PR #55.
+
+- **32/80** · S003, S004, S005, S006, S007, S008, S009, S010, S052, S053, S054, S055, S056, S057, S058, S060, S103, S104, S105, S106, S107, S108, S109, S110, S153, S154, S155, S156, S157, S158, S159, S160. Đã chạy sân khấu 32 bài từ chuyển động tới bút vẽ. Thêm mốc trực quan, sửa hành động của nhân vật phụ và hướng dẫn chơi lại. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+### Nhật ký trước khi D kiểm
+
+
 ## Đợt 1 · Sau khi thầy duyệt 10 mẫu ở PR #54
 
 Nhánh `codex/kho-scratch-dot-1` từ `main` tại `ec1a61d`. Chỉ tính bài đã qua đợt mẫu và các lô bên dưới. Giữ nguyên 10 bài thầy đã duyệt. M làm hình mẫu trên nhánh riêng. Bộ lọc Đợt 1 tách các bài làm lần này khỏi mẫu đã duyệt và bài cũ. Ba tệp SB3 sinh tại máy từ cùng dữ liệu với khối trên phiếu.

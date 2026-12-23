@@ -9,6 +9,7 @@ makeLesson('S158', {
         'repeat',
         6,
         [
+          ['wait', 0.13],
           [
             'repeat',
             3,
@@ -25,23 +26,10 @@ makeLesson('S158', {
       ['say', 'Đã vẽ xong!'],
       ['send', 'Đích'],
     ],
-    [2, ['click'], ['tell', 'Vẽ ba cạnh khép một cánh. Xoay 60 độ quanh nhụy trước cánh sau.', 3]],
-    [1, ['click'], ['tell', 'Bấm Ong', 1.3]],
-    [
-      1,
-      ['receive', 'Đích'],
-      ['effect', 'COLOR', 45],
-      [
-        'repeat',
-        2,
-        [
-          ['grow', 6],
-          ['wait', 0.15],
-          ['grow', -6],
-          ['wait', 0.15],
-        ],
-      ],
-    ],
+    [1, ['flag'], ['go', -175, -119]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, 0, 0]],
+    [2, ['flag'], ['show']],
+    [2, ['receive', 'Đích'], ['hide']],
   ],
   vars: [],
   lists: {},
@@ -56,10 +44,10 @@ makeLesson('S158', {
   hint: 'Hoa tám cánh:Chia đều 360 độ.',
   positions: [
     [0, -10],
-    [-167, -117],
-    [0, -127],
+    [-175, -119],
+    [0, 0],
   ],
-  sizes: [27, 25, 20],
+  sizes: [27, 25, 100],
   layers: [3, 1, 2],
   round: {
     mode: 'click',

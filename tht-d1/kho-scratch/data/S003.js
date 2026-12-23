@@ -2,7 +2,7 @@ makeLesson('S003', {
   scripts: [
     [0, ['flag'], ['dir', 90], ['go', 0, 0], ['say', 'Bấm Thỏ']],
     [0, ['click'], ['move', 130], ['wait', 1], ['turn', 180], ['move', 130], ['say', 'Về nhà rồi!']],
-    [1, ['click'], ['tell', 'Bấm Thỏ', 1.3]],
+    [1, ['click'], ['tell', 'Quay nửa vòng để về đây!', 2]],
   ],
   vars: [],
   lists: {},
@@ -14,10 +14,10 @@ makeLesson('S003', {
   hint: 'Đi xa hơn:Đổi cả hai quãng đường.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [0, -45],
   ],
   upright: true,
-  sizes: [27, 25],
+  sizes: [27, 100],
   layers: [2, 1],
   round: {
     mode: 'click',

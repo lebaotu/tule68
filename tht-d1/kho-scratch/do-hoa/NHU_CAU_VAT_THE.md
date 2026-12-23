@@ -101,24 +101,30 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 | Giỏ sao | gio-sao |
 | Ổ khóa | o-khoa |
 
-## Đợt 1 · SVG tạm trong pixar3d/dot-1
+## Đợt 1 · Tài nguyên tạm
 
-Mỗi mã có một trạng thái. Tâm tính từ góc trên trái. Tổng hai thư mục có 32 mã và 35 SVG, trong đó 13 mã mới tách riêng để không ảnh hưởng hình M đang vẽ. Mỗi thẻ có một hình, đổi sắc bằng hiệu ứng Scratch. Mốc vàng dùng lại mã moc tại S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360. Tọa độ chuẩn của mốc là (100, 60), tâm đọc theo con trỏ, không dò màu.
+Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 19 mã, 19 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
 
-Thẻ số nhận bấm ở phần đặc. Ô hồng xét chạm nhân vật trên phần đặc. Dốc và suối là mốc hình học cho đường đi. Năm cổng có tâm x lần lượt là −90, −30, 30, 90, 150, tính điểm khi độ lệch so với y = 60 nhỏ hơn 25. Ba trạm đặt thẳng dưới các vị trí x = −50, 50, 150, đếm khi di chuyển đủ bước. Bóng nắng co theo độ cao, không xét va chạm. Giữ nguyên khung và tâm khi thay bằng hình 3D chibi.
+| Mã | Tên | Khung | Tâm | Trạng thái | Vùng chạm | Bài |
+|---|---|---|---|---|---|---|
+| chon2 | Chọn 2 | 90×62 | 45, 31 | Chọn 2 | Phần tô đặc | S057, S203, S209 |
+| chon4 | Chọn 4 | 90×62 | 45, 31 | Chọn 4 | Phần tô đặc | S205, S210, S260, S310, S353, S355, S357, S404, S407, S455 |
+| chon5 | Chọn 5 | 90×62 | 45, 31 | Chọn 5 | Phần tô đặc | S304 |
+| chon6 | Chọn 6 | 90×62 | 45, 31 | Chọn 6 | Phần tô đặc | S057, S202, S203, S204, S205, S206, S208, S209, S210, S260, S304, S310, S353, S355, S357, S404, S405, S407, S455 |
+| chon7 | Chọn 7 | 90×62 | 45, 31 | Chọn 7 | Phần tô đặc | S208, S405 |
+| chon9 | Chọn 9 | 90×62 | 45, 31 | Chọn 9 | Phần tô đặc | S204, S206 |
+| chon10 | Chọn 10 | 90×62 | 45, 31 | Chọn 10 | Phần tô đặc | S202 |
+| hong | Ô hồng | 94×94 | 47, 47 | Ô hồng | Phần tô đặc | S259, S302, S307 |
+| doc | Dốc trượt | 180×210 | 90, 105 | Dốc trượt | Mốc tọa độ, không bắt va chạm | S006 |
+| suoi | Suối | 120×120 | 60, 60 | Suối | Mốc tọa độ, không bắt va chạm | S009 |
+| lan | Năm cổng | 330×58 | 165, 29 | Năm cổng | Mốc tọa độ, không bắt va chạm | S308 |
+| trams | Ba trạm | 280×50 | 140, 25 | Ba trạm | Mốc tọa độ, không bắt va chạm | S359 |
+| bong-nang | Bóng nắng | 120×20 | 60, 10 | Bóng nắng | Mốc tọa độ, không bắt va chạm | S406 |
+| nha | Nhà Thỏ | 88×72 | 44, 36 | Nhà Thỏ | Theo phần hình đặc | S003 |
+| rem-do | Rèm sân khấu | 134×145 | 67, 72.5 | Rèm sân khấu | Theo phần hình đặc | S053, S056 |
+| nui | Núi | 110×68 | 55, 34 | Núi | Theo phần hình đặc | S057 |
+| bien | Biển | 114×60 | 57, 30 | Biển | Theo phần hình đặc | S057 |
+| dau | Điểm hẹn | 44×44 | 22, 22 | Điểm hẹn | Theo phần hình đặc | S008, S058, S108, S110, S154, S158, S159, S160 |
+| mua | Bốn mùa | 286×44 | 143, 22 | Bốn mùa | Theo phần hình đặc | S060 |
 
-| Mã | Tên | Khung | Tâm | Vùng chạm | Bài |
-|---|---|---|---|---|---|
-| chon2 | Chọn 2 | 90×62 | 45, 31 | Phần tô trong khung | S057, S203, S209 |
-| chon4 | Chọn 4 | 90×62 | 45, 31 | Phần tô trong khung | S205, S210, S260, S310, S353, S355, S357, S404, S407, S455 |
-| chon5 | Chọn 5 | 90×62 | 45, 31 | Phần tô trong khung | S304 |
-| chon6 | Chọn 6 | 90×62 | 45, 31 | Phần tô trong khung | S057, S202, S203, S204, S205, S206, S208, S209, S210, S260, S304, S310, S353, S355, S357, S404, S405, S407, S455 |
-| chon7 | Chọn 7 | 90×62 | 45, 31 | Phần tô trong khung | S208, S405 |
-| chon9 | Chọn 9 | 90×62 | 45, 31 | Phần tô trong khung | S204, S206 |
-| chon10 | Chọn 10 | 90×62 | 45, 31 | Phần tô trong khung | S202 |
-| hong | Ô hồng | 94×94 | 47, 47 | Phần tô trong khung | S259, S302, S307 |
-| doc | Dốc trượt | 180×210 | 90, 105 | Không xét chạm | S006 |
-| suoi | Suối | 120×120 | 60, 60 | Không xét chạm | S009 |
-| lan | Năm cổng | 330×58 | 165, 29 | Theo độ cao | S308 |
-| trams | Ba trạm | 280×50 | 140, 25 | Theo vị trí x | S359 |
-| bong-nang | Bóng nắng | 120×20 | 60, 10 | Không xét chạm | S406 |
+Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.

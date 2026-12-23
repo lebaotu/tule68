@@ -1,8 +1,18 @@
 makeLesson('S053', {
   scripts: [
     [0, ['flag'], ['wear', 'Một'], ['show'], ['say', 'Bấm Bạn đồng hành']],
-    [0, ['click'], ['hide'], ['wait', 1], ['wear', 'Hai'], ['show'], ['say', 'Áo mới đây!']],
-    [1, ['click'], ['tell', 'Bấm Bạn đồng hành', 1.3]],
+    [
+      0,
+      ['click'],
+      ['hide'],
+      ['wait', 1],
+      ['wear', 'Hai'],
+      ['show'],
+      ['say', 'Áo mới đây!'],
+      ['send', 'Đích'],
+    ],
+    [1, ['flag'], ['go', 95, -10]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, 185, -10]],
   ],
   vars: [],
   lists: {},
@@ -14,10 +24,10 @@ makeLesson('S053', {
   hint: 'Đổi chỗ:Di chuyển khi đang ẩn.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [95, -10],
   ],
-  sizes: [27, 25],
-  layers: [2, 1],
+  sizes: [27, 100],
+  layers: [1, 2],
   round: {
     mode: 'click',
     target: 0,
