@@ -49,9 +49,18 @@ function preview(p) {
   const paths = pixarPaths(p);
   const sprites = frames[p.id][0].actors.map(([i, x, y, pose, size]) => {
     const w = ((prop(p, i)?.w || 320) * size) / 100;
-    return `<img loading="lazy" alt="" src="${paths.actors[i][pose]}" style="position:absolute;width:${(100 * w) / 480}%;left:${(240 + x) / 4.8}%;top:${(180 - y) / 3.6}%;transform:translate(-50%,-50%);z-index:${prop(p, i) ? 1 : 2}">`;
+    const src = pixarArt[p.id][0][i] === '@ban-do'
+      ? 'data:image/svg+xml,' + encodeURIComponent(pixarCostume(p, i, pose))
+      : paths.actors[i][pose];
+    return `<img loading="lazy" alt="" src="${src}" style="position:absolute;width:${(100 * w) / 480}%;left:${(240 + x) / 4.8}%;top:${(180 - y) / 3.6}%;transform:translate(-50%,-50%);z-index:${prop(p, i) ? 1 : 2}">`;
   });
   return `<div class="preview"><img class="pixar-bg" style="filter:brightness(${frames[p.id][0].back ? 0.55 : 1})" loading="lazy" alt="" src="${paths.stage}">${sprites.join('')}</div>`;
+}
+// SVG lồng trong trang dùng chung phạm vi ID, kể cả hai hình trên cùng phiếu.
+let propSerial = 0;
+function inlineProp(svg) {
+  const prefix = `prop-${++propSerial}-`;
+  return svg.replaceAll(' id="', ` id="${prefix}`).replaceAll('url(#', `url(#${prefix}`);
 }
 // Tọa độ lấy từ lần chạy scratch-vm. Hình dùng chung với bản tải.
 function picture(p, n) {
@@ -73,7 +82,7 @@ function picture(p, n) {
         w = obj?.w || (p.n ? 320 : 80),
         h = obj?.h || w;
       const data = p.n ? pixarCostume(p, i, pose) : sprite(p.index, i);
-      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${data}</g>`;
+      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${obj ? inlineProp(data) : data}</g>`;
     })
     .join('');
   const label = frame.note || frame.vars.join(' · ');

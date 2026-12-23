@@ -14,6 +14,16 @@ async function sheets(group, theme) {
     )
     .join('');
   paper.firstChild.style.breakBefore = 'auto';
+  for (const def of paper.querySelectorAll('svg [id]')) {
+    if (document.getElementById(def.id) !== def) throw Error('Trùng ID trên phiếu ' + def.id);
+  }
+  for (const node of paper.querySelectorAll('svg [fill], svg [stroke], svg [clip-path]')) {
+    for (const attr of node.attributes) {
+      const ref = attr.value.match(/^url\(#(.+)\)$/);
+      if (ref && !node.ownerSVGElement.contains(document.getElementById(ref[1])))
+        throw Error('Tham chiếu ra ngoài SVG ' + ref[1]);
+    }
+  }
   await document.fonts.ready;
   await Promise.all(
     [...paper.querySelectorAll('svg image')].map((el) => {
