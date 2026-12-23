@@ -308,3 +308,75 @@ recipes.update(
         ],
     }
 )
+
+# Đợt 1b. Dùng trường và đầu vào Scratch Blocks, không đọc mã đáp án SB3.
+recipes.update(
+    {
+        "S001": [
+            ("Tàu", flag, go(-160, -80), say("Bấm tàu trước nhé!")),
+            ("Tàu", click, glide(1, 140, y)),
+            ("Bến", click, send("Gọi tàu")),
+            (
+                "Tàu",
+                receive("Gọi tàu"),
+                choose(
+                    cond("equals", x, 140),
+                    [glide(1, 140, 80), say("Đã cập bến!")],
+                    [say("Hãy đi ngang trước!")],
+                ),
+            ),
+        ],
+        "S051": [
+            (
+                "Mầm",
+                flag,
+                block("looks_setsizeto", val("SIZE", 50)),
+                setv("Nước", 0),
+                say("Đất còn khô!"),
+            ),
+            ("Giọt nước", click, setv("Nước", 1)),
+            ("Mặt Trời", click, say("Nắng lên rồi!"), send("Nắng")),
+            (
+                "Mầm",
+                receive("Nắng"),
+                choose(
+                    equals("Nước", 1),
+                    [block("looks_setsizeto", val("SIZE", 150)), say("Mình đã lớn!")],
+                    [say("Mình cần nước!")],
+                ),
+            ),
+        ],
+        "S201": [
+            (
+                "Cam",
+                flag,
+                setv("Số quả", 0),
+                setv("Giá", 3),
+                setv("Tiền", 0),
+                say("Mỗi quả 3 nghìn đồng"),
+            ),
+            ("Giỏ", flag, say("Giỏ trống")),
+            ("Thêm", click, add("Số quả", 1), send("Tính lại")),
+            (
+                "Bớt",
+                click,
+                choose(
+                    cond("gt", read("Số quả"), 0),
+                    [add("Số quả", -1), send("Tính lại")],
+                    [block("looks_sayforsecs", txt("MESSAGE", "Giỏ trống rồi!"), val("SECS", 0.6))],
+                ),
+            ),
+            (
+                "Cam",
+                receive("Tính lại"),
+                setv("Tiền", num("multiply", read("Số quả"), read("Giá"))),
+                say(block("operator_join", txt("STRING1", read("Tiền")), txt("STRING2", " nghìn đồng"))),
+            ),
+            (
+                "Giỏ",
+                receive("Tính lại"),
+                say(block("operator_join", txt("STRING1", read("Số quả")), txt("STRING2", " quả"))),
+            ),
+        ],
+    }
+)

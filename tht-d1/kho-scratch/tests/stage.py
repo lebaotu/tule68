@@ -19,7 +19,8 @@ html = """<!doctype html><html><head><meta charset="utf-8"><style>html,body,#app
 <script>ReactDOM.render(React.createElement(GUI.AppStateHOC(GUI.default),{canSave:false,canCreateNew:false,isScratchDesktop:false,showComingSoon:false}),document.getElementById("app"));</script></body></html>"""
 
 
-if os.getenv("ROUND_ONE") and not os.getenv("STUDENT"):
+player_only = (os.getenv("ROUND_ONE") or os.getenv("ROUND_1B")) and not os.getenv("STUDENT")
+if player_only:
     html=html.replace("canSave:false","isPlayerOnly:true,canSave:false")
 
 def serve(route):
@@ -49,7 +50,8 @@ browser = pw.chromium.launch(
         "--autoplay-policy=no-user-gesture-required",
     ],
 )
-page = browser.new_page(viewport={"width": 1410, "height": 920}, has_touch=True)
+viewport = {"width": 840, "height": 660} if os.getenv("ROUND_1B") and player_only else {"width": 1410, "height": 920}
+page = browser.new_page(viewport=viewport, has_touch=True)
 page.on("pageerror", lambda e: print("error", str(e)[:250]))
 page.on("console", lambda m: print(m.type, m.text[:360]) if m.type in ("log", "error") else None)
 page.route("**/*", serve)
@@ -62,7 +64,9 @@ function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
  if(x?.vm?.runtime)window.vm=x.vm;
 
  walk(t.child);walk(t.sibling)}walk(root)}""")
-assert page.evaluate("!!window.vm") if os.getenv('ROUND_ONE') else page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
+assert page.evaluate("!!window.vm")
+if not player_only:
+    assert page.evaluate("typeof Blockly.getMainWorkspace === 'function'")
 
 
 def load(file):
@@ -250,6 +254,10 @@ def inspect(code):
 
 
 try:
+    if os.getenv("ROUND_1B"):
+        from first_stage import check_first
+        check_first(page, Path(tmp.name), out, load, start, hit, status, canvas, sys.argv[1:])
+        sys.exit(0)
     if os.getenv("ROUND_ONE"):
         from round_stage import check_round
         check_round(page, Path(tmp.name), out, load, start, hit, status, canvas, sys.argv[1:])

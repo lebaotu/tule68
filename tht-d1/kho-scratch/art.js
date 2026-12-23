@@ -98,8 +98,59 @@ const arts = [
       dot(52, 41, 5, cream),
   ],
 ];
-function sprite(index, i) {
-  return svg(80, 80, arts[index][i]);
+// Đợt 1b giữ hình gốc của mười bài đầu nhóm. Mã @ dùng trực tiếp tệp của M.
+const label = (s, x, y, size, fill = ink) =>
+  `<text x="${x}" y="${y}" fill="${fill}" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="${size}">${s}</text>`;
+const button = (text, color, font = 21) =>
+  box(1, 10, 78, 60, 14, ink) + box(4, 13, 72, 51, 11, color) + label(text, 40, 46, font);
+const bin = (text) => arts[6][0] + box(5, 30, 70, 28, 5, cream) + label(text, 40, 49, 14);
+arts[0].push(
+  box(1, 62, 78, 11, 3, '#7a492b') +
+    box(13, 6, 5, 58, 1, ink) +
+    path('M18 6L72 19 18 34Z', red) +
+    label('BẾN', 44, 54, 17),
+);
+arts[1].push(
+  arts[8][0],
+  path('M40 3Q7 40 13 55A28 28 0 0 0 67 55Q73 40 40 3Z', '#007ac1') + dot(27, 44, 6, cream) + face,
+);
+arts[2].push(arts[9][1]);
+arts[3].push(button('60°', '#ffca80'), button('90°', '#7be3cc'), '@dich');
+arts[4].push(button('+', '#72e0b2', 30), button('−', '#ffbe8a', 30), bin('GIỎ'));
+arts[5].push(
+  box(31, 2, 18, 59, 9, ink) +
+    box(34, 5, 12, 56, 6, cream) +
+    box(37, 19, 6, 44, 3, red) +
+    dot(40, 61, 15, ink) +
+    dot(40, 61, 12, red) +
+    path('M18 40L4 32V48Z', ink) +
+    label('°C', 62, 20, 14),
+);
+arts[6].push(arts[5][0]);
+arts[7].push(
+  arts[9][1],
+  dot(40, 40, 38, ink) + dot(40, 40, 33, cream) + box(38, 14, 4, 27, 2, ink) + box(40, 38, 21, 4, 2, red),
+  '@cong-do',
+);
+arts[8].push(
+  dot(24, 42, 19, 'white') +
+    dot(44, 33, 22, 'white') +
+    dot(61, 45, 16, 'white') +
+    box(20, 40, 45, 21, 5, 'white'),
+  '@bong-nang',
+);
+arts[9].push(
+  box(7, 10, 66, 60, 6, '#ab6227') +
+    box(9, 12, 62, 56, 5, '#ffb758') +
+    box(32, 12, 16, 56, 0, cream) +
+    box(9, 30, 62, 5, 0, '#ad6727'),
+  bin('&lt; 5 kg'),
+  bin('Từ 5 kg'),
+  button('Trống', '#fee4af', 16),
+);
+function sprite(index, i, pose = 0) {
+  const art = arts[index][i];
+  return objects[art]?.poses[pose] ?? svg(80, 80, art);
 }
 const skies = [
   '#67d2e2',
@@ -124,13 +175,7 @@ const repeatArt = (shape, n) =>
     (_, i) => `<g transform="translate(${(i * 137) % 480} ${(i * 59) % 350})">${shape}</g>`,
   ).join('');
 const scenes = [
-  waves +
-    dot(218, 177, 53, '#ffe398') +
-    dot(208, 164, 38, green) +
-    dot(246, 176, 23, '#228e71') +
-    box(410, 115, 70, 12, 2, '#875341') +
-    box(433, 49, 5, 66, 1, ink) +
-    path('M438 49L476 63 438 77Z', red),
+  waves + dot(218, 177, 53, '#ffe398') + dot(208, 164, 38, green) + dot(246, 176, 23, '#228e71'),
   sky +
     path('M0 230Q150 90 400 290L480 210V360H0Z', '#7bcb77') +
     path('M0 280Q240 310 480 215V360H0Z', green) +
@@ -159,8 +204,39 @@ const scenes = [
     Array.from({ length: 10 }, (_, i) => dot(24 + i * 48, 252, 17, '#607087')).join('') +
     box(0, 279, 480, 81, 0, '#7798b2'),
 ];
-function scene(index) {
-  return svg(480, 360, box(0, 0, 480, 360, 0, skies[index]) + scenes[index]);
+const lighting = {
+  7: [
+    ['Tầng dưới', ''],
+    ['Tầng trên', '<rect width="480" height="360" fill="#672080" opacity=".52"/>'],
+  ],
+  8: [
+    ['Sáng', ''],
+    ['Trưa', '<rect width="480" height="360" fill="#ffffdf" opacity=".34"/>'],
+    ['Chiều', '<rect width="480" height="360" fill="#6e3150" opacity=".44"/>'],
+  ],
+};
+const prompts = [
+  '1. Bấm tàu       2. Bấm bến',
+  'Thử nắng • Tưới nước • Gọi nắng',
+  'Đợi 1 giây sau tiếng chuông rồi bấm bạn máy',
+  'Chọn góc để xe quay về vạch',
+  '1 quả = 3 nghìn đồng',
+  'Giữ và kéo nhiệt kế • Nóng khi trên 30 °C',
+  'Di chuột hứng sao • Xanh là trúng',
+  'Chạm 3 viên mỗi tầng trước 20 giây',
+  'Chạm Mặt Trời để tăng 1 giờ',
+  'Bấm máy đọc • Cờ xanh nạp lại dãy',
+];
+function scene(index, pose = 0) {
+  return svg(
+    480,
+    360,
+    box(0, 0, 480, 360, 0, skies[index]) +
+      scenes[index] +
+      (lighting[index]?.[pose][1] || '') +
+      box(40, 332, 400, 25, 12, ink) +
+      label(prompts[index], 240, 350, 15, 'white'),
+  );
 }
 function bell(freq = 880) {
   const bytes = new Uint8Array(44 + 11025 * 2),
@@ -402,7 +478,7 @@ function pixarCostume(p, actor, pose) {
   );
 }
 function prop(p, i) {
-  return objects[pixarArt[p.id]?.[0][i]];
+  return objects[p.n ? pixarArt[p.id]?.[0][i] : arts[p.index][i]];
 }
 for (const [code, obj] of Object.entries(objects)) {
   obj.poses.forEach((art, i) => {

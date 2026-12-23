@@ -44,9 +44,11 @@ def chromium(out):
         page.locator('#more').click()
         assert page.locator('.card').count()==48
         done=page.evaluate('Object.keys(roundOne).length')
-        for scope,count in [('sample',10),('round',done),('legacy',90-done),('all',100)]:
+        for scope,count in [('sample',10),('round',done),('round1b',90-done),('all',100)]:
             page.locator(f'[data-scope="{scope}"]').click()
             assert page.locator('#total').inner_text()==f'{count} dự án'
+            if scope=='round1b':
+                assert page.locator('.card .code').all_text_contents()==[f'S{i:03}' for i in range(1,452,50)]
             if scope=='sample':
                 assert page.locator('.card .code').all_text_contents()==sorted(page.evaluate('Array.from(upgraded)'))
         for mode in range(3):
