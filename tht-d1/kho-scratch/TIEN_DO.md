@@ -14,6 +14,8 @@ Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng l
 
 - **72/80** · S359, S360, S402, S403, S404, S405, S406, S407, S408, S409. S404 đo hai đoạn trên bản đồ, S408 phân loại vào hai hộp. Kiểm thao tác sai, chơi lại và đối chiếu kết quả sân khấu. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
 
+- **80/80** · S452, S453, S454, S455, S456, S457, S458, S459. S452–459 thêm giỏ, hàng vé, thẻ lọc, hạt, đường chạy, ô lật và phiếu điểm. Sửa vùng chạm giỏ 3. Đã ráp S202, S260, S404 từ cảnh mẫu bằng Scratch Blocks và chạy lại trên sân khấu. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
 ### Nhật ký trước khi D kiểm
 
 

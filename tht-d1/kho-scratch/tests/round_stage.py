@@ -1,5 +1,5 @@
 """Kiểm thao tác thật trên sân khấu Scratch GUI trong Chromium."""
-import json
+import json, os
 
 def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
     cases=json.loads((folder/'round.json').read_text())
@@ -8,7 +8,13 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
     for case in cases:
         code=case['id']
         if wanted and code not in wanted: continue
-        load(folder/(code+'-2-hoan-chinh.sb3'))
+        if os.getenv('STUDENT'):
+            from student_blocks import assemble
+            load(folder/(code+'-1-canh-mau.sb3'))
+            assemble(page,code)
+            page.screenshot(path=out/(code+'-blocks.jpg'),quality=85)
+        else:
+            load(folder/(code+'-2-hoan-chinh.sb3'))
         mode=case['mode']
         def snap(label):
             page.screenshot(path=out/(code+'-'+label+'.jpg'),clip=canvas,quality=85)
@@ -38,6 +44,10 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
             _,wx,wy,_=initial[0][case['target']]
             hit(wx,wy,False,160)
             wait_done()
+        elif case.get('wrong') is not None:
+            _,wx,wy,_=initial[0][case['wrong']+1]
+            hit(wx,wy,False,160)
+            wait_done()
         else:hit(201,140,False,180)
         wrong=status()
         if mode=='cards':
@@ -61,6 +71,10 @@ def check_round(page,folder,out,load,start,hit,status,canvas,wanted):
             _,x,y,_=reset[0][1+case['target']]
             hit(x,y,True,80)
         snap('mid')
+        for actor in case.get('actions',[])[1:]:
+            wait_done()
+            _,x,y,_=status()[0][1+actor]
+            hit(x,y,True,160)
         for _ in range(case.get('taps',1)-1):
             _,x,y,_=status()[0][1+case['target']]
             hit(x,y,True,170)

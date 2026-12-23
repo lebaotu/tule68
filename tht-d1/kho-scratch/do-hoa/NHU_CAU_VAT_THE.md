@@ -103,13 +103,13 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 
 ## Đợt 1 · Tài nguyên tạm
 
-Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 37 mã, 46 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
+Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 50 mã, 65 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
 
 | Mã | Tên | Khung | Tâm | Trạng thái | Vùng chạm | Bài |
 |---|---|---|---|---|---|---|
-| chon2 | Chọn 2 | 90×62 | 45, 31 | Chọn 2 | Phần tô đặc | S057, S203, S209 |
+| chon2 | Chọn 2 | 90×62 | 45, 31 | Chọn 2 | Phần tô đặc | S057, S203, S209, S454 |
 | chon4 | Chọn 4 | 90×62 | 45, 31 | Chọn 4 | Phần tô đặc | S205, S209, S260, S310, S353, S355, S357, S404, S407, S455 |
-| chon5 | Chọn 5 | 90×62 | 45, 31 | Chọn 5 | Phần tô đặc | S304 |
+| chon5 | Chọn 5 | 90×62 | 45, 31 | Chọn 5 | Phần tô đặc | S304, S454 |
 | chon6 | Chọn 6 | 90×62 | 45, 31 | Chọn 6 | Phần tô đặc | S057, S202, S203, S204, S205, S206, S208, S209, S260, S304, S310, S353, S355, S357, S404, S405, S407, S455 |
 | chon7 | Chọn 7 | 90×62 | 45, 31 | Chọn 7 | Phần tô đặc | S208, S405 |
 | chon9 | Chọn 9 | 90×62 | 45, 31 | Chọn 9 | Phần tô đặc | S204, S206 |
@@ -144,5 +144,18 @@ Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 37 mã, 46 SVG. Tâ
 | hop-giay | Hộp giấy | 94×74 | 47, 37 | Hộp giấy | Theo phần hình đặc | S408 |
 | chai-nhua | Chai nhựa | 72×90 | 36, 45 | Chai nhựa | Theo phần hình đặc | S408 |
 | cot-nuoc | Thước nước | 64×186 | 32, 93 | Thước nước | Theo phần hình đặc | S403, S409 |
+| gio-3 | Giỏ 3 quả | 126×94 | 63, 47 | Giỏ 3 quả | Theo phần hình đặc | S452 |
+| gio-7 | Giỏ 7 quả | 126×94 | 63, 47 | Giỏ 7 quả | Theo phần hình đặc | S452 |
+| phieu-a | Vé A | 82×54 | 41, 27 | Vé A | Theo phần hình đặc | S453 |
+| phieu-b | Vé B | 82×54 | 41, 27 | Vé B | Theo phần hình đặc | S453 |
+| phieu-1 | Vé 1 | 82×54 | 41, 27 | Vé 1 | Theo phần hình đặc | S456 |
+| phieu-2 | Vé 2 | 82×54 | 41, 27 | Vé 2 | Theo phần hình đặc | S456 |
+| phieu-3 | Vé 3 | 82×54 | 41, 27 | Vé 3 | Theo phần hình đặc | S456 |
+| so-tam | Thẻ 8 | 90×62 | 45, 31 | Thẻ 8 | Theo phần hình đặc | S454 |
+| hat-mam | Hạt giống | 114×78 | 57, 39 | Bốn hạt / Sáu hạt | Theo phần hình đặc | S455 |
+| doi-xung | Hàng thẻ | 334×74 | 167, 37 | 1 2 trống trống / 1 2 2 trống / 1 2 2 1 | Theo phần hình đặc | S458 |
+| diem-7 | Điểm 7 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
+| diem-8 | Điểm 8 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
+| diem-9 | Điểm 9 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
 
 Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.

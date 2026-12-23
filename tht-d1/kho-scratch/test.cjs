@@ -52,7 +52,7 @@ const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
   );
 const existing = inventory.filter((row) => row.length === 8);
 const temporary = inventory.filter((r) => r.length === 7);
-assert.equal(temporary.length, 37);
+assert.equal(temporary.length, 50);
 assert.equal(fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length, temporary.reduce((n,r)=>n+r[4].split(' / ').length,0));
 assert.equal(Object.keys(objects).length, existing.length + temporary.length);
 for (const [code, title, size, center, states, area, ids] of temporary) {
@@ -522,6 +522,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       if (l.round?.mode === 'cards') {
         if (['S353', 'S357'].includes(p.id)) tick(72);
         click(sprites[l.round.target], 1);
+      } else if (l.round?.actions) {
+        for (const actor of l.round.actions) click(sprites[actor], 45);
       } else if (l.round?.mode !== 'sensor') { for(let j=0;j<(l.round?.taps||1);j++)click(sprites[l.round?.target||0], 1); }
       const early = l.round?.mode === 'sensor' || p.control.startsWith('Đặt') ? 60 : 3;
       tick(early);

@@ -246,3 +246,34 @@ def assemble(page, code):
         page.wait_for_timeout(200)
         assert page.evaluate("vm.editingTarget.blocks.getScripts().length") == counts[name], name
     print("Blockly", code, counts)
+
+# Đợt 1, ghép lại từ cảnh trống. Viết độc lập với dữ liệu của máy sinh SB3.
+recipes.update({
+    "S202": [
+        ("Kẹo", flag, setv("Mỗi", 0), say("Bao nhiêu viên?"), wear("Một")),
+        ("Kẹo", receive("Đã chọn"), setv("Mỗi", num("divide", read("Mỗi"), 2)),
+         say(read("Mỗi")), wear(read("Mỗi"))),
+        ("Chọn 10", click, setv("Mỗi", 10), send("Đã chọn")),
+        ("Chọn 6", click, setv("Mỗi", 6), send("Đã chọn")),
+    ],
+    "S260": [
+        ("Cú", flag, setv("Khóa", 0), back("Ngày"), say("Chọn mã mở hai chốt"),
+         wear("Một"), setv("Thẻ", 0)),
+        ("Cú", receive("Đã chọn"), setv("Khóa", 1), send("Chốt đầu"), wait(.65),
+         choose(equals("Thẻ", 6), [add("Khóa", 1)]),
+         choose(equals("Khóa", 2), [back("Đêm"), say("Mở"), wear("Hai"), send("Đích")],
+                [say("Sai mã! Bấm cờ để thử lại.")])),
+        ("Chọn 4", click, choose(equals("Thẻ", 0), [setv("Thẻ", 4), send("Đã chọn")])),
+        ("Chọn 6", click, choose(equals("Thẻ", 0), [setv("Thẻ", 6), send("Đã chọn")])),
+        ("Chốt trái", flag, wear("Một")),
+        ("Chốt phải", flag, wear("Một")),
+        ("Chốt trái", receive("Chốt đầu"), wear("Hai")),
+        ("Chốt phải", receive("Đích"), wear("Hai")),
+    ],
+    "S404": [
+        ("Bản đồ", flag, wear("Hai"), setv("Cm", 4), setv("Mét", "Thả 4, giữ 6"), wait(2),
+         choose(block("sensing_mousedown"), [setv("Cm", 6)]), wear(read("Cm")),
+         setv("Cm", num("multiply", read("Cm"), 1000)), setv("Mét", num("divide", read("Cm"), 100)),
+         say(block("operator_join", txt("STRING1", read("Mét")), txt("STRING2", "m")))),
+    ],
+})

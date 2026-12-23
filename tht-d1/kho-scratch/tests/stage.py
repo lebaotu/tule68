@@ -19,7 +19,7 @@ html = """<!doctype html><html><head><meta charset="utf-8"><style>html,body,#app
 <script>ReactDOM.render(React.createElement(GUI.AppStateHOC(GUI.default),{canSave:false,canCreateNew:false,isScratchDesktop:false,showComingSoon:false}),document.getElementById("app"));</script></body></html>"""
 
 
-if os.getenv("ROUND_ONE"):
+if os.getenv("ROUND_ONE") and not os.getenv("STUDENT"):
     html=html.replace("canSave:false","isPlayerOnly:true,canSave:false")
 
 def serve(route):

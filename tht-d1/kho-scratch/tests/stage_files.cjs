@@ -21,7 +21,7 @@ for (const p of picks) {
   if (!pixarReady(p)) throw Error(p.id);
 }
 for (const p of picks) {
-  const modes = ['S002', 'S059', 'S305'].includes(p.id) ? [0] : p.id === 'S152' ? [0, 1] : [1];
+  const modes = process.env.STUDENT ? [0] : ['S002', 'S059', 'S305'].includes(p.id) ? [0] : p.id === 'S152' ? [0, 1] : [1];
   for (const mode of modes)
     fs.writeFileSync(require('node:path').join(process.argv[2], fileName(p, mode)), pack(p, mode));
 }

@@ -319,14 +319,14 @@ const pixarArt = {
   S408: [['ro-bot-nho', '@hop-giay', '@chai-nhua', '@hop-giay'], 'san-truong'],
   S409: [['ca', 'ech', '@cot-nuoc'], 'bo-song'],
   S410: [['xe-nho', '@tram', '@truong', '@ba', '@tam', '@khong'], 'duong-pho'],
-  S452: [['ban-nho', 'ban-dong-hanh', 'the-so'], 'cho-que'],
-  S453: [['tho', 'rua', 'the-so'], 'nha-ga'],
-  S454: [['ro-bot-nho', 'ban-dong-hanh', 'the-so'], 'phong-thi-nghiem'],
-  S455: [['ong', 'ban-dong-hanh', 'mam-cay', '@chon4', '@chon6', 'dong-ho'], 'khu-vuon'],
-  S456: [['ban-dong-hanh', 'ban-nho', 'dong-ho', 'the-so'], 'nha-ga'],
-  S457: [['ban-nho', 'ban-dong-hanh', 'dong-ho', 'the-so'], 'san-truong'],
-  S458: [['cao', 'ban-dong-hanh', 'dong-ho', 'the-so', 'chuong'], 'thu-vien'],
-  S459: [['ban-nho', 'ban-dong-hanh', 'dong-ho', 'the-so', 'chuong'], 'lop-hoc'],
+  S452: [['ban-nho', 'ban-dong-hanh', '@gio-3', '@gio-7'], 'cho-que'],
+  S453: [['tho', 'rua', '@phieu-a', '@phieu-b'], 'nha-ga'],
+  S454: [['ro-bot-nho', 'ban-dong-hanh', '@chon2', '@chon5', '@so-tam'], 'phong-thi-nghiem'],
+  S455: [['ong', 'ban-dong-hanh', '@hat-mam', '@chon4', '@chon6', 'dong-ho'], 'khu-vuon'],
+  S456: [['ban-dong-hanh', 'ban-nho', '@phieu-1', '@phieu-2', '@phieu-3'], 'nha-ga'],
+  S457: [['ban-nho', 'ban-dong-hanh', 'dong-ho', 'tho'], 'san-truong'],
+  S458: [['cao', 'ban-dong-hanh', 'dong-ho', '@doi-xung', 'chuong'], 'thu-vien'],
+  S459: [['ban-nho', 'ban-dong-hanh', '@diem-7', '@diem-8', '@diem-9'], 'lop-hoc'],
   S460: [['ro-bot-nho', 'ban-dong-hanh', '@ve-b', '@ve-a', '@ve-b', '@ve-c'], 'nha-ga'],
 };
 const pixarCache = {};
@@ -706,6 +706,116 @@ Object.assign(objects, {
     h: 186,
     poses: [
       '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="186" viewBox="0 0 64 186"><rect x="2" y="2" width="60" height="182" rx="8" fill="#ecfaff" stroke="#17344b" stroke-width="2"/><text x="31" y="177" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">4</text><text x="31" y="157" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">6</text><text x="31" y="137" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">8</text><text x="31" y="117" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">10</text><text x="31" y="97" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">12</text><text x="31" y="77" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">14</text><text x="31" y="57" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">16</text><text x="31" y="37" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">18</text><text x="31" y="17" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="15" fill="#132947">20</text></svg>',
+    ],
+  },
+  '@gio-3': {
+    title: 'Giỏ 3 quả',
+    w: 126,
+    h: 94,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="126" height="94" viewBox="0 0 126 94"><rect x="10" y="20" width="106" height="50" rx="18" fill="#ffe498" stroke="#17344b" stroke-width="2"/><circle cx="38" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="41" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="63" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="66" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="88" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="91" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><path d="M4 53H122L107 91H19Z" fill="#f8c373" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><text x="63" y="80" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">3 quả</text></svg>',
+    ],
+  },
+  '@gio-7': {
+    title: 'Giỏ 7 quả',
+    w: 126,
+    h: 94,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="126" height="94" viewBox="0 0 126 94"><rect x="10" y="20" width="106" height="50" rx="18" fill="#ffe498" stroke="#17344b" stroke-width="2"/><circle cx="25" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="28" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="50" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="53" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="75" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="78" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="100" cy="18" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="103" cy="8" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="25" cy="42" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="28" cy="32" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="50" cy="42" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="53" cy="32" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><circle cx="75" cy="42" r="12" stroke="#17344b" stroke-width="2" fill="#ff5840"/><circle cx="78" cy="32" r="4" stroke="#17344b" stroke-width="2" fill="#74c56a"/><path d="M4 53H122L107 91H19Z" fill="#f8c373" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><text x="63" y="80" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">7 quả</text></svg>',
+    ],
+  },
+  '@phieu-a': {
+    title: 'Vé A',
+    w: 82,
+    h: 54,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="54" viewBox="0 0 82 54"><rect x="2" y="2" width="78" height="50" rx="12" fill="#fff2be" stroke="#17344b" stroke-width="2"/><text x="41" y="33.65" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#132947">Vé A</text></svg>',
+    ],
+  },
+  '@phieu-b': {
+    title: 'Vé B',
+    w: 82,
+    h: 54,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="54" viewBox="0 0 82 54"><rect x="2" y="2" width="78" height="50" rx="12" fill="#fff2be" stroke="#17344b" stroke-width="2"/><text x="41" y="33.65" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#132947">Vé B</text></svg>',
+    ],
+  },
+  '@phieu-1': {
+    title: 'Vé 1',
+    w: 82,
+    h: 54,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="54" viewBox="0 0 82 54"><rect x="2" y="2" width="78" height="50" rx="12" fill="#fff2be" stroke="#17344b" stroke-width="2"/><text x="41" y="33.65" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#132947">Vé 1</text></svg>',
+    ],
+  },
+  '@phieu-2': {
+    title: 'Vé 2',
+    w: 82,
+    h: 54,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="54" viewBox="0 0 82 54"><rect x="2" y="2" width="78" height="50" rx="12" fill="#fff2be" stroke="#17344b" stroke-width="2"/><text x="41" y="33.65" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#132947">Vé 2</text></svg>',
+    ],
+  },
+  '@phieu-3': {
+    title: 'Vé 3',
+    w: 82,
+    h: 54,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="54" viewBox="0 0 82 54"><rect x="2" y="2" width="78" height="50" rx="12" fill="#fff2be" stroke="#17344b" stroke-width="2"/><text x="41" y="33.65" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#132947">Vé 3</text></svg>',
+    ],
+  },
+  '@so-tam': {
+    title: 'Thẻ 8',
+    w: 90,
+    h: 62,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="90" height="62" viewBox="0 0 90 62"><rect x="2" y="2" width="86" height="58" rx="12" fill="#fff3bd" stroke="#17344b" stroke-width="2"/><text x="45" y="41.5" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="30" fill="#132947">8</text></svg>',
+    ],
+  },
+  '@hat-mam': {
+    title: 'Hạt giống',
+    w: 114,
+    h: 78,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="78" viewBox="0 0 114 78"><rect x="1" y="1" width="112" height="76" rx="8" fill="#fff4cf" stroke="#17344b" stroke-width="2"/><circle cx="25" cy="21" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="57" cy="21" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="89" cy="21" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="25" cy="55" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="114" height="78" viewBox="0 0 114 78"><rect x="1" y="1" width="112" height="76" rx="8" fill="#fff4cf" stroke="#17344b" stroke-width="2"/><circle cx="25" cy="21" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="57" cy="21" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="89" cy="21" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="25" cy="55" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="57" cy="55" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/><circle cx="89" cy="55" r="11" stroke="#17344b" stroke-width="2" fill="#a3d96e"/></svg>',
+    ],
+  },
+  '@doi-xung': {
+    title: 'Hàng thẻ',
+    w: 334,
+    h: 74,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="334" height="74" viewBox="0 0 334 74"><rect x="2" y="2" width="77" height="69" rx="8" fill="#ffde72" stroke="#17344b" stroke-width="2"/><text x="40" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">1</text><rect x="86" y="2" width="77" height="69" rx="8" fill="#ffde72" stroke="#17344b" stroke-width="2"/><text x="124" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">2</text><rect x="170" y="2" width="77" height="69" rx="8" fill="#8de9cd" stroke="#17344b" stroke-width="2"/><text x="208" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">?</text><rect x="254" y="2" width="77" height="69" rx="8" fill="#8de9cd" stroke="#17344b" stroke-width="2"/><text x="292" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">?</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="334" height="74" viewBox="0 0 334 74"><rect x="2" y="2" width="77" height="69" rx="8" fill="#ffde72" stroke="#17344b" stroke-width="2"/><text x="40" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">1</text><rect x="86" y="2" width="77" height="69" rx="8" fill="#ffde72" stroke="#17344b" stroke-width="2"/><text x="124" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">2</text><rect x="170" y="2" width="77" height="69" rx="8" fill="#8de9cd" stroke="#17344b" stroke-width="2"/><text x="208" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">2</text><rect x="254" y="2" width="77" height="69" rx="8" fill="#8de9cd" stroke="#17344b" stroke-width="2"/><text x="292" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">?</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="334" height="74" viewBox="0 0 334 74"><rect x="2" y="2" width="77" height="69" rx="8" fill="#ffde72" stroke="#17344b" stroke-width="2"/><text x="40" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">1</text><rect x="86" y="2" width="77" height="69" rx="8" fill="#ffde72" stroke="#17344b" stroke-width="2"/><text x="124" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">2</text><rect x="170" y="2" width="77" height="69" rx="8" fill="#8de9cd" stroke="#17344b" stroke-width="2"/><text x="208" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">2</text><rect x="254" y="2" width="77" height="69" rx="8" fill="#8de9cd" stroke="#17344b" stroke-width="2"/><text x="292" y="48" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#132947">1</text></svg>',
+    ],
+  },
+  '@diem-7': {
+    title: 'Điểm 7',
+    w: 82,
+    h: 80,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="80" viewBox="0 0 82 80"><rect x="2" y="2" width="78" height="76" rx="12" fill="#fff7b2" stroke="#17344b" stroke-width="2"/><text x="41" y="52.25" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="35" fill="#132947">7</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="80" viewBox="0 0 82 80"><rect x="2" y="2" width="78" height="76" rx="12" fill="#ffb1a0" stroke="#17344b" stroke-width="2"/><text x="41" y="52.25" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="35" fill="#132947">7</text></svg>',
+    ],
+  },
+  '@diem-8': {
+    title: 'Điểm 8',
+    w: 82,
+    h: 80,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="80" viewBox="0 0 82 80"><rect x="2" y="2" width="78" height="76" rx="12" fill="#fff7b2" stroke="#17344b" stroke-width="2"/><text x="41" y="52.25" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="35" fill="#132947">8</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="80" viewBox="0 0 82 80"><rect x="2" y="2" width="78" height="76" rx="12" fill="#89efad" stroke="#17344b" stroke-width="2"/><text x="41" y="52.25" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="35" fill="#132947">8</text></svg>',
+    ],
+  },
+  '@diem-9': {
+    title: 'Điểm 9',
+    w: 82,
+    h: 80,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="80" viewBox="0 0 82 80"><rect x="2" y="2" width="78" height="76" rx="12" fill="#fff7b2" stroke="#17344b" stroke-width="2"/><text x="41" y="52.25" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="35" fill="#132947">9</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="82" height="80" viewBox="0 0 82 80"><rect x="2" y="2" width="78" height="76" rx="12" fill="#89efad" stroke="#17344b" stroke-width="2"/><text x="41" y="52.25" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="35" fill="#132947">9</text></svg>',
     ],
   },
 });
