@@ -10,6 +10,8 @@ Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng l
 
 - **52/80** · S255, S256, S257, S258, S259, S260, S302, S303, S304, S306. Kiểm lại nhóm cảm biến và khóa. S260 bấm 4 rồi 6 chỉ mở chốt trái, bấm cờ rồi 6 mới mở cả hai. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
 
+- **62/80** · S307, S308, S309, S310, S353, S354, S355, S356, S357, S358. S353 chỉ nhận một thẻ sau khi tối. Đã thử bấm 4, 6, 6 liên tiếp, giữ kết quả 4, sau đó chơi lại và chọn đúng 6. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
 ### Nhật ký trước khi D kiểm
 
 

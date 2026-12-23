@@ -3,8 +3,9 @@ makeLesson('S357', {
     [
       0,
       ['flag'],
+      ['go', -120, -40],
       ['back', 'Ngày'],
-      ['set', 'Thẻ', 0],
+      ['set', 'Thẻ', -1],
       ['wear', 'Một'],
       ['set', 'Tổng', 0],
       ['set', 'Nốt', 1],
@@ -13,6 +14,8 @@ makeLesson('S357', {
         'repeat',
         3,
         [
+          ['dx', 60],
+          ['dy', 29],
           [
             'if',
             ['>', ['var', 'Nốt'], 0],
@@ -27,6 +30,7 @@ makeLesson('S357', {
       ],
       ['back', 'Đêm'],
       ['say', 'Tổng?'],
+      ['set', 'Thẻ', 0],
     ],
     [
       0,
@@ -41,18 +45,38 @@ makeLesson('S357', {
         ],
       ],
       ['say', ['var', 'Tổng']],
-      ['send', 'Đích'],
     ],
-    [1, ['click'], ['set', 'Thẻ', 4], ['send', 'Đã chọn']],
-    [2, ['click'], ['set', 'Thẻ', 6], ['send', 'Đã chọn']],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+    [
+      1,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 4],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [
+      2,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 6],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
   ],
   vars: ['Tổng', 'Nốt', 'Thẻ'],
   lists: {},
   pen: false,
   music: false,
   bugs: [
-    { path: [0, 8, 2, 0, 1], kind: 'condition', wrong: ['<', ['mx'], 0] },
+    { path: [0, 9, 2, 2, 1], kind: 'condition', wrong: ['<', ['mx'], 0] },
     { path: [1, 3], kind: 'omit' },
   ],
   count: 2,
@@ -62,14 +86,16 @@ makeLesson('S357', {
     [0, -10],
     [-82, -122],
     [82, -122],
+    [0, -18],
   ],
-  sizes: [27, 100, 100],
-  layers: [3, 1, 2],
+  sizes: [27, 100, 100, 100],
+  layers: [4, 1, 2, 3],
   round: {
     mode: 'cards',
     target: 2,
-    guide: 'Thu các nốt 1, 2 và 3 rồi chọn thẻ có tổng đúng khi trời tối.',
+    guide: 'Leo ba bậc, cộng mỗi nốt một lần. Chỉ cho chọn sau nốt cuối.',
     call: 'Nhớ tổng ba nốt',
     alt: 4,
+    lock: true,
   },
 });

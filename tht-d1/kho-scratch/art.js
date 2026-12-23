@@ -300,13 +300,13 @@ const pixarArt = {
   S307: [['ban-dong-hanh', 'cu', '@hong'], 'san-choi'],
   S308: [['chim-se', 'cu', 'dong-ho', '@lan'], 'nui-rung'],
   S309: [['ban-nho', 'ban-dong-hanh', 'dong-ho', '@moc'], 'lop-hoc'],
-  S310: [['ro-bot-nho', '@chon4', '@chon6', 'the-so', 'dong-ho'], 'vu-tru'],
+  S310: [['ro-bot-nho', '@chon4', '@chon6', '@tinh-cap', 'dong-ho'], 'vu-tru'],
   S352: [['ban-nho', '@ngay', '@dem'], 'dong-co'],
   S353: [['tho', '@chon4', '@chon6'], 'dong-co'],
-  S354: [['chim-se', '@moc'], 'vu-tru'],
-  S355: [['thuyen-buom', '@chon4', '@chon6'], 'bien-dao'],
-  S356: [['ban-dong-hanh', 'cu', '@moc'], 'vu-tru'],
-  S357: [['ban-nho', '@chon4', '@chon6'], 'san-khau-nhac'],
+  S354: [['chim-se', '@moc', '@cong-do'], 'vu-tru'],
+  S355: [['thuyen-buom', '@chon4', '@chon6', '@dao-xanh'], 'bien-dao'],
+  S356: [['ban-dong-hanh', '@sao-cau', '@moc'], 'vu-tru'],
+  S357: [['ban-nho', '@chon4', '@chon6', '@nhac-bac'], 'san-khau-nhac'],
   S358: [['ro-bot-nho', 'cu', 'dong-ho', '@moc'], 'thanh-pho-dem'],
   S359: [['tho', 'cu', 'dong-ho', '@moc', '@trams'], 'san-truong'],
   S360: [['cu', 'cu', 'dong-ho', '@moc'], 'bien-dao'],
@@ -631,6 +631,30 @@ Object.assign(objects, {
     poses: [
       '<svg xmlns="http://www.w3.org/2000/svg" width="94" height="98" viewBox="0 0 94 98"><rect x="2" y="2" width="90" height="94" rx="8" fill="#ef8379" stroke="#17344b" stroke-width="2"/><text x="47" y="56" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">Đóng</text></svg>',
       '<svg xmlns="http://www.w3.org/2000/svg" width="94" height="98" viewBox="0 0 94 98"><path d="M4 95V4H90V95H76V19H18V95Z" fill="#87ee9f" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/></svg>',
+    ],
+  },
+  '@sao-cau': {
+    title: 'Nhịp sao',
+    w: 76,
+    h: 58,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="76" height="58" viewBox="0 0 76 58"><rect x="1" y="38" width="74" height="18" rx="8" fill="#ffc553" stroke="#17344b" stroke-width="2"/><path d="M38 2L44 16L60 18L48 29L51 44L38 37L25 44L28 29L16 18L32 16Z" fill="#ffdf48" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/></svg>',
+    ],
+  },
+  '@dao-xanh': {
+    title: 'Đảo',
+    w: 144,
+    h: 88,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="144" height="88" viewBox="0 0 144 88"><path d="M4 65 Q68 24 140 65L120 78H25Z" fill="#fcce68" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><rect x="68" y="18" width="10" height="39" rx="8" fill="#c07d43" stroke="#17344b" stroke-width="2"/><circle cx="73" cy="20" r="18" stroke="#17344b" stroke-width="2" fill="#53df82"/></svg>',
+    ],
+  },
+  '@nhac-bac': {
+    title: 'Ba bậc nhạc',
+    w: 180,
+    h: 92,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="92" viewBox="0 0 180 92"><rect x="2" y="60" width="57" height="30" rx="8" fill="#b7f5fa" stroke="#17344b" stroke-width="2"/><text x="30" y="82" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">1</text><rect x="61" y="31" width="57" height="59" rx="8" fill="#b7f5fa" stroke="#17344b" stroke-width="2"/><text x="89" y="53" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">2</text><rect x="120" y="2" width="57" height="88" rx="8" fill="#b7f5fa" stroke="#17344b" stroke-width="2"/><text x="148" y="24" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">3</text></svg>',
     ],
   },
 });

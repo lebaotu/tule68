@@ -1,6 +1,14 @@
 makeLesson('S355', {
   scripts: [
-    [0, ['flag'], ['back', 'Ngày'], ['set', 'Điểm', 0], ['say', '4+2=?'], ['set', 'Thẻ', 0]],
+    [
+      0,
+      ['flag'],
+      ['back', 'Ngày'],
+      ['set', 'Điểm', 0],
+      ['say', '4+2=?'],
+      ['set', 'Thẻ', 0],
+      ['go', -130, 10],
+    ],
     [
       0,
       ['receive', 'Đã chọn'],
@@ -8,7 +16,9 @@ makeLesson('S355', {
         'either',
         ['=', ['var', 'Thẻ'], 6],
         [
+          ['send', 'Đích'],
           ['add', 'Điểm', 1],
+          ['glide', 1, 125, 52],
           ['back', 'Đêm'],
           ['wait', 1],
           ['if', ['=', ['sky', 'number'], 2], [['add', 'Điểm', 3]]],
@@ -19,11 +29,33 @@ makeLesson('S355', {
         ],
       ],
       ['say', ['var', 'Điểm']],
-      ['send', 'Đích'],
     ],
-    [1, ['click'], ['set', 'Thẻ', 4], ['send', 'Đã chọn']],
-    [2, ['click'], ['set', 'Thẻ', 6], ['send', 'Đã chọn']],
-    [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
+    [
+      1,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 4],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [
+      2,
+      ['click'],
+      [
+        'if',
+        ['=', ['var', 'Thẻ'], 0],
+        [
+          ['set', 'Thẻ', 6],
+          ['send', 'Đã chọn'],
+        ],
+      ],
+    ],
+    [3, ['flag'], ['hide']],
+    [3, ['receive', 'Đích'], ['show']],
   ],
   vars: ['Điểm', 'Thẻ'],
   lists: {},
@@ -40,14 +72,16 @@ makeLesson('S355', {
     [0, -10],
     [-82, -122],
     [82, -122],
+    [125, -22],
   ],
-  sizes: [27, 100, 100],
-  layers: [3, 1, 2],
+  sizes: [27, 100, 100, 100],
+  layers: [4, 1, 2, 3],
   round: {
     mode: 'cards',
     target: 2,
     guide: 'Qua màn cộng đúng trước, sang đêm mới cộng phần thưởng.',
     call: 'Tìm tổng bốn và hai',
     alt: 4,
+    lock: true,
   },
 });
