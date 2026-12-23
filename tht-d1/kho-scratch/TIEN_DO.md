@@ -1,8 +1,20 @@
 # Kho Scratch D1 · Tiến độ
 
+## Đợt 1b · Mười bài đầu nhóm
+
+**Chờ thầy Tú và D nghiệm thu.** Nhánh `codex/kho-scratch-dot-1b` từ main `826e79a`. Thầy Tú đã duyệt và gộp PR #55. Kho hiện có 100 bài. Lượt này chỉ sửa 10 bài trong [bảng đầu nhóm](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm).
+
+[Báo cáo 10 mục](review/dot-1b/README.md) · [Ảnh 10 sân khấu](review/dot-1b/san-khau.jpg) · [Các mốc cần kiểm](review/dot-1b/moc-kiem.jpg) · [Ba bài tự ráp](review/dot-1b/tu-lap.jpg) · [Phiếu HS và GV](review/dot-1b/Phieu-10-bai.pdf) · [Nhật ký](review/dot-1b/kiem-thu.txt)
+
+- `1e964ca` hoàn thiện bài và `2eaf661` giữ giao diện đã phát hành. [Chín ca bổ sung](review/dot-1b/thu-them.jpg) kiểm thêm bấm lặp, cờ giữa lượt và hai mức điểm 0, 3.
+- Đã tạo và kiểm 30 SB3. Chín cảnh không có lệnh. S451 cho sẵn phần Kiện và hai giỏ, ghi rõ trên web và phiếu. S201 dùng nút thêm, bớt. Hoàn tất 88/88 trường hợp thiếu khối hoặc vai và 20/20 trường hợp phụ thuộc bàn phím đã ghi trước đây.
+- `npm test` đạt 100/100 bài, 358 điều kiện, 148 lỗi cài riêng, 800 trang A4 trên Chromium và WebKitGTK ở Sáng và Tối. Giữ nguyên ngưỡng. Đã sửa tràn phiếu giáo viên S351 và kiểm lại cả hai trình duyệt.
+- Chơi 10 bài bằng chuột hoặc chạm trình duyệt, thử sai, kết quả và cờ mới. S351 chặn cả hai tầng khi muộn và nhận viên cuối ở lượt bấm sát hạn. Ráp S001, S051, S201 từ cảnh trống bằng Scratch Blocks tự động. Chưa thử với học sinh, trên màn hình chạm vật lý, loa và máy in thật.
+- So nội dung giải nén của 270 SB3 đã duyệt với main cho kết quả trùng khớp. Giữ 70 mã và 88 SVG của M. [Danh sách chi tiết cho D](do-hoa/NHU_CAU_VAT_THE.md#đợt-1b--danh-sách-riêng-để-d-rà) ghi các hình dùng lại và phần bổ sung theo phong cách gốc. Không triển khai lô 2A/2B và không thay UI hay PIN. Bộ lọc Bài cũ và nhãn trên thẻ giữ nguyên như main.
+
 ## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
 
-**Chờ D nghiệm thu 10 mẫu và 80 bài Đợt 1.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).
+**Lịch sử trước khi gộp PR #55.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).
 
 - `ecb8c56` đưa main `77a9f28` có PR #56 vào nhánh Đợt 1 sau `55bdc98` của PR #57. Giữ nguyên 19 mã/22 SVG mẫu và 51 mã/66 SVG Đợt 1, không đổi dữ liệu bài.
 - `ce6761b` sửa [hai nét đo S404](review/dot-1/S404.jpg) khi xuất trang phục. Ba hình bản đồ không đổi alpha ở 1× và 2×. Kiểm cả màu nét lẫn kết quả thả 40 m, giữ 60 m.
@@ -96,7 +108,7 @@ Số bài từ mức 1 tới mức 5 lần lượt là 3, 3, 6, 6, 2. Đã chạ
 
 ### Kế hoạch riêng cho mười bài đầu nhóm
 
-Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.
+Đã thực hiện bảng này ở Đợt 1b. [Kết quả từng bài và giới hạn kiểm thử](review/dot-1b/README.md). Còn 400 bài theo kế hoạch ngoài phạm vi lượt này.
 
 | Mã | Việc cần làm và ca kiểm |
 |---|---|
