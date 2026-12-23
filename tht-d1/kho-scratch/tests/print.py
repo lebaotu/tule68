@@ -7,6 +7,7 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 
 groups=list(map(int,os.getenv('PRINT_GROUPS','0,1,2,3,4,5,6,7,8,9').split(',')))
+dot_pages={}
 def route(page):
     base=Path('..').resolve()
     def local(req):
@@ -44,7 +45,9 @@ def chromium(out):
         page.locator('#more').click()
         assert page.locator('.card').count()==48
         done=page.evaluate('Object.keys(roundOne).length')
-        for scope,count in [('sample',10),('round',done),('legacy',90-done),('all',100)]:
+        total=page.evaluate('catalog.length')
+        dot=page.evaluate('catalog.filter(p=>p.batch===2).length')
+        for scope,count in [('sample',10),('round',done),('legacy',90-done),('all',total),('dot2',dot)]:
             page.locator(f'[data-scope="{scope}"]').click()
             assert page.locator('#total').inner_text()==f'{count} dự án'
             if scope=='sample':
@@ -78,6 +81,10 @@ def chromium(out):
                 assert len(ids)==10
                 page.pdf(path=out/f'chromium-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
                 if theme=='light' and os.environ.get('RECORD'):review(page,i)
+                ids=page.evaluate('([g,t])=>sheetsDot(g,t)',[i,theme])
+                if ids:
+                    dot_pages[(theme,i)]=ids
+                    page.pdf(path=out/f'chromium-dot2-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
         assert not errors,errors
         browser.close()
 
@@ -101,6 +108,29 @@ def verify(out,engine):
                     if j%2==0:
                         assert not np.any(np.convolve((pixels[340:,40:-40]<80).mean(axis=1),np.ones(8),'valid')>5),(file,code)
     print(engine,'·',len(groups)*40,'trang A4 đạt')
+
+def verify_dot(out):
+    if not dot_pages:return
+    pages=0
+    for (theme,i),ids in dot_pages.items():
+        file=out/f'chromium-dot2-{theme}-{i}.pdf'
+        with fitz.open(file) as doc:
+            assert len(doc)==len(ids)*2,(file,len(doc),ids)
+            for j,page in enumerate(doc):
+                code=ids[j//2]
+                assert abs(page.rect.width-595)<2 and abs(page.rect.height-842)<2
+                text=page.get_text()
+                assert code in text,(file,code,text[:90])
+                assert ('Gợi ý thử thách' if j%2 else 'Em tự chấm') in text,(file,code,text[-120:])
+                for x,y,r,b,*_ in page.get_text('words'):
+                    assert x>8 and r<587 and y>8 and b<834,(file,code,x,y,r,b)
+                pix=page.get_pixmap(colorspace=fitz.csGRAY)
+                pixels=np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.width)
+                assert (pixels<60).mean()<.12,(file,code)
+                if j%2==0:
+                    assert not np.any(np.convolve((pixels[340:,40:-40]<80).mean(axis=1),np.ones(8),'valid')>5),(file,code)
+                pages+=1
+    print('chromium đợt 2 ·',pages,'trang A4 đạt')
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(os.getenv('PDF_DIR',tmp))
@@ -110,3 +140,4 @@ if __name__=='__main__':
             if 'webkit' not in sys.argv:chromium(out)
         for engine in ('chromium','webkit'):
             if len(sys.argv)==1 or engine in sys.argv:verify(out,engine)
+        if 'webkit' not in sys.argv or 'chromium' in sys.argv:verify_dot(out)

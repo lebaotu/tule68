@@ -1,0 +1,202 @@
+"""Sân khấu Đợt 2 trên Scratch GUI. Không đổi phép thử của 10 bài mẫu."""
+
+from pathlib import Path
+from urllib.parse import urlsplit
+import os, sys, shutil, tempfile, subprocess
+from playwright.sync_api import sync_playwright
+from student_blocks import assemble, recipes
+
+base = Path(os.environ["SCRATCH_GUI"]).resolve()
+out = Path(os.environ["STAGE_DIR"]).resolve()
+out.mkdir(exist_ok=True, parents=True)
+chrome = os.environ.get(
+    "CHROMIUM",
+    "/Users/lebaotu/Library/Caches/ms-playwright/chromium-1260/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+)
+tmp = tempfile.TemporaryDirectory()
+env = os.environ.copy()
+env["DOT2"] = "1"
+env["IDS"] = env.get(
+    "IDS",
+    "S011,S017,S024,S033,S043,S061,S067,S074,S083,S093",
+)
+subprocess.run(["node", "tests/stage_files.cjs", tmp.name], check=True, env=env)
+
+html = """<!doctype html><html><head><meta charset="utf-8"><style>html,body,#app{height:100%;margin:0}</style></head><body><div id="app"></div>
+<script src="/react.js"></script><script src="/react-dom.js"></script>
+<script>window.react=React;window['react-dom']=ReactDOM;</script>
+<script src="/scratch-gui.js"></script>
+<script>ReactDOM.render(React.createElement(GUI.AppStateHOC(GUI.default),{canSave:false,canCreateNew:false,isScratchDesktop:false,showComingSoon:false}),document.getElementById("app"));</script></body></html>"""
+
+
+def serve(route):
+    path = urlsplit(route.request.url).path[1:]
+    if urlsplit(route.request.url).hostname != "localhost":
+        return route.abort()
+    if not path:
+        return route.fulfill(body=html, content_type="text/html")
+    f = base / "package/dist" / path
+    if path in ["react.js", "react-dom.js"]:
+        pkg = path[:-3]
+        f = base / f"node_modules/{pkg}/umd/{pkg}.production.min.js"
+    if (f.resolve().is_relative_to(base / "package/dist") or path in ["react.js", "react-dom.js"]) and f.is_file():
+        route.fulfill(path=f)
+    else:
+        route.abort()
+
+
+# Kết quả sau một lần bấm đúng, sau cờ xanh, và sau bản có lỗi cài sẵn.
+# taps=2 trên bản lỗi với những bài bỏ chốt Khóa.
+CASES = {
+    "S011": dict(who="Thỏ", ready="Sân đã sẵn", say="Giơ cờ", x=10, start=-40, bug=dict(x=-10, say="Giơ cờ"), twice=1),
+    "S017": dict(who="Bóng", ready="Sân chơi sẵn", say="Bắt được", x=70, start=-80, bug=dict(x=-40, say="Dừng non"), twice=1),
+    "S024": dict(who="Ếch", ready="Ao đã sẵn", say="Đủ lá", x=80, start=-100, bug=dict(x=-100, say="Quá xa"), twice=1),
+    "S033": dict(who="Bóng", ready="Sân chơi sẵn", say="Cao 60", y=0, start=-20, bug=dict(y=-10, say="Chưa tới"), twice=1),
+    "S043": dict(who="Thỏ", ready="Sân đã sẵn", say="Ngắn 3", x=90, start=0, bug=dict(x=100, say="Ngắn 5"), twice=1),
+    "S061": dict(who="Mầm cây", ready="Chờ giọt", say="Hoa hé", wear=1, bug=dict(wear=0, say="Hoa hé"), twice=1),
+    "S067": dict(who="Đèn", ready="Đêm chưa tắt", say="Chúc ngủ ngon", back=1, var=("Lời", 1), bug=dict(var=("Lời", 2), say="Chúc ngủ ngon"), twice=2),
+    "S074": dict(who="Chim sẻ", ready="Chân trời", say="Xa nhỏ hơn", y=100, start=-50, bug=dict(y=60, say="Ngang hàng"), twice=1),
+    "S083": dict(who="Đèn", ready="Đèn còn tắt", say="Mưa", var=("Chỗ", 1), bug=dict(var=("Chỗ", 2), say="Nắng"), twice=2),
+    "S093": dict(who="Mầm cây", ready="Vườn đã sẵn", say="Nụ ngày 3", var=("Nụ", 3), bug=dict(var=("Nụ", 4), say="Nụ ngày 4"), twice=1),
+}
+
+pw = sync_playwright().start()
+browser = pw.chromium.launch(
+    executable_path=chrome,
+    args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--autoplay-policy=no-user-gesture-required"],
+)
+page = browser.new_page(viewport={"width": 1410, "height": 920}, has_touch=True)
+page.on("pageerror", lambda e: print("error", str(e)[:250]))
+page.route("**/*", serve)
+page.goto("http://localhost/")
+page.wait_for_timeout(3800)
+page.evaluate("""()=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
+function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
+ if(x?.vm?.runtime)window.vm=x.vm;
+ walk(t.child);walk(t.sibling)}walk(root)}""")
+assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
+canvas = page.locator("canvas").first.bounding_box()
+
+
+def load(file):
+    import base64
+
+    data = base64.b64encode(Path(file).read_bytes()).decode()
+    page.evaluate(
+        """async data=>{await vm.loadProject(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer); vm.emitWorkspaceUpdate();vm.runtime.requestRedraw()}""",
+        data,
+    )
+    page.wait_for_timeout(700)
+    page.evaluate(
+        "window.said=[];if(!window.heard)vm.runtime.on('SAY',(t,k,s)=>{if(s)window.said.push(s)});window.heard=true"
+    )
+
+
+def shot(code, name):
+    page.screenshot(path=out / f"{code}-{name}.jpg", quality=80)
+
+
+def start():
+    page.evaluate("window.said=[]")
+    page.locator("img[class*=green-flag]").first.click()
+    page.wait_for_timeout(350)
+
+
+def pos(name):
+    return page.evaluate(
+        "name=>{const t=vm.runtime.targets.find(t=>t.getName()===name);return [Math.round(t.x),Math.round(t.y),t.currentCostume]}",
+        name,
+    )
+
+
+def hit_name(name):
+    x, y, _ = pos(name)
+    bb = canvas
+    page.mouse.click(bb["x"] + bb["width"] * (240 + x) / 480, bb["y"] + bb["height"] * (180 - y) / 360)
+
+
+def wait_say(text):
+    page.wait_for_function("t => window.said.includes(t)", arg=text, timeout=6000)
+
+
+def said():
+    return page.evaluate("window.said")
+
+
+def value(name):
+    return page.evaluate(
+        """name=>{const v=Object.values(vm.runtime.getTargetForStage().variables).find(v=>v.name===name);return v?v.value:null}""",
+        name,
+    )
+
+
+def backdrop():
+    return page.evaluate("vm.runtime.getTargetForStage().currentCostume")
+
+
+def check(code, spec, bug=False):
+    want = spec["bug"] if bug else spec
+    xy = pos(spec["who"])
+    if "x" in want:
+        assert xy[0] == want["x"], (code, "x", xy, want["x"])
+    if "y" in want:
+        assert xy[1] == want["y"], (code, "y", xy, want["y"])
+    if "wear" in want:
+        assert xy[2] == want["wear"], (code, "wear", xy[2], want["wear"])
+    if "back" in want:
+        assert backdrop() == want["back"], (code, "back", backdrop())
+    if "var" in want:
+        key, num = want["var"]
+        assert int(value(key)) == num, (code, key, value(key), num)
+    assert want["say"] in said(), (code, said(), want["say"])
+
+
+def play(code, spec, bug=False):
+    taps = spec["twice"] if bug else 1
+    phrase = (spec["bug"] if bug else spec)["say"]
+    start()
+    if not bug:
+        wait_say(spec["ready"])
+        xy = pos(spec["who"])
+        assert xy[0] == spec.get("start", xy[0]), (code, "start", xy)
+    for i in range(taps):
+        if i:
+            page.evaluate("window.said=[]")
+        hit_name(spec["who"])
+        wait_say(phrase if i == taps - 1 else spec["say"])
+    check(code, spec, bug)
+
+
+codes = sys.argv[1:] or list(CASES)
+try:
+    for code in codes:
+        spec = CASES[code]
+        if code in recipes:
+            load(tmp.name + f"/{code}-1-canh-mau.sb3")
+            shot(code, "starter")
+            assemble(page, code)
+            shot(code, "blocks")
+            play(code, spec)
+            shot(code, "assembled")
+            print(code, "assembled OK", said())
+        load(tmp.name + f"/{code}-2-hoan-chinh.sb3")
+        play(code, spec)
+        shot(code, "end")
+        start()
+        assert spec["ready"] in said(), (code, "reset", said())
+        xy = pos(spec["who"])
+        assert xy[0] == spec.get("start", xy[0]), (code, "reset-x", xy)
+        hit_name(spec["who"])
+        wait_say(spec["say"])
+        hit_name(spec["who"])
+        page.wait_for_timeout(400)
+        check(code, spec)
+        print(code, "twice OK")
+        load(tmp.name + f"/{code}-3-tim-loi.sb3")
+        play(code, spec, bug=True)
+        shot(code, "bug")
+        print(code, "bug OK", said())
+finally:
+    browser.close()
+    pw.stop()
+    tmp.cleanup()

@@ -15,6 +15,7 @@ for (const f of [
   'art.js',
   'catalog.js',
   'criteria.js',
+  'dot2.js',
 ])
   load(f);
 const pilot = new Set('S002 S059 S102 S152 S207 S253 S305 S352 S410 S460'.split(' '));
@@ -84,6 +85,11 @@ for (const [code, o] of Object.entries(objects))
   if (o.title)
     o.poses.forEach((svg, i) =>
       assert.equal(read('do-hoa/pixar3d/dot-1/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg),
+    );
+if (typeof standIns !== 'undefined')
+  for (const [code, o] of Object.entries(standIns))
+    o.poses.forEach((svg, i) =>
+      assert.equal(read('do-hoa/pixar3d/dot-2/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg.trim(), code),
     );
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
@@ -758,7 +764,9 @@ async function check(p) {
   if (p.n) {
     const [chars, bg] = pixarArt[p.id];
     load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
-    for (const name of chars) if (!objects[name]) load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
+    for (const name of chars)
+      if (!objects[name] && !(typeof standIns !== 'undefined' && standIns[name]))
+        load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
     assert(pixarReady(p));
   }
   scan(JSON.stringify(l));
@@ -801,15 +809,21 @@ async function check(p) {
   stepsSeen.add(guide);
   const bytes = variants.map((_, i) => pack(p, i));
   const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
-  if (p.n)
+  if (p.n) {
+    const token = p.batch === 2 ? /\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/g : /\(([a-z0-9-]+)\)/g;
     assert.deepEqual(
-      Array.from(row[6].matchAll(/\(([a-z0-9-]+)\)/g), (m) => '@' + m[1]),
+      Array.from(row[6].matchAll(token), (m) => '@' + (m[1] || m[2])),
       pixarArt[p.id][0].filter((name) => name.startsWith('@')),
       p.id,
     );
+  }
   const planned = row[5]
     .split(', ')
-    .concat(row[6] === '—' ? [] : row[6].split(', ').map((name) => name.replace(/ \(.+\)$/, '')));
+    .concat(
+      row[6] === '—'
+        ? []
+        : row[6].split(', ').map((name) => name.replace(/ (?:\([^)]+\)|\[dự kiến [a-z0-9-]+\])$/, '')),
+    );
   assert.deepEqual(
     planned.sort(),
     full.targets
@@ -918,6 +932,19 @@ async function check(p) {
         0,
         weak.length + ' bài chưa đủ số khối hoặc nhân vật theo mức. Xem danh sách weak.',
       );
+  }
+  if (process.env.WRITE_FRAMES && process.env.ONLY && !failed.length) {
+    let text = read('frames.js');
+    if (!text.endsWith('\n')) text += '\n';
+    for (const [id, shots] of Object.entries(frames)) {
+      if (!process.env.ONLY.includes(id)) continue;
+      const line = '  ' + id + ': ' + JSON.stringify(shots);
+      const have = new RegExp('^  ' + id + ': .*$', 'm');
+      if (have.test(text)) text = text.replace(have, (old) => line + (/,$/.test(old) ? ',' : ''));
+      else text = text.replace(/,?\n};\n?$/, ',\n' + line + '\n};\n');
+    }
+    fs.writeFileSync('frames.js', text);
+    console.log('Đã ghi khung', Object.keys(frames).filter((id) => process.env.ONLY.includes(id)).join(' '));
   }
   if (!process.env.ONLY && !failed.length) {
     if (process.env.RECORD)

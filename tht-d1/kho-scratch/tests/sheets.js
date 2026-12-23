@@ -1,8 +1,9 @@
 // Mỗi lô in mười bài, ngắt trang giữa các phiếu để phát hiện phiếu tràn.
-async function sheets(group, theme) {
+async function sheets(group, theme, batch) {
   document.querySelector('#segTheme [data-v="' + theme + '"]').click();
   if (document.documentElement.dataset.theme !== theme) throw Error(theme);
-  const list = catalog.filter((p) => p.index === group);
+  const list = catalog.filter((p) => p.index === group && (batch === 2 ? p.batch === 2 : p.batch !== 2));
+  if (!list.length) return [];
   await Promise.all(list.map(ensure));
   const paper = document.querySelector('#paper');
   paper.innerHTML = list
@@ -33,4 +34,7 @@ async function sheets(group, theme) {
     }),
   );
   return list.map((p) => p.id);
+}
+async function sheetsDot(group, theme) {
+  return sheets(group, theme, 2);
 }

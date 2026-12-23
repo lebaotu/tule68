@@ -308,3 +308,51 @@ recipes.update(
         ],
     }
 )
+
+# Đợt 2A, ba bài đầu ráp từ cảnh mẫu. Khối viết theo phiếu, không chép từ máy sinh.
+recipes.update(
+    {
+        "S011": [
+            ("Thỏ", flag, setv("Khóa", 0), go(-40, 0), say("Sân đã sẵn")),
+            (
+                "Thỏ",
+                click,
+                choose(equals("Khóa", 0), [setv("Khóa", 1), dx(50), send("Xong")]),
+            ),
+            ("Rùa", receive("Xong"), wear("Hai"), say("Giơ cờ")),
+            ("Cờ đỉnh", flag, go(70, 40)),
+        ],
+        "S061": [
+            ("Mầm cây", flag, setv("Khóa", 0), say("Chờ giọt")),
+            (
+                "Mầm cây",
+                click,
+                choose(equals("Khóa", 0), [setv("Khóa", 1), wear("Hai"), send("Nở")]),
+            ),
+            ("Ong", receive("Nở"), say("Hoa hé")),
+            ("Giọt nước", receive("Nở"), wear("Hai")),
+            ("Hoa", receive("Nở"), wear("Hai")),
+        ],
+        "S067": [
+            (
+                "Đèn",
+                flag,
+                setv("Khóa", 0),
+                setv("Lời", 0),
+                back("Ngày"),
+                go(-40, 10),
+                say("Đêm chưa tắt"),
+            ),
+            (
+                "Đèn",
+                click,
+                choose(
+                    equals("Khóa", 0),
+                    [setv("Khóa", 1), back("Đêm"), wear("Hai"), add("Lời", 1), send("Im")],
+                ),
+            ),
+            ("Cú", receive("Im"), say("Chúc ngủ ngon")),
+            ("Cửa trăng", receive("Im"), wear("Hai")),
+        ],
+    }
+)

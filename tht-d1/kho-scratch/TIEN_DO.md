@@ -1,5 +1,18 @@
 # Kho Scratch D1 · Tiến độ
 
+## Đợt 2A · 10/100 bài mới
+
+Nhánh `grok/kho-scratch-dot-2a` tách từ `826e79a`. Mười mã mới bên dưới đã qua kiểm. Chưa sửa 100 mã bài cũ. `npm test` vẫn dừng đúng ở S001, S051, S101, S151, S201, S251, S301, S351, S401, S451.
+
+### Lô 1 · 10 bài
+
+S011, S017, S024, S033, S043, S061, S067, S074, S083, S093.
+
+- `node test.cjs --sample` trên 110 bài: `weak` đúng mười bài cũ đầu nhóm, `repeated` rỗng, `quiet` rỗng, `failed` rỗng, 157 lỗi cài sẵn đều lộ.
+- Phiếu Chromium sáng và tối, nhóm 1 và nhóm 2: 40 trang A4, mỗi bài 2 trang, mép chữ và mảng đen đạt. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ráp từ cảnh mẫu bằng Scratch Blocks: S011, S061, S067.
+- Vật thể tạm, chưa nghiệm thu đồ họa: bong, la, nuoc, hoa, sach. Bảng ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`.
+
 ## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
 
 **Chờ D nghiệm thu 10 mẫu và 80 bài Đợt 1.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).

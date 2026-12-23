@@ -8,26 +8,31 @@ for (const f of [
   'art.js',
   'catalog.js',
   'criteria.js',
+  'dot2.js',
 ])
   load(f);
-const picks = Array.from(process.env.ROUND_ONE ? Object.keys(roundOne) : upgraded).map((id) =>
-  catalog.find((p) => p.id === id),
+const picks = (process.env.IDS ? process.env.IDS.split(',').filter(Boolean) : Array.from(process.env.ROUND_ONE ? Object.keys(roundOne) : upgraded)).map(
+  (id) => catalog.find((p) => p.id === id),
 );
 for (const p of picks) {
   load('data/' + p.id + '.js');
   const [chars, bg] = pixarArt[p.id];
   load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
-  for (const name of chars) if (!objects[name]) load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
+  for (const name of chars)
+    if (!objects[name] && !(typeof standIns !== 'undefined' && standIns[name]))
+      load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
   if (!pixarReady(p)) throw Error(p.id);
 }
 for (const p of picks) {
-  const modes = process.env.STUDENT
-    ? [0]
-    : ['S002', 'S059', 'S305'].includes(p.id)
+  const modes = process.env.DOT2
+    ? [0, 1, 2]
+    : process.env.STUDENT
       ? [0]
-      : p.id === 'S152'
-        ? [0, 1]
-        : [1];
+      : ['S002', 'S059', 'S305'].includes(p.id)
+        ? [0]
+        : p.id === 'S152'
+          ? [0, 1]
+          : [1];
   for (const mode of modes)
     fs.writeFileSync(require('node:path').join(process.argv[2], fileName(p, mode)), pack(p, mode));
 }
