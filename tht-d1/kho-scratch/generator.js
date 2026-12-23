@@ -554,14 +554,13 @@ function makeLesson(id, l) {
               : l.score[2];
     }
     if (id === 'S404') {
-      l.steps[0][3] = 'Đặt Cm về 0. Hiện lời nhắc trong ô Mét, chờ tới khi Cm lớn hơn 0.';
-      l.steps[1][3] = guide;
-      l.steps[1][4] = 'Thẻ 4 cho 40m. Bấm cờ lại, chọn 6 được 60m.';
-      for (const step of l.steps.slice(2)) {
-        const who = p.actors[scripts[step[0]][0]];
-        step[3] = 'Ở thẻ “' + who + '”, ghi số trên thẻ vào Cm khi em bấm.';
-        step[4] = 'Bấm cờ, chọn thẻ này và xem số mét thật.';
-      }
+      const route = [
+        ['Chọn dáng Hai để hiện bản đồ chưa đo. Đặt sẵn đoạn ngắn 4 cm.', 'Thấy hai đầu đường trên bản đồ.'],
+        ['Cho người chơi 2 giây đọc lời nhắc và quyết định giữ hay thả chuột.', 'Ô Mét hiện cách chọn.'],
+        ['Nếu đang giữ chuột thì lấy 6 cm. Dùng số đo để chọn dáng bản đồ có đoạn tương ứng.', 'Có 3 dáng nên số 4 quay về dáng Một, số 6 về dáng Ba.'],
+        ['Nhân số đo với 1000 để ra cm thật rồi chia 100 để đổi sang mét.', 'Bấm cờ và thả tay được 40 m. Bấm cờ rồi giữ chuột trên sân khấu được 60 m.'],
+      ];
+      l.steps.forEach((step, j) => step.splice(3, 2, ...route[j]));
     }
     l.notes = p.actors.map((actor, i) => (i === 0 ? p.goal : actor + ' · ' + call + '. ' + p.control + '.'));
   }

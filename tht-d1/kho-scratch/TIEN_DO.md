@@ -12,6 +12,8 @@ Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng l
 
 - **62/80** · S307, S308, S309, S310, S353, S354, S355, S356, S357, S358. S353 chỉ nhận một thẻ sau khi tối. Đã thử bấm 4, 6, 6 liên tiếp, giữ kết quả 4, sau đó chơi lại và chọn đúng 6. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
 
+- **72/80** · S359, S360, S402, S403, S404, S405, S406, S407, S408, S409. S404 đo hai đoạn trên bản đồ, S408 phân loại vào hai hộp. Kiểm thao tác sai, chơi lại và đối chiếu kết quả sân khấu. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
 ### Nhật ký trước khi D kiểm
 
 

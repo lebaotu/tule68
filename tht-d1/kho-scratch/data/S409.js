@@ -1,6 +1,6 @@
 makeLesson('S409', {
   scripts: [
-    [0, ['flag'], ['set', 'Mực', 10], ['wipe', 'Dãy'], ['say', 'Bấm Cá'], ['set', 'I', 0]],
+    [0, ['flag'], ['set', 'Mực', 10], ['wipe', 'Dãy'], ['say', 'Bấm Cá'], ['set', 'I', 0], ['go', 0, -26]],
     [
       0,
       ['click'],
@@ -13,29 +13,22 @@ makeLesson('S409', {
         3,
         [
           ['add', 'Mực', ['item', ['var', 'I'], 'Dãy']],
+          ['dy', ['×', 10, ['item', ['var', 'I'], 'Dãy']]],
+          ['wait', 0.43],
           ['add', 'I', 1],
         ],
       ],
-      ['if', ['>', ['var', 'Mực'], 15], [['say', 'Cảnh báo']]],
-      ['send', 'Đích'],
-    ],
-    [2, ['click'], ['tell', 'Cộng cả số âm khi nước rút. Sau ba lần mới kiểm tra ngưỡng.', 3]],
-    [1, ['click'], ['tell', 'Bấm Cá', 1.3]],
-    [
-      1,
-      ['receive', 'Đích'],
-      ['effect', 'COLOR', 45],
       [
-        'repeat',
-        2,
+        'if',
+        ['>', ['var', 'Mực'], 15],
         [
-          ['grow', 6],
-          ['wait', 0.15],
-          ['grow', -6],
-          ['wait', 0.15],
+          ['send', 'Cao'],
+          ['say', 'Cảnh báo'],
         ],
       ],
     ],
+    [1, ['flag'], ['go', -100, 32]],
+    [1, ['receive', 'Cao'], ['glide', 0.55, -100, 120]],
   ],
   vars: ['Mực', 'I'],
   lists: { Dãy: [] },
@@ -51,14 +44,15 @@ makeLesson('S409', {
   positions: [
     [0, -10],
     [-167, -117],
-    [0, -127],
+    [60, 0],
   ],
-  sizes: [27, 25, 20],
+  sizes: [27, 25, 100],
   layers: [3, 1, 2],
   round: {
     mode: 'click',
     target: 0,
-    guide: 'Cộng cả số âm khi nước rút. Sau ba lần mới kiểm tra ngưỡng.',
+    guide:
+      'Cộng cả số âm khi nước rút. Sau ba lần mới kiểm tra ngưỡng. Cá nổi lên hoặc lặn xuống theo vạch. Ếch tránh nước khi có cảnh báo.',
     call: 'Theo dõi nước lên xuống',
     alt: 4,
   },

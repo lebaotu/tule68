@@ -103,7 +103,7 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 
 ## Đợt 1 · Tài nguyên tạm
 
-Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 31 mã, 37 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
+Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 37 mã, 46 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
 
 | Mã | Tên | Khung | Tâm | Trạng thái | Vùng chạm | Bài |
 |---|---|---|---|---|---|---|
@@ -138,5 +138,11 @@ Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 31 mã, 37 SVG. Tâ
 | sao-cau | Nhịp sao | 76×58 | 38, 29 | Nhịp sao | Theo phần hình đặc | S356 |
 | dao-xanh | Đảo | 144×88 | 72, 44 | Đảo | Theo phần hình đặc | S355 |
 | nhac-bac | Ba bậc nhạc | 180×92 | 90, 46 | Ba bậc nhạc | Theo phần hình đặc | S357 |
+| ban-do | Bản đồ | 336×156 | 168, 78 | Đoạn trái 4 cm / Hai đường / Đoạn phải 6 cm | Chọn phía của con trỏ | S404 |
+| tuan | Lịch tuần | 350×46 | 175, 23 | Lịch tuần | Theo phần hình đặc | S405 |
+| vuon-o | Vườn | 198×132 | 99, 66 | Bốn hàng bốn ô / Bốn hàng sáu ô | Theo phần hình đặc | S407 |
+| hop-giay | Hộp giấy | 94×74 | 47, 37 | Hộp giấy | Theo phần hình đặc | S408 |
+| chai-nhua | Chai nhựa | 72×90 | 36, 45 | Chai nhựa | Theo phần hình đặc | S408 |
+| cot-nuoc | Thước nước | 64×186 | 32, 93 | Thước nước | Theo phần hình đặc | S403, S409 |
 
 Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.

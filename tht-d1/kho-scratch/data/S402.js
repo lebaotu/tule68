@@ -1,6 +1,6 @@
 makeLesson('S402', {
   scripts: [
-    [0, ['flag'], ['set', 'Giờ', 16], ['back', 'Ngày'], ['say', 'Bấm Bạn nhỏ']],
+    [0, ['flag'], ['set', 'Giờ', 16], ['back', 'Ngày']],
     [
       0,
       ['click'],
@@ -10,12 +10,13 @@ makeLesson('S402', {
         [
           ['wait', 0.5],
           ['add', 'Giờ', 1],
+          ['send', 'Giờ'],
         ],
       ],
       ['if', ['>', ['var', 'Giờ'], 17], [['back', 'Đêm']]],
-      ['say', 'Trời tối rồi!'],
     ],
-    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
+    [1, ['receive', 'Giờ'], ['turn', 30]],
+    [1, ['flag'], ['dir', 90]],
   ],
   vars: ['Giờ'],
   lists: {},
@@ -27,7 +28,7 @@ makeLesson('S402', {
   hint: 'Thêm bình minh:Đặt mốc 6 giờ.',
   positions: [
     [0, -10],
-    [-167, -117],
+    [85, 14],
   ],
   sizes: [27, 25],
   layers: [2, 1],
