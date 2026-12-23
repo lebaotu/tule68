@@ -1,8 +1,10 @@
 # Kho Scratch D1 · Tiến độ
 
-## Đợt 2A · 10/100 bài mới
+## Đợt 2A · 20/100 bài mới
 
-Nhánh `grok/kho-scratch-dot-2a` tách từ `826e79a`. Mười mã mới bên dưới đã qua kiểm. Chưa sửa 100 mã bài cũ. `npm test` vẫn dừng đúng ở S001, S051, S101, S151, S201, S251, S301, S351, S401, S451.
+Nhánh `grok/kho-scratch-dot-2a` tách từ `826e79a`. Hai mươi mã mới bên dưới đã qua kiểm. Chưa sửa 100 mã bài cũ. `npm test` vẫn dừng đúng ở S001, S051, S101, S151, S201, S251, S301, S351, S401, S451. Chưa mở PR. Chưa làm lô 2B.
+
+Mốc lô 1: `f547f87`.
 
 ### Lô 1 · 10 bài
 
@@ -12,6 +14,15 @@ S011, S017, S024, S033, S043, S061, S067, S074, S083, S093.
 - Phiếu Chromium sáng và tối, nhóm 1 và nhóm 2: 40 trang A4, mỗi bài 2 trang, mép chữ và mảng đen đạt. WebKitGTK không chạy được trên máy macOS này.
 - Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ráp từ cảnh mẫu bằng Scratch Blocks: S011, S061, S067.
 - Vật thể tạm, chưa nghiệm thu đồ họa: bong, la, nuoc, hoa, sach. Bảng ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`.
+
+### Lô 2 · 10 bài
+
+S111, S117, S124, S133, S143, S161, S168, S174, S183, S193.
+
+- `node test.cjs --sample` trên 120 bài: `weak` đúng mười bài cũ đầu nhóm, `repeated` rỗng, `quiet` rỗng, `failed` rỗng, 167 lỗi cài sẵn đều lộ.
+- Phiếu Chromium sáng và tối, nhóm 3 và nhóm 4: 40 trang A4, mỗi bài 2 trang, mép chữ và mảng đen đạt. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{2,3}.pdf`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2-stage-20/`. Ráp từ cảnh mẫu của cả lô 2A vẫn là S011, S061, S067.
+- Thêm vật thể tạm trong-nhac cho S124. Chưa nghiệm thu đồ họa. Bảng ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`. S183 dùng lớp phiếu dày vì mức 4 không có sẵn khoảng của mức 5.
 
 ## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
 

@@ -320,7 +320,7 @@ function worksheet(p, l, teacher) {
       .join('');
     return (
       header +
-      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${l.round && p.level === 5 ? ' long-solution' : ''}">${code}</div>
+      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${(l.round && p.level === 5) || l.dense ? ' long-solution' : ''}">${code}</div>
       <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
       ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}`
     );

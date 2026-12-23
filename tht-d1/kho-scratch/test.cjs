@@ -294,12 +294,14 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       setEffects() {},
       stop() {},
     };
-  a.getBoundsForBubble = () => ({ left: a.x - 25, right: a.x + 25, top: a.y + 25, bottom: a.y - 25 });
+  for (const t of r.targets)
+    t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
   if (p.index === 3)
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
       updateTextSkin() {},
+      getBoundsForBubble: () => ({ left: -20, right: 20, top: 20, bottom: -20 }),
       getNativeSize: () => [480, 360],
       getCurrentSkinSize: () => [40, 24],
       updateDrawablePosition() {},

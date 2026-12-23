@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 process.chdir(root);
 vm.runInThisContext(fs.readFileSync('generator.js', 'utf8') + '\nglobalThis.__compile = compile;\n');
 
-const LOT = 'S011 S017 S024 S033 S043 S061 S067 S074 S083 S093'.split(' ');
+const LOT = 'S011 S017 S024 S033 S043 S061 S067 S074 S083 S093 S111 S117 S124 S133 S143 S161 S168 S174 S183 S193'.split(' ');
 const bounds = { 1: [8, 15], 2: [15, 28], 3: [25, 45], 4: [40, 75], 5: [60, 120] };
 const scale = { 1: [4, 18], 2: [4, 25], 3: [5, 35], 4: [5, 45], 5: [5, 60] };
 
@@ -17,6 +17,7 @@ const standInSpec = {
   nuoc: [48, 64, 'Giọt nước', '#4fc3f7', '#0277bd', 'Trong', 'Ngấm'],
   hoa: [80, 80, 'Hoa', '#ff8fab', '#e53935', 'Nụ', 'Nở'],
   sach: [70, 90, 'Sách', '#a1887f', '#5d4037', 'Đóng', 'Mở'],
+  'trong-nhac': [100, 70, 'Trống', '#c62828', '#ffd54f', 'Im', 'Phách'],
 };
 
 function svgPose(code, w, h, label, color, pose) {
@@ -45,6 +46,14 @@ function num(v) {
   const n = Number(v);
   return Number.isFinite(n) ? n : 0;
 }
+function wrapDir(n) {
+  const range = 360;
+  return n - Math.floor((n + 179) / range) * range;
+}
+function near(n) {
+  const r = Math.round(n * 1e6) / 1e6;
+  return r === 0 ? 0 : r;
+}
 function scratchEq(a, b) {
   if (a === b) return true;
   const na = Number(a);
@@ -69,6 +78,8 @@ function evalExpr(state, v) {
   if (op === 'length') return state.lists[a].length;
   if (op === '+') return num(evalExpr(state, a)) + num(evalExpr(state, b));
   if (op === '-') return num(evalExpr(state, a)) - num(evalExpr(state, b));
+  if (op === '×') return num(evalExpr(state, a)) * num(evalExpr(state, b));
+  if (op === '/') return num(evalExpr(state, a)) / num(evalExpr(state, b));
   if (op === '>') return num(evalExpr(state, a)) > num(evalExpr(state, b));
   if (op === '<') return num(evalExpr(state, a)) < num(evalExpr(state, b));
   if (op === '=') return scratchEq(evalExpr(state, a), evalExpr(state, b));
@@ -91,12 +102,10 @@ function runBlock(state, row) {
   const [op, a, b, c] = row;
   if (op === 'set') state.vars[a] = evalExpr(state, b);
   else if (op === 'add') state.vars[a] = num(state.vars[a]) + num(evalExpr(state, b));
-  else if (op === 'dx') state.x[state.actor] += num(evalExpr(state, a));
-  else if (op === 'dy') state.y[state.actor] += num(evalExpr(state, a));
-  else if (op === 'go') {
-    state.x[state.actor] = num(evalExpr(state, a));
-    state.y[state.actor] = num(evalExpr(state, b));
-  } else if (op === 'say') state.say = String(evalExpr(state, a));
+  else if (op === 'dx') moveTo(state, state.x[state.actor] + num(evalExpr(state, a)), state.y[state.actor]);
+  else if (op === 'dy') moveTo(state, state.x[state.actor], state.y[state.actor] + num(evalExpr(state, a)));
+  else if (op === 'go') moveTo(state, num(evalExpr(state, a)), num(evalExpr(state, b)));
+  else if (op === 'say') state.say = String(evalExpr(state, a));
   else if (op === 'wear') state.wear[state.actor] = { Một: 1, Hai: 2, Ba: 3 }[a];
   else if (op === 'back') state.back = a === 'Đêm' ? 2 : 1;
   else if (op === 'size') state.size[state.actor] = num(evalExpr(state, a));
@@ -111,7 +120,28 @@ function runBlock(state, row) {
     for (let i = 0; i < n; i++) runRows(state, state.actor, b);
   } else if (op === 'wipe') state.lists[a] = [];
   else if (op === 'push') state.lists[b].push(evalExpr(state, a));
-  else throw new Error('Lệnh lạ ' + op);
+  else if (op === 'note') state.notes += 1;
+  else if (op === 'rest') state.rests += 1;
+  else if (op === 'tempo') state.tempo = num(evalExpr(state, a));
+  else if (op === 'clear') state.lines = [];
+  else if (op === 'up') state.pen[state.actor] = false;
+  else if (op === 'down') state.pen[state.actor] = true;
+  else if (op === 'width') state.width = num(evalExpr(state, a));
+  else if (op === 'dir') state.dir[state.actor] = wrapDir(num(evalExpr(state, a)));
+  else if (op === 'turn') state.dir[state.actor] = wrapDir(state.dir[state.actor] + num(evalExpr(state, a)));
+  else if (op === 'move') {
+    const steps = num(evalExpr(state, a));
+    const radians = ((90 - state.dir[state.actor]) * Math.PI) / 180;
+    moveTo(state, state.x[state.actor] + steps * Math.cos(radians), state.y[state.actor] + steps * Math.sin(radians));
+  } else throw new Error('Lệnh lạ ' + op);
+}
+function moveTo(state, x, y) {
+  const i = state.actor;
+  const x0 = state.x[i];
+  const y0 = state.y[i];
+  if (state.pen[i] && (x !== x0 || y !== y0)) state.lines.push([x0, y0, x, y]);
+  state.x[i] = x;
+  state.y[i] = y;
 }
 
 function fresh(lesson) {
@@ -123,6 +153,13 @@ function fresh(lesson) {
     y: lesson.positions.map((p) => p[1]),
     wear: Array(n).fill(1),
     size: lesson.sizes.slice(),
+    dir: Array(n).fill(90),
+    pen: Array(n).fill(false),
+    notes: 0,
+    rests: 0,
+    lines: [],
+    tempo: 60,
+    width: 1,
     back: 1,
     say: '',
     vars: Object.fromEntries(lesson.vars.map((k) => [k, 0])),
@@ -131,13 +168,19 @@ function fresh(lesson) {
 }
 function snapshot(state, lesson) {
   const out = {
-    x: state.x[0],
-    y: state.y[0],
+    x: near(state.x[0]),
+    y: near(state.y[0]),
+    other: near(state.x[1]),
+    otherY: near(state.y[1]),
     wear: state.wear[0],
     back: state.back,
     say: state.say,
     list: (state.lists.Dãy || []).join(','),
     startX: state.startX,
+    notes: state.notes,
+    lines: state.lines.length,
+    tempo: state.tempo,
+    dir: state.dir[0],
   };
   for (const k of lesson.vars) out[k] = state.vars[k];
   return out;
@@ -149,6 +192,8 @@ function play(lesson, scripts = lesson.scripts) {
   const clicks = scripts.filter((s) => s[1][0] === 'click' && s[0] === 0);
   const runHat = (rows) => rows.forEach((s) => runRows(state, s[0], s.slice(2)));
   const once = () => {
+    state.notes = 0;
+    state.lines = [];
     runHat(flags);
     state.startX = state.x[0];
     for (let i = 0; i < 2; i++) runHat(clicks);
@@ -685,6 +730,512 @@ lessons.push(
     hint: 'Dời mốc nụ:Đổi Mốc từ 6 thành 8.',
     printBreak: { 2: 9 },
   },
+  {
+    id: 'S111',
+    music: true,
+    pixar: [['chuong', 'dong-ho', '@truong'], 'lop-hoc'],
+    actors: ['Chuông', 'Đồng hồ', 'Trường học'],
+    positions: [[-70, 30], [40, 50], [140, -20]],
+    sizes: [36, 36, 60],
+    layers: [3, 2, 1],
+    vars: ['Khóa', 'Giờ'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Chuông khi kim đã ở giờ 8. Chuông chỉ phát một nốt nếu đúng mốc, và lần bấm sau không kêu thêm.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Giờ', 8]],
+      [
+        0,
+        ['click'],
+        ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['if', ['=', ['var', 'Giờ'], 8], [['send', 'Vang']]]]],
+      ],
+      [1, ['receive', 'Vang'], ['note', 72, 0.25], ['say', 'Một hồi']],
+      [2, ['flag'], ['say', 'Lớp chưa vào']],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Giờ' && r[2] === 8),
+      kind: 'variable',
+      wrong: ['set', 'Giờ', 7],
+    }),
+    expect: { Giờ: 8, Khóa: 1, notes: 1, say: 'Một hồi' },
+    criteria: [
+      'Kim đứng ở giờ vào lớp',
+      'Chuông chỉ kêu khi chạm mốc',
+      'Cả lớp nghe một hồi',
+      'Gọi giờ học · dời kim khỏi mốc',
+      'Đưa giờ về 7 để chuông im.',
+    ],
+    hint: 'Dời kim khỏi mốc:Đổi giờ 8 thành 7 rồi bấm chuông.',
+  },
+  {
+    id: 'S117',
+    music: true,
+    pixar: [['not-nhac', 'cu'], 'phong-nhac'],
+    actors: ['Nốt nhạc', 'Cú'],
+    positions: [[-40, 20], [90, 30]],
+    sizes: [36, 36],
+    layers: [2, 1],
+    vars: ['Khóa', 'Ngân'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Nốt nhạc. Nốt 60 và 64 ngân ngắn. Riêng nốt 67 cuối câu ngân một nhịp, rồi Cú nhắc lại nốt đó.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Ngân', 0], ['say', 'Nghe câu']],
+      [
+        0,
+        ['click'],
+        ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['send', 'Câu']]],
+      ],
+      [
+        0,
+        ['receive', 'Câu'],
+        ['note', 60, 0.25],
+        ['note', 64, 0.25],
+        ['set', 'Ngân', 1],
+        ['note', 67, ['var', 'Ngân']],
+        ['either', ['>', ['var', 'Ngân'], 0.5], [['send', 'Nhắc']], [['say', 'Ngắn']]],
+      ],
+      [1, ['receive', 'Nhắc'], ['note', 67, 1], ['say', 'Nốt ngân']],
+      [1, ['flag'], ['go', 90, 30]],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Ngân' && r[2] === 1),
+      kind: 'variable',
+      wrong: ['set', 'Ngân', 0.25],
+    }),
+    expect: { notes: 4, Ngân: 1, Khóa: 1, say: 'Nốt ngân' },
+    criteria: [
+      'Hai nốt đầu ngắn hơn nốt cuối',
+      'Nốt cuối ngân đủ một nhịp',
+      'Cú nhắc lại nốt ngân',
+      'Một nốt nhớ lâu · rút nốt ngân',
+      'Đổi độ ngân cuối từ 1 xuống 0,25.',
+    ],
+    hint: 'Rút nốt ngân:Đổi Ngân từ 1 thành 0,25.',
+  },
+  {
+    id: 'S124',
+    music: true,
+    pixar: [['ban-nho', 'tho', '@trong-nhac'], 'san-khau-nhac'],
+    actors: ['Bạn nhỏ', 'Thỏ', 'Trống'],
+    positions: [[-90, -10], [70, -10], [0, 40]],
+    sizes: [36, 36, 80],
+    layers: [3, 2, 1],
+    vars: ['Khóa', 'Phách', 'Nhẹ'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Bạn nhỏ. Phách mạnh thì chân trái bước với nốt trầm. Phách nhẹ thì chân phải bước với nốt cao. Hết ô nhịp, hai bạn khép chân.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Phách', 0], ['set', 'Nhẹ', 0], ['go', -90, -10], ['say', 'Chọn nhịp']],
+      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['tempo', 120], ['send', 'Nhịp']]]],
+      [
+        0,
+        ['receive', 'Nhịp'],
+        ['repeat', 2, [['add', 'Phách', 1], ['note', 60, 0.25], ['dx', 30], ['send', 'Nhẹ']]],
+        ['go', -90, -10],
+        ['send', 'Khép'],
+        ['say', 'Khép chân'],
+      ],
+      [1, ['flag'], ['go', 70, -10]],
+      [1, ['receive', 'Nhẹ'], ['note', 67, 0.25], ['dx', 24], ['add', 'Nhẹ', 1]],
+      [1, ['receive', 'Khép'], ['go', 70, -10]],
+      [2, ['flag'], ['wear', 'Một'], ['go', 0, 40]],
+      [2, ['receive', 'Nhẹ'], ['wear', 'Hai']],
+      [2, ['receive', 'Khép'], ['wear', 'Một']],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'repeat' && r[1] === 2),
+      kind: 'variable',
+      wrong: ['repeat', 1, [['add', 'Phách', 1], ['note', 60, 0.25], ['dx', 30], ['send', 'Nhẹ']]],
+    }),
+    expect: { x: -90, startX: -90, other: 70, Phách: 2, Nhẹ: 2, notes: 4, say: 'Khép chân', tempo: 120 },
+    criteria: [
+      'Phách mạnh thuộc chân trái',
+      'Phách nhẹ thuộc chân phải',
+      'Hai bạn khép chân cuối ô',
+      'Bước theo nhịp · bớt một phách',
+      'Lặp một lần thay vì hai để ô nhịp cụt.',
+    ],
+    hint: 'Bớt một phách:Đổi số lần lặp từ 2 thành 1.',
+  },
+  {
+    id: 'S133',
+    music: true,
+    pixar: [['not-nhac', 'chim-se', 'the-so', '@sach'], 'thu-vien'],
+    actors: ['Nốt nhạc', 'Chim sẻ', 'Thẻ số', 'Sách'],
+    positions: [[-50, 10], [80, 40], [-150, 80], [20, -40]],
+    sizes: [36, 36, 36, 70],
+    layers: [4, 3, 2, 1],
+    vars: ['Khóa', 'Chỗ', 'Đảo', 'Nốt', 'Đầu', 'Đuôi', 'Số'],
+    hiddenVars: ['Khóa'],
+    lists: { Dãy: [60, 64, 67, 72] },
+    guide: 'Bấm Nốt nhạc để kéo lùi. Đọc bốn nốt trong sách từ cuối về đầu. Chim hót khi nốt mở đầu của câu đảo là 72 và nốt kết là 60.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Đảo', 0], ['set', 'Đầu', 0], ['set', 'Đuôi', 0], ['say', 'Sách đang mở']],
+      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['set', 'Chỗ', 4], ['tempo', 108], ['send', 'Lùi']]]],
+      [
+        0,
+        ['receive', 'Lùi'],
+        [
+          'repeat',
+          4,
+          [
+            ['set', 'Nốt', ['item', ['var', 'Chỗ'], 'Dãy']],
+            ['note', ['var', 'Nốt'], 0.25],
+            ['if', ['=', ['var', 'Đảo'], 0], [['set', 'Đầu', ['var', 'Nốt']]]],
+            ['set', 'Đuôi', ['var', 'Nốt']],
+            ['add', 'Đảo', 1],
+            ['add', 'Chỗ', -1],
+          ],
+        ],
+        [
+          'either',
+          ['=', ['var', 'Đầu'], 72],
+          [['either', ['=', ['var', 'Đuôi'], 60], [['say', 'Câu đảo'], ['send', 'Hót']], [['say', 'Sai đuôi']]]],
+          [['say', 'Sai đầu']],
+        ],
+      ],
+      [1, ['flag'], ['go', 80, 40]],
+      [1, ['receive', 'Hót'], ['say', 'Hót ngược']],
+      [2, ['flag'], ['go', -150, 80]],
+      [2, ['receive', 'Hót'], ['set', 'Số', ['var', 'Đảo']]],
+      [3, ['flag'], ['wear', 'Một']],
+      [3, ['receive', 'Hót'], ['wear', 'Hai']],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'add' && r[1] === 'Chỗ' && r[2] === -1),
+      kind: 'variable',
+      wrong: ['add', 'Chỗ', 0],
+    }),
+    expect: { Đầu: 72, Đuôi: 60, Đảo: 4, Số: 4, notes: 4, say: 'Hót ngược', tempo: 108, list: '60,64,67,72', Khóa: 1 },
+    criteria: [
+      'Đọc bắt đầu từ nốt cuối sách',
+      'Nốt kết của câu đảo là nốt đầu sách',
+      'Chim hót khi câu đảo đủ',
+      'Mảnh nhạc ngược · đứng yên chỗ đọc',
+      'Giữ chỗ đọc không lùi để bốn lần cùng một nốt.',
+    ],
+    hint: 'Đứng yên chỗ đọc:Đổi bước lùi từ trừ 1 thành cộng 0.',
+  },
+  {
+    id: 'S143',
+    music: true,
+    pixar: [['not-nhac', 'chim-se', 'the-so', 'dong-ho', 'ro-bot-nho'], 'phong-nhac'],
+    actors: ['Nốt nhạc', 'Chim sẻ', 'Thẻ số', 'Đồng hồ', 'Rô-bốt'],
+    positions: [[-30, 0], [90, 40], [-160, 90], [150, 90], [130, -50]],
+    sizes: [36, 36, 36, 36, 36],
+    layers: [5, 4, 2, 3, 1],
+    vars: ['Khóa', 'Gốc', 'Dịch', 'Đầu', 'Tìm', 'Khớp', 'Nốt', 'Giờ', 'Số'],
+    hiddenVars: ['Khóa', 'Dịch', 'Nốt'],
+    lists: { Dãy: [] },
+    guide: 'Bấm Nốt nhạc. Nghe câu đã nâng 62, 66, 69. Thử độ dịch 1, 2 rồi 3 và giữ độ dịch đưa nốt đầu về 60. Hai nốt mở đầu sau đó phải trùng nhau.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Gốc', 60], ['set', 'Tìm', 0], ['wipe', 'Dãy'], ['push', 62, 'Dãy'], ['push', 66, 'Dãy'], ['push', 69, 'Dãy'], ['say', 'Câu đã nâng']],
+      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['tempo', 120], ['send', 'Tìm']]]],
+      [
+        0,
+        ['receive', 'Tìm'],
+        ['set', 'Nốt', ['item', 1, 'Dãy']],
+        ['note', ['var', 'Nốt'], 0.25],
+        ['set', 'Nốt', ['item', 2, 'Dãy']],
+        ['note', ['var', 'Nốt'], 0.25],
+        ['set', 'Nốt', ['item', 3, 'Dãy']],
+        ['note', ['var', 'Nốt'], 0.25],
+        ['set', 'Dịch', 1],
+        ['set', 'Đầu', ['-', ['item', 1, 'Dãy'], ['var', 'Dịch']]],
+        ['if', ['=', ['var', 'Đầu'], ['var', 'Gốc']], [['set', 'Tìm', ['var', 'Dịch']]]],
+        ['set', 'Dịch', 2],
+        ['set', 'Đầu', ['-', ['item', 1, 'Dãy'], ['var', 'Dịch']]],
+        ['if', ['=', ['var', 'Đầu'], ['var', 'Gốc']], [['set', 'Tìm', ['var', 'Dịch']]]],
+        ['set', 'Dịch', 3],
+        ['set', 'Đầu', ['-', ['item', 1, 'Dãy'], ['var', 'Dịch']]],
+        ['if', ['=', ['var', 'Đầu'], ['var', 'Gốc']], [['set', 'Tìm', ['var', 'Dịch']]]],
+        ['set', 'Khớp', ['-', ['item', 1, 'Dãy'], ['var', 'Tìm']]],
+        ['note', ['var', 'Khớp'], 0.25],
+        ['note', ['var', 'Gốc'], 0.25],
+        ['either', ['=', ['var', 'Khớp'], ['var', 'Gốc']], [['send', 'Xong']], [['say', 'Lệch']]],
+      ],
+      [1, ['flag'], ['go', 90, 40]],
+      [1, ['receive', 'Xong'], ['say', 'Hai nốt đầu']],
+      [2, ['receive', 'Xong'], ['set', 'Số', ['var', 'Tìm']]],
+      [3, ['receive', 'Xong'], ['set', 'Giờ', ['var', 'Tìm']]],
+      [4, ['flag'], ['go', 130, -50]],
+      [4, ['receive', 'Xong'], ['wear', 'Hai']],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Gốc' && r[2] === 60),
+      kind: 'variable',
+      wrong: ['set', 'Gốc', 58],
+    }),
+    expect: { Gốc: 60, Tìm: 2, Khớp: 60, Số: 2, Giờ: 2, notes: 5, say: 'Hai nốt đầu', list: '62,66,69', tempo: 120 },
+    criteria: [
+      'Câu nâng được nghe trước khi dò',
+      'Độ dịch đưa nốt đầu về gốc 60',
+      'Hai nốt mở đầu vang trùng nhau',
+      'Tìm âm gốc · đổi nốt mở đầu',
+      'Đổi nốt gốc từ 60 thành 58 để không độ dịch nào khớp.',
+    ],
+    hint: 'Đổi nốt mở đầu:Đổi Gốc từ 60 thành 58.',
+    printBreak: { 2: 12 },
+  },
+  {
+    id: 'S161',
+    pen: true,
+    pixar: [['but-ve', 'ban-nho', '@moc'], 'bang-lop-hoc'],
+    actors: ['Bút vẽ', 'Bạn nhỏ', 'Mốc vàng'],
+    positions: [[-80, 20], [40, -30], [0, 20]],
+    sizes: [36, 36, 140],
+    layers: [3, 2, 1],
+    vars: ['Khóa'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Bút vẽ. Kẻ ngang từ tay trái tới mốc vàng, rồi gấp thẳng lên. Nét dừng phía trên tay bạn.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['go', -80, 20]],
+      [
+        0,
+        ['click'],
+        ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['down'], ['go', 0, 20], ['go', 0, 60], ['say', 'Phía trên']]],
+      ],
+      [1, ['flag'], ['say', 'Chạm mốc']],
+      [2, ['flag'], ['go', 0, 20]],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'go' && r[2] === 60),
+      kind: 'variable',
+      wrong: ['go', 0, 20],
+    }),
+    expect: { x: 0, y: 60, startX: -80, Khóa: 1, say: 'Phía trên' },
+    criteria: [
+      'Nét ngang chạm mốc vàng',
+      'Nét gấp đi lên',
+      'Điểm cuối cao hơn tay bạn',
+      'Nét gấp · gấp xuống',
+      'Đưa điểm cuối từ y 60 về y 20.',
+    ],
+    hint: 'Gấp xuống:Đổi điểm cuối từ y 60 thành y 20.',
+  },
+  {
+    id: 'S168',
+    pen: true,
+    pixar: [['but-ve', 'ro-bot-nho', 'the-so'], 'phong-thi-nghiem'],
+    actors: ['Bút vẽ', 'Rô-bốt', 'Thẻ số'],
+    positions: [[-60, 40], [120, -40], [-150, 90]],
+    sizes: [36, 36, 36],
+    layers: [3, 2, 1],
+    vars: ['Khóa', 'Cạnh', 'Số'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Bút vẽ. Vẽ bốn cạnh dài 50, mỗi cạnh xong quay đúng một góc vuông. Bút khép ô tại chỗ xuất phát.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Cạnh', 0], ['clear'], ['up'], ['dir', 90], ['go', -60, 40], ['say', 'Bấm cạnh']],
+      [
+        0,
+        ['click'],
+        ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['send', 'Vẽ']]],
+      ],
+      [0, ['receive', 'Vẽ'], ['down'], ['repeat', 4, [['move', 50], ['turn', 90], ['add', 'Cạnh', 1]]], ['send', 'Khép']],
+      [1, ['flag'], ['go', 120, -40]],
+      [1, ['receive', 'Khép'], ['say', 'Khép ô']],
+      [2, ['flag'], ['go', -150, 90]],
+      [2, ['receive', 'Khép'], ['set', 'Số', ['var', 'Cạnh']]],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'turn' && r[1] === 90),
+      kind: 'variable',
+      wrong: ['turn', 0],
+    }),
+    expect: { x: -60, y: 40, startX: -60, lines: 4, Cạnh: 4, Số: 4, say: 'Khép ô', dir: 90 },
+    criteria: [
+      'Bốn cạnh dài bằng nhau',
+      'Mỗi góc là một góc vuông',
+      'Bút trở lại điểm xuất phát',
+      'Một ô · bỏ góc vuông',
+      'Đổi góc quay từ 90 độ thành 0 độ.',
+    ],
+    hint: 'Bỏ góc vuông:Đổi góc quay từ 90 thành 0.',
+  },
+  {
+    id: 'S174',
+    pen: true,
+    pixar: [['but-ve', 'ech', '@bac'], 'duong-den-truong'],
+    actors: ['Bút vẽ', 'Ếch', 'Cầu thang'],
+    positions: [[-40, -80], [110, 30], [160, -120]],
+    sizes: [36, 36, 32],
+    layers: [3, 2, 1],
+    vars: ['Khóa', 'Cao', 'Bậc', 'Đoạn'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Bút vẽ. Chia chiều cao 120 cho 4 bậc để mỗi đoạn đứng bằng nhau. Bậc cuối phải chạm ngưỡng y 40.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Cao', 120], ['set', 'Bậc', 4], ['set', 'Đoạn', 0], ['clear'], ['up'], ['dir', 90], ['go', -40, -80], ['say', 'Chọn bậc']],
+      [
+        0,
+        ['click'],
+        ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['send', 'Bậc']]],
+      ],
+      [
+        0,
+        ['receive', 'Bậc'],
+        ['set', 'Đoạn', ['/', ['var', 'Cao'], ['var', 'Bậc']]],
+        ['width', 5],
+        ['down'],
+        ['repeat', ['var', 'Bậc'], [['dir', 0], ['move', ['var', 'Đoạn']], ['dir', 90], ['move', 16]]],
+        ['up'],
+        ['either', ['=', ['height'], 40], [['send', 'Tới']], [['say', 'Hụt']]],
+      ],
+      [1, ['flag'], ['go', 110, 30]],
+      [1, ['receive', 'Tới'], ['say', 'Chạm ngưỡng']],
+      [2, ['flag'], ['go', 160, -120]],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Cao' && r[2] === 120),
+      kind: 'variable',
+      wrong: ['set', 'Cao', 90],
+    }),
+    expect: { x: 24, y: 40, startX: -40, Cao: 120, Bậc: 4, Đoạn: 30, lines: 8, say: 'Chạm ngưỡng' },
+    criteria: [
+      'Chiều cao được chia đều cho số bậc',
+      'Mỗi đoạn đứng dài bằng nhau',
+      'Bậc cuối chạm ngưỡng cửa',
+      'Bậc cửa · hạ chiều cao',
+      'Đổi chiều cao từ 120 thành 90 để bậc cuối không chạm ngưỡng.',
+    ],
+    hint: 'Hạ chiều cao:Đổi Cao từ 120 thành 90.',
+  },
+  {
+    id: 'S183',
+    pen: true,
+    pixar: [['but-ve', 'buom', '@moc', 'the-so'], 'dong-co'],
+    actors: ['Bút vẽ', 'Bướm', 'Mốc vàng', 'Thẻ số'],
+    positions: [[0, 0], [120, 40], [0, -80], [-150, 90]],
+    sizes: [36, 36, 120, 36],
+    layers: [4, 3, 1, 2],
+    vars: ['Khóa', 'Phải', 'Trái', 'Trên', 'Dưới', 'Ngang', 'Dọc', 'Lệch', 'Số'],
+    hiddenVars: ['Khóa'],
+    guide: 'Bấm Bút vẽ tại tâm. Hai đầu ngang cách tâm 60. Đầu trên cách 80 còn đầu dưới cách 40. Khi ngang cân và dọc lệch, vẽ đủ hai thanh chéo.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Lệch', 0], ['clear'], ['up'], ['go', 0, 0], ['say', 'Kéo tâm']],
+      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['width', 4], ['send', 'Kéo']]]],
+      [
+        0,
+        ['receive', 'Kéo'],
+        ['up'],
+        ['go', -60, 0],
+        ['down'],
+        ['go', 60, 0],
+        ['up'],
+        ['set', 'Phải', 60],
+        ['set', 'Trái', 60],
+        ['go', 0, -40],
+        ['down'],
+        ['go', 0, 80],
+        ['up'],
+        ['set', 'Trên', 80],
+        ['set', 'Dưới', 40],
+        ['set', 'Ngang', ['-', ['var', 'Phải'], ['var', 'Trái']]],
+        ['set', 'Dọc', ['-', ['var', 'Trên'], ['var', 'Dưới']]],
+        ['either', ['=', ['var', 'Ngang'], 0], [['either', ['>', ['var', 'Dọc'], 0], [['send', 'Chéo']], [['say', 'Thiếu chéo']]]], [['say', 'Lệch ngang']]],
+      ],
+      [
+        0,
+        ['receive', 'Chéo'],
+        ['up'],
+        ['go', -50, -30],
+        ['down'],
+        ['go', 50, 30],
+        ['up'],
+        ['go', -50, 30],
+        ['down'],
+        ['go', 50, -30],
+        ['up'],
+        ['set', 'Lệch', 2],
+        ['send', 'Hiện'],
+      ],
+      [1, ['receive', 'Hiện'], ['say', 'Hai thanh']],
+      [2, ['flag'], ['go', 0, -80]],
+      [3, ['flag'], ['go', -150, 90]],
+      [3, ['receive', 'Hiện'], ['set', 'Số', ['var', 'Lệch']]],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Phải' && r[2] === 60),
+      kind: 'variable',
+      wrong: ['set', 'Phải', 50],
+    }),
+    expect: { x: 50, y: -30, Ngang: 0, Dọc: 40, Lệch: 2, Số: 2, lines: 4, say: 'Hai thanh', Phải: 60, Trái: 60 },
+    criteria: [
+      'Hai đầu ngang cách tâm bằng nhau',
+      'Hai đầu dọc cách tâm khác nhau',
+      'Cả hai thanh chéo được vẽ',
+      'Diều giấy · lệch một đầu ngang',
+      'Đổi đầu phải từ 60 thành 50 để thanh ngang mất cân.',
+    ],
+    hint: 'Lệch một đầu ngang:Đổi Phải từ 60 thành 50.',
+    printBreak: { 2: 8, 3: 6 },
+    dense: true,
+  },
+  {
+    id: 'S193',
+    pen: true,
+    pixar: [['but-ve', 'ong', '@hoa', 'the-so', 'dong-ho'], 'khu-vuon'],
+    actors: ['Bút vẽ', 'Ong', 'Hoa', 'Thẻ số', 'Đồng hồ'],
+    positions: [[0, 0], [130, 50], [-130, -30], [-150, 100], [150, 100]],
+    sizes: [36, 36, 70, 36, 36],
+    layers: [5, 4, 1, 2, 3],
+    vars: ['Khóa', 'X', 'Y', 'R', 'Biên', 'Bụng', 'Cao', 'Trong', 'Ngoài', 'Số', 'Giờ'],
+    hiddenVars: ['Khóa', 'X', 'Y', 'Bụng', 'Cao'],
+    guide: 'Bấm Bút vẽ. Xếp hàng ô lệch: ba ô ngang rồi hai ô nằm giữa các khe. Ô nào chạm biên thì bỏ. Chỉ đếm ô kín nằm trọn trong tổ.',
+    scripts: [
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Trong', 0], ['set', 'Ngoài', 0], ['set', 'Biên', 40], ['set', 'R', 12], ['clear'], ['up'], ['go', 0, 0], ['say', 'Kéo biên']],
+      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['send', 'Xếp']]]],
+      [
+        0,
+        ['receive', 'Xếp'],
+        ['set', 'X', -36],
+        ['set', 'Y', 0],
+        ['send', 'Ô'],
+        ['set', 'X', 0],
+        ['set', 'Y', 0],
+        ['send', 'Ô'],
+        ['set', 'X', 36],
+        ['set', 'Y', 0],
+        ['send', 'Ô'],
+        ['set', 'X', -18],
+        ['set', 'Y', 24],
+        ['send', 'Ô'],
+        ['set', 'X', 18],
+        ['set', 'Y', 24],
+        ['send', 'Ô'],
+        ['either', ['=', ['var', 'Trong'], 3], [['say', 'Ba ô kín'], ['send', 'Đếm']], [['say', 'Lọt biên']]],
+      ],
+      [
+        0,
+        ['receive', 'Ô'],
+        ['set', 'Bụng', ['+', ['math', 'abs', ['var', 'X']], ['var', 'R']]],
+        ['set', 'Cao', ['+', ['math', 'abs', ['var', 'Y']], ['var', 'R']]],
+        [
+          'either',
+          ['hoặc', ['>', ['var', 'Bụng'], ['var', 'Biên']], ['>', ['var', 'Cao'], ['var', 'Biên']]],
+          [['add', 'Ngoài', 1]],
+          [['add', 'Trong', 1], ['go', ['var', 'X'], ['var', 'Y']], ['dir', 0], ['down'], ['move', 8], ['up']],
+        ],
+      ],
+      [1, ['flag'], ['go', 130, 50]],
+      [1, ['receive', 'Đếm'], ['say', 'Trong tổ']],
+      [2, ['receive', 'Đếm'], ['wear', 'Hai']],
+      [3, ['receive', 'Đếm'], ['set', 'Số', ['var', 'Trong']]],
+      [4, ['receive', 'Đếm'], ['set', 'Giờ', ['var', 'Trong']]],
+    ],
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Biên' && r[2] === 40),
+      kind: 'condition',
+      wrong: ['set', 'Biên', 28],
+    }),
+    expect: { Trong: 3, Ngoài: 2, Biên: 40, R: 12, lines: 3, x: 18, y: 32, say: 'Trong tổ', Số: 3, Giờ: 3 },
+    criteria: [
+      'Hàng sau lệch nửa ô so với hàng trước',
+      'Ô chạm biên không được tính',
+      'Ba ô kín nằm trọn trong tổ',
+      'Tổ ong · thu hẹp biên',
+      'Đổi biên từ 40 thành 28 để chỉ còn ô giữa.',
+    ],
+    hint: 'Thu hẹp biên:Đổi Biên từ 40 thành 28.',
+    printBreak: { 2: 9 },
+  },
 );
 
 function planRows() {
@@ -712,6 +1263,10 @@ const castExtra = {
   S043: ['Thẻ số', 'Đồng hồ'],
   S083: ['Bạn nhỏ'],
   S093: ['Đồng hồ', 'Thẻ số'],
+  S133: ['Thẻ số'],
+  S143: ['Đồng hồ', 'Rô-bốt'],
+  S183: ['Thẻ số'],
+  S193: ['Thẻ số', 'Đồng hồ'],
 };
 
 function patchPlan() {
@@ -817,6 +1372,9 @@ function emit() {
       round: { mode: 'click', target: 0, taps: 2, guide: lesson.guide, call: row[9], alt: 4 },
     };
     if (lesson.printBreak) body.printBreak = lesson.printBreak;
+    if (lesson.dense) body.dense = true;
+    if (lesson.music) body.music = true;
+    if (lesson.pen) body.pen = true;
     fs.writeFileSync('data/' + lesson.id + '.js', 'makeLesson(' + JSON.stringify(lesson.id) + ', ' + JSON.stringify(body, null, 2) + ');\n');
   }
   const standText = JSON.stringify(standIns);
