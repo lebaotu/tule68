@@ -3,7 +3,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from urllib.parse import urlsplit
-import os, sys, shutil, tempfile, subprocess
+import os, sys, json, shutil, tempfile, subprocess
 from student_blocks import assemble, recipes
 
 base = Path(os.environ["SCRATCH_GUI"]).resolve()
@@ -18,6 +18,9 @@ html = """<!doctype html><html><head><meta charset="utf-8"><style>html,body,#app
 <script src="/scratch-gui.js"></script>
 <script>ReactDOM.render(React.createElement(GUI.AppStateHOC(GUI.default),{canSave:false,canCreateNew:false,isScratchDesktop:false,showComingSoon:false}),document.getElementById("app"));</script></body></html>"""
 
+
+if os.getenv("ROUND_ONE") and not os.getenv("STUDENT"):
+    html=html.replace("canSave:false","isPlayerOnly:true,canSave:false")
 
 def serve(route):
     path = urlsplit(route.request.url).path[1:]
@@ -59,7 +62,7 @@ function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
  if(x?.vm?.runtime)window.vm=x.vm;
 
  walk(t.child);walk(t.sibling)}walk(root)}""")
-assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
+assert page.evaluate("!!window.vm") if os.getenv('ROUND_ONE') else page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
 
 
 def load(file):
@@ -70,7 +73,7 @@ def load(file):
         """async data=>{await vm.loadProject(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer); vm.emitWorkspaceUpdate();vm.runtime.requestRedraw()}""",
         data,
     )
-    page.wait_for_timeout(1050)
+    page.wait_for_timeout(300 if os.getenv("ROUND_ONE") else 1050)
 
 
 canvas = page.locator("canvas").first.bounding_box()
@@ -247,6 +250,10 @@ def inspect(code):
 
 
 try:
+    if os.getenv("ROUND_ONE"):
+        from round_stage import check_round
+        check_round(page, Path(tmp.name), out, load, start, hit, status, canvas, sys.argv[1:])
+        sys.exit(0)
     for code in sys.argv[1:] or "S002 S059 S102 S152 S207 S253 S305 S352 S410 S460".split():
         try:
             inspect(code)

@@ -1,5 +1,120 @@
 # Kho Scratch D1 · Tiến độ
 
+## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
+
+**Chờ D nghiệm thu 10 mẫu và 80 bài Đợt 1.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).
+
+- `ecb8c56` đưa main `77a9f28` có PR #56 vào nhánh Đợt 1 sau `55bdc98` của PR #57. Giữ nguyên 19 mã/22 SVG mẫu và 51 mã/66 SVG Đợt 1, không đổi dữ liệu bài.
+- `ce6761b` sửa [hai nét đo S404](review/dot-1/S404.jpg) khi xuất trang phục. Ba hình bản đồ không đổi alpha ở 1× và 2×. Kiểm cả màu nét lẫn kết quả thả 40 m, giữ 60 m.
+- `c1f926a` tách ID màu và vùng cắt của từng SVG trên cùng trang. [Bản đồ trước và sau khi in](review/dot-1/S404-phieu.jpg) cho thấy nhãn và hai đoạn đã rõ trên cả hai trình duyệt.
+- Đối chiếu [270 SB3](review/dot-1/sb3.tsv), kiểm VM hai lượt và 133 lỗi cố ý của 90 bài. Kiểm thêm thứ tự, tên và trang phục của đối tượng gốc trong 376 trạng thái sân khấu. Dùng chuột, chạm trình duyệt và cờ xanh trên 90 bản hoàn chỉnh. Đã kiểm 14 ca đổi thẻ nhanh và 7 ca bấm lại.
+- Ráp từ cảnh mẫu bằng Scratch Blocks cho [S202, S260, S404](review/dot-1/tu-lap.jpg) và [S002, S059, S305](review/dot-1/rap-mau.jpg). S004 có hai lượt đọc sai vị trí ban đầu và S305 tự ráp có hai lượt chậm bấm. Cả hai đều đạt khi chạy riêng, giữ nguyên phép kiểm. Chưa thử cảm ứng vật lý, học sinh trực tiếp hoặc máy in giấy.
+- `npm run test:sample` đạt, gồm 400 trang Chromium và 400 trang WebKitGTK, Sáng/Tối, HS/GV. Trong đó 720 trang thuộc phạm vi 90 bài. `npm test` trả mã 1 do đúng mười bài cũ đầu nhóm trong [kế hoạch riêng](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm). Giữ nguyên ngưỡng, đã xử lý 78/88 bài thiếu kích thước và 19/20 bài cần nhập bàn phím. Còn S201 cần đổi cách nhập. Chưa triển khai 50 bài mới.
+
+## Lịch sử trước khi tích hợp PR #56 và #57
+
+### PR #55 · Sửa theo kiểm tra của D sau 2e920bd
+
+Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng lượt sửa PR #55.
+
+- **32/80** · S003, S004, S005, S006, S007, S008, S009, S010, S052, S053, S054, S055, S056, S057, S058, S060, S103, S104, S105, S106, S107, S108, S109, S110, S153, S154, S155, S156, S157, S158, S159, S160. Đã chạy sân khấu 32 bài từ chuyển động tới bút vẽ. Thêm mốc trực quan, sửa hành động của nhân vật phụ và hướng dẫn chơi lại. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+- **42/80** · S202, S203, S204, S205, S206, S208, S209, S210, S252, S254. S202 chia kẹo thật, S203–S210 dùng vị trí tay, bậc số và từng lần chạm. Kiểm cả hai giá trị và thử bấm lại. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+- **52/80** · S255, S256, S257, S258, S259, S260, S302, S303, S304, S306. Kiểm lại nhóm cảm biến và khóa. S260 bấm 4 rồi 6 chỉ mở chốt trái, bấm cờ rồi 6 mới mở cả hai. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+- **62/80** · S307, S308, S309, S310, S353, S354, S355, S356, S357, S358. S353 chỉ nhận một thẻ sau khi tối. Đã thử bấm 4, 6, 6 liên tiếp, giữ kết quả 4, sau đó chơi lại và chọn đúng 6. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+- **72/80** · S359, S360, S402, S403, S404, S405, S406, S407, S408, S409. S404 đo hai đoạn trên bản đồ, S408 phân loại vào hai hộp. Kiểm thao tác sai, chơi lại và đối chiếu kết quả sân khấu. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+- **80/80** · S452, S453, S454, S455, S456, S457, S458, S459. S452–459 thêm giỏ, hàng vé, thẻ lọc, hạt, đường chạy, ô lật và phiếu điểm. Sửa vùng chạm giỏ 3. Đã ráp S202, S260, S404 từ cảnh mẫu bằng Scratch Blocks và chạy lại trên sân khấu. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
+
+### Kết quả rà lại để D kiểm
+
+- Các mốc đã đẩy lần lượt là `59c7e3f`, `91e35f0`, `da31e2b`, `ec4a4b2`, `b9d669c`, `ed94466`. Sau mốc 80 đã chỉnh vạch S403, S409, đưa bạn đo đường S404 ra khỏi phần bản đồ, kiểm lại và cập nhật hướng dẫn từng bước.
+- [Báo cáo 10 mục và minh chứng](review/dot-1/README.md) · [Ảnh ba bài tự lắp](review/dot-1/tu-lap.jpg) · [PDF 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Kết quả sân khấu](review/dot-1/SAN_KHAU.md).
+- Đợt 1 có 42 bài bấm vật, 14 bài chọn thẻ và 24 bài cảm biến. Đã thử thao tác khác, cờ mới và thao tác đích cho cả 80 bài trên Scratch GUI. Ráp riêng S202, S260, S404 từ cảnh trống bằng Scratch Blocks tự động. Chưa có học sinh tự ráp, chưa thử trên thiết bị cảm ứng thật hoặc máy in giấy.
+- 51 mã tạm, 66 SVG trong dot-1. Giữ 19 mã, 22 SVG của M riêng. Đối chiếu 60 SB3 của 10 mẫu và 10 bài cũ với 2e920bd ở cùng thời điểm đóng ZIP cho kết quả giống từng byte.
+- `npm run test:sample` đạt, gồm cả 400 trang Chromium và 400 trang WebKitGTK. `npm test` vẫn chặn 10 bài cũ đầu nhóm theo kế hoạch bên dưới. Không bắt đầu Đợt 2.
+
+### Nhật ký trước khi D kiểm
+
+
+## Đợt 1 · Sau khi thầy duyệt 10 mẫu ở PR #54
+
+Nhánh `codex/kho-scratch-dot-1` từ `main` tại `ec1a61d`. Chỉ tính bài đã qua đợt mẫu và các lô bên dưới. Giữ nguyên 10 bài thầy đã duyệt. M làm hình mẫu trên nhánh riêng. Bộ lọc Đợt 1 tách các bài làm lần này khỏi mẫu đã duyệt và bài cũ. Ba tệp SB3 sinh tại máy từ cùng dữ liệu với khối trên phiếu.
+
+### Cách đọc sổ kiểm
+
+Mỗi lô dùng `npm run test:sample` trên toàn bộ kho hiện có, với `PRINT_GROUPS` chỉ định các nhóm in (đánh số từ 0). Chế độ này vẫn bắt buộc đúng kích thước với từng bài Đợt 1. `npm test` giữ chốt cho toàn kho. Hai nhóm giao giữa các lô được in lại khi đủ bài.
+
+1. Nạp và kiểm tra ba tệp, tài nguyên, biến và các chồng lệnh.
+2. Kiểm cảnh khởi đầu. Đợt 1 để trống lệnh cả ở mức 4 và 5.
+3. Ráp các đoạn theo thứ tự bước, so với bài hoàn chỉnh bằng mã. Chưa có người học tự dựng lại 80 bài.
+4. Chạy hai lượt trong Scratch VM. Đối chiếu điều kiện của từng bài.
+5. Kiểm phản hồi đầu lượt trong giây đầu.
+6. Kiểm điều khiển không cần bàn phím. Đối chiếu thêm trong Scratch GUI bằng Playwright và WebGL phần mềm. Bấm ngoài nhân vật, thử thẻ trái hoặc để tay lệch mục tiêu, bấm cờ lại rồi chạm nhân vật, thử thẻ phải hoặc giữ chuột. Một số thẻ trái là dữ liệu hợp lệ khác. Cú bấm nền ở bài một nút chỉ kiểm tra bài chưa chạy.
+7. Cài riêng từng lỗi và đối chiếu khi sửa.
+8. Đếm khối, nhân vật, so mã vật thể với kế hoạch.
+9. So khung lệnh, bước, thử thách và từ cấm. Phép so khung không đánh giá được độ khác biệt sư phạm.
+10. In PDF phiếu HS và GV sáng, tối bằng Chromium và WebKitGTK. Kiểm số trang, kích thước, chữ ở mép và mảng đen. Mỗi bài có tám lượt xuất.
+
+### Nhật ký từng lô
+
+#### Lô 1/4 · 20/80 · [Ảnh sân khấu](review/dot-1/lo-1.jpg)
+
+S003 · S004 · S005 · S006 · S007 · S008 · S009 · S010 · S052 · S053 · S054 · S055 · S056 · S057 · S058 · S060 · S103 · S104 · S105 · S106
+
+Số bài từ mức 1 tới mức 5 lần lượt là 7, 8, 5, 0, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 1–3. Đã căn dốc S006 theo đường đi. S057 thử thẻ 2, đặt lại về 0 rồi chọn 6. S106 so tiếng Gõ với Sáo qua lời thoại.
+
+#### Lô 2/4 · 40/80 · [Ảnh sân khấu](review/dot-1/lo-2.jpg)
+
+S107 · S108 · S109 · S110 · S153 · S154 · S155 · S156 · S157 · S158 · S159 · S160 · S202 · S203 · S204 · S205 · S206 · S208 · S209 · S210
+
+Số bài từ mức 1 tới mức 5 lần lượt là 5, 6, 9, 0, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 3–5. Tăng nét bút lên 5 cho S153–S160, đặt lại Nốt trước khi phát tin ở S109. S203 đã thử 2 phút ra 120 giây và 6 phút ra 360 giây. In lại nhóm 4 rồi nhóm 3, 5 sau sửa.
+
+#### Lô 3/4 · 60/80 · [Ảnh sân khấu](review/dot-1/lo-3.jpg)
+
+S252 · S254 · S255 · S256 · S257 · S258 · S259 · S260 · S302 · S303 · S304 · S306 · S307 · S308 · S309 · S310 · S353 · S354 · S355 · S356
+
+Số bài từ mức 1 tới mức 5 lần lượt là 2, 8, 7, 3, 0. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 6–8. Đã thử ca sai và đúng của S303, S307, S308, S353. S306 lệch 220 khi chọn sai và về 0 khi trúng. Chuyển lệnh đặt lại lên trước tin Bắt đầu để giữ trang phục cuối và thời gian đã đo.
+
+#### Lô 4/4 · 80/80 · [Ảnh sân khấu](review/dot-1/lo-4.jpg)
+
+S357 · S358 · S359 · S360 · S402 · S403 · S404 · S405 · S406 · S407 · S408 · S409 · S452 · S453 · S454 · S455 · S456 · S457 · S458 · S459
+
+Số bài từ mức 1 tới mức 5 lần lượt là 3, 3, 6, 6, 2. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 8–10. S359 thử hết giờ và qua đủ ba trạm. S404 dùng thẻ 4 và 6 để nhận 40m và 60m. S406 có bóng co thật. Phiếu GV S458 và S459 từng tràn, đã giảm khoảng cách dọc giữa khối, giữ cỡ chữ và in lại hai giao diện trên cả hai trình duyệt.
+
+### Kết quả ban đầu tại 2e920bd (trước lượt sửa)
+
+- 80 bài, từ mức 1 đến 5 lần lượt 17, 25, 27, 9, 2. Có 41 bài bấm nhân vật, 19 bài chọn thẻ và 20 bài dùng vị trí hoặc giữ chuột. Tất cả đều dùng được mà không cần bàn phím. Mỗi bài có hai thử thách. Cả 80 bộ ba sinh tại chỗ, không lưu SB3 trong Git.
+- Mục 1–9 trong sổ kiểm đều qua kiểm tra tự động cho 80 bài, gồm 240 tệp và 118 lỗi cài riêng. Tiêu chí 3 kiểm theo dữ liệu bước và khối. Tiêu chí 9 kiểm trùng bằng cấu trúc và nội dung văn bản. D cần đánh giá thêm độ khác nhau khi dạy, nhất là các bài chung thao tác thẻ S202–S210 và nhóm danh sách S452–S459.
+- [Bảng 80 lượt thử](review/dot-1/SAN_KHAU.md) · [Nhật ký](review/dot-1/luot-choi.json). Mỗi mã ghi bốn trạng thái trước thử, sau thử khác, sau cờ mới và cuối bài. Mỗi trạng thái gồm nhân vật (tên, x, y, số trang phục tính từ 0), biến và lời thoại. Đã so vị trí, trang phục và biến lúc đặt lại với lúc đầu. Hình giữa bài chụp khi thao tác, có bài tính nhanh nên hình giống kết quả.
+- Mục 10 đạt 80/80. [Ảnh phiếu theo năm mức](review/dot-1/phieu.jpg) · [Danh mục PDF](review/dot-1/A4.md). Kiểm 400 trang mỗi trình duyệt trên mười nhóm. Trong 800 trang có 640 trang thuộc Đợt 1, 80 trang thuộc mẫu đã duyệt và 80 trang của bài cũ. Chưa in giấy, chưa thử iPad, iPhone hoặc Safari trên thiết bị thật. Không đánh giá âm sắc bằng tai.
+- Lệnh chạy lại gồm `node test.cjs --sample`, `python3 tests/print.py` và `ROUND_ONE=1 SCRATCH_GUI=/đường/dẫn/gui STAGE_DIR=/tmp/anh python3 -B tests/stage.py`. Cần Scratch GUI 5.3.0 đã giải nén với React và ReactDOM, Chromium có WebGL, WebKitGTK, Playwright và màn hình ảo nếu chạy không màn hình. Đặt GTK_PYTHON khi Python dùng cho GTK khác mặc định.
+- `npm test` còn chặn đúng mười bài ở bảng sau. Trong 88 bài thiếu kích thước ban đầu đã xử lý 78. Trong 20 bài cần bàn phím đã thay cách nhập cho 19 bài, còn S201. Không thay ngưỡng. Không làm 400 bài kế hoạch trong đợt này.
+
+### Kế hoạch riêng cho mười bài đầu nhóm
+
+Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.
+
+| Mã | Việc cần làm và ca kiểm |
+|---|---|
+| S001 | Đặt bến nhận tàu. Thử đi sai thứ tự hai chặng và cập đúng bến. |
+| S051 | Cho mầm phản ứng theo nắng và nước. Kiểm tra thiếu nước rồi tưới đủ. |
+| S101 | Cho bạn nhắc lại hai tiếng chuông. So nhịp đúng và bấm quá sớm. |
+| S151 | Cho xe về đúng vạch sau bốn góc. Kiểm tra sai góc và xóa nét khi chạy lại. |
+| S201 | Thay ô nhập bằng nút thêm, bớt cam. Kiểm giỏ rỗng, giá từng quả và tổng tiền. |
+| S251 | Kéo nhiệt kế qua ngưỡng, kiểm cả lúc tăng và hạ nhiệt. |
+| S301 | Tách lượt hứng trúng và bỏ lỡ. Chặn tính hai lần trên một sao. |
+| S351 | Tách hai tầng, khóa chuyển cảnh khi hết giờ. Thử nhặt viên cuối sát hạn. |
+| S401 | Điều khiển từng giờ, đổi ánh sáng ở mốc trưa và chiều. Chặn tăng sau 18 giờ. |
+| S451 | Tách đọc, phân loại, thống kê. Kiểm giá trị đúng ngưỡng, dãy trống và lượt mới. |
+
+---
+
+## Lịch sử trước khi gộp PR #54
+
 ## PR #54 · Bổ sung sau lần thử ở `0f7860c`
 
 Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ sửa `tht-d1/kho-scratch/`. Dừng ở đợt mẫu để thầy dùng thử. Chờ thầy nhắn “mẫu đạt, chạy hết” trước khi làm đợt 1.

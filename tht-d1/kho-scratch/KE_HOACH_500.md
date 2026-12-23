@@ -1,19 +1,19 @@
 # Kho Scratch · Kế hoạch 500 dự án
 
-Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó một bài đã nâng cấp. Bốn mươi mã sau mới là kế hoạch. Cột câu chuyện nêu thao tác và luật, cột cuối nêu kết quả có thể quan sát. Vật thể ghi (mã) đã có SVG, [dự kiến mã] chưa có hình. Dấu gạch ngang nghĩa là không cần vật thể riêng ngoài nhân vật. Các tên trong kế hoạch nêu vai chính, có thể dùng nhiều bản sao cùng hình. Xem [bảng đối chiếu tài nguyên](do-hoa/NHU_CAU_VAT_THE.md).
+Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một mẫu đã duyệt, tám bài Đợt 1 và một bài đầu nhóm chờ hoàn thiện logic. Bốn mươi mã sau mới là kế hoạch. Cột câu chuyện nêu thao tác và luật, cột cuối nêu kết quả có thể quan sát. Vật thể ghi (mã) đã có SVG, [dự kiến mã] chưa có hình. Dấu gạch ngang nghĩa là không cần vật thể riêng ngoài nhân vật. Các tên trong kế hoạch nêu vai chính, có thể dùng nhiều bản sao cùng hình. Xem [bảng đối chiếu tài nguyên](do-hoa/NHU_CAU_VAT_THE.md).
 
 | Mã | Tên | Nhóm | Mức | Câu chuyện và luật | Nhân vật | Vật thể | Kiến thức | Điều khiển | Kết quả quan sát |
 |---|---|---|---|---|---|---|---|---|---|
 | S001 | Tàu qua đảo | 1 | 1 | Bấm vào nhân vật để tàu đi sang phải rồi cập bến phía trên. | Tàu | — | Toạ độ, Chuyển động | Bấm Tàu | Báo đã cập bến khi dừng |
 | S002 | Bậc thang nhỏ | 1 | 1 | Bạn nhỏ muốn chạm cột cờ trên bậc cuối. Bấm vào bạn để leo bốn bậc và nghe chuông ở mỗi bước. | Bạn nhỏ | Cầu thang (bac), Cờ đỉnh (co) | Vòng lặp, Toạ độ, Âm thanh | Bấm Bạn nhỏ | Bạn chạm cột cờ, vẫy tay và nói lời vui |
-| S003 | Quay về nhà | 1 | 1 | Tiến lên rồi quay ngược về nhà. | Thỏ | — | Toạ độ, Chuyển động | Bấm Thỏ | Trở lại giữa sân |
-| S004 | Gương bên sông | 1 | 1 | Đặt chuột tại (100, 60) để soi qua trục ngang. | Bạn đồng hành | — | Toạ độ, Chuyển động | Đặt con trỏ hoặc chạm trong hai giây đầu | Điểm mới nằm bên kia đường giữa |
-| S005 | Bước dài dần | 1 | 2 | Mỗi bước đi xa hơn 10 đơn vị. | Rùa | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Rùa | Dừng tại x bằng 50 |
-| S006 | Cầu trượt | 1 | 2 | Trượt từ trên cao rồi đi ngang đến đích. | Bạn nhỏ | — | Toạ độ, Chuyển động | Bấm Bạn nhỏ | Đổi dáng ở đích |
+| S003 | Quay về nhà | 1 | 1 | Thỏ rời mái nhà, dừng rồi quay lại đúng chỗ cũ. | Thỏ | Nhà Thỏ (nha) | Toạ độ, Chuyển động | Bấm Thỏ | Trở lại giữa sân |
+| S004 | Gương bên sông | 1 | 1 | Giữ tâm mốc (100, 60) để soi qua trục ngang. | Bạn đồng hành | Mốc vàng (moc) | Toạ độ, Chuyển động | Chạm và giữ mốc vàng | Điểm mới nằm bên kia đường giữa |
+| S005 | Bước dài dần | 1 | 2 | Rùa tăng độ dài mỗi bước thêm 10 để đến gặp Thỏ. | Rùa, Thỏ | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Rùa | Dừng tại x bằng 50 |
+| S006 | Cầu trượt | 1 | 2 | Trượt từ trên cao rồi đi ngang đến đích. | Bạn nhỏ | Dốc trượt (doc) | Toạ độ, Chuyển động | Bấm Bạn nhỏ | Đổi dáng ở đích |
 | S007 | Hai bạn đổi chỗ | 1 | 2 | Quan sát hai bạn đổi vị trí theo tín hiệu. | Bạn nhỏ, Bạn đồng hành | — | Toạ độ, Chuyển động | Bấm Bạn nhỏ | Bạn phải về chỗ bạn trái |
-| S008 | Quỹ đạo tròn | 1 | 3 | Đi nửa vòng tròn bán kính 100. | Chim sẻ | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Chim sẻ | Dừng bên trái ở góc 180 độ |
-| S009 | Nhảy qua suối | 1 | 3 | Theo dõi vận tốc dọc giảm đều trong cú nhảy. | Ếch | — | Toạ độ, Chuyển động, Vòng lặp | Bấm Ếch | Hạ xuống ngang chỗ bắt đầu |
-| S010 | Bám đích mềm | 1 | 3 | Đặt chuột tại (100, 60). Mỗi lần đi nửa quãng đường còn lại. | Ong | — | Toạ độ, Chuyển động, Vòng lặp | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn đổi hướng khi dừng |
+| S008 | Quỹ đạo tròn | 1 | 3 | Chim bay nửa vòng quanh Mặt Trời, tới chấm đỏ bên trái. | Chim sẻ, Mặt Trời | Điểm hẹn (dau) | Toạ độ, Chuyển động, Vòng lặp | Bấm Chim sẻ | Dừng bên trái ở góc 180 độ |
+| S009 | Nhảy qua suối | 1 | 3 | Giúp Ếch nhảy qua suối và hạ xuống bờ bên kia. | Ếch, Cá | Suối (suoi) | Toạ độ, Chuyển động, Vòng lặp | Bấm Ếch | Hạ xuống ngang chỗ bắt đầu |
+| S010 | Bám đích mềm | 1 | 3 | Giữ tâm mốc (100, 60). Mỗi lần đi nửa quãng đường còn lại. | Ong, Bướm | Mốc vàng (moc) | Toạ độ, Chuyển động, Vòng lặp | Chạm và giữ mốc vàng | Bạn đổi hướng khi dừng |
 | S011 | Bước đầu | 1 | 1 | Bấm Thỏ, đi ngang một lần đúng bằng chiều dài lá cờ rồi dừng. | Thỏ, Rùa | Cờ đỉnh (co) | Bước đi | Bấm Thỏ | Rùa giơ cờ ở cuối bước |
 | S012 | Bóng đôi | 1 | 1 | Kéo Chim sẻ, Bướm giữ cùng độ cao ở phía đối diện. | Chim sẻ, Bướm | Mốc vàng (moc) | Đối xứng | Kéo Chim sẻ | Hai cánh khép tại trục giữa |
 | S013 | Hương đầu mùa | 1 | 1 | Chạm hoa, Ong hướng về hoa rồi mới bay. | Ong, Bướm | Hoa [dự kiến hoa] | Hướng | Chạm hoa | Ong đậu theo hướng vừa chọn |
@@ -55,15 +55,15 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S049 | Bóng theo gió | 1 | 5 | Chỉnh gió từng đoạn, cộng sức gió vào đà bóng rồi giảm đà khi chạm đất. | Bạn nhỏ, Bạn đồng hành | Bóng [dự kiến bong] | Gió và đà | Chỉnh gió từng đoạn | Đánh dấu các lần nảy và chỗ dừng |
 | S050 | Bản đồ của em | 1 | 5 | Vạch đường, lưu lần đổi hướng và độ dài mỗi đoạn rồi đi ngược. | Rô-bốt, Bạn nhỏ | Trường học (truong) | Lưu đường đi | Vạch đường | Rô-bốt trở về cổng và đọc lộ trình |
 | S051 | Mầm cây thức giấc | 2 | 1 | Bấm vào nhân vật để đánh thức mầm cây và đọc lời chào của cây. | Mầm | — | Kích thước, Hội thoại | Bấm Mầm | Câu kết xuất hiện sau khi lớn xong |
-| S052 | Chào buổi tối | 2 | 1 | Đổi cảnh trước khi chúc ngủ ngon. | Cú | — | Hoạt cảnh, Trang phục, Phông nền | Bấm Cú | Bạn chúc ngủ ngon |
-| S053 | Thay áo diễn | 2 | 1 | Biến mất rồi xuất hiện với áo mới. | Bạn đồng hành | — | Hoạt cảnh, Trang phục | Bấm Bạn đồng hành | Bạn xuất hiện trong dáng mới |
+| S052 | Chào buổi tối | 2 | 1 | Chào ngày mới, đến tối bật đèn rồi chúc ngủ ngon. | Cú, Đèn | — | Hoạt cảnh, Trang phục, Phông nền | Bấm Cú | Bạn chúc ngủ ngon |
+| S053 | Thay áo diễn | 2 | 1 | Đợi bạn diễn khuất đi, thay dáng rồi kéo rèm sang bên. | Bạn đồng hành | Rèm sân khấu (rem-do) | Hoạt cảnh, Trang phục | Bấm Bạn đồng hành | Bạn xuất hiện trong dáng mới |
 | S054 | Lời mời | 2 | 1 | Theo dõi hai bạn rủ nhau đi học. | Bạn nhỏ, Bạn đồng hành | — | Hoạt cảnh, Trang phục | Bấm Bạn nhỏ | Bạn kia nhận lời và bước tới |
-| S055 | Ảo thuật màu | 2 | 2 | Đếm ba lần đổi sắc khi xoay. | Bướm | — | Hoạt cảnh, Trang phục, Vòng lặp | Bấm Bướm | Kết thúc sau nửa vòng |
-| S056 | Bức màn bí mật | 2 | 2 | Chờ màn đêm rồi tìm bạn vừa xuất hiện. | Cáo, Bạn đồng hành | — | Hoạt cảnh, Trang phục, Phông nền | Bấm Cáo | Bạn thứ hai nói Đây rồi |
-| S057 | Chuyện hai ngả | 2 | 2 | Chọn số từ 5 trở lên để lên núi, nhỏ hơn 5 để xuống biển. | Bạn nhỏ | — | Hoạt cảnh, Trang phục, Hỏi đáp | Bấm Bạn nhỏ | Chọn 2 thì bạn đi xuống |
-| S058 | Sân khấu đếm ngược | 2 | 3 | Đợi ba nhịp trước khi màn diễn mở. | Rô-bốt | — | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Rô-bốt | Có lời báo Bắt đầu |
+| S055 | Ảo thuật màu | 2 | 2 | Đếm ba lần đổi sắc khi xoay. | Bướm, Ong | — | Hoạt cảnh, Trang phục, Vòng lặp | Bấm Bướm | Kết thúc sau nửa vòng |
+| S056 | Bức màn bí mật | 2 | 2 | Chờ màn đêm rồi tìm bạn vừa xuất hiện. | Cáo, Bạn đồng hành | Rèm sân khấu (rem-do) | Hoạt cảnh, Trang phục, Phông nền | Bấm Cáo | Bạn thứ hai nói Đây rồi |
+| S057 | Chuyện hai ngả | 2 | 2 | Thẻ 6 dẫn lên núi, thẻ 2 dẫn xuống biển. Bấm cờ trước mỗi lượt. | Bạn nhỏ | Chọn 2 (chon2), Chọn 6 (chon6), Núi (nui), Biển (bien) | Hoạt cảnh, Trang phục, Hỏi đáp | Chọn thẻ 2 hoặc 6 | Chọn 2 thì bạn đi xuống |
+| S058 | Sân khấu đếm ngược | 2 | 3 | Mỗi số đếm đưa chuông lên một nấc. Tới chấm đỏ thì mở màn ngày. | Rô-bốt, Chuông | Điểm hẹn (dau) | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Rô-bốt | Có lời báo Bắt đầu |
 | S059 | Lá thư đêm | 2 | 3 | Chim sẻ cần giao thư trước khi trời tối. Bấm lá thư để xem chim mang thư đến cho Mai và nghe Mai hồi âm. | Chim sẻ, Mai | Lá thư (thu) | Thông báo, Hội thoại, Phông nền | Bấm Lá thư | Mai cảm ơn, Chim sẻ hẹn gặp lại |
-| S060 | Chuyện bốn mùa | 2 | 3 | Theo dõi bốn cảnh đổi màu và lời kết của bạn. | Bạn nhỏ, Bạn đồng hành | — | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Bạn nhỏ | Có lời hẹn mùa xuân |
+| S060 | Chuyện bốn mùa | 2 | 3 | Bước dọc bảng bốn mùa, đổi sắc từng mùa rồi gửi lời hẹn. | Bạn nhỏ, Bạn đồng hành | Bốn mùa (mua) | Hoạt cảnh, Trang phục, Vòng lặp, Phông nền | Bấm Bạn nhỏ | Có lời hẹn mùa xuân |
 | S061 | Sau cơn mưa | 2 | 1 | Chạm giọt cuối, mầm đổi dáng sau khi nước ngấm. | Mầm cây, Ong | Giọt nước [dự kiến nuoc], Hoa [dự kiến hoa] | Đổi dáng | Chạm giọt cuối | Hoa hé dưới nắng |
 | S062 | Trang đầu | 2 | 1 | Mở sách, chữ hiện theo thứ tự đọc từ trái qua phải. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Hiện chữ | Mở sách | Cú đọc tựa khi đủ chữ |
 | S063 | Ai sau rèm | 2 | 1 | Kéo rèm, chỉ hé một phần để đoán bạn đứng sau. | Thỏ, Cáo | Rèm [dự kiến rem] | Che hình | Kéo rèm | Vén hết rèm và đối chiếu dự đoán |
@@ -106,14 +106,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S100 | Hòm thư lớp | 2 | 5 | Gửi thư theo tên, mỗi người có hộp riêng và thư trả lời nối với thư gốc. | Bạn nhỏ, Bạn đồng hành | Lá thư (thu) | Chuỗi thư | Gửi thư theo tên | Hiện những lời nhắn còn chờ hồi âm |
 | S101 | Tiếng chuông đôi | 3 | 1 | Bấm vào nhân vật để gõ hai tiếng chuông. Đếm số lần chuông rung. | Chuông | — | Âm thanh, Vòng lặp | Bấm Chuông | Chuông thẳng lại và báo hết ô nhịp |
 | S102 | Ba tiếng gọi | 3 | 1 | Chuông gọi Nốt nhạc lên sân khấu. Bấm Chuông và nghe ba tiếng cao dần trước khi Nốt nhạc nhảy lên. | Chuông, Nốt nhạc | — | Âm thanh, Thông báo | Bấm Chuông | Nốt nhạc nhảy lên và đáp lời |
-| S103 | Đô mi son | 3 | 1 | Nghe hợp âm rải ở nhịp độ 90. | Bạn đồng hành | — | Âm nhạc, Âm thanh | Bấm Bạn đồng hành | Kết bằng nốt Son |
-| S104 | Nhịp và nghỉ | 3 | 1 | Nghe hai cặp tiếng gõ ngăn bằng khoảng nghỉ. | Rô-bốt | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Rô-bốt | Bạn đổi dáng khi nhạc dứt |
-| S105 | Gam đi lên | 3 | 2 | Tăng cao độ từng hai bán âm. | Chim sẻ | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Chim sẻ | Bạn báo số 68 |
-| S106 | Phím đàn đôi | 3 | 2 | Giữ chuột để chọn tiếng sáo thay cho tiếng gõ. | Bạn nhỏ | — | Âm nhạc, Âm thanh, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Cuối câu có nốt nhạc |
+| S103 | Đô mi son | 3 | 1 | Nghe hợp âm rải ở nhịp độ 90. | Bạn đồng hành, Nốt nhạc | — | Âm nhạc, Âm thanh | Bấm Bạn đồng hành | Kết bằng nốt Son |
+| S104 | Nhịp và nghỉ | 3 | 1 | Nghe hai cặp tiếng gõ ngăn bằng khoảng nghỉ. | Rô-bốt, Nốt nhạc | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Rô-bốt | Bạn đổi dáng khi nhạc dứt |
+| S105 | Gam đi lên | 3 | 2 | Tăng cao độ từng hai bán âm. | Chim sẻ, Nốt nhạc | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Chim sẻ | Bạn báo số 68 |
+| S106 | Giữ hay thả | 3 | 2 | Giữ mốc vàng để nghe Sáo, thả để nghe Gõ trước nốt kết. | Bạn nhỏ | Mốc vàng (moc) | Âm nhạc, Âm thanh, Chuột và chạm | Chạm và giữ mốc vàng | Cuối câu có nốt nhạc |
 | S107 | Đối đáp âm thanh | 3 | 2 | Nghe tiếng gõ rồi xem bạn đáp bằng hai nốt. | Bạn nhỏ, Bạn đồng hành | — | Âm nhạc, Âm thanh | Bấm Bạn nhỏ | Bạn thứ hai tiến gần bạn đầu |
-| S108 | Nhịp đổi tốc | 3 | 3 | Nghe ba lượt nhanh dần. | Ong | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Ong | Dáng diễn thay đổi lúc cuối |
-| S109 | Nhạc theo độ cao | 3 | 3 | Đưa chuột tới y bằng 60 để chọn nốt rồi nghe tiếng vọng thấp hơn. | Bướm | — | Âm nhạc, Âm thanh | Đặt con trỏ hoặc chạm trong hai giây đầu | Tiếng sáo vang cuối câu |
-| S110 | Đọc bản nhạc | 3 | 3 | Nghe bốn nốt trong danh sách từ cuối đến đầu. | Cú | — | Âm nhạc, Âm thanh, Vòng lặp | Bấm Cú | Bạn báo Xong |
+| S108 | Nhịp đổi tốc | 3 | 3 | Nghe ba lượt nhanh dần. | Ong, Nốt nhạc | Điểm hẹn (dau) | Âm nhạc, Âm thanh, Vòng lặp | Bấm Ong | Dáng diễn thay đổi lúc cuối |
+| S109 | Nhạc theo độ cao | 3 | 3 | Chạm mốc ở độ cao 60 để chọn nốt rồi nghe tiếng vọng thấp hơn. | Bướm, Nốt nhạc | Mốc vàng (moc) | Âm nhạc, Âm thanh | Chạm và giữ mốc vàng | Tiếng sáo vang cuối câu |
+| S110 | Đọc bản nhạc | 3 | 3 | Nghe bốn nốt trong danh sách từ cuối đến đầu. | Cú, Nốt nhạc | Điểm hẹn (dau) | Âm nhạc, Âm thanh, Vòng lặp | Bấm Cú | Bạn báo Xong |
 | S111 | Gọi giờ học | 3 | 1 | Chọn giờ vào lớp, chuông chỉ vang khi kim lần đầu chạm mốc. | Chuông, Đồng hồ | Trường học (truong) | Chuông hẹn | Chọn giờ vào lớp | Cả lớp nghe đúng một hồi |
 | S112 | Trống chào | 3 | 1 | Gõ trống, mỗi lần chào gồm một tiếng mạnh và một tiếng nhẹ. | Nốt nhạc, Bạn nhỏ | Trống [dự kiến trong-nhac] | Âm lượng | Gõ trống | Bạn cúi đầu ở tiếng nhẹ |
 | S113 | Ong vo ve | 3 | 1 | Giữ Ong, tiếng vo ve cao dần khi bay lên. | Ong, Nốt nhạc | Hoa [dự kiến hoa] | Cao độ | Giữ Ong | Ong hạ giọng lúc đậu hoa |
@@ -156,14 +156,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S150 | Đi biển đêm | 3 | 5 | Nghe hướng dẫn, nhịp cho hướng còn độ dài tiếng cho khoảng đi giữa hai phao. | Thuyền buồm, Chuông | Phao [dự kiến phao] | Giải mã âm | Nghe hướng dẫn | Hiện hải trình và đoạn hiểu nhầm đầu tiên |
 | S151 | Đường đua hình vuông | 4 | 2 | Bấm vào nhân vật để xe vạch một đường đua khép kín. | Xe | — | Bút vẽ, Vòng lặp, Góc | Bấm Xe | Di chuyển xe sau khi vẽ không thêm nét |
 | S152 | Góc vuông | 4 | 1 | Bút vẽ cần dẫn đường đến ngọc. Bấm Bút vẽ để kẻ hai đoạn vuông góc qua mốc vàng. | Bút vẽ, Ngọc | Mốc vàng (moc) | Bút vẽ, Góc | Bấm Bút vẽ | Bút dừng ở viên ngọc và báo tìm thấy |
-| S153 | Vạch qua đường | 4 | 1 | Vẽ năm vạch ngang rời nhau. | Xe nhỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Xe nhỏ | Bút dừng dưới vạch cuối |
-| S154 | Nét chữ Z | 4 | 1 | Nối góc bằng hai đoạn ngang và một đường chéo. | Bút vẽ | — | Bút vẽ, Góc | Bấm Bút vẽ | Nét cuối sang phải |
-| S155 | Ngôi sao năm cánh | 4 | 2 | Vẽ sao liền nét với góc quay 144 độ. | Giỏ sao | — | Bút vẽ, Góc, Vòng lặp | Bấm Giỏ sao | Nét cuối về đúng điểm đầu |
-| S156 | Xoắn ốc vuông | 4 | 2 | Tăng cạnh sau mỗi lần quay. | Rùa | — | Bút vẽ, Góc, Vòng lặp | Bấm Rùa | Cạnh sau dài hơn cạnh trước |
-| S157 | Khung cửa đôi | 4 | 2 | Dùng khối riêng vẽ hai khung cạnh nhau. | Bạn nhỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Bạn nhỏ | Khung phải lớn hơn khung trái |
-| S158 | Hoa sáu cánh | 4 | 3 | Xếp sáu tam giác quanh tâm. | Ong | — | Bút vẽ, Góc, Vòng lặp | Bấm Ong | Bạn đổi dáng khi vẽ xong |
-| S159 | Bậc răng cưa | 4 | 3 | Vẽ sáu đỉnh bằng các đoạn chéo xen kẽ. | Thỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Thỏ | Nét cuối ở phía phải |
-| S160 | Đường cong chữ U | 4 | 3 | Mỗi lần tăng X thêm 10, lấy X nhân với chính nó rồi chia cho 100 để tìm độ cao. Nối các điểm thành chữ U. | Rô-bốt | — | Bút vẽ, Góc, Vòng lặp | Bấm Rô-bốt | Bút dừng ở bên phải |
+| S153 | Vạch qua đường | 4 | 1 | Vẽ năm vạch ngang rời nhau. | Xe nhỏ, Bạn nhỏ | — | Bút vẽ, Góc, Vòng lặp | Bấm Xe nhỏ | Bút dừng dưới vạch cuối |
+| S154 | Nét chữ Z | 4 | 1 | Nối góc bằng hai đoạn ngang và một đường chéo. | Bút vẽ | Điểm hẹn (dau) | Bút vẽ, Góc | Bấm Bút vẽ | Nét cuối sang phải |
+| S155 | Ngôi sao năm cánh | 4 | 2 | Vẽ sao liền nét với góc quay 144 độ. | Giỏ sao, Ngọc | — | Bút vẽ, Góc, Vòng lặp | Bấm Giỏ sao | Nét cuối về đúng điểm đầu |
+| S156 | Xoắn ốc vuông | 4 | 2 | Tăng cạnh sau mỗi lần quay. | Rùa, Cú | — | Bút vẽ, Góc, Vòng lặp | Bấm Rùa | Cạnh sau dài hơn cạnh trước |
+| S157 | Khung cửa đôi | 4 | 2 | Dùng khối riêng vẽ hai khung cạnh nhau. | Bạn nhỏ, Cú | — | Bút vẽ, Góc, Vòng lặp | Bấm Bạn nhỏ | Khung phải lớn hơn khung trái |
+| S158 | Hoa sáu cánh | 4 | 3 | Xếp sáu tam giác quanh tâm. | Ong, Cú | Điểm hẹn (dau) | Bút vẽ, Góc, Vòng lặp | Bấm Ong | Bạn đổi dáng khi vẽ xong |
+| S159 | Bậc răng cưa | 4 | 3 | Vẽ sáu đỉnh bằng các đoạn chéo xen kẽ. | Thỏ, Cú | Điểm hẹn (dau) | Bút vẽ, Góc, Vòng lặp | Bấm Thỏ | Nét cuối ở phía phải |
+| S160 | Đường cong chữ U | 4 | 3 | Mỗi lần tăng X thêm 10, lấy X nhân với chính nó rồi chia cho 100 để tìm độ cao. Nối các điểm thành chữ U. | Rô-bốt, Cú | Điểm hẹn (dau) | Bút vẽ, Góc, Vòng lặp | Bấm Rô-bốt | Bút dừng ở bên phải |
 | S161 | Nét gấp | 4 | 1 | Chạm mốc, kẻ ngang rồi gấp lên tại mốc. | Bút vẽ, Bạn nhỏ | Mốc vàng (moc) | Gấp nét | Chạm mốc | Nét gấp kết thúc phía trên tay bạn |
 | S162 | Cánh đầu tiên | 4 | 1 | Kéo đầu cánh, vẽ một cung đi và một cung về chung hai đầu. | Bút vẽ, Bướm | Hoa [dự kiến hoa] | Cung | Kéo đầu cánh | Khép được một cánh hoa |
 | S163 | Cột cờ | 4 | 1 | Chọn chân cột, kéo nét thẳng lên tới gốc lá cờ. | Bút vẽ, Bạn nhỏ | Cờ đỉnh (co) | Nét đứng | Chọn chân cột | Cờ đứng trên đường vừa vẽ |
@@ -205,15 +205,15 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S199 | Máy vẽ gương | 4 | 5 | Đặt nhiều trục, quay bản sao nét tay theo từng phần bằng nhau quanh tâm. | Bút vẽ, Bạn đồng hành | Mốc vàng (moc) | Quay hình | Đặt nhiều trục | Tranh tròn lặp đúng số phần đã chọn |
 | S200 | Tranh điểm ảnh | 4 | 5 | Tô từng ô, gom các ô cùng màu liền nhau và cho hoàn tác từng nét. | Bút vẽ, Rô-bốt, Thẻ số | — | Lưu ô màu | Tô từng ô | Phục dựng tranh từ dãy màu đã lưu |
 | S201 | Quầy bán cam | 5 | 2 | Bấm vào Cam rồi nhập số quả cam. Mỗi quả giá 3 nghìn đồng. | Cam | — | Biến, Phép tính, Hỏi đáp | Bấm Cam | Lời nói có đơn vị nghìn đồng |
-| S202 | Chia kẹo đôi | 5 | 1 | Chia đều số kẹo cho hai bạn. Hãy chọn số viên chẵn. | Bạn nhỏ | — | Phép tính, Biến, Hỏi đáp | Bấm Bạn nhỏ | Lời nói khớp ô Mỗi |
-| S203 | Đổi phút | 5 | 1 | Nhập số phút nguyên để đổi sang giây. | Đồng hồ | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Đồng hồ | 6 phút thành 360 giây |
-| S204 | Dư bao nhiêu | 5 | 1 | Xếp các bạn thành nhóm bốn và đếm số bạn còn lại. | Thỏ | — | Phép tính, Biến, Hỏi đáp | Bấm Thỏ | Lời báo có chữ Còn |
-| S205 | Tổng dãy đầu | 5 | 2 | Tính tổng từ 1 đến số em chọn. | Rùa | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Rùa | Nhập 6 được 21 |
-| S206 | Bội số gần nhất | 5 | 2 | Tìm bội của 5 gần số em chọn nhất. | Ếch | — | Phép tính, Biến, Hỏi đáp | Bấm Ếch | Ô Bội khớp lời nói |
+| S202 | Chia kẹo đôi | 5 | 1 | Bấm 6 hoặc 10 viên. Xem hai đĩa kẹo của An và Bình có bằng nhau không. | Bạn An, Bạn Bình | Kẹo (keo-do), Chọn 10 (chon10), Chọn 6 (chon6) | Phép tính, Biến, Hỏi đáp | Chọn thẻ 10 hoặc 6 | Hai đĩa cùng số kẹo như bạn đọc |
+| S203 | Đổi phút | 5 | 1 | Chọn số phút nguyên để đổi sang giây. Bấm cờ trước mỗi lượt. | Đồng hồ | Chọn 2 (chon2), Chọn 6 (chon6) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Giữ bên trái để chọn 2, bên phải để chọn 6 | 6 phút thành 360 giây |
+| S204 | Dư bao nhiêu | 5 | 1 | Giữ trái để xếp 9 bạn, phải để xếp 6 bạn. Đếm số bạn dư ngoài các nhóm bốn. | Thỏ | Nhóm bốn (to-bon), Chọn 9 (chon9), Chọn 6 (chon6) | Phép tính, Biến, Hỏi đáp | Giữ trái chọn 9 bạn, phải chọn 6 bạn | Lời báo có chữ Còn |
+| S205 | Tổng dãy đầu | 5 | 2 | Chọn bậc cuối. Rùa leo mỗi bậc và đọc tổng mới. | Rùa | Chọn 4 (chon4), Chọn 6 (chon6), Đường cộng (bac-tong) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 4 hoặc 6 | Chọn 6 được 21 |
+| S206 | Bội số gần nhất | 5 | 2 | Giữ một bên để chọn số rồi xem Ếch nhảy đến lá mang bội của 5 gần nhất. | Ếch | Chọn 9 (chon9), Chọn 6 (chon6), Lá năm và mười (la-so) | Phép tính, Biến, Hỏi đáp | Giữ bên trái để chọn 9, bên phải để chọn 6 | Ô Bội khớp lời nói |
 | S207 | Chọn số lớn | 5 | 2 | Cáo giữ số 9. Bấm một thẻ để so số trên thẻ với 9. Thử cả thẻ trống và xem Cáo giúp em thế nào. | Cáo | Thẻ 4 (bon), Thẻ 12 (muoi-hai), Thẻ trống (trong) | So sánh, Biến, Điều kiện | Chọn thẻ | Thẻ trống nhắc em chọn lại |
-| S208 | Đếm ước số | 5 | 3 | Nhập số nguyên dương rồi đếm các ước của nó. | Ong | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Ong | Đếm xong mới nói |
-| S209 | Tách chữ số | 5 | 3 | Chọn chữ số hàng chục, ghép với 4 rồi tính tổng chữ số. | Rô-bốt | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Rô-bốt | Nhập 2 thì kết quả là 6 |
-| S210 | Dãy cộng liên tiếp | 5 | 3 | Chọn số lượt để cập nhật cặp 0 và 1 theo quy tắc cộng. | Chim sẻ | — | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Chim sẻ | Số kế tiếp B là 13 |
+| S208 | Đếm ước số | 5 | 3 | Bấm 6 hoặc 7. Khi gặp một ước, Ong bay lên rồi đọc số đó. | Ong | Chọn 7 (chon7), Chọn 6 (chon6), Hàng số (uoc-so) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 7 hoặc 6 | Đếm xong mới nói |
+| S209 | Tách chữ số | 5 | 3 | Chạm thẻ 2 hoặc 6 để ghép với 4. Tính tổng chữ số của 24 hoặc 64. | Rô-bốt | Chọn 2 (chon2), Chọn 6 (chon6), Chọn 4 (chon4) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Chọn thẻ 2 hoặc 6 | Chọn 2 thì kết quả là 6 |
+| S210 | Dãy cộng liên tiếp | 5 | 3 | Bắt đầu từ 0 và 1, mỗi lần chạm tạo một cặp mới. Bấm bảng để xem phép cộng. | Chim sẻ | Cặp số (tinh-cap), Điểm hẹn (dau) | Phép tính, Biến, Vòng lặp, Hỏi đáp | Bấm Chim sẻ sáu lần | Số kế tiếp B là 13 |
 | S211 | Số liền sau | 5 | 1 | Chạm thẻ, cộng một rồi tìm thẻ kế tiếp trên dãy. | Thẻ số, Rô-bốt | — | Số kế | Chạm thẻ | Rô-bốt đặt thẻ vào đúng chỗ trống |
 | S212 | Chia bánh | 5 | 1 | Chọn số bạn, chia bánh thành từng phần bằng nhau. | Bạn nhỏ, Bạn đồng hành | Bánh [dự kiến banh] | Chia đều | Chọn số bạn | Hiện phần mỗi bạn được ăn |
 | S213 | Một giờ nữa | 5 | 1 | Chỉnh kim giờ, tiến một giờ và quay về 1 sau 12. | Đồng hồ, Bạn nhỏ | — | Vòng giờ | Chỉnh kim giờ | Kim chỉ giờ hẹn mới |
@@ -255,15 +255,15 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S249 | Số trang đẹp | 5 | 5 | Chọn đoạn trang, đảo chữ số từng trang và so lại với số ban đầu. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Đảo số | Chọn đoạn trang | Liệt kê trang đọc xuôi ngược như nhau |
 | S250 | Máy đoán quy luật | 5 | 5 | Đưa dãy mẫu, thử cộng đều hoặc nhân đều trên mọi cặp liên tiếp. | Rô-bốt, Thẻ số | — | Quy luật | Đưa dãy mẫu | Giải thích quy luật phù hợp hoặc xin thêm số |
 | S251 | Đèn báo nhiệt | 6 | 2 | Di chuột lên nửa trên sân khấu để bật cảnh báo nóng. Đưa chuột xuống để tắt. | Đèn | — | Điều kiện, Cảm biến, Vòng lặp | Di chuột | Đưa chuột lên lần nữa thấy đèn báo nóng |
-| S252 | Dò mép sân | 6 | 1 | Đi sang phải đến khi chạm cạnh. | Bạn nhỏ | — | Cảm biến, Điều kiện | Bấm Bạn nhỏ | Bạn nói Tới cạnh |
+| S252 | Dò mép sân | 6 | 1 | Bấm cho bạn đi tới mép phải. Cú đổi dáng khi bạn đến. | Bạn nhỏ, Cú | — | Cảm biến, Điều kiện | Bấm Bạn nhỏ | Bạn nói Tới cạnh |
 | S253 | Đèn đọc sách | 6 | 1 | Cú muốn đọc sách lúc trời tối. Bấm Đèn để thắp sáng phòng, bấm lại để Cú đi ngủ. | Đèn, Cú | — | Điều kiện, Cảm biến | Bấm Đèn | Bấm lại thì phòng tối và Cú chào em |
-| S254 | Nghe hướng gió | 6 | 1 | Đưa chuột sang phải để dự đoán hướng gió. | Chim sẻ | — | Cảm biến, Điều kiện | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn đi đúng hướng đã nói |
-| S255 | Đếm nhịp giữ | 6 | 2 | Giữ chuột suốt năm lần đo. | Rô-bốt | — | Cảm biến, Điều kiện, Vòng lặp, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Thả sớm được ít hơn |
-| S256 | Cổng cảm biến | 6 | 2 | Đặt chuột tại (100, 60) để kiểm tra hai trục dương. | Bạn đồng hành | — | Cảm biến, Điều kiện | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn đổi dáng khi vào cổng |
-| S257 | Vùng an toàn | 6 | 2 | Đưa chuột gần tâm, thử tại (100, 60). | Thỏ | — | Cảm biến, Điều kiện | Đặt con trỏ hoặc chạm trong hai giây đầu | Đi xa tâm cho kết quả khác |
-| S258 | Đo sắc màu | 6 | 3 | Giữ chuột bên phải để tăng màu qua bốn lần đo. | Bướm | — | Cảm biến, Điều kiện, Vòng lặp | Đặt con trỏ hoặc chạm trong hai giây đầu | Nhân vật đổi sắc theo số |
-| S259 | Ranh giới màu | 6 | 3 | Dò từ trái sang phải để phát hiện vùng hồng. | Bạn nhỏ | — | Cảm biến, Điều kiện, Vòng lặp | Bấm Bạn nhỏ | Bạn báo 1 khi đã thấy |
-| S260 | Bộ khóa kép | 6 | 3 | Giữ chuột và nhập 6 để bật đèn trong đêm. | Cú | — | Cảm biến, Điều kiện, Hỏi đáp, Phông nền, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Trời tối và có lời Mở |
+| S254 | Nghe hướng gió | 6 | 1 | Giữ ở phía muốn bay. Chim nhìn theo vị trí tay để chọn hướng đông hoặc tây. | Chim sẻ | Mốc vàng (moc) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Bạn đi đúng hướng đã nói |
+| S255 | Đếm nhịp giữ | 6 | 2 | Giữ chuột suốt năm lần đo. | Rô-bốt | Mốc vàng (moc) | Cảm biến, Điều kiện, Vòng lặp, Chuột và chạm | Chạm và giữ mốc vàng | Thả sớm được ít hơn |
+| S256 | Cổng cảm biến | 6 | 2 | Đặt chuột tại (100, 60) để kiểm tra hai trục dương. | Bạn đồng hành | Mốc vàng (moc), Cửa nâng (cong-do) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Bạn đổi dáng khi vào cổng |
+| S257 | Vùng an toàn | 6 | 2 | Đưa chuột gần tâm, thử tại (100, 60). | Thỏ | Mốc vàng (moc), Vòng an toàn (vong-an) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Đi xa tâm cho kết quả khác |
+| S258 | Đo sắc màu | 6 | 3 | Giữ chuột bên phải để tăng màu qua bốn lần đo. | Bướm, Cú | Mốc vàng (moc) | Cảm biến, Điều kiện, Vòng lặp | Chạm và giữ mốc vàng | Nhân vật đổi sắc theo số |
+| S259 | Ranh giới màu | 6 | 3 | Dò từ trái sang phải để phát hiện vùng hồng. | Bạn nhỏ, Cú | Ô hồng (hong) | Cảm biến, Điều kiện, Vòng lặp | Bấm Bạn nhỏ | Bạn báo 1 khi đã thấy |
+| S260 | Bộ khóa kép | 6 | 3 | Bấm một thẻ để mở chốt trái. Chỉ mã 6 mở thêm chốt phải. Bấm cờ để thử lại. | Cú | Chọn 4 (chon4), Chọn 6 (chon6), Chốt trái (chot-do), Chốt phải (chot-do) | Cảm biến, Điều kiện, Hỏi đáp, Phông nền, Chuột và chạm | Chọn thẻ 4 hoặc 6 | Mã 4 giữ chốt phải đóng và trời sáng |
 | S261 | Vùng sáng | 6 | 1 | Kéo đèn, bạn chỉ hiện khi tâm ở trong hình tròn sáng. | Bạn nhỏ, Đèn | Mốc vàng (moc) | Khoảng cách | Kéo đèn | Viền sáng đổi khi bạn đi vào |
 | S262 | Chìa số | 6 | 1 | Chạm số, mở khóa nếu cộng hai chữ số đúng mã. | Ổ khóa, Thẻ số | — | Tổng chữ số | Chạm số | Khóa chỉ rõ tổng còn lệch |
 | S263 | Chạm cánh | 6 | 1 | Chạm cánh, chỉ đổi màu khi hai cánh đang chồng nhau. | Ong, Bướm | Hoa [dự kiến hoa] | Chạm nhau | Chạm cánh | Dấu màu nằm trên phần gặp nhau |
@@ -305,15 +305,15 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S299 | Tưới theo nắng | 6 | 5 | Chọn giờ tưới, tính hao nước theo nắng và hoãn nếu sắp mưa. | Mầm cây, Mặt Trời | Giọt nước [dự kiến nuoc] | Dự báo | Chọn giờ tưới | So lượng nước dùng với lịch tưới đều |
 | S300 | Phố đông | 6 | 5 | Đặt hai hàng xe, kéo dài đèn xanh cho hàng đông nhưng giới hạn thời gian chờ. | Xe nhỏ, Đèn | Vạch đích (dich) | Điều phối | Đặt hai hàng xe | Báo hàng đợi lâu nhất sau ba vòng |
 | S301 | Hứng sao rơi | 7 | 3 | Di chuột sang trái hoặc phải để hứng ba ngôi sao trước khi chúng chạm đất. | Giỏ, Sao | — | Điều kiện, Điểm, Cảm biến | Di chuột ngang | Giỏ báo đúng tổng số khi hết lượt |
-| S302 | Chạm ô hồng | 7 | 2 | Đặt chuột giữa ô hồng trước khi chơi để ghi điểm. | Bạn nhỏ | — | Trò chơi, Điểm | Đặt con trỏ hoặc chạm trong hai giây đầu | Lời báo trùng với điểm |
-| S303 | Gặp bạn | 7 | 2 | Đặt chuột lên bạn đồng hành rồi bắt đầu. | Bạn nhỏ, Bạn đồng hành | — | Trò chơi, Điểm | Đặt con trỏ hoặc chạm trong hai giây đầu | Có lời báo Thắng |
-| S304 | Mật mã chẵn | 7 | 2 | Chọn số chẵn để mở khóa, rồi thử lại với số lẻ. | Rô-bốt | — | Trò chơi, Điểm, Hỏi đáp | Bấm Rô-bốt | Số lẻ có lời nhắc thử lại |
+| S302 | Chạm ô hồng | 7 | 2 | Bấm cờ rồi giữ giữa ô hồng trong hai giây để ghi điểm. | Bạn nhỏ | Ô hồng (hong) | Trò chơi, Điểm | Giữ giữa ô hồng | Lời báo trùng với điểm |
+| S303 | Gặp bạn | 7 | 2 | Bấm cờ rồi giữ trên Bạn đồng hành đến khi hai bạn gặp nhau. | Bạn nhỏ, Bạn đồng hành | — | Trò chơi, Điểm | Chạm và giữ trên Bạn đồng hành | Có lời báo Thắng |
+| S304 | Mật mã chẵn | 7 | 2 | Chọn mã chẵn để mở khóa và nhận điểm. Bấm cờ trước mỗi lượt. | Rô-bốt | Chọn 5 (chon5), Chọn 6 (chon6), Thanh chốt (chot-do) | Trò chơi, Điểm, Hỏi đáp | Chọn thẻ 5 hoặc 6 | Số lẻ có lời nhắc thử lại |
 | S305 | Đua tới vạch | 7 | 4 | Thỏ thi chạy với Rùa. Khi có hiệu lệnh, bấm liên tiếp nút Chạy hoặc giữ mũi tên phải. Ai tới vạch trước sẽ thắng. Cùng tới trong một nhịp thì hòa. | Thỏ, Rùa | Vạch đích (dich), Chạy (chay) | Điều kiện, Thời gian, Toạ độ | Bấm Chạy hoặc giữ mũi tên phải | Chỉ báo một lần Thỏ thắng, Rùa thắng hoặc hòa |
-| S306 | Đoán vị trí | 7 | 3 | Đặt chuột gần x bằng 100, sai số dưới 20. | Cáo | — | Trò chơi, Điểm | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn dừng ở x đã chọn |
-| S307 | Nhặt đúng màu | 7 | 3 | Đặt chuột giữa ô hồng và giữ chuột để nhận thưởng. | Bạn đồng hành | — | Trò chơi, Điểm, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn đọc số điểm |
-| S308 | Đường hẹp | 7 | 4 | Giữ chuột ở y bằng 60 để dẫn đường qua năm cổng. | Chim sẻ | — | Trò chơi, Điểm, Vòng lặp | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn dừng ở bên phải |
-| S309 | Chọn ô đối xứng | 7 | 4 | Đặt chuột ở (100, 60) để ảnh gương trùng với bạn bên trái. | Bạn nhỏ, Bạn đồng hành | — | Trò chơi, Điểm | Đặt con trỏ hoặc chạm trong hai giây đầu | Bạn đồng hành nhảy lên |
-| S310 | Giải cứu tín hiệu | 7 | 4 | Nhập 6 để tìm số còn thiếu trong dãy cách đều 2, 4, …, 8. | Rô-bốt | — | Trò chơi, Điểm, Vòng lặp, Hỏi đáp | Bấm Rô-bốt | Ba cặp đúng được 3 điểm |
+| S306 | Đoán vị trí | 7 | 3 | Đặt chuột gần x bằng 100, sai số dưới 20. | Cáo, Cú | Mốc vàng (moc) | Trò chơi, Điểm | Chạm và giữ mốc vàng | Bạn dừng ở x đã chọn |
+| S307 | Nhặt đúng màu | 7 | 3 | Đặt chuột giữa ô hồng và giữ chuột để nhận thưởng. | Bạn đồng hành, Cú | Ô hồng (hong) | Trò chơi, Điểm, Chuột và chạm | Giữ giữa ô hồng | Bạn đọc số điểm |
+| S308 | Đường hẹp | 7 | 4 | Giữ chuột ở y bằng 60 để dẫn đường qua năm cổng. | Chim sẻ, Cú, Đồng hồ | Năm cổng (lan) | Trò chơi, Điểm, Vòng lặp | Giữ giữa hàng cổng | Bạn dừng ở bên phải |
+| S309 | Chọn ô đối xứng | 7 | 4 | Đặt chuột ở (100, 60) để ảnh gương trùng với bạn bên trái. | Bạn nhỏ, Bạn đồng hành, Đồng hồ | Mốc vàng (moc) | Trò chơi, Điểm | Chạm và giữ mốc vàng | Bạn đồng hành nhảy lên |
+| S310 | Giải cứu tín hiệu | 7 | 4 | Điền thẻ còn thiếu trong dãy 2, 4, …, 8. Bấm cờ trước mỗi lượt. | Rô-bốt, Đồng hồ | Chọn 4 (chon4), Chọn 6 (chon6), Cặp số (tinh-cap) | Trò chơi, Điểm, Vòng lặp, Hỏi đáp | Chọn thẻ 4 hoặc 6 | Ba cặp đúng được 3 điểm |
 | S311 | Chọn lá gần | 7 | 1 | Chạm lá gần nhất, so cả hai khoảng cách trước khi nhảy. | Ếch, Cá | Lá sen [dự kiến la] | So gần xa | Chạm lá gần nhất | Ếch chỉ lá gần hơn nếu chọn sai |
 | S312 | Quả đầu tiên | 7 | 1 | Kéo giỏ, đón quả chín đầu tiên và bỏ quả xanh. | Giỏ sao, Bạn nhỏ | Quả [dự kiến qua] | Màu quả | Kéo giỏ | Giỏ chỉ giữ quả chín |
 | S313 | Giữ bóng | 7 | 1 | Giữ bóng, thả trước khi vòng báo đầy. | Bạn nhỏ, Thỏ | Bóng [dự kiến bong] | Thời gian giữ | Giữ bóng | Điểm bằng thời gian giữ hợp lệ |
@@ -356,14 +356,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S350 | Thủ thư nhanh | 7 | 5 | Nhận yêu cầu, tìm đúng sách và trả về kệ cũ trước hạn kế tiếp. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Quản lý lượt | Nhận yêu cầu | Tính cả đơn hoàn tất và sách đặt sai |
 | S351 | Săn ngọc hai tầng | 8 | 4 | Trong 20 giây, đưa chuột tới từng viên ngọc. Thu đủ ba viên ở mỗi tầng. | Ngọc | — | Bản sao, Điểm, Thời gian, Vòng lặp | Chạm từng viên | Hết 20 giây khi chưa đủ điểm thì báo hết giờ |
 | S352 | Cửa hai tầng | 8 | 3 | An cần qua hai cửa. Bấm cửa có mặt trời trước rồi tìm cửa trăng khi đêm xuống. Mỗi cửa đúng được một điểm. | An | Cửa mặt trời (ngay), Cửa trăng (dem) | Điểm, Điều kiện, Phông nền | Chạm hai cửa | An đến cửa trăng và báo đủ 2 điểm |
-| S353 | Đếm bản sao | 8 | 2 | Nhớ số bạn hiện ra rồi nhập 6 khi trời tối. | Thỏ | — | Thời gian, Màn chơi, Bản sao, Vòng lặp, Hỏi đáp, Phông nền | Chờ hai giây | Nhớ đủ sáu có lời Đúng |
-| S354 | Vượt cửa thời gian | 8 | 2 | Giữ chuột và đưa chuột lên cao trong ba giây. | Chim sẻ | — | Thời gian, Màn chơi, Vòng lặp, Phông nền, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Độ cao làm tăng điểm thưởng |
-| S355 | Đảo phép tính | 8 | 3 | Nhập 6 cho phép cộng rồi giữ chuột để nhận thưởng ở đảo đêm. | Thuyền buồm | — | Thời gian, Màn chơi, Hỏi đáp, Phông nền, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Giữ thêm nút được 4 điểm |
-| S356 | Cầu sao | 8 | 3 | Giữ chuột trên nửa sân trên để dựng cầu bốn nhịp trước khi tối. | Bạn đồng hành | — | Thời gian, Màn chơi, Bản sao, Vòng lặp, Phông nền | Đặt con trỏ hoặc chạm trong hai giây đầu | Cảnh chuyển tối |
-| S357 | Bậc nhạc | 8 | 3 | Di chuột sang phải để nhặt ba nốt rồi nhập tổng 6 ở màn hai. | Bạn nhỏ | — | Thời gian, Màn chơi, Vòng lặp, Hỏi đáp, Phông nền | Đặt con trỏ hoặc chạm trong hai giây đầu | Trả lời 6 thì bạn đổi dáng |
-| S358 | Đội hình ngang | 8 | 4 | Giữ chuột khi trời tối để cả đội di chuyển. | Rô-bốt | — | Thời gian, Màn chơi, Bản sao, Vòng lặp, Phông nền, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Các bạn vẫn cách đều |
-| S359 | Đua cùng đồng hồ | 8 | 4 | Giữ chuột để đi qua ba trạm trước khi hết bốn giây. | Thỏ | — | Thời gian, Màn chơi, Phông nền, Chuột và chạm | Đặt con trỏ hoặc chạm trong hai giây đầu | Đến trạm ba thì báo 3 |
-| S360 | Giữ đảo sáng | 8 | 4 | Giữ chuột ở nửa trên để thắp sáng năm bản sao trong màn đêm. | Cú | — | Thời gian, Màn chơi, Bản sao, Vòng lặp, Phông nền | Đặt con trỏ hoặc chạm trong hai giây đầu | Các bản sao biến mất |
+| S353 | Đếm bản sao | 8 | 2 | Đếm cả Thỏ gốc và các bản sao. Trời tối mới chọn. Bấm cờ để đếm lại. | Thỏ | Chọn 4 (chon4), Chọn 6 (chon6) | Thời gian, Màn chơi, Bản sao, Vòng lặp, Hỏi đáp, Phông nền | Chờ trời tối, chọn 4 hoặc 6 | Nhớ đủ sáu có lời Đúng |
+| S354 | Vượt cửa thời gian | 8 | 2 | Giữ trên mốc vàng. Hơn năm lần đo có chạm sẽ mở cửa đêm. | Chim sẻ | Mốc vàng (moc), Cửa nâng (cong-do) | Thời gian, Màn chơi, Vòng lặp, Phông nền, Chuột và chạm | Chạm và giữ mốc vàng | Độ cao làm tăng điểm thưởng |
+| S355 | Đảo phép tính | 8 | 3 | Chọn đúng tổng 4 và 2 để tới đảo đêm và nhận ba điểm thưởng. | Thuyền buồm | Chọn 4 (chon4), Chọn 6 (chon6), Đảo (dao-xanh) | Thời gian, Màn chơi, Hỏi đáp, Phông nền, Chuột và chạm | Chọn thẻ 4 hoặc 6 rồi xem thưởng | Qua đêm được tổng 4 điểm |
+| S356 | Cầu sao | 8 | 3 | Giữ phía trên. Từng bản sao nối thành cầu, ngôi sao đi qua bốn nhịp. | Bạn đồng hành | Nhịp sao (sao-cau), Mốc vàng (moc) | Thời gian, Màn chơi, Bản sao, Vòng lặp, Phông nền | Chạm và giữ mốc vàng | Cảnh chuyển tối |
+| S357 | Bậc nhạc | 8 | 3 | Lần lượt cộng 1, 2 và 3. Khi trời tối chọn thẻ ghi tổng. | Bạn nhỏ | Chọn 4 (chon4), Chọn 6 (chon6), Ba bậc nhạc (nhac-bac) | Thời gian, Màn chơi, Vòng lặp, Hỏi đáp, Phông nền | Chờ hết ba nốt, chọn 4 hoặc 6 | Trả lời 6 thì bạn đổi dáng |
+| S358 | Đội hình ngang | 8 | 4 | Giữ chuột khi trời tối để cả đội di chuyển. | Rô-bốt, Cú, Đồng hồ | Mốc vàng (moc) | Thời gian, Màn chơi, Bản sao, Vòng lặp, Phông nền, Chuột và chạm | Chạm và giữ mốc vàng | Các bạn vẫn cách đều |
+| S359 | Đua cùng đồng hồ | 8 | 4 | Giữ chuột để đi qua ba trạm trước khi hết bốn giây. | Thỏ, Cú, Đồng hồ | Mốc vàng (moc), Ba trạm (trams) | Thời gian, Màn chơi, Phông nền, Chuột và chạm | Chạm và giữ mốc vàng | Đến trạm ba thì báo 3 |
+| S360 | Giữ đảo sáng | 8 | 4 | Giữ chuột ở nửa trên để thắp sáng năm bản sao trong màn đêm. | Cú, Cú nhỏ, Đồng hồ | Mốc vàng (moc) | Thời gian, Màn chơi, Bản sao, Vòng lặp, Phông nền | Chạm và giữ mốc vàng | Các bản sao biến mất |
 | S361 | Bước tính giờ | 8 | 1 | Bấm bước, mỗi bước tiêu một giây trong quỹ thời gian. | Thỏ, Đồng hồ | Cầu thang (bac) | Quỹ giờ | Bấm bước | Hiện bậc cao nhất trước khi hết giờ |
 | S362 | Cửa chào | 8 | 1 | Chạm cửa, mỗi tầng phải chọn đúng lời chào theo buổi. | Bạn nhỏ, Ổ khóa | Cửa mặt trời (ngay) | Cửa theo cảnh | Chạm cửa | Cửa cuối phát lại lời chào đã học |
 | S363 | Ngọc lẻ | 8 | 1 | Chọn ngọc, chỉ viên mang số lẻ mở được lối sang tầng. | Ếch, Ngọc | Lá sen [dự kiến la] | Lọc số | Chọn ngọc | Bộ sưu tập giữ các số lẻ đã qua |
@@ -405,14 +405,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S399 | Tuyến liên hoàn | 8 | 5 | Nối tuyến, trễ một chuyến thì phải đổi các chặng sau theo lịch mới. | Bạn nhỏ, Xe nhỏ | Trạm nghỉ (tram) | Lịch nối | Nối tuyến | In hành trình thực đi và số lần lỡ xe |
 | S400 | Đại hội ánh sáng | 8 | 5 | Chia đội, mỗi đội thắp đèn theo màu riêng và chia thời gian còn lại ở màn chung. | Bạn nhỏ, Đèn | Công tắc [dự kiến cong] | Điểm đội | Chia đội | Trao giải đồng đội theo số hàng đủ màu |
 | S401 | Một ngày bên biển | 9 | 3 | Bấm Mặt Trời để tăng từng giờ từ 6 giờ đến 18 giờ. Quan sát đường đi biểu kiến của Mặt Trời. | Mặt Trời | — | Mô phỏng, Góc, Phép tính | Bấm Mặt Trời | Dừng bên phải lúc 18 giờ dù nhấn tiếp |
-| S402 | Ngày và đêm | 9 | 1 | Quan sát hoàng hôn khi đồng hồ chỉ 18 giờ. | Bạn nhỏ | — | Mô phỏng, Phép tính, Vòng lặp, Phông nền | Bấm Bạn nhỏ | Cảnh chuyển tối |
-| S403 | Cây uống nước | 9 | 1 | Tính lượng nước còn sau ba ngày mỗi ngày dùng hai lít. | Mầm cây | — | Mô phỏng, Phép tính, Vòng lặp | Bấm Mầm cây | Còn lại 4 lít |
-| S404 | Tỉ lệ bản đồ | 9 | 1 | Đổi 6 cm trên bản đồ tỉ lệ 1 trên 1000 sang mét. | Bạn đồng hành | — | Mô phỏng, Phép tính, Hỏi đáp | Bấm Bạn đồng hành | Lời nói có đơn vị m |
-| S405 | Lịch tuần | 9 | 2 | Nhập 6 ngày sau thứ hai để tìm ngày trong tuần. | Rùa | — | Mô phỏng, Phép tính, Hỏi đáp | Bấm Rùa | Sau 7 ngày lại là thứ hai |
-| S406 | Bóng nắng | 9 | 2 | Mô phỏng bóng ngắn dần khi Mặt Trời lên cao. | Bạn nhỏ | — | Mô phỏng, Phép tính, Vòng lặp | Bấm Bạn nhỏ | Bạn báo độ dài 30 |
-| S407 | Chu vi vườn | 9 | 2 | Nhập chiều dài 6 m của vườn rộng 4 m, tính chu vi và diện tích. | Thỏ | — | Mô phỏng, Phép tính, Hỏi đáp | Bấm Thỏ | Diện tích bằng 24 |
-| S408 | Phân loại rác | 9 | 3 | Đếm hộp giấy trong ba vật liệu. | Rô-bốt | — | Mô phỏng, Phép tính, Vòng lặp | Bấm Rô-bốt | Bạn báo 2 |
-| S409 | Mực nước sông | 9 | 3 | Tính mức nước sau ba đợt tăng 3, giảm 2 rồi tăng 5. | Cá | — | Mô phỏng, Phép tính, Vòng lặp | Bấm Cá | Có lời Cảnh báo |
+| S402 | Ngày và đêm | 9 | 1 | Quan sát hoàng hôn khi đồng hồ chỉ 18 giờ. | Bạn nhỏ, Đồng hồ | — | Mô phỏng, Phép tính, Vòng lặp, Phông nền | Bấm Bạn nhỏ để xem đồng hồ chạy | Cảnh chuyển tối |
+| S403 | Cây uống nước | 9 | 1 | Mỗi ngày mầm dùng hai lít nước. Theo dõi mực nước bên thước. | Mầm cây | Thước nước (cot-nuoc) | Mô phỏng, Phép tính, Vòng lặp | Bấm Mầm cây | Còn lại 4 lít |
+| S404 | Tỉ lệ bản đồ | 9 | 1 | Mỗi khoảng giữa hai vạch là 1 cm. Đo đường đỏ từ nhà trên bản đồ tỉ lệ 1 trên 1000. | Bạn đo đường | Bản đồ (ban-do), Cách đo (do-duong) | Mô phỏng, Phép tính, Hỏi đáp | Thả tay chọn 4 cm, giữ tay chọn 6 cm | Lời nói có đơn vị m |
+| S405 | Lịch tuần | 9 | 2 | Chọn sau 6 hoặc 7 ngày tính từ thứ Hai. Rùa dừng ở ngày nào trên lịch? | Rùa | Chọn 7 (chon7), Chọn 6 (chon6), Lịch tuần (tuan) | Mô phỏng, Phép tính, Hỏi đáp | Chọn thẻ 7 hoặc 6 | Sau 7 ngày lại là thứ hai |
+| S406 | Bóng nắng | 9 | 2 | Mô phỏng bóng ngắn dần khi Mặt Trời lên cao. | Bạn nhỏ, Mặt Trời | Bóng nắng (bong-nang) | Mô phỏng, Phép tính, Vòng lặp | Bấm Bạn nhỏ | Bạn báo độ dài 30 |
+| S407 | Chu vi vườn | 9 | 2 | Chọn chiều dài 4 hay 6 m cho vườn rộng 4 m. Đếm ô và đo đường bao. | Thỏ | Chọn 4 (chon4), Chọn 6 (chon6), Vườn (vuon-o) | Mô phỏng, Phép tính, Hỏi đáp | Chọn thẻ 4 hoặc 6 | Diện tích bằng 24 |
+| S408 | Phân loại rác | 9 | 3 | Rô-bốt đưa từng hộp giấy sang trái và chai nhựa sang phải. Đếm hộp giấy. | Rô-bốt | Hộp trái (hop-giay), Chai nhựa (chai-nhua), Hộp phải (hop-giay) | Mô phỏng, Phép tính, Vòng lặp | Chạm chai nhựa ở giữa | Bạn báo 2 |
+| S409 | Mực nước sông | 9 | 3 | Tính mức nước sau ba đợt tăng 3, giảm 2 rồi tăng 5. | Cá, Ếch | Thước nước (cot-nuoc) | Mô phỏng, Phép tính, Vòng lặp | Bấm Cá | Có lời Cảnh báo |
 | S410 | Đường đến trường | 9 | 3 | Xe đi học với tốc độ 12 km mỗi giờ, nghỉ 5 phút ở trạm. Chọn quãng đường khi xe rảnh. Khóa lựa chọn cho đến khi xe tới trường. | Xe nhỏ | Trạm nghỉ (tram), Trường học (truong), Biển 3 km (ba), Biển 8 km (tam), Biển 0 km (khong) | Mô phỏng, Phép tính, Biến | Chọn biển | Biển 8 km cho tổng 45 phút tại trường |
 | S411 | Nắng đầu ngày | 9 | 1 | Kéo mặt trời, chỉ khi vượt đường chân trời thì mầm hướng về nắng. | Mặt Trời, Mầm cây | Mốc vàng (moc) | Ngày đêm | Kéo mặt trời | Hiện khoảnh khắc bắt đầu ngày |
 | S412 | Một gang tay | 9 | 1 | Đặt gang tay, lặp các gang liền nhau dọc cạnh bàn. | Bạn nhỏ, Bạn đồng hành | Thước [dự kiến thuoc], Bàn [dự kiến ban] | Đơn vị đo | Đặt gang tay | Ghi số gang trọn và phần ngắn hơn |
@@ -455,14 +455,14 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, trong đó m�
 | S449 | Kế hoạch xanh | 9 | 5 | Chọn việc xanh, mỗi việc tốn thời gian và tiết kiệm một lượng nước hay giấy. | Bạn nhỏ, Rô-bốt | Giọt nước [dự kiến nuoc], Giấy [dự kiến giay] | Chọn phương án | Chọn việc xanh | Đề xuất bộ việc vừa quỹ giờ đạt hai mục tiêu |
 | S450 | Khảo sát lớp | 9 | 5 | Bỏ phiếu kín, bỏ qua phiếu trắng và tính phần trăm theo số hợp lệ. | Bạn nhỏ, Bạn đồng hành, Thẻ số | Hòm [dự kiến hop] | Tỉ lệ phần trăm | Bỏ phiếu kín | Biểu đồ kèm số người chưa chọn |
 | S451 | Trạm phân loại | 10 | 5 | Bấm vào nhân vật để máy đọc các số đo trong danh sách. Rô-bốt đếm số kiện nặng từ 5 kg. | Máy đọc, Rô-bốt | — | Danh sách, Thông báo, Khối tự tạo, Điều kiện | Bấm Máy đọc | Kết thúc có 3 kiện nặng và chạy lại không cộng dồn |
-| S452 | Tổng hai giỏ | 10 | 3 | Ghi 3 và 7 quả vào danh sách rồi nhờ bạn báo tổng. | Bạn nhỏ, Bạn đồng hành | — | Danh sách, Khối tự tạo, Thông báo | Bấm Bạn nhỏ | Bạn thứ hai đọc 10 |
-| S453 | Hàng đợi | 10 | 3 | Cho người đầu hàng đi trước rồi gọi lượt tiếp. | Thỏ, Rùa | — | Danh sách, Khối tự tạo, Thông báo | Bấm Thỏ | Bạn đọc đúng tên B |
-| S454 | Lọc số chẵn | 10 | 3 | Giữ lại các số chẵn trong 2, 5, 8. | Rô-bốt, Bạn đồng hành | — | Danh sách, Khối tự tạo, Thông báo | Bấm Rô-bốt | Bạn báo có hai số |
-| S455 | Máy nhân đôi | 10 | 4 | Nhập 6 để lưu ba thế hệ gấp đôi liên tiếp. | Ong, Bạn đồng hành | — | Danh sách, Khối tự tạo, Thông báo, Vòng lặp, Hỏi đáp | Bấm Ong | Bạn báo 24 |
-| S456 | Lấy số cuối | 10 | 4 | Đọc ngược ba vé bằng cách lấy rồi xóa vé cuối. | Bạn đồng hành, Bạn nhỏ | — | Danh sách, Khối tự tạo, Thông báo, Vòng lặp | Bấm Bạn đồng hành | Bạn nói M321 |
-| S457 | Kỷ lục chạy | 10 | 4 | Chọn thời gian ngắn nhất trong 12, 8 và 11 giây. | Bạn nhỏ, Bạn đồng hành | — | Danh sách, Khối tự tạo, Thông báo | Bấm Bạn nhỏ | Bạn báo số giây ít nhất |
-| S458 | Thẻ đối xứng | 10 | 5 | Ghép dãy 1, 2 với phần đảo ngược. | Cáo, Bạn đồng hành | — | Danh sách, Khối tự tạo, Thông báo, Vòng lặp | Bấm Cáo | Bạn báo bốn thẻ |
-| S459 | Bảng điểm tổ | 10 | 5 | Tính trung bình ba điểm và đếm số điểm đạt từ 8. | Bạn nhỏ, Bạn đồng hành | — | Danh sách, Khối tự tạo, Thông báo | Bấm Bạn nhỏ | Bạn nói trung bình là 8 |
+| S452 | Tổng hai giỏ | 10 | 3 | Trao hai giỏ theo thứ tự. Mỗi giỏ chỉ được tính một lần. | Bạn nhỏ, Bạn đồng hành | Giỏ 3 quả (gio-3), Giỏ 7 quả (gio-7) | Danh sách, Khối tự tạo, Thông báo | Chạm giỏ 3 rồi giỏ 7 | Bạn thứ hai đọc 10 |
+| S453 | Hàng đợi | 10 | 3 | Mời bạn đầu hàng đi trước. Tìm vé đứng đầu sau khi bạn rời hàng. | Thỏ, Rùa | Vé A (phieu-a), Vé B (phieu-b) | Danh sách, Khối tự tạo, Thông báo | Chạm vé đầu hàng | Bạn đọc đúng tên B |
+| S454 | Lọc số chẵn | 10 | 3 | Cho Rô-bốt tách thẻ 2, 5 và 8. Đếm thẻ chẵn ở hàng dưới. | Rô-bốt, Bạn đồng hành | Chọn 2 (chon2), Chọn 5 (chon5), Thẻ 8 (so-tam) | Danh sách, Khối tự tạo, Thông báo | Bấm Rô-bốt để lọc | Bạn báo có hai số |
+| S455 | Máy nhân đôi | 10 | 4 | Chọn 4 hoặc 6 hạt. Theo túi hạt qua ba lần gieo, mỗi lần gấp đôi lần trước. | Ong, Bạn đồng hành, Đồng hồ | Hạt giống (hat-mam), Chọn 4 (chon4), Chọn 6 (chon6) | Danh sách, Khối tự tạo, Thông báo, Vòng lặp, Hỏi đáp | Chọn thẻ 4 hoặc 6 | Bạn báo 24 |
+| S456 | Lấy số cuối | 10 | 4 | Chạm lần lượt từ vé cuối về đầu để ghép mã bắt đầu bằng M. | Bạn đồng hành, Bạn nhỏ | Vé 1 (phieu-1), Vé 2 (phieu-2), Vé 3 (phieu-3) | Danh sách, Khối tự tạo, Thông báo | Thu vé từ cuối hàng | Bạn nói M321 |
+| S457 | Kỷ lục chạy | 10 | 4 | Xem cuộc đua tua nhanh mười lần. Tìm thời gian ngắn nhất trong 12, 8 và 11 giây. | Bạn nhỏ, Bạn đồng hành, Đồng hồ, Thỏ | — | Danh sách, Khối tự tạo, Thông báo | Bấm đồng hồ để chạy | Bạn báo số giây ít nhất |
+| S458 | Thẻ đối xứng | 10 | 5 | Lật hai ô bên phải theo thứ tự ngược. Bấm hàng thẻ để nghe đọc lại dãy. | Cáo, Bạn đồng hành, Đồng hồ, Chuông | Hàng thẻ (doi-xung) | Danh sách, Khối tự tạo, Thông báo, Vòng lặp | Bấm chuông để lật thẻ | Bạn báo bốn thẻ |
+| S459 | Bảng điểm tổ | 10 | 5 | Chạm từng phiếu từ trái sang phải. Xem phiếu đạt chuyển xanh và tính trung bình của tổ. | Bạn nhỏ, Bạn đồng hành | Điểm 7 (diem-7), Điểm 8 (diem-8), Điểm 9 (diem-9) | Danh sách, Khối tự tạo, Thông báo | Chấm lần lượt 7, 8, 9 | Bạn nói trung bình là 8 |
 | S460 | Kho vé duy nhất | 10 | 5 | Rô-bốt kiểm vé ở nhà ga. Bấm Rô-bốt để quét lần lượt B, A, B, C. Vé trùng phải quay về, vé mới được qua cửa. | Rô-bốt, Nhân viên | Vé đầu (ve-b), Vé thứ hai (ve-a), Vé thứ ba (ve-b), Vé cuối (ve-c) | Danh sách, Khối tự tạo, Thông báo | Bấm Rô-bốt | Nhân viên báo 3 vé mới và 1 vé trùng |
 | S461 | Vé vào cổng | 10 | 1 | Đặt vé trước cổng, so ngày in với ngày tham quan. | Bạn nhỏ, Ổ khóa | Vé A (ve-a) | So ngày | Đặt vé trước cổng | In dấu hợp lệ hoặc nhắc ngày được vào |
 | S462 | Chạm đích | 10 | 1 | Bấm cờ, Rùa đếm số bước cố định để Thỏ vượt vạch. | Thỏ, Rùa | Vạch đích (dich) | Số bước | Bấm cờ | Báo số bước và đoạn vượt quá |

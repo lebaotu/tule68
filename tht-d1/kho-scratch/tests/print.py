@@ -6,6 +6,7 @@ import fitz
 import numpy as np
 from playwright.sync_api import sync_playwright
 
+groups=list(map(int,os.getenv('PRINT_GROUPS','0,1,2,3,4,5,6,7,8,9').split(',')))
 def route(page):
     base=Path('..').resolve()
     def local(req):
@@ -42,7 +43,8 @@ def chromium(out):
         assert page.locator('html').get_attribute('data-theme-pref')=='auto'
         page.locator('#more').click()
         assert page.locator('.card').count()==48
-        for scope,count in [('sample',10),('legacy',90),('all',100)]:
+        done=page.evaluate('Object.keys(roundOne).length')
+        for scope,count in [('sample',10),('round',done),('legacy',90-done),('all',100)]:
             page.locator(f'[data-scope="{scope}"]').click()
             assert page.locator('#total').inner_text()==f'{count} dự án'
             if scope=='sample':
@@ -71,7 +73,7 @@ def chromium(out):
         page.add_script_tag(content=Path('tests/sheets.js').read_text())
         page.emulate_media(media='print')
         for theme in ('light','dark'):
-            for i in range(10):
+            for i in groups:
                 ids=page.evaluate('([g,t])=>sheets(g,t)',[i,theme])
                 assert len(ids)==10
                 page.pdf(path=out/f'chromium-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
@@ -81,7 +83,7 @@ def chromium(out):
 
 def verify(out,engine):
     for theme in ('light','dark'):
-        for i in range(10):
+        for i in groups:
             file=out/f'{engine}-{theme}-{i}.pdf'
             with fitz.open(file) as doc:
                 assert len(doc)==20,(file,len(doc))
@@ -98,7 +100,7 @@ def verify(out,engine):
                     assert (pixels<60).mean()<.12,(file,code)
                     if j%2==0:
                         assert not np.any(np.convolve((pixels[340:,40:-40]<80).mean(axis=1),np.ones(8),'valid')>5),(file,code)
-    print(engine,'· 400 trang A4 đạt')
+    print(engine,'·',len(groups)*40,'trang A4 đạt')
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(os.getenv('PDF_DIR',tmp))

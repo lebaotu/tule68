@@ -1,9 +1,11 @@
 makeLesson('S056', {
   scripts: [
-    [0, ['flag'], ['back', 'Ngày'], ['show']],
-    [0, ['key', 'space'], ['hide'], ['wait', 1], ['back', 'Đêm'], ['send', 'Ra']],
+    [0, ['flag'], ['back', 'Ngày'], ['show'], ['say', 'Bấm Cáo']],
+    [0, ['click'], ['hide'], ['wait', 1], ['back', 'Đêm'], ['send', 'Ra']],
     [1, ['flag'], ['hide']],
     [1, ['receive', 'Ra'], ['show'], ['say', 'Đây rồi']],
+    [2, ['flag'], ['show']],
+    [2, ['receive', 'Ra'], ['hide']],
   ],
   vars: [],
   lists: {},
@@ -14,7 +16,17 @@ makeLesson('S056', {
   tests: { back: '2', say: 'Đây_rồi', visible: '0' },
   hint: 'Đổi vai:Phát tin cho bạn đầu trở lại.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-110, 0],
+    [115, 35],
+    [115, 35],
   ],
+  sizes: [27, 27, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Giấu bạn diễn khi còn sáng. Cáo rời sân khấu mới gọi bạn ra.',
+    call: 'Tìm bạn sau màn',
+    alt: 4,
+  },
 });

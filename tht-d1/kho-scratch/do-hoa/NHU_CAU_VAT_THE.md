@@ -100,3 +100,63 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 | Bướm | buom |
 | Giỏ sao | gio-sao |
 | Ổ khóa | o-khoa |
+
+## Đợt 1 · Tài nguyên tạm
+
+Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 51 mã, 66 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Vùng chạm | Bài |
+|---|---|---|---|---|---|---|
+| chon2 | Chọn 2 | 90×62 | 45, 31 | Chọn 2 | Phần tô đặc | S057, S203, S209, S454 |
+| chon4 | Chọn 4 | 90×62 | 45, 31 | Chọn 4 | Phần tô đặc | S205, S209, S260, S310, S353, S355, S357, S407, S455 |
+| chon5 | Chọn 5 | 90×62 | 45, 31 | Chọn 5 | Phần tô đặc | S304, S454 |
+| chon6 | Chọn 6 | 90×62 | 45, 31 | Chọn 6 | Phần tô đặc | S057, S202, S203, S204, S205, S206, S208, S209, S260, S304, S310, S353, S355, S357, S405, S407, S455 |
+| chon7 | Chọn 7 | 90×62 | 45, 31 | Chọn 7 | Phần tô đặc | S208, S405 |
+| chon9 | Chọn 9 | 90×62 | 45, 31 | Chọn 9 | Phần tô đặc | S204, S206 |
+| chon10 | Chọn 10 | 90×62 | 45, 31 | Chọn 10 | Phần tô đặc | S202 |
+| hong | Ô hồng | 94×94 | 47, 47 | Ô hồng | Phần tô đặc | S259, S302, S307 |
+| doc | Dốc trượt | 180×210 | 90, 105 | Dốc trượt | Mặt dốc nhận bấm để xem gợi ý | S006 |
+| suoi | Suối | 120×120 | 60, 60 | Suối | Mốc tọa độ, không bắt va chạm | S009 |
+| lan | Năm cổng | 330×58 | 165, 29 | Năm cổng | Mốc tọa độ, không bắt va chạm | S308 |
+| trams | Ba trạm | 280×50 | 140, 25 | Ba trạm | Mốc tọa độ, không bắt va chạm | S359 |
+| bong-nang | Bóng nắng | 120×20 | 60, 10 | Bóng nắng | Mốc tọa độ, không bắt va chạm | S406 |
+| nha | Nhà Thỏ | 88×72 | 44, 36 | Nhà Thỏ | Theo phần hình đặc | S003 |
+| rem-do | Rèm sân khấu | 134×145 | 67, 72.5 | Rèm sân khấu | Theo phần hình đặc | S053, S056 |
+| nui | Núi | 110×68 | 55, 34 | Núi | Theo phần hình đặc | S057 |
+| bien | Biển | 114×60 | 57, 30 | Biển | Theo phần hình đặc | S057 |
+| dau | Điểm hẹn | 44×44 | 22, 22 | Điểm hẹn | Theo phần hình đặc | S008, S058, S108, S110, S154, S158, S159, S160, S210 |
+| mua | Bốn mùa | 286×44 | 143, 22 | Bốn mùa | Theo phần hình đặc | S060 |
+| keo-do | Kẹo | 376×82 | 188, 41 | Chờ chia / Hai phần năm viên / Hai phần ba viên | Theo phần hình đặc | S202 |
+| to-bon | Nhóm bốn | 360×66 | 180, 33 | Hai nhóm dư một / Một nhóm dư hai / Chờ xếp | Theo phần hình đặc | S204 |
+| bac-tong | Đường cộng | 344×100 | 172, 50 | Đường cộng | Theo phần hình đặc | S205 |
+| la-so | Lá năm và mười | 296×56 | 148, 28 | Lá năm và mười | Theo phần hình đặc | S206 |
+| uoc-so | Hàng số | 357×44 | 178.5, 22 | Hàng số | Theo phần hình đặc | S208 |
+| tinh-cap | Cặp số | 176×54 | 88, 27 | Cặp số | Theo phần hình đặc | S210, S310 |
+| chot-do | Thanh chốt | 110×92 | 55, 46 | Đóng / Mở | Không bắt chạm, mở theo tín hiệu | S260, S304 |
+| vong-an | Vòng an toàn | 268×268 | 134, 134 | Đường tròn | Khoảng cách đến tâm nhỏ hơn 130 | S257 |
+| cong-do | Cửa nâng | 94×98 | 47, 49 | Đóng / Mở | Không bắt chạm, mở khi đủ điều kiện | S256, S354 |
+| sao-cau | Nhịp sao | 76×58 | 38, 29 | Nhịp sao | Theo phần hình đặc | S356 |
+| dao-xanh | Đảo | 144×88 | 72, 44 | Đảo | Theo phần hình đặc | S355 |
+| nhac-bac | Ba bậc nhạc | 180×92 | 90, 46 | Ba bậc nhạc | Theo phần hình đặc | S357 |
+| do-duong | Cách đo | 255×44 | 127.5, 22 | Hai cách chọn | Bảng chỉ dẫn, cảm biến xét toàn sân khấu | S404 |
+| ban-do | Bản đồ | 336×156 | 168, 78 | Đoạn trái 4 cm / Hai đường / Đoạn phải 6 cm | Thả hoặc giữ trên sân khấu, không xét vị trí | S404 |
+| tuan | Lịch tuần | 350×46 | 175, 23 | Lịch tuần | Theo phần hình đặc | S405 |
+| vuon-o | Vườn | 198×132 | 99, 66 | Bốn hàng bốn ô / Bốn hàng sáu ô | Theo phần hình đặc | S407 |
+| hop-giay | Hộp giấy | 94×74 | 47, 37 | Hộp giấy | Theo phần hình đặc | S408 |
+| chai-nhua | Chai nhựa | 72×90 | 36, 45 | Chai nhựa | Theo phần hình đặc | S408 |
+| cot-nuoc | Thước nước | 64×186 | 32, 93 | Thước nước | Theo phần hình đặc | S403, S409 |
+| gio-3 | Giỏ 3 quả | 126×94 | 63, 47 | Giỏ 3 quả | Theo phần hình đặc | S452 |
+| gio-7 | Giỏ 7 quả | 126×94 | 63, 47 | Giỏ 7 quả | Theo phần hình đặc | S452 |
+| phieu-a | Vé A | 82×54 | 41, 27 | Vé A | Theo phần hình đặc | S453 |
+| phieu-b | Vé B | 82×54 | 41, 27 | Vé B | Theo phần hình đặc | S453 |
+| phieu-1 | Vé 1 | 82×54 | 41, 27 | Vé 1 | Theo phần hình đặc | S456 |
+| phieu-2 | Vé 2 | 82×54 | 41, 27 | Vé 2 | Theo phần hình đặc | S456 |
+| phieu-3 | Vé 3 | 82×54 | 41, 27 | Vé 3 | Theo phần hình đặc | S456 |
+| so-tam | Thẻ 8 | 90×62 | 45, 31 | Thẻ 8 | Theo phần hình đặc | S454 |
+| hat-mam | Hạt giống | 114×78 | 57, 39 | Bốn hạt / Sáu hạt | Theo phần hình đặc | S455 |
+| doi-xung | Hàng thẻ | 334×74 | 167, 37 | 1 2 trống trống / 1 2 2 trống / 1 2 2 1 | Theo phần hình đặc | S458 |
+| diem-7 | Điểm 7 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
+| diem-8 | Điểm 8 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
+| diem-9 | Điểm 9 | 82×80 | 41, 40 | Chưa chấm / Đã phân loại | Theo phần hình đặc | S459 |
+
+Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.

@@ -1,7 +1,15 @@
 makeLesson('S157', {
   scripts: [
-    [0, ['flag'], ['clear'], ['go', -110, 60]],
-    [0, ['key', 'space'], ['use', 'Khung', 70], ['dx', 120], ['use', 'Khung', 90]],
+    [0, ['flag'], ['clear'], ['go', -110, 60], ['say', 'Bấm Bạn nhỏ'], ['width', 5]],
+    [
+      0,
+      ['click'],
+      ['use', 'Khung', 70],
+      ['dx', 120],
+      ['use', 'Khung', 90],
+      ['say', 'Mời xem tranh!'],
+      ['send', 'Đích'],
+    ],
     [
       0,
       ['def', 'Khung', 'Dài'],
@@ -12,10 +20,13 @@ makeLesson('S157', {
         [
           ['move', ['param', 'Dài']],
           ['turn', 90],
+          ['wait', 0.12],
         ],
       ],
       ['up'],
     ],
+    [1, ['flag'], ['go', -175, -119]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, 55, 16]],
   ],
   vars: [],
   lists: {},
@@ -26,7 +37,16 @@ makeLesson('S157', {
   tests: { lines: '8', x: '10' },
   hint: 'Ô thứ ba:Giảm kích cỡ mỗi ô.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-175, -119],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Gọi khối vẽ khung hai lần, chỉ dịch ngang khi đã nhấc bút.',
+    call: 'Hai khung tách rời',
+    alt: 4,
+  },
 });

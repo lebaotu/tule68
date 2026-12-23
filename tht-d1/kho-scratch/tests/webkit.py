@@ -1,5 +1,5 @@
 """Kiểm tra in ngoại tuyến với WebKitGTK 4.1 và máy in PDF của GTK."""
-import json
+import json, os
 from pathlib import Path
 import sys
 import gi
@@ -14,7 +14,7 @@ window=Gtk.Window()
 window.add(view)
 window.set_default_size(1100,950)
 window.show_all()
-jobs=iter((theme,i) for theme in ['light','dark'] for i in range(10))
+jobs=iter((theme,i) for theme in ['light','dark'] for i in map(int,os.getenv("PRINT_GROUPS","0,1,2,3,4,5,6,7,8,9").split(",")))
 prefix=Path(sys.argv[1]).resolve()
 code=Path('tests/sheets.js').read_text()
 def print_batch(filename):

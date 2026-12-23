@@ -723,3 +723,9 @@ th,
 .scope button { background:var(--surface); color:var(--ink); border:1px solid var(--border); }
 .scope button[aria-pressed="true"] { background:#2056a8; color:white; border-color:#2056a8; }
 @media print { .scope { display:none; } }
+
+@media print {
+  #paper .long-solution .stack { margin-bottom: 1mm; }
+  #paper .long-solution .block { padding: .12mm 1mm; line-height: 1.15; }
+  #paper .long-solution .inner { margin-top: .4mm; }
+}

@@ -1,18 +1,28 @@
 makeLesson('S307', {
   scripts: [
-    [0, ['flag'], ['set', 'Điểm', 0]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['go', 0, -10],
+      ['set', 'Điểm', 0],
+      ['wear', 'Một'],
+      ['say', 'Giữ giữa ô hồng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['go', ['mx'], ['my']],
       [
         'if',
-        ['color', '#ff3366'],
+        ['touch', 'Ô hồng'],
         [
           ['add', 'Điểm', 2],
           [
             'if',
-            ['held', 'right arrow'],
+            ['pressed'],
             [
               ['wear', 'Hai'],
               ['add', 'Điểm', 3],
@@ -20,8 +30,12 @@ makeLesson('S307', {
           ],
         ],
       ],
+      ['send', 'Báo'],
       ['say', ['var', 'Điểm']],
     ],
+    [1, ['receive', 'Báo'], ['say', ['join', 'Điểm nhặt: ', ['var', 'Điểm']]]],
+    [1, ['flag'], ['say', 'Giữ để được thêm điểm']],
+    [2, ['receive', 'Báo'], ['if', ['>', ['var', 'Điểm'], 0], [['effect', 'BRIGHTNESS', 30]]]],
   ],
   vars: ['Điểm'],
   lists: {},
@@ -29,13 +43,23 @@ makeLesson('S307', {
   music: false,
   bugs: [
     { path: [1, 3, 2, 1, 2, 1], kind: 'omit' },
-    { path: [1, 4], kind: 'omit' },
+    { path: [1, 5], kind: 'omit' },
   ],
   count: 2,
   tests: { Điểm: '5', say: '5' },
   hint: 'Nhân đôi:Đổi thưởng thành phép nhân.',
   positions: [
-    [0, 0],
+    [0, -10],
+    [-158, -110],
     [100, 60],
   ],
+  sizes: [27, 25, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 2,
+    guide: 'Nhặt đúng ô lấy hai điểm, giữ tay thêm để được ba điểm nữa.',
+    call: 'Nhặt và giữ',
+    alt: 4,
+  },
 });

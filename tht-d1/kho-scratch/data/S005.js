@@ -1,18 +1,23 @@
 makeLesson('S005', {
   scripts: [
-    [0, ['flag'], ['set', 'Bước', 0], ['go', -100, 0]],
+    [0, ['flag'], ['set', 'Bước', 0], ['go', -100, 0], ['say', 'Bấm Rùa']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       [
         'repeat',
         5,
         [
+          ['wait', 0.38],
           ['add', 'Bước', 10],
           ['dx', ['var', 'Bước']],
         ],
       ],
+      ['say', 'Năm bước dài dần!'],
+      ['send', 'Đích'],
     ],
+    [1, ['receive', 'Đích'], ['wear', 'Ba']],
+    [1, ['flag'], ['wear', 'Một']],
   ],
   vars: ['Bước'],
   lists: {},
@@ -23,7 +28,16 @@ makeLesson('S005', {
   tests: { Bước: '50', x: '50' },
   hint: 'Giảm tốc:Bắt đầu từ 50 rồi trừ dần.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [50, -74],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Tăng Bước trước khi đi để lần đầu đi 10, lần cuối đi 50.',
+    call: 'Đếm bước cùng Rùa',
+    alt: 4,
+  },
 });

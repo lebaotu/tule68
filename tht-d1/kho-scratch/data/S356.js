@@ -1,9 +1,19 @@
 makeLesson('S356', {
   scripts: [
-    [0, ['flag'], ['go', -150, 0], ['back', 'Ngày'], ['set', 'Nhịp', 0]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['go', -150, 0],
+      ['back', 'Ngày'],
+      ['set', 'Nhịp', 0],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       [
         'repeat',
         4,
@@ -13,6 +23,7 @@ makeLesson('S356', {
             'if',
             ['>', ['my'], 0],
             [
+              ['send', 'Nối'],
               ['clone', '_myself_'],
               ['dx', 75],
             ],
@@ -22,6 +33,8 @@ makeLesson('S356', {
       ['back', 'Đêm'],
     ],
     [0, ['start'], ['add', 'Nhịp', 1], ['wear', 'Hai']],
+    [1, ['flag'], ['go', -150, -48], ['hide']],
+    [1, ['receive', 'Nối'], ['show'], ['dx', 75]],
   ],
   vars: ['Nhịp'],
   lists: {},
@@ -35,7 +48,17 @@ makeLesson('S356', {
   tests: { clones: '4', Nhịp: '4', back: '2' },
   hint: 'Cầu dốc:Tăng y sau mỗi bản sao.',
   positions: [
-    [0, 0],
+    [0, -10],
+    [-150, -48],
     [100, 60],
   ],
+  sizes: [27, 100, 140],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 2,
+    guide: 'Mỗi lúc tay ở nửa trên, để lại một bạn làm nhịp cầu rồi bước tiếp.',
+    call: 'Bắc cầu qua đêm',
+    alt: 4,
+  },
 });

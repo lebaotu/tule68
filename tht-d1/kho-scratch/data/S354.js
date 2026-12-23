@@ -1,15 +1,24 @@
 makeLesson('S354', {
   scripts: [
-    [0, ['flag'], ['set', 'Điểm', 0], ['back', 'Ngày']],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['set', 'Điểm', 0],
+      ['back', 'Ngày'],
+      ['say', 'Chạm và giữ mốc vàng'],
+      ['wait', 2],
+      ['say', ''],
+      ['send', 'Bắt đầu'],
+    ],
+    [
+      0,
+      ['receive', 'Bắt đầu'],
       ['reset'],
       [
         'repeat',
         10,
         [
-          ['if', ['held', 'right arrow'], [['add', 'Điểm', 1]]],
+          ['if', ['pressed'], [['add', 'Điểm', 1]]],
           ['wait', 0.1],
         ],
       ],
@@ -19,9 +28,13 @@ makeLesson('S354', {
         [
           ['back', 'Đêm'],
           ['if', ['<', ['timer'], 3], [['add', 'Điểm', ['my']]]],
+          ['send', 'Mở cửa'],
         ],
       ],
+      ['say', ['var', 'Điểm']],
     ],
+    [2, ['flag'], ['wear', 'Một']],
+    [2, ['receive', 'Mở cửa'], ['wear', 'Hai']],
   ],
   vars: ['Điểm'],
   lists: {},
@@ -32,7 +45,17 @@ makeLesson('S354', {
   tests: { back: '2', Điểm: '70' },
   hint: 'Giới hạn thưởng:Chỉ cộng khi y dương.',
   positions: [
-    [0, 0],
+    [0, -10],
     [100, 60],
+    [-125, 36],
   ],
+  sizes: [27, 140, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'sensor',
+    target: 1,
+    guide: 'Đếm số lần giữ tay rồi cộng độ cao nếu còn trong ba giây.',
+    call: 'Giữ cao và nhanh',
+    alt: 4,
+  },
 });

@@ -49,9 +49,18 @@ function preview(p) {
   const paths = pixarPaths(p);
   const sprites = frames[p.id][0].actors.map(([i, x, y, pose, size]) => {
     const w = ((prop(p, i)?.w || 320) * size) / 100;
-    return `<img loading="lazy" alt="" src="${paths.actors[i][pose]}" style="position:absolute;width:${(100 * w) / 480}%;left:${(240 + x) / 4.8}%;top:${(180 - y) / 3.6}%;transform:translate(-50%,-50%);z-index:${prop(p, i) ? 1 : 2}">`;
+    const src = pixarArt[p.id][0][i] === '@ban-do'
+      ? 'data:image/svg+xml,' + encodeURIComponent(pixarCostume(p, i, pose))
+      : paths.actors[i][pose];
+    return `<img loading="lazy" alt="" src="${src}" style="position:absolute;width:${(100 * w) / 480}%;left:${(240 + x) / 4.8}%;top:${(180 - y) / 3.6}%;transform:translate(-50%,-50%);z-index:${prop(p, i) ? 1 : 2}">`;
   });
   return `<div class="preview"><img class="pixar-bg" style="filter:brightness(${frames[p.id][0].back ? 0.55 : 1})" loading="lazy" alt="" src="${paths.stage}">${sprites.join('')}</div>`;
+}
+// SVG lồng trong trang dùng chung phạm vi ID, kể cả hai hình trên cùng phiếu.
+let propSerial = 0;
+function inlineProp(svg) {
+  const prefix = `prop-${++propSerial}-`;
+  return svg.replaceAll(' id="', ` id="${prefix}`).replaceAll('url(#', `url(#${prefix}`);
 }
 // Tọa độ lấy từ lần chạy scratch-vm. Hình dùng chung với bản tải.
 function picture(p, n) {
@@ -73,7 +82,7 @@ function picture(p, n) {
         w = obj?.w || (p.n ? 320 : 80),
         h = obj?.h || w;
       const data = p.n ? pixarCostume(p, i, pose) : sprite(p.index, i);
-      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${data}</g>`;
+      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${obj ? inlineProp(data) : data}</g>`;
     })
     .join('');
   const label = frame.note || frame.vars.join(' · ');
@@ -86,12 +95,17 @@ const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
-const statusLabel = (p) => upgraded.has(p.id) ? 'Mẫu đã nâng cấp' : 'Bài cũ chưa hoàn thiện';
+const statusLabel = (p) =>
+  upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id] ? 'Đợt 1' : 'Bài cũ chưa hoàn thiện';
+const doneCount = Object.keys(roundOne).length;
+document.querySelector('[data-scope="round"]').textContent = 'Đợt 1 · ' + doneCount;
+document.querySelector('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (90 - doneCount);
 const scopes = document.querySelectorAll('[data-scope]');
-for (const button of scopes) button.onclick = () => {
-  scope = button.dataset.scope;
-  browse();
-};
+for (const button of scopes)
+  button.onclick = () => {
+    scope = button.dataset.scope;
+    browse();
+  };
 let limit = 24,
   packs = [];
 $('#more').onclick = () => {
@@ -103,7 +117,12 @@ function browse(more) {
   for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
-      (scope === 'all' || upgraded.has(p.id) === (scope === 'sample')) &&
+      (scope === 'all' ||
+        (scope === 'round'
+          ? !!roundOne[p.id]
+          : scope === 'sample'
+            ? upgraded.has(p.id)
+            : !upgraded.has(p.id) && !roundOne[p.id])) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&
@@ -273,7 +292,10 @@ function worksheet(p, l, teacher) {
       const render = (part, label = '') =>
         `<div class="stack"><b>${p.actors[actor]}${label}</b>${part.map((r) => block(r)).join('')}</div>`;
       return cut
-        ? [render(rows.slice(0, cut), ' · nối tiếp ở cột phải'), render(rows.slice(cut), ' · tiếp theo cột trái')]
+        ? [
+            render(rows.slice(0, cut), ' · nối tiếp ở cột phải'),
+            render(rows.slice(cut), ' · tiếp theo cột trái'),
+          ]
         : [render(rows)];
     });
     // WebKitGTK không dàn cột CSS khi in. Chia ở ranh giới chồng lệnh.
@@ -293,7 +315,7 @@ function worksheet(p, l, teacher) {
       .join('');
     return (
       header +
-      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution">${code}</div>
+      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${l.round && p.level === 5 ? ' long-solution' : ''}">${code}</div>
       <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
       ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}`
     );

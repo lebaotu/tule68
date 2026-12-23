@@ -1,9 +1,19 @@
 makeLesson('S007', {
   scripts: [
-    [0, ['flag'], ['go', -100, 60]],
-    [0, ['key', 'space'], ['send', 'Đi'], ['glide', 1, 100, 60]],
+    [0, ['flag'], ['go', -100, 60], ['say', 'Bấm Bạn nhỏ']],
+    [
+      0,
+      ['click'],
+      ['together', 'Đi'],
+      ['wait', 0.2],
+      ['glide', 1, 100, 60],
+      ['say', 'Đã đổi chỗ!'],
+      ['send', 'Đích'],
+    ],
     [1, ['receive', 'Đi'], ['glide', 1, -100, 60]],
     [1, ['flag'], ['go', 100, 60]],
+    [1, ['receive', 'Đích'], ['wear', 'Hai']],
+    [1, ['flag'], ['wear', 'Một']],
   ],
   vars: [],
   lists: {},
@@ -12,9 +22,18 @@ makeLesson('S007', {
   bugs: [{ path: [1, 2], kind: 'message', wrong: ['send', 'Nghỉ'] }],
   count: 1,
   tests: { other: '-100', x: '100' },
-  hint: 'Đi cùng lúc:Thêm sự kiện phím cho bạn thứ hai.',
+  hint: 'Đi cùng lúc:Phát tin không đợi để hai bạn cùng đi.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-110, 0],
+    [115, 35],
   ],
+  sizes: [27, 27],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Phát tin Đi rồi chờ ngắn để hai bạn lướt qua nhau.',
+    call: 'Đổi chỗ theo lượt',
+    alt: 4,
+  },
 });

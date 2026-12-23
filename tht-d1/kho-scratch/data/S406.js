@@ -1,9 +1,9 @@
 makeLesson('S406', {
   scripts: [
-    [0, ['flag'], ['set', 'Cao', 1], ['go', 120, 0]],
+    [0, ['flag'], ['set', 'Cao', 1], ['go', 120, 0], ['say', 'Bấm Bạn nhỏ']],
     [
       0,
-      ['key', 'space'],
+      ['click'],
       [
         'repeat',
         3,
@@ -11,10 +11,16 @@ makeLesson('S406', {
           ['add', 'Cao', 1],
           ['wait', 0.5],
           ['x', ['/', 120, ['var', 'Cao']]],
+          ['send', 'Nắng lên'],
         ],
       ],
       ['say', ['pos']],
     ],
+    [1, ['flag'], ['go', -110, -20]],
+    [1, ['receive', 'Nắng lên'], ['dy', 45]],
+    [2, ['flag'], ['size', 100], ['go', 60, -36]],
+    [2, ['receive', 'Nắng lên'], ['size', ['/', 100, ['var', 'Cao']]], ['x', ['/', 60, ['var', 'Cao']]]],
+    [1, ['click'], ['tell', 'Bấm Bạn nhỏ', 1.3]],
   ],
   vars: ['Cao'],
   lists: {},
@@ -25,7 +31,17 @@ makeLesson('S406', {
   tests: { Cao: '4', x: '30', say: '30' },
   hint: 'Hoàng hôn:Giảm Cao về 1.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-110, -20],
+    [60, -36],
   ],
+  sizes: [27, 25, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Mỗi lần tăng độ cao, rút ngắn bóng theo chiều ngang.',
+    call: 'So bóng lúc nắng lên',
+    alt: 4,
+  },
 });

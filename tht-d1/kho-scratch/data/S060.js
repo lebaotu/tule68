@@ -1,9 +1,17 @@
 makeLesson('S060', {
   scripts: [
-    [0, ['flag'], ['wipe', 'Dãy'], ['set', 'Mùa', 0]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['wipe', 'Dãy'],
+      ['set', 'Mùa', 0],
+      ['say', 'Bấm Bạn nhỏ'],
+      ['back', 'Ngày'],
+      ['go', -106, -45],
+    ],
+    [
+      0,
+      ['click'],
       ['push', 'Xuân', 'Dãy'],
       ['push', 'Hạ', 'Dãy'],
       ['push', 'Thu', 'Dãy'],
@@ -16,6 +24,7 @@ makeLesson('S060', {
           ['say', ['item', ['var', 'Mùa'], 'Dãy']],
           ['effect', 'COLOR', ['×', 40, ['var', 'Mùa']]],
           ['wait', 0.5],
+          ['if', ['<', ['var', 'Mùa'], 4], [['dx', 71]]],
         ],
       ],
       ['back', 'Đêm'],
@@ -35,7 +44,17 @@ makeLesson('S060', {
   tests: { effect: '160', back: '2', say: 'Hẹn_mùa_xuân' },
   hint: 'Đổi dáng:Thay trang phục theo mùa.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [-106, -45],
+    [115, 35],
+    [0, -112],
   ],
+  sizes: [27, 27, 100],
+  layers: [3, 1, 2],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Lưu bốn tên mùa rồi đọc lần lượt, đổi sắc và gọi bạn khi hết năm.',
+    call: 'Đi qua bốn mùa',
+    alt: 4,
+  },
 });

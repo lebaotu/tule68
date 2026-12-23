@@ -1,21 +1,35 @@
 makeLesson('S156', {
   scripts: [
-    [0, ['flag'], ['clear'], ['go', 0, 0], ['set', 'Cạnh', 10], ['dir', 90]],
     [
       0,
-      ['key', 'space'],
+      ['flag'],
+      ['clear'],
+      ['go', 0, 0],
+      ['set', 'Cạnh', 10],
+      ['dir', 90],
+      ['say', 'Bấm Rùa'],
+      ['width', 5],
+    ],
+    [
+      0,
+      ['click'],
       ['down'],
       [
         'repeat',
         12,
         [
+          ['wait', 0.13],
           ['move', ['var', 'Cạnh']],
           ['turn', 90],
           ['add', 'Cạnh', 10],
         ],
       ],
       ['up'],
+      ['say', 'Xong vòng xoắn!'],
+      ['send', 'Đích'],
     ],
+    [1, ['flag'], ['go', -175, -119]],
+    [1, ['receive', 'Đích'], ['glide', 0.55, -60, 60]],
   ],
   vars: ['Cạnh'],
   lists: {},
@@ -26,7 +40,16 @@ makeLesson('S156', {
   tests: { Cạnh: '130', lines: '12' },
   hint: 'Xoắn tam giác:Quay 120 độ.',
   positions: [
-    [0, 0],
-    [100, 60],
+    [0, -10],
+    [-175, -119],
   ],
+  sizes: [27, 25],
+  layers: [2, 1],
+  round: {
+    mode: 'click',
+    target: 0,
+    guide: 'Tăng Cạnh trong vòng lặp để mỗi góc vuông mở rộng hơn.',
+    call: 'Mở dần vòng xoắn',
+    alt: 4,
+  },
 });
