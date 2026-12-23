@@ -3,6 +3,7 @@ makeLesson('S255', {
     [
       0,
       ['flag'],
+      ['dir', 90],
       ['set', 'Nhịp', 0],
       ['say', 'Chạm và giữ mốc vàng'],
       ['wait', 2],
@@ -17,7 +18,14 @@ makeLesson('S255', {
         5,
         [
           ['wait', 0.2],
-          ['if', ['pressed'], [['add', 'Nhịp', 1]]],
+          [
+            'if',
+            ['pressed'],
+            [
+              ['add', 'Nhịp', 1],
+              ['turn', 24],
+            ],
+          ],
         ],
       ],
       ['say', ['var', 'Nhịp']],

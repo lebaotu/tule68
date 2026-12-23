@@ -103,7 +103,7 @@ Có 25 bộ nhân vật và 24 phông nền. Thẻ số, Giỏ sao, Ngọc, Chu�
 
 ## Đợt 1 · Tài nguyên tạm
 
-Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 25 mã, 29 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
+Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 28 mã, 34 SVG. Tâm tính từ góc trên trái. Thay hình theo phong cách 3D chibi, giữ nguyên khung và tâm. Trạng thái từ trái sang phải theo thứ tự trang phục.
 
 | Mã | Tên | Khung | Tâm | Trạng thái | Vùng chạm | Bài |
 |---|---|---|---|---|---|---|
@@ -132,5 +132,8 @@ Giữ riêng 19 mã và 22 SVG của M. Thư mục dot-1 có 25 mã, 29 SVG. Tâ
 | la-so | Lá năm và mười | 296×56 | 148, 28 | Lá năm và mười | Theo phần hình đặc | S206 |
 | uoc-so | Hàng số | 357×44 | 178.5, 22 | Hàng số | Theo phần hình đặc | S208 |
 | tinh-cap | Cặp số | 176×54 | 88, 27 | Cặp số | Theo phần hình đặc | S210 |
+| chot-do | Thanh chốt | 110×92 | 55, 46 | Đóng / Mở | Thay theo tín hiệu | S260, S304 |
+| vong-an | Vòng an toàn | 268×268 | 134, 134 | Đường tròn | Khoảng cách đến tâm nhỏ hơn 130 | S257 |
+| cong-do | Cửa nâng | 94×98 | 47, 49 | Đóng / Mở | Theo điều kiện của bài | S256 |
 
 Mốc vàng dùng lại mã moc ở S004, S010, S106, S109, S254, S255, S256, S257, S258, S306, S309, S354, S356, S358, S359, S360.

@@ -287,14 +287,14 @@ const pixarArt = {
   S253: [['den', 'cu'], 'thu-vien'],
   S254: [['chim-se', '@moc'], 'dong-co'],
   S255: [['ro-bot-nho', '@moc'], 'phong-thi-nghiem'],
-  S256: [['ban-dong-hanh', '@moc'], 'thanh-pho-dem'],
-  S257: [['tho', '@moc'], 'khu-vuon'],
+  S256: [['ban-dong-hanh', '@moc', '@cong-do'], 'thanh-pho-dem'],
+  S257: [['tho', '@moc', '@vong-an'], 'khu-vuon'],
   S258: [['buom', 'cu', '@moc'], 'khu-vuon'],
   S259: [['ban-nho', 'cu', '@hong'], 'san-choi'],
-  S260: [['cu', '@chon4', '@chon6'], 'thanh-pho-dem'],
+  S260: [['cu', '@chon4', '@chon6', '@chot-do', '@chot-do'], 'thanh-pho-dem'],
   S302: [['ban-nho', '@hong'], 'san-choi'],
   S303: [['ban-nho', 'ban-dong-hanh'], 'san-truong'],
-  S304: [['ro-bot-nho', '@chon5', '@chon6'], 'phong-thi-nghiem'],
+  S304: [['ro-bot-nho', '@chon5', '@chon6', '@chot-do'], 'phong-thi-nghiem'],
   S305: [['tho', 'rua', '@dich', '@chay'], 'san-truong'],
   S306: [['cao', 'cu', '@moc'], 'duong-pho'],
   S307: [['ban-dong-hanh', 'cu', '@hong'], 'san-choi'],
@@ -605,6 +605,32 @@ Object.assign(objects, {
     h: 54,
     poses: [
       '<svg xmlns="http://www.w3.org/2000/svg" width="176" height="54" viewBox="0 0 176 54"><rect x="2" y="2" width="172" height="50" rx="12" fill="#abeed8" stroke="#17344b" stroke-width="2"/><text x="88" y="34.7" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="22" fill="#132947">A       +       B</text></svg>',
+    ],
+  },
+  '@chot-do': {
+    title: 'Thanh chốt',
+    w: 110,
+    h: 92,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="110" height="92" viewBox="0 0 110 92"><rect x="5" y="39" width="100" height="49" rx="8" fill="#ffb1a0" stroke="#17344b" stroke-width="2"/><path d="M24 38V23Q55 -10 86 23V38L74 38V26Q55 6 36 26V38Z" fill="#ffdd61" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><text x="55" y="70" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="18" fill="#132947">KHÓA</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="110" height="92" viewBox="0 0 110 92"><rect x="5" y="39" width="100" height="49" rx="8" fill="#87ebba" stroke="#17344b" stroke-width="2"/><path d="M24 39V22Q50 -12 88 17L80 27Q54 6 36 26V39Z" fill="#ffe07e" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/><text x="55" y="70" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" fill="#132947">MỞ</text></svg>',
+    ],
+  },
+  '@vong-an': {
+    title: 'Vòng an toàn',
+    w: 268,
+    h: 268,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="268" height="268" viewBox="0 0 268 268"><circle cx="134" cy="134" r="130" stroke="#ffeb5c" stroke-width="6" fill="#37ffcc" fill-opacity=".18"/></svg>',
+    ],
+  },
+  '@cong-do': {
+    title: 'Cửa nâng',
+    w: 94,
+    h: 98,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="94" height="98" viewBox="0 0 94 98"><rect x="2" y="2" width="90" height="94" rx="8" fill="#ef8379" stroke="#17344b" stroke-width="2"/><text x="47" y="56" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">Đóng</text></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="94" height="98" viewBox="0 0 94 98"><path d="M4 95V4H90V95H76V19H18V95Z" fill="#87ee9f" stroke="#15384c" stroke-width="3" stroke-linejoin="round"/></svg>',
     ],
   },
 });

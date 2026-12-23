@@ -331,7 +331,7 @@ const criteria = {
   S260: [
     'Khóa cần hai điều kiện',
     'Thẻ 6 mở cả hai chốt',
-    'Trời tối và có lời Mở',
+    'Mã 4 giữ chốt phải đóng và trời sáng',
     'Đổi mật số theo ngày',
     'Dùng một biến thay cho số cố định.',
   ],

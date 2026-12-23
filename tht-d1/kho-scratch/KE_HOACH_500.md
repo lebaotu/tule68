@@ -259,11 +259,11 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S253 | Đèn đọc sách | 6 | 1 | Cú muốn đọc sách lúc trời tối. Bấm Đèn để thắp sáng phòng, bấm lại để Cú đi ngủ. | Đèn, Cú | — | Điều kiện, Cảm biến | Bấm Đèn | Bấm lại thì phòng tối và Cú chào em |
 | S254 | Nghe hướng gió | 6 | 1 | Giữ ở phía muốn bay. Chim nhìn theo vị trí tay để chọn hướng đông hoặc tây. | Chim sẻ | Mốc vàng (moc) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Bạn đi đúng hướng đã nói |
 | S255 | Đếm nhịp giữ | 6 | 2 | Giữ chuột suốt năm lần đo. | Rô-bốt | Mốc vàng (moc) | Cảm biến, Điều kiện, Vòng lặp, Chuột và chạm | Chạm và giữ mốc vàng | Thả sớm được ít hơn |
-| S256 | Cổng cảm biến | 6 | 2 | Đặt chuột tại (100, 60) để kiểm tra hai trục dương. | Bạn đồng hành | Mốc vàng (moc) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Bạn đổi dáng khi vào cổng |
-| S257 | Vùng an toàn | 6 | 2 | Đưa chuột gần tâm, thử tại (100, 60). | Thỏ | Mốc vàng (moc) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Đi xa tâm cho kết quả khác |
+| S256 | Cổng cảm biến | 6 | 2 | Đặt chuột tại (100, 60) để kiểm tra hai trục dương. | Bạn đồng hành | Mốc vàng (moc), Cửa nâng (cong-do) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Bạn đổi dáng khi vào cổng |
+| S257 | Vùng an toàn | 6 | 2 | Đưa chuột gần tâm, thử tại (100, 60). | Thỏ | Mốc vàng (moc), Vòng an toàn (vong-an) | Cảm biến, Điều kiện | Chạm và giữ mốc vàng | Đi xa tâm cho kết quả khác |
 | S258 | Đo sắc màu | 6 | 3 | Giữ chuột bên phải để tăng màu qua bốn lần đo. | Bướm, Cú | Mốc vàng (moc) | Cảm biến, Điều kiện, Vòng lặp | Chạm và giữ mốc vàng | Nhân vật đổi sắc theo số |
 | S259 | Ranh giới màu | 6 | 3 | Dò từ trái sang phải để phát hiện vùng hồng. | Bạn nhỏ, Cú | Ô hồng (hong) | Cảm biến, Điều kiện, Vòng lặp | Bấm Bạn nhỏ | Bạn báo 1 khi đã thấy |
-| S260 | Bộ khóa kép | 6 | 3 | Thẻ số mở chốt đầu. Mã 6 mới mở cả hai chốt. | Cú | Chọn 4 (chon4), Chọn 6 (chon6) | Cảm biến, Điều kiện, Hỏi đáp, Phông nền, Chuột và chạm | Chọn thẻ 4 hoặc 6 | Trời tối và có lời Mở |
+| S260 | Bộ khóa kép | 6 | 3 | Bấm một thẻ để mở chốt trái. Chỉ mã 6 mở thêm chốt phải. Bấm cờ để thử lại. | Cú | Chọn 4 (chon4), Chọn 6 (chon6), Chốt trái (chot-do), Chốt phải (chot-do) | Cảm biến, Điều kiện, Hỏi đáp, Phông nền, Chuột và chạm | Chọn thẻ 4 hoặc 6 | Mã 4 giữ chốt phải đóng và trời sáng |
 | S261 | Vùng sáng | 6 | 1 | Kéo đèn, bạn chỉ hiện khi tâm ở trong hình tròn sáng. | Bạn nhỏ, Đèn | Mốc vàng (moc) | Khoảng cách | Kéo đèn | Viền sáng đổi khi bạn đi vào |
 | S262 | Chìa số | 6 | 1 | Chạm số, mở khóa nếu cộng hai chữ số đúng mã. | Ổ khóa, Thẻ số | — | Tổng chữ số | Chạm số | Khóa chỉ rõ tổng còn lệch |
 | S263 | Chạm cánh | 6 | 1 | Chạm cánh, chỉ đổi màu khi hai cánh đang chồng nhau. | Ong, Bướm | Hoa [dự kiến hoa] | Chạm nhau | Chạm cánh | Dấu màu nằm trên phần gặp nhau |
@@ -307,7 +307,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S301 | Hứng sao rơi | 7 | 3 | Di chuột sang trái hoặc phải để hứng ba ngôi sao trước khi chúng chạm đất. | Giỏ, Sao | — | Điều kiện, Điểm, Cảm biến | Di chuột ngang | Giỏ báo đúng tổng số khi hết lượt |
 | S302 | Chạm ô hồng | 7 | 2 | Bấm cờ rồi giữ giữa ô hồng trong hai giây để ghi điểm. | Bạn nhỏ | Ô hồng (hong) | Trò chơi, Điểm | Giữ giữa ô hồng | Lời báo trùng với điểm |
 | S303 | Gặp bạn | 7 | 2 | Bấm cờ rồi giữ trên Bạn đồng hành đến khi hai bạn gặp nhau. | Bạn nhỏ, Bạn đồng hành | — | Trò chơi, Điểm | Chạm và giữ trên Bạn đồng hành | Có lời báo Thắng |
-| S304 | Mật mã chẵn | 7 | 2 | Chọn mã chẵn để mở khóa và nhận điểm. Bấm cờ trước mỗi lượt. | Rô-bốt | Chọn 5 (chon5), Chọn 6 (chon6) | Trò chơi, Điểm, Hỏi đáp | Chọn thẻ 5 hoặc 6 | Số lẻ có lời nhắc thử lại |
+| S304 | Mật mã chẵn | 7 | 2 | Chọn mã chẵn để mở khóa và nhận điểm. Bấm cờ trước mỗi lượt. | Rô-bốt | Chọn 5 (chon5), Chọn 6 (chon6), Thanh chốt (chot-do) | Trò chơi, Điểm, Hỏi đáp | Chọn thẻ 5 hoặc 6 | Số lẻ có lời nhắc thử lại |
 | S305 | Đua tới vạch | 7 | 4 | Thỏ thi chạy với Rùa. Khi có hiệu lệnh, bấm liên tiếp nút Chạy hoặc giữ mũi tên phải. Ai tới vạch trước sẽ thắng. Cùng tới trong một nhịp thì hòa. | Thỏ, Rùa | Vạch đích (dich), Chạy (chay) | Điều kiện, Thời gian, Toạ độ | Bấm Chạy hoặc giữ mũi tên phải | Chỉ báo một lần Thỏ thắng, Rùa thắng hoặc hòa |
 | S306 | Đoán vị trí | 7 | 3 | Đặt chuột gần x bằng 100, sai số dưới 20. | Cáo, Cú | Mốc vàng (moc) | Trò chơi, Điểm | Chạm và giữ mốc vàng | Bạn dừng ở x đã chọn |
 | S307 | Nhặt đúng màu | 7 | 3 | Đặt chuột giữa ô hồng và giữ chuột để nhận thưởng. | Bạn đồng hành, Cú | Ô hồng (hong) | Trò chơi, Điểm, Chuột và chạm | Giữ giữa ô hồng | Bạn đọc số điểm |

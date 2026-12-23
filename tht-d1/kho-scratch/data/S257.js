@@ -3,6 +3,7 @@ makeLesson('S257', {
     [
       0,
       ['flag'],
+      ['go', 0, 0],
       ['set', 'Bán kính', 130],
       ['set', 'Bình phương', 0],
       ['say', 'Chạm và giữ mốc vàng'],
@@ -14,6 +15,7 @@ makeLesson('S257', {
       0,
       ['receive', 'Bắt đầu'],
       ['set', 'Bình phương', ['+', ['×', ['mx'], ['mx']], ['×', ['my'], ['my']]]],
+      ['glide', 0.55, ['mx'], ['my']],
       [
         'either',
         ['<', ['var', 'Bình phương'], ['×', ['var', 'Bán kính'], ['var', 'Bán kính']]],
@@ -22,7 +24,6 @@ makeLesson('S257', {
       ],
       ['send', 'Đích'],
     ],
-    [1, ['click'], ['tell', 'Trong vòng hay ngoài?', 1.3]],
     [1, ['receive', 'Đích'], ['effect', 'COLOR', 45]],
   ],
   vars: ['Bán kính', 'Bình phương'],
@@ -31,7 +32,7 @@ makeLesson('S257', {
   music: false,
   bugs: [
     {
-      path: [1, 3, 1],
+      path: [1, 4, 1],
       kind: 'condition',
       wrong: ['>', ['var', 'Bình phương'], ['×', ['var', 'Bán kính'], ['var', 'Bán kính']]],
     },
@@ -42,9 +43,10 @@ makeLesson('S257', {
   positions: [
     [0, -10],
     [100, 60],
+    [0, 0],
   ],
-  sizes: [27, 140],
-  layers: [2, 1],
+  sizes: [27, 140, 100],
+  layers: [3, 1, 2],
   round: {
     mode: 'sensor',
     target: 1,
