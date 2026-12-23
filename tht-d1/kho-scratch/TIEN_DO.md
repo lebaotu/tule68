@@ -16,6 +16,14 @@ Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng l
 
 - **80/80** · S452, S453, S454, S455, S456, S457, S458, S459. S452–459 thêm giỏ, hàng vé, thẻ lọc, hạt, đường chạy, ô lật và phiếu điểm. Sửa vùng chạm giỏ 3. Đã ráp S202, S260, S404 từ cảnh mẫu bằng Scratch Blocks và chạy lại trên sân khấu. Kiểm VM toàn kho ở chế độ --sample, không có bài lỗi.
 
+### Kết quả rà lại để D kiểm
+
+- Các mốc đã đẩy lần lượt là `59c7e3f`, `91e35f0`, `da31e2b`, `ec4a4b2`, `b9d669c`, `ed94466`. Sau mốc 80 đã chỉnh vạch S403, S409, đưa bạn đo đường S404 ra khỏi phần bản đồ, kiểm lại và cập nhật hướng dẫn từng bước.
+- [Báo cáo 10 mục và minh chứng](review/dot-1/README.md) · [Ảnh ba bài tự lắp](review/dot-1/tu-lap.jpg) · [PDF 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Kết quả sân khấu](review/dot-1/SAN_KHAU.md).
+- Đợt 1 có 42 bài bấm vật, 14 bài chọn thẻ và 24 bài cảm biến. Đã thử thao tác khác, cờ mới và thao tác đích cho cả 80 bài trên Scratch GUI. Ráp riêng S202, S260, S404 từ cảnh trống bằng Scratch Blocks tự động. Chưa có học sinh tự ráp, chưa thử trên thiết bị cảm ứng thật hoặc máy in giấy.
+- 51 mã tạm, 66 SVG trong dot-1. Giữ 19 mã, 22 SVG của M riêng. Đối chiếu 60 SB3 của 10 mẫu và 10 bài cũ với 2e920bd ở cùng thời điểm đóng ZIP cho kết quả giống từng byte.
+- `npm run test:sample` đạt, gồm cả 400 trang Chromium và 400 trang WebKitGTK. `npm test` vẫn chặn 10 bài cũ đầu nhóm theo kế hoạch bên dưới. Không bắt đầu Đợt 2.
+
 ### Nhật ký trước khi D kiểm
 
 
@@ -64,7 +72,7 @@ S357 · S358 · S359 · S360 · S402 · S403 · S404 · S405 · S406 · S407 · 
 
 Số bài từ mức 1 tới mức 5 lần lượt là 3, 3, 6, 6, 2. Đã chạy mười mục cho 20 bài, 60 tệp và 160 lượt xuất phiếu thuộc lô. Các nhóm in gồm 8–10. S359 thử hết giờ và qua đủ ba trạm. S404 dùng thẻ 4 và 6 để nhận 40m và 60m. S406 có bóng co thật. Phiếu GV S458 và S459 từng tràn, đã giảm khoảng cách dọc giữa khối, giữ cỡ chữ và in lại hai giao diện trên cả hai trình duyệt.
 
-### Kết quả Đợt 1 chờ D kiểm
+### Kết quả ban đầu tại 2e920bd (trước lượt sửa)
 
 - 80 bài, từ mức 1 đến 5 lần lượt 17, 25, 27, 9, 2. Có 41 bài bấm nhân vật, 19 bài chọn thẻ và 20 bài dùng vị trí hoặc giữ chuột. Tất cả đều dùng được mà không cần bàn phím. Mỗi bài có hai thử thách. Cả 80 bộ ba sinh tại chỗ, không lưu SB3 trong Git.
 - Mục 1–9 trong sổ kiểm đều qua kiểm tra tự động cho 80 bài, gồm 240 tệp và 118 lỗi cài riêng. Tiêu chí 3 kiểm theo dữ liệu bước và khối. Tiêu chí 9 kiểm trùng bằng cấu trúc và nội dung văn bản. D cần đánh giá thêm độ khác nhau khi dạy, nhất là các bài chung thao tác thẻ S202–S210 và nhóm danh sách S452–S459.

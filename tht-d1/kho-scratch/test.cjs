@@ -52,8 +52,11 @@ const inventory = read('do-hoa/NHU_CAU_VAT_THE.md')
   );
 const existing = inventory.filter((row) => row.length === 8);
 const temporary = inventory.filter((r) => r.length === 7);
-assert.equal(temporary.length, 50);
-assert.equal(fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length, temporary.reduce((n,r)=>n+r[4].split(' / ').length,0));
+assert.equal(temporary.length, 51);
+assert.equal(
+  fs.readdirSync('do-hoa/pixar3d/dot-1').filter((f) => f.endsWith('.svg')).length,
+  temporary.reduce((n, r) => n + r[4].split(' / ').length, 0),
+);
 assert.equal(Object.keys(objects).length, existing.length + temporary.length);
 for (const [code, title, size, center, states, area, ids] of temporary) {
   const obj = objects['@' + code];
@@ -62,7 +65,12 @@ for (const [code, title, size, center, states, area, ids] of temporary) {
   assert.equal(size, obj.w + '×' + obj.h);
   assert.equal(center, obj.w / 2 + ', ' + obj.h / 2);
   assert(area);
-  assert.deepEqual(ids.split(', ').sort(), Object.keys(roundOne).filter(id => pixarArt[id][0].includes('@' + code)).sort());
+  assert.deepEqual(
+    ids.split(', ').sort(),
+    Object.keys(roundOne)
+      .filter((id) => pixarArt[id][0].includes('@' + code))
+      .sort(),
+  );
 }
 assert.equal(Object.keys(roundOne).length, 80);
 const forecast = inventory.filter((row) => row.length === 4);
@@ -73,7 +81,10 @@ assert.equal(
 );
 assert.equal(Object.values(objects).filter((o) => !o.title).length, existing.length);
 for (const [code, o] of Object.entries(objects))
-  if(o.title)o.poses.forEach((svg,i)=>assert.equal(read('do-hoa/pixar3d/dot-1/'+code.slice(1)+'-'+(i+1)+'.svg').trim(),svg));
+  if (o.title)
+    o.poses.forEach((svg, i) =>
+      assert.equal(read('do-hoa/pixar3d/dot-1/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg),
+    );
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
   assert(obj, id);
@@ -524,7 +535,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         click(sprites[l.round.target], 1);
       } else if (l.round?.actions) {
         for (const actor of l.round.actions) click(sprites[actor], 45);
-      } else if (l.round?.mode !== 'sensor') { for(let j=0;j<(l.round?.taps||1);j++)click(sprites[l.round?.target||0], 1); }
+      } else if (l.round?.mode !== 'sensor') {
+        for (let j = 0; j < (l.round?.taps || 1); j++) click(sprites[l.round?.target || 0], 1);
+      }
       const early = l.round?.mode === 'sensor' || p.control.startsWith('Đặt') ? 60 : 3;
       tick(early);
       const middle = { midX: a.x, midY: a.y, midVisible: +a.visible };

@@ -24,15 +24,14 @@ makeLesson('S404', {
   hint: 'Đổi tỉ lệ:Thay hệ số bằng biến.',
   positions: [
     [0, 0],
-    [-155, -115],
-    [155, -115],
-    [-30, 74],
+    [28, -112],
+    [-154, -109],
   ],
-  sizes: [100, 100, 100, 22],
-  layers: [4, 1, 2, 3],
+  sizes: [100, 100, 22],
+  layers: [3, 1, 2],
   round: {
     mode: 'sensor',
-    target: 2,
+    target: 0,
     guide:
       'Thả tay để đo 4 cm, giữ để đo 6 cm. Đổi hình bản đồ theo số đo, nhân 1000 rồi chia 100 để ra mét.',
     call: 'Đọc đường trên bản đồ',

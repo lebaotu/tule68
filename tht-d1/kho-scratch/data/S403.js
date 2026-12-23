@@ -1,6 +1,6 @@
 makeLesson('S403', {
   scripts: [
-    [0, ['flag'], ['set', 'Nước', 10], ['say', 'Bấm Mầm cây'], ['set', 'Ngày', 0], ['go', 0, 20]],
+    [0, ['flag'], ['set', 'Nước', 10], ['say', 'Bấm Mầm cây'], ['set', 'Ngày', 0], ['go', 0, -8]],
     [
       0,
       ['click'],
@@ -26,7 +26,7 @@ makeLesson('S403', {
   tests: { Ngày: '3', Nước: '4' },
   hint: 'Báo cạn:Dừng khi nước bằng 0.',
   positions: [
-    [0, -10],
+    [0, -8],
     [-70, 10],
   ],
   sizes: [27, 88],
@@ -34,7 +34,7 @@ makeLesson('S403', {
   round: {
     mode: 'click',
     target: 0,
-    guide: 'Trừ hai lít mỗi ngày. Hạ mầm hai vạch sau mỗi lần tưới.',
+    guide: 'Trừ hai lít mỗi ngày. Hạ mầm một vạch sau mỗi lần tưới.',
     call: 'Tưới cây ba ngày',
     alt: 4,
   },

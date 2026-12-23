@@ -1,6 +1,6 @@
 makeLesson('S409', {
   scripts: [
-    [0, ['flag'], ['set', 'Mực', 10], ['wipe', 'Dãy'], ['say', 'Bấm Cá'], ['set', 'I', 0], ['go', 0, -26]],
+    [0, ['flag'], ['set', 'Mực', 10], ['wipe', 'Dãy'], ['say', 'Bấm Cá'], ['set', 'I', 0], ['go', 0, -20]],
     [
       0,
       ['click'],
@@ -42,7 +42,7 @@ makeLesson('S409', {
   tests: { Mực: '16', I: '4', say: 'Cảnh_báo' },
   hint: 'Theo dõi đỉnh:Lưu mức cao nhất.',
   positions: [
-    [0, -10],
+    [0, -20],
     [-167, -117],
     [60, 0],
   ],

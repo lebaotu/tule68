@@ -312,7 +312,7 @@ const pixarArt = {
   S360: [['cu', 'cu', 'dong-ho', '@moc'], 'bien-dao'],
   S402: [['ban-nho', 'dong-ho'], 'bai-bien'],
   S403: [['mam-cay', '@cot-nuoc'], 'khu-vuon'],
-  S404: [['@ban-do', '@chon4', '@chon6', 'ban-dong-hanh'], 'thu-vien'],
+  S404: [['@ban-do', '@do-duong', 'ban-dong-hanh'], 'thu-vien'],
   S405: [['rua', '@chon7', '@chon6', '@tuan'], 'lop-hoc'],
   S406: [['ban-nho', 'mat-troi', '@bong-nang'], 'san-truong'],
   S407: [['tho', '@chon4', '@chon6', '@vuon-o'], 'khu-vuon'],
@@ -655,6 +655,14 @@ Object.assign(objects, {
     h: 92,
     poses: [
       '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="92" viewBox="0 0 180 92"><rect x="2" y="60" width="57" height="30" rx="8" fill="#b7f5fa" stroke="#17344b" stroke-width="2"/><text x="30" y="82" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">1</text><rect x="61" y="31" width="57" height="59" rx="8" fill="#b7f5fa" stroke="#17344b" stroke-width="2"/><text x="89" y="53" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">2</text><rect x="120" y="2" width="57" height="88" rx="8" fill="#b7f5fa" stroke="#17344b" stroke-width="2"/><text x="148" y="24" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#132947">3</text></svg>',
+    ],
+  },
+  '@do-duong': {
+    title: 'Cách đo',
+    w: 255,
+    h: 44,
+    poses: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="255" height="44" viewBox="0 0 255 44"><rect x="2" y="2" width="251" height="40" rx="12" fill="#fff4b5" stroke="#17344b" stroke-width="2"/><text x="127.5" y="27.6" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="16" fill="#132947">Thả tay 4 cm  •  Giữ tay 6 cm</text></svg>',
     ],
   },
   '@ban-do': {

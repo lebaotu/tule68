@@ -270,7 +270,13 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
           ),
         );
       if (obj && obj.poses.length > 2) {
-        target.costumes.push(asset(pixarCostume(p,i-1,2),'svg','Ba',{bitmapResolution:1, rotationCenterX:cx, rotationCenterY:cy}));
+        target.costumes.push(
+          asset(pixarCostume(p, i - 1, 2), 'svg', 'Ba', {
+            bitmapResolution: 1,
+            rotationCenterX: cx,
+            rotationCenterY: cy,
+          }),
+        );
       }
       if (pixar && !isStage && !obj)
         target.costumes.push(
@@ -512,53 +518,127 @@ function makeLesson(id, l) {
   });
   if (l.round) {
     const { guide, call } = l.round;
-    const flagTask = l.pen ? 'Mở Bút vẽ, xóa nét cũ. ' : l.music ? 'Mở nhóm Âm nhạc. ' : '';
+    const flagTask = l.pen ? 'Mở Bút vẽ để xóa nét cũ. ' : l.music ? 'Mở nhóm Âm nhạc. ' : '';
+    const purpose = {
+      S202: 'Chia đôi rồi nói số viên mỗi bạn nhận. Dùng Mỗi để chọn hình. Số 3 chọn dáng Ba, số 5 quay vòng về dáng Hai.',
+      S260: 'Mở chốt trái trước. Chỉ tăng Khóa khi Thẻ bằng 6. Đặt cả đổi cảnh, đổi dáng và tin Đích trong nhánh đủ hai chốt.',
+      S453: 'Cho Thỏ theo vé A ra khỏi hàng. Xóa mục đầu trước khi gọi Rùa tiến lên đọc tên vé mới.',
+      S456: 'Lấy mục cuối theo độ dài Dãy. Khi hết vé mới chốt thời gian và báo cho bạn in mã.',
+      S459: 'Dùng số mục đã ghi để chọn điểm kế tiếp. Chỉ gửi tin Kết sau khi đã chấm cả ba phiếu.',
+    };
     for (const step of l.steps) {
-      const [i, from, to] = step,
-        [actor, hat, ...body] = scripts[i],
-        who = p.actors[actor];
-      const top = hat[0],
+      const [i, from, to] = step;
+      const [actor, [event, name, param], ...body] = scripts[i];
+      const who = p.actors[actor],
+        first = body[0],
         last = scripts[i][to];
-      const job =
-        top === 'flag'
-          ? flagTask + 'Chuẩn bị ' + who + ' cho bài “' + p.title + '”.'
-          : top === 'start'
-            ? 'Cho bản sao thực hiện phần của mình.'
-            : top === 'def'
-              ? 'Tạo khối ' + hat[1] + ' với ô nhập ' + hat[2] + '.'
-              : top === 'receive' && hat[1] === 'Đích'
-                ? 'Khi nhận tin Đích, đổi sắc để báo lượt chơi đã xong.'
-                : last[0] === 'send' && last[1] === 'Đã chọn'
-                  ? 'Ghi số trên thẻ vào biến ' + body[0][1] + ' rồi phát tin Đã chọn.'
-                  : actor !== 0 && top === 'click'
-                    ? 'Bấm ' + who + ' để xem lời nhắc cho bài “' + p.title + '”.'
-                    : guide;
-      step[3] = from ? 'Nối tiếp tới khối “' + describe(last) + '”. ' + (i === 1 ? guide : call + '.') : job;
-      if (top === 'click' && actor !== 0) {
-        if (who === 'Đồng hồ' && body[0][0] === 'either')
-          step[3] = 'Nếu chưa đo, nhắc cách chơi. Khi có kết quả, đọc số giây đã ghi.';
-        if (who === 'Thẻ số' && body[0][0] === 'set')
-          step[3] = 'Đặt Đọc bằng 1. Đọc từng mục trong Dãy rồi tăng Đọc để sang mục sau.';
-        if (who === 'Chuông' && body[0][0] === 'either')
-          step[3] = 'Khi Dãy trống, nhắc cách bắt đầu. Khi đã có thẻ, báo số thẻ trong Dãy.';
+      const main =
+        actor === 0 &&
+        (i === 1 ||
+          (i === 0 && body.some(([op]) => ['repeat', 'until', 'waitFor', 'if', 'either'].includes(op))));
+      const part = scripts[i].slice(Math.max(2, from + 1), to + 1);
+      const vars = part.filter(([op]) => op === 'set').map(([, key]) => key);
+      let job = guide,
+        check = l.score[3];
+      if (event === 'def') {
+        job = 'Tạo khối ' + name + ' với ô nhập ' + param + '. ' + guide;
+        check = 'Đối chiếu giá trị truyền vào ' + name + ' ở mỗi lần gọi.';
+      } else if (event === 'start') {
+        job = 'Cho từng bản sao bắt đầu riêng khi xuất hiện. ' + guide;
+        check = l.score[2];
+      } else if (event === 'flag' && !main) {
+        job =
+          (actor ? '' : flagTask) +
+          (vars.length
+            ? 'Đặt lại ' + vars.join(', ') + ' để lượt mới không dùng số cũ. ' + call + '.'
+            : 'Đưa ' +
+              who +
+              ' về trạng thái đầu lượt để ' +
+              p.control.charAt(0).toLowerCase() +
+              p.control.slice(1) +
+              '.');
+        check = 'Bấm cờ lần nữa và đối chiếu “' + describe(last) + '”.';
+      } else if (event === 'click' && actor !== 0) {
+        check = 'Bấm thử ' + who + ' và quan sát “' + describe(last) + '”.';
+        if (first[0] === 'set') {
+          job = 'Ghi ' + first[2] + ' vào ' + first[1] + ' trước khi phát tin để bạn nhận đúng số.';
+          check = 'Đổi thẻ, kiểm tra kết quả ứng với số vừa chọn.';
+        } else if (first[0] === 'tell') {
+          job = 'Khi chạm ' + who + ', cho hiện gợi ý để người chơi biết cách làm tiếp.';
+        } else if (first[0] === 'if' && who.startsWith('Chọn ')) {
+          job =
+            'Chỉ khi Thẻ bằng 0 mới ghi ' +
+            who.slice(5) +
+            (id === 'S353' ? ' để Thỏ kiểm tra.' : ' và phát tin Đã chọn.');
+          check = 'Bấm nhanh hai thẻ. Chỉ số đầu tiên được nhận. Bấm cờ để chọn lại.';
+        } else if (who === 'Đồng hồ') {
+          job =
+            id === 'S457'
+              ? 'Chỉ cho xuất phát khi thời gian còn bằng 0 để tránh chạy hai lượt cùng lúc.'
+              : 'Nếu chưa đo, nhắc cách chơi. Khi có kết quả, đọc số giây đã ghi.';
+        } else if (who === 'Chuông') {
+          job = 'Dãy trống thì ra hiệu lật thẻ. Bấm thêm lần nữa chỉ đọc số thẻ.';
+        } else if (who === 'Hàng thẻ') {
+          job = 'Chờ đủ bốn thẻ. Cho Đọc đi từ mục đầu đến mục cuối, mỗi lần đọc một số.';
+        } else if (id === 'S408') {
+          job = 'Chỉ bắt đầu khi Dãy trống và chưa có hộp nào được tính.';
+        } else if (first[0] === 'either') {
+          job =
+            'Cho ' +
+            who +
+            ' di chuyển khi Dãy có ' +
+            first[1][2] +
+            ' mục. Sai thứ tự thì nhắc bạn thử lại và giữ nguyên Dãy.';
+          check = 'Thử sai thứ tự rồi thực hiện đúng. ' + l.score[2] + '.';
+        }
+      } else if (main) {
+        job = (i === 1 && purpose[id]) || guide;
+      } else if (event === 'receive') {
+        const act =
+          first[0] === 'wear'
+            ? 'đổi hình để báo trạng thái mới'
+            : first[0] === 'glide'
+              ? 'di chuyển tới vị trí tiếp theo'
+              : first[0] === 'say'
+                ? 'đọc kết quả vừa tính'
+                : id === 'S408'
+                  ? 'chỉ di chuyển khi đến lượt vật này'
+                  : 'thực hiện phần việc của mình';
+        job =
+          'Dùng tin “' +
+          name +
+          '” để ' +
+          who +
+          ' ' +
+          act +
+          '. ' +
+          (body.length > 1 || first[0] === 'if' ? guide : 'Ghép “' + describe(first) + '”.');
+        check = 'Chạy tới lúc phát tin “' + name + '”. Kiểm tra “' + describe(last) + '”.';
       }
-      if (actor !== 0 && top === 'receive' && hat[1] !== 'Đích')
-        step[3] = 'Khi nhận tin “' + hat[1] + '”, cho ' + who + ' thực hiện lệnh “' + describe(body[0]) + '”.';
-      step[4] =
-        i === 1
-          ? l.score[3]
-          : top === 'flag'
-            ? p.control + '.'
-            : top === 'click'
-              ? 'Thử bấm ' + who + '.'
-              : l.score[2];
+      if (from) {
+        job =
+          'Nối tới “' +
+          describe(last) +
+          '” để ' +
+          (why[last[0]] || 'hoàn thành phần của ' + who) +
+          '. ' +
+          job;
+      }
+      step[3] = job;
+      step[4] = check;
     }
     if (id === 'S404') {
       const route = [
         ['Chọn dáng Hai để hiện bản đồ chưa đo. Đặt sẵn đoạn ngắn 4 cm.', 'Thấy hai đầu đường trên bản đồ.'],
         ['Cho người chơi 2 giây đọc lời nhắc và quyết định giữ hay thả chuột.', 'Ô Mét hiện cách chọn.'],
-        ['Nếu đang giữ chuột thì lấy 6 cm. Dùng số đo để chọn dáng bản đồ có đoạn tương ứng.', 'Có 3 dáng nên số 4 quay về dáng Một, số 6 về dáng Ba.'],
-        ['Nhân số đo với 1000 để ra cm thật rồi chia 100 để đổi sang mét.', 'Bấm cờ và thả tay được 40 m. Bấm cờ rồi giữ chuột trên sân khấu được 60 m.'],
+        [
+          'Nếu đang giữ chuột thì lấy 6 cm. Chọn dáng theo số đo rồi nhân 1000 để ra cm thật.',
+          'Có 3 dáng nên số 4 quay về dáng Một, số 6 về dáng Ba.',
+        ],
+        [
+          'Chia số cm thật cho 100 để đổi sang mét rồi ghép đơn vị m.',
+          'Bấm cờ và thả tay được 40 m. Bấm cờ rồi giữ chuột trên sân khấu được 60 m.',
+        ],
       ];
       l.steps.forEach((step, j) => step.splice(3, 2, ...route[j]));
     }
