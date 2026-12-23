@@ -1,14 +1,20 @@
 # Đợt 1b · Mười bài đầu nhóm
 
-Từ main `826e79a` sau PR #55. Mã bài ở `1e964ca`. Lượt hồi quy cuối kiểm `2eaf661`. Phạm vi gồm S001 đến S451, cách nhau 50 mã. Kho vẫn có 100 bài. Giữ giao diện và PIN của main. Bộ lọc vẫn ghi “Bài cũ” và thẻ bài vẫn ghi “Bài cũ chưa hoàn thiện” theo giao diện đã phát hành. Trạng thái kiểm thử được ghi riêng tại đây. Không triển khai lô 2A/2B.
+Từ main `826e79a` sau PR #55. Mã bài ở `1e964ca`. Phạm vi gồm S001 đến S451, cách nhau 50 mã. Kho vẫn có 100 bài. Giữ bố cục và PIN của main. Không triển khai lô 2A/2B.
 
 [10 sân khấu](san-khau.jpg) · [Ca sát ngưỡng](moc-kiem.jpg) · [Ba bài tự ráp](tu-lap.jpg) · [80 trang của 10 bài](Phieu-10-bai.pdf) · [Nhật ký](kiem-thu.txt) · [Dữ liệu theo lượt](luot-choi.json)
+
+## Kiểm lại sau c74f302
+
+- [Bộ lọc trên máy tính và màn hình hẹp](bo-loc.jpg) ghi 100/100 đã hoàn thiện. Có 10 mẫu, 80 bài Đợt 1, 10 bài Đợt 1b. Bộ lọc chung Đợt 1 và 1b có 90 bài. Bài cũ có 0 kết quả và ẩn phần tải gói. Đã đối chiếu từng mã sau khi bấm Xem thêm và mở trang chi tiết của cả 10 bài đầu nhóm.
+- Dữ liệu tiến độ tách khỏi danh sách chọn hình. So 300 SB3 trước và sau khi sửa, từng `project.json` và tất cả tài nguyên giải nén trùng nhau. Đã kiểm thêm 12 gói tải qua trình duyệt, mỗi loại chia thành 25, 25, 25 và 15 bài.
+- [S201 ở hai tốc độ bấm](S201-bam-nhanh.jpg) cho thấy ba thời điểm. Sau tám lần thêm, Giỏ báo 8 quả và Cam báo 24 nghìn đồng. Sau mười lần bớt, hai lời báo về 0 và vẫn đúng 750 ms sau. Đọc trực tiếp nội dung đang hiển thị của Giỏ và Cam, so với biến ở mỗi mốc. Kiểm cả bản hoàn chỉnh và bản ráp độc lập bằng Scratch Blocks. Hai bản đều đạt nên giữ nguyên chương trình. [Nhật ký kiểm lại](kiem-lai.txt).
 
 ## Mười mục nghiệm thu
 
 | Mục | Kết quả Đợt 1b |
 |---|---|
-| 1. Tệp và tài nguyên | 30/30 SB3 nạp vào VM. Kiểm CRC, mã tài nguyên, biến, liên kết khối và tên nhân vật. Ba gói từ bộ lọc Bài cũ khớp nội dung giải nén của bộ sinh. [Danh sách và SHA-256](sb3.tsv). |
+| 1. Tệp và tài nguyên | 30/30 SB3 nạp vào VM. Kiểm CRC, mã tài nguyên, biến, liên kết khối và tên nhân vật. Cả ba loại tệp tải từ bộ lọc Đợt 1 và 1b khớp nội dung giải nén của bộ sinh. [Danh sách và SHA-256](sb3.tsv). |
 | 2. Cảnh mẫu | 9/10 cảnh hoàn toàn trống lệnh. S451 mức 5 cho sẵn 25 khối của Kiện, Giỏ nhẹ và Giỏ nặng. Trang chi tiết và cả hai phiếu ghi tên ba vai này. Các vai học sinh lập trình có ghi chú. |
 | 3. Dựng theo từng bước | Ghép các đoạn theo thứ tự hướng dẫn của 10/10 bài, đối chiếu từng chồng với bản hoàn chỉnh. Ráp độc lập S001, S051 và S201 trong trình soạn thảo từ tệp trống bằng Scratch Blocks. Soạn các khối riêng trong [student_blocks.py](../../tests/student_blocks.py), không lấy khối trong tệp đáp án. |
 | 4. Kết quả và cờ xanh | 10/10 bản hoàn chỉnh chạy hai lần trong VM với 61 điều kiện. Trong GUI, so lại vị trí, trang phục, số bản sao và các biến sau cờ mới. S151 kiểm thêm nét vẽ trên ảnh. |

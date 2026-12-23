@@ -1406,3 +1406,13 @@ catalog.sort((a, b) => a.id.localeCompare(b.id));
 const roundOne = Object.fromEntries(
   catalog.filter((p) => p.n && !upgraded.has(p.id) && p.n <= 10).map((p) => [p.id, p]),
 );
+
+// Tiến độ theo mã bài, độc lập với cách chọn hình và sinh SB3.
+// Trong mỗi nhóm, Đợt 1b hoàn thiện bài đầu, Đợt 1 làm các bài 2–10 trừ mẫu.
+const completionBatch = new Map();
+for (let groupIndex = 0; groupIndex < groups.length; groupIndex++) {
+  for (let ordinal = 1; ordinal <= 10; ordinal++) {
+    const id = 'S' + String(50 * groupIndex + ordinal).padStart(3, '0');
+    completionBatch.set(id, upgraded.has(id) ? 'sample' : ordinal === 1 ? '1b' : '1');
+  }
+}

@@ -2,15 +2,17 @@
 
 ## Đợt 1b · Mười bài đầu nhóm
 
-**Chờ thầy Tú và D nghiệm thu.** Nhánh `codex/kho-scratch-dot-1b` từ main `826e79a`. Thầy Tú đã duyệt và gộp PR #55. Kho hiện có 100 bài. Lượt này chỉ sửa 10 bài trong [bảng đầu nhóm](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm).
+**Đã hoàn thiện 100/100 bài. PR #58 chờ thầy Tú và D duyệt.** Nhánh `codex/kho-scratch-dot-1b` từ main `826e79a`. Thầy Tú đã duyệt và gộp PR #55. Kho hiện có 100 bài. Lượt này chỉ sửa 10 bài trong [bảng đầu nhóm](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm).
 
 [Báo cáo 10 mục](review/dot-1b/README.md) · [Ảnh 10 sân khấu](review/dot-1b/san-khau.jpg) · [Các mốc cần kiểm](review/dot-1b/moc-kiem.jpg) · [Ba bài tự ráp](review/dot-1b/tu-lap.jpg) · [Phiếu HS và GV](review/dot-1b/Phieu-10-bai.pdf) · [Nhật ký](review/dot-1b/kiem-thu.txt)
 
+- Sau `c74f302`, [bộ lọc](review/dot-1b/bo-loc.jpg) hiển thị 10 mẫu, 90 bài Đợt 1 và 1b, 0 bài cũ. Thẻ và trang chi tiết của 10 bài đầu nhóm ghi Đợt 1b. Bảng tiến độ theo mã tách khỏi `roundOne` và `pixarArt`. Đối chiếu 300/300 SB3 với `c74f302` cho kết quả trùng từng tệp sau giải nén.
+- [S201 khi bấm nhanh](review/dot-1b/S201-bam-nhanh.jpg) báo 8 quả, 24 nghìn sau khi thêm tám lần. Sau mười lần bớt, cả biến và lời báo đều về 0, kể cả khi hết lời nhắc. Cả bản hoàn chỉnh và bản ráp độc lập đều đạt với hai khoảng chờ 100 và 50 ms. Giữ nguyên lệnh bài. [Nhật ký kiểm lại](review/dot-1b/kiem-lai.txt).
 - `1e964ca` hoàn thiện bài và `2eaf661` giữ giao diện đã phát hành. [Chín ca bổ sung](review/dot-1b/thu-them.jpg) kiểm thêm bấm lặp, cờ giữa lượt và hai mức điểm 0, 3.
 - Đã tạo và kiểm 30 SB3. Chín cảnh không có lệnh. S451 cho sẵn phần Kiện và hai giỏ, ghi rõ trên web và phiếu. S201 dùng nút thêm, bớt. Hoàn tất 88/88 trường hợp thiếu khối hoặc vai và 20/20 trường hợp phụ thuộc bàn phím đã ghi trước đây.
 - `npm test` đạt 100/100 bài, 358 điều kiện, 148 lỗi cài riêng, 800 trang A4 trên Chromium và WebKitGTK ở Sáng và Tối. Giữ nguyên ngưỡng. Đã sửa tràn phiếu giáo viên S351 và kiểm lại cả hai trình duyệt.
 - Chơi 10 bài bằng chuột hoặc chạm trình duyệt, thử sai, kết quả và cờ mới. S351 chặn cả hai tầng khi muộn và nhận viên cuối ở lượt bấm sát hạn. Ráp S001, S051, S201 từ cảnh trống bằng Scratch Blocks tự động. Chưa thử với học sinh, trên màn hình chạm vật lý, loa và máy in thật.
-- So nội dung giải nén của 270 SB3 đã duyệt với main cho kết quả trùng khớp. Giữ 70 mã và 88 SVG của M. [Danh sách chi tiết cho D](do-hoa/NHU_CAU_VAT_THE.md#đợt-1b--danh-sách-riêng-để-d-rà) ghi các hình dùng lại và phần bổ sung theo phong cách gốc. Không triển khai lô 2A/2B và không thay UI hay PIN. Bộ lọc Bài cũ và nhãn trên thẻ giữ nguyên như main.
+- So nội dung giải nén của 270 SB3 đã duyệt với main cho kết quả trùng khớp. Giữ 70 mã và 88 SVG của M. [Danh sách chi tiết cho D](do-hoa/NHU_CAU_VAT_THE.md#đợt-1b--danh-sách-riêng-để-d-rà) ghi các hình dùng lại và phần bổ sung theo phong cách gốc. Giữ nguyên bố cục, PIN và cơ chế sinh bài. Không triển khai lô 2A/2B.
 
 ## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
 
@@ -138,7 +140,7 @@ Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ s�
 
 ## Bản sửa để nghiệm thu
 
-Trên trang chủ, chọn **Mẫu đã nâng cấp** để xem hoặc tải riêng 10 mẫu. Bộ lọc **Bài cũ chưa hoàn thiện** gồm 90 bài còn lại. Trạng thái có trên cả thẻ và trang chi tiết.
+Ở thời điểm PR #54, trang chủ tách 10 mẫu đã nâng cấp và 90 bài cũ. Trạng thái khi đó có trên cả thẻ và trang chi tiết.
 
 Đã viết lại cách chơi và kết quả của 400 dòng dự kiến trong [kế hoạch](KE_HOACH_500.md). Trước đây mỗi kết quả trong 80 kết quả lặp năm lần. Hiện có 400 mô tả luật và 400 kết quả riêng sau khi bỏ khác biệt về số và dấu câu. Ví dụ, S015 điều khiển theo hai chặng ngang và dọc, S031 thay vị trí khúc quanh để so đường trước và sau, còn S039 giới hạn vùng đi an toàn giữa hai phao. Kiểm tra chuỗi giúp phát hiện trùng chữ. Sự khác biệt khi chơi của 400 ý tưởng còn cần kiểm chứng khi triển khai. S160 đổi thành “Đường cong chữ U” và dùng cách nói “X nhân với chính nó”. S431 dùng các hàng ô để so mức dùng điện.
 

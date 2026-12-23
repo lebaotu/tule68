@@ -43,14 +43,42 @@ def chromium(out):
         assert page.locator('html').get_attribute('data-theme-pref')=='auto'
         page.locator('#more').click()
         assert page.locator('.card').count()==48
-        done=page.evaluate('Object.keys(roundOne).length')
-        for scope,count in [('sample',10),('round',done),('legacy',90-done),('all',100)]:
-            page.locator(f'[data-scope="{scope}"]').click()
-            assert page.locator('#total').inner_text()==f'{count} dự án'
-            if scope=='legacy':
-                assert page.locator('.card .code').all_text_contents()==[f'S{i:03}' for i in range(1,452,50)]
-            if scope=='sample':
-                assert page.locator('.card .code').all_text_contents()==sorted(page.evaluate('Array.from(upgraded)'))
+        samples = sorted(page.evaluate('Array.from(upgraded)'))
+        first = [f'S{i:03}' for i in range(1, 452, 50)]
+        original = page.evaluate('Object.keys(roundOne)')
+        assert len(samples) == 10 and len(original) == 80 and not set(first).intersection(original)
+        assert page.evaluate('doneCount') == 100
+        for scope, label, ids in [
+            ('sample', 'Mẫu đã nâng cấp · 10', samples),
+            ('round', 'Đợt 1 và 1b · 90', sorted(original + first)),
+            ('legacy', 'Bài cũ · 0', []),
+            ('all', 'Tất cả · 100/100 đã hoàn thiện', sorted(original + samples + first)),
+        ]:
+            button = page.locator(f'[data-scope="{scope}"]')
+            assert button.inner_text() == label
+            button.click()
+            assert page.locator('#total').inner_text() == f'{len(ids)} dự án'
+            for _ in range(24, len(ids), 24):
+                page.locator('#more').click()
+            assert page.locator('#more').is_hidden()
+            assert page.locator('.card .code').all_text_contents() == ids
+            assert page.locator('.packs').is_visible() == bool(ids)
+            assert page.locator('#packRange option').count() == (len(ids) + 24) // 25
+            if scope == 'legacy':
+                assert page.locator('#reset').is_visible()
+            if scope in ('round', 'all'):
+                cards = page.locator('.card .small').all_text_contents()
+                assert [i for i, text in zip(ids, cards) if text.endswith(' · Đợt 1b')] == first
+                assert not any('chưa hoàn thiện' in text for text in cards)
+        for code in first:
+            page.locator('#query').fill(code)
+            page.locator('.card').click()
+            page.wait_for_selector('[data-download]')
+            assert page.locator('#detail .heading .small').inner_text().startswith('Đợt 1b · ')
+            page.locator('#detail a[href="#"]').click()
+            page.wait_for_selector('#home')
+        page.locator('#reset').click()
+        assert page.locator('.card').count() == 24
         for mode in range(3):
             page.select_option('#kind',index=mode)
             with page.expect_download(timeout=60000) as item:

@@ -137,6 +137,14 @@ for (const [code, , state, list] of forecast) {
   assert.deepEqual(refs.get(code), list.split(', '));
 }
 assert.deepEqual(upgraded, pilot);
+const firstIds = new Set('S001 S051 S101 S151 S201 S251 S301 S351 S401 S451'.split(' '));
+assert.equal(completionBatch.size, 100);
+for (const id of firstIds) {
+  assert.equal(completionBatch.get(id), '1b', id);
+  assert(!roundOne[id] && !pixarArt[id], id);
+}
+for (const id of pilot) assert.equal(completionBatch.get(id), 'sample', id);
+for (const id of Object.keys(roundOne)) assert.equal(completionBatch.get(id), '1', id);
 
 const spaceUsers = [];
 
@@ -753,6 +761,26 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       const again = await play();
       if (!again.every(Boolean)) console.log('Lượt hai', p.id, again);
       assert(again.every(Boolean), p.id);
+      if (p.id === 'S201') {
+        // Một khung VM mỗi lần bấm. Kiểm lời hiện tại của từng vai, kể cả sau khi lời nhắc tắt.
+        const cart = (count) => {
+          assert.equal(+value('Số quả'), count);
+          assert.equal(+value('Tiền'), 3 * count);
+          assert.equal(d.getCustomState('Scratch.looks').text, count + ' quả');
+          assert.equal(a.getCustomState('Scratch.looks').text, 3 * count + ' nghìn đồng');
+        };
+        vm.greenFlag();
+        tick(5);
+        for (let i = 0; i < 8; i++) click(b, 1);
+        tick(2);
+        cart(8);
+        for (let i = 0; i < 10; i++) click(c, 1);
+        tick(2);
+        cart(0);
+        assert.equal(c.getCustomState('Scratch.looks').text, 'Giỏ trống rồi!');
+        tick(25);
+        cart(0);
+      }
       if (p.id === 'S305') {
         vm.greenFlag();
         tick(36);

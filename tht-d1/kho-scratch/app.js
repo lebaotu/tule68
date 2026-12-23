@@ -95,11 +95,19 @@ const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
-const statusLabel = (p) =>
-  upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id] ? 'Đợt 1' : 'Bài cũ chưa hoàn thiện';
-const doneCount = Object.keys(roundOne).length;
-document.querySelector('[data-scope="round"]').textContent = 'Đợt 1 · ' + doneCount;
-document.querySelector('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (90 - doneCount);
+const batchLabels = { sample: 'Mẫu đã duyệt', 1: 'Đợt 1', '1b': 'Đợt 1b' };
+const statusLabel = (p) => batchLabels[completionBatch.get(p.id)] ?? 'Bài cũ';
+const matchesScope = {
+  all: () => true,
+  sample: (p) => completionBatch.get(p.id) === 'sample',
+  round: (p) => ['1', '1b'].includes(completionBatch.get(p.id)),
+  legacy: (p) => !completionBatch.has(p.id),
+};
+const doneCount = catalog.length - catalog.filter(matchesScope.legacy).length;
+$('[data-scope="all"]').textContent = `Tất cả · ${doneCount}/${catalog.length} đã hoàn thiện`;
+$('[data-scope="sample"]').textContent = 'Mẫu đã nâng cấp · ' + catalog.filter(matchesScope.sample).length;
+$('[data-scope="round"]').textContent = 'Đợt 1 và 1b · ' + catalog.filter(matchesScope.round).length;
+$('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (catalog.length - doneCount);
 const scopes = document.querySelectorAll('[data-scope]');
 for (const button of scopes)
   button.onclick = () => {
@@ -117,12 +125,7 @@ function browse(more) {
   for (const button of scopes) button.setAttribute('aria-pressed', String(scope === button.dataset.scope));
   const rows = groupProjects().filter(
     (p) =>
-      (scope === 'all' ||
-        (scope === 'round'
-          ? !!roundOne[p.id]
-          : scope === 'sample'
-            ? upgraded.has(p.id)
-            : !upgraded.has(p.id) && !roundOne[p.id])) &&
+      matchesScope[scope](p) &&
       fold(p.id + ' ' + p.title).includes(fold(query.value.trim())) &&
       (!level.value || p.level === +level.value) &&
       (!grade.value || p.grade <= +grade.value) &&

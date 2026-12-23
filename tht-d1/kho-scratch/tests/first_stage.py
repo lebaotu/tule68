@@ -107,6 +107,16 @@ def check_first(page, folder, out, load, start, hit, status, canvas, wanted):
                 "vm.runtime.targets[1].direction===90 && vm.runtime.targets[1].isTouchingObject('Vạch')"
             )
         if code == "S201":
+            # Đọc hai bong bóng đang hiện. Lịch sử SAY có thể chứa số của lượt trước.
+            def check_cart(count, tag):
+                wait(f"numberOf('Số quả')==={count} && numberOf('Tiền')==={3 * count}")
+                bubbles = page.evaluate("""()=>Object.fromEntries(vm.runtime.targets.slice(1)
+                    .map(t=>[t.getName(), t.getCustomState('Scratch.looks')?.text || '']))""")
+                assert bubbles["Giỏ"] == f"{count} quả", bubbles
+                assert bubbles["Cam"] == f"{3 * count} nghìn đồng", bubbles
+                print(code, tag, count, 3 * count, bubbles, flush=True)
+                snap(tag)
+
             hit(136, -12)
             has("Giỏ trống rồi!")
             assert num("Số quả") == num("Tiền") == 0
@@ -118,6 +128,15 @@ def check_first(page, folder, out, load, start, hit, status, canvas, wanted):
             for i in range(3, -1, -1):
                 hit(136, -12)
                 assert num("Số quả") == i and num("Tiền") == 3 * i
+            for delay in (100, 50):
+                for i in range(8):
+                    hit(-136, -12, i % 2 == 1, delay)
+                check_cart(8, f"eight-{delay}")
+                for i in range(10):
+                    hit(136, -12, i % 2 == 1, delay)
+                check_cart(0, f"empty-{delay}")
+                page.wait_for_timeout(750)
+                check_cart(0, f"settled-{delay}")
             for _ in range(4):
                 hit(-136, -12, True)
             has("12 nghìn đồng")
