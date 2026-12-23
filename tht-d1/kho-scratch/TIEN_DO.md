@@ -1,6 +1,19 @@
 # Kho Scratch D1 · Tiến độ
 
-## PR #55 · Sửa theo kiểm tra của D sau 2e920bd
+## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
+
+**Chờ D nghiệm thu 10 mẫu và 80 bài Đợt 1.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).
+
+- `ecb8c56` đưa main `77a9f28` có PR #56 vào nhánh Đợt 1 sau `55bdc98` của PR #57. Giữ nguyên 19 mã/22 SVG mẫu và 51 mã/66 SVG Đợt 1, không đổi dữ liệu bài.
+- `ce6761b` sửa [hai nét đo S404](review/dot-1/S404.jpg) khi xuất trang phục. Ba hình bản đồ không đổi alpha ở 1× và 2×. Kiểm cả màu nét lẫn kết quả thả 40 m, giữ 60 m.
+- `c1f926a` tách ID màu và vùng cắt của từng SVG trên cùng trang. [Bản đồ trước và sau khi in](review/dot-1/S404-phieu.jpg) cho thấy nhãn và hai đoạn đã rõ trên cả hai trình duyệt.
+- Đối chiếu [270 SB3](review/dot-1/sb3.tsv), kiểm VM hai lượt và 133 lỗi cố ý của 90 bài. Kiểm thêm thứ tự, tên và trang phục của đối tượng gốc trong 376 trạng thái sân khấu. Dùng chuột, chạm trình duyệt và cờ xanh trên 90 bản hoàn chỉnh. Đã kiểm 14 ca đổi thẻ nhanh và 7 ca bấm lại.
+- Ráp từ cảnh mẫu bằng Scratch Blocks cho [S202, S260, S404](review/dot-1/tu-lap.jpg) và [S002, S059, S305](review/dot-1/rap-mau.jpg). S004 có hai lượt đọc sai vị trí ban đầu và S305 tự ráp có hai lượt chậm bấm. Cả hai đều đạt khi chạy riêng, giữ nguyên phép kiểm. Chưa thử cảm ứng vật lý, học sinh trực tiếp hoặc máy in giấy.
+- `npm run test:sample` đạt, gồm 400 trang Chromium và 400 trang WebKitGTK, Sáng/Tối, HS/GV. Trong đó 720 trang thuộc phạm vi 90 bài. `npm test` trả mã 1 do đúng mười bài cũ đầu nhóm trong [kế hoạch riêng](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm). Giữ nguyên ngưỡng, đã xử lý 78/88 bài thiếu kích thước và 19/20 bài cần nhập bàn phím. Còn S201 cần đổi cách nhập. Chưa triển khai 50 bài mới.
+
+## Lịch sử trước khi tích hợp PR #56 và #57
+
+### PR #55 · Sửa theo kiểm tra của D sau 2e920bd
 
 Giữ 10 mẫu và 10 bài đầu nhóm. Các mốc dưới đây tính riêng lượt sửa PR #55.
 

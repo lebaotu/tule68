@@ -1,4 +1,6 @@
-# Kết quả trên sân khấu Scratch
+# Sân khấu Scratch · 80 bài Đợt 1
+
+[Xem thêm 10 mẫu](README.md#mười-mẫu-pr-56) · [Sáu bài trọng điểm](trong-diem.jpg)
 
 Scratch GUI 5.3.0, Chromium, WebGL phần mềm. Cột thử dùng thẻ khác, vị trí lệch, bấm sai thứ tự hoặc bấm nền. Cột cuối sau khi bấm lại cờ và thực hiện thao tác trong bài. Bảng lấy biến và lời thoại từ Scratch, không thay thế kiểm âm thanh hay nét vẽ. Xem ảnh theo lô để kiểm vị trí.
 
@@ -80,7 +82,7 @@ Scratch GUI 5.3.0, Chromium, WebGL phần mềm. Cột thử dùng thẻ khác, 
 | S453 | 3 | 32 | 3 | (22, 8), dáng 1 | B |
 | S454 | 3 | 36 | 3 | (-140, -98), dáng 1 | 2 |
 | S455 | 4 | 55 | 3 | Hạt = 32, Thẻ = 4, Hạt: 16, 16 | Hạt = 48, Thẻ = 6, Hạt: 24, 24 |
-| S456 | 4 | 60 | 3 | Chuỗi = M, Xem lại thứ tự! | Chuỗi = M321, 1.5 giây, M321 |
+| S456 | 4 | 60 | 3 | Chuỗi = M, Xem lại thứ tự! | Chuỗi = M321, 3 giây, M321 |
 | S457 | 4 | 47 | 3 | Nhanh = 99 | Nhanh = 8, 8 giây, 8 |
 | S458 | 5 | 62 | 3 | I = 0 | I = 0, 4 |
 | S459 | 5 | 65 | 3 | Tổng = 0, Đạt = 0, Xem lại thứ tự! | Tổng = 24, Đạt = 2, 8 |
