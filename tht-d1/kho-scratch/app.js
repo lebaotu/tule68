@@ -96,10 +96,10 @@ const meta = (p) =>
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
 const statusLabel = (p) =>
-  upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id] ? 'Đợt 1' : 'Đợt 1b';
+  upgraded.has(p.id) ? 'Mẫu đã duyệt' : roundOne[p.id] ? 'Đợt 1' : 'Bài cũ chưa hoàn thiện';
 const doneCount = Object.keys(roundOne).length;
 document.querySelector('[data-scope="round"]').textContent = 'Đợt 1 · ' + doneCount;
-document.querySelector('[data-scope="round1b"]').textContent = 'Đợt 1b · ' + (90 - doneCount);
+document.querySelector('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (90 - doneCount);
 const scopes = document.querySelectorAll('[data-scope]');
 for (const button of scopes)
   button.onclick = () => {
