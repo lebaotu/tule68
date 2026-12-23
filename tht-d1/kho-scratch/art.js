@@ -391,7 +391,15 @@ function pixarStage(p, night) {
   return extra ? art.replace('</svg>', extra + '</svg>') : art;
 }
 function pixarCostume(p, actor, pose) {
-  return pixarCache[pixarPaths(p).actors[actor][pose]].trim();
+  const svg = pixarCache[pixarPaths(p).actors[actor][pose]].trim();
+  if (pixarArt[p.id][0][actor] !== '@ban-do') return svg;
+  // Nét ngang có khung cao 0 nên trình duyệt bỏ qua gradient objectBoundingBox.
+  // Tô đúng diện tích nét khi xuất bản đồ cho Scratch và phiếu, giữ nguyên SVG nguồn.
+  return svg.replace(
+    /<path d="M(\d+) (\d+)H(\d+)" stroke="(url\(#[\w-]+\))" stroke-width="(\d+)"\s*\/>/g,
+    (_, x, y, end, paint, width) =>
+      `<rect x="${Math.min(x, end)}" y="${y - width / 2}" width="${Math.abs(end - x)}" height="${width}" fill="${paint}"/>`,
+  );
 }
 function prop(p, i) {
   return objects[pixarArt[p.id]?.[0][i]];

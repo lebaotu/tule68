@@ -3,6 +3,23 @@
 import json, os
 
 
+def verify_map(out):
+    """S404 có thể cho đúng số mét ngay cả khi Scratch không vẽ đoạn đo."""
+    import fitz
+
+    # Hai đoạn nằm trên hàng 178 của sân khấu 480 × 360. Bỏ qua ba đầu mút.
+    for label, selected in (("start", None), ("other", 0), ("end", 1)):
+        image = fitz.Pixmap(str(out / f"S404-{label}.jpg"))
+        for side, (left, right) in enumerate(((104, 196), (224, 376))):
+            hits = 0
+            for x in range(left, right):
+                r, g, b = image.pixel(x * image.width // 480, 178 * image.height // 360)
+                red = r - g > 55 and r - b > 35
+                blue = b - r > 20 and g < 162
+                hits += red if side == selected else blue
+            assert hits >= (right - left) * 0.9, ("S404", label, side, hits)
+
+
 def check_round(page, folder, out, load, start, hit, status, canvas, wanted):
     cases = json.loads((folder / "round.json").read_text())
     page.evaluate("""()=>{window.said=[];vm.runtime.on('SAY',(t,k,s)=>{if(s)window.said.push(s)})}""")
@@ -98,6 +115,8 @@ def check_round(page, folder, out, load, start, hit, status, canvas, wanted):
         page.wait_for_timeout(100)
         result = status()
         snap("end")
+        if code == "S404":
+            verify_map(out)
         if case.get("actions"):
             # Sau khi có kết quả, chạm lại vật vừa dùng hai lần.
             _, x, y, _ = result[0][1 + case["actions"][-1]]
