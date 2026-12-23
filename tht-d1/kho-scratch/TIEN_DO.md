@@ -4,7 +4,7 @@
 
 Nhánh `grok/kho-scratch-dot-2a` tách từ `826e79a`. Hai mươi mã mới bên dưới đã qua kiểm. Chưa sửa 100 mã bài cũ. `npm test` vẫn dừng đúng ở S001, S051, S101, S151, S201, S251, S301, S351, S401, S451. Chưa mở PR. Chưa làm lô 2B.
 
-Mốc lô 1: `f547f87`.
+Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`.
 
 ### Lô 1 · 10 bài
 
