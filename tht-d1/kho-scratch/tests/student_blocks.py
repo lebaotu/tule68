@@ -499,3 +499,43 @@ recipes.update({
         ("Rô-bốt", receive("Báo"), say(label_join("Qua ", read("Đếm")))),
     ],
 })
+
+# Đợt 3B: dựng từ phiếu và cảnh mẫu trống, không nhập bất kỳ lệnh nào từ SB3 hoàn chỉnh.
+def no(condition):
+    return block("operator_not", val("OPERAND", condition))
+
+
+def pointing(name):
+    return block("sensing_of", field("PROPERTY", "x position"),
+                 val("OBJECT", name, "sensing_of_object_menu", "OBJECT"))
+
+
+recipes.update({
+    "S365": [
+        ("Giọt nước", flag, go(0, 85)),
+        ("Giọt nước", click,
+         block("control_wait_until", val("CONDITION", no(block("sensing_mousedown")))),
+         choose(cond("lt", block("sensing_mousey"), y),
+                [glide(0.5, block("sensing_mousex"), block("sensing_mousey"))])),
+    ],
+    "S326": [
+        ("Sách", flag, setv("Trang", 1), setv("Dấu", 0), setv("Lệch", 0), wear("Một")),
+        ("Bạn nhỏ", click, setv("Trang", num("add", 1, num("mod", read("Trang"), 9))), send("Đọc")),
+        ("Cú", click, setv("Dấu", read("Trang")), send("Đọc")),
+        ("Sách", click, choose(cond("gt", read("Dấu"), 0),
+                                [setv("Trang", read("Dấu")), send("Đọc")])),
+        ("Sách", receive("Đọc"), choose(cond("gt", read("Dấu"), 0),
+                                        [setv("Lệch", num("subtract", read("Trang"), read("Dấu"))), wear("Hai")],
+                                        [setv("Lệch", 0)]),
+         say(label_join("Trang ", read("Trang")))),
+    ],
+    "S015": [
+        ("Thuyền buồm", flag, go(-135, -75)),
+        ("Phao", flag, go(10, 0)),
+        ("Phao", click, block("control_repeat_until", val("CONDITION", no(block("sensing_mousedown"))),
+                              sub(block("motion_goto", val("TO", "_mouse_", "motion_goto_menu", "TO")))),
+         send("Cập")),
+        ("Thuyền buồm", receive("Cập"), block("motion_setx", val("X", pointing("Phao"))),
+         block("motion_glideto", val("SECS", 0.4), val("TO", "Phao", "motion_glideto_menu", "TO"))),
+    ],
+})

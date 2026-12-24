@@ -97,3 +97,29 @@ Mã/nhóm/mức/mục tiêu giữ theo phân bổ 500; bổ sung vai thao tác v
 - Đọc ảnh vở và thực tế màn hình: thay hình tạm nụ/hoa và giọt nước để dễ hiểu, giải phóng nhãn A/B/C và sức chứa, cả ba dòng lịch sử hiện trọn, giọt hiện trên bình. Chạy lại 4 bài GUI/VM sau sửa hình và 2 bài sau tinh chỉnh bảng. Kết quả cuối: S314/S324/S325/S326/S340/S398 ở lượt GUI2; S364/S365 ở lượt finalvis; S396/S397 ở lượt finalvis2.
 - **240 trang A4** nhóm 7/8 Chromium (80 nền, 80 đợt 2, 80 đợt 3; HS/GV sáng/tối). Đọc phiếu đợt mở rộng, kiểm đầy đủ gợi ý, tất cả 240 trang không có `undefined`. Đã kiểm ZIP/bộ lọc toàn 290, chưa WebKitGTK, máy lớp/in giấy thực tế; M chưa nghiệm thu hình.
 - Main vẫn 250; tiếp 10 bài cuối 3B S414 S421 S446 S447 S448 S474 S475 S484 S485 S486. Chỉ phát hành mốc 300 sau full VM/1200 A4/3 cảnh mẫu dựng Blockly độc lập và xác minh Pages.
+
+## Checkpoint 5 — nhóm 9/10 (thêm 10 bài cuối)
+
+| Mã | Mức | Cơ chế và đối chứng |
+|---|---:|---|
+| S414 | 1 | Bình xoay 30°, mặt nước ngang là sprite độc lập, kích thước đường cắt theo 1/cos; trở lại 100% khi đứng. |
+| S421 | 2 | Chọn giờ 0–23; mỗi lượt thêm 30 phút: kim dài 180°, kim ngắn tăng 15°, qua 23:30 về 0:00. |
+| S446 | 5 | Chọn giờ/dài 2–4 giờ, quét từng giờ mực nước (modulo 24), lịch mọi điểm xuất phát đủ ngưỡng, tàu đi nếu chuyến trọn đủ; qua đêm được kiểm. |
+| S447 | 5 | Bật/tắt từng giờ, sử dụng nắng trực tiếp rồi pin, chỉ thiếu mới lấy điện ngoài, sạc dư có giới hạn 4; lịch pin và chỉ giờ mua ngoài. |
+| S448 | 5 | Dùng dữ liệu thức ăn mùa trước để đổi số cá trước khi lấy thức ăn mùa hiện tại; lưu từng cặp, hai đường Pen cùng trục thời gian. |
+| S474 | 2 | Chọn tốc độ, hai bạn đi ngược chiều 3 nhịp, đo hiệu hai tọa độ thực sau mỗi nhịp. |
+| S475 | 2 | Kéo mực theo trục y; chỉ tính khi đổi từ ≤0 lên >0, giữ phía trên bỏ qua, chạm vạch đưa về sẵn sàng. |
+| S484 | 3 | Ba chữ số A/B/C thay đổi độc lập, C cần bằng (A+B) mod 10, khóa đổi dáng/ báo ô C cần sửa. |
+| S485 | 3 | Vé mới đánh số tăng; hai hàng FIFO, ưu tiên trước, xóa đầu hàng khi lên xe, rỗng không tạo lượt. |
+| S486 | 3 | Bốn điểm thực, xếp từ 4 xuống 1, nhóm bằng điểm cùng hạng, kế tiếp bằng số người đã xếp +1. |
+
+Giữ đúng phân bổ, mỗi bài có phiên bản cảnh mẫu/hoàn chỉnh/tìm lỗi, thử ít nhất 3 tình huống thực. Không thay 290 bài trước. Không thêm nhạc, âm thanh; hình tạm mà M có thể thay sau nghiệm thu.
+
+### Nghiệm thu checkpoint 5, toàn đợt 3B — 25/12, 03:28 ICT
+
+- 10/10 bài cuối, **195** điều kiện VM mới. Toàn bộ **300/300 bài**, **4047** điều kiện, **348** lỗi chủ đích lộ; weak/repeated/quiet/failed đều rỗng, `vat-the.cjs --check` đạt. 290 data/frames trước giữ nguyên; phạm vi chỉ Kho Scratch.
+- **40 ca đúng/đối chứng + 10 ca lỗi** trên 10 bài cuối bằng tương tác chuột/thời gian thực trong Scratch GUI. Toàn 3B: **188 ca đúng/đối chứng + 50 ca lỗi** (checkpoints 33+35+42+38+40 ca đúng). S414 góc 60°/90° và kích thước 115,47005%/100%, mặt nước ngang; S421 23:30 hai kim đúng góc 180°/-15°, 0:00, 1:30; S446 cửa sổ 22–23–0 đủ, 23–0–1–2 thiếu, quét mọi giờ, đổi chọn xóa kết quả cũ; S447 kiểm trực tiếp/pin/ngoài, ca tất cả giờ bật cần ngoài 8:2 và 18:1, pin cuối 0; công tắc cập nhật biến Bật và tư thế theo giờ; S448 hai đường Pen xanh/vàng, hai nét trục, 5 cặp mùa/thức/cá, độ trễ mùa trước; S474 hai hướng và đo x thật; S475 2 đợt chỉ khi rời ngưỡng; S484 tổng modulo 10, khóa báo cần C; S485 FIFO hai hàng, kiểm cả danh sách chưa lên và hàng rỗng; S486 1,2,2,4 và đồng hạng 1,1,1,1, 4 trang phục và điểm đúng.
+- Dựng **3 cảnh mẫu độc lập S365/S326/S015**: từ SB3 cảnh mẫu xác nhận không có chồng lệnh, nhập khối thật vào Blockly (không import project lời giải), lần lượt 2/5/4 chồng lệnh; **10/10 ca thử** sau dựng đạt. Hồi quy đúng/lỗi riêng của cả ba cũng đạt.
+- **1200 trang A4** (60 PDF, 20 trang/tệp, 400 nền + 400 đợt 2 + 400 đợt 3, sáng/tối HS/GV). Đã bắt giáo án S447 tràn 1 trang: tách worker Dư/Thiếu nắng để khối lệnh rõ, cân vị trí chia cột chỉ riêng phiếu S447, giữ toàn bộ hướng dẫn/khối. S414 sửa nhãn reporter hướng (không phải tọa độ x); chạy lại S414/S447 GUI, VM và full300/1200 trang sau chỉnh. Trang S447 đủ gợi ý, trang tiếp theo S448 đúng, không có chữ undefined trên toàn 1200 trang. Kiểm ZIP/bộ lọc toàn kho đạt.
+- Hình học và bố cục đã đọc ảnh thật: bảng/thông tin S446, 6 hàng pin S447, 5 hàng mùa và hai đường trục S448, vé A/B và xếp hạng đọc được. Giữ hình M đã duyệt, hình bổ sung tạm chờ M. Không tạo nhạc/âm thanh.
+- Chưa thử máy lớp/Windows thực, WebKitGTK hoặc in giấy thật. Nghiệm thu này là VM/Chromium/Blockly kỹ thuật. Phát hành 300 theo ủy quyền của thầy ngày 24/12, chỉ gộp đúng cây đã kiểm và xác minh Pages trước báo trang chính thức.

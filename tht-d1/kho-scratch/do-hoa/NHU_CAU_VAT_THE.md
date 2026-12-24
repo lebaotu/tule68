@@ -38,7 +38,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | ban | Bàn | Chưa có | S412, S444 |
 | banh | Bánh | Chưa có | S212, S236 |
 | hoa-nu | Hoa | Chưa có | S364 |
-| nuoc-dot-ba | Giọt nước | Chưa có | S365, S397 |
+| nuoc-dot-ba | Giọt nước | Chưa có | S365, S397, S448, S475 |
 | hoa-vang | Hoa | Chưa có | S314 |
 | hoa-giong | Hoa | Chưa có | S396 |
 | binh-so | Bình | Chưa có | S397 |
@@ -47,7 +47,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | the-three | Thẻ 3 | Chưa có | S398 |
 | bo-so | Bộ số | Chưa có | S227 |
 | hoa-mat | Hoa | Chưa có | S238 |
-| binh | Bình | Chưa có | S216, S224, S232, S240, S248, S275, S285, S414, S425, S433, S441 |
+| binh | Bình | Chưa có | S216, S224, S232, S240, S248, S275, S285, S425, S433, S441 |
 | bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S265, S273, S289, S297, S313, S321, S329, S345 |
 | chay | Nút Chạy | Đã có | S014, S286, S382 |
 | co | Cờ đỉnh | Đã có | S011, S020, S027, S035, S043, S163, S171, S179, S187, S195, S394, S435, S474 |
@@ -60,8 +60,8 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | la-thap | Lá nhỏ | Chưa có | S016 |
 | lop-da | Lớp đá | Chưa có | S088 |
 | ngoc-quy | Ngọc quý | Chưa có | S088 |
-| la-cao | Lá sen | Chưa có | S016, S114, S279 |
-| la | Lá sen | Chưa có | S024, S032, S040, S048, S130, S146, S165, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
+| la-cao | Lá sen | Chưa có | S016, S114, S279, S448 |
+| la | Lá sen | Chưa có | S024, S032, S040, S048, S130, S146, S165, S311, S319, S327, S343, S363, S371, S427, S432, S440 |
 | vong-bao | Vòng báo | Chưa có | S313 |
 | bong-nho | Bóng nhỏ | Chưa có | S345 |
 | thanh-chan | Thanh chắn | Chưa có | S345 |
@@ -70,7 +70,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | mat-gio-tron | Mặt giờ tròn | Chưa có | S413 |
 | cot-bong | Cột bóng | Chưa có | S435 |
 | canh-cay | Cành cây | Chưa có | S427 |
-| mat-dong-ho | Mặt đồng hồ | Chưa có | S213, S473 |
+| mat-dong-ho | Mặt đồng hồ | Chưa có | S213, S421, S473 |
 | moc-phai | Mốc phải | Chưa có | S226 |
 | may | Mây | Chưa có | S119, S324, S381 |
 | may-duoi | Mây dưới | Chưa có | S324 |
@@ -78,7 +78,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S187, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S429, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378, S386 |
-| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S181, S197, S216, S224, S232, S248, S267, S275, S283, S285, S291, S299, S373, S379, S389, S414, S419, S424, S443, S448, S449, S475 |
+| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S181, S197, S216, S224, S232, S248, S267, S275, S283, S285, S291, S299, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S325 |
 | phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S317, S325, S333, S341, S349, S392, S422, S430, S438, S446, S467, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S480, S488, S496 |
@@ -93,7 +93,16 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | trung | Trứng | Chưa có | S416, S432, S440 |
 | truong | Trường học | Đã có | S018, S026, S042, S050, S111, S166, S177, S182, S190, S198, S229, S271, S436, S444, S465, S466, S473, S490, S497 |
 | ve-a | Vé A | Đã có | S065, S096, S215, S223, S231, S239, S395, S461, S485 |
-| ve-b | Vé B | Đã có | S073, S469, S477 |
+| ve-b | Vé B | Đã có | S073, S469, S477, S485 |
+| binh-nghieng | Bình | Chưa có | S414 |
+| mat-nuoc | Mặt nước | Chưa có | S414 |
+| kim-dai | Kim dài | Chưa có | S421 |
+| kim-ngan | Kim ngắn | Chưa có | S421 |
+| vach-nguong | Vạch ngưỡng | Chưa có | S475 |
+| o-a | Ô A | Chưa có | S484 |
+| o-b | Ô B | Chưa có | S484 |
+| o-c | Ô C | Chưa có | S484 |
+| the-hang | Bộ thẻ hạng | Chưa có | S486 |
 
 
 ## Nhân vật dùng lại

@@ -121,3 +121,22 @@ Giữ chữ số dễ đọc, không đặt monitor lên tâm thẻ. S238 cần 
 | sach / thu | Sách / Lá thư | giữ khung cũ | giữ tâm | nút tìm dấu trang / đổi số thư; giữ vùng bấm | S326, S340 | Dùng lại hình tạm |
 
 Đừng đổi tên trang phục Hoa vàng; block kiểm số trang phục 2, không dùng màu phông. Mây phải giữ hai tâm chuyển động ngang. Hàng S340 tách khách đã xong xuống hàng dưới, giữ nút thư dưới giữa và danh sách không che người bấm. S396 không che chữ số mùa; S397 giữ ký hiệu sức chứa không thay dù nước thay đổi. S398 chỉ hiện mẫu một khoảng thời gian; thẻ riêng vẫn còn, không để danh sách mẫu lộ. Hình tạm, không thay hình đã duyệt, không thêm âm thanh.
+
+## Đợt 3B — checkpoint 5, nhóm 9/10
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| binh-nghieng | Bình | 140×140 | 70,70 | thành trong x=±40, bình xoay quanh tâm, mặt nước là sprite riêng | S414 | Tạm, chờ M |
+| mat-nuoc | Mặt nước | 80×8 | 40,4 | đường ngang ở tâm bình; độ dài đổi theo cos, không xoay | S414 | Tạm, chờ M |
+| mat-dong-ho | Mặt đồng hồ | 146×146 | 73,73 | mặt số đứng yên; hai kim cùng tâm | S421 | Dùng tạm 3A |
+| kim-dai / kim-ngan | Kim dài / Kim ngắn | 146×146 | 73,73 | xanh dài, nâu ngắn, mặc định hướng phải; kích cỡ 80/55 | S421 | Tạm, chờ M |
+| phao | Phao | giữ khung cũ | giữ tâm | nút rà chuyến; tàu lướt khi đủ nước | S446 | Dùng tạm Đợt 2 |
+| cong | Công tắc | giữ khung cũ | giữ tâm | bật/tắt đèn từng ô giờ | S447 | Dùng tạm Đợt 2 |
+| nuoc-dot-ba / la-cao | Giọt nước / Lá sen | 48×64 / 96×60 | 24,32 / 48,30 | báo thức ăn và nút đổi mùa; vẽ trục, không che đường đồ thị | S448 | Dùng tạm 3B |
+| co | Cờ đỉnh | giữ khung cũ | giữ tâm | nút đi hai hướng, chừa hành lang y=25 | S474 | Dùng lại |
+| nuoc-dot-ba / vach-nguong | Giọt nước / Vạch ngưỡng | 48×64 / 156×24 | 24,32 / 78,12 | giọt kéo dọc qua vạch y=0, vạch cố định ở lớp sau | S475 | Tạm, chờ M |
+| o-a / o-b / o-c | Ô A/B/C | 82×60 | 41,30 | độc lập, chữ số hiện ở biến A/B/C | S484 | Tạm, chờ M |
+| ve-a / ve-b | Vé A/B | 88×60 | 44,30 | A ưu tiên, B thường, vùng bấm tách 2 hàng | S485 | Dùng lại |
+| the-hang | Bộ thẻ hạng | 82×60 | 41,30 | 4 mặt A/B/C/D; điểm thực nằm trong danh sách ĐiểmL | S486 | Tạm, chờ M |
+
+S414 chiều dài mặt nước phải cắt đúng hai thành, không gắn chung trang phục để xoay cùng bình. S421 mặt số bất động, kim dài và ngắn tách rời, không đổi tâm; phút 30 là nửa vòng, kim ngắn 15°. S446 không che bảng chuyến và danh sách giờ an toàn, S447 phải đọc được lịch ngoài và pin. S448 giữ hai đường xanh/vàng cùng trục, không đổi dữ liệu/logic khi thay hình. S484/485/486 giữ nhãn vùng bấm, danh sách số và kết quả thật. Toàn bộ hình bổ sung là tài nguyên tạm chờ M, không thêm âm thanh.
