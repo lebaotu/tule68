@@ -72,3 +72,28 @@ Mô-đun nguồn riêng; không thay nội dung 270 dự án trước. Giữ mã
 - Scratch GUI Chromium: **42 ca đúng/đối chứng + 10 ca lỗi** trên ứng viên cuối. S227 kiểm 3 mặt thẻ; S238 kiểm bông đồng hạng theo cỡ/màu; S277 độ sáng thật -45/20/70; S278 tư thế xác nhận; S279 kéo vào/rời và trung gian; S286 3 lần bấm dồn lúc đang lướt chỉ tính 1. S287 giữ 2 nhịp 1,09s, giữ đủ 3 nhịp 1,75s, hai lần giữ rời nhau không cộng (lần cuối 1,10s); kéo ra ngoài cũng đặt lại. Đo thời gian thật, chạy mô phỏng tách riêng.
 - **240 trang A4** nhóm 5/6 Chromium (80 nền, 80 đợt 2, 80 đợt 3; HS/GV sáng/tối), bộ lọc và ZIP toàn 280 đạt. Đã đọc phiếu thực, sửa gợi ý 4 bài thiếu dấu phân tách, sửa lỗi chủ đích S246 đúng phép trừ Dùng, chạy lại S246 GUI/VM và toàn bộ hồi quy/in. Thêm kiểm gợi ý nguồn đầy đủ và không còn chữ undefined trong phiếu; cả 240 trang đều sạch.
 - Main vẫn 250. Chưa kiểm WebKitGTK, thiết bị lớp học, máy in thật; đồ họa M chưa nghiệm thu. Tiếp checkpoint 4: S314 S324 S325 S326 S340 S364 S365 S396 S397 S398. Chỉ phát hành khi nghiệm thu đủ 300.
+
+## Checkpoint 4 — nhóm 7/8 (thêm 10 bài)
+
+| Mã | Mức | Cơ chế và ca kiểm |
+|---|---:|---|
+| S314 | 1 | Hai hoa khác màu, đọc số trang phục native: chỉ hoa vàng (2) cộng mật; hoa khác không tính. |
+| S324 | 2 | Kéo Chim sẻ thật vào khe giữa hai mây trôi ngược chiều; khoảng cách 45 bước, đồng hồ số giây an toàn liên tiếp đặt lại khi chạm, cờ Chạm ghi nhận. |
+| S325 | 2 | Phao mở cổng 3 giây; thuyền lướt 1,2 giây, phải mở cả lúc khởi hành lẫn qua hết, về bờ khi trễ. Worker cổng độc lập, không gia hạn do bấm dồn. |
+| S326 | 2 | Lật trang 1–9, lưu dấu trang đang đọc, hiệu lệch, quay lại chính xác hoặc không đổi nếu chưa có dấu. |
+| S340 | 4 | Ba khách/thư tương ứng; chỉ phục vụ đầu hàng đúng thư khi còn giờ, khách đã xử lý đổi hàng, ghi riêng đúng/sai/hết giờ. |
+| S364 | 1 | Mỗi lần bấm tưới một nụ; đủ ba nụ thành luống, chuyển nụ về 0, hoa đổi dáng, chỉ nhận trong 60s thực. |
+| S365 | 1 | Kéo giọt xuống nhánh thấp, so y đích với y thật, khi thả chỉ lướt nếu thấp hơn; không chảy ngược. |
+| S396 | 5 | Ba giống cần 1/2/3 mùa, một lần trồng/mùa, lưu hạn từng hạt; tới hạn xóa hạt và đánh dấu hoa nở cùng mùa, giữ kỷ lục đồng nở. |
+| S397 | 5 | Chọn thứ tự ba bình sức chứa 9/6/12, không dùng lại bình; hao 2, hứng lại 1 khi có chỗ, tính tràn, lướt giọt và ghi lượng còn từng chặng. |
+| S398 | 5 | Mẫu hiện rồi ẩn, bấm thẻ theo thứ tự, dài thêm khi đủ; từ vị trí 4 thêm ngẫu nhiên, giữ tiền tố. Sai quay lại dãy đã thuộc, ôn không tăng kỷ lục. |
+
+Mã/nhóm/mức/mục tiêu giữ theo phân bổ 500; bổ sung vai thao tác và hình tạm cho vật thể. Generator thêm reporter số trang phục Scratch native, không đổi các bài trước. Không thêm nhạc hoặc âm thanh.
+
+### Nghiệm thu checkpoint 4 — 25/12, 02:22 ICT
+
+- 10/10 dự án mới, **151** điều kiện VM. Hồi quy **290/290**, **3852** điều kiện, **338** lỗi chủ đích, weak/repeated/quiet/failed đều rỗng. `vat-the.cjs --check` đạt; 280 data/frames trước giữ nguyên.
+- Scratch GUI Chromium: **38 ca đúng/đối chứng + 10 ca lỗi** trên ứng viên cuối. S314 kiểm trang phục đỏ/vàng; S324 kéo qua khe và vào từng mây thật; S325 kiểm mở đúng giờ, chưa mở, đã khép và khép giữa lúc lướt; S340 sai khách/sai thư, hết 5 giây thật, giao lần lượt. S364 kiểm đủ 3 nụ và chờ 60,2 giây thật, bấm sau hết giờ không tính. S365 kéo hai nhánh và thử lên dốc bị từ chối. S396 đồng nở ba giống đúng kỳ, chặn trồng trùng và đánh dấu riêng từng bông. S397 kiểm lượng 5 hoặc 4 tùy thứ tự, cân bằng nước, vị trí giọt và chặn chọn lặp; S398 kiểm đúng, sai, ôn, tăng đến mẫu 4 thẻ.
+- Đọc ảnh vở và thực tế màn hình: thay hình tạm nụ/hoa và giọt nước để dễ hiểu, giải phóng nhãn A/B/C và sức chứa, cả ba dòng lịch sử hiện trọn, giọt hiện trên bình. Chạy lại 4 bài GUI/VM sau sửa hình và 2 bài sau tinh chỉnh bảng. Kết quả cuối: S314/S324/S325/S326/S340/S398 ở lượt GUI2; S364/S365 ở lượt finalvis; S396/S397 ở lượt finalvis2.
+- **240 trang A4** nhóm 7/8 Chromium (80 nền, 80 đợt 2, 80 đợt 3; HS/GV sáng/tối). Đọc phiếu đợt mở rộng, kiểm đầy đủ gợi ý, tất cả 240 trang không có `undefined`. Đã kiểm ZIP/bộ lọc toàn 290, chưa WebKitGTK, máy lớp/in giấy thực tế; M chưa nghiệm thu hình.
+- Main vẫn 250; tiếp 10 bài cuối 3B S414 S421 S446 S447 S448 S474 S475 S484 S485 S486. Chỉ phát hành mốc 300 sau full VM/1200 A4/3 cảnh mẫu dựng Blockly độc lập và xác minh Pages.

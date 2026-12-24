@@ -405,4 +405,132 @@ gestures:[T([{hold:{x:0,y:0,actor:3,until:{Giữ:2}}},D(.3)],{Giữ:0,Mở:0,Bá
 bug:s=>({path:findPath(s,r=>r[0]==='either'&&r[1]?.[1]?.[1]==='Giữ').concat(3,0),kind:'variable',wrong:S('Giữ',1)}),criteria:['Giữ cửa theo chuột thật, đếm từng nửa giây','Thả hoặc ra vùng cửa đặt lại toàn bộ tiến độ','Ổ khóa chỉ mở sau 3 nhịp liền, không cộng dồn hai lần','Chờ đủ lâu · không xóa đủ tiến độ','Đặt Giữ=1 thay vì 0 khi rời tay sớm.'],hint:'Đổi thời gian:Thử yêu cầu 4 nhịp liên tục.',printCompact:true
 }
 
+,
+{
+id:'S314',bg:'khu-vuon',positions:[[-150,-100],[150,-100],[-120,10]],sizes:[27,28,85],vars:['Mật'],guide:'Bấm vào từng bông. Chỉ hoa vàng bên phải cho mật; hoa đỏ không cho mật. Hoa báo màu vàng, cờ xanh dựng lại. Đếm số lượt lấy mật đúng.',
+scripts:[
+[0,['flag'],S('Mật',0)],
+[2,['flag'],['go',-120,10],['wear','Một'],['clone','_myself_'],['go',120,10],['wear','Hai']],
+[2,['click'],['if',E(['costume','number'],2),[C('Mật',1),['say','Hoa vàng!']]]]
+],
+gestures:[T([P(120,10,'Hoa')],{Mật:1,flowerCount:2,say:'Hoa vàng!'}),T([P(-120,10,'Hoa'),P(-120,10,'Hoa')],{Mật:0,flowerCount:2}),T([P(120,10,'Hoa'),P(120,10,'Hoa')],{Mật:2})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[0]==='costume',E(['costume','number'],1),'condition'),criteria:['Hai hoa có màu khác nhau, nhận bấm riêng','Chỉ cộng mật khi bấm hoa vàng','Hoa báo đúng và cờ xanh xóa số mật','Hoa vàng · chọn nhầm bông','So số trang phục=1 thay vì 2.'],hint:'Đổi vị trí:Đổi trang phục vàng thành số 1 và sửa điều kiện.'
+},
+{
+id:'S324',bg:'dong-co',positions:[[-170,0],[160,-110],[-60,60],[60,-60]],sizes:[24,25,65,65],vars:['Chạm','Bay'],guide:'Giữ kéo Chim sẻ qua khoảng giữa hai đám mây. Mây trên trôi sang phải, mây dưới trôi sang trái rồi quay về đầu. Nếu vào gần tâm mây dưới 45 bước, lượt bay bị đánh dấu chạm. Bay hiển thị số giây liên tiếp không chạm, làm tròn; chạm đặt lại đồng hồ về 0. Cờ xanh bắt đầu lại.',
+scripts:[
+[0,['flag'],['go',-170,0],S('Chạm',0),['loop',[['if',or(L(['distance','Mây'],45),L(['distance','Mây dưới'],45)),[S('Chạm',1),['reset']]],S('Bay',['round',['timer']])]]],
+[0,['click'],['until',not(['pressed']),[['goMouse','_mouse_']]]],
+[2,['flag'],['loop',[['go',-60,60],['glide',2,60,60]]]],
+[3,['flag'],['loop',[['go',60,-60],['glide',2,-60,-60]]]]
+],
+gestures:[T([{drag:[[-170,0],[-100,0],[0,0],[150,0]],startActor:0}],{Chạm:0,x:150,y:0}),T([{drag:[[-170,0],[-50,0],[0,60],[0,60],[0,60]],startActor:0},D(2.4)],{Chạm:1,x:0,y:60}),T([{drag:[[-170,0],[-50,0],[0,-60],[0,-60]],startActor:0},D(2.4)],{Chạm:1,x:0,y:-60})],
+bug:s=>bad(s,r=>r[0]==='<'&&r[1]?.[1]==='Mây',G(['distance','Mây'],45),'condition'),criteria:['Hai mây trôi ngược chiều thật','Kéo chim, xét khoảng cách tới cả hai mây','Đo giây an toàn liên tiếp bằng đồng hồ, chạm mây thì xóa','Né mây · so ngược khoảng cách','Đổi dấu nhỏ hơn của mây trên thành lớn hơn.'],hint:'Đường bay:Đổi độ cao mây và thử tìm khe giữa.'
+},
+{
+id:'S325',bg:'bien-dao',positions:[[-140,0],[155,-120],[0,65],[0,-65]],sizes:[28,26,65,65],vars:['Mở','Qua'],guide:'Bấm Phao trên mở cổng trong 3 giây, phao trên đổi dáng; bấm lại lúc mở không kéo dài giờ. Bấm thuyền khi cổng mở: thuyền lướt qua giữa hai phao, cần 1,2 giây. Nếu cổng đã khép lúc thuyền qua hết thì không tính Qua. Cờ xanh đưa thuyền về bờ.',
+scripts:[
+[2,['flag'],S('Mở',0),S('Qua',0),['wear','Một']],
+[0,['flag'],['go',-140,0]],
+[2,['click'],['if',E(V('Mở'),0),[S('Mở',1),['together','Cổng']]]],
+[2,['receive','Cổng'],['wear','Hai'],['wait',3],S('Mở',0),['wear','Một']],
+[0,['click'],['if',E(V('Mở'),1),[['glide',1.2,140,0],['either',E(V('Mở'),1),[S('Qua',1),['say','Qua trọn']],[['go',-140,0]]]]]]
+],
+gestures:[T([H(2),H(0),D(1.4)],{Qua:1,x:140,say:'Qua trọn'}),T([H(0),D(.4)],{Qua:0,x:-140,Mở:0}),T([H(2),D(3.4),H(0)],{Qua:0,x:-140,Mở:0,thirdWear:1,fourthWear:1}),T([H(2),D(2),H(0),D(1.5)],{Qua:0,x:-140,Mở:0})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[1]==='Mở'&&r[2]===1,E(V('Mở'),0),'condition'),criteria:['Phao mở có thời gian thật và đổi dáng','Thuyền chỉ đi lúc cổng mở','Kiểm cổng còn mở khi thuyền qua hết, thất bại về bờ','Cổng nước · bơi khi đóng','Đảo điều kiện mở lúc bắt đầu.'],hint:'Canh khó:Giảm thời gian mở còn 2 giây.'
+},
+{
+id:'S326',bg:'lop-hoc',positions:[[-145,15],[145,10],[0,-25]],sizes:[30,30,85],vars:['Trang','Dấu','Lệch'],guide:'Bấm Bạn nhỏ lật trang 1..9, qua 9 về 1. Bấm Cú để đặt dấu ở trang đang đọc. Bấm Sách để trở về đúng dấu, nếu chưa có dấu không đổi trang. Sau khi lật, Lệch là Trang trừ Dấu; khi tìm lại, Lệch=0.',
+scripts:[
+[2,['flag'],S('Trang',1),S('Dấu',0),S('Lệch',0),['wear','Một']],
+[1,['click'],S('Trang',A(1,['mod',V('Trang'),9])),['send','Đọc']],
+[0,['click'],S('Dấu',V('Trang')),['send','Đọc']],
+[2,['click'],['if',G(V('Dấu'),0),[S('Trang',V('Dấu')),['send','Đọc']]]],
+[2,['receive','Đọc'],['either',G(V('Dấu'),0),[S('Lệch',M(V('Trang'),V('Dấu'))),['wear','Hai']],[S('Lệch',0)]],['say',J('Trang ',V('Trang'))]]
+],
+gestures:[T([H(1),H(0),H(1),H(2)],{Trang:2,Dấu:2,Lệch:0,thirdWear:2,say:'Trang 2'}),T([H(1),H(1),H(2)],{Trang:3,Dấu:0,Lệch:0}),T([H(0),H(1),H(1)],{Trang:3,Dấu:1,Lệch:2}),T([H(1),H(0),H(1),H(0),H(1),H(2)],{Trang:3,Dấu:3,Lệch:0})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Trang'&&r[2]?.[1]==='Dấu',S('Trang',1)),criteria:['Lật trang theo vòng 1–9','Đặt dấu lấy đúng Trang đang đọc, báo khoảng lệch','Tìm lại đúng dấu, chưa đặt dấu thì không đổi','Dấu trang · luôn về trang 1','Thay dấu bằng 1 lúc tìm lại.'],hint:'Đổi sách:Thử 12 trang và kiểm khi qua trang cuối.'
+},
+{
+id:'S340',bg:'san-truong',positions:[[-105,25],[5,25],[115,25],[0,-105]],sizes:[29,25,28,78],vars:['Đầu','Thư','Đúng','Sai','Hết','Chọn','Báo'],hiddenVars:['Chọn'],lists:{Dãy:[]},visibleLists:{Dãy:[320,10,145,105]},guide:'Hàng khách 1 Bạn nhỏ, 2 Chim sẻ, 3 Rô-bốt; mỗi khách cần thư có số tương ứng. Bấm Lá thư đổi số 1..3; bấm khách để giao. Chỉ đúng đầu hàng và đúng số trong 5 giây kể từ lượt khách mới được nhận. Nếu hết 5 giây, khách rời xuống hàng dưới, tới lượt người sau. Đếm số đúng và lưu kết quả từng khách.',
+scripts:[
+[3,['flag'],S('Đầu',1),S('Thư',1),S('Đúng',0),S('Sai',0),S('Hết',0),S('Báo','Khách 1'),['wipe','Dãy'],['send','Dời'],['reset'],['loop',[['if',G(['timer'],5),[['if',L(V('Đầu'),4),[C('Hết',1),['push',J(V('Đầu'),': hết giờ'),'Dãy'],['send','Sau']]]]],['wait',.1]]]],
+[3,['click'],S('Thư',A(1,['mod',V('Thư'),3])),['say',V('Thư')]],
+[0,['click'],S('Chọn',1),['send','Giao']],
+[1,['click'],S('Chọn',2),['send','Giao']],
+[2,['click'],S('Chọn',3),['send','Giao']],
+[3,['receive','Giao'],['if',not(or(G(V('Đầu'),3),G(['timer'],5))),[['either',or(not(E(V('Chọn'),V('Đầu'))),not(E(V('Thư'),V('Đầu')))),[C('Sai',1),S('Báo','Sai lượt/thư')],[C('Đúng',1),['push',J(V('Đầu'),': đúng'),'Dãy'],['send','Sau']]]]]],
+[3,['receive','Sau'],C('Đầu',1),['reset'],S('Báo','Tiếp theo'),['send','Dời']],
+[0,['receive','Dời'],['either',G(V('Đầu'),1),[['go',-105,-45]],[['go',-105,25]]]],
+[1,['receive','Dời'],['either',G(V('Đầu'),2),[['go',5,-45]],[['go',5,25]]]],
+[2,['receive','Dời'],['either',G(V('Đầu'),3),[['go',115,-45]],[['go',115,25]]]]
+],
+gestures:[T([H(1),H(0),H(3),H(1)],{Đầu:3,Đúng:2,Sai:1,Hết:0,list:'1: đúng,2: đúng'}),T([H(3),H(0)],{Đầu:1,Đúng:0,Sai:1}),T([D(5.5)],{Đầu:2,Hết:1,Đúng:0,list:'1: hết giờ',y:-45}),T([H(0),H(3),H(1),H(3),H(2)],{Đầu:4,Đúng:3,Hết:0,list:'1: đúng,2: đúng,3: đúng'})],
+bug:s=>bad(s,r=>r[0]==='not'&&r[1]?.[1]?.[1]==='Chọn',E(V('Chọn'),V('Đầu')),'condition'),criteria:['Khách đã xong chuyển xuống hàng dưới; Đầu chỉ khách tiếp theo','Chỉ giao đúng khách và đúng số thư; sai không nhảy hàng','Đếm đúng/sai/hết giờ, lịch sử không đếm lặp','Chuyển thư · đảo thứ tự','Đảo kiểm tra chọn đúng khách đầu.'],hint:'Thêm khách: Thử 4 khách và mỗi khách có thời gian khác nhau.',printCompact:true
+},
+{
+id:'S364',bg:'khu-vuon',positions:[[-150,-95],[150,-95],[0,15]],sizes:[26,29,90],vars:['Nụ','Luống'],guide:'Mỗi lần bấm Hoa tưới một nụ. Đủ 3 nụ thì hoàn thành một luống, chuyển sang luống mới. Vườn chỉ nhận tưới trong 60 giây kể từ cờ xanh; hết phút xem số luống nở. Không cần âm thanh.',
+scripts:[
+[2,['flag'],S('Nụ',0),S('Luống',0),['reset'],['wear','Một']],
+[2,['click'],['if',L(['timer'],60),[C('Nụ',1),['if',E(V('Nụ'),3),[C('Luống',1),S('Nụ',0),['wear','Hai']]]]]]
+],
+gestures:[T([H(2),H(2),H(2)],{Nụ:0,Luống:1,thirdWear:2}),T([H(2),H(2)],{Nụ:2,Luống:0,thirdWear:1}),T([H(2),H(2),H(2),H(2)],{Nụ:1,Luống:1}),T([H(2),D(60.2),H(2)],{Nụ:1,Luống:0})],
+bug:s=>bad(s,r=>r[0]==='='&&r[2]===3,E(V('Nụ'),2),'condition'),criteria:['Mỗi lần tưới cộng một nụ trong thời gian cho phép','Đủ ba nụ, chuyển luống và xóa nụ cũ','Số luống đúng, hết 60 giây không tăng','Vườn một phút · nở sớm','So Nụ=2 thay vì 3.'],hint:'Luống lớn: Thử mỗi luống 4 nụ.'
+},
+{
+id:'S365',bg:'ao-sen',positions:[[-165,-5],[165,-85],[0,85]],sizes:[27,27,62],vars:[],guide:'Giọt ở nguồn y=85. Giữ kéo giọt tới bên Ếch (nhánh y=-5) hoặc bên Cá (hồ y=-85). Khi thả, giọt chỉ lướt tới điểm đặt nếu y mới thấp hơn y cũ; nhánh cao hơn không nhận. Có thể đi từ Ếch xuống Cá, nhưng không ngược lại. Cờ xanh đưa giọt về nguồn.',
+scripts:[
+[2,['flag'],['go',0,85]],
+[2,['click'],['waitFor',not(['pressed'])],['if',L(['my'],['height']),[['glide',.5,['mx'],['my']]]]]
+],
+gestures:[T([{drag:[[0,85],[-60,40],[-130,-5]],startActor:2},D(.7),{drag:[[-130,-5],[0,-40],[130,-85]],startActor:2},D(.7)],{thirdX:130,thirdY:-85}),T([{drag:[[0,85],[0,100],[30,110]],startActor:2},D(.7)],{thirdX:0,thirdY:85}),T([{drag:[[0,85],[60,0],[130,-85]],startActor:2},D(.7),{drag:[[130,-85],[0,-45],[-130,-5]],startActor:2},D(.7)],{thirdX:130,thirdY:-85})],
+bug:s=>bad(s,r=>r[0]==='<'&&r[1]?.[0]==='my',G(['my'],['height']),'condition'),criteria:['Chọn nhánh bằng kéo giọt thật','So độ cao đích và giọt, chỉ chảy xuống thấp','Đã xuống hồ không chảy ngược; cờ xanh về nguồn','Giọt nước · so ngược độ cao','Đổi dấu < thành > ở điều kiện y.'],hint:'Thêm nhánh:Thử thêm điểm trung gian y=40.'
+},
+{
+id:'S396',bg:'khu-vuon',positions:[[-160,-100],[155,-100],[0,-120],[-120,10],[0,105]],sizes:[28,28,28,80,60],vars:['Mùa','Giống','Đã trồng','Nở','Kỷ lục','i','Ngày','Báo'],hiddenVars:['i','Ngày','Giống'],lists:{Hạt:[],Hạn:[],Dãy:[],Tên:['A','B','C'],Kỳ:[1,2,3]},visibleLists:{Dãy:[320,8,145,125]},guide:'Ba giống A/B/C cần 1/2/3 mùa để nở. Bấm hoa tương ứng để trồng, mỗi mùa chỉ được một hạt. Bấm Thẻ số qua mùa sau: tính hạn = mùa trồng + số mùa cần, chỉ những hạt đến hạn mới nở, xóa hạt đã nở. Dãy ghi tên giống nở trong mùa, kỷ lục ghi số nở cùng một mùa. Mốc vàng báo lịch hạt còn chờ.',
+scripts:[
+[2,['flag'],S('Mùa',1),S('Đã trồng',0),S('Nở',0),S('Kỷ lục',0),S('Giống',''),S('Báo','Trồng'),['wipe','Hạt'],['wipe','Hạn'],['wipe','Dãy']],
+[3,['flag'],['go',-120,10],['wear','Một'],['clone','_myself_'],['go',0,10],['wear','Hai'],['clone','_myself_'],['go',120,10],['wear','Ba']],
+[3,['click'],['either',E(V('Đã trồng'),0),[S('i',A(2,['round',['/',['pos'],120]])),S('Giống',I(V('i'),'Tên')),S('Ngày',A(V('Mùa'),I(V('i'),'Kỳ'))),['push',V('Giống'),'Hạt'],['push',V('Ngày'),'Hạn'],S('Đã trồng',1),S('Báo',J(V('Giống'),J(' nở mùa ',V('Ngày'))))],[S('Báo','Mùa này đã trồng')]]],
+[2,['click'],C('Mùa',1),S('Đã trồng',0),S('Nở',0),['wipe','Dãy'],S('i',['length','Hạt']),['repeat',['length','Hạt'],[['if',E(I(V('i'),'Hạn'),V('Mùa')),[C('Nở',1),['push',I(V('i'),'Hạt'),'Dãy'],['del',V('i'),'Hạt'],['del',V('i'),'Hạn']]],C('i',-1)]],['if',G(V('Nở'),V('Kỷ lục')),[S('Kỷ lục',V('Nở'))]],S('Báo',J('Nở: ',V('Nở'))),['send','Hội']],
+[1,['receive','Hội'],['say',J('Mùa ',V('Mùa'))],['either',G(V('Nở'),0),[['wear','Hai']],[['wear','Một']]]],
+[4,['click'],['say',J('Còn hạt: ',['length','Hạt'])]],
+[0,['receive','Hội'],['say',J('Kỷ lục: ',V('Kỷ lục'))]],
+[3,['receive','Hội'],['either',['contains',I(A(2,['round',['/',['pos'],120]]),'Tên'),'Dãy'],[['effect','brightness',35]],[['effect','brightness',0]]]]
+],
+gestures:[T([P(120,10,'Hoa'),H(2),P(0,10,'Hoa'),H(2),P(-120,10,'Hoa'),H(2)],{Mùa:4,Nở:3,'Kỷ lục':3,list:'A,B,C',bloomedFlowers:'-120,0,120'}),T([P(-120,10,'Hoa'),P(120,10,'Hoa'),H(2)],{Mùa:2,Nở:1,'Kỷ lục':1,list:'A',bloomedFlowers:'-120'}),T([P(120,10,'Hoa'),H(2),H(2)],{Mùa:3,Nở:0,'Kỷ lục':0,list:''}),T([P(-120,10,'Hoa'),H(2),H(2)],{Mùa:3,Nở:0,'Kỷ lục':1,list:''})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Ngày',S('Ngày',A(V('Mùa'),1))),criteria:['Ba giống có hạn nở khác, một hạt mỗi mùa','Lưu từng hạn; sang mùa kiểm từng hạt, xóa đã nở','Nở đồng thời nếu trồng lệch, lịch sử kỷ lục không giảm','Hội mùa · mọi giống nở cùng kỳ','Bỏ kỳ riêng, luôn cộng 1.'],hint:'Mùa thứ tư:Thêm giống D cần 4 mùa.',printCompact:true
+},
+{
+id:'S397',bg:'ao-sen',positions:[[-170,-110],[170,-135],[-100,95],[-120,0],[0,-125]],sizes:[27,28,45,85,35],layers:[3,2,5,1,4],vars:['Nước','Bình','Lượt','Hao','Hứng','Tràn','Bận','i','Báo'],hiddenVars:['Bận','i','Bình','Báo'],lists:{Sức:[9,6,12],Dãy:[],Đã:[]},visibleLists:{Dãy:[325,5,142,125]},guide:'Có 12 đơn vị nước, ba bình A/B/C sức chứa 9/6/12. Bấm Mốc vàng đặt lại. Chọn từng bình chưa dùng để chuyển nước; mỗi chặng mất 2, hứng lại tối đa 1 nếu bình còn chỗ. Nếu vượt sức chứa thì nước tràn. Giọt lướt đến bình, ghi lượng còn sau mỗi chặng; đủ 3 bình báo đến làng. Không tính lại bình đã dùng.',
+scripts:[
+[4,['flag'],['send','Mới']],
+[4,['click'],['if',E(V('Bận'),0),[['send','Mới']]]],
+[4,['receive','Mới'],S('Nước',12),S('Lượt',0),S('Hao',0),S('Hứng',0),S('Tràn',0),S('Bận',0),S('Báo','Chọn bình'),['wipe','Dãy'],['wipe','Đã'],['send','Về']],
+[3,['flag'],['go',-120,0],['wear','Một'],['clone','_myself_'],['go',0,0],['wear','Hai'],['clone','_myself_'],['go',120,0],['wear','Ba']],
+[3,['click'],['if',E(V('Bận'),0),[S('Bình',A(2,['round',['/',['pos'],120]])),['if',not(['contains',V('Bình'),'Đã']),[S('Bận',1),['together','Chuyển']]]]]],
+[2,['receive','Về'],['go',-100,95]],
+[2,['receive','Chuyển'],['glide',.35,X(120,M(V('Bình'),2)),27],S('i',I(V('Bình'),'Sức')),['either',G(V('Nước'),1),[C('Nước',-2),C('Hao',2)],[C('Hao',V('Nước')),S('Nước',0)]],['if',G(V('Nước'),V('i')),[C('Tràn',M(V('Nước'),V('i'))),S('Nước',V('i'))]],['if',L(V('Nước'),V('i')),[C('Nước',1),C('Hứng',1)]],['push',V('Bình'),'Đã'],C('Lượt',1),['push',J(J(I(V('Bình'),'Tên'),': '),V('Nước')),'Dãy'],S('Bận',0),['if',E(V('Lượt'),3),[S('Báo','Đến làng'),['send','Tới']]]],
+[1,['receive','Tới'],['say',J('Làng nhận ',V('Nước'))]]
+],
+lists:{Sức:[9,6,12],Tên:['A','B','C'],Dãy:[],Đã:[]},
+gestures:[T([P(-120,0,'Bình'),D(.6),P(0,0,'Bình'),D(.6),P(120,0,'Bình'),D(.6)],{Nước:5,Lượt:3,Hao:6,Hứng:1,Tràn:2,list:'A: 9,B: 6,C: 5',Báo:'Đến làng',say:'Làng nhận 5',thirdX:120,thirdY:27}),T([P(0,0,'Bình'),D(.6),P(120,0,'Bình'),D(.6),P(-120,0,'Bình'),D(.6)],{Nước:4,Lượt:3,Hao:6,Hứng:2,Tràn:4,list:'B: 6,C: 5,A: 4',thirdX:-120,thirdY:27}),T([P(120,0,'Bình'),D(.6),P(120,0,'Bình'),D(.4)],{Nước:11,Lượt:1,Hao:2,Hứng:1,Tràn:0,list:'C: 11',thirdX:120,thirdY:27}),T([P(-120,0,'Bình'),D(.6),H(4)],{Nước:12,Lượt:0,Hao:0,Hứng:0,Tràn:0,list:'',thirdX:-100,thirdY:95})],
+bug:s=>bad(s,r=>r[0]==='add'&&r[1]==='Nước'&&r[2]===-2,C('Nước',-1)),criteria:['Chọn thứ tự bình khác nhau; không dùng lại bình','Từng chặng tính hao, tràn và hứng đúng sức chứa','Lượng còn và biên nhận theo thứ tự; cân bằng nước','Dòng nước · hao sai','Trừ 1 thay vì 2, đối chiếu các lượng.'],hint:'Bình khác:Đổi sức chứa B và tìm thứ tự cho nhiều nước nhất.',printCompact:true
+},
+{
+id:'S398',bg:'lop-hoc',positions:[[-160,-100],[160,-100],[-120,0],[0,0],[120,0]],sizes:[26,29,90,90,90],vars:['Dài','Vị trí','Kỷ lục','Ôn','Trạng thái','Chọn','i','Báo'],hiddenVars:['Chọn','i'],lists:{Mẫu:[],Dãy:[],Chuỗi:[3,2,1]},visibleLists:{Dãy:[328,10,140,100]},guide:'Bấm Bạn nhỏ bắt đầu: xem dãy mẫu trong lời thoại, sau 2 giây mẫu biến mất. Bấm các thẻ số theo đúng thứ tự. Đúng cả dãy thì ghi kỷ lục, tăng độ dài thêm một, giữ nguyên đầu dãy (từ vị trí 4 thêm thẻ ngẫu nhiên) và hiện mẫu mới. Sai thì trở về độ dài cuối thuộc (ít nhất 1) để ôn; lượt ôn đúng không tăng kỷ lục, rồi thử lại dãy dài hơn. Cờ xanh đặt lại.',
+scripts:[
+[1,['flag'],S('Dài',1),S('Vị trí',0),S('Kỷ lục',0),S('Ôn',0),S('Trạng thái',0),S('Báo','Bắt đầu'),['wipe','Dãy'],['wipe','Mẫu'],['wipe','Chuỗi'],['push',3,'Chuỗi'],['push',2,'Chuỗi'],['push',1,'Chuỗi']],
+[1,['click'],['if',E(V('Trạng thái'),0),[S('Trạng thái',1),['together','Mẫu']]]],
+[1,['receive','Mẫu'],S('Trạng thái',1),S('Vị trí',0),['wipe','Dãy'],['wipe','Mẫu'],S('i',0),S('Báo',''),['if',G(V('Dài'),['length','Chuỗi']),[['push',['random',1,3],'Chuỗi']]],['repeat',V('Dài'),[C('i',1),['push',I(V('i'),'Chuỗi'),'Mẫu'],S('Báo',J(V('Báo'),J(I(V('i'),'Mẫu'),' ')))]],['say',V('Báo')],['wait',2],['say',''],S('Báo','Nhớ dãy'),S('Trạng thái',2)],
+[2,['click'],S('Chọn',1),['send','Chọn']],
+[3,['click'],S('Chọn',2),['send','Chọn']],
+[4,['click'],S('Chọn',3),['send','Chọn']],
+[1,['receive','Chọn'],['if',E(V('Trạng thái'),2),[C('Vị trí',1),['push',V('Chọn'),'Dãy'],['either',E(V('Chọn'),I(V('Vị trí'),'Mẫu')),[['if',E(V('Vị trí'),V('Dài')),[S('Trạng thái',1),['either',E(V('Ôn'),0),[S('Kỷ lục',V('Dài')),C('Dài',1)],[S('Ôn',0),S('Dài',A(V('Kỷ lục'),1))]],['send','Mẫu']]]],[S('Trạng thái',1),S('Ôn',1),S('Dài',V('Kỷ lục')),['if',L(V('Dài'),1),[S('Dài',1)]],['send','Mẫu']]]]]],
+[0,['click'],['say',J('Kỷ lục: ',V('Kỷ lục'))]]
+],
+gestures:[T([H(1),D(2.3),H(4),D(2.3)],{Dài:2,'Kỷ lục':1,Ôn:0,'Trạng thái':2,mauList:'3,2',list:''}),T([H(1),D(2.3),H(2),D(2.3)],{Dài:1,'Kỷ lục':0,Ôn:1,'Trạng thái':2,mauList:'3'}),T([H(1),D(2.3),H(4),D(2.3),H(4),H(3),D(2.3)],{Dài:3,'Kỷ lục':2,Ôn:0,mauList:'3,2,1'}),T([H(1),D(2.3),H(4),D(2.3),H(2),D(2.3),H(4),D(2.3)],{Dài:2,'Kỷ lục':1,Ôn:0,mauList:'3,2'}),T([H(1),D(2.3),H(4),D(2.3),H(4),H(3),D(2.3),H(4),H(3),H(2),D(2.3)],{Dài:4,'Kỷ lục':3,Ôn:0,'Trạng thái':2})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[1]==='Chọn',not(E(V('Chọn'),I(V('Vị trí'),'Mẫu'))),'condition'),criteria:['Hiện mẫu rồi ẩn; bấm các thẻ theo thứ tự thật','So từng vị trí và chỉ tăng độ dài khi đủ dãy','Sai quay về dãy đã thuộc, ôn không tăng kỷ lục','Dãy vô tận · đảo kiểm tra','Đảo điều kiện thẻ đúng.'],hint:'Mẫu khác:Thay miền ngẫu nhiên của thẻ kế và thử nhớ dãy dài hơn.',printCompact:true
+}
+
 ]};

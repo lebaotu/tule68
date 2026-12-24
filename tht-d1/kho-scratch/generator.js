@@ -14,6 +14,7 @@ const spec = {
   tell: ['looks_sayforsecs', 'nói %1 trong %2 giây', 'MESSAGE', 'SECS'],
   not: ['operator_not', 'không phải %1', 'OPERAND'],
   pressed: ['sensing_mousedown', 'chuột được nhấn?'],
+  costume: ['looks_costumenumbername', 'trang phục %1', '#NUMBER_NAME'],
   sky: ['looks_backdropnumbername', 'phông nền %1', '#NUMBER_NAME'],
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
   wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],

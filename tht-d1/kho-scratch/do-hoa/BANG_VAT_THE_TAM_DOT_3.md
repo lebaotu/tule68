@@ -105,3 +105,19 @@ Các bài nhóm 3 này đều dùng mức, ký hiệu và thời lượng **tr�
 | sach | Sách | giữ khung cũ | giữ tâm | 3 cấp sáng theo khoảng cách thật tới Đèn | S277 | Dùng tạm Đợt 2 |
 
 Giữ chữ số dễ đọc, không đặt monitor lên tâm thẻ. S238 cần dấu đồng hạng rõ, không phụ thuộc riêng màu; tên A/B/C/D phải giữ nguyên. S279 lá phải nằm sau Ếch, vùng kéo thật và hai ngưỡng tách biệt. S236 bánh đi đủ chiều, không đổi tổng; S278 không cần tô đổi màu da người, đổi dáng để biểu thị xác nhận và kèm Báo. Tất cả chỉ là tài nguyên tạm trước nghiệm thu của M, không phát âm thanh.
+
+## Đợt 3B — checkpoint 4, nhóm 7/8
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| hoa-vang | Hoa | 82×82 | 41,41 | đỏ / vàng; trang phục số 2 là vàng, điều kiện đọc trang phục, không xét tọa độ | S314 | Tạm, chờ M |
+| may / may-duoi | Mây trên / dưới | 120×70 | 60,35 | hai vật thể riêng chuyển động trái chiều ở y=±60; vùng né xét tâm 45 bước | S324 | Tạm, chờ M |
+| phao / phao-duoi | Hai phao | 56×88 | 28,44 | phao trên hai dáng mở/đóng; dưới làm mốc, chừa làn y=0 | S325 | Dùng lại hình tạm |
+| hoa-giong | Hoa | 82×82 | 41,41 | 3 mặt A·1/B·2/C·3 mùa, độ sáng 35 đánh dấu nở trong mùa | S396 | Tạm, chờ M |
+| binh-so | Bình | 82×96 | 41,48 | A sức 9, B sức 6, C sức 12, ba bình riêng ở x=-120/0/120 | S397 | Tạm, chờ M |
+| the-one / the-two / the-three | Thẻ 1/2/3 | 82×60 | 41,30 | mỗi thẻ một số, vùng bấm rõ, cùng hàng | S398 | Tạm, chờ M |
+| hoa-nu | Hoa | 82×82 | 41,41 | nụ và dáng nở; đếm luống trong 60s | S364 | Tạm, chờ M |
+| nuoc-dot-ba | Giọt nước | 48×64 | 24,32 | kéo thật, khi thả tới tọa độ thấp hơn mới lướt; ở trên vật còn lại | S365, S397 | Tạm, chờ M |
+| sach / thu | Sách / Lá thư | giữ khung cũ | giữ tâm | nút tìm dấu trang / đổi số thư; giữ vùng bấm | S326, S340 | Dùng lại hình tạm |
+
+Đừng đổi tên trang phục Hoa vàng; block kiểm số trang phục 2, không dùng màu phông. Mây phải giữ hai tâm chuyển động ngang. Hàng S340 tách khách đã xong xuống hàng dưới, giữ nút thư dưới giữa và danh sách không che người bấm. S396 không che chữ số mùa; S397 giữ ký hiệu sức chứa không thay dù nước thay đổi. S398 chỉ hiện mẫu một khoảng thời gian; thẻ riêng vẫn còn, không để danh sách mẫu lộ. Hình tạm, không thay hình đã duyệt, không thêm âm thanh.
