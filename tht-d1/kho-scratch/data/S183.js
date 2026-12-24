@@ -16,6 +16,16 @@ makeLesson("S183", {
         0
       ],
       [
+        "set",
+        "Phải",
+        0
+      ],
+      [
+        "set",
+        "Số",
+        0
+      ],
+      [
         "clear"
       ],
       [
@@ -34,40 +44,12 @@ makeLesson("S183", {
     [
       0,
       [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "width",
-            4
-          ],
-          [
-            "send",
-            "Kéo"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
         "receive",
         "Kéo"
+      ],
+      [
+        "width",
+        4
       ],
       [
         "up"
@@ -87,11 +69,6 @@ makeLesson("S183", {
       ],
       [
         "up"
-      ],
-      [
-        "set",
-        "Phải",
-        60
       ],
       [
         "set",
@@ -198,6 +175,43 @@ makeLesson("S183", {
       ]
     ],
     [
+      3,
+      [
+        "receive",
+        "Hiện"
+      ],
+      [
+        "set",
+        "Số",
+        [
+          "var",
+          "Lệch"
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Hiện"
+      ],
+      [
+        "say",
+        "Hai thanh"
+      ]
+    ],
+    [
+      3,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        -150,
+        90
+      ]
+    ],
+    [
       0,
       [
         "receive",
@@ -249,50 +263,107 @@ makeLesson("S183", {
       ]
     ],
     [
-      1,
-      [
-        "receive",
-        "Hiện"
-      ],
-      [
-        "say",
-        "Hai thanh"
-      ]
-    ],
-    [
       2,
       [
         "flag"
       ],
       [
+        "set",
+        "Giữ",
+        0
+      ],
+      [
         "go",
         0,
         -80
-      ]
-    ],
-    [
-      3,
-      [
-        "flag"
       ],
       [
-        "go",
-        -150,
-        90
-      ]
-    ],
-    [
-      3,
-      [
-        "receive",
-        "Hiện"
-      ],
-      [
-        "set",
-        "Số",
+        "loop",
         [
-          "var",
-          "Lệch"
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "either",
+                [
+                  "pressed"
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    [
+                      "my"
+                    ]
+                  ],
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "set",
+                        "Phải",
+                        [
+                          "pos"
+                        ]
+                      ],
+                      [
+                        "either",
+                        [
+                          "<",
+                          [
+                            "pos"
+                          ],
+                          20
+                        ],
+                        [
+                          [
+                            "say",
+                            "Chưa kéo"
+                          ]
+                        ],
+                        [
+                          [
+                            "send",
+                            "Kéo"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
         ]
       ]
     ]
@@ -306,22 +377,24 @@ makeLesson("S183", {
     "Ngang",
     "Dọc",
     "Lệch",
-    "Số"
+    "Số",
+    "Giữ"
   ],
   "lists": {},
   "hiddenVars": [
-    "Khóa"
+    "Khóa",
+    "Giữ"
   ],
   "bugs": [
     {
       "path": [
-        2,
-        7
+        1,
+        8
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Phải",
+        "Trái",
         50
       ]
     }
@@ -330,6 +403,7 @@ makeLesson("S183", {
   "tests": {
     "x": 50,
     "y": -30,
+    "startX": 0,
     "Ngang": 0,
     "Dọc": 40,
     "Lệch": 2,
@@ -337,9 +411,10 @@ makeLesson("S183", {
     "lines": 4,
     "say": "Hai thanh",
     "Phải": 60,
-    "Trái": 60
+    "Trái": 60,
+    "Khóa": 1
   },
-  "hint": "Lệch một đầu ngang:Đổi Phải từ 60 thành 50.",
+  "hint": "Lệch một đầu ngang:Đổi Trái từ 60 thành 50.",
   "positions": [
     [
       0,
@@ -372,16 +447,104 @@ makeLesson("S183", {
     2
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ tại tâm. Hai đầu ngang cách tâm 60. Đầu trên cách 80 còn đầu dưới cách 40. Khi ngang cân và dọc lệch, vẽ đủ hai thanh chéo.",
+    "mode": "gesture",
+    "target": 2,
+    "taps": 1,
+    "guide": "Kéo Mốc vàng sang phải. Thả ở x 60 thì hai đầu ngang cân và vẽ hai thanh chéo. Thả ở x 40 thì lệch ngang. Thả sát trục thì chưa kéo.",
     "call": "Diều hiện cả hai thanh chéo",
-    "alt": 4
-  },
-  "printBreak": {
-    "2": 8,
-    "3": 6
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -80
+          ],
+          [
+            30,
+            -80
+          ],
+          [
+            60,
+            -80
+          ]
+        ],
+        "expect": {
+          "x": 50,
+          "y": -30,
+          "startX": 0,
+          "Ngang": 0,
+          "Dọc": 40,
+          "Lệch": 2,
+          "Số": 2,
+          "lines": 4,
+          "say": "Hai thanh",
+          "Phải": 60,
+          "Trái": 60,
+          "Khóa": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -80
+          ],
+          [
+            20,
+            -80
+          ],
+          [
+            40,
+            -80
+          ]
+        ],
+        "expect": {
+          "x": 0,
+          "y": 80,
+          "startX": 0,
+          "Ngang": -20,
+          "Dọc": 40,
+          "Lệch": 0,
+          "Số": 0,
+          "lines": 2,
+          "say": "Lệch ngang",
+          "Phải": 40,
+          "Trái": 60,
+          "Khóa": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -80
+          ],
+          [
+            0,
+            -40
+          ],
+          [
+            0,
+            -20
+          ]
+        ],
+        "expect": {
+          "x": 0,
+          "y": 0,
+          "startX": 0,
+          "Lệch": 0,
+          "Số": 0,
+          "lines": 0,
+          "say": "Chưa kéo",
+          "Phải": 0,
+          "Khóa": 1
+        }
+      }
+    ]
   },
   "dense": true,
   "pen": true

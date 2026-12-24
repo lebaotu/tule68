@@ -26,6 +26,21 @@ makeLesson("S274", {
         0
       ],
       [
+        "set",
+        "Phí",
+        0
+      ],
+      [
+        "set",
+        "i",
+        0
+      ],
+      [
+        "set",
+        "Số",
+        0
+      ],
+      [
         "wipe",
         "Dãy"
       ],
@@ -50,47 +65,25 @@ makeLesson("S274", {
       ]
     ],
     [
-      0,
+      3,
       [
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Dán"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Dán"
-      ],
-      [
-        "set",
+        "add",
         "i",
         1
       ],
       [
-        "repeat",
-        3,
+        "if",
+        [
+          "<",
+          [
+            "var",
+            "i"
+          ],
+          4
+        ],
         [
           [
             "add",
@@ -103,13 +96,62 @@ makeLesson("S274", {
               ],
               "Dãy"
             ]
-          ],
-          [
-            "add",
-            "i",
-            1
           ]
         ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "i"
+          ],
+          0
+        ],
+        [
+          [
+            "say",
+            "Chưa dán"
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Tính"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Tính"
       ],
       [
         "set",
@@ -245,11 +287,14 @@ makeLesson("S274", {
   ],
   "count": 1,
   "tests": {
+    "x": -60,
+    "startX": -60,
     "Cân": 4,
     "Tổng": 20,
     "Phí": 24,
     "Thiếu": 4,
     "Số": 4,
+    "i": 3,
     "Khóa": 1,
     "say": "Thiếu 4",
     "list": "10,5,5"
@@ -287,11 +332,91 @@ makeLesson("S274", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ để dán ba tem 10, 5 và 5. Phí bằng cân nặng nhân 6. Thư hiện số tiền còn thiếu nếu tổng tem chưa đủ phí.",
+    "taps": 1,
+    "guide": "Bấm Tem để dán lần lượt 10, 5 và 5, rồi bấm Bạn nhỏ. Ba tem thì thiếu 4. Hai tem thì thiếu 9. Chưa dán thì bạn nhắc.",
     "call": "Thư hiện số tiền tem còn thiếu",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -60,
+          "startX": -60,
+          "Cân": 4,
+          "Tổng": 20,
+          "Phí": 24,
+          "Thiếu": 4,
+          "Số": 4,
+          "i": 3,
+          "Khóa": 1,
+          "say": "Thiếu 4",
+          "list": "10,5,5"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -60,
+          "startX": -60,
+          "Cân": 4,
+          "Tổng": 15,
+          "Phí": 24,
+          "Thiếu": 9,
+          "Số": 9,
+          "i": 2,
+          "Khóa": 1,
+          "say": "Thiếu 9",
+          "list": "10,5,5"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -60,
+          "startX": -60,
+          "Cân": 4,
+          "Tổng": 0,
+          "Phí": 0,
+          "Thiếu": 0,
+          "Số": 0,
+          "i": 0,
+          "Khóa": 0,
+          "say": "Chưa dán",
+          "list": "10,5,5"
+        }
+      }
+    ]
   }
 });

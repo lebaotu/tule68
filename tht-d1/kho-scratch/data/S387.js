@@ -31,27 +31,12 @@ makeLesson("S387", {
         0
       ],
       [
+        "set",
+        "Số",
+        0
+      ],
+      [
         "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
         "Dãy"
       ],
       [
@@ -65,24 +50,43 @@ makeLesson("S387", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Dãy"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Hang"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Hang"
+              ]
+            ]
           ]
         ]
       ]
@@ -100,7 +104,10 @@ makeLesson("S387", {
       ],
       [
         "repeat",
-        4,
+        [
+          "length",
+          "Dãy"
+        ],
         [
           [
             "set",
@@ -242,6 +249,39 @@ makeLesson("S387", {
           ]
         ]
       ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "push",
+        2,
+        "Dãy"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "push",
+        1,
+        "Dãy"
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        -120,
+        40
+      ]
     ]
   ],
   "vars": [
@@ -327,11 +367,100 @@ makeLesson("S387", {
     2
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Nhánh 2 lấy thời gian khi cửa còn mở. Nhánh 1 lấy ngọc và đóng cửa thời gian. Cuối hang đổi mỗi giây dư thành ba điểm rồi cộng ngọc.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số để đi nhánh thời gian, bấm Ngọc để lấy ngọc và đóng cửa, rồi bấm Ếch. Một lần thẻ rồi ngọc thì điểm 4. Bốn lần thẻ thì điểm 12. Bấm Ếch khi chưa chọn thì được nhắc.",
     "call": "Cuối hang quy đổi thời gian dư thành điểm",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Mở": 0,
+          "Ngọc": 1,
+          "Giờ": 1,
+          "Điểm": 4,
+          "Số": 4,
+          "Khóa": 1,
+          "list": "2,1,2,2",
+          "say": "Điểm 4",
+          "x": -40,
+          "startX": -40,
+          "other": 40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Mở": 1,
+          "Ngọc": 0,
+          "Giờ": 4,
+          "Điểm": 12,
+          "Số": 12,
+          "Khóa": 1,
+          "list": "2,2,2,2",
+          "say": "Điểm 12",
+          "x": -40,
+          "startX": -40,
+          "other": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Mở": 1,
+          "Ngọc": 0,
+          "Giờ": 0,
+          "Điểm": 0,
+          "Số": 0,
+          "Khóa": 0,
+          "list": "",
+          "say": "Chưa chọn",
+          "x": -40,
+          "startX": -40,
+          "other": -120
+        }
+      }
+    ]
   }
 });

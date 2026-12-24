@@ -27,110 +27,200 @@ makeLesson("S074", {
       ],
       [
         "say",
-        "Đồng cỏ sẵn"
+        "Kéo chân trời"
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
+      ],
+      [
+        "set",
+        "Giữ",
+        0
+      ],
+      [
+        "go",
+        0,
+        -10
+      ],
+      [
+        "loop",
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "either",
+                [
+                  "pressed"
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    [
+                      "my"
+                    ]
+                  ],
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Mốc",
+                        [
+                          "height"
+                        ]
+                      ],
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "either",
+                        [
+                          "<",
+                          [
+                            "var",
+                            "Mốc"
+                          ],
+                          10
+                        ],
+                        [
+                          [
+                            "say",
+                            "Dưới đất"
+                          ]
+                        ],
+                        [
+                          [
+                            "either",
+                            [
+                              ">",
+                              [
+                                "var",
+                                "Mốc"
+                              ],
+                              130
+                            ],
+                            [
+                              [
+                                "say",
+                                "Quá cao"
+                              ]
+                            ],
+                            [
+                              [
+                                "send",
+                                "Gần"
+                              ],
+                              [
+                                "either",
+                                [
+                                  "<",
+                                  [
+                                    "var",
+                                    "Cỡ"
+                                  ],
+                                  [
+                                    "var",
+                                    "Gần"
+                                  ]
+                                ],
+                                [
+                                  [
+                                    "say",
+                                    "Xa nhỏ hơn"
+                                  ]
+                                ],
+                                [
+                                  [
+                                    "say",
+                                    "Ngang hàng"
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
       0,
       [
-        "click"
+        "receive",
+        "Gần"
       ],
       [
-        "if",
+        "go",
+        -50,
+        100
+      ],
+      [
+        "set",
+        "Lệch",
         [
-          "=",
+          "-",
+          100,
           [
             "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "set",
-            "Mốc",
-            60
-          ],
-          [
-            "set",
-            "Lệch",
-            40
-          ],
-          [
-            "go",
-            -50,
-            [
-              "+",
-              [
-                "var",
-                "Mốc"
-              ],
-              [
-                "var",
-                "Lệch"
-              ]
-            ]
-          ],
-          [
-            "set",
-            "Cỡ",
-            [
-              "-",
-              100,
-              [
-                "-",
-                [
-                  "height"
-                ],
-                [
-                  "var",
-                  "Mốc"
-                ]
-              ]
-            ]
-          ],
-          [
-            "size",
-            [
-              "var",
-              "Cỡ"
-            ]
-          ],
-          [
-            "send",
-            "Gần"
-          ],
-          [
-            "either",
-            [
-              "<",
-              [
-                "var",
-                "Cỡ"
-              ],
-              [
-                "var",
-                "Gần"
-              ]
-            ],
-            [
-              [
-                "say",
-                "Xa nhỏ hơn"
-              ]
-            ],
-            [
-              [
-                "say",
-                "Ngang hàng"
-              ]
-            ]
+            "Mốc"
           ]
+        ]
+      ],
+      [
+        "set",
+        "Cỡ",
+        [
+          "-",
+          100,
+          [
+            "var",
+            "Lệch"
+          ]
+        ]
+      ],
+      [
+        "size",
+        [
+          "var",
+          "Cỡ"
         ]
       ]
     ],
@@ -143,89 +233,18 @@ makeLesson("S074", {
       [
         "go",
         70,
-        [
-          "-",
-          [
-            "var",
-            "Mốc"
-          ],
-          [
-            "var",
-            "Lệch"
-          ]
-        ]
+        40
       ],
       [
         "set",
         "Gần",
-        [
-          "-",
-          100,
-          [
-            "-",
-            [
-              "height"
-            ],
-            [
-              "var",
-              "Mốc"
-            ]
-          ]
-        ]
-      ],
-      [
-        "if",
-        [
-          ">",
-          [
-            "var",
-            "Gần"
-          ],
-          100
-        ],
-        [
-          [
-            "set",
-            "Gần",
-            100
-          ]
-        ]
+        100
       ],
       [
         "size",
         [
           "var",
           "Gần"
-        ]
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        0,
-        -10
-      ],
-      [
-        "say",
-        "Chân trời"
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Gần"
-      ],
-      [
-        "go",
-        0,
-        [
-          "var",
-          "Mốc"
         ]
       ]
     ]
@@ -235,20 +254,20 @@ makeLesson("S074", {
     "Cỡ",
     "Gần",
     "Mốc",
-    "Lệch"
+    "Lệch",
+    "Giữ"
   ],
   "lists": {},
   "hiddenVars": [
     "Khóa",
-    "Lệch"
+    "Lệch",
+    "Giữ"
   ],
   "bugs": [
     {
       "path": [
-        1,
         2,
-        2,
-        2
+        3
       ],
       "kind": "variable",
       "wrong": [
@@ -260,13 +279,17 @@ makeLesson("S074", {
   ],
   "count": 1,
   "tests": {
+    "x": -50,
     "y": 100,
     "startX": -50,
     "Cỡ": 60,
     "Gần": 100,
+    "Mốc": 60,
+    "Lệch": 40,
+    "Khóa": 1,
     "say": "Xa nhỏ hơn"
   },
-  "hint": "Kéo về cùng hàng:Đổi độ lệch 40 thành 0.",
+  "hint": "Kéo về cùng hàng:Đổi độ lệch thành 0.",
   "positions": [
     [
       -50,
@@ -293,11 +316,96 @@ makeLesson("S074", {
     1
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm Chim sẻ. Đường chân trời ở mức 60. Bạn đứng cao hơn thì nhỏ hơn. Hai bạn ngang hàng thì cùng cỡ.",
+    "mode": "gesture",
+    "target": 2,
+    "taps": 1,
+    "guide": "Kéo mốc chân trời rồi thả. Chim sẻ đứng ở y 100. Càng cao hơn mốc thì càng nhỏ. Thả mốc ngang chim sẻ thì hai bạn cùng cỡ. Thả quá cao thì không tính.",
     "call": "Hai bạn cùng cỡ khi ngang hàng",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -10
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            60
+          ]
+        ],
+        "expect": {
+          "x": -50,
+          "y": 100,
+          "startX": -50,
+          "Cỡ": 60,
+          "Gần": 100,
+          "Mốc": 60,
+          "Lệch": 40,
+          "Khóa": 1,
+          "say": "Xa nhỏ hơn"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -10
+          ],
+          [
+            0,
+            50
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "expect": {
+          "x": -50,
+          "y": 100,
+          "startX": -50,
+          "Cỡ": 100,
+          "Gần": 100,
+          "Mốc": 100,
+          "Lệch": 0,
+          "Khóa": 1,
+          "say": "Ngang hàng"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -10
+          ],
+          [
+            0,
+            80
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "expect": {
+          "x": -50,
+          "y": 40,
+          "startX": -50,
+          "Cỡ": 0,
+          "Gần": 0,
+          "Mốc": 160,
+          "Khóa": 1,
+          "say": "Quá cao"
+        }
+      }
+    ]
   }
 });

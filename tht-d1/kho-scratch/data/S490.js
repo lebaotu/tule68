@@ -18,12 +18,29 @@ makeLesson("S490", {
       ],
       [
         "set",
+        "Đi",
+        0
+      ],
+      [
+        "set",
+        "Cô",
+        0
+      ],
+      [
+        "set",
         "Trước",
         0
       ],
       [
+        "wipe",
+        "Dãy"
+      ],
+      [
         "repeat",
-        5,
+        [
+          "length",
+          "Lối"
+        ],
         [
           [
             "set",
@@ -159,36 +176,16 @@ makeLesson("S490", {
         0
       ],
       [
+        "set",
+        "Trước",
+        0
+      ],
+      [
         "wipe",
         "Dãy"
       ],
       [
         "wipe",
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "push",
-        0,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
         "Lối"
       ],
       [
@@ -207,32 +204,67 @@ makeLesson("S490", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Lối"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa đặt"
+          ]
+        ],
+        [
           [
-            "send",
-            "Về"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Về"
+              ]
+            ]
           ]
         ]
       ]
     ],
     [
+      3,
+      [
+        "click"
+      ],
+      [
+        "push",
+        1,
+        "Lối"
+      ]
+    ],
+    [
       1,
       [
-        "flag"
+        "click"
+      ],
+      [
+        "push",
+        0,
+        "Lối"
       ]
     ],
     [
@@ -280,7 +312,7 @@ makeLesson("S490", {
     {
       "path": [
         0,
-        5,
+        8,
         2,
         1,
         2,
@@ -298,11 +330,11 @@ makeLesson("S490", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 1,
     "Còn": 0,
     "Đi": 2,
     "Cô": 3,
     "Trước": 2,
-    "Khóa": 1,
     "list": "0,1",
     "say": "Về 2",
     "x": 0,
@@ -341,11 +373,96 @@ makeLesson("S490", {
     2
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Xe nhỏ. Đi từ trường qua các ô còn mở. Ô chặn cắt đường, các ô phía sau thành vùng cô lập. Mỗi ô đi được nhớ ô ngay trước.",
+    "taps": 1,
+    "guide": "Bấm Mốc vàng cho ô mở, bấm Rô-bốt cho ô chặn, rồi bấm Xe nhỏ. Hai ô mở rồi một ô chặn thì xe về 2. Bốn ô mở thì xe về 4. Chưa đặt thì được nhắc.",
     "call": "Vẽ đường về hoặc chỉ vùng bị cô lập",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Còn": 0,
+          "Đi": 2,
+          "Cô": 3,
+          "Trước": 2,
+          "list": "0,1",
+          "say": "Về 2",
+          "x": 0,
+          "startX": -80
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Còn": 1,
+          "Đi": 4,
+          "Cô": 0,
+          "Trước": 4,
+          "list": "0,1,2,3",
+          "say": "Về 4",
+          "x": 80,
+          "startX": -80
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Đi": 0,
+          "Cô": 0,
+          "Trước": 0,
+          "list": "",
+          "say": "Chưa đặt",
+          "x": -80,
+          "startX": -80
+        }
+      }
+    ]
   }
 });

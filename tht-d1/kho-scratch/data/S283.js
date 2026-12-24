@@ -36,32 +36,12 @@ makeLesson("S283", {
         0
       ],
       [
+        "set",
+        "Số",
+        0
+      ],
+      [
         "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        20,
-        "Dãy"
-      ],
-      [
-        "push",
-        80,
-        "Dãy"
-      ],
-      [
-        "push",
-        50,
-        "Dãy"
-      ],
-      [
-        "push",
-        10,
-        "Dãy"
-      ],
-      [
-        "push",
-        45,
         "Dãy"
       ],
       [
@@ -79,24 +59,43 @@ makeLesson("S283", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Dãy"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chỉnh"
+          ]
+        ],
+        [
           [
-            "send",
-            "Tưới"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Tưới"
+              ]
+            ]
           ]
         ]
       ]
@@ -114,7 +113,10 @@ makeLesson("S283", {
       ],
       [
         "repeat",
-        5,
+        [
+          "length",
+          "Dãy"
+        ],
         [
           [
             "set",
@@ -265,6 +267,28 @@ makeLesson("S283", {
         "wear",
         "Hai"
       ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "push",
+        20,
+        "Dãy"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "push",
+        50,
+        "Dãy"
+      ]
     ]
   ],
   "vars": [
@@ -301,17 +325,20 @@ makeLesson("S283", {
   ],
   "count": 1,
   "tests": {
+    "x": -20,
+    "y": -10,
+    "startX": -20,
     "Khô": 30,
     "Ướt": 70,
     "Héo": 2,
     "Xanh": 2,
-    "Mưa": 1,
-    "Ẩm": 45,
+    "Mưa": 0,
+    "Ẩm": 50,
     "Số": 2,
     "wear": 1,
     "Khóa": 1,
     "say": "Héo 2",
-    "list": "20,80,50,10,45"
+    "list": "20,20,50,50"
   },
   "hint": "Khô từ 60:Đổi Khô từ 30 thành 60.",
   "positions": [
@@ -324,8 +351,8 @@ makeLesson("S283", {
       40
     ],
     [
-      -150,
-      80
+      150,
+      -70
     ],
     [
       40,
@@ -346,14 +373,102 @@ makeLesson("S283", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Mầm cây. Dưới 30 là héo, trên 70 là quá ướt, khoảng giữa trở lại xanh. Đếm số lần héo rồi đọc khi đã xanh lại đúng hai lần.",
+    "taps": 1,
+    "guide": "Bấm Giọt nước để thêm ẩm 20, bấm Thẻ số để thêm ẩm 50, rồi bấm Mầm cây. Hai giọt và hai thẻ thì héo 2. Một giọt một thẻ thì chưa lại. Chưa chỉnh thì mầm nhắc.",
     "call": "Báo số lần lá héo",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -20,
+          "y": -10,
+          "startX": -20,
+          "Khô": 30,
+          "Ướt": 70,
+          "Héo": 2,
+          "Xanh": 2,
+          "Mưa": 0,
+          "Ẩm": 50,
+          "Số": 2,
+          "wear": 1,
+          "Khóa": 1,
+          "say": "Héo 2",
+          "list": "20,20,50,50"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -20,
+          "y": -10,
+          "startX": -20,
+          "Héo": 1,
+          "Xanh": 1,
+          "Mưa": 0,
+          "Ẩm": 50,
+          "Số": 0,
+          "wear": 1,
+          "Khóa": 1,
+          "say": "Chưa lại",
+          "list": "20,50"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -20,
+          "y": -10,
+          "startX": -20,
+          "Héo": 0,
+          "Xanh": 0,
+          "Mưa": 0,
+          "Số": 0,
+          "wear": 1,
+          "Khóa": 0,
+          "say": "Chưa chỉnh",
+          "list": ""
+        }
+      }
+    ]
   },
   "printBreak": {
     "2": 3
-  }
+  },
+  "dense": true
 });

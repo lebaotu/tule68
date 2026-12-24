@@ -36,93 +36,48 @@ makeLesson("S425", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
+        "add",
+        "Lần",
+        1
+      ],
+      [
+        "either",
         [
-          "=",
+          ">",
           [
             "var",
-            "Khóa"
+            "Lần"
           ],
-          0
+          [
+            "var",
+            "Hạn"
+          ]
         ],
         [
           [
             "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Dùng"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Dùng"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        4,
-        [
-          [
-            "add",
             "Lần",
             1
           ],
           [
-            "either",
-            [
-              ">",
-              [
-                "var",
-                "Lần"
-              ],
-              [
-                "var",
-                "Hạn"
-              ]
-            ],
-            [
-              [
-                "set",
-                "Lần",
-                1
-              ],
-              [
-                "add",
-                "Mới",
-                1
-              ],
-              [
-                "send",
-                "Đổi"
-              ]
-            ],
-            [
-              [
-                "add",
-                "Tránh",
-                1
-              ]
-            ]
+            "add",
+            "Mới",
+            1
           ],
           [
+            "send",
+            "Đổi"
+          ]
+        ],
+        [
+          [
             "add",
-            "i",
+            "Tránh",
             1
           ]
         ]
@@ -140,9 +95,55 @@ makeLesson("S425", {
       ]
     ],
     [
+      0,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Tránh"
+          ],
+          0
+        ],
+        [
+          [
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
+          [
+            "say",
+            [
+              "join",
+              "Tránh ",
+              [
+                "var",
+                "Tránh"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
       1,
       [
         "flag"
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
       ]
     ],
     [
@@ -186,11 +187,11 @@ makeLesson("S425", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 0,
     "Hạn": 3,
     "Lần": 1,
     "Tránh": 3,
     "Mới": 1,
-    "Khóa": 1,
     "say": "Tránh 3",
     "x": -40,
     "startX": -40
@@ -222,11 +223,79 @@ makeLesson("S425", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Mỗi lần dùng chai cộng một. Còn trong hạn thì tính là chai đã tránh. Quá hạn thì đổi chai mới và đếm lại từ một.",
+    "taps": 1,
+    "guide": "Bấm Bình mỗi lần dùng chai. Còn trong hạn 3 thì cộng số chai đã tránh. Lần thứ tư đổi chai mới và đếm lại từ một. Hai lần thì tránh 2. Bấm Bạn nhỏ khi chưa dùng thì được nhắc.",
     "call": "Đếm số chai đã tránh dùng thêm",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Hạn": 3,
+          "Lần": 1,
+          "Tránh": 3,
+          "Mới": 1,
+          "say": "Tránh 3",
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Hạn": 3,
+          "Lần": 2,
+          "Tránh": 2,
+          "Mới": 0,
+          "say": "Tránh 2",
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Hạn": 3,
+          "Lần": 0,
+          "Tránh": 0,
+          "Mới": 0,
+          "say": "Chưa chọn",
+          "x": -40,
+          "startX": -40
+        }
+      }
+    ]
   }
 });

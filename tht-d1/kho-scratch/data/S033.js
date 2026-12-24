@@ -12,7 +12,17 @@ makeLesson("S033", {
       ],
       [
         "set",
+        "Giữ",
+        0
+      ],
+      [
+        "set",
         "Cao",
+        0
+      ],
+      [
+        "set",
+        "Đỉnh",
         0
       ],
       [
@@ -23,153 +33,233 @@ makeLesson("S033", {
       [
         "say",
         "Sân chơi sẵn"
+      ],
+      [
+        "loop",
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "either",
+                [
+                  "pressed"
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    [
+                      "my"
+                    ]
+                  ],
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Đỉnh",
+                        [
+                          "height"
+                        ]
+                      ],
+                      [
+                        "set",
+                        "Giữ",
+                        2
+                      ],
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "send",
+                        "Thả"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
       0,
       [
-        "click"
+        "receive",
+        "Thả"
       ],
       [
-        "if",
+        "either",
         [
-          "=",
+          "<",
           [
             "var",
-            "Khóa"
+            "Đỉnh"
           ],
-          0
+          20
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
+            "go",
+            -20,
+            0
           ],
           [
-            "set",
-            "Đỉnh",
-            60
-          ],
-          [
-            "dy",
-            20
-          ],
-          [
-            "if",
-            [
-              ">",
-              [
-                "height"
-              ],
-              [
-                "var",
-                "Cao"
-              ]
-            ],
-            [
-              [
-                "set",
-                "Cao",
-                [
-                  "height"
-                ]
-              ]
-            ]
-          ],
-          [
-            "dy",
-            20
-          ],
-          [
-            "if",
-            [
-              ">",
-              [
-                "height"
-              ],
-              [
-                "var",
-                "Cao"
-              ]
-            ],
-            [
-              [
-                "set",
-                "Cao",
-                [
-                  "height"
-                ]
-              ]
-            ]
-          ],
-          [
-            "dy",
-            20
-          ],
-          [
-            "if",
-            [
-              ">",
-              [
-                "height"
-              ],
-              [
-                "var",
-                "Cao"
-              ]
-            ],
-            [
-              [
-                "set",
-                "Cao",
-                [
-                  "height"
-                ]
-              ]
-            ]
-          ],
-          [
-            "dy",
-            -20
-          ],
-          [
-            "dy",
-            -20
-          ],
-          [
-            "dy",
-            -20
-          ],
+            "say",
+            "Chưa kéo"
+          ]
+        ],
+        [
           [
             "either",
             [
-              "=",
-              [
-                "var",
-                "Cao"
-              ],
+              ">",
               [
                 "var",
                 "Đỉnh"
+              ],
+              80
+            ],
+            [
+              [
+                "go",
+                -20,
+                0
+              ],
+              [
+                "say",
+                "Quá cao"
               ]
             ],
             [
               [
-                "say",
-                "Cao 60"
-              ]
-            ],
-            [
+                "either",
+                [
+                  ">",
+                  [
+                    "var",
+                    "Đỉnh"
+                  ],
+                  50
+                ],
+                [
+                  [
+                    "set",
+                    "Nấc",
+                    3
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Nấc",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "go",
+                -20,
+                0
+              ],
+              [
+                "set",
+                "Cao",
+                0
+              ],
+              [
+                "repeat",
+                [
+                  "var",
+                  "Nấc"
+                ],
+                [
+                  [
+                    "dy",
+                    20
+                  ],
+                  [
+                    "if",
+                    [
+                      ">",
+                      [
+                        "height"
+                      ],
+                      [
+                        "var",
+                        "Cao"
+                      ]
+                    ],
+                    [
+                      [
+                        "set",
+                        "Cao",
+                        [
+                          "height"
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "repeat",
+                [
+                  "var",
+                  "Nấc"
+                ],
+                [
+                  [
+                    "dy",
+                    -20
+                  ]
+                ]
+              ],
               [
                 "say",
-                "Chưa tới"
+                [
+                  "join",
+                  "Cao ",
+                  [
+                    "var",
+                    "Cao"
+                  ]
+                ]
+              ],
+              [
+                "send",
+                "Đo"
               ]
             ]
-          ],
-          [
-            "send",
-            "Đo"
           ]
         ]
       ]
@@ -211,36 +301,47 @@ makeLesson("S033", {
   "vars": [
     "Khóa",
     "Cao",
-    "Đỉnh"
+    "Đỉnh",
+    "Giữ",
+    "Nấc"
   ],
   "lists": {},
   "hiddenVars": [
-    "Khóa"
+    "Khóa",
+    "Giữ",
+    "Nấc"
   ],
   "bugs": [
     {
       "path": [
         1,
         2,
+        3,
+        0,
+        3,
+        0,
         2,
-        2
+        0
       ],
       "kind": "variable",
       "wrong": [
-        "dy",
-        10
+        "set",
+        "Nấc",
+        2
       ]
     }
   ],
   "count": 1,
   "tests": {
+    "x": -20,
     "y": 0,
     "startX": -20,
     "Cao": 60,
     "Đỉnh": 60,
+    "Khóa": 1,
     "say": "Cao 60"
   },
-  "hint": "Hụt một nấc:Đổi nấc đầu từ 20 thành 10.",
+  "hint": "Hụt một nấc:Đổi số lần lên từ 3 thành 2.",
   "positions": [
     [
       -20,
@@ -273,11 +374,91 @@ makeLesson("S033", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm bóng. Đỉnh cần tới là 60. Bóng lên ba nấc rồi xuống đủ ba nấc. Thẻ giữ độ cao lớn nhất và so với đỉnh.",
+    "taps": 1,
+    "guide": "Kéo bóng lên rồi thả. Chỗ thả là đỉnh. Thả quanh 60 thì bóng lên xuống qua 60. Thả quanh 40 thì đỉnh là 40. Thả sát đất thì chưa kéo.",
     "call": "Bạn đo độ cao lớn nhất",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -20,
+            0
+          ],
+          [
+            -20,
+            30
+          ],
+          [
+            -20,
+            60
+          ]
+        ],
+        "expect": {
+          "x": -20,
+          "y": 0,
+          "startX": -20,
+          "Cao": 60,
+          "Đỉnh": 60,
+          "Khóa": 1,
+          "say": "Cao 60"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -20,
+            0
+          ],
+          [
+            -20,
+            20
+          ],
+          [
+            -20,
+            40
+          ]
+        ],
+        "expect": {
+          "x": -20,
+          "y": 0,
+          "startX": -20,
+          "Cao": 40,
+          "Đỉnh": 40,
+          "Khóa": 1,
+          "say": "Cao 40"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -20,
+            0
+          ],
+          [
+            -20,
+            5
+          ],
+          [
+            -20,
+            10
+          ]
+        ],
+        "expect": {
+          "x": -20,
+          "y": 0,
+          "startX": -20,
+          "Cao": 0,
+          "Đỉnh": 10,
+          "Khóa": 1,
+          "say": "Chưa kéo"
+        }
+      }
+    ]
   }
 });

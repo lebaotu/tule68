@@ -18,7 +18,7 @@ makeLesson("S174", {
       [
         "set",
         "Bậc",
-        4
+        0
       ],
       [
         "set",
@@ -51,24 +51,43 @@ makeLesson("S174", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Bậc"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Bậc"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Bậc"
+              ]
+            ]
           ]
         ]
       ]
@@ -137,20 +156,39 @@ makeLesson("S174", {
         [
           "=",
           [
-            "height"
+            "var",
+            "Bậc"
           ],
-          40
+          4
         ],
         [
           [
-            "send",
-            "Tới"
+            "either",
+            [
+              "=",
+              [
+                "height"
+              ],
+              40
+            ],
+            [
+              [
+                "send",
+                "Tới"
+              ]
+            ],
+            [
+              [
+                "say",
+                "Hụt"
+              ]
+            ]
           ]
         ],
         [
           [
             "say",
-            "Hụt"
+            "Bậc khác"
           ]
         ]
       ]
@@ -186,6 +224,17 @@ makeLesson("S174", {
         "go",
         160,
         -120
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "add",
+        "Bậc",
+        1
       ]
     ]
   ],
@@ -251,12 +300,92 @@ makeLesson("S174", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. Chia chiều cao 120 cho 4 bậc để mỗi đoạn đứng bằng nhau. Bậc cuối phải chạm ngưỡng y 40.",
+    "taps": 1,
+    "guide": "Bấm Cầu thang để chọn số bậc, rồi bấm Bút vẽ. Bốn bậc thì mỗi đoạn 30 và chạm ngưỡng. Ba bậc thì khác. Chưa chọn thì chưa vẽ.",
     "call": "Bậc cuối chạm ngưỡng cửa",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": 24,
+          "y": 40,
+          "startX": -40,
+          "Cao": 120,
+          "Bậc": 4,
+          "Đoạn": 30,
+          "Khóa": 1,
+          "lines": 8,
+          "say": "Chạm ngưỡng"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": 8,
+          "y": 40,
+          "startX": -40,
+          "Cao": 120,
+          "Bậc": 3,
+          "Đoạn": 40,
+          "Khóa": 1,
+          "lines": 6,
+          "say": "Bậc khác"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": -80,
+          "startX": -40,
+          "Cao": 120,
+          "Bậc": 0,
+          "Đoạn": 0,
+          "Khóa": 0,
+          "lines": 0,
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   },
   "pen": true
 });

@@ -3043,11 +3043,11 @@ Object.assign(criteria, {
     "Rút quãng đi còn một nửa rồi xem Rùa có còn giơ cờ."
   ],
   "S017": [
-    "Đà lấy từ chỗ bạn đứng",
-    "Quãng không vượt trần 150",
-    "Bạn bắt khi bóng tới gần",
-    "Lăn về bạn · hạ trần đà",
-    "Hạ trần còn 40 để thấy bóng dừng non."
+    "Vuốt dài thì bóng tới chỗ bạn",
+    "Vuốt ngắn thì bóng dừng non",
+    "Vuốt đứng thì chưa tính",
+    "Lăn về bạn · nới tầm bắt",
+    "Đổi mốc bắt từ 60 thành 120 để vuốt dài vẫn bị coi là dừng non."
   ],
   "S024": [
     "Ếch chỉ nhảy trong tầm một bước",
@@ -3061,19 +3061,19 @@ Object.assign(criteria, {
     "Cao lưu mức lớn nhất",
     "Lời thoại khớp đỉnh 60",
     "Cú chuyền cao · hụt một nấc",
-    "Hạ nấc đầu còn 10 để độ cao không chạm đỉnh."
+    "Đổi số lần lên từ 3 thành 2 để bóng không chạm đỉnh 60."
   ],
   "S043": [
     "Đường tới đích được giữ lại",
     "Đường dài hơn bị bỏ",
     "Phát lại đúng số bước ngắn",
     "Đường ngắn nhất · gãy bước cuối",
-    "Đổi bước cuối thành 10."
+    "Đổi mốc 40 thành 20 để bước lớn còn 10."
   ],
   "S061": [
     "Mầm đổi dáng khi ngấm nước",
-    "Ong đọc một lời",
-    "Hoa hé cùng lúc",
+    "Chỉ giọt cuối mới làm hoa hé",
+    "Chạm sớm thì báo chưa đủ",
     "Sau cơn mưa · giữ dáng cũ",
     "Để Mầm ở dáng Một rồi xem Hoa còn hé không."
   ],
@@ -3110,7 +3110,7 @@ Object.assign(criteria, {
     "Chuông chỉ kêu khi chạm mốc",
     "Cả lớp nghe một hồi",
     "Gọi giờ học · dời kim khỏi mốc",
-    "Đưa giờ về 7 để chuông im."
+    "Đổi mốc giờ từ 8 thành 9 để đúng tám lần bấm vẫn chưa tới."
   ],
   "S117": [
     "Hai nốt đầu ngắn hơn nốt cuối",
@@ -3124,7 +3124,7 @@ Object.assign(criteria, {
     "Phách nhẹ thuộc chân phải",
     "Hai bạn khép chân cuối ô",
     "Bước theo nhịp · bớt một phách",
-    "Lặp một lần thay vì hai để ô nhịp cụt."
+    "Đổi mốc khép chân từ 2 thành 3 để hai phách bị coi là ô cụt."
   ],
   "S133": [
     "Đọc bắt đầu từ nốt cuối sách",
@@ -3166,14 +3166,14 @@ Object.assign(criteria, {
     "Hai đầu dọc cách tâm khác nhau",
     "Cả hai thanh chéo được vẽ",
     "Diều giấy · lệch một đầu ngang",
-    "Đổi đầu phải từ 60 thành 50 để thanh ngang mất cân."
+    "Đổi đầu trái từ 60 thành 50 để thanh ngang mất cân."
   ],
   "S193": [
     "Hàng sau lệch nửa ô so với hàng trước",
     "Ô chạm biên không được tính",
     "Ba ô kín nằm trọn trong tổ",
     "Tổ ong · thu hẹp biên",
-    "Đổi biên từ 40 thành 28 để chỉ còn ô giữa."
+    "Đổi bán kính ô từ 12 thành 20 để chỉ còn ô giữa."
   ],
   "S211": [
     "Số liền sau bằng gốc cộng một",
@@ -3183,25 +3183,25 @@ Object.assign(criteria, {
     "Đổi số cộng từ 1 thành 2 để số kế thành 6."
   ],
   "S218": [
-    "Mỗi hàng cộng đúng số trên thẻ",
-    "Có đủ ba hàng",
-    "Tổng bằng thẻ nhân ba",
-    "Gấp ba · thiếu một hàng",
-    "Lặp hai lần thay vì ba để thiếu một hàng."
+    "Chỗ thả chia 12 ra số trên thẻ",
+    "Tổng bằng số trên thẻ nhân ba",
+    "Thỏ đọc đúng tổng",
+    "Gấp ba · nhân thành 2",
+    "Đổi số hàng từ 3 thành 2 để tổng bị thiếu một hàng."
   ],
   "S224": [
     "Mỗi giây mực tăng đúng lượng vòi",
     "Chỉ ghi giây đầu tiên vượt vạch",
     "Cá đọc đúng giây đó",
     "Vòi nhỏ · mỗi giây chỉ 5",
-    "Đổi lượng mỗi giây từ 7 thành 5 để chạm vạch muộn hơn."
+    "Đổi lượng mỗi giây từ 7 thành 5 để bốn giây chưa vượt vạch."
   ],
   "S233": [
     "Mỗi lần chỉ giữ hàng đơn vị",
     "Dừng khi chữ số cuối trở lại gốc",
     "Đồng hồ khoanh đúng lần quay lại",
-    "Chữ số cuối · nhân với 5",
-    "Đổi số nhân từ 3 thành 5 để rơi vào 0 và không quay lại."
+    "Chữ số cuối · gốc thành 4",
+    "Đổi gốc từ 2 thành 4 để dừng sớm một lần."
   ],
   "S243": [
     "Bước một chỉ giữ số lớn hơn sàn",
@@ -3211,11 +3211,11 @@ Object.assign(criteria, {
     "Đổi sàn từ 13 thành 16 để không còn số nào khớp cả hai gợi ý."
   ],
   "S261": [
-    "Đèn tới một điểm trên đường ngang của mốc",
-    "Khoảng cách tới tâm được so với bán kính 25",
-    "Viền đổi khi đèn còn trong vòng",
-    "Vùng sáng · kéo ra ngoài vòng",
-    "Đưa đèn tới x 50 để tâm ra ngoài bán kính."
+    "Kéo gần mốc thì đèn báo trong vùng",
+    "Kéo đúng tâm mốc cũng còn trong vùng",
+    "Kéo xa mốc thì đèn báo ngoài vòng",
+    "Vùng sáng · bán kính co lại",
+    "Đổi bán kính từ 25 thành 5 để điểm x 10 ra ngoài vòng."
   ],
   "S268": [
     "Chỉ xe trước vạch được cộng",
@@ -3225,7 +3225,7 @@ Object.assign(criteria, {
     "Đổi mốc so sánh từ 40 thành 0 để chỉ còn xe âm được đếm."
   ],
   "S274": [
-    "Tổng tem là 10 cộng 5 cộng 5",
+    "Tem dán lần lượt 10, 5 rồi 5",
     "Phí bằng cân nặng nhân 6",
     "Thư hiện phần tem còn thiếu",
     "Thư đủ tem · cân thành 6",
@@ -3239,32 +3239,32 @@ Object.assign(criteria, {
     "Đổi ngưỡng khô từ 30 thành 60 để lần xanh bị tính nhầm thành héo."
   ],
   "S293": [
-    "Tắt tay thì đèn không sáng",
-    "Trời sáng hoặc không có người thì đèn không sáng",
-    "Chỉ tối, có người và không tắt tay thì đèn sáng",
-    "Mạch đèn · chế độ khóa",
-    "Đổi chế độ từ 1 thành 2 để mọi lúc đều bị khóa."
+    "Có kiểm tra tay thì tắt tay làm đèn không sáng",
+    "Bỏ qua tay thì có hai lúc đèn sáng",
+    "Chưa chọn chế độ thì đèn nhắc",
+    "Mạch đèn · chốt cuối sai",
+    "Đổi mốc cuối từ 1 thành 4 để lúc sáng đúng bị coi là tắt."
   ],
   "S311": [
     "Ếch so hai khoảng trước khi nhảy",
     "Ếch tới lá gần hơn khi so đúng",
-    "Ếch chỉ hướng nếu chọn chỗ xa",
+    "Ếch đứng yên nếu chọn chỗ xa",
     "Chọn lá gần · đảo dấu",
     "Đổi so sánh nhỏ hơn thành lớn hơn để ếch chỉ lá mà không nhảy."
   ],
   "S321": [
     "Độ lệch là khoảng từ bóng tới tâm",
-    "Vạch giữ lần có độ lệch nhỏ nhất",
     "Điểm bằng 10 trừ độ lệch đó",
-    "Chạm đúng lúc · mốc sát bằng không",
-    "Đổi mốc sát từ 99 thành 0 để không lần nào được lưu."
+    "Thả càng xa tâm thì điểm càng thấp",
+    "Chạm đúng lúc · trừ nhầm không",
+    "Đổi số trừ từ 10 thành 0 để điểm bị âm dù bóng ở gần tâm."
   ],
   "S328": [
     "Mỗi bước quả trôi thêm một đoạn gió",
     "Giỏ đứng ở vị trí đã chọn",
     "Khoảng hụt là độ lệch giữa giỏ và quả",
     "Quả theo gió · gió thành 20",
-    "Đổi gió từ 10 thành 20 để quả rơi trúng giỏ."
+    "Đổi gió từ 10 thành 20 để quả vượt giỏ đang thả ở -10."
   ],
   "S337": [
     "Rùa chặn làn vừa rời",
@@ -3317,10 +3317,10 @@ Object.assign(criteria, {
   ],
   "S411": [
     "Mặt trời chỉ được tính khi vượt mốc",
-    "Mầm quay về phía nắng sau khi vượt mốc",
+    "Mặt trời nói ngày sau khi vượt mốc",
     "Dưới mốc thì trời vẫn là đêm",
     "Nắng đầu ngày · dưới mốc",
-    "Đổi vượt mốc thành còn dưới mốc để mầm không quay."
+    "Đổi vượt mốc thành còn dưới mốc để trời không sang ngày."
   ],
   "S418": [
     "Mỗi người có đúng một lá trong hòm",
@@ -3352,7 +3352,7 @@ Object.assign(criteria, {
   ],
   "S461": [
     "Ngày in được so với ngày tham quan",
-    "Trùng ngày thì cổng mở",
+    "Trùng ngày thì khóa báo hợp lệ",
     "Lệch ngày thì vé nhắc ngày được vào",
     "Vé vào cổng · lệch một ngày",
     "Đổi ngày tham quan từ 5 thành 6 để vé không trùng."

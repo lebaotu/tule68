@@ -1,19 +1,40 @@
 makeLesson("S111", {
   "scripts": [
     [
-      0,
+      2,
       [
         "flag"
       ],
       [
         "set",
-        "Khóa",
-        0
+        "Mốc",
+        8
+      ],
+      [
+        "say",
+        "Lớp chưa vào"
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
       ],
       [
         "set",
         "Giờ",
-        8
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "add",
+        "Giờ",
+        1
       ]
     ],
     [
@@ -22,98 +43,73 @@ makeLesson("S111", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Giờ"
           ],
-          0
+          [
+            "var",
+            "Mốc"
+          ]
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
+            "note",
+            72,
+            0.25
           ],
           [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "Giờ"
-              ],
-              8
-            ],
-            [
-              [
-                "send",
-                "Vang"
-              ]
-            ]
+            "say",
+            "Một hồi"
+          ],
+          [
+            "set",
+            "Mốc",
+            0
+          ]
+        ],
+        [
+          [
+            "say",
+            "Chưa tới"
           ]
         ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Vang"
-      ],
-      [
-        "note",
-        72,
-        0.25
-      ],
-      [
-        "say",
-        "Một hồi"
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ],
-      [
-        "say",
-        "Lớp chưa vào"
       ]
     ]
   ],
   "vars": [
-    "Khóa",
+    "Mốc",
     "Giờ"
   ],
   "lists": {},
   "hiddenVars": [
-    "Khóa"
+    "Mốc"
   ],
   "bugs": [
     {
       "path": [
         0,
-        3
+        2
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Giờ",
-        7
+        "Mốc",
+        9
       ]
     }
   ],
   "count": 1,
   "tests": {
     "Giờ": 8,
-    "Khóa": 1,
+    "Mốc": 0,
     "notes": 1,
     "say": "Một hồi"
   },
-  "hint": "Dời kim khỏi mốc:Đổi giờ 8 thành 7 rồi bấm chuông.",
+  "hint": "Dời kim khỏi mốc:Đổi mốc giờ từ 8 thành 9.",
   "positions": [
     [
       -70,
@@ -140,12 +136,101 @@ makeLesson("S111", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Chuông khi kim đã ở giờ 8. Chuông chỉ phát một nốt nếu đúng mốc, và lần bấm sau không kêu thêm.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ tám lần để kim tới giờ 8, rồi bấm Chuông. Bấm bảy lần hoặc chưa bấm thì chuông chưa tới. Đúng giờ thì chỉ một hồi, mốc khóa lại.",
     "call": "Cả lớp nghe đúng một hồi",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Giờ": 8,
+          "Mốc": 0,
+          "notes": 1,
+          "say": "Một hồi"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Giờ": 0,
+          "Mốc": 8,
+          "notes": 0,
+          "say": "Chưa tới"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Giờ": 7,
+          "Mốc": 8,
+          "notes": 0,
+          "say": "Chưa tới"
+        }
+      }
+    ]
   },
   "music": true
 });

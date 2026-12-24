@@ -31,47 +31,22 @@ makeLesson("S393", {
         0
       ],
       [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
+        "Số",
+        0
+      ],
+      [
         "wipe",
         "Lượt"
       ],
       [
         "wipe",
         "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Lượt"
-      ],
-      [
-        "push",
-        1,
-        "Lượt"
-      ],
-      [
-        "push",
-        0,
-        "Lượt"
-      ],
-      [
-        "push",
-        1,
-        "Lượt"
-      ],
-      [
-        "push",
-        1,
-        "Lượt"
-      ],
-      [
-        "push",
-        0,
-        "Lượt"
-      ],
-      [
-        "push",
-        1,
-        "Lượt"
       ],
       [
         "wear",
@@ -93,24 +68,43 @@ makeLesson("S393", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Lượt"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Leo"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Leo"
+              ]
+            ]
           ]
         ]
       ]
@@ -128,7 +122,10 @@ makeLesson("S393", {
       ],
       [
         "repeat",
-        7,
+        [
+          "length",
+          "Lượt"
+        ],
         [
           [
             "set",
@@ -143,104 +140,8 @@ makeLesson("S393", {
             ]
           ],
           [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "Kế"
-              ],
-              1
-            ],
-            [
-              [
-                "add",
-                "Tầng",
-                1
-              ],
-              [
-                "if",
-                [
-                  "=",
-                  [
-                    "var",
-                    "Tầng"
-                  ],
-                  2
-                ],
-                [
-                  [
-                    "set",
-                    "Mốc",
-                    2
-                  ]
-                ]
-              ],
-              [
-                "if",
-                [
-                  "=",
-                  [
-                    "var",
-                    "Tầng"
-                  ],
-                  4
-                ],
-                [
-                  [
-                    "set",
-                    "Mốc",
-                    4
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "if",
-                [
-                  "=",
-                  [
-                    "var",
-                    "Mốc"
-                  ],
-                  2
-                ],
-                [
-                  [
-                    "add",
-                    "Cứu2",
-                    1
-                  ]
-                ]
-              ],
-              [
-                "if",
-                [
-                  "=",
-                  [
-                    "var",
-                    "Mốc"
-                  ],
-                  4
-                ],
-                [
-                  [
-                    "add",
-                    "Cứu4",
-                    1
-                  ]
-                ]
-              ],
-              [
-                "set",
-                "Tầng",
-                [
-                  "var",
-                  "Mốc"
-                ]
-              ]
-            ]
+            "send",
+            "Bước"
           ],
           [
             "go",
@@ -293,6 +194,113 @@ makeLesson("S393", {
       [
         "send",
         "Ghi"
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Bước"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Kế"
+          ],
+          1
+        ],
+        [
+          [
+            "add",
+            "Tầng",
+            1
+          ],
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Tầng"
+              ],
+              2
+            ],
+            [
+              [
+                "set",
+                "Mốc",
+                2
+              ]
+            ]
+          ],
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Tầng"
+              ],
+              4
+            ],
+            [
+              [
+                "set",
+                "Mốc",
+                4
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Mốc"
+              ],
+              2
+            ],
+            [
+              [
+                "add",
+                "Cứu2",
+                1
+              ]
+            ]
+          ],
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Mốc"
+              ],
+              4
+            ],
+            [
+              [
+                "add",
+                "Cứu4",
+                1
+              ]
+            ]
+          ],
+          [
+            "set",
+            "Tầng",
+            [
+              "var",
+              "Mốc"
+            ]
+          ]
+        ]
       ]
     ],
     [
@@ -353,6 +361,28 @@ makeLesson("S393", {
         120,
         -50
       ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "push",
+        1,
+        "Lượt"
+      ]
+    ],
+    [
+      4,
+      [
+        "click"
+      ],
+      [
+        "push",
+        0,
+        "Lượt"
+      ]
     ]
   ],
   "vars": [
@@ -378,10 +408,8 @@ makeLesson("S393", {
   "bugs": [
     {
       "path": [
-        2,
         3,
         2,
-        1,
         3,
         2
       ],
@@ -448,14 +476,118 @@ makeLesson("S393", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Sai thì về mốc an toàn gần nhất, mốc 2 hoặc mốc 4, chứ không về đầu. Mỗi lần dùng một mốc thì cộng bộ đếm của mốc đó.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số khi làm đúng, bấm Cầu thang khi làm sai, rồi bấm Bạn nhỏ. Đúng đúng sai đúng đúng sai đúng thì về tầng 5 và mỗi mốc cứu một lần. Năm lần đúng thì không dùng mốc cứu. Bấm Bạn nhỏ khi chưa chọn thì được nhắc.",
     "call": "Ghi số lần dùng từng mốc cứu",
-    "alt": 4
-  },
-  "printBreak": {
-    "2": 3
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Tầng": 5,
+          "Mốc": 4,
+          "Cứu2": 1,
+          "Cứu4": 1,
+          "Số": 2,
+          "Giờ": 5,
+          "Khóa": 1,
+          "wear": 2,
+          "x": 80,
+          "y": -20,
+          "startX": -40,
+          "list": "1,2,2,3,4,4,5",
+          "say": "Tầng 5"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Tầng": 5,
+          "Mốc": 4,
+          "Cứu2": 0,
+          "Cứu4": 0,
+          "Số": 0,
+          "Giờ": 5,
+          "Khóa": 1,
+          "wear": 2,
+          "x": 80,
+          "y": -20,
+          "startX": -40,
+          "list": "1,2,3,4,5",
+          "say": "Tầng 5"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Tầng": 0,
+          "Mốc": 0,
+          "Cứu2": 0,
+          "Cứu4": 0,
+          "Số": 0,
+          "Giờ": 0,
+          "Khóa": 0,
+          "wear": 1,
+          "x": -40,
+          "y": -20,
+          "startX": -40,
+          "list": "",
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   }
 });

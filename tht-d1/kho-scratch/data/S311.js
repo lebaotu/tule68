@@ -6,16 +6,6 @@ makeLesson("S311", {
         "flag"
       ],
       [
-        "set",
-        "Gần",
-        100
-      ],
-      [
-        "set",
-        "Xa",
-        160
-      ],
-      [
         "go",
         -40,
         -30
@@ -26,7 +16,7 @@ makeLesson("S311", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
@@ -34,34 +24,19 @@ makeLesson("S311", {
         "either",
         [
           "<",
+          100,
+          160
+        ],
+        [
           [
-            "var",
-            "Gần"
-          ],
-          [
-            "var",
-            "Xa"
+            "send",
+            "Nhảy"
           ]
         ],
         [
           [
-            "go",
-            -40,
-            70
-          ],
-          [
-            "say",
-            "Tới gần"
-          ]
-        ],
-        [
-          [
-            "dir",
-            0
-          ],
-          [
-            "say",
-            "Chỉ lá gần"
+            "send",
+            "Chỉ"
           ]
         ]
       ]
@@ -69,13 +44,38 @@ makeLesson("S311", {
     [
       1,
       [
-        "flag"
+        "click"
+      ],
+      [
+        "send",
+        "Chỉ"
       ]
     ],
     [
-      2,
+      0,
       [
-        "flag"
+        "receive",
+        "Nhảy"
+      ],
+      [
+        "go",
+        -40,
+        70
+      ],
+      [
+        "say",
+        "Tới gần"
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Chỉ"
+      ],
+      [
+        "say",
+        "Chỉ lá gần"
       ]
     ]
   ],
@@ -98,14 +98,8 @@ makeLesson("S311", {
       "kind": "condition",
       "wrong": [
         ">",
-        [
-          "var",
-          "Gần"
-        ],
-        [
-          "var",
-          "Xa"
-        ]
+        100,
+        160
       ]
     }
   ],
@@ -114,8 +108,8 @@ makeLesson("S311", {
     "x": -40,
     "y": 70,
     "startX": -40,
-    "Gần": 100,
-    "Xa": 160,
+    "Gần": 0,
+    "Xa": 0,
     "dir": 90,
     "say": "Tới gần"
   },
@@ -146,11 +140,47 @@ makeLesson("S311", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Ếch so khoảng tới lá với khoảng tới cá rồi nhảy tới chỗ gần hơn. Nếu so ngược, ếch chỉ lên lá gần và không nhảy.",
+    "taps": 1,
+    "guide": "Bấm Lá sen nếu lá gần hơn cá: ếch so 100 với 160 rồi nhảy tới lá. Bấm Cá thì ếch đứng yên và nói chỉ lá gần.",
     "call": "Ếch chỉ lá gần hơn nếu chọn sai",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": 70,
+          "startX": -40,
+          "Gần": 0,
+          "Xa": 0,
+          "dir": 90,
+          "say": "Tới gần"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": -30,
+          "startX": -40,
+          "Gần": 0,
+          "Xa": 0,
+          "dir": 90,
+          "say": "Chỉ lá gần"
+        }
+      }
+    ]
   }
 });

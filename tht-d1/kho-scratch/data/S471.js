@@ -31,29 +31,68 @@ makeLesson("S471", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
         "if",
         [
-          "=",
+          ">",
           [
             "var",
-            "Khóa"
+            "Kệ"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
+            "add",
+            "Kệ",
+            -1
           ],
           [
-            "send",
-            "Thẻ"
+            "add",
+            "Mượn",
+            1
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          ">",
+          [
+            "var",
+            "Mượn"
+          ],
+          [
+            "var",
+            "Ngưỡng"
+          ]
+        ],
+        [
+          [
+            "add",
+            "Mượn",
+            -1
+          ],
+          [
+            "add",
+            "Kệ",
+            1
+          ]
+        ],
+        [
+          [
+            "say",
+            "Thừa"
           ]
         ]
       ]
@@ -61,70 +100,7 @@ makeLesson("S471", {
     [
       0,
       [
-        "receive",
-        "Thẻ"
-      ],
-      [
-        "add",
-        "Kệ",
-        -1
-      ],
-      [
-        "add",
-        "Mượn",
-        1
-      ],
-      [
-        "if",
-        [
-          ">",
-          [
-            "var",
-            "Mượn"
-          ],
-          [
-            "var",
-            "Ngưỡng"
-          ]
-        ],
-        [
-          [
-            "add",
-            "Mượn",
-            -1
-          ],
-          [
-            "add",
-            "Kệ",
-            1
-          ]
-        ]
-      ],
-      [
-        "if",
-        [
-          ">",
-          [
-            "var",
-            "Mượn"
-          ],
-          [
-            "var",
-            "Ngưỡng"
-          ]
-        ],
-        [
-          [
-            "add",
-            "Mượn",
-            -1
-          ],
-          [
-            "add",
-            "Kệ",
-            1
-          ]
-        ]
+        "click"
       ],
       [
         "say",
@@ -136,12 +112,6 @@ makeLesson("S471", {
             "Kệ"
           ]
         ]
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
       ]
     ]
   ],
@@ -171,10 +141,10 @@ makeLesson("S471", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 0,
     "Kệ": 3,
     "Mượn": 0,
     "Ngưỡng": 0,
-    "Khóa": 1,
     "say": "Kệ 3",
     "x": -50,
     "startX": -50
@@ -206,11 +176,79 @@ makeLesson("S471", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Cú. Một lần mượn rồi hai lần trả. Lần trả chỉ chạy khi số sách đang mượn lớn hơn ngưỡng, nên lần trả thừa không cộng thêm lên kệ.",
+    "taps": 1,
+    "guide": "Bấm Sách để mượn, bấm Bạn nhỏ để trả, rồi bấm Cú. Mượn một lần rồi trả thì kệ vẫn 3. Mượn hai lần rồi trả một thì kệ còn 2. Trả khi chưa mượn thì được nhắc thừa.",
     "call": "Bảng số sách trên kệ và đang mượn",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Kệ": 3,
+          "Mượn": 0,
+          "Ngưỡng": 0,
+          "say": "Kệ 3",
+          "x": -50,
+          "startX": -50
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Kệ": 2,
+          "Mượn": 1,
+          "Ngưỡng": 0,
+          "say": "Kệ 2",
+          "x": -50,
+          "startX": -50
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Kệ": 3,
+          "Mượn": 0,
+          "Ngưỡng": 0,
+          "say": "Thừa",
+          "x": -50,
+          "startX": -50
+        }
+      }
+    ]
   }
 });

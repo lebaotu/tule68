@@ -13,7 +13,10 @@ makeLesson("S443", {
       ],
       [
         "repeat",
-        7,
+        [
+          "length",
+          "Mưa"
+        ],
         [
           [
             "set",
@@ -187,6 +190,16 @@ makeLesson("S443", {
         0
       ],
       [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
+        "Số",
+        0
+      ],
+      [
         "wipe",
         "Dãy"
       ],
@@ -195,39 +208,8 @@ makeLesson("S443", {
         "Mưa"
       ],
       [
-        "push",
-        1,
-        "Mưa"
-      ],
-      [
-        "push",
-        0,
-        "Mưa"
-      ],
-      [
-        "push",
-        1,
-        "Mưa"
-      ],
-      [
-        "push",
-        0,
-        "Mưa"
-      ],
-      [
-        "push",
-        0,
-        "Mưa"
-      ],
-      [
-        "push",
-        1,
-        "Mưa"
-      ],
-      [
-        "push",
-        0,
-        "Mưa"
+        "wear",
+        "Một"
       ],
       [
         "go",
@@ -245,26 +227,67 @@ makeLesson("S443", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Mưa"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa lập"
+          ]
+        ],
+        [
           [
-            "send",
-            "Ngày"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Ngày"
+              ]
+            ]
           ]
         ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "push",
+        1,
+        "Mưa"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "push",
+        0,
+        "Mưa"
       ]
     ],
     [
@@ -317,14 +340,14 @@ makeLesson("S443", {
       ]
     ],
     [
-      3,
+      4,
       [
         "flag"
       ],
       [
         "go",
-        40,
-        20
+        80,
+        -40
       ]
     ],
     [
@@ -391,6 +414,7 @@ makeLesson("S443", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 1,
     "Nước": 0,
     "Lớn": 6,
     "Thiếu": 1,
@@ -398,7 +422,6 @@ makeLesson("S443", {
     "Giờ": 1,
     "Số": 4,
     "other": 80,
-    "Khóa": 1,
     "wear": 2,
     "list": "1,0,1,0,0,1,0",
     "say": "Lớn 6",
@@ -444,11 +467,112 @@ makeLesson("S443", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Mầm cây. Mỗi ngày mưa thêm hai giọt, ngày nắng không thêm. Cây uống một giọt nếu còn nước, phần dư giữ sang hôm sau.",
+    "taps": 1,
+    "guide": "Bấm Giọt nước cho ngày mưa, bấm Mặt Trời cho ngày nắng, rồi bấm Mầm cây. Mưa nắng mưa nắng nắng mưa nắng thì cây lớn 6 và thiếu 1. Ba ngày mưa thì không thiếu. Bấm Mầm cây khi chưa lập thì được nhắc.",
     "call": "Đồ thị cây lớn và số ngày thiếu nước",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Nước": 0,
+          "Lớn": 6,
+          "Thiếu": 1,
+          "Nắng": 4,
+          "Giờ": 1,
+          "Số": 4,
+          "other": 80,
+          "wear": 2,
+          "list": "1,0,1,0,0,1,0",
+          "say": "Lớn 6",
+          "x": -20,
+          "startX": -20
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Nước": 3,
+          "Lớn": 3,
+          "Thiếu": 0,
+          "Nắng": 0,
+          "Giờ": 0,
+          "Số": 0,
+          "other": 100,
+          "wear": 1,
+          "list": "1,2,3",
+          "say": "Lớn 3",
+          "x": -20,
+          "startX": -20
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Nước": 0,
+          "Lớn": 0,
+          "Thiếu": 0,
+          "Nắng": 0,
+          "Giờ": 0,
+          "Số": 0,
+          "other": 100,
+          "wear": 1,
+          "list": "",
+          "say": "Chưa lập",
+          "x": -20,
+          "startX": -20
+        }
+      }
+    ]
   }
 });

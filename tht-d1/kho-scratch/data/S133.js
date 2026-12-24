@@ -26,45 +26,18 @@ makeLesson("S133", {
         0
       ],
       [
-        "say",
-        "Sách đang mở"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
+        "set",
+        "Lần",
+        0
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "set",
-            "Chỗ",
-            4
-          ],
-          [
-            "tempo",
-            108
-          ],
-          [
-            "send",
-            "Lùi"
-          ]
-        ]
+        "set",
+        "Số",
+        0
+      ],
+      [
+        "say",
+        "Sách đang mở"
       ]
     ],
     [
@@ -74,8 +47,20 @@ makeLesson("S133", {
         "Lùi"
       ],
       [
+        "set",
+        "Chỗ",
+        4
+      ],
+      [
+        "tempo",
+        108
+      ],
+      [
         "repeat",
-        4,
+        [
+          "var",
+          "Lần"
+        ],
         [
           [
             "set",
@@ -239,8 +224,128 @@ makeLesson("S133", {
         "flag"
       ],
       [
+        "set",
+        "Giữ",
+        0
+      ],
+      [
         "wear",
         "Một"
+      ],
+      [
+        "go",
+        20,
+        -40
+      ],
+      [
+        "loop",
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "either",
+                [
+                  "pressed"
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    [
+                      "my"
+                    ]
+                  ],
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "either",
+                        [
+                          ">",
+                          [
+                            "pos"
+                          ],
+                          0
+                        ],
+                        [
+                          [
+                            "say",
+                            "Chưa kéo"
+                          ]
+                        ],
+                        [
+                          [
+                            "either",
+                            [
+                              ">",
+                              [
+                                "pos"
+                              ],
+                              -60
+                            ],
+                            [
+                              [
+                                "set",
+                                "Lần",
+                                2
+                              ],
+                              [
+                                "send",
+                                "Lùi"
+                              ]
+                            ],
+                            [
+                              [
+                                "set",
+                                "Lần",
+                                4
+                              ],
+                              [
+                                "send",
+                                "Lùi"
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
@@ -262,7 +367,9 @@ makeLesson("S133", {
     "Nốt",
     "Đầu",
     "Đuôi",
-    "Số"
+    "Số",
+    "Lần",
+    "Giữ"
   ],
   "lists": {
     "Dãy": [
@@ -273,13 +380,15 @@ makeLesson("S133", {
     ]
   },
   "hiddenVars": [
-    "Khóa"
+    "Khóa",
+    "Lần",
+    "Giữ"
   ],
   "bugs": [
     {
       "path": [
-        2,
-        2,
+        1,
+        4,
         2,
         5
       ],
@@ -297,6 +406,7 @@ makeLesson("S133", {
     "Đuôi": 60,
     "Đảo": 4,
     "Số": 4,
+    "Lần": 4,
     "notes": 4,
     "say": "Hót ngược",
     "tempo": 108,
@@ -336,12 +446,101 @@ makeLesson("S133", {
     1
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm Nốt nhạc để kéo lùi. Đọc bốn nốt trong sách từ cuối về đầu. Chim hót khi nốt mở đầu của câu đảo là 72 và nốt kết là 60.",
+    "mode": "gesture",
+    "target": 3,
+    "taps": 1,
+    "guide": "Kéo Sách sang trái. Kéo xa thì đọc đủ bốn nốt từ cuối về đầu và chim hót. Kéo ngắn thì sai đuôi. Kéo sang phải thì chưa tính.",
     "call": "Chim hót câu đảo ngược",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            20,
+            -40
+          ],
+          [
+            -20,
+            -40
+          ],
+          [
+            -100,
+            -40
+          ]
+        ],
+        "expect": {
+          "Đầu": 72,
+          "Đuôi": 60,
+          "Đảo": 4,
+          "Số": 4,
+          "Lần": 4,
+          "notes": 4,
+          "say": "Hót ngược",
+          "tempo": 108,
+          "list": "60,64,67,72",
+          "Khóa": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            20,
+            -40
+          ],
+          [
+            0,
+            -40
+          ],
+          [
+            -40,
+            -40
+          ]
+        ],
+        "expect": {
+          "Đầu": 72,
+          "Đuôi": 67,
+          "Đảo": 2,
+          "Số": 0,
+          "Lần": 2,
+          "notes": 2,
+          "say": "Sai đuôi",
+          "tempo": 108,
+          "list": "60,64,67,72",
+          "Khóa": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            20,
+            -40
+          ],
+          [
+            40,
+            -40
+          ],
+          [
+            80,
+            -40
+          ]
+        ],
+        "expect": {
+          "Đầu": 0,
+          "Đuôi": 0,
+          "Đảo": 0,
+          "Số": 0,
+          "Lần": 0,
+          "notes": 0,
+          "say": "Chưa kéo",
+          "Khóa": 1,
+          "list": "60,64,67,72"
+        }
+      }
+    ]
   },
+  "dense": true,
   "music": true
 });
