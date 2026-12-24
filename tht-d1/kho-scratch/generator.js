@@ -1,6 +1,8 @@
 // Mỗi hàng khai báo mã Scratch, nhãn hiển thị và các đầu vào theo thứ tự.
 const menus = {
   COSTUME: 'looks_costume',
+  TOWARDS: 'motion_pointtowards_menu',
+  TO: 'motion_glideto_menu',
   BACKDROP: 'looks_backdrops',
   DISTANCETOMENU: 'sensing_distancetomenu',
   TOUCHINGOBJECTMENU: 'sensing_touchingobjectmenu',
@@ -43,6 +45,9 @@ const spec = {
   dy: ['motion_changeyby', 'thay đổi y một lượng %1', 'DY'],
   pos: ['motion_xposition', 'tọa độ x'],
   height: ['motion_yposition', 'tọa độ y'],
+  heading: ['motion_direction', 'hướng'],
+  glideTo: ['motion_glideto', 'lướt trong %1 giây tới %2', 'SECS', 'TO'],
+  toward: ['motion_pointtowards', 'hướng về phía %1', 'TOWARDS'],
   dir: ['motion_pointindirection', 'đặt hướng bằng %1', 'DIRECTION'],
   move: ['motion_movesteps', 'di chuyển %1 bước', 'STEPS'],
   turn: ['motion_turnright', 'xoay ↻ %1 độ', 'DEGREES'],
@@ -76,9 +81,13 @@ const spec = {
   set: ['data_setvariableto', 'đặt %1 thành %2', '#VARIABLE', 'VALUE'],
   add: ['data_changevariableby', 'thay đổi %1 một lượng %2', '#VARIABLE', 'VALUE'],
   item: ['data_itemoflist', 'phần tử thứ %1 của %2', 'INDEX', '#LIST'],
+  contains: ['data_listcontainsitem', '%2 chứa %1?', 'ITEM', '#LIST'],
+  replace: ['data_replaceitemoflist', 'thay phần tử %1 bằng %2 trong %3', 'INDEX', 'ITEM', '#LIST'],
   length: ['data_lengthoflist', 'kích thước của %1', '#LIST'],
   define: ['procedures_definition', 'định nghĩa %1', 'custom_block'],
   call: ['procedures_call', '%1', 'procedure'],
+  letter: ['operator_letter_of', 'ký tự thứ %1 của %2', 'LETTER', 'STRING'],
+  strLen: ['operator_length', 'độ dài của %1', 'STRING'],
   join: ['operator_join', 'kết hợp %1 %2', 'STRING1', 'STRING2'],
   math: ['operator_mathop', '%1 của %2', '#OPERATOR', 'NUM'],
   random: ['operator_random', 'lấy ngẫu nhiên từ %1 đến %2', 'FROM', 'TO'],
@@ -167,7 +176,7 @@ function compile(scripts, actor, broken, messages) {
         blocks[sub].fields[slot] = [v];
         b.inputs[slot] = [1, sub];
       } else {
-        const string = /^(ITEM|arg|MESSAGE|QUESTION|VALUE|OPERAND.|STRING.)$/.test(slot);
+        const string = /^(ITEM|arg|MESSAGE|QUESTION|VALUE|OPERAND.|STRING.?)$/.test(slot);
         const type = string ? 10 : slot === 'TIMES' ? 6 : slot === 'DIRECTION' ? 8 : 4;
         if (Array.isArray(v)) {
           const expr = v[0] === 'var' ? [12, v[1], variableId(v[1])] : build(v, id);

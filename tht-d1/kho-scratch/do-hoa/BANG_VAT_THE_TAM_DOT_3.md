@@ -1,0 +1,69 @@
+# Vật thể tạm Đợt 3 — 3A checkpoint 1
+
+M phụ trách hình cuối. Không thay khung, tâm, vùng chạm, thứ tự trang phục hoặc lớp che của logic đã nghiệm thu. Các mã tồn tại trước Đợt 3 giữ nguyên tài nguyên.
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| rem | Rèm | 164×136 | 82, 68 | Một (rèm đậm), Hai (rèm sáng) | S063, S095 | Tạm, chờ M |
+| hoa | Hoa | 80×80 | 40, 40 | Nụ / Nở; S045 dùng trang phục Một/Hai làm mã màu, giữ khác biệt màu rõ | S013, S045, S069, S085 | Dùng tạm Đợt 2, chờ M |
+| nuoc | Giọt nước | 48×64 | 24, 32 | Trong / Ngấm | S085 | Dùng tạm Đợt 2, chờ M |
+
+S063 cần rèm kín toàn khung 164×136, không có lỗ trong khi đóng; hai bạn ở x ±45. S095 dùng hai trang phục để báo đang diễn/dừng. Không tự thay hình M đã duyệt.
+
+## Checkpoint 2 — nhóm 3/4
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| may | Mây | 120×70 | 60, 35 | Một (mây nhạt), Hai (mây đậm) | S119 | Tạm, chờ M |
+| nuoc | Giọt nước | 48×64 | 24, 32 | Trong / Ngấm | S119 | Dùng tạm Đợt 2 |
+| phao | Phao | 56×88 | 28, 44 | Hai trạng thái, mã D | S126 | Dùng tạm Đợt 2 |
+| rem | Rèm | 164×136 | 82, 68 | Một/Hai | S170 | Dùng tạm Đợt 3, tay kéo ngang |
+| hoa | Hoa | 80×80 | 40, 40 | Nụ/Nở | S185 | Dùng tạm Đợt 2 |
+| hoa | Hoa | 80×80 | 40, 40 | Nụ/Nở | S113 | Dùng tạm Đợt 2 |
+
+Mây phải có vùng hình kín, bấm được ở tâm, không che giọt nước lúc rơi. Phao là nút tín hiệu dài; các tín hiệu nhóm 3 hiện bằng biến, chữ, vị trí, trang phục và độ trễ thật, không tạo âm thanh.
+
+## Checkpoint 3 — nhóm 5/6
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| kim-gio | Kim giờ | 120×120 | 60,60 | Kim hướng phải ở hướng Scratch 90°, Hai đổi màu | S213 | Tạm, chờ M |
+| mat-dong-ho | Mặt đồng hồ | 146×146 | 73,73 | Mặt số 1–12 tĩnh, kim độc lập | S213 | Tạm, chờ M |
+| moc-phai | Mốc phải | 56×88 | 28,44 | Cờ phải phân biệt mốc vàng bên trái | S226 | Tạm, chờ M |
+| hai-vach | Hai vạch | 180×140 | 90,70 | Hai vạch ngang y=±50, nhãn số, nền trong | S285 | Tạm, chờ M |
+| qua | Quả | Giữ khung Đợt 2 | Giữ tâm | Nút chọn số quả | S220 | Dùng tạm Đợt 2 |
+| sach | Sách | Giữ khung Đợt 2 | Giữ tâm | Nút chọn số trang | S245 | Dùng tạm Đợt 2 |
+| hoa | Hoa | 80×80 | 40,40 | Dấu chạm, ba bông tương đương | S263, S295 | Dùng tạm Đợt 2 |
+| nuoc, binh | Giọt nước, Bình | Giữ khung Đợt 2 | Giữ tâm | Tay kéo mực và bình, vạch ngưỡng độc lập | S285 | Dùng tạm Đợt 2 |
+
+Mặt đồng hồ không xoay cùng kim; tâm đồng nhất. Kim mặc định hướng phải là 90°, 0° hướng lên. Hai vạch phải nằm đúng tọa độ Scratch ±50, không cản kéo. Mốc phải phân biệt rõ với mốc trái, giữ gốc mốc ở tâm kéo. Ba Hoa S295 phải có vùng bấm độc lập tại x=-110,0,110, y=65; không trùm monitor.
+
+## Checkpoint 4 — nhóm 7/8
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| vong-bao | Vòng báo | 100×100 | 50,50 | viền tròn tĩnh, nền trong, tâm trùng Bóng | S313 | Tạm, chờ M |
+| bong-nho | Bóng nhỏ | 48×48 | 24,24 | bóng vàng, một trạng thái, nhận biết bằng màu | S345 | Tạm, chờ M |
+| thanh-chan | Thanh chắn | 18×118 | 9,59 | thanh dọc xanh, đủ phủ hai hàng y±45 khi giữa | S345 | Tạm, chờ M |
+| bong | Bóng | giữ khung/tâm cũ | giữ tâm | vùng bấm thật, tăng cỡ từng nấc | S313, S345 | Dùng tạm Đợt 2 |
+| hoa | Hoa | 80×80 | 40,40 | hai màu rõ rệt; hoa héo/nở cần phân biệt | S330, S389 | Dùng tạm Đợt 2 |
+| la | Lá sen | giữ khung Đợt 2 | giữ tâm | đích cho Ếch | S363 | Dùng tạm Đợt 2 |
+| nuoc | Giọt nước | giữ khung Đợt 2 | giữ tâm | tín hiệu cân và dự trữ | S373, S389 | Dùng tạm Đợt 2 |
+| may | Mây | 120×70 | 60,35 | Mây lớn cỡ95, bản sao nhỏ cỡ52 | S381 | Dùng tạm Đợt 3 |
+
+S313 giữ Bóng trực tiếp, vòng không được che khu vực bấm. S345 thanh phải có phần đặc ở tâm, hai bóng dễ phân biệt ngay và giữ thể hiện va chạm theo hai hàng; không đổi điểm chạm / ngưỡng logic. S330 giữ hộp hoa độc lập, bấm 4 vị trí; S381 kích thước phân biệt rõ, clone nhỏ vẫn bấm được. Tạm chờ M; không thay tài nguyên đã duyệt.
+
+## Checkpoint 5 — nhóm 9/10
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| mat-gio-tron | Mặt giờ tròn | 146×146 | 73,73 | mặt số tĩnh; kim dài cam đúng 12 | S413 | Tạm, chờ M |
+| kim-gio, mat-dong-ho | Kim ngắn, mặt số | 120×120; 146×146 | 60,60; 73,73 | kim xanh xoay quanh tâm, mặt số độc lập | S413, S473 | Dùng tạm Đợt 3 |
+| canh-cay | Cành cây | 202×126 | 101,63 | cành trụi độc lập; bốn Lá sen nằm phía trên | S427 | Tạm, chờ M |
+| cot-bong | Cột bóng | 28×120 | 14,60 | cột dọc, chân ở y=-105 khi tâm y=-45 | S435 | Tạm, chờ M |
+| thuoc | Thước | giữ khung cũ | giữ tâm | kéo ngang và đọc mét, cm lẻ | S420 | Dùng tạm Đợt 2 |
+| la | Lá sen | giữ khung cũ | giữ tâm | đổi màu, Thu còn hai, Đông rụng hết | S427 | Dùng tạm Đợt 2 |
+| sach | Sách | giữ khung cũ | giữ tâm | nút chọn việc/đọc chữ đầu | S445, S463 | Dùng tạm Đợt 2 |
+| phao | Phao | giữ khung cũ | giữ tâm | nút đỉnh sóng bấm theo giờ; trạm đo | S483, S499 | Dùng tạm Đợt 2 |
+
+D giữ nguyên các hình M đã duyệt. Kim dài của S413 gắn trên mặt số và không xoay; kim giờ có tâm đồng nhất. Cột bóng không chen vào nét Pen dưới chân. Cành cây phải trụi khi bốn lá riêng đều ẩn; cây nhân vật ở góc là người dẫn, không phải cành được đo. Phao phải có vùng bấm rõ ở tâm tại đỉnh cao hoặc khi đang thấp.

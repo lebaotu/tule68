@@ -9,6 +9,7 @@ for (const f of [
   'catalog.js',
   'criteria.js',
   'dot2.js',
+  'dot3.js',
 ])
   load(f);
 if (process.env.ROUND_1B) {

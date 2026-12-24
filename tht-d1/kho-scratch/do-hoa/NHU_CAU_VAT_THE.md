@@ -45,9 +45,19 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | dem | Cửa trăng | Đã có | S067, S070, S075, S091, S237, S287, S368, S378, S384 |
 | dich | Vạch đích | Đã có | S022, S140, S164, S172, S196, S268, S276, S292, S297, S300, S337, S345, S462, S470, S478, S494 |
 | giay | Giấy | Chưa có | S417, S433, S441, S449 |
-| hoa | Hoa | Chưa có | S013, S021, S029, S037, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S214, S222, S230, S234, S238, S246, S263, S295, S314, S322, S330, S338, S346, S364, S372, S380, S388, S396, S443 |
+| hoa | Hoa | Chưa có | S013, S021, S029, S037, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S214, S222, S230, S234, S238, S246, S263, S295, S314, S322, S330, S338, S346, S364, S372, S380, S388, S389, S396, S443 |
 | hop | Hòm | Chưa có | S316, S418, S450 |
 | la | Lá sen | Chưa có | S016, S024, S032, S040, S048, S114, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
+| vong-bao | Vòng báo | Chưa có | S313 |
+| bong-nho | Bóng nhỏ | Chưa có | S345 |
+| thanh-chan | Thanh chắn | Chưa có | S345 |
+| hai-vach | Hai vạch | Chưa có | S285 |
+| kim-gio | Kim giờ | Chưa có | S213, S413, S473 |
+| mat-gio-tron | Mặt giờ tròn | Chưa có | S413 |
+| cot-bong | Cột bóng | Chưa có | S435 |
+| canh-cay | Cành cây | Chưa có | S427 |
+| mat-dong-ho | Mặt đồng hồ | Chưa có | S213, S473 |
+| moc-phai | Mốc phải | Chưa có | S226 |
 | may | Mây | Chưa có | S119, S324, S381 |
 | mic | Nút thu | Chưa có | S141 |
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S411, S429, S466, S482, S490 |

@@ -456,3 +456,46 @@ recipes.update(
         ],
     }
 )
+
+# Đợt 3A, ráp lại trực tiếp từ phiếu hướng dẫn, không mở project hoàn chỉnh.
+def label_join(a, b):
+    return block("operator_join", txt("STRING1", a), txt("STRING2", b))
+
+
+recipes.update({
+    "S413": [
+        ("Đồng hồ", flag, setv("Giờ", 12)),
+        ("Kim giờ", flag, block("motion_pointindirection", val("DIRECTION", 0))),
+        ("Kim giờ", click, block("motion_turnright", val("DEGREES", 30)),
+         setv("Giờ", num("add", num("mod", read("Giờ"), 12), 1))),
+        ("Bạn nhỏ", click, say(label_join(read("Giờ"), " giờ tròn"))),
+    ],
+    "S220": [
+        ("Giỏ sao", flag, setv("Quả", 7), setv("Giỏ đầy", 0), setv("Rời", 0)),
+        ("Quả", click, setv("Quả", num("add", 7, num("mod", num("subtract", num("add", read("Quả"), 1), 7), 3)))),
+        ("Bạn nhỏ", click, setv("Giỏ đầy", 0), setv("Rời", read("Quả")),
+         block("control_repeat_until", val("CONDITION", cond("lt", read("Rời"), 3)),
+               sub(add("Rời", -3), add("Giỏ đầy", 1))), send("Đầy")),
+        ("Giỏ sao", receive("Đầy"), wear("Hai"),
+         say(label_join(label_join(read("Giỏ đầy"), " giỏ, rời "), read("Rời")))),
+    ],
+    "S276": [
+        ("Xe nhỏ", flag, setv("Đếm", 0), setv("Trước", -120), setv("Kéo", 0), go(-120,-65),
+         block("control_forever", sub(choose(
+            block("sensing_mousedown"),
+            [
+                choose(cond("lt", block("sensing_distanceto", val("DISTANCETOMENU", "_mouse_", "sensing_distancetomenu", "DISTANCETOMENU")), 50),
+                       [setv("Kéo", 1)]),
+                choose(cond("equals", read("Kéo"), 1), [
+                    block("motion_setx", val("X", block("sensing_mousex"))),
+                    choose(cond("lt", read("Trước"), 0), [
+                        choose(block("operator_not", val("OPERAND", cond("lt", block("motion_xposition"), 0))),
+                               [add("Đếm", 1), send("Báo")])
+                    ]),
+                    setv("Trước", block("motion_xposition"))
+                ])
+            ], [setv("Kéo", 0)]
+         )))),
+        ("Rô-bốt", receive("Báo"), say(label_join("Qua ", read("Đếm")))),
+    ],
+})

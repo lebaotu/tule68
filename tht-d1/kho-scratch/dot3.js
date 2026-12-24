@@ -1,0 +1,1946 @@
+// Bài mới đợt 3+; tài nguyên tạm chờ M duyệt.
+const newStandIns = {"@rem":{"w":164,"h":136,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"164\" height=\"136\" viewBox=\"0 0 164 136\"><rect x=\"1\" y=\"1\" width=\"162\" height=\"134\" rx=\"4\" fill=\"#b25266\" stroke=\"#54283b\" stroke-width=\"2\"/><path d=\"M28 4v128M55 4v128M82 4v128M109 4v128M136 4v128\" stroke=\"#813d51\" stroke-width=\"3\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"164\" height=\"136\" viewBox=\"0 0 164 136\"><rect x=\"1\" y=\"1\" width=\"162\" height=\"134\" rx=\"4\" fill=\"#d3a6b0\" stroke=\"#54283b\" stroke-width=\"2\"/><path d=\"M28 4v128M55 4v128M82 4v128M109 4v128M136 4v128\" stroke=\"#aa7885\" stroke-width=\"3\"/></svg>"]},"@may":{"w":120,"h":70,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"70\" viewBox=\"0 0 120 70\"><path d=\"M25 60Q5 52 11 34Q15 21 35 25Q38 6 59 8Q82 5 88 27Q110 23 113 44Q111 61 92 61Z\" fill=\"#dcebf1\" stroke=\"#648ba0\" stroke-width=\"3\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"70\" viewBox=\"0 0 120 70\"><path d=\"M25 60Q5 52 11 34Q15 21 35 25Q38 6 59 8Q82 5 88 27Q110 23 113 44Q111 61 92 61Z\" fill=\"#92b9ce\" stroke=\"#648ba0\" stroke-width=\"3\"/></svg>"]},"@kim-gio":{"w":120,"h":120,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"6\" fill=\"#244969\"/><path d=\"M61 60H108L92 49M108 60L92 71\" stroke=\"#244969\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"6\" fill=\"#ad532b\"/><path d=\"M61 60H108L92 49M108 60L92 71\" stroke=\"#ad532b\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></svg>"]},"@mat-dong-ho":{"w":146,"h":146,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"146\" height=\"146\" viewBox=\"0 0 146 146\"><circle cx=\"73\" cy=\"73\" r=\"70\" fill=\"#fffbef\" stroke=\"#244969\" stroke-width=\"4\"/><text x=\"101.50\" y=\"27.64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">1</text><text x=\"122.36\" y=\"48.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">2</text><text x=\"130.00\" y=\"77.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">3</text><text x=\"122.36\" y=\"105.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">4</text><text x=\"101.50\" y=\"126.36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">5</text><text x=\"73.00\" y=\"134.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">6</text><text x=\"44.50\" y=\"126.36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">7</text><text x=\"23.64\" y=\"105.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">8</text><text x=\"16.00\" y=\"77.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">9</text><text x=\"23.64\" y=\"48.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">10</text><text x=\"44.50\" y=\"27.64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">11</text><text x=\"73.00\" y=\"20.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">12</text></svg>"]},"@moc-phai":{"w":56,"h":88,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"88\" viewBox=\"0 0 56 88\"><path d=\"M28 8V80\" stroke=\"#37485b\" stroke-width=\"5\"/><path d=\"M28 10L52 23L28 37Z\" fill=\"#da824d\" stroke=\"#623b25\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"44\" r=\"6\" fill=\"#da824d\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"88\" viewBox=\"0 0 56 88\"><path d=\"M28 8V80\" stroke=\"#37485b\" stroke-width=\"5\"/><path d=\"M28 10L52 23L28 37Z\" fill=\"#b95e3f\" stroke=\"#623b25\" stroke-width=\"2\"/><circle cx=\"28\" cy=\"44\" r=\"6\" fill=\"#b95e3f\"/></svg>"]},"@hai-vach":{"w":180,"h":140,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"140\" viewBox=\"0 0 180 140\"><path d=\"M30 20H147\" stroke=\"#943e26\" stroke-width=\"4\" stroke-dasharray=\"5 3\"/><path d=\"M30 120H147\" stroke=\"#244969\" stroke-width=\"4\" stroke-dasharray=\"5 3\"/><rect x=\"146\" y=\"6\" width=\"33\" height=\"22\" rx=\"4\" fill=\"#fff5d9\"/><rect x=\"146\" y=\"106\" width=\"33\" height=\"22\" rx=\"4\" fill=\"#e2f5fc\"/><text x=\"162\" y=\"21\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#943e26\">50</text><text x=\"162\" y=\"121\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#244969\">-50</text></svg>"]},"@vong-bao":{"w":100,"h":100,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke=\"#12415d\" stroke-width=\"3\" stroke-dasharray=\"14 4\"/><circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"#fff5d9\" fill-opacity=\".35\" stroke=\"#f9b968\" stroke-width=\"2\"/></svg>"]},"@bong-nho":{"w":48,"h":48,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"48\" viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"#f8b957\" stroke=\"#9b5920\" stroke-width=\"3\"/><path d=\"M10 15Q21 6 30 12\" stroke=\"#fff4cb\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></svg>"]},"@thanh-chan":{"w":18,"h":118,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"118\" viewBox=\"0 0 18 118\"><rect x=\"1\" y=\"1\" width=\"16\" height=\"116\" rx=\"7\" fill=\"#7bcdd9\" stroke=\"#20536d\" stroke-width=\"2\"/><circle cx=\"9\" cy=\"59\" r=\"5\" fill=\"#fff6ce\"/></svg>"]},"@mat-gio-tron":{"w":146,"h":146,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"146\" height=\"146\" viewBox=\"0 0 146 146\"><circle cx=\"73\" cy=\"73\" r=\"70\" fill=\"#fffbef\" stroke=\"#244969\" stroke-width=\"4\"/><text x=\"101.50\" y=\"27.64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">1</text><text x=\"122.36\" y=\"48.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">2</text><text x=\"130.00\" y=\"77.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">3</text><text x=\"122.36\" y=\"105.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">4</text><text x=\"101.50\" y=\"126.36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">5</text><text x=\"73.00\" y=\"134.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">6</text><text x=\"44.50\" y=\"126.36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">7</text><text x=\"23.64\" y=\"105.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">8</text><text x=\"16.00\" y=\"77.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">9</text><text x=\"23.64\" y=\"48.50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">10</text><text x=\"44.50\" y=\"27.64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">11</text><text x=\"73.00\" y=\"20.00\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"bold\" font-size=\"11\" fill=\"#244969\">12</text><path d=\"M73 73V23l-5 9m5-9 5 9\" stroke=\"#b65327\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"]},"@canh-cay":{"w":202,"h":126,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"202\" height=\"126\" viewBox=\"0 0 202 126\"><path d=\"M100 122V63L70 30M100 77L137 28M70 30L20 17M137 28L182 17M70 30L69 9M137 28L136 9\" stroke=\"#704629\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M101 118V66L71 33\" stroke=\"#b28053\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></svg>"]},"@cot-bong":{"w":28,"h":120,"dir":"dot-3","poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"120\" viewBox=\"0 0 28 120\"><rect x=\"10\" y=\"2\" width=\"8\" height=\"114\" rx=\"3\" fill=\"#526f82\"/><rect x=\"2\" y=\"114\" width=\"24\" height=\"4\" rx=\"2\" fill=\"#2b4b61\"/></svg>"]}};
+Object.assign(standIns,newStandIns);
+for(const [code,obj] of Object.entries(newStandIns))obj.poses.forEach((svg,i)=>{pixarCache["do-hoa/pixar3d/"+obj.dir+"/"+code.slice(1)+"-"+(i+1)+".svg"]=svg;});
+const expansionLessons=[
+  {
+    "id": "S013",
+    "index": 0,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hương đầu mùa",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Hướng"
+    ],
+    "goal": "Chạm hoa, Ong hướng về hoa rồi mới bay.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chạm hoa"
+  },
+  {
+    "id": "S019",
+    "index": 0,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Rẽ ở đồi",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Góc vuông"
+    ],
+    "goal": "Đặt mốc, Thỏ đến mốc mới rẽ vuông góc.",
+    "actors": [
+      "Thỏ",
+      "Rùa",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Đặt mốc"
+  },
+  {
+    "id": "S026",
+    "index": 0,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Ngã tư",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Ngã rẽ"
+    ],
+    "goal": "Chọn ngã rẽ, xe phải tới tâm đường mới đổi hướng.",
+    "actors": [
+      "Xe nhỏ",
+      "Rô-bốt",
+      "Trường học"
+    ],
+    "color": false,
+    "control": "Chọn ngã rẽ"
+  },
+  {
+    "id": "S035",
+    "index": 0,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Tiếp sức",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Chuyền lượt"
+    ],
+    "goal": "Chuyền cờ, bạn sau chỉ chạy khi hai tâm gặp nhau.",
+    "actors": [
+      "Thỏ",
+      "Rùa",
+      "Đồng hồ",
+      "Cờ đỉnh"
+    ],
+    "color": false,
+    "control": "Chuyền cờ"
+  },
+  {
+    "id": "S045",
+    "index": 0,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Bản đồ mật",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Mã hướng"
+    ],
+    "goal": "Bấm các hoa, số cánh quy định bước và màu quy định hướng.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Thẻ số",
+      "Đồng hồ",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Bấm các hoa"
+  },
+  {
+    "id": "S063",
+    "index": 1,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Ai sau rèm",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Che hình"
+    ],
+    "goal": "Kéo rèm, chỉ hé một phần để đoán bạn đứng sau.",
+    "actors": [
+      "Thỏ",
+      "Cáo",
+      "Rèm"
+    ],
+    "color": false,
+    "control": "Kéo rèm"
+  },
+  {
+    "id": "S069",
+    "index": 1,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Mầm xấu hổ",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Cảm biến"
+    ],
+    "goal": "Đưa tay lại gần, mầm thu nhỏ và chỉ vươn lên khi tay rời.",
+    "actors": [
+      "Mầm cây",
+      "Bạn nhỏ",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Đưa tay lại gần"
+  },
+  {
+    "id": "S076",
+    "index": 1,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Bạn trả lời",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Ghép từ"
+    ],
+    "goal": "Chọn câu hỏi, bạn nhắc lại từ cuối để mở lời đáp.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bạn đồng hành",
+      "Lá thư"
+    ],
+    "color": false,
+    "control": "Chọn câu hỏi"
+  },
+  {
+    "id": "S085",
+    "index": 1,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Vườn khát",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Cảnh thay đổi"
+    ],
+    "goal": "Chia nước, mỗi luống héo thay đổi theo phần nhận được.",
+    "actors": [
+      "Mầm cây",
+      "Ong",
+      "Giọt nước",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chia nước"
+  },
+  {
+    "id": "S095",
+    "index": 1,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Đạo diễn nhí",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Lịch diễn"
+    ],
+    "goal": "Xếp cảnh, đặt thời lượng và tín hiệu vào vai cho từng bạn.",
+    "actors": [
+      "Bạn nhỏ",
+      "Rô-bốt",
+      "Thẻ số",
+      "Đồng hồ",
+      "Rèm"
+    ],
+    "color": false,
+    "control": "Xếp cảnh"
+  },
+  {
+    "id": "S113",
+    "index": 2,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Ong vo ve",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Cao độ"
+    ],
+    "goal": "Giữ Ong, tiếng vo ve cao dần khi bay lên.",
+    "actors": [
+      "Ong",
+      "Nốt nhạc",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Giữ Ong"
+  },
+  {
+    "id": "S119",
+    "index": 2,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Tiếng tí tách",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Đúng thời điểm"
+    ],
+    "goal": "Chạm mây, chỉ phát âm khi giọt chạm mặt ao.",
+    "actors": [
+      "Cá",
+      "Nốt nhạc",
+      "Giọt nước",
+      "Mây"
+    ],
+    "color": false,
+    "control": "Chạm mây"
+  },
+  {
+    "id": "S126",
+    "index": 2,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Tín hiệu sương",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Mã dài ngắn"
+    ],
+    "goal": "Gõ mã ngắn dài, thuyền chỉ đi khi nghe trọn mẫu.",
+    "actors": [
+      "Thuyền buồm",
+      "Chuông",
+      "Phao"
+    ],
+    "color": false,
+    "control": "Gõ mã ngắn dài"
+  },
+  {
+    "id": "S135",
+    "index": 2,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Tiếng ngân xa",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Tiếng vọng"
+    ],
+    "goal": "Chọn khoảng xa, phát tiếng đáp trễ hơn và nhỏ hơn tiếng gốc.",
+    "actors": [
+      "Nốt nhạc",
+      "Cú",
+      "Thẻ số",
+      "Đồng hồ",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Chọn khoảng xa"
+  },
+  {
+    "id": "S145",
+    "index": 2,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Người nghe tinh",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Tìm âm khác"
+    ],
+    "goal": "Nghe hai lượt, tìm vị trí duy nhất đổi nhạc cụ trong câu.",
+    "actors": [
+      "Nốt nhạc",
+      "Cú",
+      "Thẻ số",
+      "Bạn nhỏ",
+      "Đồng hồ"
+    ],
+    "color": false,
+    "control": "Nghe hai lượt"
+  },
+  {
+    "id": "S163",
+    "index": 3,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Cột cờ",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Nét đứng"
+    ],
+    "goal": "Chọn chân cột, kéo nét thẳng lên tới gốc lá cờ.",
+    "actors": [
+      "Bút vẽ",
+      "Bạn nhỏ",
+      "Cờ đỉnh"
+    ],
+    "color": false,
+    "control": "Chọn chân cột"
+  },
+  {
+    "id": "S170",
+    "index": 3,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Quạt giấy",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Chia góc"
+    ],
+    "goal": "Kéo mở quạt, mỗi nan đi từ cùng một gốc theo góc tăng đều.",
+    "actors": [
+      "Bút vẽ",
+      "Bạn nhỏ",
+      "Rèm"
+    ],
+    "color": false,
+    "control": "Kéo mở quạt"
+  },
+  {
+    "id": "S176",
+    "index": 3,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Chữ T",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Điểm giữa"
+    ],
+    "goal": "Chọn chiều rộng, vẽ thanh ngang rồi quay lại đúng trung điểm.",
+    "actors": [
+      "Bút vẽ",
+      "Bạn nhỏ",
+      "Thẻ số"
+    ],
+    "color": false,
+    "control": "Chọn chiều rộng"
+  },
+  {
+    "id": "S185",
+    "index": 3,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hình lục giác đôi",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Cạnh chung"
+    ],
+    "goal": "Chạm cạnh, dựng lục giác bên kia cạnh đã chọn.",
+    "actors": [
+      "Bút vẽ",
+      "Ong",
+      "Đồng hồ",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chạm cạnh"
+  },
+  {
+    "id": "S195",
+    "index": 3,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Trang trí lễ hội",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Viền"
+    ],
+    "goal": "Tạo mẫu viền, lặp dọc bốn cạnh và xoay mẫu tại mỗi góc.",
+    "actors": [
+      "Bút vẽ",
+      "Bạn nhỏ",
+      "Thẻ số",
+      "Đồng hồ",
+      "Cờ đỉnh"
+    ],
+    "color": false,
+    "control": "Tạo mẫu viền"
+  },
+  {
+    "id": "S213",
+    "index": 4,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Một giờ nữa",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Vòng giờ"
+    ],
+    "goal": "Chỉnh kim giờ, tiến một giờ và quay về 1 sau 12.",
+    "actors": [
+      "Đồng hồ",
+      "Bạn nhỏ",
+      "Kim giờ",
+      "Mặt đồng hồ"
+    ],
+    "color": false,
+    "control": "Chỉnh kim giờ"
+  },
+  {
+    "id": "S220",
+    "index": 4,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Xếp giỏ đầy",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Chia dư"
+    ],
+    "goal": "Chọn số quả, cứ đủ một giỏ thì chuyển sang giỏ mới.",
+    "actors": [
+      "Giỏ sao",
+      "Bạn nhỏ",
+      "Quả"
+    ],
+    "color": false,
+    "control": "Chọn số quả"
+  },
+  {
+    "id": "S226",
+    "index": 4,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Cách đều",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Chia khoảng"
+    ],
+    "goal": "Kéo hai mốc, chia khoảng giữa thành số phần đã chọn.",
+    "actors": [
+      "Thẻ số",
+      "Bạn nhỏ",
+      "Bút vẽ",
+      "Mốc vàng",
+      "Mốc phải"
+    ],
+    "color": false,
+    "control": "Kéo hai mốc"
+  },
+  {
+    "id": "S235",
+    "index": 4,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Ghép số lớn",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Ghép số"
+    ],
+    "goal": "Xếp chữ số, thử mọi vị trí trừ số 0 đứng đầu.",
+    "actors": [
+      "Thẻ số",
+      "Cáo",
+      "Bạn nhỏ",
+      "Rô-bốt"
+    ],
+    "color": false,
+    "control": "Xếp chữ số"
+  },
+  {
+    "id": "S245",
+    "index": 4,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Lịch đọc sách",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Chia trang"
+    ],
+    "goal": "Chọn hạn đọc, chia trang cho ngày rảnh và dồn trang lẻ vào ngày đầu.",
+    "actors": [
+      "Cú",
+      "Đồng hồ",
+      "Bạn nhỏ",
+      "Rô-bốt",
+      "Sách"
+    ],
+    "color": false,
+    "control": "Chọn hạn đọc"
+  },
+  {
+    "id": "S263",
+    "index": 5,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Chạm cánh",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Chạm nhau"
+    ],
+    "goal": "Chạm cánh, chỉ đổi màu khi hai cánh đang chồng nhau.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chạm cánh"
+  },
+  {
+    "id": "S270",
+    "index": 5,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Cửa chẵn",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Số chẵn"
+    ],
+    "goal": "Chọn thẻ, cửa chỉ nhận số chẵn chưa dùng.",
+    "actors": [
+      "Thẻ số",
+      "Ổ khóa",
+      "Cửa mặt trời"
+    ],
+    "color": false,
+    "control": "Chọn thẻ"
+  },
+  {
+    "id": "S276",
+    "index": 5,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Đếm xe qua",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Qua vạch"
+    ],
+    "goal": "Kéo xe, chỉ đếm khi tâm đổi từ bên trái sang bên phải.",
+    "actors": [
+      "Xe nhỏ",
+      "Rô-bốt",
+      "Vạch đích"
+    ],
+    "color": false,
+    "control": "Kéo xe"
+  },
+  {
+    "id": "S285",
+    "index": 5,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hai ngưỡng",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Hai ngưỡng"
+    ],
+    "goal": "Kéo mực nước, dưới vạch thấp mở bơm và tới vạch cao mới ngắt.",
+    "actors": [
+      "Ếch",
+      "Cá",
+      "Giọt nước",
+      "Bình",
+      "Hai vạch"
+    ],
+    "color": false,
+    "control": "Kéo mực nước"
+  },
+  {
+    "id": "S295",
+    "index": 5,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Lịch ghé hoa",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Thời gian chờ"
+    ],
+    "goal": "Chọn bông, lưu lúc ghé và buộc chờ bông tạo lại mật.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Đồng hồ",
+      "Bạn nhỏ",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chọn bông"
+  },
+  {
+    "id": "S313",
+    "index": 6,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Giữ bóng",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Thời gian giữ"
+    ],
+    "goal": "Giữ bóng, thả trước khi vòng báo đầy.",
+    "actors": [
+      "Bạn nhỏ",
+      "Thỏ",
+      "Bóng",
+      "Vòng báo"
+    ],
+    "color": false,
+    "control": "Giữ bóng"
+  },
+  {
+    "id": "S323",
+    "index": 6,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Ghép mười",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Tổng mười"
+    ],
+    "goal": "Chọn hai thẻ, tổng bằng mười thì bỏ cả đôi.",
+    "actors": [
+      "Thẻ số",
+      "Cáo",
+      "Bạn nhỏ"
+    ],
+    "color": false,
+    "control": "Chọn hai thẻ"
+  },
+  {
+    "id": "S330",
+    "index": 6,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Mật theo cặp",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Cặp khác hàng"
+    ],
+    "goal": "Ghép hoa cùng loại, hai bông phải ở hai hàng khác nhau.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Ghép hoa cùng loại"
+  },
+  {
+    "id": "S339",
+    "index": 6,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hàng tăng",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Dãy tăng"
+    ],
+    "goal": "Kéo thẻ vào hàng, thẻ mới phải lớn hơn thẻ cuối và chừa đủ số cho ô sau.",
+    "actors": [
+      "Thẻ số",
+      "Cáo",
+      "Bạn nhỏ",
+      "Đồng hồ"
+    ],
+    "color": false,
+    "control": "Kéo thẻ vào hàng"
+  },
+  {
+    "id": "S345",
+    "index": 6,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hai bóng chung sân",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Hai bóng"
+    ],
+    "goal": "Kéo thanh chắn, giữ cùng lúc hai bóng chạy khác tốc độ.",
+    "actors": [
+      "Bạn nhỏ",
+      "Thỏ",
+      "Bóng",
+      "Vạch đích",
+      "Bóng nhỏ",
+      "Thanh chắn"
+    ],
+    "color": false,
+    "control": "Kéo thanh chắn"
+  },
+  {
+    "id": "S363",
+    "index": 7,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Ngọc lẻ",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Lọc số"
+    ],
+    "goal": "Chọn ngọc, chỉ viên mang số lẻ mở được lối sang tầng.",
+    "actors": [
+      "Ếch",
+      "Ngọc",
+      "Lá sen"
+    ],
+    "color": false,
+    "control": "Chọn ngọc"
+  },
+  {
+    "id": "S373",
+    "index": 7,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hai hồ",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Chuyển lượng"
+    ],
+    "goal": "Chuyển nước, mỗi giọt sang hồ kia làm cả hai vạch thay đổi.",
+    "actors": [
+      "Ếch",
+      "Cá",
+      "Giọt nước"
+    ],
+    "color": false,
+    "control": "Chuyển nước"
+  },
+  {
+    "id": "S381",
+    "index": 7,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Mây kéo tới",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Tách bản sao"
+    ],
+    "goal": "Chọn đám mây, tách mây lớn thành hai mây nhỏ trước khi dọn trời.",
+    "actors": [
+      "Chim sẻ",
+      "Bướm",
+      "Mây"
+    ],
+    "color": false,
+    "control": "Chọn đám mây"
+  },
+  {
+    "id": "S389",
+    "index": 7,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Mùa khô",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Dự trữ"
+    ],
+    "goal": "Chia nước dự trữ, giữ cây sống qua những ngày không có mưa.",
+    "actors": [
+      "Mầm cây",
+      "Mặt Trời",
+      "Giọt nước",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chia nước dự trữ"
+  },
+  {
+    "id": "S395",
+    "index": 7,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Kho đổi thưởng",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Đổi điểm"
+    ],
+    "goal": "Đổi ngọc, mua thêm giờ hoặc giữ ngọc để trả phí tầng sau.",
+    "actors": [
+      "Bạn nhỏ",
+      "Ngọc",
+      "Đồng hồ",
+      "Rô-bốt",
+      "Vé A"
+    ],
+    "color": false,
+    "control": "Đổi ngọc"
+  },
+  {
+    "id": "S413",
+    "index": 8,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Giờ tròn",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Đọc giờ"
+    ],
+    "goal": "Xoay kim ngắn, tự đưa kim dài lên số 12.",
+    "actors": [
+      "Đồng hồ",
+      "Bạn nhỏ",
+      "Kim giờ",
+      "Mặt giờ tròn"
+    ],
+    "color": false,
+    "control": "Xoay kim ngắn"
+  },
+  {
+    "id": "S420",
+    "index": 8,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Đổi sang mét",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Đổi đơn vị"
+    ],
+    "goal": "Kéo thước, ghép các đoạn 100 cm thành mét.",
+    "actors": [
+      "Bạn nhỏ",
+      "Rô-bốt",
+      "Thước"
+    ],
+    "color": false,
+    "control": "Kéo thước"
+  },
+  {
+    "id": "S427",
+    "index": 8,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Lá theo mùa",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Mùa"
+    ],
+    "goal": "Chọn mùa, lá đổi màu và số lá rụng theo thứ tự mùa.",
+    "actors": [
+      "Mầm cây",
+      "Mặt Trời",
+      "Lá sen",
+      "Cành cây"
+    ],
+    "color": false,
+    "control": "Chọn mùa"
+  },
+  {
+    "id": "S435",
+    "index": 8,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Góc nắng",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Bóng nắng"
+    ],
+    "goal": "Kéo nắng, bóng cột ngắn khi nắng cao và đổi bên khi qua đỉnh.",
+    "actors": [
+      "Mặt Trời",
+      "Bạn nhỏ",
+      "Cờ đỉnh",
+      "Cột bóng"
+    ],
+    "color": false,
+    "control": "Kéo nắng"
+  },
+  {
+    "id": "S445",
+    "index": 8,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Tuần bận rộn",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Lịch bận"
+    ],
+    "goal": "Xếp việc, tính thời gian chuyển chỗ giữa hai việc trước khi nhận việc mới.",
+    "actors": [
+      "Bạn nhỏ",
+      "Đồng hồ",
+      "Rô-bốt",
+      "Thẻ số",
+      "Sách"
+    ],
+    "color": false,
+    "control": "Xếp việc"
+  },
+  {
+    "id": "S463",
+    "index": 9,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Sách đúng kệ",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Chữ cái"
+    ],
+    "goal": "Chọn kệ, so chữ đầu tựa sách với nhãn kệ.",
+    "actors": [
+      "Cú",
+      "Bạn nhỏ",
+      "Sách"
+    ],
+    "color": false,
+    "control": "Chọn kệ"
+  },
+  {
+    "id": "S473",
+    "index": 9,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Hai tiết liền",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Cộng giờ"
+    ],
+    "goal": "Chọn giờ học, ghép hai tiết và một giờ nghỉ ở giữa.",
+    "actors": [
+      "Đồng hồ",
+      "Bạn nhỏ",
+      "Trường học",
+      "Kim giờ",
+      "Mặt đồng hồ"
+    ],
+    "color": false,
+    "control": "Chọn giờ học"
+  },
+  {
+    "id": "S483",
+    "index": 9,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Đợt sóng",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Khoảng đỉnh"
+    ],
+    "goal": "Bấm theo từng đỉnh sóng, tính khoảng giữa hai đỉnh liên tiếp.",
+    "actors": [
+      "Thuyền buồm",
+      "Cá",
+      "Phao"
+    ],
+    "color": false,
+    "control": "Bấm theo từng đỉnh sóng"
+  },
+  {
+    "id": "S492",
+    "index": 9,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Mẫu lặp ngắn",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Mẫu lặp"
+    ],
+    "goal": "Xếp dãy màu, thử độ dài từ ngắn tới dài và kiểm cả phần cuối.",
+    "actors": [
+      "Thẻ số",
+      "Rô-bốt",
+      "Bạn nhỏ",
+      "Ngọc"
+    ],
+    "color": false,
+    "control": "Xếp dãy màu"
+  },
+  {
+    "id": "S499",
+    "index": 9,
+    "n": 11,
+    "batch": 3,
+    "lot": "3A",
+    "title": "Cảnh báo sớm",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Trung bình"
+    ],
+    "goal": "Chọn trạm, tính trung bình ba lần đo mới nhất và báo khi hai lần tính liền vượt mức.",
+    "actors": [
+      "Thuyền buồm",
+      "Cá",
+      "Đồng hồ",
+      "Ngọc",
+      "Phao"
+    ],
+    "color": false,
+    "control": "Chọn trạm"
+  }
+];
+catalog.push(...expansionLessons);
+catalog.sort((a,b)=>a.id.localeCompare(b.id));
+Object.assign(pixarArt,{
+  "S013": [
+    [
+      "ong",
+      "buom",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S019": [
+    [
+      "tho",
+      "rua",
+      "@moc"
+    ],
+    "nui-rung"
+  ],
+  "S026": [
+    [
+      "xe-nho",
+      "ro-bot-nho",
+      "@truong"
+    ],
+    "duong-pho"
+  ],
+  "S035": [
+    [
+      "tho",
+      "rua",
+      "dong-ho",
+      "@co"
+    ],
+    "san-truong"
+  ],
+  "S045": [
+    [
+      "ong",
+      "buom",
+      "the-so",
+      "dong-ho",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S063": [
+    [
+      "tho",
+      "cao",
+      "@rem"
+    ],
+    "san-khau-nhac"
+  ],
+  "S069": [
+    [
+      "mam-cay",
+      "ban-nho",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S076": [
+    [
+      "ban-nho",
+      "ban-dong-hanh",
+      "@thu"
+    ],
+    "lop-hoc"
+  ],
+  "S085": [
+    [
+      "mam-cay",
+      "ong",
+      "@nuoc",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S095": [
+    [
+      "ban-nho",
+      "ro-bot-nho",
+      "the-so",
+      "dong-ho",
+      "@rem"
+    ],
+    "san-khau-nhac"
+  ],
+  "S113": [
+    [
+      "ong",
+      "not-nhac",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S119": [
+    [
+      "ca",
+      "not-nhac",
+      "@nuoc",
+      "@may"
+    ],
+    "ao-sen"
+  ],
+  "S126": [
+    [
+      "thuyen-buom",
+      "chuong",
+      "@phao"
+    ],
+    "ao-sen"
+  ],
+  "S135": [
+    [
+      "not-nhac",
+      "cu",
+      "the-so",
+      "dong-ho",
+      "@moc"
+    ],
+    "nui-rung"
+  ],
+  "S145": [
+    [
+      "not-nhac",
+      "cu",
+      "the-so",
+      "ban-nho",
+      "dong-ho"
+    ],
+    "san-khau-nhac"
+  ],
+  "S163": [
+    [
+      "but-ve",
+      "ban-nho",
+      "@co"
+    ],
+    "dong-co"
+  ],
+  "S170": [
+    [
+      "but-ve",
+      "ban-nho",
+      "@rem"
+    ],
+    "san-khau-nhac"
+  ],
+  "S176": [
+    [
+      "but-ve",
+      "ban-nho",
+      "the-so"
+    ],
+    "san-truong"
+  ],
+  "S185": [
+    [
+      "but-ve",
+      "ong",
+      "dong-ho",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S195": [
+    [
+      "but-ve",
+      "ban-nho",
+      "the-so",
+      "dong-ho",
+      "@co"
+    ],
+    "dong-co"
+  ],
+  "S213": [
+    [
+      "dong-ho",
+      "ban-nho",
+      "@kim-gio",
+      "@mat-dong-ho"
+    ],
+    "lop-hoc"
+  ],
+  "S220": [
+    [
+      "gio-sao",
+      "ban-nho",
+      "@qua"
+    ],
+    "khu-vuon"
+  ],
+  "S226": [
+    [
+      "the-so",
+      "ban-nho",
+      "but-ve",
+      "@moc",
+      "@moc-phai"
+    ],
+    "dong-co"
+  ],
+  "S235": [
+    [
+      "the-so",
+      "cao",
+      "ban-nho",
+      "ro-bot-nho"
+    ],
+    "lop-hoc"
+  ],
+  "S245": [
+    [
+      "cu",
+      "dong-ho",
+      "ban-nho",
+      "ro-bot-nho",
+      "@sach"
+    ],
+    "lop-hoc"
+  ],
+  "S263": [
+    [
+      "ong",
+      "buom",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S270": [
+    [
+      "the-so",
+      "o-khoa",
+      "@ngay"
+    ],
+    "lop-hoc"
+  ],
+  "S276": [
+    [
+      "xe-nho",
+      "ro-bot-nho",
+      "@dich"
+    ],
+    "duong-pho"
+  ],
+  "S285": [
+    [
+      "ech",
+      "ca",
+      "@nuoc",
+      "@binh",
+      "@hai-vach"
+    ],
+    "ao-sen"
+  ],
+  "S295": [
+    [
+      "ong",
+      "buom",
+      "dong-ho",
+      "ban-nho",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S313": [
+    [
+      "ban-nho",
+      "tho",
+      "@bong",
+      "@vong-bao"
+    ],
+    "san-truong"
+  ],
+  "S323": [
+    [
+      "the-so",
+      "cao",
+      "ban-nho"
+    ],
+    "lop-hoc"
+  ],
+  "S330": [
+    [
+      "ong",
+      "buom",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S339": [
+    [
+      "the-so",
+      "cao",
+      "ban-nho",
+      "dong-ho"
+    ],
+    "lop-hoc"
+  ],
+  "S345": [
+    [
+      "ban-nho",
+      "tho",
+      "@bong",
+      "@dich",
+      "@bong-nho",
+      "@thanh-chan"
+    ],
+    "san-truong"
+  ],
+  "S363": [
+    [
+      "ech",
+      "vien-ngoc",
+      "@la"
+    ],
+    "ao-sen"
+  ],
+  "S373": [
+    [
+      "ech",
+      "ca",
+      "@nuoc"
+    ],
+    "ao-sen"
+  ],
+  "S381": [
+    [
+      "chim-se",
+      "buom",
+      "@may"
+    ],
+    "dong-co"
+  ],
+  "S389": [
+    [
+      "mam-cay",
+      "mat-troi",
+      "@nuoc",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S395": [
+    [
+      "ban-nho",
+      "vien-ngoc",
+      "dong-ho",
+      "ro-bot-nho",
+      "@ve-a"
+    ],
+    "dong-co"
+  ],
+  "S413": [
+    [
+      "dong-ho",
+      "ban-nho",
+      "@kim-gio",
+      "@mat-gio-tron"
+    ],
+    "lop-hoc"
+  ],
+  "S420": [
+    [
+      "ban-nho",
+      "ro-bot-nho",
+      "@thuoc"
+    ],
+    "lop-hoc"
+  ],
+  "S427": [
+    [
+      "mam-cay",
+      "mat-troi",
+      "@la",
+      "@canh-cay"
+    ],
+    "khu-vuon"
+  ],
+  "S435": [
+    [
+      "mat-troi",
+      "ban-nho",
+      "@co",
+      "@cot-bong"
+    ],
+    "san-truong"
+  ],
+  "S445": [
+    [
+      "ban-nho",
+      "dong-ho",
+      "ro-bot-nho",
+      "the-so",
+      "@sach"
+    ],
+    "lop-hoc"
+  ],
+  "S463": [
+    [
+      "cu",
+      "ban-nho",
+      "@sach"
+    ],
+    "lop-hoc"
+  ],
+  "S473": [
+    [
+      "dong-ho",
+      "ban-nho",
+      "@truong",
+      "@kim-gio",
+      "@mat-dong-ho"
+    ],
+    "lop-hoc"
+  ],
+  "S483": [
+    [
+      "thuyen-buom",
+      "ca",
+      "@phao"
+    ],
+    "bien-dao"
+  ],
+  "S492": [
+    [
+      "the-so",
+      "ro-bot-nho",
+      "ban-nho",
+      "vien-ngoc"
+    ],
+    "lop-hoc"
+  ],
+  "S499": [
+    [
+      "thuyen-buom",
+      "ca",
+      "dong-ho",
+      "vien-ngoc",
+      "@phao"
+    ],
+    "bien-dao"
+  ]
+});
+Object.assign(criteria,{
+  "S013": [
+    "Ong quay hướng đúng trước khi di chuyển",
+    "Hoa chuyển qua trái/phải khi bấm Bướm",
+    "Ong tới đúng hoa cả hai phía và khi đổi lại",
+    "Hương đầu mùa · hướng sai",
+    "Luôn đặt hướng -90. Thử hoa bên phải."
+  ],
+  "S019": [
+    "Mốc nhận tọa độ kéo thật, giữ hàng y=-75",
+    "Vẽ đoạn ngang tới cột mốc, quay đúng 90°",
+    "Dừng ở y=5 cùng cột mốc, để lại góc vuông",
+    "Rẽ ở đồi · quay nhầm",
+    "Thay quay trái bằng quay phải."
+  ],
+  "S026": [
+    "Rô-bốt chọn cổng trái/phải trước khi xe chạy",
+    "Xe lướt tới tâm rồi đổi hướng thành ba đoạn",
+    "Cổng và xe cùng tọa độ cuối, không sửa tuyến khi đang chạy",
+    "Ngã tư · dừng non",
+    "Đổi y cuối thành 40, xe dừng trước cổng."
+  ],
+  "S035": [
+    "Thỏ từng bước kéo cờ theo x thật",
+    "Chỉ chuyền khi hai bạn gặp ở x=0, từ chối lúc còn xa",
+    "Rùa chạy 4 bước và đưa cờ về đích, không chuyền lần hai",
+    "Tiếp sức · cho chuyền sớm",
+    "Đảo điều kiện khoảng cách để thấy cờ rời Thỏ sớm."
+  ],
+  "S045": [
+    "Ba hoa có mã khác nhau thực sự nhận bấm",
+    "Giải mã số cánh và màu thành bước/hướng; không ra ngoài vùng",
+    "Ong vẽ đường và lưu đúng từng lệnh, báo vị trí cuối",
+    "Bản đồ mật · sai đơn vị bước",
+    "Bỏ nhân 30 sẽ không tới đúng kho mật."
+  ],
+  "S063": [
+    "Rèm nằm trước hai bạn và che khuất lúc bắt đầu",
+    "Kéo rèm ngang thật, hé bên tùy hướng kéo",
+    "Kéo hết nhìn được Thỏ/Cáo; bấm bạn để xác nhận",
+    "Ai sau rèm · không theo chuột",
+    "Đặt x bằng 0 thì rèm không mở."
+  ],
+  "S069": [
+    "Tay chuột thay đổi vị trí bạn nhỏ theo thời gian",
+    "Mầm đổi kích thước theo khoảng cách thật",
+    "Hoa khép/nở đồng bộ, cả khi rời tay",
+    "Mầm xấu hổ · cảm biến ngược",
+    "Đảo nhỏ hơn thành lớn hơn."
+  ],
+  "S076": [
+    "Lá thư đổi được câu hỏi thật, không mã hóa cứng từ cuối",
+    "Dò từng ký tự từ cuối đến dấu cách, ghép đúng thứ tự",
+    "Lời đáp bắt đầu bằng từ cuối tương ứng cả ba câu",
+    "Bạn trả lời · ghép ngược",
+    "Đảo vị trí hai phần kết hợp khiến từ bị đảo."
+  ],
+  "S085": [
+    "Chia nước bằng bấm từng luống, không âm",
+    "So ngưỡng 3 và 2 riêng, đổi hình theo phần nhận",
+    "Ong đếm đúng luống khát khi hết 6 giọt",
+    "Vườn khát · ngưỡng ngược",
+    "Đảo điều kiện Mầm, cây đủ nước vẫn héo."
+  ],
+  "S095": [
+    "Lập được lịch 3 vai và thời lượng độc lập",
+    "Duyệt đúng thứ tự, chỉ vai đúng vào sân và chờ đủ giây",
+    "Lịch đã diễn ghi tên vai cùng tổng giây tích lũy",
+    "Đạo diễn nhí · bỏ thời lượng",
+    "Luôn đặt Chờ=1 nên lịch sai."
+  ],
+  "S113": [
+    "Giữ chuột để Ong lên từng mức",
+    "Thả chuột thì dừng; giới hạn tối đa 3 mức",
+    "Biến Mức hiển thị tín hiệu trực quan, cờ xanh đặt lại",
+    "Cao độ · hướng ngược",
+    "Đổi tăng y thành giảm y."
+  ],
+  "S119": [
+    "Mây khởi động giọt thật, không tự chạy",
+    "Giọt rơi tới y=-65 mới ghi một lượt",
+    "Cá và Nốt nhạc báo tín hiệu hình sau va chạm",
+    "Mưa · chạm non",
+    "Đổi điểm cuối thành -25."
+  ],
+  "S126": [
+    "Hai nút tạo chuỗi tín hiệu thật",
+    "Thêm từng ký tự, dừng đúng ba",
+    "So đúng NDN thì thuyền mới đi, sai hoặc thiếu không đi",
+    "Mã · đối chiếu nhầm",
+    "Đổi mã chuẩn thành DNN."
+  ],
+  "S135": [
+    "Ba mức khoảng cách điều khiển mốc thật",
+    "Tín hiệu đáp chỉ sau đủ số nửa giây",
+    "Mức đáp 75/50/25 theo khoảng cách, báo trực quan",
+    "Tiếng vọng · không giảm mức",
+    "Luôn đặt mức đáp bằng 100."
+  ],
+  "S145": [
+    "Tạo hai dãy theo vị trí đổi, trình chiếu từng ký hiệu",
+    "So từng phần tử để tìm duy nhất vị trí khác",
+    "Chọn rồi đối chiếu đúng/sai, có bằng chứng hai dãy",
+    "Tìm khác · luôn chọn vị trí 1",
+    "Thay điều kiện bằng chọn=1, thử đổi vị trí."
+  ],
+  "S163": [
+    "Bắt đầu ở chân cột, cờ xanh xóa",
+    "Giữ chuột vẽ nét đứng, thả nhấc bút",
+    "Tay lệch x vẫn đi cùng cột tới cờ",
+    "Nét đứng · lệch x",
+    "Dùng tọa độ x chuột sẽ tạo nét xiên."
+  ],
+  "S170": [
+    "Kéo được tay quạt để điều khiển góc",
+    "Bốn nan chung đúng một gốc",
+    "Góc tăng đều theo số đo thực; nan cuối đúng hướng tay",
+    "Quạt · không chia góc",
+    "Quay cả Góc sau mỗi nan thay vì chia 3."
+  ],
+  "S176": [
+    "Chọn được ba độ rộng thực",
+    "Vẽ ngang, tính Rộng/2 và quay lại giữa",
+    "Thân T thẳng xuống từ đúng trung điểm",
+    "Chữ T · sai trung điểm",
+    "Quay về hết chiều rộng thay vì một nửa."
+  ],
+  "S185": [
+    "Chạm một trong sáu dấu Hoa giữa cạnh thực",
+    "Ghi điểm và hướng đầu cạnh trong vòng lặp",
+    "Vẽ lục giác bên kia cùng cạnh, đúng hình và đúng điểm cuối",
+    "Lục giác · khác chiều dài",
+    "Đổi chiều dài cạnh lục giác đầu thành 40, hai ô không cùng cạnh."
+  ],
+  "S195": [
+    "Chọn bước và mẫu viền độc lập",
+    "Tính số đoạn nguyên và dư, lặp đúng bốn cạnh",
+    "Quay góc đúng, khép kín, ghi dư từng cạnh",
+    "Viền · bỏ phần dư",
+    "Bỏ phần dư khiến đường không khép chính xác."
+  ],
+  "S213": [
+    "Chỉnh giờ bằng nút Đồng hồ",
+    "Tiến đúng một giờ kể cả qua 12",
+    "Kim chỉ góc tương ứng với giờ",
+    "Kim giờ · không quay vòng",
+    "Bỏ lấy dư 12 làm giờ thành 13."
+  ],
+  "S220": [
+    "Chọn được số quả thực",
+    "Lặp lấy đúng 3 quả trên mỗi giỏ",
+    "Báo đúng giỏ đầy và phần rời kể cả chia hết",
+    "Xếp giỏ · trừ nhầm",
+    "Trừ 2 thay vì 3."
+  ],
+  "S226": [
+    "Hai mốc kéo được độc lập",
+    "Tính khoảng giữa chia số phần đã chọn",
+    "Kẻ đủ phần+1 vạch ở đúng hai đầu",
+    "Chia khoảng · sai số phần",
+    "Chia cho số vạch thay vì số phần."
+  ],
+  "S235": [
+    "Ba thẻ chọn được giá trị độc lập",
+    "Thử đủ các hoán vị khác vị trí, bỏ số 0 đứng đầu",
+    "Danh sách thử và giá trị lớn nhất được cập nhật",
+    "Ghép số · cho 0 đứng đầu",
+    "Đổi điều kiện trên chữ số đầu thành lớn hơn -1."
+  ],
+  "S245": [
+    "Đổi hạn và số trang riêng",
+    "Đếm ngày rảnh không vượt hạn và chia trang nguyên",
+    "Dồn dư vào ngày đầu, tổng đúng số trang",
+    "Lịch đọc · mất trang lẻ",
+    "Bỏ cộng phần dư."
+  ],
+  "S263": [
+    "Bướm theo chuột thật",
+    "Dấu Hoa chỉ hiện khi cánh sát nhau",
+    "Rời cánh thì mất dấu, không cần bấm",
+    "Chạm · đảo ngưỡng",
+    "Đảo nhỏ hơn thành lớn hơn."
+  ],
+  "S270": [
+    "Đổi thẻ bằng bấm thật",
+    "Kiểm chẵn và số chưa dùng trong danh sách",
+    "Thẻ qua mới biến mất; chọn thẻ khác bằng cửa",
+    "Cửa chẵn · nhận lẻ",
+    "Đổi phần dư 0 thành 1."
+  ],
+  "S276": [
+    "Xe nhận kéo thật, thả thì dừng",
+    "So tọa độ tâm trước và sau qua biên",
+    "Chỉ đếm từ trái sang phải, quay lại không đếm",
+    "Qua vạch · chiều ngược",
+    "Đảo điều kiện vị trí trước."
+  ],
+  "S285": [
+    "Kéo mực thật trong bình",
+    "Mở dưới -50, ngắt từ 50, đếm lượt mở",
+    "Trạng thái giữ nguyên giữa hai ngưỡng",
+    "Bơm · ngắt sớm",
+    "Đổi ngưỡng ngắt từ 50 thành 0."
+  ],
+  "S295": [
+    "Chọn trực tiếp từng bông, theo dõi thời điểm riêng",
+    "Chờ đủ 3 giây trước khi cùng bông cho mật lại",
+    "Bản đồ cập nhật từng hoa thật; hoa khác vẫn được chọn",
+    "Ghé hoa · chờ quá dài",
+    "Đổi ngưỡng chờ thành 30 giây."
+  ],
+  "S313": [
+    "Giữ thật, điểm tăng từng nấc",
+    "Thả đúng lúc giữ điểm, quá 5 nấc mất điểm",
+    "Không nhấn không tăng, cờ xanh đặt lại",
+    "Giữ bóng · ngược giới hạn",
+    "Đảo lớn hơn 5 thành nhỏ hơn 5."
+  ],
+  "S323": [
+    "Hai lựa chọn độc lập",
+    "Chỉ tổng 10 dọn cả hai ô giá trị",
+    "Sai giữ lại, hai thẻ trống không cộng thêm",
+    "Ghép mười · tổng sai",
+    "Thay 10 bằng 9."
+  ],
+  "S330": [
+    "Bốn hoa có hai màu, hai hàng tương ứng",
+    "Bấm hai bông cùng màu khác hàng mới dọn",
+    "Bấm cùng bông hoặc khác màu không cộng",
+    "Mật đôi · cùng hàng",
+    "Đổi điều kiện khác hàng thành cùng hàng."
+  ],
+  "S339": [
+    "N được chọn và thẻ kéo thả thật",
+    "Kiểm tăng và đủ số cho các ô còn lại",
+    "Danh sách giữ đúng các số đã ghép, từ chối không đổi",
+    "Hàng tăng · thiếu điều kiện chừa ô",
+    "Cho phép đến 9 ngay ô đầu."
+  ],
+  "S345": [
+    "Hai bóng chạy độc lập khác tốc độ thực",
+    "Thanh kéo được, mỗi bóng kiểm vị trí thanh khi đến",
+    "Cả hai về mới cộng lượt, một bóng không tính",
+    "Hai bóng · ngưỡng quá hẹp",
+    "Đổi ngưỡng bóng dưới thành 10."
+  ],
+  "S363": [
+    "Đổi số ngọc được",
+    "Lọc số lẻ bằng chia lấy dư",
+    "Chỉ ngọc lẻ ghi và Ếch tiến",
+    "Ngọc lẻ · nhầm phần dư",
+    "Đổi dư 1 thành 0."
+  ],
+  "S373": [
+    "Chuyển giọt theo hai hướng",
+    "Tổng hai hồ luôn bằng 8, không âm",
+    "Chỉ bằng nhau mới đổi biểu tượng",
+    "Hai hồ · tăng nhầm",
+    "Tăng phải 2 thay vì 1."
+  ],
+  "S381": [
+    "Mây lớn nhận bấm rồi sinh hai bản sao nhỏ thật",
+    "Dọn từng mây nhỏ riêng, giảm đúng số còn",
+    "Hết hai mới báo nắng",
+    "Tách mây · không thu nhỏ",
+    "Đổi cỡ bản sao thành 95."
+  ],
+  "S389": [
+    "Chia nước dự trữ có hạn cho từng cây thật",
+    "Mỗi ngày trừ đúng một giọt; cây thiếu héo không hồi sinh",
+    "Sau ba ngày đếm đúng cây sống, không phát thêm",
+    "Mùa khô · giới hạn ngày sai",
+    "Đặt ngưỡng ngày bằng 0."
+  ],
+  "S395": [
+    "Kiếm tối đa 6 và đếm giây thực",
+    "Đổi 2 lấy 5 giây, trả 4 để qua tầng, không tiêu âm",
+    "Bảng kiếm/tiêu/còn/thêm riêng và đúng tổng",
+    "Đổi thưởng · quên ghi tiêu",
+    "Bỏ cộng tiêu khi mua giờ."
+  ],
+  "S413": [
+    "Kim ngắn xoay đúng 30 độ khi bấm",
+    "Kim dài giữ số 12 và giờ quay vòng",
+    "Bạn đọc đúng giờ theo kim",
+    "Giờ tròn · xoay trái",
+    "Đổi 30 thành -30."
+  ],
+  "S420": [
+    "Kéo vị trí thước thực",
+    "Mỗi 100 cm ra đúng một mét, giữ phần lẻ",
+    "Kéo lùi tính lại, không cộng dồn",
+    "Đổi đơn vị · chia dư 10",
+    "Nhầm 10 cm thành phần lẻ."
+  ],
+  "S427": [
+    "Bốn lá thật đổi trạng thái theo chu kỳ mùa",
+    "Lá rụng còn hai vào Thu, hết ở Đông",
+    "Ghi mùa trơ lá lần đầu và giữ khi Xuân trở lại",
+    "Lá theo mùa · giữ bốn",
+    "Đặt Lá luôn 4."
+  ],
+  "S435": [
+    "Kéo nắng trên vòm cao giữa hai bên",
+    "Vẽ bóng ngược phía nắng và ngắn dần ở đỉnh",
+    "Giữ đúng thời điểm bóng ngắn nhất",
+    "Góc nắng · vẽ cùng phía",
+    "Đổi hệ số -0.5 thành 0.5."
+  ],
+  "S445": [
+    "Chọn việc và giờ bắt đầu riêng, đúng thời lượng/nơi",
+    "Từ chối khi không đủ 15 phút chuyển chỗ; cùng nơi không mất chuyển",
+    "Cộng giờ bận và thời gian nghỉ thật, lịch không bị đổi nếu từ chối",
+    "Tuần bận · quên chuyển chỗ",
+    "Đặt Chuyển bằng 0."
+  ],
+  "S463": [
+    "Cú chọn kệ A/B/C",
+    "So ký tự đầu tựa sách với nhãn kệ",
+    "Sách chỉ chuyển nếu đúng kệ B",
+    "Sách đúng kệ · luôn so A",
+    "Đổi chỉ số kệ thành 1."
+  ],
+  "S473": [
+    "Chọn giờ xuất phát",
+    "Cộng tiết 35, nghỉ 5, tiết 35 theo thứ tự thực",
+    "Kim giờ dừng đúng sau 75 phút",
+    "Hai tiết · bỏ thời gian nghỉ",
+    "Luôn cộng 35 phút cho mỗi chặng."
+  ],
+  "S483": [
+    "Phao nhô theo đồng hồ thật, người chơi bấm đúng đỉnh",
+    "Mỗi đỉnh chỉ tính một lần, bấm lúc thấp bị bỏ qua",
+    "Tính khoảng giữa đỉnh đã bấm và cực đại",
+    "Đợt sóng · khoảng cố định",
+    "Đặt Khoảng luôn 1."
+  ],
+  "S492": [
+    "Tạo dãy màu và xóa thử lại",
+    "Duyệt các độ dài tăng dần; so cả đuôi không đủ chu kỳ",
+    "Giữ mẫu đầu tiên tái tạo toàn dãy",
+    "Mẫu ngắn · chỉ so đoạn đầu",
+    "Đổi số lần so thành Thử."
+  ],
+  "S499": [
+    "Hai trạm chọn và giữ ba số mới nhất riêng",
+    "Tính TB chỉ khi đủ ba, hai lần liên tiếp vượt thì báo",
+    "Ghi trạm báo đầu, giờ hết khi giảm dưới hoặc bằng 8",
+    "Cảnh báo · báo quá sớm",
+    "Chỉ một lần TB vượt đã báo."
+  ]
+});

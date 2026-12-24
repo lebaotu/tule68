@@ -16,8 +16,11 @@ for (const f of [
   'catalog.js',
   'criteria.js',
   'dot2.js',
+  'dot3.js',
 ])
   load(f);
+const expectedExpansion=JSON.parse(read('tests/expected-expansions.json'));
+assert.deepEqual(Object.fromEntries([...new Set(catalog.filter(p=>p.batch>2).map(p=>p.batch))].map(b=>[b,catalog.filter(p=>p.batch===b).map(p=>p.id).sort()])),expectedExpansion);
 const pilot = new Set('S002 S059 S102 S152 S207 S253 S305 S352 S410 S460'.split(' '));
 const plan = read('KE_HOACH_500.md')
   .split('\n')
@@ -89,7 +92,7 @@ for (const [code, o] of Object.entries(objects))
 if (typeof standIns !== 'undefined')
   for (const [code, o] of Object.entries(standIns))
     o.poses.forEach((svg, i) =>
-      assert.equal(read('do-hoa/pixar3d/dot-2/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg.trim(), code),
+      assert.equal(read('do-hoa/pixar3d/' + (o.dir || 'dot-2') + '/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg.trim(), code),
     );
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
@@ -287,9 +290,11 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     }
   });
   // Mô phỏng riêng kích thước trang phục, ghi nhận yêu cầu phát âm và nét vẽ.
-  if (p.id === 'S051' || p.id === 'S401')
-    r.targets[p.id === 'S051' ? 1 : 3].renderer = {
+  if (['S051','S401','S069','S085','S313'].includes(p.id))
+    for(const idx of p.id==='S085'?[1,3,4]:[['S401','S313'].includes(p.id)?3:1])r.targets[idx].renderer = {
       getCurrentSkinSize: () => [80, 80],
+      getFencedPositionOfDrawable: (_,xy)=>xy,
+      updateDrawablePosition() {},updateDrawableVisible() {},updateDrawableSkinId() {},destroyDrawable(){},
       updateDrawableDirectionScale() {},
       updateDrawableEffect() {},
     };
@@ -304,7 +309,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3 || lessons[p.id]?.pen)
+  if (p.index === 3 || lessons[p.id]?.pen || p.id==='S381')
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -312,6 +317,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       getBoundsForBubble: () => ({ left: -20, right: 20, top: 20, bottom: -20 }),
       getNativeSize: () => [480, 360],
       getCurrentSkinSize: () => [40, 24],
+      getFencedPositionOfDrawable:(_,xy)=>xy,
+      getDrawableOrder:()=>0,setDrawableOrder:()=>0,
+      updateDrawableVisible(){},updateDrawableEffect(){},updateDrawableDirectionScale(){},
       updateDrawablePosition() {},
       destroyDrawable() {},
       destroySkin() {},
@@ -328,6 +336,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       draw() {},
     };
 
+  if(p.id==='S381') for(const t of r.targets) t.renderer=r.renderer;
   // Đồng hồ ảo tăng 34 ms mỗi khung. Trong khung vẫn tăng nhẹ để bộ lập lịch có thể nhường lượt.
   const realNow = Date.now;
   Date.now = () => (time += 0.003);
@@ -556,19 +565,21 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             x: a.x,
             y: a.y,
             dir: a.direction,
-            otherY: b?.y,
+            otherY: b?.y, size:a.size, otherSize:b?.size, thirdSize:c?.size, fourthWear:d?.currentCostume+1,
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
-            thirdVisible: Number(c?.visible),
-            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
+            thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
             say: last,
             lines: lines.length,
+            penLength:lines.reduce((n,l)=>n+Math.hypot(l[2]-l[0],l[3]-l[1]),0),
+            minY:Math.min(...lines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...lines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...lines.flatMap(l=>[l[0],l[2]])),
             sounds,
             tempo: stage.tempo,
-            list: stage.variables[listId('Dãy')]?.value?.join(','),
+            list: stage.variables[listId('Dãy')]?.value?.join(','),mauList:stage.variables[listId('Mẫu')]?.value?.join(','),
           };
           for (const v of l.vars) state[v] = value(v);
           return state;
@@ -599,6 +610,12 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               if (step.drag) {
                 for (const xy of step.drag) pointer(xy[0],xy[1],true);
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
+              } else if(step.point) {
+                const [px,py]=step.point;
+                const targets=r.targets.filter(t=>!t.isStage && t.visible && t.getName()===step.name);
+                targets.sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py));
+                assert(targets[0]&&Math.hypot(targets[0].x-px,targets[0].y-py)<30,p.id+' point target '+step.name);
+                click(targets[0],12);
               } else if(step.delay!==undefined) {
                 tick(Math.ceil(step.delay*1000/34));
               } else if(step.flagUntil) {
@@ -614,6 +631,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                 assert.equal(Number(value(h.var)),h.value,p.id+' random award');
               } else if(step.hold) {
                 const h=step.hold;pointer(h.x,h.y,true);
+                if(h.actor!==undefined)r.startHats('event_whenthisspriteclicked',null,sprites[h.actor]);
                 for(let k=0;k<500;k++){
                   if(Object.entries(h.until).every(([name,want])=>Number(value(name))===want))break;
                   tick(1);
@@ -707,7 +725,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         x: a.x,
         y: a.y,
         dir: a.direction,
-        otherY: b?.y,
+        otherY: b?.y, size:a.size, otherSize:b?.size, thirdSize:c?.size, fourthWear:d?.currentCostume+1,
         other: b?.x,
         wear: a.currentCostume + 1,
         back: stage.currentCostume + 1,
@@ -1083,7 +1101,7 @@ async function check(p) {
   const bytes = variants.map((_, i) => pack(p, i));
   const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
   if (p.n) {
-    const token = p.batch === 2 ? /\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/g : /\(([a-z0-9-]+)\)/g;
+    const token = p.batch >= 2 ? /\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/g : /\(([a-z0-9-]+)\)/g;
     assert.deepEqual(
       Array.from(row[6].matchAll(token), (m) => '@' + (m[1] || m[2])),
       pixarArt[p.id][0].filter((name) => name.startsWith('@')),

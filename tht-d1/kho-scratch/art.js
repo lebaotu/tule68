@@ -423,7 +423,7 @@ function pixarPaths(p) {
         ? obj.poses.map(
             (_, i) =>
               'do-hoa/pixar3d/' +
-              (made ? (made.title ? 'dot-1/' : 'vat-the/') : 'dot-2/') +
+              (made ? (made.title ? 'dot-1/' : 'vat-the/') : (temp.dir || 'dot-2') + '/') +
               c.slice(1) +
               '-' +
               (i + 1) +
