@@ -21,11 +21,6 @@ makeLesson("S024", {
         0
       ],
       [
-        "set",
-        "Bước",
-        60
-      ],
-      [
         "go",
         -100,
         10
@@ -36,9 +31,75 @@ makeLesson("S024", {
       ]
     ],
     [
-      0,
+      2,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        -40,
+        10
+      ]
+    ],
+    [
+      2,
       [
         "click"
+      ],
+      [
+        "set",
+        "Khoảng",
+        [
+          "math",
+          "abs",
+          [
+            "-",
+            [
+              "var",
+              "Chỗ"
+            ],
+            [
+              "pos"
+            ]
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          ">",
+          [
+            "var",
+            "Khoảng"
+          ],
+          60
+        ],
+        [
+          [
+            "say",
+            "Quá xa"
+          ]
+        ],
+        [
+          [
+            "set",
+            "Đích",
+            [
+              "pos"
+            ]
+          ],
+          [
+            "send",
+            "Nhảy"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Nhảy"
       ],
       [
         "if",
@@ -52,144 +113,60 @@ makeLesson("S024", {
         ],
         [
           [
+            "go",
+            [
+              "var",
+              "Đích"
+            ],
+            10
+          ],
+          [
             "set",
-            "Khóa",
+            "Chỗ",
+            [
+              "var",
+              "Đích"
+            ]
+          ],
+          [
+            "add",
+            "Lá",
             1
           ],
           [
             "either",
             [
-              ">",
-              [
-                "math",
-                "abs",
-                [
-                  "-",
-                  -40,
-                  [
-                    "var",
-                    "Chỗ"
-                  ]
-                ]
-              ],
+              "=",
               [
                 "var",
-                "Bước"
+                "Lá"
+              ],
+              3
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "say",
+                "Đủ lá"
+              ],
+              [
+                "send",
+                "Dấu"
               ]
             ],
             [
               [
                 "say",
-                "Quá xa"
-              ]
-            ],
-            [
-              [
-                "go",
-                -40,
-                10
-              ],
-              [
-                "set",
-                "Chỗ",
-                -40
-              ],
-              [
-                "add",
-                "Lá",
-                1
-              ],
-              [
-                "either",
                 [
-                  ">",
-                  [
-                    "math",
-                    "abs",
-                    [
-                      "-",
-                      20,
-                      [
-                        "var",
-                        "Chỗ"
-                      ]
-                    ]
-                  ],
+                  "join",
+                  "Lá ",
                   [
                     "var",
-                    "Bước"
-                  ]
-                ],
-                [
-                  [
-                    "say",
-                    "Quá xa"
-                  ]
-                ],
-                [
-                  [
-                    "go",
-                    20,
-                    10
-                  ],
-                  [
-                    "set",
-                    "Chỗ",
-                    20
-                  ],
-                  [
-                    "add",
-                    "Lá",
-                    1
-                  ],
-                  [
-                    "either",
-                    [
-                      ">",
-                      [
-                        "math",
-                        "abs",
-                        [
-                          "-",
-                          80,
-                          [
-                            "var",
-                            "Chỗ"
-                          ]
-                        ]
-                      ],
-                      [
-                        "var",
-                        "Bước"
-                      ]
-                    ],
-                    [
-                      [
-                        "say",
-                        "Quá xa"
-                      ]
-                    ],
-                    [
-                      [
-                        "go",
-                        80,
-                        10
-                      ],
-                      [
-                        "set",
-                        "Chỗ",
-                        80
-                      ],
-                      [
-                        "add",
-                        "Lá",
-                        1
-                      ],
-                      [
-                        "send",
-                        "Dấu"
-                      ]
-                    ]
+                    "Lá"
                   ]
                 ]
               ]
@@ -199,14 +176,46 @@ makeLesson("S024", {
       ]
     ],
     [
-      1,
+      2,
       [
         "receive",
-        "Dấu"
+        "Nhảy"
       ],
       [
-        "say",
-        "Đủ lá"
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Lá"
+          ],
+          1
+        ],
+        [
+          [
+            "go",
+            20,
+            10
+          ]
+        ]
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Lá"
+          ],
+          2
+        ],
+        [
+          [
+            "go",
+            80,
+            10
+          ]
+        ]
       ]
     ],
     [
@@ -219,28 +228,56 @@ makeLesson("S024", {
         "wear",
         "Hai"
       ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "say",
+        "Hãy chạm lá"
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Dấu"
+      ],
+      [
+        "say",
+        "Đủ lá"
+      ]
     ]
   ],
   "vars": [
     "Khóa",
     "Chỗ",
     "Lá",
-    "Bước"
+    "Đích",
+    "Khoảng"
   ],
   "lists": {},
   "hiddenVars": [
-    "Khóa"
+    "Khóa",
+    "Đích",
+    "Khoảng"
   ],
   "bugs": [
     {
       "path": [
-        0,
-        5
+        2,
+        3,
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Bước",
+        ">",
+        [
+          "var",
+          "Khoảng"
+        ],
         50
       ]
     }
@@ -248,9 +285,11 @@ makeLesson("S024", {
   "count": 1,
   "tests": {
     "x": 80,
+    "y": 10,
     "startX": -100,
     "Lá": 3,
     "Chỗ": 80,
+    "Khóa": 1,
     "say": "Đủ lá"
   },
   "hint": "Rút tầm nhảy:Đổi 60 thành 50 rồi xem Ếch còn sang lá không.",
@@ -264,7 +303,7 @@ makeLesson("S024", {
       -50
     ],
     [
-      80,
+      -40,
       10
     ]
   ],
@@ -280,11 +319,70 @@ makeLesson("S024", {
     2
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Mỗi lá chỉ tới được nếu cách chỗ đứng không quá một bước 60. Đủ ba lá thì Cá báo và lá cuối giữ dấu chân.",
+    "mode": "gesture",
+    "target": 2,
+    "taps": 1,
+    "guide": "Chạm lần lượt từng lá sen. Ếch chỉ nhảy nếu lá cách chỗ đứng không quá 60. Chạm Ếch thì được nhắc chạm lá. Đủ ba lá thì Cá báo và lá cuối giữ dấu chân.",
     "call": "Lá cuối giữ dấu chân",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "x": 80,
+          "y": 10,
+          "startX": -100,
+          "Lá": 3,
+          "Chỗ": 80,
+          "Khóa": 1,
+          "say": "Đủ lá"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": 10,
+          "startX": -100,
+          "Lá": 1,
+          "Chỗ": -40,
+          "Khóa": 0,
+          "say": "Lá 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -100,
+          "y": 10,
+          "startX": -100,
+          "Lá": 0,
+          "Chỗ": -100,
+          "Khóa": 0,
+          "say": "Hãy chạm lá"
+        }
+      }
+    ]
   }
 });

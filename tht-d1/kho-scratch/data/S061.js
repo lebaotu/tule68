@@ -7,12 +7,50 @@ makeLesson("S061", {
       ],
       [
         "set",
-        "Khóa",
+        "Giọt",
         0
+      ],
+      [
+        "wear",
+        "Một"
       ],
       [
         "say",
         "Chờ giọt"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "add",
+        "Giọt",
+        1
+      ],
+      [
+        "either",
+        [
+          ">",
+          [
+            "var",
+            "Giọt"
+          ],
+          1
+        ],
+        [
+          [
+            "send",
+            "Nở"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Chưa đủ"
+          ]
+        ]
       ]
     ],
     [
@@ -21,80 +59,35 @@ makeLesson("S061", {
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "wear",
-            "Hai"
-          ],
-          [
-            "send",
-            "Nở"
-          ]
-        ]
+        "say",
+        "Chưa phải giọt"
       ]
     ],
     [
-      1,
+      0,
       [
         "receive",
         "Nở"
+      ],
+      [
+        "wear",
+        "Hai"
       ],
       [
         "say",
         "Hoa hé"
       ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Nở"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      3,
-      [
-        "receive",
-        "Nở"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
     ]
   ],
   "vars": [
-    "Khóa"
+    "Giọt"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
   "bugs": [
     {
       "path": [
-        1,
-        2,
-        2,
-        1
+        3,
+        2
       ],
       "kind": "variable",
       "wrong": [
@@ -106,7 +99,8 @@ makeLesson("S061", {
   "count": 1,
   "tests": {
     "wear": 2,
-    "Khóa": 1,
+    "Giọt": 2,
+    "startX": -20,
     "say": "Hoa hé"
   },
   "hint": "Giữ dáng cũ:Đổi dáng Mầm từ Hai về Một.",
@@ -142,11 +136,58 @@ makeLesson("S061", {
     1
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm giọt trên Mầm. Mầm đổi dáng sau khi nước ngấm, Ong đọc lời và Hoa hé.",
+    "mode": "gesture",
+    "target": 2,
+    "taps": 1,
+    "guide": "Chạm giọt nước. Lần đầu chưa phải giọt cuối. Chạm lần nữa thì mầm đổi dáng và hoa hé. Chạm mầm thì chưa phải giọt.",
     "call": "Hoa hé dưới nắng",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "wear": 2,
+          "Giọt": 2,
+          "startX": -20,
+          "say": "Hoa hé"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "wear": 1,
+          "Giọt": 1,
+          "startX": -20,
+          "say": "Chưa đủ"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "wear": 1,
+          "Giọt": 0,
+          "startX": -20,
+          "say": "Chưa phải giọt"
+        }
+      }
+    ]
   }
 });

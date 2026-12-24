@@ -393,6 +393,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     last = '';
     log.length = 0;
     const before = frame();
+    if (p.n && lessons[p.id]?.round?.mode === 'gesture')
+      vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
     vm.greenFlag();
     tick(5);
     saveFrame(1);
@@ -536,6 +538,83 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
 
     if (p.n) {
       const l = lessons[p.id];
+      if (l.round?.mode === 'gesture') {
+        const judge = (state, expect) =>
+          Object.entries(expect).map(([k, v]) => {
+            v = String(v).replaceAll('_', ' ');
+            const ok = String(state[k]) === v || Math.abs(+state[k] - Number(v)) < 0.01;
+            if (!ok && process.env.DEBUG_TEST) console.log(p.id, k, v, state[k]);
+            return ok;
+          });
+        const snap = (initial) => {
+          const state = {
+            ...initial,
+            maxList,
+            notes,
+            x: a.x,
+            y: a.y,
+            dir: a.direction,
+            otherY: b?.y,
+            other: b?.x,
+            wear: a.currentCostume + 1,
+            back: stage.currentCostume + 1,
+            say: last,
+            lines: lines.length,
+            sounds,
+            tempo: stage.tempo,
+            list: stage.variables[listId('Dãy')]?.value?.join(','),
+          };
+          for (const v of l.vars) state[v] = value(v);
+          return state;
+        };
+        const pointer = (x, y, down) => {
+          vm.postIOData('mouse', {
+            isDown: down,
+            canvasWidth: 480,
+            canvasHeight: 360,
+            x: x + 240,
+            y: 180 - y,
+          });
+          tick(1);
+        };
+        const act = async (g, shot) => {
+          if (g.kind === 'drag') {
+            for (let i = 0; i < g.path.length; i++) {
+              pointer(g.path[i][0], g.path[i][1], true);
+              if (shot && i === 1) saveFrame(1);
+            }
+            const end = g.path.at(-1);
+            pointer(end[0], end[1], false);
+            tick(8);
+          } else {
+            for (let i = 0; i < g.steps.length; i++) {
+              click(sprites[g.steps[i].actor], 8);
+              if (shot && i === 0) saveFrame(1);
+            }
+          }
+        };
+        const runOne = async (g, shot) => {
+          const initial = { startX: a.x };
+          for (const k of l.vars) initial['start' + k] = value(k);
+          await act(g, shot);
+          return snap(initial);
+        };
+        const checks = judge(await runOne(l.round.gestures[0], true), {
+          ...l.tests,
+          ...l.round.gestures[0].expect,
+        });
+        for (const g of l.round.gestures.slice(1)) {
+          vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
+          vm.greenFlag();
+          tick(5);
+          checks.push(...judge(await runOne(g, false), g.expect));
+        }
+        vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
+        vm.greenFlag();
+        tick(5);
+        await act(l.round.gestures[0], false);
+        return checks;
+      }
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
       a.isTouchingObject = (target) =>
         target === 'Ô hồng'

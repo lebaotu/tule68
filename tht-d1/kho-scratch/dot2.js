@@ -1531,11 +1531,11 @@ Object.assign(criteria, {
     "Rút quãng đi còn một nửa rồi xem Rùa có còn giơ cờ."
   ],
   "S017": [
-    "Đà lấy từ chỗ bạn đứng",
-    "Quãng không vượt trần 150",
-    "Bạn bắt khi bóng tới gần",
-    "Lăn về bạn · hạ trần đà",
-    "Hạ trần còn 40 để thấy bóng dừng non."
+    "Vuốt dài thì bóng tới chỗ bạn",
+    "Vuốt ngắn thì bóng dừng non",
+    "Vuốt đứng thì chưa tính",
+    "Lăn về bạn · nới tầm bắt",
+    "Đổi mốc bắt từ 60 thành 120 để vuốt dài vẫn bị coi là dừng non."
   ],
   "S024": [
     "Ếch chỉ nhảy trong tầm một bước",
@@ -1549,19 +1549,19 @@ Object.assign(criteria, {
     "Cao lưu mức lớn nhất",
     "Lời thoại khớp đỉnh 60",
     "Cú chuyền cao · hụt một nấc",
-    "Hạ nấc đầu còn 10 để độ cao không chạm đỉnh."
+    "Đổi số lần lên từ 3 thành 2 để bóng không chạm đỉnh 60."
   ],
   "S043": [
     "Đường tới đích được giữ lại",
     "Đường dài hơn bị bỏ",
     "Phát lại đúng số bước ngắn",
     "Đường ngắn nhất · gãy bước cuối",
-    "Đổi bước cuối thành 10."
+    "Đổi mốc 40 thành 20 để bước lớn còn 10."
   ],
   "S061": [
     "Mầm đổi dáng khi ngấm nước",
-    "Ong đọc một lời",
-    "Hoa hé cùng lúc",
+    "Chỉ giọt cuối mới làm hoa hé",
+    "Chạm sớm thì báo chưa đủ",
     "Sau cơn mưa · giữ dáng cũ",
     "Để Mầm ở dáng Một rồi xem Hoa còn hé không."
   ],

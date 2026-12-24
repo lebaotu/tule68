@@ -75,8 +75,9 @@ function evalExpr(state, v) {
   if (!Array.isArray(v)) return v;
   const [op, a, b] = v;
   if (op === 'var') return state.vars[a] ?? 0;
-  if (op === 'mx') return 100;
-  if (op === 'my') return 60;
+  if (op === 'mx') return state.mx ?? 100;
+  if (op === 'my') return state.my ?? 60;
+  if (op === 'pressed') return !!state.down;
   if (op === 'pos') return state.x[state.actor];
   if (op === 'height') return state.y[state.actor];
   if (op === 'math') return Math.abs(num(evalExpr(state, b)));
@@ -131,6 +132,12 @@ function runBlock(state, row) {
   } else if (op === 'repeat') {
     const n = num(evalExpr(state, a));
     for (let i = 0; i < n; i++) runRows(state, state.actor, b);
+  } else if (op === 'loop') {
+    const limit = state.limit || 6;
+    for (let n = 0; n < limit; n++) {
+      if (state.drive) state.drive();
+      runRows(state, state.actor, a);
+    }
   } else if (op === 'wipe') state.lists[a] = [];
   else if (op === 'push') state.lists[b].push(evalExpr(state, a));
   else if (op === 'note') state.notes += 1;
@@ -198,7 +205,52 @@ function snapshot(state, lesson) {
   for (const k of lesson.vars) out[k] = state.vars[k];
   return out;
 }
+function playGesture(lesson, scripts, gesture) {
+  const state = fresh(lesson);
+  state.scripts = scripts;
+  state.mx = 100;
+  state.my = 60;
+  state.down = false;
+  const flags = scripts.filter((s) => s[1][0] === 'flag');
+  const runHat = (rows) => rows.forEach((s) => runRows(state, s[0], s.slice(2)));
+  const once = () => {
+    state.notes = 0;
+    state.lines = [];
+    state.down = false;
+    state.captured = false;
+    let i = 0;
+    const path = gesture.path || [];
+    state.drive = () => {
+      if (!state.captured) {
+        state.startX = state.x[0];
+        state.captured = true;
+      }
+      if (gesture.kind === 'drag') {
+        if (i < path.length) {
+          state.down = true;
+          state.mx = path[i][0];
+          state.my = path[i][1];
+        } else state.down = false;
+      }
+      i += 1;
+    };
+    state.limit = gesture.kind === 'drag' ? path.length + 5 : 2;
+    runHat(flags);
+    if (gesture.kind === 'clicks') {
+      state.startX = state.x[0];
+      state.captured = true;
+      for (const step of gesture.steps) {
+        const hats = scripts.filter((s) => s[1][0] === 'click' && s[0] === step.actor);
+        runHat(hats);
+      }
+    }
+    if (!state.captured) state.startX = state.x[0];
+    return snapshot(state, lesson);
+  };
+  return { state, first: once(), second: once() };
+}
 function play(lesson, scripts = lesson.scripts) {
+  if (lesson.gestures) return playGesture(lesson, scripts, lesson.gestures[0]);
   const state = fresh(lesson);
   state.scripts = scripts;
   const flags = scripts.filter((s) => s[1][0] === 'flag');
@@ -307,93 +359,172 @@ const lessons = [
     positions: [[-80, 20], [30, -40], [100, 20]],
     sizes: [80, 36, 36],
     layers: [3, 2, 1],
-    vars: ['Khóa', 'Đà', 'Quãng'],
-    hiddenVars: ['Khóa'],
-    guide: 'Bấm bóng. Đà là khoảng từ chỗ xuất phát tới bạn đứng ở x 100, rồi cắt còn tối đa 150. Đủ xa thì bạn bắt, gần quá thì báo dừng non.',
+    vars: ['Giữ'],
+    hiddenVars: ['Giữ'],
+    dragActor: 0,
+    guide: 'Giữ bóng rồi vuốt ngang. Vuốt tới chỗ bạn thì được bắt. Vuốt ngắn thì dừng non. Vuốt đứng thì chưa tính.',
+    gestures: [
+      {
+        kind: 'drag',
+        path: [[-80, 20], [-10, 20], [100, 20]],
+        expect: { x: 100, y: 20, startX: -80, Giữ: 1, say: 'Bắt được' },
+      },
+      {
+        kind: 'drag',
+        path: [[-80, 20], [-50, 20], [-20, 20]],
+        expect: { x: -20, y: 20, startX: -80, Giữ: 1, say: 'Dừng non' },
+      },
+      {
+        kind: 'drag',
+        path: [[-80, 20], [-80, 50], [-80, 90]],
+        expect: { x: -80, y: 20, startX: -80, Giữ: 1, say: 'Chưa vuốt' },
+      },
+    ],
     scripts: [
-      [0, ['flag'], ['set', 'Khóa', 0], ['go', -80, 20], ['say', 'Sân chơi sẵn']],
       [
         0,
-        ['click'],
+        ['flag'],
+        ['set', 'Giữ', 0],
+        ['go', -80, 20],
+        ['say', 'Sân chơi sẵn'],
         [
-          'if',
-          ['=', ['var', 'Khóa'], 0],
+          'loop',
           [
-            ['set', 'Khóa', 1],
-            ['set', 'Đà', ['math', 'abs', ['-', 100, -80]]],
-            ['set', 'Quãng', ['var', 'Đà']],
-            ['if', ['>', ['var', 'Quãng'], 150], [['set', 'Quãng', 150]]],
-            ['dx', ['var', 'Quãng']],
-            ['either', ['<', ['pos'], 60], [['say', 'Dừng non']], [['send', 'Bắt']]],
+            [
+              'either',
+              ['pressed'],
+              [
+                ['go', ['mx'], 20],
+                ['set', 'Giữ', 1],
+              ],
+              [
+                [
+                  'if',
+                  ['=', ['var', 'Giữ'], 1],
+                  [
+                    [
+                      'either',
+                      ['<', ['pos'], -70],
+                      [['say', 'Chưa vuốt']],
+                      [
+                        [
+                          'either',
+                          ['<', ['pos'], 60],
+                          [['say', 'Dừng non']],
+                          [['send', 'Bắt']],
+                        ],
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
           ],
         ],
       ],
-      [2, ['receive', 'Bắt'], ['wear', 'Hai'], ['say', 'Bắt được']],
-      [1, ['receive', 'Bắt'], ['wear', 'Hai']],
+      [1, ['flag']],
+      [2, ['flag']],
+      [2, ['receive', 'Bắt'], ['say', 'Bắt được']],
     ],
     bug: (scripts) => ({
-      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Quãng' && r[2] === 150),
+      path: findPath(scripts, (r) => r[0] === '<' && r[2] === 60),
       kind: 'variable',
-      wrong: ['set', 'Quãng', 40],
+      wrong: ['<', ['pos'], 120],
     }),
-    expect: { x: 70, startX: -80, Đà: 180, Quãng: 150, say: 'Bắt được' },
+    expect: { x: 100, y: 20, startX: -80, Giữ: 1, say: 'Bắt được' },
     criteria: [
-      'Đà lấy từ chỗ bạn đứng',
-      'Quãng không vượt trần 150',
-      'Bạn bắt khi bóng tới gần',
-      'Lăn về bạn · hạ trần đà',
-      'Hạ trần còn 40 để thấy bóng dừng non.',
+      'Vuốt dài thì bóng tới chỗ bạn',
+      'Vuốt ngắn thì bóng dừng non',
+      'Vuốt đứng thì chưa tính',
+      'Lăn về bạn · nới tầm bắt',
+      'Đổi mốc bắt từ 60 thành 120 để vuốt dài vẫn bị coi là dừng non.',
     ],
-    hint: 'Hạ trần đà:Đổi 150 thành 40 rồi xem lời dừng non.',
+    hint: 'Nới tầm bắt:Đổi mốc 60 thành 120.',
   },
   {
     id: 'S024',
     pixar: [['ech', 'ca', '@la'], 'ao-sen'],
     actors: ['Ếch', 'Cá', 'Lá sen'],
-    positions: [[-100, 10], [150, -50], [80, 10]],
+    positions: [[-100, 10], [150, -50], [-40, 10]],
     sizes: [36, 36, 90],
     layers: [3, 1, 2],
-    vars: ['Khóa', 'Chỗ', 'Lá', 'Bước'],
-    hiddenVars: ['Khóa'],
-    guide: 'Bấm Ếch. Mỗi lá chỉ tới được nếu cách chỗ đứng không quá một bước 60. Đủ ba lá thì Cá báo và lá cuối giữ dấu chân.',
+    vars: ['Khóa', 'Chỗ', 'Lá', 'Đích', 'Khoảng'],
+    hiddenVars: ['Khóa', 'Đích', 'Khoảng'],
+    dragActor: 2,
+    guide: 'Chạm lần lượt từng lá sen. Ếch chỉ nhảy nếu lá cách chỗ đứng không quá 60. Chạm Ếch thì được nhắc chạm lá. Đủ ba lá thì Cá báo và lá cuối giữ dấu chân.',
+    gestures: [
+      {
+        kind: 'clicks',
+        steps: [{ actor: 2 }, { actor: 2 }, { actor: 2 }],
+        expect: { x: 80, y: 10, startX: -100, Lá: 3, Chỗ: 80, Khóa: 1, say: 'Đủ lá' },
+      },
+      {
+        kind: 'clicks',
+        steps: [{ actor: 2 }],
+        expect: { x: -40, y: 10, startX: -100, Lá: 1, Chỗ: -40, Khóa: 0, say: 'Lá 1' },
+      },
+      {
+        kind: 'clicks',
+        steps: [{ actor: 0 }],
+        expect: { x: -100, y: 10, startX: -100, Lá: 0, Chỗ: -100, Khóa: 0, say: 'Hãy chạm lá' },
+      },
+    ],
     scripts: [
-      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Chỗ', -100], ['set', 'Lá', 0], ['set', 'Bước', 60], ['go', -100, 10], ['say', 'Ao đã sẵn']],
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Chỗ', -100], ['set', 'Lá', 0], ['go', -100, 10], ['say', 'Ao đã sẵn']],
+      [2, ['flag'], ['go', -40, 10]],
+      [
+        2,
+        ['click'],
+        ['set', 'Khoảng', ['math', 'abs', ['-', ['var', 'Chỗ'], ['pos']]]],
+        [
+          'either',
+          ['>', ['var', 'Khoảng'], 60],
+          [['say', 'Quá xa']],
+          [
+            ['set', 'Đích', ['pos']],
+            ['send', 'Nhảy'],
+          ],
+        ],
+      ],
       [
         0,
-        ['click'],
+        ['receive', 'Nhảy'],
         [
           'if',
           ['=', ['var', 'Khóa'], 0],
           [
-            ['set', 'Khóa', 1],
-            gate(-40, [
-              ['go', -40, 10],
-              ['set', 'Chỗ', -40],
-              ['add', 'Lá', 1],
-              gate(20, [
-                ['go', 20, 10],
-                ['set', 'Chỗ', 20],
-                ['add', 'Lá', 1],
-                gate(80, [
-                  ['go', 80, 10],
-                  ['set', 'Chỗ', 80],
-                  ['add', 'Lá', 1],
-                  ['send', 'Dấu'],
-                ]),
-              ]),
-            ]),
+            ['go', ['var', 'Đích'], 10],
+            ['set', 'Chỗ', ['var', 'Đích']],
+            ['add', 'Lá', 1],
+            [
+              'either',
+              ['=', ['var', 'Lá'], 3],
+              [
+                ['set', 'Khóa', 1],
+                ['say', 'Đủ lá'],
+                ['send', 'Dấu'],
+              ],
+              [['say', ['join', 'Lá ', ['var', 'Lá']]]],
+            ],
           ],
         ],
       ],
-      [1, ['receive', 'Dấu'], ['say', 'Đủ lá']],
+      [
+        2,
+        ['receive', 'Nhảy'],
+        ['if', ['=', ['var', 'Lá'], 1], [['go', 20, 10]]],
+        ['if', ['=', ['var', 'Lá'], 2], [['go', 80, 10]]],
+      ],
       [2, ['receive', 'Dấu'], ['wear', 'Hai']],
+      [0, ['click'], ['say', 'Hãy chạm lá']],
+      [1, ['receive', 'Dấu'], ['say', 'Đủ lá']],
     ],
     bug: (scripts) => ({
-      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Bước' && r[2] === 60),
+      path: findPath(scripts, (r) => r[0] === '>' && r[2] === 60),
       kind: 'variable',
-      wrong: ['set', 'Bước', 50],
+      wrong: ['>', ['var', 'Khoảng'], 50],
     }),
-    expect: { x: 80, startX: -100, Lá: 3, Chỗ: 80, say: 'Đủ lá' },
+    expect: { x: 80, y: 10, startX: -100, Lá: 3, Chỗ: 80, Khóa: 1, say: 'Đủ lá' },
     criteria: [
       'Ếch chỉ nhảy trong tầm một bước',
       'Ba lá được tính đủ',
@@ -410,28 +541,104 @@ const lessons = [
     positions: [[-20, 0], [80, -40], [140, 20], [-160, 90]],
     sizes: [80, 36, 36, 36],
     layers: [4, 2, 3, 1],
-    vars: ['Khóa', 'Cao', 'Đỉnh'],
-    hiddenVars: ['Khóa'],
-    guide: 'Bấm bóng. Đỉnh cần tới là 60. Bóng lên ba nấc rồi xuống đủ ba nấc. Thẻ giữ độ cao lớn nhất và so với đỉnh.',
+    vars: ['Khóa', 'Cao', 'Đỉnh', 'Giữ', 'Nấc'],
+    hiddenVars: ['Khóa', 'Giữ', 'Nấc'],
+    dragActor: 0,
+    guide: 'Kéo bóng lên rồi thả. Chỗ thả là đỉnh. Thả quanh 60 thì bóng lên xuống qua 60. Thả quanh 40 thì đỉnh là 40. Thả sát đất thì chưa kéo.',
+    gestures: [
+      {
+        kind: 'drag',
+        path: [[-20, 0], [-20, 30], [-20, 60]],
+        expect: { x: -20, y: 0, startX: -20, Cao: 60, Đỉnh: 60, Khóa: 1, say: 'Cao 60' },
+      },
+      {
+        kind: 'drag',
+        path: [[-20, 0], [-20, 20], [-20, 40]],
+        expect: { x: -20, y: 0, startX: -20, Cao: 40, Đỉnh: 40, Khóa: 1, say: 'Cao 40' },
+      },
+      {
+        kind: 'drag',
+        path: [[-20, 0], [-20, 5], [-20, 10]],
+        expect: { x: -20, y: 0, startX: -20, Cao: 0, Đỉnh: 10, Khóa: 1, say: 'Chưa kéo' },
+      },
+    ],
     scripts: [
-      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Cao', 0], ['go', -20, 0], ['say', 'Sân chơi sẵn']],
       [
         0,
-        ['click'],
+        ['flag'],
+        ['set', 'Khóa', 0],
+        ['set', 'Giữ', 0],
+        ['set', 'Cao', 0],
+        ['set', 'Đỉnh', 0],
+        ['go', -20, 0],
+        ['say', 'Sân chơi sẵn'],
         [
-          'if',
-          ['=', ['var', 'Khóa'], 0],
+          'loop',
           [
-            ['set', 'Khóa', 1],
-            ['set', 'Đỉnh', 60],
-            ...rise(20),
-            ...rise(20),
-            ...rise(20),
-            ['dy', -20],
-            ['dy', -20],
-            ['dy', -20],
-            ['either', ['=', ['var', 'Cao'], ['var', 'Đỉnh']], [['say', 'Cao 60']], [['say', 'Chưa tới']]],
-            ['send', 'Đo'],
+            [
+              'if',
+              ['=', ['var', 'Khóa'], 0],
+              [
+                [
+                  'either',
+                  ['pressed'],
+                  [
+                    ['go', ['mx'], ['my']],
+                    ['set', 'Giữ', 1],
+                  ],
+                  [
+                    [
+                      'if',
+                      ['=', ['var', 'Giữ'], 1],
+                      [
+                        ['set', 'Đỉnh', ['height']],
+                        ['set', 'Giữ', 2],
+                        ['set', 'Khóa', 1],
+                        ['send', 'Thả'],
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
+          ],
+        ],
+      ],
+      [
+        0,
+        ['receive', 'Thả'],
+        [
+          'either',
+          ['<', ['var', 'Đỉnh'], 20],
+          [
+            ['go', -20, 0],
+            ['say', 'Chưa kéo'],
+          ],
+          [
+            [
+              'either',
+              ['>', ['var', 'Đỉnh'], 80],
+              [
+                ['go', -20, 0],
+                ['say', 'Quá cao'],
+              ],
+              [
+                ['either', ['>', ['var', 'Đỉnh'], 50], [['set', 'Nấc', 3]], [['set', 'Nấc', 2]]],
+                ['go', -20, 0],
+                ['set', 'Cao', 0],
+                [
+                  'repeat',
+                  ['var', 'Nấc'],
+                  [
+                    ['dy', 20],
+                    ['if', ['>', ['height'], ['var', 'Cao']], [['set', 'Cao', ['height']]]],
+                  ],
+                ],
+                ['repeat', ['var', 'Nấc'], [['dy', -20]]],
+                ['say', ['join', 'Cao ', ['var', 'Cao']]],
+                ['send', 'Đo'],
+              ],
+            ],
           ],
         ],
       ],
@@ -443,19 +650,19 @@ const lessons = [
 ];
 
 lessons[3].bug = (scripts) => ({
-  path: findPath(scripts, (r) => r[0] === 'dy' && r[1] === 20),
+  path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Nấc' && r[2] === 3),
   kind: 'variable',
-  wrong: ['dy', 10],
+  wrong: ['set', 'Nấc', 2],
 });
-lessons[3].expect = { y: 0, startX: -20, Cao: 60, Đỉnh: 60, say: 'Cao 60' };
+lessons[3].expect = { x: -20, y: 0, startX: -20, Cao: 60, Đỉnh: 60, Khóa: 1, say: 'Cao 60' };
 lessons[3].criteria = [
   'Bóng đi lên rồi trở lại độ cao đầu',
   'Cao lưu mức lớn nhất',
   'Lời thoại khớp đỉnh 60',
   'Cú chuyền cao · hụt một nấc',
-  'Hạ nấc đầu còn 10 để độ cao không chạm đỉnh.',
+  'Đổi số lần lên từ 3 thành 2 để bóng không chạm đỉnh 60.',
 ];
-lessons[3].hint = 'Hụt một nấc:Đổi nấc đầu từ 20 thành 10.';
+lessons[3].hint = 'Hụt một nấc:Đổi số lần lên từ 3 thành 2.';
 
 lessons.push(
   {
@@ -465,61 +672,136 @@ lessons.push(
     positions: [[0, 0], [-160, -40], [-160, 90], [150, 90], [170, 20]],
     sizes: [36, 36, 36, 36, 80],
     layers: [5, 3, 2, 4, 1],
-    vars: ['Ngắn', 'Giờ', 'Khóa', 'Bước', 'Chọn', 'Vế'],
-    hiddenVars: ['Khóa', 'Bước', 'Chọn', 'Vế'],
+    vars: ['Ngắn', 'Giờ', 'Khóa', 'Bước', 'Chọn', 'Vế', 'Giữ', 'Đích', 'Lần', 'Loại'],
+    hiddenVars: ['Khóa', 'Bước', 'Chọn', 'Vế', 'Giữ', 'Lần', 'Loại'],
+    dragActor: 4,
     lists: { Dãy: [] },
-    guide: 'Bấm Thỏ sau khi đặt con trỏ. Thỏ thử đường 30-60-90 và đường năm bước 20. Ô mỗi đường không lặp. Giữ đường ít bước rồi phát lại đúng đường đó.',
+    guide: 'Kéo cờ tới đích rồi thả. Thỏ thử bước 30 và bước 20, không lặp ô, giữ đường ít bước và phát lại. Thả quá gần hoặc quá xa thì đặt lại.',
+    gestures: [
+      {
+        kind: 'drag',
+        path: [[170, 20], [120, 20], [90, 20]],
+        expect: { x: 90, y: 0, startX: 0, Ngắn: 3, Giờ: 3, Đích: 90, Khóa: 1, say: 'Ngắn 3', list: '30,60,90' },
+      },
+      {
+        kind: 'drag',
+        path: [[170, 20], [100, 20], [40, 20]],
+        expect: { x: 40, y: 0, startX: 0, Ngắn: 2, Giờ: 2, Đích: 40, Khóa: 1, say: 'Ngắn 2', list: '20,40' },
+      },
+      {
+        kind: 'drag',
+        path: [[170, 20], [80, 20], [10, 20]],
+        expect: { x: 0, y: 0, startX: 0, Ngắn: 99, Giờ: 0, Đích: 10, Khóa: 1, Chọn: 0, say: 'Đặt lại', list: '' },
+      },
+    ],
     scripts: [
-      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Ngắn', 99], ['set', 'Bước', 0], ['set', 'Chọn', 0], ['go', 0, 0], ['wipe', 'Dãy'], ['say', 'Sân đã sẵn']],
-      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['send', 'Tìm']]]],
-      [4, ['flag'], ['go', 170, 20]],
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Ngắn', 99], ['set', 'Chọn', 0], ['set', 'Giờ', 0], ['go', 0, 0], ['wipe', 'Dãy'], ['say', 'Sân đã sẵn']],
+      [
+        4,
+        ['flag'],
+        ['set', 'Giữ', 0],
+        ['go', 170, 20],
+        [
+          'loop',
+          [
+            [
+              'if',
+              ['=', ['var', 'Khóa'], 0],
+              [
+                [
+                  'either',
+                  ['pressed'],
+                  [
+                    ['go', ['mx'], ['my']],
+                    ['set', 'Giữ', 1],
+                  ],
+                  [
+                    [
+                      'if',
+                      ['=', ['var', 'Giữ'], 1],
+                      [
+                        ['set', 'Đích', ['pos']],
+                        ['set', 'Khóa', 1],
+                        ['send', 'Thả'],
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
+          ],
+        ],
+      ],
+      [
+        4,
+        ['receive', 'Thả'],
+        [
+          'either',
+          ['hoặc', ['<', ['var', 'Đích'], 20], ['>', ['var', 'Đích'], 150]],
+          [['say', 'Đặt lại']],
+          [['send', 'Tìm']],
+        ],
+      ],
       [
         0,
         ['receive', 'Tìm'],
-        ['go', 0, 0],
-        ['set', 'Bước', 0],
-        ['dx', 30],
-        ['add', 'Bước', 1],
-        ['dx', 30],
-        ['add', 'Bước', 1],
-        ['dx', 30],
-        ['add', 'Bước', 1],
-        ['if', ['>', ['pos'], 89], [['if', ['<', ['var', 'Bước'], ['var', 'Ngắn']], [['set', 'Ngắn', ['var', 'Bước']], ['set', 'Chọn', 1]]]]],
-        ['go', 0, 0],
-        ['set', 'Bước', 0],
-        ['repeat', 5, [['dx', 20], ['add', 'Bước', 1]]],
-        ['if', ['>', ['pos'], 89], [['if', ['<', ['var', 'Bước'], ['var', 'Ngắn']], [['set', 'Ngắn', ['var', 'Bước']], ['set', 'Chọn', 2]]]]],
-        ['go', 0, 0],
-        ['wipe', 'Dãy'],
-        ['set', 'Bước', 0],
-        ['if', ['=', ['var', 'Chọn'], 1], [['set', 'Vế', 30]]],
-        ['if', ['=', ['var', 'Chọn'], 2], [['set', 'Vế', 20]]],
-        ['repeat', ['var', 'Ngắn'], [['dx', ['var', 'Vế']], ['add', 'Bước', 1], ['push', ['pos'], 'Dãy']]],
-        ['either', ['=', ['var', 'Ngắn'], 3], [['say', 'Ngắn 3']], [['say', 'Ngắn 5']]],
+        ['set', 'Loại', 0],
+        [
+          'repeat',
+          2,
+          [
+            ['add', 'Loại', 1],
+            ['go', 0, 0],
+            ['set', 'Vế', ['-', 40, ['×', ['var', 'Loại'], 10]]],
+            ['set', 'Lần', ['+', ['×', ['var', 'Loại'], 2], 2]],
+            ['send', 'Thử'],
+          ],
+        ],
+        [
+          'either',
+          ['>', ['var', 'Chọn'], 0],
+          [
+            ['go', 0, 0],
+            ['wipe', 'Dãy'],
+            ['set', 'Bước', 0],
+            ['set', 'Vế', ['-', 40, ['×', ['var', 'Chọn'], 10]]],
+            ['repeat', ['var', 'Ngắn'], [['dx', ['var', 'Vế']], ['add', 'Bước', 1], ['push', ['pos'], 'Dãy']]],
+            ['say', ['join', 'Ngắn ', ['var', 'Ngắn']]],
+          ],
+          [['say', 'Chưa có đường']],
+        ],
         ['send', 'Xong'],
+      ],
+      [
+        0,
+        ['receive', 'Thử'],
+        ['set', 'Bước', 0],
+        ['repeat', ['var', 'Lần'], [['if', ['<', ['pos'], ['var', 'Đích']], [['dx', ['var', 'Vế']], ['add', 'Bước', 1]]]]],
+        [
+          'if',
+          ['=', ['pos'], ['var', 'Đích']],
+          [['if', ['<', ['var', 'Bước'], ['var', 'Ngắn']], [['set', 'Ngắn', ['var', 'Bước']], ['set', 'Chọn', ['var', 'Loại']]]]],
+        ],
       ],
       [1, ['receive', 'Xong'], ['wear', 'Hai']],
       [2, ['receive', 'Xong'], ['wear', 'Hai']],
       [3, ['receive', 'Xong'], ['set', 'Giờ', ['var', 'Ngắn']]],
     ],
-    bug: (scripts) => {
-      let n = 0;
-      return {
-        path: findPath(scripts, (r) => r[0] === 'dx' && r[1] === 30 && ++n === 3),
-        kind: 'variable',
-        wrong: ['dx', 10],
-      };
-    },
-    expect: { x: 90, startX: 0, Ngắn: 3, Giờ: 3, say: 'Ngắn 3', list: '30,60,90' },
+    bug: (scripts) => ({
+      path: findPath(scripts, (r) => r[0] === '-' && r[1] === 40 && Array.isArray(r[2]) && Array.isArray(r[2][1]) && r[2][1][1] === 'Loại'),
+      kind: 'variable',
+      wrong: ['-', 20, ['×', ['var', 'Loại'], 10]],
+    }),
+    expect: { x: 90, y: 0, startX: 0, Ngắn: 3, Giờ: 3, Đích: 90, Khóa: 1, say: 'Ngắn 3', list: '30,60,90' },
     criteria: [
       'Đường tới đích được giữ lại',
       'Đường dài hơn bị bỏ',
       'Phát lại đúng số bước ngắn',
       'Đường ngắn nhất · gãy bước cuối',
-      'Đổi bước cuối thành 10.',
+      'Đổi mốc 40 thành 20 để bước lớn còn 10.',
     ],
-    hint: 'Gãy bước cuối:Đổi bước thứ ba thành 10.',
-    printBreak: { 3: 10 },
+    hint: 'Gãy bước lớn:Đổi mốc 40 thành 20.',
+    printBreak: { 3: 3 },
   },
   {
     id: 'S061',
@@ -528,26 +810,47 @@ lessons.push(
     positions: [[-20, -30], [110, 50], [-110, 70], [60, -20]],
     sizes: [36, 36, 80, 80],
     layers: [4, 3, 2, 1],
-    vars: ['Khóa'],
-    hiddenVars: ['Khóa'],
-    guide: 'Bấm giọt trên Mầm. Mầm đổi dáng sau khi nước ngấm, Ong đọc lời và Hoa hé.',
+    vars: ['Giọt'],
+    dragActor: 2,
+    guide: 'Chạm giọt nước. Lần đầu chưa phải giọt cuối. Chạm lần nữa thì mầm đổi dáng và hoa hé. Chạm mầm thì chưa phải giọt.',
+    gestures: [
+      {
+        kind: 'clicks',
+        steps: [{ actor: 2 }, { actor: 2 }],
+        expect: { wear: 2, Giọt: 2, startX: -20, say: 'Hoa hé' },
+      },
+      {
+        kind: 'clicks',
+        steps: [{ actor: 2 }],
+        expect: { wear: 1, Giọt: 1, startX: -20, say: 'Chưa đủ' },
+      },
+      {
+        kind: 'clicks',
+        steps: [{ actor: 0 }],
+        expect: { wear: 1, Giọt: 0, startX: -20, say: 'Chưa phải giọt' },
+      },
+    ],
     scripts: [
-      [0, ['flag'], ['set', 'Khóa', 0], ['say', 'Chờ giọt']],
-      [0, ['click'], ['if', ['=', ['var', 'Khóa'], 0], [['set', 'Khóa', 1], ['wear', 'Hai'], ['send', 'Nở']]]],
-      [1, ['receive', 'Nở'], ['say', 'Hoa hé']],
-      [2, ['receive', 'Nở'], ['wear', 'Hai']],
-      [3, ['receive', 'Nở'], ['wear', 'Hai']],
+      [0, ['flag'], ['set', 'Giọt', 0], ['wear', 'Một'], ['say', 'Chờ giọt']],
+      [
+        2,
+        ['click'],
+        ['add', 'Giọt', 1],
+        ['either', ['>', ['var', 'Giọt'], 1], [['send', 'Nở']], [['say', 'Chưa đủ']]],
+      ],
+      [0, ['click'], ['say', 'Chưa phải giọt']],
+      [0, ['receive', 'Nở'], ['wear', 'Hai'], ['say', 'Hoa hé']],
     ],
     bug: (scripts) => ({
       path: findPath(scripts, (r) => r[0] === 'wear' && r[1] === 'Hai'),
       kind: 'variable',
       wrong: ['wear', 'Một'],
     }),
-    expect: { wear: 2, Khóa: 1, say: 'Hoa hé' },
+    expect: { wear: 2, Giọt: 2, startX: -20, say: 'Hoa hé' },
     criteria: [
       'Mầm đổi dáng khi ngấm nước',
-      'Ong đọc một lời',
-      'Hoa hé cùng lúc',
+      'Chỉ giọt cuối mới làm hoa hé',
+      'Chạm sớm thì báo chưa đủ',
       'Sau cơn mưa · giữ dáng cũ',
       'Để Mầm ở dáng Một rồi xem Hoa còn hé không.',
     ],
@@ -594,46 +897,102 @@ lessons.push(
     positions: [[-50, 40], [70, -20], [0, -10]],
     sizes: [36, 36, 130],
     layers: [3, 2, 1],
-    vars: ['Khóa', 'Cỡ', 'Gần', 'Mốc', 'Lệch'],
-    hiddenVars: ['Khóa', 'Lệch'],
-    guide: 'Bấm Chim sẻ. Đường chân trời ở mức 60. Bạn đứng cao hơn thì nhỏ hơn. Hai bạn ngang hàng thì cùng cỡ.',
+    vars: ['Khóa', 'Cỡ', 'Gần', 'Mốc', 'Lệch', 'Giữ'],
+    hiddenVars: ['Khóa', 'Lệch', 'Giữ'],
+    dragActor: 2,
+    guide: 'Kéo mốc chân trời rồi thả. Chim sẻ đứng ở y 100. Càng cao hơn mốc thì càng nhỏ. Thả mốc ngang chim sẻ thì hai bạn cùng cỡ. Thả quá cao thì không tính.',
+    gestures: [
+      {
+        kind: 'drag',
+        path: [[0, -10], [0, 20], [0, 60]],
+        expect: { x: -50, y: 100, startX: -50, Cỡ: 60, Gần: 100, Mốc: 60, Lệch: 40, Khóa: 1, say: 'Xa nhỏ hơn' },
+      },
+      {
+        kind: 'drag',
+        path: [[0, -10], [0, 50], [0, 100]],
+        expect: { x: -50, y: 100, startX: -50, Cỡ: 100, Gần: 100, Mốc: 100, Lệch: 0, Khóa: 1, say: 'Ngang hàng' },
+      },
+      {
+        kind: 'drag',
+        path: [[0, -10], [0, 80], [0, 160]],
+        expect: { x: -50, y: 40, startX: -50, Cỡ: 0, Gần: 0, Mốc: 160, Khóa: 1, say: 'Quá cao' },
+      },
+    ],
     scripts: [
-      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Cỡ', 0], ['set', 'Gần', 0], ['go', -50, 40], ['say', 'Đồng cỏ sẵn']],
+      [0, ['flag'], ['set', 'Khóa', 0], ['set', 'Cỡ', 0], ['set', 'Gần', 0], ['go', -50, 40], ['say', 'Kéo chân trời']],
       [
-        0,
-        ['click'],
+        2,
+        ['flag'],
+        ['set', 'Giữ', 0],
+        ['go', 0, -10],
         [
-          'if',
-          ['=', ['var', 'Khóa'], 0],
+          'loop',
           [
-            ['set', 'Khóa', 1],
-            ['set', 'Mốc', 60],
-            ['set', 'Lệch', 40],
-            ['go', -50, ['+', ['var', 'Mốc'], ['var', 'Lệch']]],
-            ['set', 'Cỡ', ['-', 100, ['-', ['height'], ['var', 'Mốc']]]],
-            ['size', ['var', 'Cỡ']],
-            ['send', 'Gần'],
-            ['either', ['<', ['var', 'Cỡ'], ['var', 'Gần']], [['say', 'Xa nhỏ hơn']], [['say', 'Ngang hàng']]],
+            [
+              'if',
+              ['=', ['var', 'Khóa'], 0],
+              [
+                [
+                  'either',
+                  ['pressed'],
+                  [
+                    ['go', ['mx'], ['my']],
+                    ['set', 'Giữ', 1],
+                  ],
+                  [
+                    [
+                      'if',
+                      ['=', ['var', 'Giữ'], 1],
+                      [
+                        ['set', 'Mốc', ['height']],
+                        ['set', 'Khóa', 1],
+                        [
+                          'either',
+                          ['<', ['var', 'Mốc'], 10],
+                          [['say', 'Dưới đất']],
+                          [
+                            [
+                              'either',
+                              ['>', ['var', 'Mốc'], 130],
+                              [['say', 'Quá cao']],
+                              [
+                                ['send', 'Gần'],
+                                ['either', ['<', ['var', 'Cỡ'], ['var', 'Gần']], [['say', 'Xa nhỏ hơn']], [['say', 'Ngang hàng']]],
+                              ],
+                            ],
+                          ],
+                        ],
+                      ],
+                    ],
+                  ],
+                ],
+              ],
+            ],
           ],
         ],
       ],
       [
+        0,
+        ['receive', 'Gần'],
+        ['go', -50, 100],
+        ['set', 'Lệch', ['-', 100, ['var', 'Mốc']]],
+        ['set', 'Cỡ', ['-', 100, ['var', 'Lệch']]],
+        ['size', ['var', 'Cỡ']],
+      ],
+      [
         1,
         ['receive', 'Gần'],
-        ['go', 70, ['-', ['var', 'Mốc'], ['var', 'Lệch']]],
-        ['set', 'Gần', ['-', 100, ['-', ['height'], ['var', 'Mốc']]]],
-        ['if', ['>', ['var', 'Gần'], 100], [['set', 'Gần', 100]]],
+        ['go', 70, 40],
+        ['set', 'Gần', 100],
         ['size', ['var', 'Gần']],
       ],
-      [2, ['flag'], ['go', 0, -10], ['say', 'Chân trời']],
-      [2, ['receive', 'Gần'], ['go', 0, ['var', 'Mốc']]],
     ],
     bug: (scripts) => ({
-      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Lệch' && r[2] === 40),
+      path: findPath(scripts, (r) => r[0] === 'set' && r[1] === 'Lệch'),
       kind: 'variable',
       wrong: ['set', 'Lệch', 0],
     }),
-    expect: { y: 100, startX: -50, Cỡ: 60, Gần: 100, say: 'Xa nhỏ hơn' },
+    expect: { x: -50, y: 100, startX: -50, Cỡ: 60, Gần: 100, Mốc: 60, Lệch: 40, Khóa: 1, say: 'Xa nhỏ hơn' },
     criteria: [
       'Chim sẻ đứng cao hơn đường chân trời',
       'Cỡ giảm theo độ cao',
@@ -641,7 +1000,7 @@ lessons.push(
       'Xa và gần · kéo về cùng hàng',
       'Đưa độ lệch về 0 để hai bạn ngang hàng và cùng cỡ.',
     ],
-    hint: 'Kéo về cùng hàng:Đổi độ lệch 40 thành 0.',
+    hint: 'Kéo về cùng hàng:Đổi độ lệch thành 0.',
   },
   {
     id: 'S083',
@@ -3320,6 +3679,17 @@ function checkLesson(lesson) {
     if (String(first[k]) !== String(v) || String(second[k]) !== String(v))
       throw new Error(lesson.id + ' ' + k + ' được ' + first[k] + ' / ' + second[k] + ' muốn ' + v);
   }
+  if (lesson.gestures) {
+    lesson.gestures.forEach((g, n) => {
+      const got = playGesture(lesson, lesson.scripts, g);
+      for (const [k, v] of Object.entries(g.expect)) {
+        if (String(got.first[k]) !== String(v) || String(got.second[k]) !== String(v))
+          throw new Error(
+            lesson.id + ' lần ' + n + ' ' + k + ' được ' + got.first[k] + ' / ' + got.second[k] + ' muốn ' + v,
+          );
+      }
+    });
+  }
   const broken = play(lesson, distort(lesson.scripts, bugs)).first;
   const changed = Object.keys(lesson.expect).filter((k) => String(broken[k]) !== String(lesson.expect[k]));
   if (!changed.length) throw new Error(lesson.id + ' lỗi cài sẵn không đổi kết quả');
@@ -3382,7 +3752,17 @@ function emit() {
       upright: true,
       sizes: lesson.sizes,
       layers: lesson.layers,
-      round: { mode: 'click', target: 0, taps: 2, guide: lesson.guide, call: row[9], alt: 4 },
+      round: lesson.gestures
+        ? {
+            mode: 'gesture',
+            target: lesson.dragActor || 0,
+            taps: 1,
+            guide: lesson.guide,
+            call: row[9],
+            alt: 4,
+            gestures: lesson.gestures,
+          }
+        : { mode: 'click', target: 0, taps: 2, guide: lesson.guide, call: row[9], alt: 4 },
     };
     if (lesson.printBreak) body.printBreak = lesson.printBreak;
     if (lesson.dense) body.dense = true;

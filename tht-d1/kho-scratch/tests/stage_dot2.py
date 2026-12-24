@@ -49,13 +49,61 @@ def serve(route):
 # taps=2 trên bản lỗi với những bài bỏ chốt Khóa.
 CASES = {
     "S011": dict(who="Thỏ", ready="Sân đã sẵn", say="Giơ cờ", x=10, start=-40, bug=dict(x=-10, say="Giơ cờ"), twice=1),
-    "S017": dict(who="Bóng", ready="Sân chơi sẵn", say="Bắt được", x=70, start=-80, bug=dict(x=-40, say="Dừng non"), twice=1),
-    "S024": dict(who="Ếch", ready="Ao đã sẵn", say="Đủ lá", x=80, start=-100, bug=dict(x=-100, say="Quá xa"), twice=1),
-    "S033": dict(who="Bóng", ready="Sân chơi sẵn", say="Cao 60", y=0, start=-20, bug=dict(y=-10, say="Chưa tới"), twice=1),
-    "S043": dict(who="Thỏ", ready="Sân đã sẵn", say="Ngắn 3", x=90, start=0, bug=dict(x=100, say="Ngắn 5"), twice=1),
-    "S061": dict(who="Mầm cây", ready="Chờ giọt", say="Hoa hé", wear=1, bug=dict(wear=0, say="Hoa hé"), twice=1),
+    "S017": dict(
+        who="Bóng", ready="Sân chơi sẵn", say="Bắt được", x=100, y=20, start=-80,
+        drag=[[-80, 20], [-10, 20], [100, 20]],
+        tries=[
+            dict(drag=[[-80, 20], [-50, 20], [-20, 20]], say="Dừng non", x=-20, y=20),
+            dict(drag=[[-80, 20], [-80, 50], [-80, 90]], say="Chưa vuốt", x=-80, y=20),
+        ],
+        bug=dict(x=100, say="Dừng non"), twice=1,
+    ),
+    "S024": dict(
+        who="Ếch", ready="Ao đã sẵn", say="Đủ lá", x=80, y=10, start=-100,
+        clicks=["Lá sen", "Lá sen", "Lá sen"],
+        tries=[
+            dict(clicks=["Lá sen"], say="Lá 1", x=-40, y=10),
+            dict(clicks=["Ếch"], say="Hãy chạm lá", x=-100, y=10),
+        ],
+        bug=dict(x=-100, say="Quá xa"), twice=1,
+    ),
+    "S033": dict(
+        who="Bóng", ready="Sân chơi sẵn", say="Cao 60", x=-20, y=0, start=-20,
+        drag=[[-20, 0], [-20, 30], [-20, 60]],
+        tries=[
+            dict(drag=[[-20, 0], [-20, 20], [-20, 40]], say="Cao 40", x=-20, y=0),
+            dict(drag=[[-20, 0], [-20, 5], [-20, 10]], say="Chưa kéo", x=-20, y=0),
+        ],
+        bug=dict(x=-20, y=0, say="Cao 40"), twice=1,
+    ),
+    "S043": dict(
+        who="Thỏ", ready="Sân đã sẵn", say="Ngắn 3", x=90, y=0, start=0,
+        drag=[[170, 20], [120, 20], [90, 20]],
+        tries=[
+            dict(drag=[[170, 20], [100, 20], [40, 20]], say="Ngắn 2", x=40, y=0),
+            dict(drag=[[170, 20], [80, 20], [10, 20]], say="Đặt lại", x=0, y=0),
+        ],
+        bug=dict(x=0, say="Chưa có đường"), twice=1,
+    ),
+    "S061": dict(
+        who="Mầm cây", ready="Chờ giọt", say="Hoa hé", wear=1,
+        clicks=["Giọt nước", "Giọt nước"],
+        tries=[
+            dict(clicks=["Giọt nước"], say="Chưa đủ", wear=0),
+            dict(clicks=["Mầm cây"], say="Chưa phải giọt", wear=0),
+        ],
+        bug=dict(wear=0, say="Hoa hé"), twice=1,
+    ),
     "S067": dict(who="Đèn", ready="Đêm chưa tắt", say="Chúc ngủ ngon", back=1, var=("Lời", 1), bug=dict(var=("Lời", 2), say="Chúc ngủ ngon"), twice=2),
-    "S074": dict(who="Chim sẻ", ready="Chân trời", say="Xa nhỏ hơn", y=100, start=-50, bug=dict(y=60, say="Ngang hàng"), twice=1),
+    "S074": dict(
+        who="Chim sẻ", ready="Kéo chân trời", say="Xa nhỏ hơn", x=-50, y=100, start=-50,
+        drag=[[0, -10], [0, 20], [0, 60]],
+        tries=[
+            dict(drag=[[0, -10], [0, 50], [0, 100]], say="Ngang hàng", x=-50, y=100),
+            dict(drag=[[0, -10], [0, 80], [0, 160]], say="Quá cao", x=-50, y=40),
+        ],
+        bug=dict(x=-50, y=100, say="Ngang hàng"), twice=1,
+    ),
     "S083": dict(who="Đèn", ready="Đèn còn tắt", say="Mưa", var=("Chỗ", 1), bug=dict(var=("Chỗ", 2), say="Nắng"), twice=2),
     "S093": dict(who="Mầm cây", ready="Vườn đã sẵn", say="Nụ ngày 3", var=("Nụ", 3), bug=dict(var=("Nụ", 4), say="Nụ ngày 4"), twice=1),
     "S111": dict(who="Chuông", ready="Lớp chưa vào", say="Một hồi", x=-70, start=-70, bug=dict(x=-70, say="Lớp chưa vào"), twice=1),
@@ -116,6 +164,21 @@ function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
  walk(t.child);walk(t.sibling)}walk(root)}""")
 assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
 canvas = page.locator("canvas").first.bounding_box()
+
+
+def set_fullscreen(on):
+    # Trình soạn thảo kéo cả nhân vật không draggable. Toàn màn hình thì chỉ còn vòng lặp đọc chuột.
+    global canvas
+    page.evaluate(
+        """on=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
+        function walk(t){if(!t)return null;const p=t.memoizedProps;
+          if(p&&p.store&&p.store.getState&&p.store.dispatch)return p.store;
+          return walk(t.child)||walk(t.sibling)}
+        walk(root).dispatch({type:'scratch-gui/mode/SET_FULL_SCREEN',isFullScreen:!!on})}""",
+        on,
+    )
+    page.wait_for_timeout(400)
+    canvas = page.locator("canvas").first.bounding_box()
 
 
 def load(file):
@@ -191,19 +254,105 @@ def check(code, spec, bug=False):
     assert want["say"] in said(), (code, said(), want["say"])
 
 
+def stage_xy(x, y):
+    # Chuột trình duyệt làm tròn theo điểm ảnh. Chọn điểm ảnh mà Scratch đọc lại đúng tọa độ sân.
+    w, h = canvas["width"], canvas["height"]
+    ideal_x = w * (240 + x) / 480
+    ideal_y = h * (180 - y) / 360
+    px = round(ideal_x)
+    py = round(ideal_y)
+    for dx in range(0, 6):
+        for cand in (round(ideal_x) - dx, round(ideal_x) + dx):
+            if round(480 * (cand / w - 0.5)) == x:
+                px = cand
+                break
+        else:
+            continue
+        break
+    for dy in range(0, 6):
+        for cand in (round(ideal_y) - dy, round(ideal_y) + dy):
+            if round(-360 * (cand / h - 0.5)) == y:
+                py = cand
+                break
+        else:
+            continue
+        break
+    return canvas["x"] + px, canvas["y"] + py
+
+
+def pump(n=8):
+    page.evaluate("(n)=>{for(let i=0;i<n;i++)vm.runtime._step()}", n)
+
+
+def drag_path(path, code=None):
+    x, y = stage_xy(*path[0])
+    page.mouse.move(x, y)
+    page.wait_for_timeout(40)
+    page.mouse.down()
+    pump(4)
+    for i, point in enumerate(path[1:], start=1):
+        x, y = stage_xy(*point)
+        page.mouse.move(x, y, steps=6)
+        pump(6)
+        if code and i == 1:
+            shot(code, "mid")
+    page.mouse.up()
+    pump(40)
+
+
+def do_clicks(names, code=None):
+    for i, name in enumerate(names):
+        hit_name(name)
+        pump(20)
+        if code and i == 0:
+            shot(code, "mid")
+
+
+def expect_now(code, who, trial):
+    xy = pos(who)
+    if "x" in trial:
+        assert xy[0] == trial["x"], (code, "lần", xy, trial)
+    if "y" in trial:
+        assert xy[1] == trial["y"], (code, "lần", xy, trial)
+    if "wear" in trial:
+        assert xy[2] == trial["wear"], (code, "lần", xy, trial)
+    assert trial["say"] in said(), (code, said(), trial["say"])
+
+
+def run_trial(code, spec, trial):
+    start()
+    wait_say(spec["ready"])
+    if "drag" in trial:
+        drag_path(trial["drag"])
+    else:
+        do_clicks(trial["clicks"])
+    wait_say(trial["say"])
+    expect_now(code, spec["who"], trial)
+
+
 def play(code, spec, bug=False):
-    taps = spec["twice"] if bug else 1
+    set_fullscreen(True)
     phrase = (spec["bug"] if bug else spec)["say"]
     start()
     if not bug:
         wait_say(spec["ready"])
         xy = pos(spec["who"])
         assert xy[0] == spec.get("start", xy[0]), (code, "start", xy)
-    for i in range(taps):
-        if i:
-            page.evaluate("window.said=[]")
-        hit_name(spec["who"])
-        wait_say(phrase if i == taps - 1 else spec["say"])
+        if spec.get("drag") or spec.get("clicks"):
+            shot(code, "start")
+    if spec.get("drag"):
+        drag_path(spec["drag"], None if bug else code)
+        wait_say(phrase)
+    elif spec.get("clicks"):
+        do_clicks(spec["clicks"], None if bug else code)
+        wait_say(phrase)
+    else:
+        taps = spec["twice"] if bug else 1
+        for i in range(taps):
+            if i:
+                page.evaluate("window.said=[]")
+            hit_name(spec["who"])
+            wait_say(phrase if i == taps - 1 else spec["say"])
     check(code, spec, bug)
 
 
@@ -212,6 +361,7 @@ try:
     for code in codes:
         spec = CASES[code]
         if code in recipes:
+            set_fullscreen(False)
             load(tmp.name + f"/{code}-1-canh-mau.sb3")
             shot(code, "starter")
             assemble(page, code)
@@ -222,16 +372,25 @@ try:
         load(tmp.name + f"/{code}-2-hoan-chinh.sb3")
         play(code, spec)
         shot(code, "end")
-        start()
-        assert spec["ready"] in said(), (code, "reset", said())
-        xy = pos(spec["who"])
-        assert xy[0] == spec.get("start", xy[0]), (code, "reset-x", xy)
-        hit_name(spec["who"])
-        wait_say(spec["say"])
-        hit_name(spec["who"])
-        page.wait_for_timeout(400)
-        check(code, spec)
-        print(code, "twice OK")
+        if spec.get("drag") or spec.get("clicks"):
+            hit_name(spec["who"])
+            page.wait_for_timeout(400)
+            check(code, spec)
+            print(code, "twice OK")
+            for trial in spec.get("tries", []):
+                run_trial(code, spec, trial)
+                print(code, "try", trial["say"])
+        else:
+            start()
+            assert spec["ready"] in said(), (code, "reset", said())
+            xy = pos(spec["who"])
+            assert xy[0] == spec.get("start", xy[0]), (code, "reset-x", xy)
+            hit_name(spec["who"])
+            wait_say(spec["say"])
+            hit_name(spec["who"])
+            page.wait_for_timeout(400)
+            check(code, spec)
+            print(code, "twice OK")
         load(tmp.name + f"/{code}-3-tim-loi.sb3")
         play(code, spec, bug=True)
         shot(code, "bug")

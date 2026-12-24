@@ -323,15 +323,15 @@ recipes.update(
             ("Cờ đỉnh", flag, go(70, 40)),
         ],
         "S061": [
-            ("Mầm cây", flag, setv("Khóa", 0), say("Chờ giọt")),
+            ("Mầm cây", flag, setv("Giọt", 0), wear("Một"), say("Chờ giọt")),
             (
-                "Mầm cây",
+                "Giọt nước",
                 click,
-                choose(equals("Khóa", 0), [setv("Khóa", 1), wear("Hai"), send("Nở")]),
+                add("Giọt", 1),
+                choose(cond("gt", read("Giọt"), 1), [send("Nở")], [say("Chưa đủ")]),
             ),
-            ("Ong", receive("Nở"), say("Hoa hé")),
-            ("Giọt nước", receive("Nở"), wear("Hai")),
-            ("Hoa", receive("Nở"), wear("Hai")),
+            ("Mầm cây", click, say("Chưa phải giọt")),
+            ("Mầm cây", receive("Nở"), wear("Hai"), say("Hoa hé")),
         ],
         "S067": [
             (

@@ -7,7 +7,7 @@ makeLesson("S017", {
       ],
       [
         "set",
-        "Khóa",
+        "Giữ",
         0
       ],
       [
@@ -18,98 +18,98 @@ makeLesson("S017", {
       [
         "say",
         "Sân chơi sẵn"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
       ],
       [
-        "if",
+        "loop",
         [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "set",
-            "Đà",
-            [
-              "math",
-              "abs",
-              [
-                "-",
-                100,
-                -80
-              ]
-            ]
-          ],
-          [
-            "set",
-            "Quãng",
-            [
-              "var",
-              "Đà"
-            ]
-          ],
-          [
-            "if",
-            [
-              ">",
-              [
-                "var",
-                "Quãng"
-              ],
-              150
-            ],
-            [
-              [
-                "set",
-                "Quãng",
-                150
-              ]
-            ]
-          ],
-          [
-            "dx",
-            [
-              "var",
-              "Quãng"
-            ]
-          ],
           [
             "either",
             [
-              "<",
-              [
-                "pos"
-              ],
-              60
+              "pressed"
             ],
             [
               [
-                "say",
-                "Dừng non"
+                "go",
+                [
+                  "mx"
+                ],
+                20
+              ],
+              [
+                "set",
+                "Giữ",
+                1
               ]
             ],
             [
               [
-                "send",
-                "Bắt"
+                "if",
+                [
+                  "=",
+                  [
+                    "var",
+                    "Giữ"
+                  ],
+                  1
+                ],
+                [
+                  [
+                    "either",
+                    [
+                      "<",
+                      [
+                        "pos"
+                      ],
+                      -70
+                    ],
+                    [
+                      [
+                        "say",
+                        "Chưa vuốt"
+                      ]
+                    ],
+                    [
+                      [
+                        "either",
+                        [
+                          "<",
+                          [
+                            "pos"
+                          ],
+                          60
+                        ],
+                        [
+                          [
+                            "say",
+                            "Dừng non"
+                          ]
+                        ],
+                        [
+                          [
+                            "send",
+                            "Bắt"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
               ]
             ]
           ]
         ]
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
       ]
     ],
     [
@@ -119,62 +119,52 @@ makeLesson("S017", {
         "Bắt"
       ],
       [
-        "wear",
-        "Hai"
-      ],
-      [
         "say",
         "Bắt được"
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Bắt"
-      ],
-      [
-        "wear",
-        "Hai"
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "Đà",
-    "Quãng"
+    "Giữ"
   ],
   "lists": {},
   "hiddenVars": [
-    "Khóa"
+    "Giữ"
   ],
   "bugs": [
     {
       "path": [
+        0,
+        5,
         1,
-        2,
-        2,
+        0,
         3,
+        0,
         2,
-        0
+        0,
+        3,
+        0,
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Quãng",
-        40
+        "<",
+        [
+          "pos"
+        ],
+        120
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "x": 70,
+    "x": 100,
+    "y": 20,
     "startX": -80,
-    "Đà": 180,
-    "Quãng": 150,
+    "Giữ": 1,
     "say": "Bắt được"
   },
-  "hint": "Hạ trần đà:Đổi 150 thành 40 rồi xem lời dừng non.",
+  "hint": "Nới tầm bắt:Đổi mốc 60 thành 120.",
   "positions": [
     [
       -80,
@@ -201,11 +191,85 @@ makeLesson("S017", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm bóng. Đà là khoảng từ chỗ xuất phát tới bạn đứng ở x 100, rồi cắt còn tối đa 150. Đủ xa thì bạn bắt, gần quá thì báo dừng non.",
+    "taps": 1,
+    "guide": "Giữ bóng rồi vuốt ngang. Vuốt tới chỗ bạn thì được bắt. Vuốt ngắn thì dừng non. Vuốt đứng thì chưa tính.",
     "call": "Bạn bắt hoặc báo bóng dừng non",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            20
+          ],
+          [
+            -10,
+            20
+          ],
+          [
+            100,
+            20
+          ]
+        ],
+        "expect": {
+          "x": 100,
+          "y": 20,
+          "startX": -80,
+          "Giữ": 1,
+          "say": "Bắt được"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            20
+          ],
+          [
+            -50,
+            20
+          ],
+          [
+            -20,
+            20
+          ]
+        ],
+        "expect": {
+          "x": -20,
+          "y": 20,
+          "startX": -80,
+          "Giữ": 1,
+          "say": "Dừng non"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            20
+          ],
+          [
+            -80,
+            50
+          ],
+          [
+            -80,
+            90
+          ]
+        ],
+        "expect": {
+          "x": -80,
+          "y": 20,
+          "startX": -80,
+          "Giữ": 1,
+          "say": "Chưa vuốt"
+        }
+      }
+    ]
   }
 });
