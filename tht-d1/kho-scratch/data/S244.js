@@ -3,22 +3,36 @@ makeLesson("S244", {
     [
       0,
       [
-        "receive",
-        "Thử"
+        "flag"
       ],
       [
         "set",
-        "i",
+        "LôA",
+        12
+      ],
+      [
+        "set",
+        "LôB",
+        18
+      ],
+      [
+        "set",
+        "Vị",
         1
       ],
       [
         "set",
-        "Hợp",
+        "Cỡ",
+        1
+      ],
+      [
+        "set",
+        "DưA",
         0
       ],
       [
         "set",
-        "Loại",
+        "DưB",
         0
       ],
       [
@@ -27,12 +41,233 @@ makeLesson("S244", {
         0
       ],
       [
+        "set",
+        "GiỏA",
+        0
+      ],
+      [
+        "set",
+        "GiỏB",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "say",
+        "Đổi cỡ giỏ"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "LôA",
+        [
+          "-",
+          28,
+          [
+            "var",
+            "LôA"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "LôB",
+        [
+          "-",
+          42,
+          [
+            "var",
+            "LôB"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Chọn",
+        0
+      ],
+      [
+        "set",
+        "GiỏA",
+        0
+      ],
+      [
+        "set",
+        "GiỏB",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Vị",
+        [
+          "+",
+          1,
+          [
+            "mod",
+            [
+              "var",
+              "Vị"
+            ],
+            [
+              "length",
+              "Ứng"
+            ]
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Cỡ",
+        [
+          "item",
+          [
+            "var",
+            "Vị"
+          ],
+          "Ứng"
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Cỡ ",
+          [
+            "var",
+            "Cỡ"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "DưA",
+        [
+          "mod",
+          [
+            "var",
+            "LôA"
+          ],
+          [
+            "var",
+            "Cỡ"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "DưB",
+        [
+          "mod",
+          [
+            "var",
+            "LôB"
+          ],
+          [
+            "var",
+            "Cỡ"
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          "hoặc",
+          [
+            ">",
+            [
+              "var",
+              "DưA"
+            ],
+            0
+          ],
+          [
+            ">",
+            [
+              "var",
+              "DưB"
+            ],
+            0
+          ]
+        ],
+        [
+          [
+            "say",
+            "Không chia hết"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Cỡ hợp lệ"
+          ]
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "send",
+        "Thử"
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Thử"
+      ],
+      [
+        "set",
+        "i",
+        0
+      ],
+      [
+        "set",
+        "Chọn",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
         "repeat",
         [
           "length",
           "Ứng"
         ],
         [
+          [
+            "add",
+            "i",
+            1
+          ],
           [
             "set",
             "Cỡ",
@@ -44,11 +279,6 @@ makeLesson("S244", {
               ],
               "Ứng"
             ]
-          ],
-          [
-            "add",
-            "i",
-            1
           ],
           [
             "set",
@@ -81,203 +311,76 @@ makeLesson("S244", {
             ]
           ],
           [
-            "either",
+            "if",
             [
               "=",
               [
-                "var",
-                "DưA"
+                "+",
+                [
+                  "var",
+                  "DưA"
+                ],
+                [
+                  "var",
+                  "DưB"
+                ]
               ],
               0
             ],
             [
               [
-                "either",
-                [
-                  "=",
-                  [
-                    "var",
-                    "DưB"
-                  ],
-                  0
-                ],
-                [
-                  [
-                    "push",
-                    [
-                      "var",
-                      "Cỡ"
-                    ],
-                    "Dãy"
-                  ],
-                  [
-                    "add",
-                    "Hợp",
-                    1
-                  ]
-                ],
-                [
-                  [
-                    "add",
-                    "Loại",
-                    1
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "add",
-                "Loại",
-                1
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "send",
-        "Chọn"
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "LôA",
-        12
-      ],
-      [
-        "set",
-        "LôB",
-        18
-      ],
-      [
-        "set",
-        "Hợp",
-        0
-      ],
-      [
-        "set",
-        "Loại",
-        0
-      ],
-      [
-        "set",
-        "Chọn",
-        0
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "wipe",
-        "Ứng"
-      ],
-      [
-        "push",
-        9,
-        "Ứng"
-      ],
-      [
-        "push",
-        6,
-        "Ứng"
-      ],
-      [
-        "push",
-        4,
-        "Ứng"
-      ],
-      [
-        "push",
-        3,
-        "Ứng"
-      ],
-      [
-        "push",
-        2,
-        "Ứng"
-      ],
-      [
-        "go",
-        -20,
-        0
-      ],
-      [
-        "say",
-        "Đổi cỡ"
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Chọn"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        [
-          "length",
-          "Dãy"
-        ],
-        [
-          [
-            "set",
-            "Cỡ",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "if",
-            [
-              ">",
-              [
-                "var",
-                "Cỡ"
-              ],
-              [
-                "var",
-                "Chọn"
-              ]
-            ],
-            [
-              [
-                "set",
-                "Chọn",
+                "push",
                 [
                   "var",
                   "Cỡ"
+                ],
+                "Dãy"
+              ],
+              [
+                "if",
+                [
+                  ">",
+                  [
+                    "var",
+                    "Cỡ"
+                  ],
+                  [
+                    "var",
+                    "Chọn"
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Chọn",
+                    [
+                      "var",
+                      "Cỡ"
+                    ]
+                  ]
                 ]
               ]
             ]
           ]
         ]
+      ],
+      [
+        "set",
+        "Cỡ",
+        [
+          "var",
+          "Chọn"
+        ]
+      ],
+      [
+        "set",
+        "DưA",
+        0
+      ],
+      [
+        "set",
+        "DưB",
+        0
       ],
       [
         "set",
@@ -310,119 +413,17 @@ makeLesson("S244", {
         ]
       ],
       [
-        "set",
-        "Kiểm",
+        "send",
+        "Chốt"
+      ],
+      [
+        "say",
         [
-          "×",
-          [
-            "var",
-            "GiỏA"
-          ],
+          "join",
+          "Cỡ ",
           [
             "var",
             "Chọn"
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Kiểm"
-          ],
-          [
-            "var",
-            "LôA"
-          ]
-        ],
-        [
-          [
-            "set",
-            "Kiểm",
-            [
-              "×",
-              [
-                "var",
-                "GiỏB"
-              ],
-              [
-                "var",
-                "Chọn"
-              ]
-            ]
-          ],
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "Kiểm"
-              ],
-              [
-                "var",
-                "LôB"
-              ]
-            ],
-            [
-              [
-                "send",
-                "Chốt"
-              ],
-              [
-                "say",
-                [
-                  "join",
-                  "Cỡ ",
-                  [
-                    "var",
-                    "Chọn"
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "say",
-                "Lệch lô"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lệch lô"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Thử"
           ]
         ]
       ]
@@ -434,26 +435,14 @@ makeLesson("S244", {
         "Chốt"
       ],
       [
-        "set",
-        "Biển",
+        "say",
         [
-          "var",
-          "Chọn"
-        ]
-      ]
-    ],
-    [
-      3,
-      [
-        "receive",
-        "Chốt"
-      ],
-      [
-        "set",
-        "Giờ",
-        [
-          "var",
-          "Hợp"
+          "join",
+          "Cỡ ",
+          [
+            "var",
+            "Chọn"
+          ]
         ]
       ]
     ],
@@ -470,86 +459,88 @@ makeLesson("S244", {
     ]
   ],
   "vars": [
-    "Khóa",
     "LôA",
     "LôB",
-    "i",
     "Cỡ",
     "DưA",
     "DưB",
-    "Hợp",
-    "Loại",
     "Chọn",
     "GiỏA",
     "GiỏB",
-    "Kiểm",
-    "Biển",
-    "Giờ"
+    "Vị",
+    "i"
   ],
   "lists": {
     "Dãy": [],
-    "Ứng": []
+    "Ứng": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12
+    ]
   },
   "hiddenVars": [
-    "Khóa",
-    "i",
-    "Cỡ",
-    "DưA",
-    "DưB",
-    "Kiểm"
+    "Vị",
+    "i"
   ],
   "bugs": [
     {
       "path": [
+        5,
+        5,
+        2,
+        4,
+        2,
         1,
-        3
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "LôA",
-        10
+        "<",
+        [
+          "var",
+          "Cỡ"
+        ],
+        3
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "LôA": 12,
     "LôB": 18,
-    "Hợp": 3,
-    "Loại": 2,
     "Chọn": 6,
+    "Cỡ": 6,
     "GiỏA": 2,
     "GiỏB": 3,
-    "Biển": 6,
-    "Giờ": 3,
-    "list": "6,3,2",
-    "say": "Cỡ 6",
-    "x": -20,
-    "startX": -20
+    "list": "1,2,3,6",
+    "say": "Cỡ 6"
   },
-  "hint": "Đổi lô thứ nhất:Đổi lô thứ nhất từ 12 thành 10.",
+  "hint": "Chọn sai cỡ:Đảo lớn hơn thành nhỏ hơn.",
   "positions": [
     [
+      -8,
+      -35
+    ],
+    [
+      120,
+      -125
+    ],
+    [
+      -110,
+      -95
+    ],
+    [
+      170,
+      -35
+    ],
+    [
       -20,
-      0
-    ],
-    [
-      90,
-      20
-    ],
-    [
-      -140,
-      70
-    ],
-    [
-      140,
-      70
-    ],
-    [
-      20,
-      -40
+      80
     ]
   ],
   "upright": true,
@@ -568,11 +559,119 @@ makeLesson("S244", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Giỏ sao. Thử các sức chứa với hai lô 12 và 18. Giữ những cỡ chia hết cả hai lô, rồi chọn cỡ lớn nhất.",
+    "taps": 1,
+    "guide": "Bấm Bạn nhỏ để đổi cặp lô 12–18 hoặc 16–24. Bấm Thẻ số chọn sức chứa 1,2,3,4,6,8,9,12; bấm Giỏ sao để thử cỡ đó, đọc phần dư. Bấm Đồng hồ thử tất cả cỡ và chọn cỡ lớn nhất chia hết cả hai lô. Danh sách lưu cỡ hợp lệ, số giỏ mỗi lô hiện trên bảng.",
     "call": "Chọn cỡ lớn nhất dùng chung hai lô",
-    "alt": 4
-  }
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 3
+          }
+        ],
+        "expect": {
+          "LôA": 12,
+          "LôB": 18,
+          "Chọn": 6,
+          "Cỡ": 6,
+          "GiỏA": 2,
+          "GiỏB": 3,
+          "list": "1,2,3,6",
+          "say": "Cỡ 6"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 3
+          }
+        ],
+        "expect": {
+          "LôA": 16,
+          "LôB": 24,
+          "Chọn": 8,
+          "Cỡ": 8,
+          "GiỏA": 2,
+          "GiỏB": 3,
+          "list": "1,2,4,8",
+          "say": "Cỡ 8"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "LôA": 12,
+          "LôB": 18,
+          "Cỡ": 4,
+          "DưA": 0,
+          "DưB": 2,
+          "Chọn": 0,
+          "say": "Không chia hết"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "LôA": 12,
+          "LôB": 18,
+          "Cỡ": 2,
+          "DưA": 0,
+          "DưB": 0,
+          "Chọn": 0,
+          "say": "Cỡ hợp lệ"
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      315,
+      5,
+      94,
+      150
+    ]
+  },
+  "printCompact": true
 });

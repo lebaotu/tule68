@@ -3,12 +3,11 @@ makeLesson("S394", {
     [
       0,
       [
-        "receive",
-        "Đi"
+        "flag"
       ],
       [
         "set",
-        "i",
+        "Ngã",
         0
       ],
       [
@@ -22,118 +21,18 @@ makeLesson("S394", {
         0
       ],
       [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "repeat",
-        [
-          "length",
-          "Lối"
-        ],
-        [
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "set",
-            "Ngã",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Lối"
-            ]
-          ],
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "Ngã"
-              ],
-              1
-            ],
-            [
-              [
-                "add",
-                "Sai",
-                1
-              ],
-              [
-                "push",
-                [
-                  "var",
-                  "i"
-                ],
-                "Dãy"
-              ]
-            ],
-            [
-              [
-                "add",
-                "Đúng",
-                1
-              ]
-            ]
-          ]
-        ]
+        "set",
+        "Thu",
+        0
       ],
       [
         "set",
-        "Tổng",
-        [
-          "+",
-          [
-            "var",
-            "Sai"
-          ],
-          [
-            "var",
-            "Đúng"
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Tổng"
-          ],
-          [
-            "length",
-            "Lối"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Về"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Thiếu ngã"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
+        "Về",
+        0
       ],
       [
         "set",
-        "Khóa",
+        "Cờ",
         0
       ],
       [
@@ -143,94 +42,191 @@ makeLesson("S394", {
       [
         "wipe",
         "Dãy"
-      ],
-      [
-        "push",
-        0,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "push",
-        0,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "push",
-        0,
-        "Lối"
       ],
       [
         "go",
-        -30,
-        0
+        -130,
+        10
       ],
       [
         "say",
-        "Đánh dấu"
+        "Chọn lối"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Chọn",
+        1
+      ],
+      [
+        "send",
+        "Đi"
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Chọn",
+        2
+      ],
+      [
+        "send",
+        "Đi"
       ]
     ],
     [
       0,
       [
         "receive",
-        "Về"
+        "Đi"
       ],
       [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "set",
-        "Khớp",
-        0
-      ],
-      [
-        "repeat",
+        "if",
         [
-          "length",
-          "Dãy"
+          "=",
+          [
+            "var",
+            "Về"
+          ],
+          0
         ],
         [
           [
-            "set",
-            "Chỗ",
+            "if",
             [
-              "item",
+              "<",
               [
                 "var",
-                "i"
+                "Ngã"
               ],
-              "Dãy"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "set",
-            "Ngã",
+              5
+            ],
             [
-              "item",
               [
-                "var",
-                "Chỗ"
+                "add",
+                "Ngã",
+                1
               ],
-              "Lối"
+              [
+                "push",
+                [
+                  "var",
+                  "Chọn"
+                ],
+                "Lối"
+              ],
+              [
+                "either",
+                [
+                  "=",
+                  [
+                    "var",
+                    "Chọn"
+                  ],
+                  [
+                    "item",
+                    [
+                      "var",
+                      "Ngã"
+                    ],
+                    "Đường"
+                  ]
+                ],
+                [
+                  [
+                    "add",
+                    "Đúng",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "add",
+                    "Sai",
+                    1
+                  ],
+                  [
+                    "push",
+                    [
+                      "var",
+                      "Ngã"
+                    ],
+                    "Dãy"
+                  ]
+                ]
+              ],
+              [
+                "go",
+                [
+                  "-",
+                  [
+                    "×",
+                    50,
+                    [
+                      "var",
+                      "Ngã"
+                    ]
+                  ],
+                  130
+                ],
+                [
+                  "×",
+                  35,
+                  [
+                    "-",
+                    [
+                      "×",
+                      2,
+                      [
+                        "var",
+                        "Chọn"
+                      ]
+                    ],
+                    3
+                  ]
+                ]
+              ],
+              [
+                "say",
+                [
+                  "join",
+                  "Ngã ",
+                  [
+                    "var",
+                    "Ngã"
+                  ]
+                ]
+              ]
             ]
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Về"
           ],
+          0
+        ],
+        [
           [
             "if",
             [
@@ -239,52 +235,24 @@ makeLesson("S394", {
                 "var",
                 "Ngã"
               ],
-              1
+              5
             ],
             [
               [
-                "add",
-                "Khớp",
+                "set",
+                "Về",
                 1
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Khớp"
-          ],
-          [
-            "var",
-            "Sai"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Cắm"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Cờ ",
+              ],
               [
-                "var",
-                "Sai"
+                "set",
+                "Ngã",
+                6
+              ],
+              [
+                "send",
+                "Lùi"
               ]
             ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lạc"
           ]
         ]
       ]
@@ -300,50 +268,171 @@ makeLesson("S394", {
           "=",
           [
             "var",
-            "Khóa"
+            "Về"
           ],
-          0
+          1
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Đi"
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Cờ"
+              ],
+              1
+            ],
+            [
+              [
+                "say",
+                "Nhặt cờ"
+              ]
+            ],
+            [
+              [
+                "send",
+                "Lùi"
+              ]
+            ]
           ]
         ]
       ]
     ],
     [
-      2,
+      0,
       [
         "receive",
-        "Cắm"
+        "Lùi"
       ],
       [
-        "set",
-        "Biển",
+        "if",
         [
-          "var",
-          "Sai"
-        ]
-      ]
-    ],
-    [
-      3,
-      [
-        "receive",
-        "Cắm"
-      ],
-      [
-        "set",
-        "Giờ",
+          ">",
+          [
+            "var",
+            "Ngã"
+          ],
+          0
+        ],
         [
-          "var",
-          "Khớp"
+          [
+            "add",
+            "Ngã",
+            -1
+          ],
+          [
+            "go",
+            [
+              "-",
+              [
+                "×",
+                50,
+                [
+                  "var",
+                  "Ngã"
+                ]
+              ],
+              130
+            ],
+            10
+          ],
+          [
+            "set",
+            "Cờ",
+            0
+          ],
+          [
+            "if",
+            [
+              ">",
+              [
+                "var",
+                "Ngã"
+              ],
+              0
+            ],
+            [
+              [
+                "if",
+                [
+                  "not",
+                  [
+                    "=",
+                    [
+                      "item",
+                      [
+                        "var",
+                        "Ngã"
+                      ],
+                      "Lối"
+                    ],
+                    [
+                      "item",
+                      [
+                        "var",
+                        "Ngã"
+                      ],
+                      "Đường"
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Cờ",
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "send",
+            "Hiện"
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Ngã"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Về",
+                2
+              ],
+              [
+                "say",
+                [
+                  "join",
+                  "Cờ ",
+                  [
+                    "var",
+                    "Thu"
+                  ]
+                ]
+              ]
+            ],
+            [
+              [
+                "say",
+                [
+                  "join",
+                  "Về ",
+                  [
+                    "var",
+                    "Ngã"
+                  ]
+                ]
+              ]
+            ]
+          ]
         ]
       ]
     ],
@@ -351,92 +440,161 @@ makeLesson("S394", {
       4,
       [
         "flag"
+      ],
+      [
+        "hide"
       ]
     ],
     [
-      1,
+      4,
       [
-        "flag"
+        "receive",
+        "Hiện"
       ],
       [
-        "go",
-        90,
-        16
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Cờ"
+          ],
+          1
+        ],
+        [
+          [
+            "go",
+            [
+              "-",
+              [
+                "×",
+                50,
+                [
+                  "var",
+                  "Ngã"
+                ]
+              ],
+              130
+            ],
+            95
+          ],
+          [
+            "show"
+          ]
+        ],
+        [
+          [
+            "hide"
+          ]
+        ]
+      ]
+    ],
+    [
+      4,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Cờ"
+          ],
+          1
+        ],
+        [
+          [
+            "add",
+            "Thu",
+            1
+          ],
+          [
+            "set",
+            "Cờ",
+            0
+          ],
+          [
+            "hide"
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
     "Ngã",
     "Sai",
     "Đúng",
-    "Tổng",
-    "Chỗ",
-    "Khớp",
-    "Biển",
-    "Giờ"
+    "Về",
+    "Cờ",
+    "Thu",
+    "Chọn"
   ],
   "lists": {
-    "Dãy": [],
-    "Lối": []
+    "Đường": [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "Lối": [],
+    "Dãy": []
   },
   "hiddenVars": [
-    "Khóa",
-    "i",
-    "Ngã",
-    "Chỗ",
-    "Tổng"
+    "Chọn"
   ],
   "bugs": [
     {
       "path": [
-        1,
-        6
+        9,
+        2,
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
-        "push",
-        0,
-        "Lối"
+        "add",
+        "Thu",
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
+    "Ngã": 0,
     "Sai": 2,
     "Đúng": 3,
-    "Tổng": 5,
-    "Khớp": 2,
-    "Biển": 2,
-    "Giờ": 2,
+    "Về": 2,
+    "Cờ": 0,
+    "Thu": 2,
     "list": "2,4",
+    "x": -130,
     "say": "Cờ 2",
-    "x": -30,
-    "startX": -30
+    "fifthVisible": 0
   },
-  "hint": "Sửa một ngã sai:Đổi ngã sai đầu từ 1 thành 0.",
+  "hint": "Quên đếm cờ:Đổi Thu cộng 1 thành 0.",
   "positions": [
     [
-      -30,
-      0
+      -130,
+      10
     ],
     [
-      90,
-      16
+      70,
+      -120
     ],
     [
-      -140,
-      70
+      -130,
+      -100
     ],
     [
-      140,
-      70
+      175,
+      -45
     ],
     [
-      20,
-      -40
+      0,
+      95
     ]
   ],
   "upright": true,
@@ -455,11 +613,169 @@ makeLesson("S394", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thỏ. Lượt về chỉ cắm cờ ở ngã đã rẽ sai. Thỏ đếm số cờ.",
+    "taps": 1,
+    "guide": "Thẻ số là rẽ trái (1), Đồng hồ là rẽ phải (2). Thỏ đi năm ngã; đường đúng 1,2,1,2,1. Mỗi lần rẽ sai ghi số ngã vào Dãy. Bấm Rùa để quay về khi đi đủ năm ngã. Bấm Thỏ để lùi từng ngã. Cờ chỉ hiện ở ngã đã sai, phải bấm Cờ trước khi lùi tiếp; hết đường thì đếm số cờ đã thu.",
     "call": "Thu đủ cờ sửa sai trên đường về",
-    "alt": 4
-  }
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Ngã": 0,
+          "Sai": 2,
+          "Đúng": 3,
+          "Về": 2,
+          "Cờ": 0,
+          "Thu": 2,
+          "list": "2,4",
+          "x": -130,
+          "say": "Cờ 2",
+          "fifthVisible": 0
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Ngã": 0,
+          "Sai": 0,
+          "Đúng": 5,
+          "Về": 2,
+          "Cờ": 0,
+          "Thu": 0,
+          "list": "",
+          "x": -130,
+          "say": "Cờ 0",
+          "fifthVisible": 0
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Ngã": 4,
+          "Sai": 2,
+          "Đúng": 3,
+          "Về": 1,
+          "Cờ": 1,
+          "Thu": 0,
+          "list": "2,4",
+          "x": 70,
+          "say": "Nhặt cờ",
+          "fifthVisible": 1
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      385,
+      5,
+      90,
+      178
+    ]
+  },
+  "printCompact": true
 });

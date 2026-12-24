@@ -55,7 +55,7 @@ makeLesson("S084", {
             1
           ],
           [
-            "either",
+            "if",
             [
               "=",
               [
@@ -72,8 +72,12 @@ makeLesson("S084", {
                 "set",
                 "Tên",
                 [
-                  "var",
-                  "Mã"
+                  "item",
+                  [
+                    "var",
+                    "Mã"
+                  ],
+                  "Tên"
                 ]
               ],
               [
@@ -89,19 +93,12 @@ makeLesson("S084", {
                 "Khớp",
                 1
               ]
-            ],
-            [
-              [
-                "add",
-                "Khớp",
-                0
-              ]
             ]
           ]
         ]
       ],
       [
-        "either",
+        "if",
         [
           "=",
           [
@@ -134,17 +131,6 @@ makeLesson("S084", {
             "send",
             "Trao"
           ]
-        ],
-        [
-          [
-            "set",
-            "Lời",
-            0
-          ],
-          [
-            "say",
-            "Thiếu"
-          ]
         ]
       ]
     ],
@@ -161,7 +147,7 @@ makeLesson("S084", {
       [
         "set",
         "Số",
-        2
+        0
       ],
       [
         "set",
@@ -176,11 +162,16 @@ makeLesson("S084", {
       [
         "set",
         "Tên",
-        0
+        ""
       ],
       [
         "set",
         "Lời",
+        ""
+      ],
+      [
+        "set",
+        "Biển",
         0
       ],
       [
@@ -188,47 +179,41 @@ makeLesson("S084", {
         "Dãy"
       ],
       [
-        "wipe",
-        "Khách"
+        "say",
+        "Chọn khách"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
       ],
       [
-        "push",
-        1,
-        "Khách"
-      ],
-      [
-        "push",
-        9,
-        "Khách"
-      ],
-      [
-        "push",
-        2,
-        "Khách"
-      ],
-      [
-        "push",
-        10,
-        "Khách"
-      ],
-      [
-        "push",
-        3,
-        "Khách"
-      ],
-      [
-        "push",
-        14,
-        "Khách"
-      ],
-      [
-        "go",
-        -40,
-        0
+        "set",
+        "Số",
+        [
+          "+",
+          1,
+          [
+            "mod",
+            [
+              "var",
+              "Số"
+            ],
+            3
+          ]
+        ]
       ],
       [
         "say",
-        "Chọn khách"
+        [
+          "item",
+          [
+            "var",
+            "Số"
+          ],
+          "Tên"
+        ]
       ]
     ],
     [
@@ -237,60 +222,60 @@ makeLesson("S084", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Số"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Viết"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Viết"
+              ]
+            ]
           ]
         ]
       ]
     ],
     [
-      1,
+      3,
       [
-        "receive",
-        "Trao"
+        "flag"
       ],
       [
         "go",
-        -30,
-        0
+        10,
+        -40
       ],
       [
-        "say",
-        [
-          "var",
-          "Lời"
-        ]
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Trao"
-      ],
-      [
-        "set",
-        "Biển",
-        [
-          "var",
-          "Giờ"
-        ]
+        "wear",
+        "Một"
       ]
     ],
     [
@@ -304,12 +289,51 @@ makeLesson("S084", {
         "Hai"
       ],
       [
+        "glide",
+        0.4,
+        80,
+        20
+      ],
+      [
         "push",
         [
           "var",
           "Giờ"
         ],
         "Dãy"
+      ],
+      [
+        "send",
+        "Nhận"
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Nhận"
+      ],
+      [
+        "say",
+        [
+          "var",
+          "Lời"
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Nhận"
+      ],
+      [
+        "set",
+        "Biển",
+        [
+          "var",
+          "Giờ"
+        ]
       ]
     ]
   ],
@@ -327,7 +351,19 @@ makeLesson("S084", {
   ],
   "lists": {
     "Dãy": [],
-    "Khách": []
+    "Khách": [
+      1,
+      9,
+      2,
+      10,
+      3,
+      14
+    ],
+    "Tên": [
+      "An",
+      "Bình",
+      "Hà"
+    ]
   },
   "hiddenVars": [
     "Khóa",
@@ -338,14 +374,18 @@ makeLesson("S084", {
   "bugs": [
     {
       "path": [
-        1,
-        3
+        0,
+        4,
+        2,
+        4,
+        2,
+        1
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Số",
-        4
+        "Giờ",
+        9
       ]
     }
   ],
@@ -355,17 +395,13 @@ makeLesson("S084", {
     "Số": 2,
     "Khớp": 1,
     "Giờ": 10,
-    "Tên": 2,
-    "Lời": "2 giờ 10",
+    "Tên": "Bình",
+    "Lời": "Bình giờ 10",
     "Biển": 10,
     "list": "10",
-    "say": "2 giờ 10",
-    "x": -40,
-    "startX": -40,
-    "other": -30,
-    "otherY": 0
+    "say": "Bình giờ 10"
   },
-  "hint": "Khách không có tên:Đổi mã khách cần mời từ 2 thành 4.",
+  "hint": "Giờ cố định:Đặt Giờ bằng 9 thay vì giờ tìm được.",
   "positions": [
     [
       -40,
@@ -398,12 +434,103 @@ makeLesson("S084", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Chọn một khách, ghép mã khách với giờ vào thư, rồi trao tận tay để khách xác nhận đúng lời mời.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số để chọn lần lượt khách 1 An, 2 Bình, 3 Hà. Bấm Bạn nhỏ: tra giờ tương ứng 9, 10, 14, ghép tên thật trên thư. Lá thư lướt tới khách, người nhận xác nhận. Chưa chọn thì nhắc.",
     "call": "Khách xác nhận lời mời riêng",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Số": 2,
+          "Khớp": 1,
+          "Giờ": 10,
+          "Tên": "Bình",
+          "Lời": "Bình giờ 10",
+          "Biển": 10,
+          "list": "10",
+          "say": "Bình giờ 10"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Số": 1,
+          "Khớp": 1,
+          "Giờ": 9,
+          "Tên": "An",
+          "Lời": "An giờ 9",
+          "Biển": 9,
+          "list": "9",
+          "say": "An giờ 9"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Số": 3,
+          "Khớp": 1,
+          "Giờ": 14,
+          "Tên": "Hà",
+          "Lời": "Hà giờ 14",
+          "Biển": 14,
+          "list": "14",
+          "say": "Hà giờ 14"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Số": 0,
+          "Khóa": 0,
+          "Giờ": 0,
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   },
   "dense": true
 });

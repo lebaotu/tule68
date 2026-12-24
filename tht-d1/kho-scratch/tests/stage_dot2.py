@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from urllib.parse import urlsplit
-import os, sys, shutil, tempfile, subprocess
+import os, sys, shutil, tempfile, subprocess, json, zipfile
 from playwright.sync_api import sync_playwright
 from student_blocks import assemble, recipes
 
@@ -201,15 +201,7 @@ CASES = {
         bug=dict(x=5, say="Lần 3", var=("Giờ", 3)), twice=1,
     ),
     "S243": dict(who="Thẻ số", ready="Mở gợi ý", say="Số 14", x=-20, start=-20, var=("Số", 14), bug=dict(x=-20, say="Còn thiếu", var=("Số", 0)), twice=1),
-    "S261": dict(
-        who="Đèn", ready="Ngoài vòng", say="Trong vùng", x=10, y=40, start=-30,
-        drag=[[-30, 40], [-10, 40], [10, 40]],
-        tries=[
-            dict(drag=[[-30, 40], [0, 40], [20, 40]], say="Trong vùng", x=20, y=40),
-            dict(drag=[[-30, 40], [10, 40], [50, 40]], say="Ngoài vòng", x=50, y=40),
-        ],
-        bug=dict(x=10, y=40, say="Ngoài vòng"), twice=1,
-    ),
+    "S261": dict(d_fix=True),
     "S268": dict(who="Xe nhỏ", ready="Bật đỏ", say="Dừng 2", x=-90, start=-90, var=("Dừng", 2), bug=dict(x=-90, say="Dừng 1", var=("Dừng", 1)), twice=1),
     "S274": dict(
         who="Bạn nhỏ", ready="Dán tem", say="Thiếu 4", x=-60, start=-60, var=("Thiếu", 4),
@@ -244,15 +236,7 @@ CASES = {
         tries=[dict(clicks=["Cá"], say="Chỉ lá gần", x=-40, y=-30)],
         bug=dict(x=-40, y=-30, say="Chỉ lá gần"), twice=1,
     ),
-    "S321": dict(
-        who="Bóng", ready="Chạm tâm", say="Điểm 6", x=4, y=-30, start=0, var=("Điểm", 6),
-        drag=[[0, -30], [2, -30], [4, -30]],
-        tries=[
-            dict(drag=[[0, -30], [-2, -30], [0, -30]], say="Điểm 10", x=0, y=-30, var=("Điểm", 10)),
-            dict(drag=[[0, -30], [10, -30], [30, -30]], say="Điểm -20", x=30, y=-30, var=("Điểm", -20)),
-        ],
-        bug=dict(x=4, y=-30, say="Điểm -4", var=("Điểm", -4)), twice=1,
-    ),
+    "S321": dict(d_fix=True),
     "S328": dict(
         who="Giỏ sao", ready="Đặt giỏ", say="Đỡ được", x=-10, y=-30, start=20, var=("Hụt", 0),
         drag=[[20, -30], [0, -30], [-10, -30]],
@@ -290,15 +274,7 @@ CASES = {
         ],
         bug=dict(x=-20, say="Sai màu", var=("Tầng", 2)), twice=1,
     ),
-    "S379": dict(
-        who="Giỏ sao", ready="Hứng ngọc", say="Qua màn", x=-30, y=20, start=-30, var=("Giỏ", 3),
-        clicks=["Ngọc", "Ngọc", "Ngọc", "Giọt nước", "Giỏ sao"],
-        tries=[
-            dict(clicks=["Ngọc", "Ngọc", "Giỏ sao"], say="Thiếu", x=-30, y=20, var=("Giỏ", 2)),
-            dict(clicks=["Giỏ sao"], say="Chưa hứng", x=-30, y=20, var=("Giỏ", 0)),
-        ],
-        bug=dict(x=-30, y=20, say="Ngập", var=("Vạch", 1)), twice=1,
-    ),
+    "S379": dict(d_fix=True),
     "S387": dict(
         who="Ếch", ready="Chọn nhánh", say="Điểm 4", x=-40, start=-40, var=("Điểm", 4),
         clicks=["Thẻ số", "Ngọc", "Thẻ số", "Thẻ số", "Ếch"],
@@ -317,12 +293,7 @@ CASES = {
         ],
         bug=dict(x=-16, y=-20, say="Tầng 1", wear=0), twice=1,
     ),
-    "S411": dict(
-        who="Mặt Trời", ready="Còn đêm", say="Ngày", x=-40, y=40, start=-40,
-        drag=[[-40, -50], [-40, 10], [-40, 40]],
-        tries=[dict(drag=[[-40, -50], [-40, -30], [-40, -20]], say="Còn đêm", x=-40, y=-20)],
-        bug=dict(x=-40, y=40, say="Còn đêm"), twice=1,
-    ),
+    "S411": dict(d_fix=True),
     "S418": dict(
         who="Hòm", ready="Bỏ phiếu", say="Niêm", x=0, y=-40, start=0, var=("Số", 2),
         clicks=["Bạn nhỏ", "Bạn nhỏ", "Bạn đồng hành", "Hòm"],
@@ -359,12 +330,7 @@ CASES = {
         ],
         bug=dict(x=-20, say="Lớn 3", wear=0, var=("Lớn", 3)), twice=1,
     ),
-    "S461": dict(
-        who="Vé A", ready="Đặt vé", say="Hợp lệ", x=-120, y=30, start=-120,
-        clicks=["Vé A"],
-        tries=[dict(clicks=["Bạn nhỏ"], say="Chưa đặt", x=-120, y=30)],
-        bug=dict(x=-120, y=30, say="Vào ngày 5"), twice=1,
-    ),
+    "S461": dict(d_fix=True),
     "S471": dict(
         who="Cú", ready="Nhập kho", say="Kệ 3", x=-50, start=-50, var=("Kệ", 3),
         clicks=["Sách", "Bạn nhỏ", "Cú"],
@@ -461,14 +427,18 @@ browser = pw.chromium.launch(
 page = browser.new_page(viewport={"width": 1410, "height": 920}, has_touch=True)
 page.on("pageerror", lambda e: print("error", str(e)[:250]))
 page.route("**/*", serve)
-page.goto("http://localhost/")
-page.wait_for_timeout(3800)
-page.evaluate("""()=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
-function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
- if(x?.vm?.runtime)window.vm=x.vm;
- walk(t.child);walk(t.sibling)}walk(root)}""")
-assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
-canvas = page.locator("canvas").first.bounding_box()
+def fresh_gui():
+    # Renew editor per project so equal variable IDs cannot reuse old monitor positions.
+    global canvas
+    page.goto("http://localhost/")
+    page.wait_for_timeout(3800)
+    page.evaluate("""()=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
+    function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
+     if(x?.vm?.runtime)window.vm=x.vm;
+     walk(t.child);walk(t.sibling)}walk(root)}""")
+    assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
+    canvas = page.locator("canvas").first.bounding_box()
+fresh_gui()
 
 
 def set_fullscreen(on):
@@ -506,7 +476,12 @@ def shot(code, name):
 
 
 def start():
-    page.evaluate("window.said=[]")
+    page.evaluate("""()=>{window.said=[];window.penLines=[];window.noteEvents=[];const r=vm.runtime.renderer;
+    const rt=vm.runtime, note=rt._primitives.music_playNoteForBeats;
+    if(note&&!note._dNoteHook){ const wrapped=(...args)=>{if(!args[1].stackFrame.timer)window.noteEvents.push({pitch:args[0].NOTE,volume:args[1].target.volume,at:rt.currentMSecs});return note(...args)};wrapped._dNoteHook=true;rt._primitives.music_playNoteForBeats=wrapped;}
+    if(!r._dPenHook){ const line=r.penLine.bind(r),clear=r.penClear.bind(r);
+    r.penLine=(...args)=>{window.penLines.push(args.slice(2));return line(...args)};
+    r.penClear=(...args)=>{window.penLines=[];return clear(...args)};r._dPenHook=true;}}""")
     page.locator("img[class*=green-flag]").first.click()
     page.wait_for_timeout(350)
 
@@ -522,7 +497,7 @@ def pos(name):
 HIT_POINTS = {}
 
 
-def hit_name(name):
+def hit_point(name):
     # Tâm trang phục Pixar thường trong suốt. Bấm đúng điểm ảnh mà Scratch pick nhận ra nhân vật.
     x, y, wear = pos(name)
     key = (name, x, y, wear)
@@ -586,7 +561,10 @@ def hit_name(name):
         )
         point = (float(point[0]), float(point[1]))
         HIT_POINTS[key] = point
-    page.mouse.click(point[0], point[1])
+    return point
+
+def hit_name(name):
+    page.mouse.click(*hit_point(name))
 
 
 def wait_say(text):
@@ -730,10 +708,309 @@ def play(code, spec, bug=False):
     check(code, spec, bug)
 
 
+
+# Five corrected mechanisms: real pointer and in-game state, not old canned bubbles.
+def visible(name):
+    return page.evaluate("name=>vm.runtime.targets.find(t=>t.getName()===name).visible",name)
+
+def wait_value(name,n,timeout=8000):
+    page.wait_for_function(
+        "([name,n])=>Number(Object.values(vm.runtime.getTargetForStage().variables).find(v=>v.name===name).value)===n",
+        arg=[name,n],timeout=timeout)
+
+def good_d_input(code, bug=False):
+    set_fullscreen(True)
+    start()
+    if not bug:
+        shot(code,'start')
+    if code == 'S261':
+        assert not visible('Bạn nhỏ'), (code,'outside on flag')
+        drag_path([[-30,40],[-10,40],[10,40]], None if bug else code)
+        assert visible('Bạn nhỏ') != bug, (code,'near lamp')
+        if not bug:
+            shot(code,'result')
+            drag_path([[10,40],[30,40],[50,40]])
+            assert not visible('Bạn nhỏ'), (code,'outside')
+            drag_path([[50,40],[35,40],[20,40]])
+            assert visible('Bạn nhỏ'), (code,'center')
+            start()
+            assert not visible('Bạn nhỏ'), (code,'reset')
+    elif code == 'S411':
+        assert pos('Mầm cây')[2] == 0
+        if not bug:
+            drag_path([[-40,-50],[-40,-35],[-40,-20]])
+            assert pos('Mầm cây')[2] == 0
+            start()
+        drag_path([[-40,-50],[-40,10],[-40,40]], None if bug else code)
+        assert pos('Mầm cây')[2] == (0 if bug else 1)
+        if not bug:
+            shot(code,'result')
+            drag_path([[-40,40],[-40,10],[-40,-20]])
+            assert pos('Mầm cây')[2] == 1
+            start()
+            assert pos('Mầm cây')[2] == 0
+    elif code == 'S461':
+        do_clicks(['Vé A'], None if bug else code)
+        wait_say('Vào ngày 5' if bug else 'Hợp lệ')
+        if not bug:
+            shot(code,'result')
+            start()
+            do_clicks(['Bạn nhỏ','Vé A'])
+            wait_say('Vào ngày 5')
+            assert int(value('Hôm')) == 6
+            shot(code,'wrong-day')
+            start()
+            do_clicks(['Bạn nhỏ','Bạn nhỏ','Vé A'])
+            wait_say('Vào ngày 5')
+            assert int(value('Hôm')) == 7
+            start()
+            do_clicks(['Vé A'])
+            wait_say('Hợp lệ')
+    elif code == 'S321':
+        def tap_running(x):
+            page.evaluate("window.said=[]")
+            page.wait_for_function(
+                "x=>Math.abs(vm.runtime.targets.find(t=>t.getName()==='Bóng').x-x)<0.1",
+                arg=x,timeout=10000)
+            page.mouse.click(*stage_xy(x,-30))
+            page.wait_for_function("()=>window.said.some(s=>String(s).startsWith('Điểm '))",timeout=3000)
+            return int(value('Điểm'))
+        center=tap_running(0)
+        if bug:
+            assert center <= 0, (code,center)
+        else:
+            assert center >= 8,(code,'center',center)
+            shot(code,'result')
+            edge=tap_running(64)
+            shot(code,'off-center')
+            assert edge <= 4 and int(value('Kỷ lục')) >= center,(code,edge,center)
+            start()
+            assert int(value('Kỷ lục')) == 0
+    elif code == 'S379':
+        def aim(x):
+            page.mouse.move(*stage_xy(x,-100))
+        if bug:
+            aim(-70)
+            wait_value('Nước',1)
+            aim(70)
+            wait_value('Nước',2)
+            wait_say('Ngập')
+            assert int(value('Giỏ')) == 0
+        else:
+            aim(-70)
+            wait_value('Giỏ',1)
+            shot(code,'mid')
+            aim(70)
+            wait_value('Giỏ',2)
+            aim(-70)
+            wait_value('Giỏ',3)
+            wait_say('Qua màn')
+            assert int(value('Nước')) == 0
+            shot(code,'result')
+            start()
+            aim(0)
+            wait_value('Nước',2)
+            wait_say('Ngập')
+            assert int(value('Giỏ')) == 0
+            shot(code,'flood')
+            start()
+            aim(0)
+            wait_value('Nước',1)
+            aim(70)
+            wait_value('Giỏ',1)
+            aim(-70)
+            wait_value('Giỏ',2)
+            aim(70)
+            wait_value('Giỏ',3)
+            wait_say('Qua màn')
+            assert int(value('Nước')) == 1
+
+
+# D 2B data-driven real GUI interaction tests. Values come from the same published
+# lesson contract as VM, but all interaction is via real browser pointer.
+D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+def d2b_contract(code):
+    src=Path(f'data/{code}.js').read_text()
+    doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
+    with zipfile.ZipFile(tmp.name+f'/{code}-2-hoan-chinh.sb3') as f:
+        names=[t['name'] for t in json.loads(f.read('project.json'))['targets'] if not t['isStage']]
+    return doc['round']['gestures'],names
+
+def d2b_state(names,startx):
+    return page.evaluate("""([names,startX])=>{
+     const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
+     const v=Object.values(r.getTargetForStage().variables);
+     let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
+       thirdX:c?.x,thirdY:c?.y,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fifthVisible:Number(ts[4]?.visible),flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
+       startX,dir:a.direction,lines:window.penLines.length,notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(',')};
+     for(const o of v) if(o.type==='')s[o.name]=o.value;
+     return s
+    }""",[names,startx])
+
+def d2b_matches(names,startx,expect):
+    state=d2b_state(names,startx)
+    bad={}
+    for key,want in expect.items():
+        got=state.get(key)
+        if isinstance(want,(int,float)) and not isinstance(want,bool):
+            try: match=abs(float(got)-float(want))<0.11
+            except (ValueError,TypeError): match=False
+        else: match=str(got)==str(want)
+        if not match: bad[key]=[want,got]
+    return bad
+
+def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
+    set_fullscreen(True)
+    start()
+    startx=pos(names[0])[0]
+    if code=='S338':
+        for actor in (1,2,3): hit_point(names[actor])
+    elif code=='S344': hit_point(names[3])
+    elif code in {'S372','S388'}:
+        for actor in (range(2) if code=='S372' else range(3)):hit_point(names[actor])
+    if shot_mid: shot(code,'start')
+    import time
+    began=time.monotonic(); held_elapsed=None
+    if gesture['kind']=='drag':
+        drag_path(gesture['path'],code if shot_mid else None)
+    else:
+        for i,step in enumerate(gesture['steps']):
+            if 'drag' in step: drag_path(step['drag'])
+            elif 'delay' in step: page.wait_for_timeout(int(step['delay']*1000))
+            elif 'flagUntil' in step:
+                h=step['flagUntil']
+                for k in range(40):
+                    if int(d2b_state(names,startx)[h['var']])==h['value']:break
+                    start()
+                assert int(d2b_state(names,startx)[h['var']])==h['value'],(code,'random flag draw')
+            elif 'seek' in step:
+                h=step['seek']
+                for k in range(40):
+                    before=d2b_state(names,startx)
+                    if int(before[h['var']])==h['value']:break
+                    hit_name(names[h['actor']]);page.wait_for_timeout(200);pump(8)
+                    after=d2b_state(names,startx)
+                    assert int(after['Mật'])-int(before['Mật'])==int(after['Lượt']),(code,before,after)
+                assert int(d2b_state(names,startx)[h['var']])==h['value'],(code,'random award')
+            elif 'hold' in step:
+                h=step['hold'];page.mouse.move(*stage_xy(h['x'],h['y']));page.mouse.down()
+                hold_started=time.monotonic()
+                if shot_mid and not bug and code=='S275':
+                    wait_value('Mực',2,timeout=3000); shot(code,'holding')
+                for key,num in h['until'].items(): wait_value(key,num,timeout=5000)
+                held_elapsed=time.monotonic()-hold_started;page.mouse.up();page.wait_for_timeout(250)
+            elif 'mouse' in step: page.mouse.move(*stage_xy(*step['mouse']))
+            elif 'waitVar' in step:
+                for key,num in step['waitVar'].items():
+                    try:
+                        if code=='S062' and key=='Chữ' and num==1: wait_say('Tin')
+                        else: wait_value(key,num,timeout=22000 if code=='S338' else 14000 if code in {'S284','S329','S344'} else 3000)
+                    except Exception:
+                        if not bug: raise AssertionError((code,'waitVar',key,num,d2b_state(names,startx)))
+            elif 'waitX' in step:
+                page.wait_for_function("([name,x])=>Math.abs(vm.runtime.targets.find(t=>t.getName()===name).x-x)<0.1",arg=[names[step['waitX']['actor']],step['waitX']['x']],timeout=8000)
+            else:
+                actor=step['actor']
+                if code=='S338' and actor==3 or code=='S344' and actor==0:
+                    # These solid centered controls move/change pose in the timed round.
+                    page.mouse.click(*stage_xy(*pos(names[actor])[:2]))
+                    page.wait_for_timeout(75)
+                elif code in {'S338','S344','S372','S388'}:
+                    hit_name(names[actor]);page.wait_for_timeout(75)
+                else:
+                    hit_name(names[actor])
+                    page.wait_for_timeout(150)
+                    pump(8)
+            if shot_mid and i==0 and code not in {'S338','S344','S372','S388'}: shot(code,'mid')
+    # Allow actual timed animation/broadcasts to complete, not just click dispatch.
+    if bug:
+        page.wait_for_timeout(1800)
+        assert d2b_matches(names,startx,gesture['expect']), (code,'bug matched good')
+    else:
+        import time
+        deadline=time.monotonic()+14 if code in {'S284','S329','S338','S344'} else time.monotonic()+8
+        while True:
+            bad=d2b_matches(names,startx,gesture['expect'])
+            if not bad:
+                if code=='S275':
+                    n=gesture['expect']['Mực'];assert held_elapsed is not None and n*.2-.2 <= held_elapsed <= n*.2+1.4,(code,n,held_elapsed)
+                if code=='S284':
+                    elapsed=time.monotonic()-began;n=gesture['expect']['Tắt']
+                    assert n-.2 <= elapsed <= n+2.5,(code,n,elapsed)
+                    log=said();assert 'Sắp tắt' in log and log.count('Thêm 3') == (1 if n==9 else 0),(code,log)
+                    print(code,'elapsed',round(elapsed,2),'s',flush=True)
+                if code=='S112' and gesture['expect'].get('notes')==2:
+                    events=page.evaluate('window.noteEvents')
+                    assert [(int(e['pitch']),e['volume']) for e in events]==[(48,100),(72,35)],(code,events)
+                if code=='S144' and gesture['expect'].get('Sáng')==1:
+                    events=page.evaluate('window.noteEvents')
+                    assert len(events)==4 and abs(events[0]['at']-events[1]['at'])<=34,(code,events)
+                    page.wait_for_timeout(450) # allow the visible Scratch list monitor to repaint
+                if code=='S169':
+                    import math
+                    lines=page.evaluate('window.penLines')
+                    assert len(lines)==3 and all(abs(math.hypot(x1-x0,y1-y0)-gesture['expect']['Dài'])<0.11 for x0,y0,x1,y1 in lines),(code,lines)
+                if code=='S194':
+                    lines=page.evaluate('window.penLines')
+                    assert all(abs(line[-2])<0.11 and abs(line[-1])<0.11 for line in lines[3::4]),(code,lines)
+                if code=='S162' and len(gesture['steps'])==1:
+                    path=page.evaluate('window.penLines')
+                    assert len(path)>3 and abs(path[-1][-2]+20)<0.11 and abs(path[-1][-1])<0.11,(code,path)
+                    assert any(line[-1]>10 for line in path) and any(line[-1]<-10 for line in path),(code,path)
+                if code=='S434':
+                    lines=page.evaluate('window.penLines')
+                    a,b=gesture['expect']['A'],gesture['expect']['B']
+                    expected=[[-85,-65,85,-65],[-55,-65,-55,-65+22*a],[55,-65,55,-65+22*b]]
+                    assert len(lines)==3 and all(all(abs(float(x)-y)<0.11 for x,y in zip(l,e)) for l,e in zip(lines,expected)),(code,lines)
+                if code=='S062' and gesture['expect'].get('Chữ')==2:
+                    log=said()
+                    assert log.index('Tin') < log.index('Tin học'), (code,log)
+                break
+            if time.monotonic()>=deadline: raise AssertionError((code,'real GUI mismatch',bad))
+            page.wait_for_timeout(100)
+
+def run_d2b(code):
+    g,names=d2b_contract(code)
+    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S012','S062','S212'}:
+        set_fullscreen(False)
+        load(tmp.name+f'/{code}-1-canh-mau.sb3')
+        shot(code,'starter')
+        assemble(page, code)
+        shot(code,'blocks')
+        for j,gesture in enumerate(g):
+            d2b_trial(code,gesture,names)
+            shot(code,f'assembled-{j+1}')
+            print(code,'starter rebuilt trial',j+1,'OK',flush=True)
+        set_fullscreen(False)
+    load(tmp.name+f'/{code}-2-hoan-chinh.sb3')
+    for i,gesture in enumerate(g):
+        d2b_trial(code,gesture,names,shot_mid=i==0)
+        if i==0:shot(code,'result')
+        elif code in {'S244','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}:
+            page.wait_for_timeout(200);shot(code,f'alt-{i+1}')
+        print(code,'trial',i+1,'OK',flush=True)
+    load(tmp.name+f'/{code}-3-tim-loi.sb3')
+    d2b_trial(code,g[0],names,bug=True)
+    shot(code,'bug')
+    print(code,'GUI bug OK',flush=True)
+
 codes = sys.argv[1:] or list(CASES)
 try:
-    for code in codes:
+    for index,code in enumerate(codes):
+        if code in D_2B_CODES:
+            if index: fresh_gui()
+            run_d2b(code)
+            continue
         spec = CASES[code]
+        if spec.get("d_fix"):
+            load(tmp.name + f"/{code}-2-hoan-chinh.sb3")
+            good_d_input(code)
+            shot(code,"end")
+            load(tmp.name + f"/{code}-3-tim-loi.sb3")
+            good_d_input(code,bug=True)
+            shot(code,"bug")
+            print(code,"D interaction and bug OK")
+            continue
         if code in recipes:
             set_fullscreen(False)
             load(tmp.name + f"/{code}-1-canh-mau.sb3")

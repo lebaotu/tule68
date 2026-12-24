@@ -3,131 +3,10 @@ makeLesson("S329", {
     [
       0,
       [
-        "receive",
-        "Xét"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "set",
-        "Thành",
-        0
-      ],
-      [
-        "set",
-        "Về",
-        0
-      ],
-      [
-        "repeat",
-        [
-          "length",
-          "Dãy"
-        ],
-        [
-          [
-            "set",
-            "Bước",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "Bước"
-              ],
-              1
-            ],
-            [
-              [
-                "add",
-                "Thành",
-                1
-              ]
-            ],
-            [
-              [
-                "if",
-                [
-                  "=",
-                  [
-                    "var",
-                    "Bước"
-                  ],
-                  2
-                ],
-                [
-                  [
-                    "set",
-                    "Về",
-                    [
-                      "var",
-                      "Thành"
-                    ]
-                  ]
-                ]
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Về"
-          ],
-          1
-        ],
-        [
-          [
-            "send",
-            "Đúng"
-          ],
-          [
-            "say",
-            "Về ô"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Sai thành"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
         "flag"
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Thành",
         0
       ],
@@ -135,35 +14,6 @@ makeLesson("S329", {
         "set",
         "Về",
         0
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        0,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        0,
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "go",
-        -40,
-        10
       ],
       [
         "say",
@@ -171,9 +21,136 @@ makeLesson("S329", {
       ]
     ],
     [
-      0,
+      2,
       [
-        "click"
+        "flag"
+      ],
+      [
+        "go",
+        0,
+        -90
+      ],
+      [
+        "waitFor",
+        [
+          "pressed"
+        ]
+      ],
+      [
+        "waitFor",
+        [
+          "not",
+          [
+            "pressed"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Bước",
+        [
+          "/",
+          [
+            "mx"
+          ],
+          2
+        ]
+      ],
+      [
+        "repeat",
+        8,
+        [
+          [
+            "dx",
+            [
+              "var",
+              "Bước"
+            ]
+          ],
+          [
+            "dy",
+            20
+          ],
+          [
+            "if",
+            [
+              "not",
+              [
+                "<",
+                [
+                  "math",
+                  "abs",
+                  [
+                    "pos"
+                  ]
+                ],
+                120
+              ]
+            ],
+            [
+              [
+                "x",
+                [
+                  "-",
+                  [
+                    "×",
+                    240,
+                    [
+                      "/",
+                      [
+                        "var",
+                        "Bước"
+                      ],
+                      [
+                        "math",
+                        "abs",
+                        [
+                          "var",
+                          "Bước"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "pos"
+                  ]
+                ]
+              ],
+              [
+                "set",
+                "Bước",
+                [
+                  "-",
+                  0,
+                  [
+                    "var",
+                    "Bước"
+                  ]
+                ]
+              ],
+              [
+                "add",
+                "Thành",
+                1
+              ]
+            ]
+          ],
+          [
+            "wait",
+            0.15
+          ]
+        ]
+      ],
+      [
+        "send",
+        "Xét"
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Xét"
       ],
       [
         "if",
@@ -181,19 +158,35 @@ makeLesson("S329", {
           "=",
           [
             "var",
-            "Khóa"
+            "Thành"
           ],
-          0
+          1
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Xét"
+            "if",
+            [
+              "<",
+              [
+                "math",
+                "abs",
+                [
+                  "pos"
+                ]
+              ],
+              20
+            ],
+            [
+              [
+                "set",
+                "Về",
+                1
+              ],
+              [
+                "send",
+                "Đúng"
+              ]
+            ]
           ]
         ]
       ]
@@ -207,18 +200,14 @@ makeLesson("S329", {
       [
         "wear",
         "Hai"
-      ]
-    ],
-    [
-      3,
+      ],
       [
-        "flag"
+        "say",
+        "Về ô"
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
     "Bước",
     "Thành",
     "Về"
@@ -226,48 +215,50 @@ makeLesson("S329", {
   "lists": {
     "Dãy": []
   },
-  "hiddenVars": [
-    "Khóa",
-    "i",
-    "Bước"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         1,
-        7
+        6,
+        2,
+        2,
+        2,
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "push",
-        0,
-        "Dãy"
+        "set",
+        "Bước",
+        [
+          "var",
+          "Bước"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Thành": 1,
     "Về": 1,
-    "list": "0,1,0,2",
-    "say": "Về ô",
-    "x": -40,
-    "startX": -40
+    "thirdX": 0,
+    "thirdY": 70,
+    "otherWear": 2,
+    "say": "Về ô"
   },
-  "hint": "Bỏ lần chạm thành:Đổi bước chạm thành từ 1 thành 0.",
+  "hint": "Không đảo chiều:Giữ nguyên Bước.",
   "positions": [
     [
-      -40,
-      10
+      -150,
+      -55
     ],
     [
-      90,
-      20
+      155,
+      -40
     ],
     [
-      10,
-      -24
+      0,
+      -90
     ],
     [
       0,
@@ -288,11 +279,112 @@ makeLesson("S329", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Bóng phải chạm đúng một thành rồi mới về ô.",
+    "taps": 1,
+    "guide": "Giữ chuột từ Bóng ở (0,-90), vuốt ngang rồi thả. Độ vuốt quyết định bước ngang bằng x chuột/2. Bóng chạy lên 8 nhịp; chạm thành x=±120 thì đảo chiều. Chỉ khi chạm đúng một thành và về gần mốc x=0 mới đạt.",
     "call": "Ô ghi số lần bóng chạm thành",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                0,
+                -90
+              ],
+              [
+                30,
+                -90
+              ],
+              [
+                60,
+                -90
+              ]
+            ]
+          },
+          {
+            "waitVar": {
+              "Về": 1
+            }
+          }
+        ],
+        "expect": {
+          "Thành": 1,
+          "Về": 1,
+          "thirdX": 0,
+          "thirdY": 70,
+          "otherWear": 2,
+          "say": "Về ô"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                0,
+                -90
+              ],
+              [
+                60,
+                -90
+              ],
+              [
+                120,
+                -90
+              ]
+            ]
+          },
+          {
+            "waitVar": {
+              "Thành": 2
+            }
+          },
+          {
+            "delay": 1
+          }
+        ],
+        "expect": {
+          "Thành": 2,
+          "Về": 0,
+          "thirdX": 0,
+          "thirdY": 70
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                0,
+                -90
+              ],
+              [
+                15,
+                -90
+              ],
+              [
+                30,
+                -90
+              ]
+            ]
+          },
+          {
+            "delay": 1.8
+          }
+        ],
+        "expect": {
+          "Thành": 1,
+          "Về": 0,
+          "thirdX": 120,
+          "thirdY": 70
+        }
+      }
+    ]
   }
 });

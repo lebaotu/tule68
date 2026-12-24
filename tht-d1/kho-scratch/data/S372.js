@@ -7,32 +7,21 @@ makeLesson("S372", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "A",
-        3
+        -100
       ],
       [
         "set",
         "B",
-        4
+        -100
       ],
       [
         "set",
-        "Rộng",
-        2
+        "Lệch",
+        0
       ],
       [
-        "go",
-        -40,
-        10
-      ],
-      [
-        "say",
-        "Chạm hoa"
+        "reset"
       ]
     ],
     [
@@ -41,151 +30,167 @@ makeLesson("S372", {
         "click"
       ],
       [
-        "if",
+        "set",
+        "A",
         [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "So"
-          ]
+          "timer"
         ]
+      ],
+      [
+        "send",
+        "So"
       ]
     ],
     [
-      0,
+      1,
       [
-        "receive",
-        "So"
+        "click"
       ],
       [
         "set",
-        "Lệch",
+        "B",
         [
-          "math",
-          "abs",
-          [
-            "-",
-            [
-              "var",
-              "A"
-            ],
-            [
-              "var",
-              "B"
-            ]
-          ]
+          "timer"
         ]
       ],
       [
-        "either",
-        [
-          "<",
-          [
-            "var",
-            "Lệch"
-          ],
-          [
-            "var",
-            "Rộng"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Nở"
-          ],
-          [
-            "say",
-            "Hạt"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lệch"
-          ]
-        ]
+        "send",
+        "So"
       ]
     ],
     [
       2,
       [
         "receive",
-        "Nở"
+        "So"
       ],
       [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
+        "either",
+        [
+          "hoặc",
+          [
+            "<",
+            [
+              "var",
+              "A"
+            ],
+            0
+          ],
+          [
+            "<",
+            [
+              "var",
+              "B"
+            ],
+            0
+          ]
+        ],
+        [
+          [
+            "say",
+            "Chờ bông kia"
+          ]
+        ],
+        [
+          [
+            "set",
+            "Lệch",
+            [
+              "math",
+              "abs",
+              [
+                "-",
+                [
+                  "var",
+                  "A"
+                ],
+                [
+                  "var",
+                  "B"
+                ]
+              ]
+            ]
+          ],
+          [
+            "either",
+            [
+              "<",
+              [
+                "var",
+                "Lệch"
+              ],
+              2
+            ],
+            [
+              [
+                "wear",
+                "Hai"
+              ],
+              [
+                "say",
+                "Hạt"
+              ]
+            ],
+            [
+              [
+                "wear",
+                "Một"
+              ],
+              [
+                "say",
+                "Lệch"
+              ]
+            ]
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "A",
     "B",
-    "Rộng",
     "Lệch"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        4
+        3,
+        2,
+        3,
+        1,
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "B",
-        6
+        "<",
+        [
+          "var",
+          "Lệch"
+        ],
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "A": 3,
-    "B": 4,
-    "Rộng": 2,
-    "Lệch": 1,
-    "say": "Hạt",
-    "x": -40,
-    "startX": -40
+    "thirdWear": 2,
+    "say": "Hạt"
   },
-  "hint": "Đổi bông sau:Đổi lúc nở của bông sau từ 4 thành 6.",
+  "hint": "Ngưỡng bằng 0:Thay 2 bằng 0.",
   "positions": [
     [
-      -40,
-      10
+      -115,
+      -45
     ],
     [
-      90,
-      24
+      115,
+      -45
     ],
     [
-      8,
-      -30
+      0,
+      30
     ]
   ],
   "upright": true,
@@ -200,11 +205,79 @@ makeLesson("S372", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ong. Hai bông sinh hạt khi lúc nở cách nhau chưa tới hai nhịp.",
+    "taps": 1,
+    "guide": "Bấm Ong và Bướm (hai bông) theo thứ tự bất kỳ. Đồng hồ ghi thời gian thật; hai lần chạm cách nhau dưới 2 giây thì Hoa đổi dáng và báo Hạt. Nếu nghỉ 2 giây trở lên thì báo Lệch.",
     "call": "Hạt mọc ở vườn kế bên",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "delay": 0.35
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "thirdWear": 2,
+          "say": "Hạt"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "delay": 2.6
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "thirdWear": 1,
+          "say": "Lệch"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "delay": 0.35
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "thirdWear": 2,
+          "say": "Hạt"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Lệch": 0,
+          "say": "Chờ bông kia"
+        }
+      }
+    ]
   }
 });

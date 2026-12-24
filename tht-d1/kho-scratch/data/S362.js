@@ -12,16 +12,30 @@ makeLesson("S362", {
       ],
       [
         "set",
-        "Sáng",
+        "Buổi",
         1
-      ],
-      [
-        "say",
-        "Chạm cửa"
       ]
     ],
     [
       0,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Buổi",
+        [
+          "-",
+          3,
+          [
+            "var",
+            "Buổi"
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
       [
         "click"
       ],
@@ -31,7 +45,7 @@ makeLesson("S362", {
           "=",
           [
             "var",
-            "Sáng"
+            "Buổi"
           ],
           [
             "var",
@@ -41,11 +55,19 @@ makeLesson("S362", {
         [
           [
             "say",
-            "Chào"
+            [
+              "item",
+              [
+                "var",
+                "Buổi"
+              ],
+              "Lời"
+            ]
           ],
           [
-            "send",
-            "Mở"
+            "add",
+            "Tầng",
+            1
           ]
         ],
         [
@@ -57,17 +79,6 @@ makeLesson("S362", {
       ]
     ],
     [
-      2,
-      [
-        "receive",
-        "Mở"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
       1,
       [
         "flag"
@@ -76,44 +87,52 @@ makeLesson("S362", {
   ],
   "vars": [
     "Tầng",
-    "Sáng"
+    "Buổi"
   ],
-  "lists": {},
+  "lists": {
+    "Lời": [
+      "Chào buổi sáng",
+      "Chào buổi chiều"
+    ]
+  },
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        2,
+        2,
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Sáng",
-        2
+        "=",
+        [
+          "var",
+          "Buổi"
+        ],
+        1
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Tầng": 1,
-    "Sáng": 1,
-    "say": "Chào",
-    "x": -20,
-    "startX": -20
+    "Tầng": 3,
+    "Buổi": 2,
+    "say": "Chào buổi chiều"
   },
-  "hint": "Đổi buổi:Đổi buổi từ 1 thành 2.",
+  "hint": "Chỉ nhận sáng:Thay tầng hiện tại bằng 1.",
   "positions": [
     [
-      -20,
-      0
+      -100,
+      -50
     ],
     [
-      90,
-      30
+      140,
+      20
     ],
     [
-      10,
-      -40
+      20,
+      -20
     ]
   ],
   "upright": true,
@@ -128,11 +147,64 @@ makeLesson("S362", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Tầng một chỉ chào khi buổi là sáng.",
+    "taps": 1,
+    "guide": "Tầng 1 cần lời chào sáng (buổi 1), tầng 2 cần lời chào chiều (buổi 2). Bấm Bạn nhỏ đổi buổi. Bấm Cửa mặt trời để thử lời chào; đúng thì lên tầng sau, sai thì giữ tầng. Tầng 3 nghĩa là đã chào cả hai buổi.",
     "call": "Cửa cuối phát lại lời chào đã học",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Tầng": 3,
+          "Buổi": 2,
+          "say": "Chào buổi chiều"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Tầng": 1,
+          "Buổi": 2,
+          "say": "Nhầm"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Tầng": 2,
+          "Buổi": 1,
+          "say": "Nhầm"
+        }
+      }
+    ]
   }
 });

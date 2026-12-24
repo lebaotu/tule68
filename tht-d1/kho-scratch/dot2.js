@@ -3211,11 +3211,11 @@ Object.assign(criteria, {
     "Đổi sàn từ 13 thành 16 để không còn số nào khớp cả hai gợi ý."
   ],
   "S261": [
-    "Kéo gần mốc thì đèn báo trong vùng",
-    "Kéo đúng tâm mốc cũng còn trong vùng",
-    "Kéo xa mốc thì đèn báo ngoài vòng",
-    "Vùng sáng · bán kính co lại",
-    "Đổi bán kính từ 25 thành 5 để điểm x 10 ra ngoài vòng."
+    "Kéo đèn gần tâm bạn thì bạn hiện",
+    "Kéo xa thì bạn ẩn",
+    "Cờ xanh đặt đèn về ngoài vùng sáng",
+    "Vùng sáng · thu nhỏ bán kính",
+    "Đổi bán kính từ 25 thành 5 để bạn không hiện ở điểm x 10."
   ],
   "S268": [
     "Chỉ xe trước vạch được cộng",
@@ -3253,11 +3253,11 @@ Object.assign(criteria, {
     "Đổi so sánh nhỏ hơn thành lớn hơn để ếch chỉ lá mà không nhảy."
   ],
   "S321": [
-    "Độ lệch là khoảng từ bóng tới tâm",
-    "Điểm bằng 10 trừ độ lệch đó",
-    "Thả càng xa tâm thì điểm càng thấp",
-    "Chạm đúng lúc · trừ nhầm không",
-    "Đổi số trừ từ 10 thành 0 để điểm bị âm dù bóng ở gần tâm."
+    "Bóng tự đi qua tâm sân",
+    "Chạm ở tâm đạt điểm tối đa; càng lệch càng ít điểm",
+    "Kỷ lục không giảm khi lần chạm sau xa tâm",
+    "Chạm đúng lúc · thang điểm sai",
+    "Đổi 10 thành 0 để mọi lần chạm bị tính thiếu 10 điểm."
   ],
   "S328": [
     "Mỗi bước quả trôi thêm một đoạn gió",
@@ -3295,11 +3295,11 @@ Object.assign(criteria, {
     "Đổi phép lật màu thành luôn đặt 1 để chuỗi xen không còn tác dụng."
   ],
   "S379": [
-    "Ngọc hứng được thì giỏ tăng",
-    "Ngọc rơi thì nước hồ dâng",
-    "Qua màn khi giỏ đủ trước vạch ngập",
-    "Mưa ngọc · vạch ngập sớm",
-    "Đổi vạch ngập từ 2 thành 1 để hồ bị tính là ngập."
+    "Ngọc tự rơi từ trên xuống luân phiên trái phải",
+    "Hứng thật khi giỏ dưới Ngọc, hụt khi giỏ ở xa",
+    "Mỗi lần hụt nước dâng, đạt 3 ngọc trước 2 lần hụt mới thắng",
+    "Mưa ngọc · vùng hứng quá nhỏ",
+    "Đổi vùng hứng 25 thành 5 để giỏ bị hụt khi lệch 10."
   ],
   "S387": [
     "Nhánh ngọc đóng cửa lấy thời gian",
@@ -3316,11 +3316,11 @@ Object.assign(criteria, {
     "Đổi chỗ đặt tầng theo mốc thành đặt 0 để mọi lần sai đều về đầu."
   ],
   "S411": [
-    "Mặt trời chỉ được tính khi vượt mốc",
-    "Mặt trời nói ngày sau khi vượt mốc",
-    "Dưới mốc thì trời vẫn là đêm",
-    "Nắng đầu ngày · dưới mốc",
-    "Đổi vượt mốc thành còn dưới mốc để trời không sang ngày."
+    "Mặt trời vượt mốc thì mầm đổi dáng",
+    "Dưới mốc thì mầm ở dáng ban đầu",
+    "Mầm giữ dáng sau lần đầu vượt mốc; cờ xanh đặt lại",
+    "Nắng đầu ngày · mốc quá cao",
+    "Đổi mốc 0 thành 100 để mầm không đổi dáng khi mặt trời vừa lên."
   ],
   "S418": [
     "Mỗi người có đúng một lá trong hòm",
@@ -3351,11 +3351,11 @@ Object.assign(criteria, {
     "Đổi mưa từ hai giọt thành một giọt để không còn nước dư."
   ],
   "S461": [
-    "Ngày in được so với ngày tham quan",
+    "Ngày in được so với ngày tham quan do người chơi thay đổi",
     "Trùng ngày thì khóa báo hợp lệ",
     "Lệch ngày thì vé nhắc ngày được vào",
     "Vé vào cổng · lệch một ngày",
-    "Đổi ngày tham quan từ 5 thành 6 để vé không trùng."
+    "Đổi ngày tham quan ban đầu từ 5 thành 6 để vé không trùng."
   ],
   "S471": [
     "Mượn làm giảm sách trên kệ",
@@ -3386,353 +3386,353 @@ Object.assign(criteria, {
     "Đổi số máy của phòng từ 10 thành 6 để đơn thứ hai không còn chỗ."
   ],
   "S012": [
-    "Hai cánh cùng một độ cao",
-    "Hai cánh nằm hai phía của trục",
-    "Hai cánh khép sát trục giữa",
-    "Bóng đôi · lệch độ cao",
-    "Đổi độ cao cánh trái từ 20 thành âm 20 để hai cánh không còn ngang hàng."
+    "Kéo Chim sẻ theo vị trí ngang thực tế",
+    "Bướm ở tọa độ x đối dấu, cùng y",
+    "Thả tay giữ vị trí và cờ xanh đặt lại",
+    "Bóng đôi · sai phía",
+    "Đổi phép đổi dấu x thành giữ nguyên x để hai bạn cùng phía."
   ],
   "S018": [
-    "Hai bạn đi về hai mép khác nhau",
-    "Bạn thứ hai ra sau bạn thứ nhất",
-    "Cổng khép khi bạn cuối đã ra",
-    "Tan học · cổng khép sớm",
-    "Bỏ tín hiệu khép cổng để cổng chưa đóng."
+    "Bấm cổng thay vì bấm nhân vật",
+    "Hai bạn tới hai mép đối diện",
+    "Khép cổng sau người sau cùng; không chạy lại khi bấm lần hai",
+    "Tan học · bạn chưa ra mép",
+    "Đổi x của bạn thứ hai về 30 để bạn chưa ra khỏi cổng."
   ],
   "S025": [
-    "Bóng đi theo hướng đã chọn",
-    "Chạm tường chỉ đổi chiều ngang",
-    "Bạn đón đúng chỗ sau một lần bật",
-    "Bóng bật · hướng quá ngắn",
-    "Đổi bước ngang từ 80 thành 20 để bóng chưa chạm tường."
+    "Chọn được trái hoặc phải trước khi bóng đi",
+    "Đổi riêng chiều ngang khi tới tường; chiều đứng vẫn tăng",
+    "Bạn đón đúng vị trí dừng ở hai hướng",
+    "Bóng bật · không đảo chiều",
+    "Đổi phép lấy số đối thành giữ nguyên hướng."
   ],
   "S034": [
-    "Xe lùi về ngã rẽ gần nhất trước phố cấm",
-    "Phố bị chặn được đánh dấu",
-    "Các ngã sau phố cấm tính vào đường vòng",
-    "Phố cấm · chặn quá sớm",
-    "Đổi phố bị chặn từ 7 thành 1 để không còn ngã rẽ phía trước."
+    "Chọn phố cấm từ ba vị trí khác nhau",
+    "Tìm ngã còn mở gần nhất ở trước phố cấm",
+    "Xe lùi thật rồi lướt theo đường vòng và đánh dấu ngã; chưa chọn thì chờ",
+    "Phố cấm · lấy ngã phía sau",
+    "Đảo nhỏ hơn thành lớn hơn khiến xe chọn sai ngã gần."
   ],
   "S044": [
-    "Mỗi đỉnh có ảnh qua cùng một tâm",
-    "Ảnh trùng phép xoay nửa vòng quanh tâm",
-    "Ba đỉnh đều khớp thì hai hình trùng",
-    "Hình phản chiếu · quên đối ngang",
-    "Đổi ảnh ngang thành chính hoành độ gốc để nửa vòng không còn trùng."
+    "Ba đỉnh có thể kéo độc lập, không đổi đỉnh khác",
+    "Đối xứng qua tâm: tọa độ x và y đều đổi dấu",
+    "Nét bút tạo hai tam giác, ba đỉnh nằm trên ảnh thật sau nửa vòng",
+    "Hình phản chiếu · sai dấu của đỉnh 2",
+    "Đổi x đỉnh 2 thành giữ nguyên dấu để hình không khớp."
   ],
   "S062": [
-    "Chữ hiện lần lượt từ trái qua phải",
-    "Đủ số chữ thì mới đọc tựa",
-    "Sách mở khi đã đủ chữ",
+    "Bấm đúng Sách để mở",
+    "Hiện Tin trước, Tin học sau",
+    "Cờ xanh đưa chữ về 0 và đóng sách",
     "Trang đầu · thiếu một chữ",
-    "Đổi số chữ cần hiện từ 2 thành 1 để chưa đủ tựa."
+    "Đổi số chữ cuối từ 2 thành 1."
   ],
   "S068": [
-    "Có một lời nhận trách nhiệm",
-    "Bạn chỉ đổi dáng khi nghe lời đó",
-    "Lời khác thì cả hai thử lại",
-    "Lời xin lỗi · chọn lời đổ lỗi",
-    "Đổi mã lời từ 2 thành 1 để bạn chưa nhận trách nhiệm."
+    "Có hai lời xin lỗi thật để lựa chọn",
+    "Chỉ lời nhận trách nhiệm khiến bạn đổi dáng và làm hòa",
+    "Lời khác hoặc chưa chọn thì đề nghị thử lại",
+    "Lời xin lỗi · nhận sai lời",
+    "Đổi điều kiện chọn lời 2 thành lời 1."
   ],
   "S075": [
-    "Đèn soi tới một vị trí trên tranh",
-    "Chỉ mảng nằm trong bán kính được hiện",
-    "Cú đến đúng ô chữ đã hiện",
-    "Đốm sáng · đèn quá hẹp",
-    "Đổi bán kính đèn từ 24 thành 8 để không mảng nào hiện."
+    "Đèn di theo chuột cả ngang và dọc",
+    "Chỉ mảng trong bán kính mới nhìn thấy, Cú tới đúng tâm",
+    "Ra xa thì mảng ẩn và Cú về chỗ chờ",
+    "Đốm sáng · bán kính nhỏ",
+    "Đổi bán kính 24 thành 5 để tại điểm 30,-10 không thấy mảng."
   ],
   "S084": [
-    "Tìm đúng khách đã chọn trong danh sách",
-    "Thư ghép mã khách với giờ",
-    "Khách xác nhận đúng lời mời khi nhận tận tay",
-    "Thư mời hội · khách không có tên",
-    "Đổi mã khách cần mời từ 2 thành 4 để không ghép được thư."
+    "Chọn một trong ba khách; tra giờ của khách ấy",
+    "Ghép đúng tên và giờ từ danh sách vào lời mời",
+    "Lá thư di chuyển tới người nhận, đúng người xác nhận",
+    "Thư mời hội · giờ cố định",
+    "Đặt giờ thành 9 khiến thư Bình và Hà sai."
   ],
   "S094": [
-    "Mỗi truyện có nhãn nhân vật và kết",
-    "Lọc nhân vật xong mới xét kết",
-    "Cú chỉ giới thiệu truyện qua cả hai lần lọc",
-    "Tủ truyện · giữ nhầm kết buồn",
-    "Đổi kết cần giữ từ vui thành buồn để bộ lọc đổi nhóm truyện."
+    "Chọn nhân vật và vui/buồn độc lập",
+    "Lọc nhân vật trước rồi giữ kết phù hợp; đưa mã truyện vào danh sách",
+    "Lọc lại không cộng dồn; nếu không có truyện thì trả rỗng",
+    "Tủ truyện · bỏ qua kết",
+    "Luôn lọc kết buồn, kể cả khi chọn vui."
   ],
   "S112": [
-    "Lời chào có một tiếng mạnh rồi một tiếng nhẹ",
-    "Tiếng nhẹ cao hơn tiếng mạnh",
-    "Bạn nhỏ cúi đầu khi tiếng nhẹ đã vang",
+    "Bấm đúng Trống, không phải nhân vật",
+    "Hai tiếng gốc có âm lượng 100 và 35",
+    "Cúi đầu sau tiếng nhẹ",
     "Trống chào · quên cúi",
-    "Đổi độ cúi từ đi xuống 28 thành đi lên 12."
+    "Thay đi xuống 28 thành đi lên 12."
   ],
   "S118": [
-    "Mã 2 phát đúng hai tiếng",
-    "Hai tiếng giữ thuyền ở bến",
-    "Một tiếng đưa thuyền rời bến",
-    "Còi bến · chọn một tiếng",
-    "Đổi mã còi từ 2 thành 1 để thuyền rời bến."
+    "Chọn 1 hoặc 2 bằng Chuông",
+    "Mã 1 phát đúng một tiếng; mã 2 hai tiếng",
+    "Đi đúng hai hướng theo hiệu lệnh",
+    "Còi bến · đảo mã",
+    "Đổi điều kiện mã 2 thành mã 1."
   ],
   "S125": [
-    "Ba nốt kết được thử lần lượt",
-    "Nốt kết được giữ khi trùng nốt mở đầu",
-    "Chim sẻ nối câu khi nốt kết đúng",
+    "Chọn nốt kết thật từ ba nốt có sẵn",
+    "Nghe câu gốc rồi nốt đã chọn",
+    "Chim sẻ chỉ nối nếu nốt mở đầu bằng nốt kết",
     "Đuôi câu nhạc · lệch nốt mở đầu",
-    "Đổi nốt mở đầu từ 60 thành 61 để không nốt kết nào khớp."
+    "Đặt nốt mở đầu bằng 61."
   ],
   "S134": [
-    "Nốt cao rẽ phải và đi 40 bước",
-    "Nốt thấp rẽ trái và đi 20 bước",
-    "Xe ghé trạm khi có đúng hai lần rẽ phải",
-    "Đổi hướng theo còi · nâng ngưỡng cao",
-    "Đổi ngưỡng nốt cao từ 70 thành 80 để mọi tiếng đều rẽ trái."
+    "Chọn từng còi cao/thấp thật, giới hạn ba",
+    "Xe phản ứng đúng với cao/thấp",
+    "Chỉ tổ hợp có đúng hai còi cao tới trạm",
+    "Đổi hướng theo còi · ngưỡng sai",
+    "Đổi ngưỡng nốt cao 70 thành 80."
   ],
   "S144": [
-    "Bè đã chọn quyết định hàng ô của bạn",
-    "Hai hàng phát cùng một nhịp",
-    "Chỉ ô cả hai bè cùng gõ thì bảng sáng",
+    "Chọn hàng và điền bốn ô thật cho từng hàng",
+    "Hai bè phát cùng một nhịp đồng hồ, gõ hoặc nghỉ",
+    "Chỉ ô cả hai gõ được đánh dấu trong Dãy",
     "Dàn trống lớp · đòi ba bè",
-    "Đổi mức sáng từ hơn 1 thành hơn 2 để không ô nào sáng."
+    "Đổi Tổng lớn hơn 1 thành lớn hơn 2."
   ],
   "S162": [
-    "Cung đi qua một đỉnh",
-    "Cung về nối lại hai đầu",
-    "Bút trở về gốc cánh",
-    "Cánh đầu tiên · không khép đầu",
-    "Đổi điểm khép từ gốc cánh sang đầu cánh bên kia."
+    "Nét theo đường kéo thật của con trỏ",
+    "Vẽ cung đi và cung về, tự khép ở gốc khi thả",
+    "Xóa để tạo hình thứ hai khác",
+    "Cánh đầu tiên · không khép",
+    "Bỏ nhánh khi thả chuột, bút không về gốc."
   ],
   "S169": [
-    "Ba cạnh dài bằng nhau",
-    "Mỗi góc là một phần ba vòng",
-    "Bút khép khung tại điểm xuất phát",
+    "Đổi từ cạnh 30 sang 60 và ngược lại",
+    "Ba cạnh cùng độ dài, quay đúng 120 độ",
+    "Khung khép gốc ở cả hai kích thước",
     "Khung tam giác · quay thiếu",
-    "Đổi góc quay từ 120 độ thành 90 độ để khung không khép."
+    "Đổi 120 thành 90."
   ],
   "S175": [
-    "Mép cánh được in lại sau mỗi lần xoay",
-    "Mỗi lần xoay một góc nhỏ",
-    "Hình cho thấy cánh đã mở",
+    "Mỗi cú bấm Bướm thêm đúng một nét",
+    "Chọn góc 10 hoặc 20, mép mới xoay đúng góc",
+    "Sau hai lần góc 20 mở hơn góc 10",
     "Cánh mở · bỏ góc xoay",
-    "Đổi góc xoay từ 20 thành 0 để các mép chồng lên nhau."
+    "Thay góc xoay bằng 0 để nét chồng."
   ],
   "S184": [
-    "Đoạn chéo được kẻ khi còn lệch cả hai phía",
-    "Phần còn lại đi thẳng",
-    "Số đoạn chéo được đếm",
-    "Đường chéo ô · hạ ô đích",
-    "Đưa tâm dọc của ô đích từ 40 về 0 để không còn đoạn chéo."
+    "Chọn đầu và đích riêng biệt",
+    "Khi còn lệch hai phía, nối chéo trước, còn lại ngang",
+    "Đếm đúng đoạn vẽ ở ba cặp ô",
+    "Đường chéo ô · đảo điều kiện",
+    "Đổi còn y >0 thành <0."
   ],
   "S194": [
-    "Mỗi tầng giảm bán kính",
-    "Mỗi tầng xoay lệch nửa góc cánh",
-    "Đủ số cánh của mọi tầng được in",
+    "Chọn số tầng 1–3 và vẽ lại từ gốc",
+    "Năm cánh hình khép mỗi tầng, bán kính giảm 14",
+    "Tầng sau lệch 36 độ, thấy rõ tầng trong",
     "Vườn hoa nhiều lớp · bỏ lệch tầng",
-    "Đổi góc cánh từ 72 thành 0 để mọi tầng nằm chồng một hướng."
+    "Đặt Nửa bằng 0 làm tầng mới trùng hướng."
   ],
   "S212": [
-    "Bánh được chia theo số bạn",
-    "Mỗi phần là một số nguyên bằng nhau",
-    "Lời thoại nêu phần mỗi bạn nhận",
-    "Chia bánh · thêm hai bạn",
-    "Đổi số bạn từ 4 thành 6 để mỗi phần nhỏ đi."
+    "Thay đổi số bạn 2, 4, 6 bằng cú bấm",
+    "Chia 12 miếng theo đúng số bạn",
+    "Hiện đúng phần của mỗi bạn, số bạn được đổi thật",
+    "Chia bánh · chia cố định",
+    "Chia 12 cho 2 thay vì Bạn."
   ],
   "S219": [
-    "Mỗi thẻ có tổng các chấm",
-    "Hai tổng được so với nhau",
-    "Cân khi hai tổng bằng nhau",
-    "Cặp bằng nhau · thêm một chấm",
-    "Đổi chấm thứ hai của thẻ trái từ 5 thành 6."
+    "Chọn độc lập hai thẻ số",
+    "Tính tổng chấm của mỗi thẻ sau mỗi thao tác",
+    "Cáo báo cân hoặc lệch đúng hai tổng",
+    "Cặp bằng nhau · thêm chấm",
+    "Đổi 3 thành 4 khi cộng tổng bên phải."
   ],
   "S225": [
-    "Trang chẵn và trang lẻ được xét khác nhau",
-    "Trang đối diện kề đúng một bên",
-    "Sách mở khi tìm được trang đối diện",
-    "Trang đối diện · chọn trang ngoài sách",
-    "Đổi trang chọn từ 7 thành 4 để trang đối diện đổi theo."
+    "Chọn trang tùy ý trong 5–8",
+    "Trang chẵn tìm bên phải, trang lẻ tìm bên trái",
+    "Sách mở đúng cặp, báo thiếu trang ở biên",
+    "Trang đối diện · trừ nhầm",
+    "Trang chẵn phải cộng 1, không trừ 1."
   ],
   "S234": [
-    "Số lẻ và số chẵn lấy hai màu khác nhau",
-    "Màu đầu quyết định màu của số lẻ",
-    "Đếm đủ hai màu trong đoạn",
-    "Dãy xen màu · đổi màu đầu",
-    "Đổi màu đầu từ 1 thành 2 để số lẻ và số chẵn đổi màu."
+    "Chọn màu đầu và độ dài độc lập",
+    "Dãy luân phiên đúng lẻ/chẵn",
+    "Tổng đỏ/xanh đúng số vị trí ở các đoạn",
+    "Dãy xen màu · đảo lẻ/chẵn",
+    "Đổi phần dư 1 thành 0 trong nhánh lẻ."
   ],
   "S244": [
-    "Chỉ cỡ chia hết cả hai lô được giữ",
-    "Cỡ được chọn là cỡ chung lớn nhất",
-    "Hai lô lắp vừa số giỏ theo cỡ đó",
-    "Đổi cỡ giỏ · đổi lô thứ nhất",
-    "Đổi lô thứ nhất từ 12 thành 10 để cỡ chung lớn nhất đổi."
+    "Chọn sức chứa và thử phần dư thật",
+    "Đổi hai lô, duyệt các ứng viên và giữ các ước chung",
+    "Tìm cỡ lớn nhất, số giỏ hai lô đúng",
+    "Đổi cỡ giỏ · chọn cỡ nhỏ",
+    "Đảo điều kiện tìm cỡ lớn nhất."
   ],
   "S262": [
-    "Hai chữ số được cộng lại",
-    "Tổng được đối chiếu với mã",
-    "Khóa mở khi tổng đúng mã",
-    "Chìa số · hạ chữ số đầu",
-    "Đổi chữ số đầu từ 4 thành 2 để tổng lệch mã."
+    "Chọn chữ số 3 hoặc 4, không gán sẵn kết quả",
+    "Tính tổng với 5 và so mã 9",
+    "Khóa mở đúng tổng, đóng lại khi tổng lệch",
+    "Chìa số · sai mã",
+    "So tổng với 8 thay cho 9."
   ],
   "S269": [
-    "Điểm âm được đọc là bên trái",
-    "Điểm dương được đọc là bên phải",
-    "Điểm bằng không được đọc là trên vạch",
-    "Ranh giới · đặt điểm lên vạch",
-    "Đổi điểm từ âm 40 thành 0 để Cáo đứng trên vạch."
+    "Chạm/kéo tọa độ x thật trên sân khấu",
+    "Tách điểm âm, dương và bằng 0",
+    "Cáo đọc đúng vị trí, thả giữ điểm",
+    "Ranh giới · đảo dấu",
+    "Đổi nhỏ hơn 0 thành lớn hơn 0."
   ],
   "S275": [
-    "Mỗi lần rót thêm một giọt",
-    "Mực dưới vạch đáy được báo non",
-    "Mực trong khoảng hai vạch được báo vừa",
-    "Vừa đủ · rót thiếu giọt",
-    "Đổi số giọt từ 7 thành 4 để mực xuống dưới vạch đáy."
+    "Giữ và thả chuột quyết định lượng nước thật",
+    "So mực với hai vạch gồm hai đầu 5–9",
+    "Bình và lời báo phân biệt non/vừa/tràn",
+    "Vừa đủ · nâng vạch đáy",
+    "Đổi vạch dưới 5 thành 8 làm 7 giọt bị báo non."
   ],
   "S284": [
-    "Đèn nháy trong khoảng trước hạn",
-    "Chạm trong lúc nháy thì được thêm giờ",
-    "Giờ tắt bằng hạn cộng phần thêm",
-    "Đèn sắp tắt · chạm trước lúc nháy",
-    "Đổi giây chạm từ 5 thành 2 để chưa vào khoảng nháy."
+    "Đếm thời gian thật và nháy ở hai giây trước hạn",
+    "Chạm khi nháy kéo dài 3 giây; chạm sớm không kéo dài",
+    "Đèn tắt tại hạn thực tế mới hoặc cũ",
+    "Đèn sắp tắt · không cộng hạn",
+    "Bỏ phần cộng 3 vào Hạn."
   ],
   "S294": [
-    "Khoảng mở được tính theo giờ hẹn",
-    "Giờ sau nửa đêm vẫn nằm trong khoảng",
-    "Đồng hồ đếm số giờ tới lần mở",
-    "Cửa có hẹn · dời giờ hẹn",
-    "Đổi giờ hẹn từ 23 thành 1 để lần mở kế đổi."
+    "Chọn giờ hẹn và giờ hiện tại độc lập",
+    "Lập đúng 4 giờ mở, chuẩn hóa qua nửa đêm",
+    "Thử cửa thực tế, tính giờ chờ cả khi hẹn = 0",
+    "Cửa có hẹn · quên modulo",
+    "Bỏ modulo 24 của D khiến giờ trước hẹn bị hiểu sai."
   ],
   "S312": [
-    "Quả chín được giữ trong giỏ",
-    "Quả xanh bị bỏ ra ngoài",
-    "Giỏ chỉ nhận quả chín đầu tiên",
-    "Quả đầu tiên · đổi quả đầu",
-    "Đổi màu quả từ 1 thành 2 để giỏ bỏ quả xanh."
+    "Giỏ di chuyển ngang theo chuột thật",
+    "Chạm quả chín thì quả vào giỏ (ẩn)",
+    "Chạm quả xanh hay chưa chạm thì quả vẫn hiện",
+    "Quả đầu tiên · đảo màu",
+    "Đảo điều kiện có màu chín."
   ],
   "S322": [
-    "Bông đã nở từ trước không được chọn",
-    "Bông mới là bông đổi từ đóng sang nở",
-    "Ong đọc đúng số của bông mới",
-    "Bông nào vừa nở · bông chưa nở",
-    "Đổi bông sau từ nở thành đóng để không còn bông mới."
+    "Quan sát bông cũ, che cảnh, hiện lại hai vị trí",
+    "Chọn bên mới nở sau khi nhìn hai cảnh",
+    "Đúng/sai tính từ vị trí mới, không chọn cứng",
+    "Bông nào vừa nở · đảo đáp án trái",
+    "Đổi Mới = -60 thành Mới = 60 ở Ong."
   ],
   "S329": [
-    "Bóng đếm số lần chạm thành",
-    "Về ô chỉ đúng khi chạm một thành",
-    "Thỏ đổi dáng khi bóng về đúng ô",
-    "Bóng về ô · bỏ lần chạm thành",
-    "Đổi lần chạm thành thành bước thường để bóng về sai."
+    "Vuốt thật quyết định tốc độ ngang",
+    "Bóng bật thành, đếm từng lần chạm",
+    "Đạt chỉ khi một lần chạm và gần mốc đích",
+    "Bóng về ô · không đảo chiều",
+    "Bỏ phép đổi dấu Bước khi chạm thành."
   ],
   "S338": [
-    "Nốt cao hợp lệ được đếm sang phải",
-    "Nốt thấp được đếm sang trái",
-    "Ong đọc độ lệch khi còn trong vườn",
-    "Đổi hoa đúng nhịp · nâng ngưỡng nốt",
-    "Đổi ngưỡng nốt cao từ 60 thành 80 để Ong không sang phải."
+    "Hiển thị từng tín hiệu cao/thấp với thời hạn thật",
+    "Bấm trái/phải đúng tín hiệu mới di chuyển Ong",
+    "Ghi đáp án đúng, sai hoặc bỏ lỡ từng lượt",
+    "Đổi hoa đúng nhịp · ngưỡng sai",
+    "Đổi ngưỡng từ 60 thành 80."
   ],
   "S344": [
-    "Quả vào ngăn cùng màu khi còn chỗ",
-    "Quả thừa được ghi riêng",
-    "Số quả thừa khớp danh sách",
-    "Giỏ chia ngăn · bớt chỗ ngăn đỏ",
-    "Đổi chỗ ngăn đỏ từ 2 thành 1 để thêm một quả thừa."
+    "Quả rơi từng lượt, người chơi xoay ngăn thật",
+    "Chỉ nhận khi đúng màu và ngăn còn chỗ",
+    "Đúng/lẫn và danh sách sai khớp với từng quả",
+    "Giỏ chia ngăn · giảm sức chứa",
+    "Đổi Chỗ1 từ 2 thành 1."
   ],
   "S362": [
-    "Buổi sáng khớp tầng thì cửa chào",
-    "Buổi lệch tầng thì lời chào bị nhầm",
-    "Cửa đổi dáng khi lời chào đúng",
-    "Cửa chào · đổi buổi",
-    "Đổi buổi từ 1 thành 2 để lời chào bị nhầm."
+    "Đổi được lời chào sáng/chiều bằng thao tác",
+    "Đúng buổi mới lên tầng kế, sai giữ nguyên",
+    "Hoàn thành hai tầng khi chọn đúng cả hai lời",
+    "Cửa chào · chỉ nhận sáng",
+    "So buổi với 1 thay vì tầng hiện tại."
   ],
   "S372": [
-    "Khoảng cách hai lúc nở được tính",
-    "Hạt chỉ sinh khi khoảng nhỏ hơn bề rộng",
-    "Hoa đổi dáng khi có hạt",
-    "Cặp hoa mở · đổi bông sau",
-    "Đổi lúc nở của bông sau từ 4 thành 6 để hai bông lệch khoảng."
+    "Hai thời điểm đến từ hai lần chạm thực",
+    "Khoảng cách tuyệt đối dưới 2 giây mới sinh hạt",
+    "Đổi dáng và lời báo đúng khi nhanh/chậm và đảo thứ tự",
+    "Cặp hoa mở · ngưỡng bằng 0",
+    "Đổi ngưỡng 2 giây thành 0."
   ],
   "S380": [
-    "Lượt thưởng được cộng mật hai lần",
-    "Các lượt khác chỉ cộng một lần",
-    "Thưởng không còn ở lượt sau",
-    "Bông may mắn · dời lượt thưởng",
-    "Đổi lượt thưởng từ 2 thành 1 để mật tổng đổi."
+    "Chọn bông 2/3 mật, máy trao thưởng ngẫu nhiên",
+    "Chỉ lượt sau khi có thưởng được gấp đôi",
+    "Thưởng bị tiêu đúng một lượt, phần thêm hiển thị riêng",
+    "Bông may mắn · không nhân đôi",
+    "Bỏ mật cộng thêm khi đang có thưởng."
   ],
   "S388": [
-    "Khoảng nghỉ đủ ngắn nối dài chuỗi",
-    "Khoảng nghỉ dài làm chuỗi về một",
-    "Ong giữ chuỗi dài nhất",
-    "Vòng hoa liên tục · kéo dài một khoảng nghỉ",
-    "Đổi khoảng nghỉ 2 thành 4 để chuỗi dài nhất ngắn lại."
+    "Bấm luân phiên hai bông, đo khoảng cách thật",
+    "Nghỉ đủ ngắn nối chuỗi; quá ngưỡng thì về 1",
+    "Không tính bấm lặp cùng bông, lưu kỷ lục dài nhất",
+    "Vòng hoa liên tục · đảo ngưỡng",
+    "Đổi lớn hơn thành nhỏ hơn."
   ],
   "S394": [
-    "Ngã rẽ sai được ghi lại",
-    "Lượt về kiểm từng ngã đã ghi",
-    "Số cờ khớp số ngã sai",
-    "Cung đường về · sửa một ngã sai",
-    "Đổi một ngã sai thành ngã đúng để bớt một cờ."
+    "Chọn thực từng ngã trên đường đi và ghi lại ngã sai",
+    "Lượt về chỉ hiện cờ ở ngã đã rẽ sai",
+    "Bấm cờ mới được lùi tiếp, cuối đường đếm đủ",
+    "Cung đường về · quên đếm cờ",
+    "Đổi cộng Thu 1 thành 0."
   ],
   "S412": [
-    "Ba gang trọn được đếm dọc cạnh bàn",
-    "Phần còn lại ngắn hơn một gang",
-    "Lời nói ghi đúng số gang trọn",
-    "Một gang tay · bớt một gang",
-    "Đổi số gang lặp từ 3 thành 2 để phần dư dài hơn."
+    "Đặt một gang thực bằng mỗi lần bấm Thước",
+    "Thước dịch dọc cạnh bàn, đếm chính xác gang và phần dư",
+    "Không đặt thêm gang khi còn dưới 3",
+    "Một gang tay · bớt sai độ dài",
+    "Trừ 2 thay vì 3."
   ],
   "S419": [
-    "Mỗi giờ lấy đi đúng một giọt",
-    "Lá khô hẳn khi không còn giọt",
-    "Giờ đọc được là lúc giọt cuối biến mất",
-    "Ngày khô · quên lấy giọt",
-    "Đổi giọt mỗi giờ từ âm 1 thành 0 để lá không khô."
+    "Chọn 3 hoặc 5 giọt trước khi bật nắng",
+    "Mỗi nhịp mới giảm một giọt và tăng một giờ",
+    "Đổi dáng lá, báo đúng giờ khi hết giọt",
+    "Ngày khô · quên bay hơi",
+    "Giọt không giảm mỗi giờ."
   ],
   "S426": [
-    "Mỗi đôi lấy một quả mỗi bên",
-    "Bên nhiều hơn là bên còn quả lẻ",
-    "Hai bên bằng nhau thì không bên nào thừa",
-    "Bên nào nhiều · san đều hai bên",
-    "Đổi bên trái từ 5 thành 3 để hai bên hết quả lẻ."
+    "Từng lần bấm chia một quả về một bên",
+    "Ghép đến khi một bên hết; mỗi đôi có hai quả",
+    "Đọc quả lẻ, đúng ba trường hợp trái/phải/đều",
+    "Bên nào nhiều · quên lấy quả trái",
+    "Không trừ A khi ghép."
   ],
   "S434": [
-    "Hai cột được dựng từ cùng một ô",
-    "Độ chênh là phần cột cao hơn cột thấp",
-    "Cộng chênh với cột thấp thì khớp cột cao",
-    "Cột cao thấp · hạ ô",
-    "Đổi số bạn mỗi ô từ 2 thành 1 để hai cột thấp đi."
+    "Thẻ số theo chuột thật; đặt dữ liệu cột trái/phải",
+    "Hai cột có vạch gốc chung, số bạn tính theo ô đã chọn",
+    "Chênh tuyệt đối đúng cả hai thứ tự và bằng nhau",
+    "Cột cao thấp · bỏ tính chênh",
+    "Đặt Chênh bằng 0."
   ],
   "S444": [
-    "Dãy bị chặn được ghi lại",
-    "Số ghế thiếu bằng số dãy chặn nhân số ghế mỗi dãy",
-    "Cửa bị chặn thì mọi ghế đều không có lối ra",
-    "Bản đồ lớp · đóng một lối",
-    "Đổi lối mở đầu từ 0 thành 1 để cửa bị chặn và thêm ghế kẹt."
+    "Kéo bàn đến chỗ thực, đổi cỡ bằng thước",
+    "Kiểm cả ba lối ngang dựa vào vị trí và kích thước bàn",
+    "Vẽ lối còn thông, liệt kê dãy tắc và đếm ghế",
+    "Bản đồ lớp · bỏ chặn",
+    "Luôn coi lối thông."
   ],
   "S462": [
-    "Quãng đi bằng số bước nhân chiều dài mỗi bước",
-    "Đoạn vượt quá là phần qua mốc 100",
-    "Rùa đổi dáng khi Thỏ tới vạch",
-    "Chạm đích · dài thêm một bước",
-    "Đổi mỗi bước từ 30 thành 40 để đoạn vượt quá dài hơn."
+    "Cờ xanh thực hiện từng bước dịch chuyển",
+    "Rùa đếm đúng bốn bước, cả ở giữa lượt",
+    "Tính vượt từ tọa độ cuối trừ tọa độ vạch",
+    "Chạm đích · bước ngắn",
+    "Đổi mỗi bước 35 thành 30."
   ],
   "S472": [
-    "Quả chuyển làm một giỏ nhẹ và giỏ kia nặng thêm",
-    "Độ lệch mới nhỏ hơn thì quả đó nên chuyển",
-    "Quả quá nặng làm hai giỏ lệch thêm",
-    "Giỏ nhẹ hơn · chuyển quả nặng hơn",
-    "Đổi quả chuyển từ 2 thành 6 để độ lệch mới lớn hơn."
+    "Chọn quả nặng 2/4/6 bằng click thật",
+    "Tính độ lệch giả định khi chuyển quả",
+    "Chỉ chuyển quả thật nếu lệch nhỏ hơn ban đầu",
+    "Giỏ nhẹ hơn · chọn ngược",
+    "Đổi nhỏ hơn thành lớn hơn."
   ],
   "S482": [
-    "Thời gian đi là tổng các đoạn",
-    "Thời gian chờ được cộng thêm vào đường đang chắn",
-    "Đường phụ ngắn hơn thì xe đi vòng",
-    "Đường có chắn · đường phụ dài hơn",
-    "Đổi đường phụ từ 11 thành 16 để chờ ngắn hơn đi vòng."
+    "Chọn được giờ mở và tuyến chờ/vòng độc lập",
+    "Xe đi thật từng tuyến; thời gian chờ tính từ lúc đến chắn",
+    "So tổng thời gian với tuyến kia, chọn tốt ở từng trường hợp",
+    "Đường có chắn · quên thời gian chờ",
+    "Tổng chỉ gồm thời gian chạy."
   ],
   "S491": [
-    "Lần đo trong giới hạn được nối vào đoạn êm",
-    "Lần đo vượt giới hạn làm đoạn đang nối về không",
-    "Đoạn dài nhất giữ lại lần đo đầu của nó",
-    "Sóng êm · siết sóng",
-    "Đổi giới hạn sóng từ 2 thành 1 để đoạn êm dài nhất ngắn lại."
+    "Chọn ngưỡng 1/2/4, đọc từng giá trị danh sách",
+    "Chuỗi qua ngưỡng bị ngắt; sóng bằng ngưỡng vẫn êm",
+    "Giữ đúng cả độ dài và vị trí đầu chuỗi dài nhất",
+    "Sóng êm · lưu điểm cuối",
+    "Lưu i thay cho i - Nay + 1."
   ],
   "S498": [
-    "Điểm kịp giờ và còn ghế thì khách lên xe",
-    "Điểm trễ giờ không được đón",
-    "Số ghế còn cộng số khách đã lên thì khớp số chỗ",
-    "Xe đưa đón · siết giờ đón",
-    "Đổi hạn từ 10 thành 5 để điểm giữa bị trễ."
+    "Chọn từng điểm đón thay đổi thứ tự tuyến",
+    "Tính giờ tới theo vị trí hiện tại, không đón khi trễ/thiếu ghế hoặc lặp",
+    "Xe tới đúng điểm được chấp nhận, bảng ghi giờ và ghế còn",
+    "Xe đưa đón · quên thời gian đi",
+    "Giờ tới không cộng quãng đường."
   ]
 });

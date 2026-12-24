@@ -17,17 +17,51 @@ makeLesson("S472", {
       ],
       [
         "set",
-        "Nặng",
+        "QuảNặng",
         2
       ],
       [
-        "go",
-        -40,
-        8
+        "set",
+        "Mới",
+        5
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
       ],
       [
-        "say",
-        "Chọn quả"
+        "go",
+        0,
+        75
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "QuảNặng",
+        [
+          "+",
+          2,
+          [
+            "mod",
+            [
+              "var",
+              "QuảNặng"
+            ],
+            6
+          ]
+        ]
+      ],
+      [
+        "go",
+        0,
+        75
       ]
     ],
     [
@@ -36,58 +70,26 @@ makeLesson("S472", {
         "click"
       ],
       [
-        "send",
-        "Cân"
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Cân"
-      ],
-      [
         "set",
-        "MớiA",
+        "A",
         [
           "-",
+          8,
           [
             "var",
-            "A"
-          ],
-          [
-            "var",
-            "Nặng"
+            "QuảNặng"
           ]
         ]
       ],
       [
         "set",
-        "MớiB",
+        "B",
         [
           "+",
+          3,
           [
             "var",
-            "B"
-          ],
-          [
-            "var",
-            "Nặng"
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Cũ",
-        [
-          "-",
-          [
-            "var",
-            "A"
-          ],
-          [
-            "var",
-            "B"
+            "QuảNặng"
           ]
         ]
       ],
@@ -101,14 +103,25 @@ makeLesson("S472", {
             "-",
             [
               "var",
-              "MớiA"
+              "A"
             ],
             [
               "var",
-              "MớiB"
+              "B"
             ]
           ]
         ]
+      ],
+      [
+        "send",
+        "Cân"
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Cân"
       ],
       [
         "either",
@@ -118,104 +131,72 @@ makeLesson("S472", {
             "var",
             "Mới"
           ],
+          5
+        ],
+        [
           [
-            "var",
-            "Cũ"
+            "go",
+            120,
+            5
           ]
         ],
         [
           [
-            "send",
-            "Nhẹ"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Lệch ",
-              [
-                "var",
-                "Mới"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Nặng thêm"
+            "go",
+            -65,
+            5
           ]
         ]
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Nhẹ"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
       ]
     ]
   ],
   "vars": [
+    "QuảNặng",
     "A",
     "B",
-    "Nặng",
-    "MớiA",
-    "MớiB",
-    "Cũ",
     "Mới"
   ],
   "lists": {},
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        4
+        4,
+        2,
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Nặng",
-        6
+        ">",
+        [
+          "var",
+          "Mới"
+        ],
+        5
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "A": 8,
-    "B": 3,
-    "Nặng": 2,
-    "MớiA": 6,
-    "MớiB": 5,
-    "Cũ": 5,
+    "QuảNặng": 2,
+    "A": 6,
+    "B": 5,
     "Mới": 1,
-    "say": "Lệch 1",
-    "x": -40,
-    "startX": -40
+    "thirdX": 120
   },
-  "hint": "Chuyển quả nặng hơn:Đổi quả chuyển từ 2 thành 6.",
+  "hint": "Chọn ngược:Đổi < thành >.",
   "positions": [
     [
-      -40,
-      8
+      -65,
+      -25
     ],
     [
-      86,
-      20
+      120,
+      -25
     ],
     [
-      6,
-      -30
+      0,
+      75
     ]
   ],
   "upright": true,
@@ -225,16 +206,72 @@ makeLesson("S472", {
     40
   ],
   "layers": [
-    3,
     2,
-    1
+    1,
+    3
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Giỏ sao. Chuyển quả nặng 2 từ giỏ 8 sang giỏ 3. Độ lệch mới phải nhỏ hơn độ lệch cũ.",
+    "taps": 1,
+    "guide": "Hai giỏ đang nặng 8 và 3. Bấm Quả để đổi khối lượng 2/4/6; bấm Giỏ sao thử chuyển. A/B hiện số cân thử. Quả dịch qua bên Bạn nhỏ chỉ khi độ lệch mới nhỏ hơn 5. Nếu không, quả trở lại giỏ cũ. Bấm cờ xanh thử lại.",
     "call": "Chỉ quả nên chuyển cùng độ lệch mới",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "QuảNặng": 2,
+          "A": 6,
+          "B": 5,
+          "Mới": 1,
+          "thirdX": 120
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "QuảNặng": 4,
+          "A": 4,
+          "B": 7,
+          "Mới": 3,
+          "thirdX": 120
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "QuảNặng": 6,
+          "A": 2,
+          "B": 9,
+          "Mới": 7,
+          "thirdX": -65
+        }
+      }
+    ]
   }
 });

@@ -3,35 +3,31 @@ makeLesson("S498", {
     [
       0,
       [
-        "receive",
-        "Ghép"
+        "flag"
       ],
       [
         "set",
-        "i",
-        0
-      ],
-      [
-        "set",
-        "Lên",
+        "Giờ",
         0
       ],
       [
         "set",
         "Còn",
-        [
-          "var",
-          "Chỗ"
-        ]
+        4
       ],
       [
         "set",
-        "Trễ",
+        "Điểm",
         0
       ],
       [
         "set",
-        "Kín",
+        "Báo",
+        "Chọn điểm"
+      ],
+      [
+        "set",
+        "Bận",
         0
       ],
       [
@@ -39,283 +35,23 @@ makeLesson("S498", {
         "Dãy"
       ],
       [
-        "repeat",
-        [
-          "length",
-          "Khách"
-        ],
-        [
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "set",
-            "Người",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Khách"
-            ]
-          ],
-          [
-            "set",
-            "Lúc",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Lịch"
-            ]
-          ],
-          [
-            "either",
-            [
-              "hoặc",
-              [
-                "<",
-                [
-                  "var",
-                  "Lúc"
-                ],
-                [
-                  "var",
-                  "Hạn"
-                ]
-              ],
-              [
-                "=",
-                [
-                  "var",
-                  "Lúc"
-                ],
-                [
-                  "var",
-                  "Hạn"
-                ]
-              ]
-            ],
-            [
-              [
-                "either",
-                [
-                  "hoặc",
-                  [
-                    ">",
-                    [
-                      "var",
-                      "Còn"
-                    ],
-                    [
-                      "var",
-                      "Người"
-                    ]
-                  ],
-                  [
-                    "=",
-                    [
-                      "var",
-                      "Còn"
-                    ],
-                    [
-                      "var",
-                      "Người"
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    "add",
-                    "Lên",
-                    [
-                      "var",
-                      "Người"
-                    ]
-                  ],
-                  [
-                    "add",
-                    "Còn",
-                    [
-                      "-",
-                      0,
-                      [
-                        "var",
-                        "Người"
-                      ]
-                    ]
-                  ],
-                  [
-                    "push",
-                    [
-                      "var",
-                      "Lúc"
-                    ],
-                    "Dãy"
-                  ]
-                ],
-                [
-                  [
-                    "add",
-                    "Kín",
-                    1
-                  ]
-                ]
-              ]
-            ],
-            [
-              [
-                "add",
-                "Trễ",
-                1
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "send",
-        "Đếm"
+        "wipe",
+        "Đón"
       ]
     ],
     [
-      0,
+      1,
       [
         "flag"
       ],
       [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Hạn",
-        10
-      ],
-      [
-        "set",
-        "Chỗ",
-        4
-      ],
-      [
-        "wipe",
-        "Khách"
-      ],
-      [
-        "wipe",
-        "Lịch"
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Khách"
-      ],
-      [
-        "push",
-        1,
-        "Khách"
-      ],
-      [
-        "push",
-        2,
-        "Khách"
-      ],
-      [
-        "push",
-        3,
-        "Lịch"
-      ],
-      [
-        "push",
-        6,
-        "Lịch"
-      ],
-      [
-        "push",
-        12,
-        "Lịch"
-      ],
-      [
         "go",
-        -28,
-        0
-      ],
-      [
-        "say",
-        "Chọn điểm"
+        -120,
+        -30
       ]
     ],
     [
-      0,
-      [
-        "receive",
-        "Đếm"
-      ],
-      [
-        "set",
-        "Kiểm",
-        [
-          "+",
-          [
-            "var",
-            "Lên"
-          ],
-          [
-            "var",
-            "Còn"
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Kiểm"
-          ],
-          [
-            "var",
-            "Chỗ"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Xong"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Còn ",
-              [
-                "var",
-                "Còn"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lệch ghế"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
+      2,
       [
         "click"
       ],
@@ -325,135 +61,473 @@ makeLesson("S498", {
           "=",
           [
             "var",
-            "Khóa"
+            "Bận"
           ],
           0
         ],
         [
           [
             "set",
-            "Khóa",
+            "Chọn",
             1
           ],
           [
-            "send",
-            "Ghép"
+            "together",
+            "Xét"
           ]
-        ]
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Xong"
-      ],
-      [
-        "set",
-        "Giờ",
-        [
-          "var",
-          "Trễ"
         ]
       ]
     ],
     [
       3,
       [
-        "receive",
-        "Xong"
+        "click"
       ],
       [
-        "set",
-        "Biển",
+        "if",
         [
-          "var",
-          "Còn"
+          "=",
+          [
+            "var",
+            "Bận"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Chọn",
+            2
+          ],
+          [
+            "together",
+            "Xét"
+          ]
+        ]
+      ]
+    ],
+    [
+      4,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Bận"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Chọn",
+            3
+          ],
+          [
+            "together",
+            "Xét"
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Xét"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Bận"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Bận",
+            1
+          ],
+          [
+            "set",
+            "Đích",
+            [
+              "item",
+              [
+                "var",
+                "Chọn"
+              ],
+              "Vị"
+            ]
+          ],
+          [
+            "set",
+            "KháchN",
+            [
+              "item",
+              [
+                "var",
+                "Chọn"
+              ],
+              "Chỗ"
+            ]
+          ],
+          [
+            "set",
+            "Hạn",
+            [
+              "item",
+              [
+                "var",
+                "Chọn"
+              ],
+              "Hạn"
+            ]
+          ],
+          [
+            "set",
+            "Tới",
+            [
+              "+",
+              [
+                "var",
+                "Giờ"
+              ],
+              [
+                "/",
+                [
+                  "math",
+                  "abs",
+                  [
+                    "-",
+                    [
+                      "var",
+                      "Đích"
+                    ],
+                    [
+                      "pos"
+                    ]
+                  ]
+                ],
+                20
+              ]
+            ]
+          ],
+          [
+            "set",
+            "Trùng",
+            0
+          ],
+          [
+            "set",
+            "i",
+            0
+          ],
+          [
+            "repeat",
+            [
+              "length",
+              "Đón"
+            ],
+            [
+              [
+                "add",
+                "i",
+                1
+              ],
+              [
+                "if",
+                [
+                  "=",
+                  [
+                    "item",
+                    [
+                      "var",
+                      "i"
+                    ],
+                    "Đón"
+                  ],
+                  [
+                    "var",
+                    "Chọn"
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Trùng",
+                    1
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Trùng"
+              ],
+              1
+            ],
+            [
+              [
+                "set",
+                "Báo",
+                "Đã đón"
+              ]
+            ],
+            [
+              [
+                "either",
+                [
+                  ">",
+                  [
+                    "var",
+                    "KháchN"
+                  ],
+                  [
+                    "var",
+                    "Còn"
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Báo",
+                    "Hết ghế"
+                  ]
+                ],
+                [
+                  [
+                    "either",
+                    [
+                      ">",
+                      [
+                        "var",
+                        "Tới"
+                      ],
+                      [
+                        "var",
+                        "Hạn"
+                      ]
+                    ],
+                    [
+                      [
+                        "set",
+                        "Báo",
+                        "Trễ giờ"
+                      ]
+                    ],
+                    [
+                      [
+                        "glide",
+                        0.4,
+                        [
+                          "var",
+                          "Đích"
+                        ],
+                        -30
+                      ],
+                      [
+                        "set",
+                        "Giờ",
+                        [
+                          "var",
+                          "Tới"
+                        ]
+                      ],
+                      [
+                        "add",
+                        "Còn",
+                        [
+                          "-",
+                          0,
+                          [
+                            "var",
+                            "KháchN"
+                          ]
+                        ]
+                      ],
+                      [
+                        "set",
+                        "Điểm",
+                        [
+                          "var",
+                          "Chọn"
+                        ]
+                      ],
+                      [
+                        "push",
+                        [
+                          "var",
+                          "Chọn"
+                        ],
+                        "Đón"
+                      ],
+                      [
+                        "push",
+                        [
+                          "join",
+                          [
+                            "join",
+                            [
+                              "join",
+                              [
+                                "join",
+                                "P",
+                                [
+                                  "var",
+                                  "Chọn"
+                                ]
+                              ],
+                              " giờ "
+                            ],
+                            [
+                              "var",
+                              "Giờ"
+                            ]
+                          ],
+                          [
+                            "join",
+                            " ghế ",
+                            [
+                              "var",
+                              "Còn"
+                            ]
+                          ]
+                        ],
+                        "Dãy"
+                      ],
+                      [
+                        "set",
+                        "Báo",
+                        [
+                          "join",
+                          "Còn ",
+                          [
+                            "var",
+                            "Còn"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "set",
+            "Bận",
+            0
+          ]
         ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
-    "Người",
-    "Lúc",
-    "Hạn",
-    "Chỗ",
-    "Lên",
+    "Giờ",
     "Còn",
-    "Trễ",
-    "Kín",
-    "Kiểm",
-    "Biển",
-    "Giờ"
+    "Điểm",
+    "Báo",
+    "Chọn",
+    "Đích",
+    "KháchN",
+    "Hạn",
+    "Tới",
+    "i",
+    "Trùng",
+    "Bận"
   ],
   "lists": {
     "Dãy": [],
-    "Khách": [],
-    "Lịch": []
+    "Đón": [],
+    "Chỗ": [
+      2,
+      1,
+      2
+    ],
+    "Vị": [
+      -80,
+      -20,
+      40
+    ],
+    "Hạn": [
+      6,
+      6,
+      10
+    ]
   },
   "hiddenVars": [
-    "Khóa",
+    "Chọn",
+    "Đích",
+    "KháchN",
+    "Hạn",
+    "Tới",
     "i",
-    "Người",
-    "Lúc",
-    "Kín",
-    "Kiểm"
+    "Trùng",
+    "Bận"
   ],
   "bugs": [
     {
       "path": [
-        1,
-        3
+        5,
+        2,
+        2,
+        4
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Hạn",
-        5
+        "Tới",
+        [
+          "var",
+          "Giờ"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Hạn": 10,
-    "Chỗ": 4,
-    "Lên": 3,
-    "Còn": 1,
-    "Trễ": 1,
-    "Kín": 0,
-    "Kiểm": 4,
-    "Biển": 1,
-    "Giờ": 1,
-    "i": 3,
-    "list": "3,6",
-    "say": "Còn 1",
-    "x": -28,
-    "startX": -28
+    "Giờ": 8,
+    "Còn": 0,
+    "Điểm": 3,
+    "other": 40,
+    "list": "P1 giờ 2 ghế 2,P3 giờ 8 ghế 0",
+    "Báo": "Còn 0"
   },
-  "hint": "Siết giờ đón:Đổi hạn từ 10 thành 5.",
+  "hint": "Quên thời gian đi:Đổi Tới thành Giờ.",
   "positions": [
     [
-      -28,
-      0
+      -120,
+      -115
     ],
     [
-      86,
-      16
+      -120,
+      -30
     ],
     [
-      140,
-      70
+      0,
+      125
     ],
     [
-      -140,
-      70
+      -80,
+      125
     ],
     [
-      16,
-      -40
+      90,
+      125
     ]
   ],
   "upright": true,
@@ -472,11 +546,125 @@ makeLesson("S498", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Điểm còn kịp giờ và còn ghế thì đón. Đọc giờ xe qua và số ghế còn.",
+    "taps": 1,
+    "guide": "Xe có 4 ghế, xuất phát x=-120 lúc giờ 0. Chọn Đồng hồ (điểm 1: 2 khách, x=-80, hạn 6), Thẻ số (điểm 2: 1 khách, x=-20, hạn 6), Trạm nghỉ (điểm 3: 2 khách, x=40, hạn 10). Mỗi 20 pixel mất 1 giờ. Tính giờ tới từ vị trí xe hiện tại; chỉ đón nếu không trễ/đủ ghế/chưa đón. Dãy ghi điểm, giờ và ghế còn. Thử nhiều thứ tự.",
     "call": "In giờ xe qua từng điểm và số ghế còn",
-    "alt": 4
-  }
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.8
+          },
+          {
+            "actor": 4
+          },
+          {
+            "delay": 0.8
+          }
+        ],
+        "expect": {
+          "Giờ": 8,
+          "Còn": 0,
+          "Điểm": 3,
+          "other": 40,
+          "list": "P1 giờ 2 ghế 2,P3 giờ 8 ghế 0",
+          "Báo": "Còn 0"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "delay": 0.8
+          },
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.8
+          }
+        ],
+        "expect": {
+          "Giờ": 5,
+          "Còn": 3,
+          "Điểm": 2,
+          "other": -20,
+          "list": "P2 giờ 5 ghế 3",
+          "Báo": "Trễ giờ"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.8
+          },
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.8
+          }
+        ],
+        "expect": {
+          "Giờ": 2,
+          "Còn": 2,
+          "Điểm": 1,
+          "other": -80,
+          "Báo": "Đã đón"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.8
+          },
+          {
+            "actor": 4
+          },
+          {
+            "delay": 0.8
+          },
+          {
+            "actor": 3
+          },
+          {
+            "delay": 0.5
+          }
+        ],
+        "expect": {
+          "Giờ": 8,
+          "Còn": 0,
+          "Điểm": 3,
+          "Báo": "Hết ghế"
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      330,
+      90,
+      145,
+      165
+    ]
+  },
+  "printCompact": true
 });

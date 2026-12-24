@@ -304,7 +304,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3)
+  if (p.index === 3 || lessons[p.id]?.pen)
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -348,6 +348,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const lesson = lessons[p.id];
   const sprites = r.targets.slice(1);
   const [, , c, d, e, f] = sprites;
+  // Geometry-only stub for VM without renderer. Real costume hitbox is tested in Scratch GUI.
+  if(p.id==='S312') c.isTouchingObject = name => name==='Giỏ sao' && Math.hypot(c.x-a.x,c.y-a.y)<35;
   const click = (t = a, n = 4) => {
     r.startHats('event_whenthisspriteclicked', null, t);
     tick(n);
@@ -555,6 +557,10 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             y: a.y,
             dir: a.direction,
             otherY: b?.y,
+            otherVisible: Number(b?.visible),
+            otherWear: b?.currentCostume + 1,
+            thirdVisible: Number(c?.visible),
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -586,9 +592,55 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             const end = g.path.at(-1);
             pointer(end[0], end[1], false);
             tick(48);
+          } else if (g.kind === 'timeline') {
+            // Drive time and real Scratch VM input; never mutate game variables/positions.
+            for (let i = 0; i < g.steps.length; i++) {
+              const step = g.steps[i];
+              if (step.drag) {
+                for (const xy of step.drag) pointer(xy[0],xy[1],true);
+                const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
+              } else if(step.delay!==undefined) {
+                tick(Math.ceil(step.delay*1000/34));
+              } else if(step.flagUntil) {
+                const h=step.flagUntil;
+                for(let k=0;k<40&&Number(value(h.var))!==h.value;k++){vm.greenFlag();tick(5);}
+                assert.equal(Number(value(h.var)),h.value,p.id+' random flag draw');
+              } else if(step.seek) {
+                const h=step.seek;
+                for(let k=0;k<40&&Number(value(h.var))!==h.value;k++){
+                  const before=Number(value('Mật'));click(sprites[h.actor],12);
+                  assert.equal(Number(value('Mật'))-before,Number(value('Lượt')),p.id+' actual turn total');
+                }
+                assert.equal(Number(value(h.var)),h.value,p.id+' random award');
+              } else if(step.hold) {
+                const h=step.hold;pointer(h.x,h.y,true);
+                for(let k=0;k<500;k++){
+                  if(Object.entries(h.until).every(([name,want])=>Number(value(name))===want))break;
+                  tick(1);
+                }
+                pointer(h.x,h.y,false);tick(10);
+              } else if (step.mouse) pointer(step.mouse[0],step.mouse[1],false);
+              else if (step.waitX) {
+                for (let k=0;k<500;k++) {
+                  if (Math.abs(sprites[step.waitX.actor].x-step.waitX.x)<0.01) break;
+                  tick(1);
+                }
+              } else if (step.waitVar) {
+                for (let k=0;k<500;k++) {
+                  if (Object.entries(step.waitVar).every(([name,want])=>Number(value(name))===want)) break;
+                  tick(1);
+                }
+              } else if (step.actor !== undefined) click(sprites[step.actor],2);
+              if (shot && i === 1) saveFrame(1);
+            }
+            tick(4);
           } else {
             for (let i = 0; i < g.steps.length; i++) {
-              click(sprites[g.steps[i].actor], 48);
+              if (p.id === 'S112') {
+                // sound_setvolumeto yields a Promise. Run real microtasks between virtual ticks.
+                click(sprites[g.steps[i].actor],1);
+                for(let k=0;k<90;k++){await Promise.resolve();tick(1);}
+              } else click(sprites[g.steps[i].actor], 48);
               if (shot && i === 0) saveFrame(1);
             }
           }
@@ -596,7 +648,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         const runOne = async (g, shot) => {
           const initial = { startX: a.x };
           for (const k of l.vars) initial['start' + k] = value(k);
+          const beforeAction = JSON.stringify(frame());
           await act(g, shot);
+          if (shot && JSON.stringify(frame()) !== beforeAction) quiet.delete(p.id);
           return snap(initial);
         };
         const checks = judge(await runOne(l.round.gestures[0], true), {

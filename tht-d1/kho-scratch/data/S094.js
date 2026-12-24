@@ -17,6 +17,33 @@ makeLesson("S094", {
         0
       ],
       [
+        "set",
+        "Hợp",
+        0
+      ],
+      [
+        "set",
+        "Loại",
+        0
+      ],
+      [
+        "set",
+        "Tổng",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "wipe",
+        "Giữa"
+      ],
+      [
+        "wipe",
+        "Máy"
+      ],
+      [
         "repeat",
         4,
         [
@@ -104,11 +131,6 @@ makeLesson("S094", {
         "set",
         "j",
         1
-      ],
-      [
-        "set",
-        "Hợp",
-        0
       ],
       [
         "repeat",
@@ -211,13 +233,8 @@ makeLesson("S094", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Chọn",
-        1
+        0
       ],
       [
         "set",
@@ -240,12 +257,18 @@ makeLesson("S094", {
         0
       ],
       [
-        "wipe",
-        "Dãy"
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
+        "Biển",
+        0
       ],
       [
         "wipe",
-        "Đơn"
+        "Dãy"
       ],
       [
         "wipe",
@@ -256,53 +279,82 @@ makeLesson("S094", {
         "Máy"
       ],
       [
-        "push",
-        1,
-        "Đơn"
+        "say",
+        "Gắn nhãn"
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
       ],
       [
-        "push",
-        1,
-        "Đơn"
-      ],
-      [
-        "push",
-        2,
-        "Đơn"
-      ],
-      [
-        "push",
-        0,
-        "Đơn"
-      ],
-      [
-        "push",
-        1,
-        "Đơn"
-      ],
-      [
-        "push",
-        0,
-        "Đơn"
-      ],
-      [
-        "push",
-        1,
-        "Đơn"
-      ],
-      [
-        "push",
-        1,
-        "Đơn"
-      ],
-      [
-        "go",
-        -40,
-        10
+        "set",
+        "Chọn",
+        [
+          "+",
+          1,
+          [
+            "mod",
+            [
+              "var",
+              "Chọn"
+            ],
+            2
+          ]
+        ]
       ],
       [
         "say",
-        "Gắn nhãn"
+        [
+          "join",
+          "Nhân vật ",
+          [
+            "var",
+            "Chọn"
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Vui",
+        [
+          "-",
+          1,
+          [
+            "var",
+            "Vui"
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Vui"
+          ],
+          1
+        ],
+        [
+          [
+            "say",
+            "Kết vui"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Kết buồn"
+          ]
+        ]
       ]
     ],
     [
@@ -311,21 +363,22 @@ makeLesson("S094", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Chọn"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chọn nhân vật"
+          ]
+        ],
+        [
           [
             "send",
             "Lọc"
@@ -370,7 +423,7 @@ makeLesson("S094", {
         "Chốt"
       ],
       [
-        "if",
+        "either",
         [
           ">",
           [
@@ -384,7 +437,23 @@ makeLesson("S094", {
             "wear",
             "Hai"
           ]
+        ],
+        [
+          [
+            "wear",
+            "Một"
+          ]
         ]
+      ]
+    ],
+    [
+      4,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
       ]
     ]
   ],
@@ -405,7 +474,16 @@ makeLesson("S094", {
   ],
   "lists": {
     "Dãy": [],
-    "Đơn": [],
+    "Đơn": [
+      1,
+      1,
+      2,
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
     "Giữa": [],
     "Máy": []
   },
@@ -420,20 +498,25 @@ makeLesson("S094", {
   "bugs": [
     {
       "path": [
+        0,
+        12,
+        2,
         1,
-        4
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Vui",
+        "=",
+        [
+          "var",
+          "Kết"
+        ],
         0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Chọn": 1,
     "Vui": 1,
     "Hợp": 2,
@@ -442,11 +525,9 @@ makeLesson("S094", {
     "Giờ": 2,
     "Biển": 5,
     "list": "1,4",
-    "say": "Hợp 2",
-    "x": -40,
-    "startX": -40
+    "say": "Hợp 2"
   },
-  "hint": "Giữ nhầm kết buồn:Đổi kết cần giữ từ 1 thành 0.",
+  "hint": "Bỏ qua kết:Thay biến Vui bằng 0.",
   "positions": [
     [
       -40,
@@ -485,11 +566,114 @@ makeLesson("S094", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Cú. Gắn nhãn truyện bằng nhân vật và kết. Lọc nhân vật trước, rồi chỉ giữ truyện có kết vui. Cú giới thiệu những truyện qua cả hai lần lọc.",
+    "taps": 1,
+    "guide": "Tủ có 4 truyện: nhân vật 1 vui, nhân vật 2 buồn, nhân vật 1 buồn, nhân vật 1 vui. Bấm Thẻ số để chọn nhân vật 1 hoặc 2; bấm Bạn nhỏ để đổi kết vui/buồn. Bấm Cú lọc hai lần và đọc số truyện phù hợp. Chưa chọn nhân vật thì nhắc.",
     "call": "Cú giới thiệu truyện hợp cả hai ý",
-    "alt": 4
-  }
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 1,
+          "Vui": 1,
+          "Hợp": 2,
+          "Loại": 2,
+          "Tổng": 5,
+          "Giờ": 2,
+          "Biển": 5,
+          "list": "1,4",
+          "say": "Hợp 2"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 1,
+          "Vui": 0,
+          "Hợp": 1,
+          "Loại": 3,
+          "Tổng": 3,
+          "Giờ": 1,
+          "Biển": 3,
+          "list": "3",
+          "say": "Hợp 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 2,
+          "Vui": 1,
+          "Hợp": 0,
+          "Loại": 4,
+          "Tổng": 0,
+          "Giờ": 0,
+          "Biển": 0,
+          "list": "",
+          "say": "Hợp 0"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 1,
+          "Vui": 0,
+          "Hợp": 1,
+          "Loại": 3,
+          "Tổng": 3,
+          "Giờ": 1,
+          "Biển": 3,
+          "list": "3",
+          "say": "Hợp 1"
+        }
+      }
+    ]
+  },
+  "printCompact": true
 });

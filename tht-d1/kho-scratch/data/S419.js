@@ -7,13 +7,8 @@ makeLesson("S419", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Giọt",
-        5
+        3
       ],
       [
         "set",
@@ -21,13 +16,40 @@ makeLesson("S419", {
         0
       ],
       [
-        "go",
-        -40,
-        10
+        "set",
+        "Trời",
+        0
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
       ],
       [
-        "say",
-        "Chọn nắng"
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Trời"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Giọt",
+            [
+              "-",
+              8,
+              [
+                "var",
+                "Giọt"
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
@@ -41,138 +63,114 @@ makeLesson("S419", {
           "=",
           [
             "var",
-            "Khóa"
+            "Trời"
           ],
           0
         ],
         [
           [
             "set",
-            "Khóa",
+            "Trời",
             1
           ],
           [
-            "send",
-            "Nắng"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Nắng"
-      ],
-      [
-        "set",
-        "Giờ",
-        0
-      ],
-      [
-        "set",
-        "Còn",
-        [
-          "var",
-          "Giọt"
-        ]
-      ],
-      [
-        "repeat",
-        [
-          "var",
-          "Còn"
-        ],
-        [
-          [
-            "add",
-            "Giờ",
-            1
-          ],
-          [
-            "add",
-            "Giọt",
-            -1
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Giọt"
-          ],
-          0
-        ],
-        [
-          [
-            "send",
-            "Hết"
-          ],
-          [
-            "say",
+            "repeat",
             [
-              "join",
-              "Khô ",
+              "var",
+              "Giọt"
+            ],
+            [
               [
-                "var",
-                "Giờ"
+                "wait",
+                0.5
+              ],
+              [
+                "add",
+                "Giờ",
+                1
+              ],
+              [
+                "add",
+                "Giọt",
+                -1
               ]
             ]
-          ]
-        ],
-        [
+          ],
           [
-            "say",
-            [
-              "join",
-              "Còn ",
-              [
-                "var",
-                "Giọt"
-              ]
-            ]
+            "send",
+            "Khô"
           ]
         ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Hết"
-      ],
-      [
-        "wear",
-        "Hai"
       ]
     ],
     [
       2,
       [
         "flag"
+      ],
+      [
+        "show"
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Khô"
+      ],
+      [
+        "hide"
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Khô"
+      ],
+      [
+        "wear",
+        "Hai"
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Khô ",
+          [
+            "var",
+            "Giờ"
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Giọt",
     "Giờ",
-    "Còn"
+    "Trời"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         2,
-        4,
         2,
-        1
+        2,
+        1,
+        2,
+        2
       ],
       "kind": "variable",
       "wrong": [
@@ -184,27 +182,24 @@ makeLesson("S419", {
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Giọt": 0,
-    "Giờ": 5,
-    "Còn": 5,
-    "say": "Khô 5",
-    "x": -40,
-    "startX": -40
+    "Giờ": 3,
+    "otherWear": 2,
+    "say": "Khô 3"
   },
-  "hint": "Quên lấy giọt:Đổi giọt mỗi giờ từ âm 1 thành 0.",
+  "hint": "Quên bay hơi:Đổi -1 thành 0.",
   "positions": [
     [
-      -40,
-      10
+      -65,
+      80
     ],
     [
-      80,
-      20
+      115,
+      -45
     ],
     [
-      10,
-      -30
+      0,
+      -35
     ]
   ],
   "upright": true,
@@ -219,11 +214,64 @@ makeLesson("S419", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Mặt Trời. Mỗi giờ lấy đi một giọt. Khi hết giọt, đọc giờ lá khô hẳn.",
+    "taps": 1,
+    "guide": "Bấm Giọt nước trước khi phơi để đổi 3/5 giọt. Bấm Mặt Trời: mỗi nửa giây mô phỏng một giờ, mất đúng một giọt. Bộ đếm giọt giảm dần; giọt ẩn và lá đổi dáng khi hết giọt. Cờ xanh làm lại.",
     "call": "Đọc giờ lá khô hẳn",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "delay": 2.4
+          }
+        ],
+        "expect": {
+          "Giọt": 0,
+          "Giờ": 3,
+          "otherWear": 2,
+          "say": "Khô 3"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          },
+          {
+            "delay": 3.3
+          }
+        ],
+        "expect": {
+          "Giọt": 0,
+          "Giờ": 5,
+          "otherWear": 2,
+          "say": "Khô 5"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Giọt": 5,
+          "Giờ": 0,
+          "Trời": 0,
+          "otherWear": 1
+        }
+      }
+    ]
   }
 });

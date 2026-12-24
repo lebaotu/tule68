@@ -7,11 +7,6 @@ makeLesson("S075", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Bán",
         24
       ],
@@ -21,156 +16,70 @@ makeLesson("S075", {
         0
       ],
       [
-        "wipe",
-        "Mảng"
-      ],
-      [
-        "push",
-        -20,
-        "Mảng"
-      ],
-      [
-        "push",
-        40,
-        "Mảng"
-      ],
-      [
-        "push",
-        40,
-        "Mảng"
-      ],
-      [
-        "push",
-        -20,
-        "Mảng"
-      ],
-      [
-        "push",
-        90,
-        "Mảng"
-      ],
-      [
-        "push",
-        10,
-        "Mảng"
-      ],
-      [
         "go",
         -80,
         40
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
       ],
       [
-        "say",
-        "Di đèn"
+        "go",
+        120,
+        40
       ]
     ],
     [
       0,
       [
-        "click"
+        "flag"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
+        "loop",
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Soi"
+            "if",
+            [
+              "pressed"
+            ],
+            [
+              [
+                "go",
+                [
+                  "mx"
+                ],
+                [
+                  "my"
+                ]
+              ]
+            ]
           ]
         ]
       ]
     ],
     [
-      0,
+      2,
       [
-        "receive",
-        "Soi"
+        "flag"
       ],
       [
         "go",
-        30,
-        -10
+        40,
+        -20
       ],
       [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        3,
+        "loop",
         [
-          [
-            "set",
-            "Ôx",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Mảng"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "set",
-            "Ôy",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Mảng"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "set",
-            "Lệch",
-            [
-              "math",
-              "abs",
-              [
-                "-",
-                [
-                  "pos"
-                ],
-                [
-                  "var",
-                  "Ôx"
-                ]
-              ]
-            ]
-          ],
           [
             "either",
             [
               "<",
               [
-                "var",
-                "Lệch"
+                "distance",
+                "Đèn"
               ],
               [
                 "var",
@@ -179,64 +88,32 @@ makeLesson("S075", {
             ],
             [
               [
-                "add",
+                "show"
+              ],
+              [
+                "set",
                 "Thấy",
                 1
               ],
               [
-                "set",
-                "Chỗ",
-                [
-                  "var",
-                  "Ôx"
-                ]
-              ],
-              [
-                "set",
-                "Cao",
-                [
-                  "var",
-                  "Ôy"
-                ]
+                "send",
+                "Hiện"
               ]
             ],
             [
               [
+                "hide"
+              ],
+              [
                 "set",
-                "Lệch",
-                [
-                  "var",
-                  "Lệch"
-                ]
+                "Thấy",
+                0
+              ],
+              [
+                "send",
+                "Tối"
               ]
             ]
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          ">",
-          [
-            "var",
-            "Thấy"
-          ],
-          0
-        ],
-        [
-          [
-            "send",
-            "Hiện"
-          ],
-          [
-            "say",
-            "Hiện"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Tối"
           ]
         ]
       ]
@@ -249,68 +126,56 @@ makeLesson("S075", {
       ],
       [
         "go",
-        [
-          "var",
-          "Chỗ"
-        ],
-        [
-          "var",
-          "Cao"
-        ]
+        40,
+        -20
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Tối"
+      ],
+      [
+        "go",
+        120,
+        40
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Bán",
-    "Thấy",
-    "Chỗ",
-    "Cao",
-    "i",
-    "Ôx",
-    "Ôy",
-    "Lệch"
+    "Thấy"
   ],
   "lists": {
     "Mảng": []
   },
-  "hiddenVars": [
-    "Khóa",
-    "i",
-    "Ôx",
-    "Ôy",
-    "Lệch",
-    "Cao"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         0,
-        3
+        2
       ],
       "kind": "variable",
       "wrong": [
         "set",
         "Bán",
-        8
+        5
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Bán": 24,
     "Thấy": 1,
-    "Chỗ": 40,
-    "Cao": -20,
-    "say": "Hiện",
     "x": 30,
     "y": -10,
-    "startX": -80,
     "other": 40,
-    "otherY": -20
+    "otherY": -20,
+    "thirdVisible": 1
   },
-  "hint": "Đèn quá hẹp:Đổi bán kính đèn từ 24 thành 8.",
+  "hint": "Bán kính quá nhỏ:Đổi 24 thành 5.",
   "positions": [
     [
       -80,
@@ -321,8 +186,8 @@ makeLesson("S075", {
       40
     ],
     [
-      0,
-      80
+      40,
+      -20
     ]
   ],
   "upright": true,
@@ -337,11 +202,91 @@ makeLesson("S075", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Đèn. Đèn soi tới ô chữ. Chỉ mảng tranh nằm trong bán kính đèn mới hiện, rồi Cú đến đúng ô đó.",
+    "taps": 1,
+    "guide": "Giữ và kéo Đèn tự do trên sân khấu. Khi tâm đèn cách Cửa trăng dưới 24 đơn vị thì mảng tranh hiện và Cú bay tới. Kéo ra xa, mảng và Cú trở về chỗ chờ; cờ xanh đặt lại.",
     "call": "Tìm thấy chữ ẩn trong đêm",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            40
+          ],
+          [
+            -20,
+            10
+          ],
+          [
+            30,
+            -10
+          ]
+        ],
+        "expect": {
+          "Bán": 24,
+          "Thấy": 1,
+          "x": 30,
+          "y": -10,
+          "other": 40,
+          "otherY": -20,
+          "thirdVisible": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            40
+          ],
+          [
+            -10,
+            0
+          ],
+          [
+            40,
+            -20
+          ]
+        ],
+        "expect": {
+          "Bán": 24,
+          "Thấy": 1,
+          "x": 40,
+          "y": -20,
+          "other": 40,
+          "otherY": -20,
+          "thirdVisible": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            40
+          ],
+          [
+            40,
+            -20
+          ],
+          [
+            90,
+            10
+          ]
+        ],
+        "expect": {
+          "Bán": 24,
+          "Thấy": 0,
+          "x": 90,
+          "y": 10,
+          "other": 120,
+          "otherY": 40,
+          "thirdVisible": 0
+        }
+      }
+    ]
   }
 });

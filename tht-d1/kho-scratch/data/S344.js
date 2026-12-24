@@ -3,13 +3,22 @@ makeLesson("S344", {
     [
       0,
       [
-        "receive",
-        "Rơi"
+        "flag"
       ],
       [
         "set",
-        "i",
-        0
+        "Ngăn",
+        1
+      ],
+      [
+        "set",
+        "Chỗ1",
+        2
+      ],
+      [
+        "set",
+        "Chỗ2",
+        2
       ],
       [
         "set",
@@ -22,15 +31,166 @@ makeLesson("S344", {
         0
       ],
       [
+        "set",
+        "Lẫn1",
+        0
+      ],
+      [
+        "set",
+        "Lẫn2",
+        0
+      ],
+      [
+        "set",
+        "Đang",
+        0
+      ],
+      [
+        "set",
+        "i",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "go",
+        -65,
+        -65
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Ngăn",
+        [
+          "-",
+          3,
+          [
+            "var",
+            "Ngăn"
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Ngăn"
+          ],
+          1
+        ],
+        [
+          [
+            "go",
+            -65,
+            -65
+          ],
+          [
+            "wear",
+            "Một"
+          ]
+        ],
+        [
+          [
+            "go",
+            65,
+            -65
+          ],
+          [
+            "wear",
+            "Hai"
+          ]
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Đang"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Đang",
+            1
+          ],
+          [
+            "send",
+            "Rơi"
+          ]
+        ]
+      ]
+    ],
+    [
+      4,
+      [
+        "receive",
+        "Rơi"
+      ],
+      [
+        "set",
+        "i",
+        0
+      ],
+      [
+        "set",
+        "Chỗ1",
+        2
+      ],
+      [
+        "set",
+        "Chỗ2",
+        2
+      ],
+      [
+        "set",
+        "Đúng",
+        0
+      ],
+      [
+        "set",
+        "Lẫn",
+        0
+      ],
+      [
+        "set",
+        "Lẫn1",
+        0
+      ],
+      [
+        "set",
+        "Lẫn2",
+        0
+      ],
+      [
         "wipe",
         "Dãy"
       ],
       [
         "repeat",
-        [
-          "length",
-          "Màu"
-        ],
+        5,
         [
           [
             "add",
@@ -61,6 +221,80 @@ makeLesson("S344", {
             ],
             [
               [
+                "wear",
+                "Một"
+              ]
+            ],
+            [
+              [
+                "wear",
+                "Hai"
+              ]
+            ]
+          ],
+          [
+            "go",
+            0,
+            110
+          ],
+          [
+            "glide",
+            2,
+            0,
+            -45
+          ],
+          [
+            "send",
+            "Nhận"
+          ],
+          [
+            "wait",
+            0.2
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Đang",
+        0
+      ],
+      [
+        "send",
+        "Xong"
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Nhận"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Ngăn"
+          ],
+          [
+            "var",
+            "Sắc"
+          ]
+        ],
+        [
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Ngăn"
+              ],
+              1
+            ],
+            [
+              [
                 "either",
                 [
                   ">",
@@ -73,28 +307,19 @@ makeLesson("S344", {
                 [
                   [
                     "add",
-                    "Đúng",
-                    1
+                    "Chỗ1",
+                    -1
                   ],
                   [
                     "add",
-                    "Chỗ1",
-                    -1
+                    "Đúng",
+                    1
                   ]
                 ],
                 [
                   [
-                    "add",
-                    "Lẫn",
-                    1
-                  ],
-                  [
-                    "push",
-                    [
-                      "var",
-                      "i"
-                    ],
-                    "Dãy"
+                    "send",
+                    "Sai ngăn"
                   ]
                 ]
               ]
@@ -113,116 +338,51 @@ makeLesson("S344", {
                 [
                   [
                     "add",
-                    "Đúng",
-                    1
+                    "Chỗ2",
+                    -1
                   ],
                   [
                     "add",
-                    "Chỗ2",
-                    -1
+                    "Đúng",
+                    1
                   ]
                 ],
                 [
                   [
-                    "add",
-                    "Lẫn",
-                    1
-                  ],
-                  [
-                    "push",
-                    [
-                      "var",
-                      "i"
-                    ],
-                    "Dãy"
+                    "send",
+                    "Sai ngăn"
                   ]
                 ]
               ]
             ]
           ]
+        ],
+        [
+          [
+            "send",
+            "Sai ngăn"
+          ]
         ]
-      ],
-      [
-        "send",
-        "Đếm"
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Chỗ1",
-        2
-      ],
-      [
-        "set",
-        "Chỗ2",
-        2
-      ],
-      [
-        "wipe",
-        "Màu"
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Màu"
-      ],
-      [
-        "push",
-        1,
-        "Màu"
-      ],
-      [
-        "push",
-        2,
-        "Màu"
-      ],
-      [
-        "push",
-        2,
-        "Màu"
-      ],
-      [
-        "push",
-        1,
-        "Màu"
-      ],
-      [
-        "go",
-        -20,
-        0
-      ],
-      [
-        "say",
-        "Xoay giỏ"
       ]
     ],
     [
       0,
       [
         "receive",
-        "Đếm"
+        "Sai ngăn"
       ],
       [
-        "set",
-        "Kiểm",
+        "add",
+        "Lẫn",
+        1
+      ],
+      [
+        "push",
         [
-          "length",
-          "Dãy"
-        ]
+          "var",
+          "i"
+        ],
+        "Dãy"
       ],
       [
         "either",
@@ -230,62 +390,22 @@ makeLesson("S344", {
           "=",
           [
             "var",
-            "Kiểm"
+            "Ngăn"
           ],
-          [
-            "var",
-            "Lẫn"
-          ]
+          1
         ],
         [
           [
-            "send",
-            "Xong"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Lẫn ",
-              [
-                "var",
-                "Lẫn"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lệch ngăn"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
+            "add",
+            "Lẫn1",
             1
-          ],
+          ]
+        ],
+        [
           [
-            "send",
-            "Rơi"
+            "add",
+            "Lẫn2",
+            1
           ]
         ]
       ]
@@ -303,85 +423,51 @@ makeLesson("S344", {
           "var",
           "Lẫn"
         ]
-      ]
-    ],
-    [
-      3,
-      [
-        "receive",
-        "Xong"
       ],
       [
-        "set",
-        "Giờ",
+        "say",
         [
-          "var",
-          "Đúng"
-        ]
-      ]
-    ],
-    [
-      4,
-      [
-        "receive",
-        "Xong"
-      ],
-      [
-        "if",
-        [
-          ">",
+          "join",
+          "Lẫn ",
           [
             "var",
-            "Đúng"
-          ],
-          0
-        ],
-        [
-          [
-            "wear",
-            "Hai"
+            "Lẫn"
           ]
         ]
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        90,
-        20
       ]
     ]
   ],
   "vars": [
-    "Khóa",
+    "Ngăn",
     "i",
     "Sắc",
     "Chỗ1",
     "Chỗ2",
     "Đúng",
     "Lẫn",
-    "Kiểm",
-    "Biển",
-    "Giờ"
+    "Lẫn1",
+    "Lẫn2",
+    "Đang",
+    "Biển"
   ],
   "lists": {
-    "Dãy": [],
-    "Màu": []
+    "Màu": [
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    "Dãy": []
   },
   "hiddenVars": [
-    "Khóa",
-    "i",
-    "Sắc",
-    "Kiểm"
+    "Đang",
+    "Biển"
   ],
   "bugs": [
     {
       "path": [
-        1,
+        3,
         3
       ],
       "kind": "variable",
@@ -394,40 +480,39 @@ makeLesson("S344", {
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
+    "Ngăn": 1,
+    "i": 5,
     "Chỗ1": 0,
     "Chỗ2": 0,
     "Đúng": 4,
     "Lẫn": 1,
-    "Kiểm": 1,
+    "Lẫn1": 1,
+    "Lẫn2": 0,
     "Biển": 1,
-    "Giờ": 4,
     "list": "5",
-    "say": "Lẫn 1",
-    "x": -20,
-    "startX": -20
+    "say": "Lẫn 1"
   },
-  "hint": "Bớt chỗ ngăn đỏ:Đổi chỗ ngăn đỏ từ 2 thành 1.",
+  "hint": "Giảm sức chứa:Đổi 2 thành 1.",
   "positions": [
     [
-      -20,
-      0
+      -65,
+      -65
     ],
     [
-      90,
-      20
-    ],
-    [
-      -140,
-      70
+      -72,
+      60
     ],
     [
       140,
-      70
+      -90
     ],
     [
-      16,
-      -36
+      185,
+      25
+    ],
+    [
+      0,
+      100
     ]
   ],
   "upright": true,
@@ -446,11 +531,119 @@ makeLesson("S344", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm giỏ. Mỗi quả rơi vào ngăn cùng màu khi ngăn còn chỗ. Quả thừa được đếm riêng.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ để bắt đầu năm quả rơi từng lượt. Màu 1/2 hiện trên bảng và Quả đổi dáng. Bấm Giỏ sao để xoay ngăn 1 hoặc 2 vào vị trí nhận; mỗi ngăn chỉ còn hai chỗ. Khi quả xuống đáy, chỉ ngăn đúng màu còn chỗ mới nhận. Dãy ghi lượt sai hoặc thừa; Lẫn1/Lẫn2 ghi riêng từng ngăn.",
     "call": "Hiện quả lẫn trong từng ngăn",
-    "alt": 4
-  }
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "waitVar": {
+              "i": 3
+            }
+          },
+          {
+            "actor": 0
+          },
+          {
+            "waitVar": {
+              "i": 5
+            }
+          },
+          {
+            "actor": 0
+          },
+          {
+            "waitVar": {
+              "Đang": 0
+            }
+          }
+        ],
+        "expect": {
+          "Ngăn": 1,
+          "i": 5,
+          "Chỗ1": 0,
+          "Chỗ2": 0,
+          "Đúng": 4,
+          "Lẫn": 1,
+          "Lẫn1": 1,
+          "Lẫn2": 0,
+          "Biển": 1,
+          "list": "5",
+          "say": "Lẫn 1"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "waitVar": {
+              "Đang": 0
+            }
+          }
+        ],
+        "expect": {
+          "Ngăn": 1,
+          "i": 5,
+          "Chỗ1": 0,
+          "Chỗ2": 2,
+          "Đúng": 2,
+          "Lẫn": 3,
+          "Lẫn1": 3,
+          "Lẫn2": 0,
+          "Biển": 3,
+          "list": "3,4,5",
+          "say": "Lẫn 3"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 3
+          },
+          {
+            "waitVar": {
+              "Đang": 0
+            }
+          }
+        ],
+        "expect": {
+          "Ngăn": 2,
+          "i": 5,
+          "Chỗ1": 2,
+          "Chỗ2": 0,
+          "Đúng": 2,
+          "Lẫn": 3,
+          "Lẫn1": 0,
+          "Lẫn2": 3,
+          "Biển": 3,
+          "list": "1,2,5",
+          "say": "Lẫn 3"
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      300,
+      5,
+      95,
+      178
+    ]
+  },
+  "printCompact": true
 });

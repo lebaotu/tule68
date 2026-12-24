@@ -3,18 +3,22 @@ makeLesson("S194", {
     [
       0,
       [
-        "receive",
-        "Nở"
+        "flag"
       ],
       [
         "set",
-        "R",
-        56
+        "Tầng",
+        1
       ],
       [
         "set",
-        "Nét",
-        0
+        "Cánh",
+        5
+      ],
+      [
+        "set",
+        "Góc",
+        72
       ],
       [
         "set",
@@ -23,8 +27,106 @@ makeLesson("S194", {
       ],
       [
         "set",
+        "Nét",
+        0
+      ],
+      [
+        "set",
         "Lệch",
         0
+      ],
+      [
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "go",
+        0,
+        0
+      ],
+      [
+        "say",
+        "Chọn tầng"
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Tầng",
+        [
+          "+",
+          1,
+          [
+            "mod",
+            [
+              "var",
+              "Tầng"
+            ],
+            3
+          ]
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Tầng ",
+          [
+            "var",
+            "Tầng"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "go",
+        0,
+        0
+      ],
+      [
+        "dir",
+        90
+      ],
+      [
+        "set",
+        "R",
+        70
+      ],
+      [
+        "set",
+        "Vòng",
+        0
+      ],
+      [
+        "set",
+        "Nét",
+        0
+      ],
+      [
+        "set",
+        "Lệch",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
       ],
       [
         "width",
@@ -77,11 +179,6 @@ makeLesson("S194", {
             ]
           ],
           [
-            "set",
-            "k",
-            0
-          ],
-          [
             "repeat",
             [
               "var",
@@ -89,15 +186,11 @@ makeLesson("S194", {
             ],
             [
               [
-                "up"
-              ],
-              [
-                "go",
-                0,
-                0
-              ],
-              [
                 "down"
+              ],
+              [
+                "turn",
+                -25
               ],
               [
                 "move",
@@ -107,18 +200,44 @@ makeLesson("S194", {
                 ]
               ],
               [
-                "up"
+                "turn",
+                50
               ],
               [
                 "move",
                 [
-                  "-",
-                  0,
-                  [
-                    "var",
-                    "R"
-                  ]
+                  "var",
+                  "R"
                 ]
+              ],
+              [
+                "turn",
+                130
+              ],
+              [
+                "move",
+                [
+                  "var",
+                  "R"
+                ]
+              ],
+              [
+                "turn",
+                50
+              ],
+              [
+                "move",
+                [
+                  "var",
+                  "R"
+                ]
+              ],
+              [
+                "turn",
+                155
+              ],
+              [
+                "up"
               ],
               [
                 "turn",
@@ -130,11 +249,6 @@ makeLesson("S194", {
               [
                 "add",
                 "Nét",
-                1
-              ],
-              [
-                "add",
-                "k",
                 1
               ]
             ]
@@ -156,125 +270,21 @@ makeLesson("S194", {
       ],
       [
         "go",
-        0,
-        0
+        -100,
+        -95
       ],
       [
         "send",
         "Hoa"
       ],
       [
-        "either",
-        [
-          ">",
-          [
-            "var",
-            "Lệch"
-          ],
-          1
-        ],
-        [
-          [
-            "say",
-            "Lệch tầng"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Che khuất"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Tầng",
-        3
-      ],
-      [
-        "set",
-        "Cánh",
-        5
-      ],
-      [
-        "set",
-        "Góc",
-        72
-      ],
-      [
-        "set",
-        "Lệch",
-        0
-      ],
-      [
-        "set",
-        "Nét",
-        0
-      ],
-      [
-        "set",
-        "Vòng",
-        0
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "clear"
-      ],
-      [
-        "up"
-      ],
-      [
-        "dir",
-        90
-      ],
-      [
-        "go",
-        0,
-        0
-      ],
-      [
         "say",
-        "Chọn tầng"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
         [
-          "=",
+          "join",
+          "Cánh ",
           [
             "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Nở"
+            "Nét"
           ]
         ]
       ]
@@ -288,30 +298,6 @@ makeLesson("S194", {
       [
         "wear",
         "Hai"
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Hoa"
-      ],
-      [
-        "if",
-        [
-          ">",
-          [
-            "var",
-            "Vòng"
-          ],
-          0
-        ],
-        [
-          [
-            "wear",
-            "Hai"
-          ]
-        ]
       ]
     ],
     [
@@ -346,7 +332,6 @@ makeLesson("S194", {
     ]
   ],
   "vars": [
-    "Khóa",
     "Tầng",
     "Cánh",
     "R",
@@ -355,7 +340,6 @@ makeLesson("S194", {
     "Lệch",
     "Vòng",
     "Nét",
-    "k",
     "Biển",
     "Giờ"
   ],
@@ -363,8 +347,6 @@ makeLesson("S194", {
     "Dãy": []
   },
   "hiddenVars": [
-    "Khóa",
-    "k",
     "R",
     "Nửa",
     "Cánh",
@@ -373,38 +355,35 @@ makeLesson("S194", {
   "bugs": [
     {
       "path": [
-        1,
-        5
+        2,
+        12,
+        2,
+        1
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Góc",
+        "Nửa",
         0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Tầng": 3,
-    "Cánh": 5,
-    "Góc": 72,
-    "R": 14,
-    "Lệch": 108,
     "Vòng": 3,
+    "R": 28,
     "Nét": 15,
+    "Lệch": 108,
     "Biển": 15,
     "Giờ": 108,
-    "list": "42,28,14",
-    "lines": 15,
-    "say": "Lệch tầng",
-    "x": 0,
-    "y": 0,
-    "startX": 0,
-    "dir": -162
+    "lines": 60,
+    "list": "56,42,28",
+    "x": -100,
+    "y": -95,
+    "say": "Cánh 15"
   },
-  "hint": "Bỏ lệch tầng:Đổi góc cánh từ 72 thành 0.",
+  "hint": "Bỏ lệch tầng:Đặt Nửa thành 0.",
   "positions": [
     [
       0,
@@ -443,12 +422,90 @@ makeLesson("S194", {
     3
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. Chọn 3 tầng, mỗi tầng 5 cánh. Tầng sau giảm bán kính 14 và xoay lệch nửa góc cánh để không cánh nào che hết tầng trong.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số để chọn 1, 2 hoặc 3 tầng. Bấm Bút vẽ để xóa và vẽ năm cánh hình thoi mỗi tầng. Tầng trong giảm bán kính 14, xoay 36 độ giữa tầng; một cánh có bốn cạnh. Đếm tổng cánh và xem bán kính từng tầng.",
     "call": "Không cánh nào che hết tầng trong",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Tầng": 3,
+          "Vòng": 3,
+          "R": 28,
+          "Nét": 15,
+          "Lệch": 108,
+          "Biển": 15,
+          "Giờ": 108,
+          "lines": 60,
+          "list": "56,42,28",
+          "x": -100,
+          "y": -95,
+          "say": "Cánh 15"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Tầng": 1,
+          "Vòng": 1,
+          "R": 56,
+          "Nét": 5,
+          "Lệch": 36,
+          "Biển": 5,
+          "Giờ": 36,
+          "lines": 20,
+          "list": "56",
+          "x": -100,
+          "y": -95,
+          "say": "Cánh 5"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Tầng": 2,
+          "Vòng": 2,
+          "R": 42,
+          "Nét": 10,
+          "Lệch": 72,
+          "Biển": 10,
+          "Giờ": 72,
+          "lines": 40,
+          "list": "56,42",
+          "x": -100,
+          "y": -95,
+          "say": "Cánh 10"
+        }
+      }
+    ]
   },
+  "printCompact": true,
   "pen": true
 });

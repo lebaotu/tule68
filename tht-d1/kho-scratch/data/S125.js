@@ -3,148 +3,7 @@ makeLesson("S125", {
     [
       0,
       [
-        "receive",
-        "Nối"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        3,
-        [
-          [
-            "set",
-            "Thử",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Cuối"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "Thử"
-              ],
-              [
-                "var",
-                "Đầu"
-              ]
-            ],
-            [
-              [
-                "set",
-                "Chọn",
-                [
-                  "var",
-                  "Thử"
-                ]
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        [
-          "length",
-          "Dãy"
-        ],
-        [
-          [
-            "set",
-            "Nốt",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "note",
-            [
-              "var",
-              "Nốt"
-            ],
-            0.25
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "note",
-        [
-          "var",
-          "Chọn"
-        ],
-        0.5
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Chọn"
-          ],
-          [
-            "var",
-            "Đầu"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Liền"
-          ],
-          [
-            "say",
-            "Nối được"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Đứt câu"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
         "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
       ],
       [
         "set",
@@ -157,51 +16,63 @@ makeLesson("S125", {
         0
       ],
       [
-        "wipe",
-        "Dãy"
+        "set",
+        "Vị",
+        0
       ],
       [
-        "wipe",
-        "Cuối"
-      ],
-      [
-        "push",
-        60,
-        "Dãy"
-      ],
-      [
-        "push",
-        64,
-        "Dãy"
-      ],
-      [
-        "push",
-        67,
-        "Dãy"
-      ],
-      [
-        "push",
-        67,
-        "Cuối"
-      ],
-      [
-        "push",
-        64,
-        "Cuối"
-      ],
-      [
-        "push",
-        60,
-        "Cuối"
-      ],
-      [
-        "go",
-        -40,
-        20
+        "set",
+        "Giờ",
+        0
       ],
       [
         "say",
-        "Hát thử"
+        "Chọn nốt"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Vị",
+        [
+          "+",
+          1,
+          [
+            "mod",
+            [
+              "var",
+              "Vị"
+            ],
+            3
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Chọn",
+        [
+          "item",
+          [
+            "var",
+            "Vị"
+          ],
+          "Cuối"
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Nốt ",
+          [
+            "var",
+            "Chọn"
+          ]
+        ]
       ]
     ],
     [
@@ -210,26 +81,114 @@ makeLesson("S125", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Chọn"
           ],
           0
         ],
         [
           [
+            "say",
+            "Chọn nốt"
+          ]
+        ],
+        [
+          [
             "set",
-            "Khóa",
+            "i",
             1
           ],
           [
-            "send",
-            "Nối"
+            "repeat",
+            [
+              "length",
+              "Dãy"
+            ],
+            [
+              [
+                "set",
+                "Nốt",
+                [
+                  "item",
+                  [
+                    "var",
+                    "i"
+                  ],
+                  "Dãy"
+                ]
+              ],
+              [
+                "note",
+                [
+                  "var",
+                  "Nốt"
+                ],
+                0.25
+              ],
+              [
+                "add",
+                "i",
+                1
+              ]
+            ]
+          ],
+          [
+            "note",
+            [
+              "var",
+              "Chọn"
+            ],
+            0.5
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Chọn"
+              ],
+              [
+                "var",
+                "Đầu"
+              ]
+            ],
+            [
+              [
+                "send",
+                "Liền"
+              ],
+              [
+                "say",
+                "Nối được"
+              ]
+            ],
+            [
+              [
+                "send",
+                "Đứt"
+              ],
+              [
+                "say",
+                "Đứt câu"
+              ]
+            ]
           ]
         ]
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
       ]
     ],
     [
@@ -241,13 +200,6 @@ makeLesson("S125", {
       [
         "wear",
         "Hai"
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Liền"
       ],
       [
         "set",
@@ -257,32 +209,54 @@ makeLesson("S125", {
           "Chọn"
         ]
       ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Đứt"
+      ],
+      [
+        "wear",
+        "Một"
+      ],
+      [
+        "set",
+        "Giờ",
+        0
+      ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Đầu",
-    "Thử",
     "Chọn",
-    "Nốt",
     "i",
-    "Giờ"
+    "Nốt",
+    "Giờ",
+    "Vị"
   ],
   "lists": {
-    "Dãy": [],
-    "Cuối": []
+    "Dãy": [
+      60,
+      64,
+      67
+    ],
+    "Cuối": [
+      67,
+      64,
+      60
+    ]
   },
   "hiddenVars": [
-    "Khóa",
     "i",
     "Nốt",
-    "Thử"
+    "Vị"
   ],
   "bugs": [
     {
       "path": [
-        1,
-        3
+        0,
+        2
       ],
       "kind": "variable",
       "wrong": [
@@ -294,17 +268,14 @@ makeLesson("S125", {
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Đầu": 60,
     "Chọn": 60,
     "Giờ": 60,
+    "otherWear": 2,
     "notes": 4,
-    "say": "Nối được",
-    "list": "60,64,67",
-    "x": -40,
-    "startX": -40
+    "say": "Nối được"
   },
-  "hint": "Lệch nốt mở đầu:Đổi nốt mở đầu từ 60 thành 61.",
+  "hint": "Lệch nốt:Đổi Đầu 60 thành 61.",
   "positions": [
     [
       -40,
@@ -331,12 +302,80 @@ makeLesson("S125", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Nốt nhạc. Hát câu 60, 64, 67 rồi thử các nốt kết. Giữ nốt kết trùng nốt mở đầu để Chim sẻ nối hai câu.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ để chọn một trong ba nốt kết đã có (67,64,60). Bấm Nốt nhạc để nghe câu gốc 60,64,67, rồi kiểm nốt đã chọn. Chim sẻ chỉ đổi trang phục nếu nốt kết trùng nốt mở đầu. Thử cả đúng và sai.",
     "call": "Chim sẻ nối được hai câu liền",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đầu": 60,
+          "Chọn": 60,
+          "Giờ": 60,
+          "otherWear": 2,
+          "notes": 4,
+          "say": "Nối được"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đầu": 60,
+          "Chọn": 67,
+          "Giờ": 0,
+          "otherWear": 1,
+          "notes": 4,
+          "say": "Đứt câu"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đầu": 60,
+          "Chọn": 64,
+          "Giờ": 0,
+          "otherWear": 1,
+          "notes": 4,
+          "say": "Đứt câu"
+        }
+      }
+    ]
   },
   "music": true
 });

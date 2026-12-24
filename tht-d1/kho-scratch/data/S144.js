@@ -3,247 +3,6 @@ makeLesson("S144", {
     [
       0,
       [
-        "receive",
-        "Phối"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "set",
-        "Sáng",
-        0
-      ],
-      [
-        "set",
-        "Gõ",
-        0
-      ],
-      [
-        "repeat",
-        4,
-        [
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "Số"
-              ],
-              1
-            ],
-            [
-              [
-                "set",
-                "Ô",
-                [
-                  "item",
-                  [
-                    "var",
-                    "i"
-                  ],
-                  "Bè"
-                ]
-              ],
-              [
-                "set",
-                "Kia",
-                [
-                  "item",
-                  [
-                    "var",
-                    "i"
-                  ],
-                  "Bạn"
-                ]
-              ]
-            ],
-            [
-              [
-                "set",
-                "Ô",
-                [
-                  "item",
-                  [
-                    "var",
-                    "i"
-                  ],
-                  "Bạn"
-                ]
-              ],
-              [
-                "set",
-                "Kia",
-                [
-                  "item",
-                  [
-                    "var",
-                    "i"
-                  ],
-                  "Bè"
-                ]
-              ]
-            ]
-          ],
-          [
-            "set",
-            "Tổng",
-            [
-              "+",
-              [
-                "var",
-                "Ô"
-              ],
-              [
-                "var",
-                "Kia"
-              ]
-            ]
-          ],
-          [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "Ô"
-              ],
-              1
-            ],
-            [
-              [
-                "note",
-                62,
-                0.25
-              ],
-              [
-                "add",
-                "Gõ",
-                1
-              ]
-            ]
-          ],
-          [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "Kia"
-              ],
-              1
-            ],
-            [
-              [
-                "note",
-                74,
-                0.25
-              ],
-              [
-                "add",
-                "Gõ",
-                1
-              ]
-            ]
-          ],
-          [
-            "either",
-            [
-              ">",
-              [
-                "var",
-                "Tổng"
-              ],
-              1
-            ],
-            [
-              [
-                "push",
-                [
-                  "var",
-                  "i"
-                ],
-                "Dãy"
-              ],
-              [
-                "add",
-                "Sáng",
-                1
-              ]
-            ],
-            [
-              [
-                "add",
-                "Sáng",
-                0
-              ]
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        [
-          "length",
-          "Dãy"
-        ],
-        [
-          [
-            "set",
-            "Ô",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "note",
-            67,
-            0.5
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "send",
-        "Sáng"
-      ],
-      [
-        "say",
-        [
-          "join",
-          "Sáng ",
-          [
-            "var",
-            "Sáng"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
         "flag"
       ],
       [
@@ -267,6 +26,16 @@ makeLesson("S144", {
         0
       ],
       [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
+        "Biển",
+        0
+      ],
+      [
         "wipe",
         "Dãy"
       ],
@@ -279,53 +48,151 @@ makeLesson("S144", {
         "Bạn"
       ],
       [
-        "push",
-        1,
-        "Bè"
+        "say",
+        "Điền hàng"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
       ],
       [
-        "push",
-        0,
-        "Bè"
-      ],
-      [
-        "push",
-        1,
-        "Bè"
-      ],
-      [
-        "push",
-        0,
-        "Bè"
-      ],
-      [
-        "push",
-        1,
-        "Bạn"
-      ],
-      [
-        "push",
-        1,
-        "Bạn"
-      ],
-      [
-        "push",
-        0,
-        "Bạn"
-      ],
-      [
-        "push",
-        0,
-        "Bạn"
-      ],
-      [
-        "go",
-        -30,
-        0
+        "set",
+        "Số",
+        [
+          "-",
+          3,
+          [
+            "var",
+            "Số"
+          ]
+        ]
       ],
       [
         "say",
-        "Chọn bè"
+        [
+          "join",
+          "Hàng ",
+          [
+            "var",
+            "Số"
+          ]
+        ]
+      ]
+    ],
+    [
+      4,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Số"
+          ],
+          1
+        ],
+        [
+          [
+            "if",
+            [
+              "<",
+              [
+                "length",
+                "Bè"
+              ],
+              4
+            ],
+            [
+              [
+                "push",
+                1,
+                "Bè"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "<",
+              [
+                "length",
+                "Bạn"
+              ],
+              4
+            ],
+            [
+              [
+                "push",
+                1,
+                "Bạn"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Số"
+          ],
+          1
+        ],
+        [
+          [
+            "if",
+            [
+              "<",
+              [
+                "length",
+                "Bè"
+              ],
+              4
+            ],
+            [
+              [
+                "push",
+                0,
+                "Bè"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "<",
+              [
+                "length",
+                "Bạn"
+              ],
+              4
+            ],
+            [
+              [
+                "push",
+                0,
+                "Bạn"
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
@@ -345,52 +212,145 @@ makeLesson("S144", {
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "tempo",
-            108
-          ],
-          [
-            "send",
-            "Phối"
+            "either",
+            [
+              "=",
+              [
+                "+",
+                [
+                  "length",
+                  "Bè"
+                ],
+                [
+                  "length",
+                  "Bạn"
+                ]
+              ],
+              8
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "tempo",
+                108
+              ],
+              [
+                "send",
+                "Phối"
+              ]
+            ],
+            [
+              [
+                "say",
+                "Điền đủ 8 ô"
+              ]
+            ]
           ]
         ]
       ]
     ],
     [
-      1,
+      0,
       [
         "receive",
-        "Sáng"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Sáng"
+        "Phối"
       ],
       [
         "set",
-        "Biển",
-        [
-          "var",
-          "Sáng"
-        ]
-      ]
-    ],
-    [
-      3,
+        "i",
+        1
+      ],
       [
-        "receive",
-        "Sáng"
+        "repeat",
+        4,
+        [
+          [
+            "set",
+            "Ô",
+            [
+              "item",
+              [
+                "var",
+                "i"
+              ],
+              "Bè"
+            ]
+          ],
+          [
+            "set",
+            "Kia",
+            [
+              "item",
+              [
+                "var",
+                "i"
+              ],
+              "Bạn"
+            ]
+          ],
+          [
+            "set",
+            "Tổng",
+            [
+              "+",
+              [
+                "var",
+                "Ô"
+              ],
+              [
+                "var",
+                "Kia"
+              ]
+            ]
+          ],
+          [
+            "add",
+            "Gõ",
+            [
+              "var",
+              "Tổng"
+            ]
+          ],
+          [
+            "send",
+            "Nhịp"
+          ],
+          [
+            "if",
+            [
+              ">",
+              [
+                "var",
+                "Tổng"
+              ],
+              1
+            ],
+            [
+              [
+                "push",
+                [
+                  "var",
+                  "i"
+                ],
+                "Dãy"
+              ],
+              [
+                "add",
+                "Sáng",
+                1
+              ]
+            ]
+          ],
+          [
+            "add",
+            "i",
+            1
+          ]
+        ]
       ],
       [
         "set",
@@ -399,28 +359,93 @@ makeLesson("S144", {
           "var",
           "Gõ"
         ]
+      ],
+      [
+        "set",
+        "Biển",
+        [
+          "var",
+          "Sáng"
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Sáng ",
+          [
+            "var",
+            "Sáng"
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Nhịp"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Ô"
+          ],
+          1
+        ],
+        [
+          [
+            "note",
+            62,
+            0.25
+          ]
+        ],
+        [
+          [
+            "rest",
+            0.25
+          ]
+        ]
       ]
     ],
     [
       4,
       [
         "receive",
-        "Sáng"
+        "Nhịp"
       ],
       [
-        "if",
+        "either",
         [
-          ">",
+          "=",
           [
             "var",
-            "Sáng"
+            "Kia"
           ],
-          0
+          1
         ],
         [
           [
             "wear",
             "Hai"
+          ],
+          [
+            "note",
+            74,
+            0.25
+          ]
+        ],
+        [
+          [
+            "wear",
+            "Một"
+          ],
+          [
+            "rest",
+            0.25
           ]
         ]
       ]
@@ -445,18 +470,21 @@ makeLesson("S144", {
   },
   "hiddenVars": [
     "Khóa",
+    "Số",
     "i",
     "Ô",
     "Kia",
-    "Tổng"
+    "Tổng",
+    "Giờ",
+    "Biển"
   ],
   "bugs": [
     {
       "path": [
-        0,
         5,
+        3,
         2,
-        4,
+        5,
         1
       ],
       "kind": "variable",
@@ -473,39 +501,37 @@ makeLesson("S144", {
   "count": 1,
   "tests": {
     "Khóa": 1,
-    "Số": 1,
+    "Số": 2,
     "Sáng": 1,
     "Gõ": 4,
     "Giờ": 4,
     "Biển": 1,
-    "notes": 5,
+    "notes": 4,
     "tempo": 108,
     "list": "1",
-    "say": "Sáng 1",
-    "x": -30,
-    "startX": -30
+    "say": "Sáng 1"
   },
-  "hint": "Đòi ba bè:Đổi mức sáng từ hơn 1 thành hơn 2.",
+  "hint": "Đòi ba bè:Đổi ngưỡng 1 thành 2.",
   "positions": [
     [
-      -30,
-      0
+      100,
+      75
     ],
     [
-      80,
-      16
+      170,
+      20
     ],
     [
-      -140,
-      70
+      -125,
+      -90
     ],
     [
-      -80,
-      48
+      140,
+      -90
     ],
     [
-      16,
-      -40
+      25,
+      -70
     ]
   ],
   "upright": true,
@@ -524,12 +550,149 @@ makeLesson("S144", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Chọn bè 1, điền ô gõ của hai hàng, rồi phát cùng một nhịp. Ô nào cả hai bè cùng gõ thì bảng sáng.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số chọn hàng 1 hoặc 2. Bấm Trống để điền 1 (gõ), Đồng hồ để điền 0 (nghỉ), mỗi hàng đủ bốn ô. Chuyển hàng và điền tiếp. Bấm Bạn nhỏ phát từng ô cùng đồng hồ; ô hai hàng cùng gõ có số thứ tự trong Dãy. Cờ xanh thử mẫu khác.",
     "call": "Bảng sáng những ô có nhiều bè",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 4
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Số": 2,
+          "Sáng": 1,
+          "Gõ": 4,
+          "Giờ": 4,
+          "Biển": 1,
+          "notes": 4,
+          "tempo": 108,
+          "list": "1",
+          "say": "Sáng 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 4
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 4
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Số": 2,
+          "Sáng": 0,
+          "Gõ": 4,
+          "Giờ": 4,
+          "Biển": 0,
+          "notes": 4,
+          "tempo": 108,
+          "list": "",
+          "say": "Sáng 0"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 4
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Số": 1,
+          "Sáng": 0,
+          "Gõ": 0,
+          "notes": 0,
+          "list": "",
+          "say": "Điền đủ 8 ô"
+        }
+      }
+    ]
   },
+  "visibleLists": {
+    "Bè": [
+      6,
+      5,
+      86,
+      148
+    ],
+    "Bạn": [
+      100,
+      5,
+      86,
+      148
+    ],
+    "Dãy": [
+      194,
+      5,
+      86,
+      148
+    ]
+  },
+  "printCompact": true,
   "music": true
 });

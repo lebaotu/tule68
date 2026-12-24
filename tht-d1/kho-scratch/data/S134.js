@@ -3,13 +3,17 @@ makeLesson("S134", {
     [
       0,
       [
-        "receive",
-        "Lái"
+        "flag"
       ],
       [
         "set",
-        "i",
-        1
+        "Khóa",
+        0
+      ],
+      [
+        "set",
+        "Số",
+        0
       ],
       [
         "set",
@@ -20,6 +24,153 @@ makeLesson("S134", {
         "set",
         "Trái",
         0
+      ],
+      [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "go",
+        -40,
+        20
+      ],
+      [
+        "say",
+        "Chọn còi"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "<",
+          [
+            "var",
+            "Số"
+          ],
+          3
+        ],
+        [
+          [
+            "push",
+            74,
+            "Dãy"
+          ],
+          [
+            "add",
+            "Số",
+            1
+          ],
+          [
+            "say",
+            "Cao"
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          "<",
+          [
+            "var",
+            "Số"
+          ],
+          3
+        ],
+        [
+          [
+            "push",
+            55,
+            "Dãy"
+          ],
+          [
+            "add",
+            "Số",
+            1
+          ],
+          [
+            "say",
+            "Thấp"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Số"
+          ],
+          3
+        ],
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "tempo",
+                100
+              ],
+              [
+                "send",
+                "Lái"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "say",
+            "Chọn đủ 3 còi"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Lái"
+      ],
+      [
+        "set",
+        "i",
+        1
       ],
       [
         "repeat",
@@ -125,99 +276,26 @@ makeLesson("S134", {
       ]
     ],
     [
-      0,
+      3,
       [
         "flag"
       ],
       [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Phải",
-        0
-      ],
-      [
-        "set",
-        "Trái",
-        0
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        74,
-        "Dãy"
-      ],
-      [
-        "push",
-        55,
-        "Dãy"
-      ],
-      [
-        "push",
-        74,
-        "Dãy"
-      ],
-      [
-        "dir",
-        90
-      ],
-      [
         "go",
-        -40,
-        20
-      ],
-      [
-        "say",
-        "Chọn còi"
+        160,
+        -80
       ]
     ],
     [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "tempo",
-            100
-          ],
-          [
-            "send",
-            "Lái"
-          ]
-        ]
-      ]
-    ],
-    [
-      1,
+      3,
       [
         "receive",
         "Ghé"
       ],
       [
-        "wear",
-        "Hai"
+        "go",
+        20,
+        -10
       ]
     ],
     [
@@ -234,17 +312,6 @@ makeLesson("S134", {
           "Phải"
         ]
       ]
-    ],
-    [
-      3,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        160,
-        -80
-      ]
     ]
   ],
   "vars": [
@@ -253,7 +320,8 @@ makeLesson("S134", {
     "Nốt",
     "Phải",
     "Trái",
-    "Giờ"
+    "Giờ",
+    "Số"
   ],
   "lists": {
     "Dãy": []
@@ -266,8 +334,8 @@ makeLesson("S134", {
   "bugs": [
     {
       "path": [
-        0,
-        5,
+        4,
+        3,
         2,
         3,
         1
@@ -289,16 +357,14 @@ makeLesson("S134", {
     "Phải": 2,
     "Trái": 1,
     "Giờ": 2,
+    "Số": 3,
     "notes": 3,
-    "tempo": 100,
-    "list": "74,55,74",
-    "say": "Ghé trạm",
     "x": 20,
     "y": 20,
-    "startX": -40,
-    "dir": 90
+    "say": "Ghé trạm",
+    "list": "74,55,74"
   },
-  "hint": "Nâng ngưỡng cao:Đổi ngưỡng nốt cao từ 70 thành 80.",
+  "hint": "Ngưỡng sai:Đổi 70 thành 80.",
   "positions": [
     [
       -40,
@@ -309,8 +375,8 @@ makeLesson("S134", {
       60
     ],
     [
-      -150,
-      80
+      -130,
+      -90
     ],
     [
       160,
@@ -331,12 +397,94 @@ makeLesson("S134", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Xe nhỏ. Nốt trên 70 rẽ phải 40 bước. Nốt từ 70 trở xuống rẽ trái 20 bước. Đủ hai lần rẽ phải thì xe ghé trạm.",
+    "taps": 1,
+    "guide": "Bấm Chuông để thêm còi cao (74), Đồng hồ thêm còi thấp (55). Chọn đúng ba hiệu lệnh rồi bấm Xe nhỏ để thử: cao đi phải 40, thấp đi trái 20. Hai phải và một trái thì ghé trạm. Cờ xanh thử tổ hợp khác.",
     "call": "Xe ghé trạm theo bản nhạc",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Phải": 2,
+          "Trái": 1,
+          "Giờ": 2,
+          "Số": 3,
+          "notes": 3,
+          "x": 20,
+          "y": 20,
+          "say": "Ghé trạm",
+          "list": "74,55,74"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Phải": 1,
+          "Trái": 2,
+          "Giờ": 0,
+          "Số": 3,
+          "notes": 3,
+          "x": -40,
+          "y": 20,
+          "say": "Lạc hướng",
+          "list": "55,55,74"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Phải": 0,
+          "Trái": 0,
+          "Số": 1,
+          "notes": 0,
+          "x": -40,
+          "y": 20,
+          "say": "Chọn đủ 3 còi",
+          "list": "74"
+        }
+      }
+    ]
   },
   "dense": true,
   "music": true

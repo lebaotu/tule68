@@ -7,51 +7,33 @@ makeLesson("S482", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Chờ",
-        6
+        "Mở",
+        4
       ],
       [
         "set",
         "Vòng",
-        11
+        10
       ],
       [
         "set",
-        "Đi",
+        "ChờT",
+        8
+      ],
+      [
+        "set",
+        "Tổng",
         0
       ],
       [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        3,
-        "Dãy"
-      ],
-      [
-        "push",
-        4,
-        "Dãy"
+        "set",
+        "Chọn",
+        0
       ],
       [
         "go",
-        -36,
-        6
-      ],
-      [
-        "say",
-        "Chọn đường"
+        -120,
+        -60
       ]
     ],
     [
@@ -65,120 +47,33 @@ makeLesson("S482", {
           "=",
           [
             "var",
-            "Khóa"
+            "Chọn"
           ],
           0
         ],
         [
           [
             "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Đi"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Đi"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "set",
-        "Đi",
-        0
-      ],
-      [
-        "repeat",
-        [
-          "length",
-          "Dãy"
-        ],
-        [
-          [
-            "add",
-            "Đi",
+            "Mở",
             [
-              "item",
+              "-",
+              12,
               [
                 "var",
-                "i"
+                "Mở"
+              ]
+            ]
+          ],
+          [
+            "set",
+            "ChờT",
+            [
+              "+",
+              [
+                "var",
+                "Mở"
               ],
-              "Dãy"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "set",
-        "ChờT",
-        [
-          "+",
-          [
-            "var",
-            "Đi"
-          ],
-          [
-            "var",
-            "Chờ"
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "<",
-          [
-            "var",
-            "Vòng"
-          ],
-          [
-            "var",
-            "ChờT"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Rẽ"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Vòng ",
-              [
-                "var",
-                "Vòng"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            [
-              "join",
-              "Chờ ",
-              [
-                "var",
-                "ChờT"
-              ]
+              4
             ]
           ]
         ]
@@ -187,76 +82,218 @@ makeLesson("S482", {
     [
       1,
       [
-        "receive",
-        "Rẽ"
+        "click"
       ],
       [
-        "wear",
-        "Hai"
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Chọn"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Chọn",
+            1
+          ],
+          [
+            "send",
+            "Tuyến"
+          ]
+        ]
       ]
     ],
     [
       2,
       [
-        "flag"
+        "click"
+      ],
+      [
+        "if",
+        [
+          "=",
+          [
+            "var",
+            "Chọn"
+          ],
+          0
+        ],
+        [
+          [
+            "set",
+            "Chọn",
+            2
+          ],
+          [
+            "send",
+            "Tuyến"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Tuyến"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Chọn"
+          ],
+          1
+        ],
+        [
+          [
+            "glide",
+            0.3,
+            -30,
+            -60
+          ],
+          [
+            "wait",
+            [
+              "/",
+              [
+                "-",
+                [
+                  "var",
+                  "Mở"
+                ],
+                2
+              ],
+              5
+            ]
+          ],
+          [
+            "glide",
+            0.3,
+            120,
+            -60
+          ],
+          [
+            "set",
+            "Tổng",
+            [
+              "var",
+              "ChờT"
+            ]
+          ]
+        ],
+        [
+          [
+            "glide",
+            0.3,
+            -30,
+            20
+          ],
+          [
+            "glide",
+            0.3,
+            80,
+            20
+          ],
+          [
+            "glide",
+            0.3,
+            120,
+            -60
+          ],
+          [
+            "set",
+            "Tổng",
+            [
+              "var",
+              "Vòng"
+            ]
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          ">",
+          [
+            "var",
+            "ChờT"
+          ],
+          [
+            "var",
+            "Vòng"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Vòng nhanh hơn"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Chờ nhanh hơn"
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
-    "Đi",
-    "Chờ",
+    "Mở",
+    "ChờT",
     "Vòng",
-    "ChờT"
+    "Tổng",
+    "Chọn"
   ],
   "lists": {
     "Dãy": []
   },
-  "hiddenVars": [
-    "Khóa",
-    "i"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        4
+        4,
+        2,
+        2,
+        3
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Vòng",
-        16
+        "Tổng",
+        6
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Chờ": 6,
-    "Vòng": 11,
-    "Đi": 9,
-    "ChờT": 15,
-    "i": 4,
-    "list": "2,3,4",
-    "say": "Vòng 11",
-    "x": -36,
-    "startX": -36
+    "Mở": 4,
+    "ChờT": 8,
+    "Tổng": 8,
+    "Chọn": 1,
+    "x": 120,
+    "say": "Chờ nhanh hơn"
   },
-  "hint": "Đường phụ dài hơn:Đổi đường phụ từ 11 thành 16.",
+  "hint": "Quên thời gian chờ:Đổi Tổng thành Đi.",
   "positions": [
     [
-      -36,
-      6
+      -120,
+      -60
     ],
     [
-      90,
-      18
+      -75,
+      95
     ],
     [
-      10,
-      -36
+      100,
+      95
     ]
   ],
   "upright": true,
@@ -271,11 +308,94 @@ makeLesson("S482", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Xe nhỏ. Cộng thời gian từng đoạn rồi cộng thêm lúc chờ. Nếu đường phụ ngắn hơn thì đi vòng.",
+    "taps": 1,
+    "guide": "Bấm Xe nhỏ đổi giờ mở chắn 4 hoặc 8. Đến chắn ở giờ 2, đi nốt 4 giờ; đường vòng mất 10 giờ. Bấm Rô-bốt chọn chờ, hoặc Mốc vàng chọn đi vòng. Xe chạy theo đúng lựa chọn; đọc Tổng và so ChờT/Vòng; cờ xanh thử tuyến khác, có trường hợp chờ tốt hơn, có trường hợp vòng tốt hơn.",
     "call": "So thời gian chờ với thời gian đi vòng",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "delay": 1.5
+          }
+        ],
+        "expect": {
+          "Mở": 4,
+          "ChờT": 8,
+          "Tổng": 8,
+          "Chọn": 1,
+          "x": 120,
+          "say": "Chờ nhanh hơn"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "delay": 1.5
+          }
+        ],
+        "expect": {
+          "Mở": 4,
+          "Tổng": 10,
+          "Chọn": 2,
+          "x": 120,
+          "say": "Chờ nhanh hơn"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 2
+          },
+          {
+            "delay": 1.5
+          }
+        ],
+        "expect": {
+          "Mở": 8,
+          "ChờT": 12,
+          "Tổng": 10,
+          "Chọn": 2,
+          "x": 120,
+          "say": "Vòng nhanh hơn"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "delay": 2.7
+          }
+        ],
+        "expect": {
+          "Mở": 8,
+          "ChờT": 12,
+          "Tổng": 12,
+          "Chọn": 1,
+          "x": 120,
+          "say": "Vòng nhanh hơn"
+        }
+      }
+    ]
   }
 });
