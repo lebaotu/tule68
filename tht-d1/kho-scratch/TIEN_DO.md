@@ -2,7 +2,64 @@
 
 ## Đợt 2A · 50/100 bài mới
 
-Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. PR vào main: https://github.com/lebaotu/tule68/pull/59 — chưa gộp. Chưa làm lô 2B.
+Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. PR vào main: https://github.com/lebaotu/tule68/pull/59 — chưa gộp.
+
+Nhánh `grok/kho-scratch-dot-2b` tách từ Đợt 2A. Lô 2B đủ 50 bài. PR vào nhánh 2A: https://github.com/lebaotu/tule68/pull/60 — chưa gộp. [Báo cáo 10 mục](review/dot-2b/README.md).
+
+### Lô 2B · Cụm 1 · 10 bài
+
+Mốc: `9ef5ef93600c143a93dd31808b794865721aa967`.
+
+S012, S018, S025, S034, S044, S062, S068, S075, S084, S094.
+
+- `node test.cjs` trên 160 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 208 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 1 và nhóm 2: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{0,1}.pdf`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-10/`.
+- Không thêm mã vật tạm mới. bong dùng thêm ở S025. sach dùng thêm ở S062 và S094. moc, truong, thu, dem là đồ đã có, không sửa SVG.
+
+### Lô 2B · Cụm 2 · 10 bài
+
+Mốc: `0866f7bd652eb1f8182470ef5a61feb25d812389`.
+
+S112, S118, S125, S134, S144, S162, S169, S175, S184, S194.
+
+- `node test.cjs` trên 170 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 218 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 3 và nhóm 4: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{2,3}.pdf`.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-20/`.
+- Vật tạm mới: phao cho S118, trạng thái Tạm — An/M thay hình, chưa nghiệm thu. trong-nhac dùng thêm ở S112 và S144. hoa dùng thêm ở S162 và S194. moc, tram là đồ đã có, không sửa SVG.
+
+### Lô 2B · Cụm 3 · 10 bài
+
+Mốc: `4d2cdedd4ac4e18f67e65900f75eb78db01e864e`.
+
+S212, S219, S225, S234, S244, S262, S269, S275, S284, S294.
+
+- `node test.cjs` trên 180 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 228 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 5 và nhóm 6: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{4,5}.pdf`.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-30/`.
+- Vật tạm mới: banh cho S212, trạng thái Tạm — An/M thay hình, chưa nghiệm thu. sach dùng thêm ở S225, hoa ở S234, qua ở S244, binh và nuoc ở S275. moc và ngay là đồ đã có, không sửa SVG.
+
+### Lô 2B · Cụm 4 · 10 bài
+
+Mốc: `8b4529d5798954e9092ddfe02afdb8612f77a463`.
+
+S312, S322, S329, S338, S344, S362, S372, S380, S388, S394.
+
+- `node test.cjs` trên 190 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 238 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 7 và nhóm 8: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{6,7}.pdf`.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-40/`.
+- Không thêm vật tạm mới. qua dùng thêm ở S312 và S344. hoa dùng thêm ở S322, S338, S372, S380 và S388. bong dùng thêm ở S329. moc, ngay và co là đồ đã có, không sửa SVG.
+
+### Lô 2B · Cụm 5 · 10 bài
+
+Mốc: `d398dba065acbae9f7bb283144990f666ba5da75`.
+
+S412, S419, S426, S434, S444, S462, S472, S482, S491, S498.
+
+- `node test.cjs` trên 200 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 248 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 9 và nhóm 10: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{8,9}.pdf`.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-50/`.
+- Vật tạm mới: thuoc cho S412 và S444, ban cho S412 và S444. Trạng thái Tạm — An/M thay hình, chưa nghiệm thu. nuoc dùng thêm ở S419, qua ở S426 và S472, phao ở S491. dich, moc, truong và tram là đồ đã có, không sửa SVG.
 
 Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`. Mốc lô 3: `c52d90a6d03974c201ae6df01e41661788ed31dd`. Mốc lô 4: `c797e1e191b52194a2c7ec3cf040dde521c58f13`. Mốc lô 5: `4c9176497ec6e2e4e955b068e5ce45a52c4147d0`.
 
