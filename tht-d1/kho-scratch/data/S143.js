@@ -17,7 +17,22 @@ makeLesson("S143", {
       ],
       [
         "set",
+        "Dịch",
+        0
+      ],
+      [
+        "set",
         "Tìm",
+        0
+      ],
+      [
+        "set",
+        "Số",
+        0
+      ],
+      [
+        "set",
+        "Giờ",
         0
       ],
       [
@@ -50,28 +65,47 @@ makeLesson("S143", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Dịch"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "tempo",
-            120
-          ],
-          [
-            "send",
-            "Tìm"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "tempo",
+                120
+              ],
+              [
+                "send",
+                "Tìm"
+              ]
+            ]
           ]
         ]
       ]
@@ -132,101 +166,6 @@ makeLesson("S143", {
           "Nốt"
         ],
         0.25
-      ],
-      [
-        "set",
-        "Dịch",
-        1
-      ],
-      [
-        "set",
-        "Đầu",
-        [
-          "-",
-          [
-            "item",
-            1,
-            "Dãy"
-          ],
-          [
-            "var",
-            "Dịch"
-          ]
-        ]
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Đầu"
-          ],
-          [
-            "var",
-            "Gốc"
-          ]
-        ],
-        [
-          [
-            "set",
-            "Tìm",
-            [
-              "var",
-              "Dịch"
-            ]
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Dịch",
-        2
-      ],
-      [
-        "set",
-        "Đầu",
-        [
-          "-",
-          [
-            "item",
-            1,
-            "Dãy"
-          ],
-          [
-            "var",
-            "Dịch"
-          ]
-        ]
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Đầu"
-          ],
-          [
-            "var",
-            "Gốc"
-          ]
-        ],
-        [
-          [
-            "set",
-            "Tìm",
-            [
-              "var",
-              "Dịch"
-            ]
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Dịch",
-        3
       ],
       [
         "set",
@@ -323,6 +262,28 @@ makeLesson("S143", {
           [
             "say",
             "Lệch"
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "add",
+        "Dịch",
+        1
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Độ ",
+          [
+            "var",
+            "Dịch"
           ]
         ]
       ]
@@ -486,15 +447,82 @@ makeLesson("S143", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Nốt nhạc. Nghe câu đã nâng 62, 66, 69. Thử độ dịch 1, 2 rồi 3 và giữ độ dịch đưa nốt đầu về 60. Hai nốt mở đầu sau đó phải trùng nhau.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số để chọn độ dịch, rồi bấm Nốt nhạc. Hai lần là độ dịch 2, nốt đầu về 60 và hai nốt mở đầu trùng. Một lần thì lệch. Chưa chọn thì chưa nghe.",
     "call": "Hai nốt đầu vang trùng nhau",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Gốc": 60,
+          "Dịch": 2,
+          "Tìm": 2,
+          "Khớp": 60,
+          "Số": 2,
+          "Giờ": 2,
+          "notes": 5,
+          "say": "Hai nốt đầu",
+          "list": "62,66,69",
+          "tempo": 120
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Gốc": 60,
+          "Dịch": 1,
+          "Tìm": 0,
+          "Khớp": 62,
+          "Số": 0,
+          "Giờ": 0,
+          "notes": 5,
+          "say": "Lệch",
+          "list": "62,66,69",
+          "tempo": 120
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Gốc": 60,
+          "Dịch": 0,
+          "Tìm": 0,
+          "notes": 0,
+          "say": "Chưa chọn",
+          "list": "62,66,69"
+        }
+      }
+    ]
   },
   "printBreak": {
-    "2": 12
+    "2": 8
   },
   "music": true
 });

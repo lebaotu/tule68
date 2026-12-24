@@ -23,12 +23,22 @@ makeLesson("S193", {
       [
         "set",
         "Biên",
-        40
+        0
       ],
       [
         "set",
         "R",
         12
+      ],
+      [
+        "set",
+        "Số",
+        0
+      ],
+      [
+        "set",
+        "Giờ",
+        0
       ],
       [
         "clear"
@@ -47,135 +57,55 @@ makeLesson("S193", {
       ]
     ],
     [
-      0,
+      3,
       [
-        "click"
+        "receive",
+        "Đếm"
       ],
       [
-        "if",
+        "set",
+        "Số",
         [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Xếp"
-          ]
+          "var",
+          "Trong"
         ]
       ]
     ],
     [
-      0,
+      4,
       [
         "receive",
-        "Xếp"
+        "Đếm"
       ],
       [
         "set",
-        "X",
-        -36
-      ],
-      [
-        "set",
-        "Y",
-        0
-      ],
-      [
-        "send",
-        "Ô"
-      ],
-      [
-        "set",
-        "X",
-        0
-      ],
-      [
-        "set",
-        "Y",
-        0
-      ],
-      [
-        "send",
-        "Ô"
-      ],
-      [
-        "set",
-        "X",
-        36
-      ],
-      [
-        "set",
-        "Y",
-        0
-      ],
-      [
-        "send",
-        "Ô"
-      ],
-      [
-        "set",
-        "X",
-        -18
-      ],
-      [
-        "set",
-        "Y",
-        24
-      ],
-      [
-        "send",
-        "Ô"
-      ],
-      [
-        "set",
-        "X",
-        18
-      ],
-      [
-        "set",
-        "Y",
-        24
-      ],
-      [
-        "send",
-        "Ô"
-      ],
-      [
-        "either",
+        "Giờ",
         [
-          "=",
-          [
-            "var",
-            "Trong"
-          ],
-          3
-        ],
-        [
-          [
-            "say",
-            "Ba ô kín"
-          ],
-          [
-            "send",
-            "Đếm"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lọt biên"
-          ]
+          "var",
+          "Trong"
         ]
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        130,
+        50
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Đếm"
+      ],
+      [
+        "say",
+        "Trong tổ"
       ]
     ],
     [
@@ -291,25 +221,90 @@ makeLesson("S193", {
       ]
     ],
     [
-      1,
+      2,
       [
         "flag"
       ],
       [
-        "go",
-        130,
-        50
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Đếm"
+        "set",
+        "Giữ",
+        0
       ],
       [
-        "say",
-        "Trong tổ"
+        "go",
+        -130,
+        -30
+      ],
+      [
+        "loop",
+        [
+          [
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "either",
+                [
+                  "pressed"
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    [
+                      "my"
+                    ]
+                  ],
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "set",
+                        "Biên",
+                        [
+                          "pos"
+                        ]
+                      ],
+                      [
+                        "send",
+                        "Xếp"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
@@ -324,32 +319,99 @@ makeLesson("S193", {
       ]
     ],
     [
-      3,
+      0,
       [
         "receive",
-        "Đếm"
+        "Xếp"
       ],
       [
         "set",
-        "Số",
+        "i",
+        0
+      ],
+      [
+        "repeat",
+        5,
         [
-          "var",
-          "Trong"
+          [
+            "add",
+            "i",
+            1
+          ],
+          [
+            "set",
+            "X",
+            [
+              "item",
+              [
+                "var",
+                "i"
+              ],
+              "Cột"
+            ]
+          ],
+          [
+            "set",
+            "Y",
+            [
+              "item",
+              [
+                "var",
+                "i"
+              ],
+              "Hàng"
+            ]
+          ],
+          [
+            "send",
+            "Ô"
+          ]
         ]
-      ]
-    ],
-    [
-      4,
-      [
-        "receive",
-        "Đếm"
       ],
       [
-        "set",
-        "Giờ",
+        "either",
         [
-          "var",
-          "Trong"
+          "=",
+          [
+            "var",
+            "Trong"
+          ],
+          3
+        ],
+        [
+          [
+            "say",
+            "Ba ô kín"
+          ],
+          [
+            "send",
+            "Đếm"
+          ]
+        ],
+        [
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Trong"
+              ],
+              1
+            ],
+            [
+              [
+                "say",
+                "Một ô"
+              ]
+            ],
+            [
+              [
+                "say",
+                "Trống"
+              ]
+            ]
+          ]
         ]
       ]
     ]
@@ -365,27 +427,46 @@ makeLesson("S193", {
     "Trong",
     "Ngoài",
     "Số",
-    "Giờ"
+    "Giờ",
+    "Giữ",
+    "i"
   ],
-  "lists": {},
+  "lists": {
+    "Cột": [
+      -36,
+      0,
+      36,
+      -18,
+      18
+    ],
+    "Hàng": [
+      0,
+      0,
+      0,
+      24,
+      24
+    ]
+  },
   "hiddenVars": [
     "Khóa",
     "X",
     "Y",
     "Bụng",
-    "Cao"
+    "Cao",
+    "Giữ",
+    "i"
   ],
   "bugs": [
     {
       "path": [
         0,
-        5
+        6
       ],
-      "kind": "condition",
+      "kind": "variable",
       "wrong": [
         "set",
-        "Biên",
-        28
+        "R",
+        20
       ]
     }
   ],
@@ -400,9 +481,10 @@ makeLesson("S193", {
     "y": 32,
     "say": "Trong tổ",
     "Số": 3,
-    "Giờ": 3
+    "Giờ": 3,
+    "Khóa": 1
   },
-  "hint": "Thu hẹp biên:Đổi Biên từ 40 thành 28.",
+  "hint": "Thu hẹp biên:Đổi bán kính ô từ 12 thành 20.",
   "positions": [
     [
       0,
@@ -441,15 +523,107 @@ makeLesson("S193", {
     3
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. Xếp hàng ô lệch: ba ô ngang rồi hai ô nằm giữa các khe. Ô nào chạm biên thì bỏ. Chỉ đếm ô kín nằm trọn trong tổ.",
+    "mode": "gesture",
+    "target": 2,
+    "taps": 1,
+    "guide": "Kéo Hoa để đặt biên tổ. Thả ở x 40 thì ba ô kín. Thả ở x 28 thì còn một ô. Thả ở x 8 thì tổ trống.",
     "call": "Đếm các ô kín nằm trọn trong tổ",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -130,
+            -30
+          ],
+          [
+            -40,
+            -30
+          ],
+          [
+            40,
+            -30
+          ]
+        ],
+        "expect": {
+          "Trong": 3,
+          "Ngoài": 2,
+          "Biên": 40,
+          "R": 12,
+          "lines": 3,
+          "x": 18,
+          "y": 32,
+          "say": "Trong tổ",
+          "Số": 3,
+          "Giờ": 3,
+          "Khóa": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -130,
+            -30
+          ],
+          [
+            -50,
+            -30
+          ],
+          [
+            28,
+            -30
+          ]
+        ],
+        "expect": {
+          "Trong": 1,
+          "Ngoài": 4,
+          "Biên": 28,
+          "R": 12,
+          "lines": 1,
+          "x": 0,
+          "y": 8,
+          "say": "Một ô",
+          "Số": 0,
+          "Giờ": 0,
+          "Khóa": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -130,
+            -30
+          ],
+          [
+            -60,
+            -30
+          ],
+          [
+            8,
+            -30
+          ]
+        ],
+        "expect": {
+          "Trong": 0,
+          "Ngoài": 5,
+          "Biên": 8,
+          "R": 12,
+          "lines": 0,
+          "x": 0,
+          "y": 0,
+          "say": "Trống",
+          "Số": 0,
+          "Giờ": 0,
+          "Khóa": 1
+        }
+      }
+    ]
   },
   "printBreak": {
-    "2": 9
+    "8": 3
   },
   "pen": true
 });

@@ -585,10 +585,10 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             }
             const end = g.path.at(-1);
             pointer(end[0], end[1], false);
-            tick(8);
+            tick(48);
           } else {
             for (let i = 0; i < g.steps.length; i++) {
-              click(sprites[g.steps[i].actor], 8);
+              click(sprites[g.steps[i].actor], 48);
               if (shot && i === 0) saveFrame(1);
             }
           }
@@ -604,6 +604,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
           ...l.round.gestures[0].expect,
         });
         for (const g of l.round.gestures.slice(1)) {
+          notes = 0;
+          lines.length = 0;
+          last = '';
           vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
           vm.greenFlag();
           tick(5);

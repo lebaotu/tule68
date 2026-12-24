@@ -106,16 +106,72 @@ CASES = {
     ),
     "S083": dict(who="Đèn", ready="Đèn còn tắt", say="Mưa", var=("Chỗ", 1), bug=dict(var=("Chỗ", 2), say="Nắng"), twice=2),
     "S093": dict(who="Mầm cây", ready="Vườn đã sẵn", say="Nụ ngày 3", var=("Nụ", 3), bug=dict(var=("Nụ", 4), say="Nụ ngày 4"), twice=1),
-    "S111": dict(who="Chuông", ready="Lớp chưa vào", say="Một hồi", x=-70, start=-70, bug=dict(x=-70, say="Lớp chưa vào"), twice=1),
+    "S111": dict(
+        who="Chuông", ready="Lớp chưa vào", say="Một hồi", x=-70, start=-70, var=("Giờ", 8),
+        clicks=["Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Chuông"],
+        tries=[
+            dict(clicks=["Chuông"], say="Chưa tới", x=-70, var=("Giờ", 0)),
+            dict(clicks=["Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Chuông"], say="Chưa tới", x=-70, var=("Giờ", 7)),
+        ],
+        bug=dict(x=-70, say="Chưa tới", var=("Giờ", 8)), twice=1,
+    ),
     "S117": dict(who="Nốt nhạc", ready="Nghe câu", say="Nốt ngân", x=-40, start=-40, bug=dict(x=-40, say="Ngắn"), twice=1),
-    "S124": dict(who="Bạn nhỏ", ready="Chọn nhịp", say="Khép chân", x=-90, start=-90, var=("Phách", 2), bug=dict(x=-90, say="Khép chân", var=("Phách", 1)), twice=1),
-    "S133": dict(who="Nốt nhạc", ready="Sách đang mở", say="Hót ngược", x=-50, start=-50, var=("Số", 4), bug=dict(x=-50, say="Sai đuôi", var=("Số", 0)), twice=1),
-    "S143": dict(who="Nốt nhạc", ready="Câu đã nâng", say="Hai nốt đầu", x=-30, start=-30, var=("Số", 2), bug=dict(x=-30, say="Lệch", var=("Số", 0)), twice=1),
+    "S124": dict(
+        who="Bạn nhỏ", ready="Chọn nhịp", say="Khép chân", x=-90, start=-90, var=("Phách", 2),
+        clicks=["Trống", "Trống", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Trống", "Bạn nhỏ"], say="Ô cụt", x=-90, var=("Phách", 1)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa chọn", x=-90, var=("Phách", 0)),
+        ],
+        bug=dict(x=-90, say="Ô cụt", var=("Phách", 2)), twice=1,
+    ),
+    "S133": dict(
+        who="Sách", ready="Sách đang mở", say="Hót ngược", x=-100, y=-40, start=20, var=("Số", 4),
+        drag=[[20, -40], [-20, -40], [-100, -40]],
+        tries=[
+            dict(drag=[[20, -40], [0, -40], [-40, -40]], say="Sai đuôi", x=-40, y=-40, var=("Số", 0)),
+            dict(drag=[[20, -40], [40, -40], [80, -40]], say="Chưa kéo", x=80, y=-40, var=("Số", 0)),
+        ],
+        bug=dict(x=-100, y=-40, say="Sai đuôi", var=("Số", 0)), twice=1,
+    ),
+    "S143": dict(
+        who="Nốt nhạc", ready="Câu đã nâng", say="Hai nốt đầu", x=-30, start=-30, var=("Số", 2),
+        clicks=["Thẻ số", "Thẻ số", "Nốt nhạc"],
+        tries=[
+            dict(clicks=["Thẻ số", "Nốt nhạc"], say="Lệch", x=-30, var=("Số", 0)),
+            dict(clicks=["Nốt nhạc"], say="Chưa chọn", x=-30, var=("Số", 0)),
+        ],
+        bug=dict(x=-30, say="Lệch", var=("Số", 0)), twice=1,
+    ),
     "S161": dict(who="Bút vẽ", ready="Chạm mốc", say="Phía trên", x=0, y=60, start=-80, bug=dict(x=0, y=20, say="Phía trên"), twice=1),
     "S168": dict(who="Bút vẽ", ready="Bấm cạnh", say="Khép ô", x=-60, y=40, start=-60, bug=dict(x=140, y=40, say="Khép ô"), twice=1),
-    "S174": dict(who="Bút vẽ", ready="Chọn bậc", say="Chạm ngưỡng", x=24, y=40, start=-40, bug=dict(x=24, y=10, say="Hụt"), twice=1),
-    "S183": dict(who="Bút vẽ", ready="Kéo tâm", say="Hai thanh", x=50, y=-30, start=0, bug=dict(x=0, y=80, say="Lệch ngang"), twice=1),
-    "S193": dict(who="Bút vẽ", ready="Kéo biên", say="Trong tổ", x=18, y=32, start=0, bug=dict(x=0, y=8, say="Lọt biên"), twice=1),
+    "S174": dict(
+        who="Bút vẽ", ready="Chọn bậc", say="Chạm ngưỡng", x=24, y=40, start=-40,
+        clicks=["Cầu thang", "Cầu thang", "Cầu thang", "Cầu thang", "Bút vẽ"],
+        tries=[
+            dict(clicks=["Cầu thang", "Cầu thang", "Cầu thang", "Bút vẽ"], say="Bậc khác", x=8, y=40),
+            dict(clicks=["Bút vẽ"], say="Chưa chọn", x=-40, y=-80),
+        ],
+        bug=dict(x=24, y=10, say="Hụt"), twice=1,
+    ),
+    "S183": dict(
+        who="Bút vẽ", ready="Kéo tâm", say="Hai thanh", x=50, y=-30, start=0,
+        drag=[[0, -80], [30, -80], [60, -80]],
+        tries=[
+            dict(drag=[[0, -80], [20, -80], [40, -80]], say="Lệch ngang", x=0, y=80),
+            dict(drag=[[0, -80], [0, -40], [0, -20]], say="Chưa kéo", x=0, y=0),
+        ],
+        bug=dict(x=0, y=80, say="Lệch ngang"), twice=1,
+    ),
+    "S193": dict(
+        who="Bút vẽ", ready="Kéo biên", say="Trong tổ", x=18, y=32, start=0,
+        drag=[[-130, -30], [-40, -30], [40, -30]],
+        tries=[
+            dict(drag=[[-130, -30], [-50, -30], [28, -30]], say="Một ô", x=0, y=8),
+            dict(drag=[[-130, -30], [-60, -30], [8, -30]], say="Trống", x=0, y=0),
+        ],
+        bug=dict(x=0, y=8, say="Một ô"), twice=1,
+    ),
     "S211": dict(who="Thẻ số", ready="Chạm thẻ", say="Chỗ trống", x=40, start=-80, var=("Kế", 5), bug=dict(x=40, say="Chỗ trống", var=("Kế", 6)), twice=1),
     "S218": dict(who="Thẻ số", ready="Kéo thẻ", say="Tổng 12", x=42, start=-30, bug=dict(x=18, say="Thiếu hàng"), twice=1),
     "S224": dict(who="Ếch", ready="Chọn giây", say="Giây 3", x=-100, start=-100, var=("Chạm", 3), bug=dict(x=-100, say="Giây 5", var=("Chạm", 5)), twice=1),
@@ -184,6 +240,7 @@ def set_fullscreen(on):
 def load(file):
     import base64
 
+    HIT_POINTS.clear()
     data = base64.b64encode(Path(file).read_bytes()).decode()
     page.evaluate(
         """async data=>{await vm.loadProject(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer); vm.emitWorkspaceUpdate();vm.runtime.requestRedraw()}""",
@@ -212,10 +269,75 @@ def pos(name):
     )
 
 
+# Điểm đặc đã tìm, theo tên và chỗ đứng. Tám lần bấm đồng hồ không quét lại.
+HIT_POINTS = {}
+
+
 def hit_name(name):
-    x, y, _ = pos(name)
-    bb = canvas
-    page.mouse.click(bb["x"] + bb["width"] * (240 + x) / 480, bb["y"] + bb["height"] * (180 - y) / 360)
+    # Tâm trang phục Pixar thường trong suốt. Bấm đúng điểm ảnh mà Scratch pick nhận ra nhân vật.
+    x, y, wear = pos(name)
+    key = (name, x, y, wear)
+    point = HIT_POINTS.get(key)
+    if point is None:
+        point = page.evaluate(
+            """([name, x, y]) => {
+              const r = vm.runtime.renderer;
+              const t = vm.runtime.targets.find(s => s.getName() === name);
+              const id = t.drawableID;
+              const c = document.querySelector('canvas');
+              const rect = c.getBoundingClientRect();
+              const w = c.clientWidth, h = c.clientHeight;
+              const pixel = (sx, sy) => {
+                const idealX = w * (240 + sx) / 480;
+                const idealY = h * (180 - sy) / 360;
+                let px = Math.round(idealX), py = Math.round(idealY);
+                for (let d = 0; d < 6; d++) {
+                  let done = false;
+                  for (const cand of [Math.round(idealX) - d, Math.round(idealX) + d]) {
+                    if (Math.round(480 * (cand / w - 0.5)) === sx) { px = cand; done = true; break; }
+                  }
+                  if (done) break;
+                }
+                for (let d = 0; d < 6; d++) {
+                  let done = false;
+                  for (const cand of [Math.round(idealY) - d, Math.round(idealY) + d]) {
+                    if (Math.round(-360 * (cand / h - 0.5)) === sy) { py = cand; done = true; break; }
+                  }
+                  if (done) break;
+                }
+                return [px, py];
+              };
+              const accepts = (sx, sy) => {
+                const [px, py] = pixel(sx, sy);
+                return r.pick(px, py) === id ? [rect.left + px, rect.top + py] : null;
+              };
+              const center = accepts(x, y);
+              if (center) return center;
+              const b = r.getBounds(id);
+              const y0 = Math.max(-179, Math.ceil(b.bottom) + 4);
+              const y1 = Math.min(179, Math.floor(b.top) - 4);
+              const x0 = Math.max(-239, Math.ceil(b.left) + 4);
+              const x1 = Math.min(239, Math.floor(b.right) - 4);
+              let edge = null;
+              for (let step = 4; step <= 80; step += 4) {
+                for (let py = y - step; py <= y + step; py += 4) {
+                  for (let px = x - step; px <= x + step; px += 4) {
+                    if (Math.abs(px - x) !== step && Math.abs(py - y) !== step) continue;
+                    if (px < x0 || px > x1 || py < y0 || py > y1) continue;
+                    const [cx, cy] = pixel(px, py);
+                    if (!r.drawableTouching(id, cx, cy)) continue;
+                    if (!edge) edge = [rect.left + cx, rect.top + cy];
+                    if (r.pick(cx, cy) === id) return [rect.left + cx, rect.top + cy];
+                  }
+                }
+              }
+              return edge || [rect.left + pixel(x, y)[0], rect.top + pixel(x, y)[1]];
+            }""",
+            [name, x, y],
+        )
+        point = (float(point[0]), float(point[1]))
+        HIT_POINTS[key] = point
+    page.mouse.click(point[0], point[1])
 
 
 def wait_say(text):
@@ -297,13 +419,13 @@ def drag_path(path, code=None):
         if code and i == 1:
             shot(code, "mid")
     page.mouse.up()
-    pump(40)
+    pump(70)
 
 
 def do_clicks(names, code=None):
     for i, name in enumerate(names):
         hit_name(name)
-        pump(20)
+        pump(70)
         if code and i == 0:
             shot(code, "mid")
 
@@ -316,6 +438,9 @@ def expect_now(code, who, trial):
         assert xy[1] == trial["y"], (code, "lần", xy, trial)
     if "wear" in trial:
         assert xy[2] == trial["wear"], (code, "lần", xy, trial)
+    if "var" in trial:
+        key, num = trial["var"]
+        assert int(value(key)) == num, (code, "lần", key, value(key), num)
     assert trial["say"] in said(), (code, said(), trial["say"])
 
 

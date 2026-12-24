@@ -36,28 +36,47 @@ makeLesson("S124", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Phách"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "tempo",
-            120
-          ],
-          [
-            "send",
-            "Nhịp"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "tempo",
+                120
+              ],
+              [
+                "send",
+                "Nhịp"
+              ]
+            ]
           ]
         ]
       ]
@@ -70,13 +89,11 @@ makeLesson("S124", {
       ],
       [
         "repeat",
-        2,
         [
-          [
-            "add",
-            "Phách",
-            1
-          ],
+          "var",
+          "Phách"
+        ],
+        [
           [
             "note",
             60,
@@ -98,12 +115,31 @@ makeLesson("S124", {
         -10
       ],
       [
-        "send",
-        "Khép"
-      ],
-      [
-        "say",
-        "Khép chân"
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Phách"
+          ],
+          2
+        ],
+        [
+          [
+            "send",
+            "Khép"
+          ],
+          [
+            "say",
+            "Khép chân"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Ô cụt"
+          ]
+        ]
       ]
     ],
     [
@@ -168,6 +204,17 @@ makeLesson("S124", {
     [
       2,
       [
+        "click"
+      ],
+      [
+        "add",
+        "Phách",
+        1
+      ]
+    ],
+    [
+      2,
+      [
         "receive",
         "Nhẹ"
       ],
@@ -201,32 +248,17 @@ makeLesson("S124", {
     {
       "path": [
         2,
-        2
+        4,
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "repeat",
-        1,
+        "=",
         [
-          [
-            "add",
-            "Phách",
-            1
-          ],
-          [
-            "note",
-            60,
-            0.25
-          ],
-          [
-            "dx",
-            30
-          ],
-          [
-            "send",
-            "Nhẹ"
-          ]
-        ]
+          "var",
+          "Phách"
+        ],
+        3
       ]
     }
   ],
@@ -237,11 +269,12 @@ makeLesson("S124", {
     "other": 70,
     "Phách": 2,
     "Nhẹ": 2,
+    "Khóa": 1,
     "notes": 4,
     "say": "Khép chân",
     "tempo": 120
   },
-  "hint": "Bớt một phách:Đổi số lần lặp từ 2 thành 1.",
+  "hint": "Bớt một phách:Đổi mốc khép chân từ 2 thành 3.",
   "positions": [
     [
       -90,
@@ -268,12 +301,79 @@ makeLesson("S124", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Phách mạnh thì chân trái bước với nốt trầm. Phách nhẹ thì chân phải bước với nốt cao. Hết ô nhịp, hai bạn khép chân.",
+    "taps": 1,
+    "guide": "Bấm Trống để chọn số phách. Hai phách thì chân trái và chân phải bước rồi khép. Một phách thì ô cụt. Chưa chọn thì chưa bước.",
     "call": "Hai bạn khép chân cuối ô nhịp",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -90,
+          "startX": -90,
+          "other": 70,
+          "Phách": 2,
+          "Nhẹ": 2,
+          "Khóa": 1,
+          "notes": 4,
+          "say": "Khép chân",
+          "tempo": 120
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -90,
+          "startX": -90,
+          "other": 94,
+          "Phách": 1,
+          "Nhẹ": 1,
+          "Khóa": 1,
+          "notes": 2,
+          "say": "Ô cụt",
+          "tempo": 120
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -90,
+          "startX": -90,
+          "other": 70,
+          "Phách": 0,
+          "Nhẹ": 0,
+          "Khóa": 0,
+          "notes": 0,
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   },
   "music": true
 });

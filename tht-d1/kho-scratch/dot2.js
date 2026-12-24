@@ -1598,7 +1598,7 @@ Object.assign(criteria, {
     "Chuông chỉ kêu khi chạm mốc",
     "Cả lớp nghe một hồi",
     "Gọi giờ học · dời kim khỏi mốc",
-    "Đưa giờ về 7 để chuông im."
+    "Đổi mốc giờ từ 8 thành 9 để đúng tám lần bấm vẫn chưa tới."
   ],
   "S117": [
     "Hai nốt đầu ngắn hơn nốt cuối",
@@ -1612,7 +1612,7 @@ Object.assign(criteria, {
     "Phách nhẹ thuộc chân phải",
     "Hai bạn khép chân cuối ô",
     "Bước theo nhịp · bớt một phách",
-    "Lặp một lần thay vì hai để ô nhịp cụt."
+    "Đổi mốc khép chân từ 2 thành 3 để hai phách bị coi là ô cụt."
   ],
   "S133": [
     "Đọc bắt đầu từ nốt cuối sách",
@@ -1654,14 +1654,14 @@ Object.assign(criteria, {
     "Hai đầu dọc cách tâm khác nhau",
     "Cả hai thanh chéo được vẽ",
     "Diều giấy · lệch một đầu ngang",
-    "Đổi đầu phải từ 60 thành 50 để thanh ngang mất cân."
+    "Đổi đầu trái từ 60 thành 50 để thanh ngang mất cân."
   ],
   "S193": [
     "Hàng sau lệch nửa ô so với hàng trước",
     "Ô chạm biên không được tính",
     "Ba ô kín nằm trọn trong tổ",
     "Tổ ong · thu hẹp biên",
-    "Đổi biên từ 40 thành 28 để chỉ còn ô giữa."
+    "Đổi bán kính ô từ 12 thành 20 để chỉ còn ô giữa."
   ],
   "S211": [
     "Số liền sau bằng gốc cộng một",
