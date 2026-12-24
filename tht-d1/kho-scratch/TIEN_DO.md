@@ -8,6 +8,8 @@ Nhánh `grok/kho-scratch-dot-2b` tách từ Đợt 2A. Đang làm lô 2B. PR c�
 
 ### Lô 2B · Cụm 1 · 10 bài
 
+Mốc: `9ef5ef93600c143a93dd31808b794865721aa967`.
+
 S012, S018, S025, S034, S044, S062, S068, S075, S084, S094.
 
 - `node test.cjs` trên 160 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 208 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
