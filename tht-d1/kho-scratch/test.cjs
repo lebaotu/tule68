@@ -282,7 +282,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     last = '',
     sounds = 0;
   const lines = [],
+    lineStyles = [],
     log = [];
+  const trueLineStyle = ['S147','S179','S180','S181','S188','S189'].includes(p.id);
   r.on('SAY', (_, type, s) => {
     if (s) {
       last = String(s);
@@ -328,10 +330,14 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       updateDrawableSkinId() {},
       penPoint() {},
       penClear() {
-        lines.length = 0;
+        lines.length = 0; lineStyles.length = 0;
       },
       penLine(...args) {
         lines.push(args.slice(2));
+        if (trueLineStyle) {
+          const c = Array.from(args[1].color4f).slice(0,3).map(n=>Math.max(0,Math.min(255,Math.round(n*255))).toString(16).padStart(2,'0')).join('');
+          lineStyles.push(['#'+c,args[1].diameter]);
+        }
       },
       draw() {},
     };
@@ -378,8 +384,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         t.effects.color,
       ]),
     lines: lines.map((row) => row.map(Math.round)),
-    note: /^(Bấm|Chuẩn bị)|[?]$/.test(last) ? '' : last,
-    vars: (lesson.vars || [])
+    ...(trueLineStyle ? {lineStyles: lineStyles.map(row=>row.slice())} : {}),
+    note: p.id==='S146'||/^(Bấm|Chuẩn bị)|[?]$/.test(last) ? '' : last,
+    vars: (p.id==='S146' ? (lesson.vars||[]).filter(v=>!(lesson.hiddenVars||[]).includes(v)) : (lesson.vars || []))
       .slice(0, 3)
       .map((k) => k + ' ' + (+value(k) === +value(k) ? Math.round(value(k) * 100) / 100 : value(k))),
   });
@@ -400,7 +407,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     maxList = 0;
     sounds = 0;
     // S151 phải tự xóa nét của lượt trước bằng lệnh Bút vẽ.
-    if (p.id !== 'S151') lines.length = 0;
+    if (p.id !== 'S151') {lines.length = 0; lineStyles.length = 0;}
     last = '';
     log.length = 0;
     const before = frame();
@@ -570,7 +577,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherWear: b?.currentCostume + 1,
             petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
             thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthDir:e?.direction,fourthVisible:Number(d?.visible),fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,fifthBrightness:e?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
-            other: b?.x,
+            other: b?.x, otherDir:b?.direction, fourthY:d?.y,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
             say: last,
@@ -679,7 +686,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         });
         for (const g of l.round.gestures.slice(1)) {
           notes = 0;
-          lines.length = 0;
+          lines.length = 0; lineStyles.length = 0;
           last = '';
           vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
           vm.greenFlag();

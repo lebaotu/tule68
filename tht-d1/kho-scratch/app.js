@@ -69,8 +69,13 @@ function picture(p, n) {
   const stage = p.n ? pixarStage(p, frame.back === 1) : scene(p.index, frame.back);
   const lines = frame.lines
     .map(
-      ([x, y, u, v]) =>
-        `<path d="M${240 + x} ${180 - y}L${240 + u} ${180 - v}" stroke="#1948b9" stroke-width="6" stroke-linecap="round"/>`,
+      ([x, y, u, v], i) => {
+        // New frames preserve measured Pen colors. Older frames keep their original presentation.
+        const [c,w] = frame.lineStyles?.[i] || [];
+        const stroke = /^#[0-9a-f]{6}$/i.test(c||'') ? c : '#1948b9';
+        const width = Number.isFinite(w) ? Math.min(20,Math.max(3,w)) : 6;
+        return `<path d="M${240 + x} ${180 - y}L${240 + u} ${180 - v}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
+      },
     )
     .join('');
   const order = ([i]) => l?.layers?.[i] ?? i;

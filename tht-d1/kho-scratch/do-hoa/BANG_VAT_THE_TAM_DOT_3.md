@@ -156,3 +156,17 @@ S414 chiều dài mặt nước phải cắt đúng hai thành, không gắn chu
 | co / bac / sach / thu / dem | Cờ / Cầu thang / Sách / Thư / Cửa | giữ khung cũ | giữ tâm | giữ vùng bấm cố định, không đổi logic và thứ tự trang phục | S027/S038/S078/S090/S091 | Dùng lại |
 
 S037 phải giữ tâm cánh đúng cuống, không cắt sprite thành cánh hướng tâm khác. S038 giữ 5 hàng bảng đoạn hiển thị trọn và cờ không che xe. S039 giữ tâm Phao trùng nét bờ; xét tâm thuyền, không thay hình làm lệch tâm. S046 ba trạm không ghi phút cố định, bảng là thời gian đến / độ lệch. S077 hoa nở hiện riêng trên Mầm cây. S078 phải đọc đủ danh sách năm trang. S091 cửa ở cuối hành lang, phải đọc được nhãn phòng và trạng thái sáng. Hình tạm; không thay các hình M đã duyệt, không thêm âm thanh.
+
+## Đợt 4A — checkpoint 2, nhóm 3/4
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| mat-dong-ho / kim-dai | Mặt đồng hồ / Kim dài | 146×146 | 73,73 | đồng tâm; kim chỉ 12/3/6/9 theo hướng thật, mặt đứng yên | S116 | Dùng tạm 3B |
+| la-dau-rieng / la-giua-rieng / la-cao-rieng | Lá 1/2/3 | 96×60 | 48,30 | ba lá số lớn, vùng bấm riêng, giữ tâm đúng tọa độ tuyến | S146 | Tạm, chờ M |
+| the-one / the-two / the-three | Thẻ 1/2/3 | 82×60 | 41,30 | ba thẻ bấm riêng; độ dài tương ứng 35/70/105 | S147 | Dùng tạm 3B |
+| nut-xoa-rieng | Nút xóa | 88×60 | 44,30 | nhãn Xóa, không nhầm nút Chạy | S148 | Tạm, chờ M |
+| moc-trai-rieng / moc-phai-rieng | Mốc trái/phải | 68×74 | 34,37 | chữ T/P trên đĩa đặc chính tâm; kéo thật theo x, giữ tâm trùng dây | S179 | Tạm, chờ M |
+| nuoc-dot-ba / phao | Giọt nước / Phao | như các lô trước | giữ tâm | S181 giọt là tâm vòng; phao cách tâm đúng 60. S189 phao tại x=150, kéo theo y, không che nét phản chiếu ở giữa | S181/S189 | Dùng lại tạm |
+| the-o-rieng | Thẻ ô | 88×60 | 44,30 | nhãn 40/50, không nhầm số 5, nút đặt ngoài đường kéo Mốc | S188 | Tạm, chờ M |
+
+S115 dùng Đèn + Bạn nhỏ (không dùng thẻ có chữ số 5 cố định để biểu thị hai trạng thái). S116 kim và mặt số tách riêng, giữ đúng tâm và hướng gốc; S146 không che lá số 3 bởi bảng, về cờ xanh Ếch trở lại bờ. S147 ba thẻ tách riêng, đường khung ở y=35 và đường tiến y=0, tránh bảng kết quả. S148 dữ liệu thời gian trực quan, không phụ thuộc loa; nút Xóa riêng. S179 đĩa T/P phải đặc tại tâm, Pen đổi màu xen kẽ. S180 xe 3D giữ hướng hình đứng; điểm tâm đi đúng đường cong Pen, hình top-down có thể thay sau nếu M duyệt. S188 mốc kéo ở x>=0, nút 40/50 ngoài vùng kéo, bút sáng. S189 phao đặt bên phải ở x=150 để không che ba mức đối xứng. Các hình bổ sung chỉ tạm, không thay bộ hình đã duyệt và không tạo âm thanh.

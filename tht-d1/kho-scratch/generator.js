@@ -1,6 +1,7 @@
 // Mỗi hàng khai báo mã Scratch, nhãn hiển thị và các đầu vào theo thứ tự.
 const menus = {
   COSTUME: 'looks_costume',
+  COLOR_PARAM: 'pen_menu_colorParam',
   TOWARDS: 'motion_pointtowards_menu',
   TO: 'motion_glideto_menu',
   BACKDROP: 'looks_backdrops',
@@ -67,6 +68,7 @@ const spec = {
   clear: ['pen_clear', 'Xóa tất cả'],
   up: ['pen_penUp', 'nhấc bút'],
   down: ['pen_penDown', 'đặt bút'],
+  penHue: ['pen_changePenColorParamBy', 'thay đổi màu của bút một lượng %2', 'COLOR_PARAM', 'VALUE'],
   penColor: ['pen_setPenColorToColor', 'đặt màu bút %1', 'COLOR'],
   width: ['pen_setPenSizeTo', 'đặt kích thước bút vẽ bằng %1', 'SIZE'],
   ask: ['sensing_askandwait', 'hỏi %1 và đợi', 'QUESTION'],
@@ -453,6 +455,7 @@ function describe(row) {
             _myself_: 'bản thân tôi',
             _mouse_: 'chuột',
             COLOR: 'màu',
+            sqrt: 'căn bậc hai',
           }[arg] ?? arg);
     })
     .replace('⚑', 'cờ xanh');
