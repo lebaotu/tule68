@@ -17,6 +17,17 @@ S012, S018, S025, S034, S044, S062, S068, S075, S084, S094.
 - Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-10/`.
 - Không thêm mã vật tạm mới. bong dùng thêm ở S025. sach dùng thêm ở S062 và S094. moc, truong, thu, dem là đồ đã có, không sửa SVG.
 
+### Lô 2B · Cụm 2 · 10 bài
+
+Mốc: `0866f7bd652eb1f8182470ef5a61feb25d812389`.
+
+S112, S118, S125, S134, S144, S162, S169, S175, S184, S194.
+
+- `node test.cjs` trên 170 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 218 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 3 và nhóm 4: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{2,3}.pdf`.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-20/`.
+- Vật tạm mới: phao cho S118, trạng thái Tạm — An/M thay hình, chưa nghiệm thu. trong-nhac dùng thêm ở S112 và S144. hoa dùng thêm ở S162 và S194. moc, tram là đồ đã có, không sửa SVG.
+
 Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`. Mốc lô 3: `c52d90a6d03974c201ae6df01e41661788ed31dd`. Mốc lô 4: `c797e1e191b52194a2c7ec3cf040dde521c58f13`. Mốc lô 5: `4c9176497ec6e2e4e955b068e5ce45a52c4147d0`.
 
 ### Hồi quy sau khi tích hợp main e2d7dc5
