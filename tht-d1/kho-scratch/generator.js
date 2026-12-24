@@ -24,6 +24,7 @@ const spec = {
   param: ['argument_reporter_string_number', '%1', '#VALUE'],
   def: ['procedures_definition', 'định nghĩa %1 %2', 'custom_block', 'label'],
   use: ['procedures_call', '%1 %2', 'procedure', 'arg'],
+  volume: ['sound_setvolumeto', 'đặt âm lượng thành %1 %', 'VOLUME'],
   note: ['music_playNoteForBeats', 'phát nốt %1 trong %2 nhịp', 'NOTE', 'BEATS'],
   rest: ['music_restForBeats', 'nghỉ %1 nhịp', 'BEATS'],
   tempo: ['music_setTempo', 'đặt nhịp độ bằng %1', 'TEMPO'],
@@ -345,7 +346,15 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
           isDiscrete: true,
         });
       }
-      for (const [v, values] of Object.entries(lesson.lists || {})) target.lists[listId(v)] = [v, values];
+      for (const [v, values] of Object.entries(lesson.lists || {})) {
+        const id = listId(v);
+        target.lists[id] = [v, values];
+        const layout = lesson.visibleLists?.[v];
+        if (layout) {
+          const [x,y,width,height] = layout;
+          monitors.push({id,mode:'list',opcode:'data_listcontents',params:{LIST:v},spriteName:null,value:values.slice(),x,y,width,height,visible:true});
+        }
+      }
     } else {
       const [x, y] = lesson.positions?.[i - 1] || [0, 0];
       Object.assign(target, {

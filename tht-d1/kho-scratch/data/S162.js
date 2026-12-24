@@ -6,110 +6,105 @@ makeLesson("S162", {
         "flag"
       ],
       [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
         "clear"
       ],
       [
-        "say",
-        "Kéo cánh"
+        "loop",
+        [
+          [
+            "either",
+            [
+              "pressed"
+            ],
+            [
+              [
+                "down"
+              ],
+              [
+                "go",
+                [
+                  "mx"
+                ],
+                [
+                  "my"
+                ]
+              ]
+            ],
+            [
+              [
+                "go",
+                -20,
+                0
+              ],
+              [
+                "up"
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "down"
-          ],
-          [
-            "go",
-            10,
-            40
-          ],
-          [
-            "go",
-            40,
-            0
-          ],
-          [
-            "go",
-            -20,
-            0
-          ],
-          [
-            "say",
-            "Khép cánh"
-          ]
-        ]
+        "clear"
       ]
     ],
     [
       1,
       [
         "flag"
-      ]
-    ],
-    [
-      2,
+      ],
       [
-        "flag"
+        "say",
+        "Kéo rồi thả"
       ]
     ]
   ],
-  "vars": [
-    "Khóa"
-  ],
+  "vars": [],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
+        0,
+        3,
         1,
-        2,
-        2,
-        4
-      ],
-      "kind": "variable",
-      "wrong": [
-        "go",
-        40,
         0
+      ],
+      "kind": "condition",
+      "wrong": [
+        "if",
+        [
+          "pressed"
+        ],
+        [
+          [
+            "down"
+          ],
+          [
+            "go",
+            [
+              "mx"
+            ],
+            [
+              "my"
+            ]
+          ]
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "x": -20,
     "y": 0,
-    "startX": -20,
-    "lines": 3,
-    "say": "Khép cánh"
+    "say": "Kéo rồi thả"
   },
-  "hint": "Không khép đầu:Đổi điểm khép từ x −20 thành x 40.",
+  "hint": "Không khép:Thiếu nhánh khi thả chuột.",
   "positions": [
     [
       -20,
@@ -121,7 +116,7 @@ makeLesson("S162", {
     ],
     [
       0,
-      -50
+      -80
     ]
   ],
   "upright": true,
@@ -136,12 +131,106 @@ makeLesson("S162", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. Vẽ cung đi qua đỉnh rồi cung về thẳng. Hai cung chung đầu gốc và đầu cánh thì một cánh khép.",
+    "taps": 1,
+    "guide": "Giữ chuột trên Bút vẽ, kéo qua một đỉnh đến đầu cánh rồi vòng về gần gốc ở phía kia. Khi thả, bút khép nét về gốc (-20,0). Bấm Hoa để xóa và thử cánh khác.",
     "call": "Khép được một cánh hoa",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                -20,
+                0
+              ],
+              [
+                10,
+                40
+              ],
+              [
+                70,
+                0
+              ],
+              [
+                10,
+                -30
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "x": -20,
+          "y": 0,
+          "say": "Kéo rồi thả"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                -20,
+                0
+              ],
+              [
+                0,
+                55
+              ],
+              [
+                100,
+                0
+              ],
+              [
+                0,
+                -45
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "x": -20,
+          "y": 0,
+          "say": "Kéo rồi thả"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                -20,
+                0
+              ],
+              [
+                0,
+                20
+              ],
+              [
+                40,
+                0
+              ],
+              [
+                0,
+                -20
+              ]
+            ]
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "x": -20,
+          "y": 0
+        }
+      }
+    ]
   },
   "pen": true
 });

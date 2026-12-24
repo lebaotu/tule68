@@ -472,7 +472,12 @@ def shot(code, name):
 
 
 def start():
-    page.evaluate("window.said=[]")
+    page.evaluate("""()=>{window.said=[];window.penLines=[];window.noteEvents=[];const r=vm.runtime.renderer;
+    const rt=vm.runtime, note=rt._primitives.music_playNoteForBeats;
+    if(note&&!note._dNoteHook){ const wrapped=(...args)=>{if(!args[1].stackFrame.timer)window.noteEvents.push({pitch:args[0].NOTE,volume:args[1].target.volume,at:rt.currentMSecs});return note(...args)};wrapped._dNoteHook=true;rt._primitives.music_playNoteForBeats=wrapped;}
+    if(!r._dPenHook){ const line=r.penLine.bind(r),clear=r.penClear.bind(r);
+    r.penLine=(...args)=>{window.penLines.push(args.slice(2));return line(...args)};
+    r.penClear=(...args)=>{window.penLines=[];return clear(...args)};r._dPenHook=true;}}""")
     page.locator("img[class*=green-flag]").first.click()
     page.wait_for_timeout(350)
 
@@ -816,7 +821,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094'}
+D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -830,7 +835,7 @@ def d2b_state(names,startx):
      const v=Object.values(r.getTargetForStage().variables);
      let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
        thirdX:c?.x,thirdY:c?.y,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
-       startX,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(',')};
+       startX,dir:a.direction,lines:window.penLines.length,notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(',')};
      for(const o of v) if(o.type==='')s[o.name]=o.value;
      return s
     }""",[names,startx])
@@ -882,6 +887,24 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
+                if code=='S112' and gesture['expect'].get('notes')==2:
+                    events=page.evaluate('window.noteEvents')
+                    assert [(int(e['pitch']),e['volume']) for e in events]==[(48,100),(72,35)],(code,events)
+                if code=='S144' and gesture['expect'].get('Sáng')==1:
+                    events=page.evaluate('window.noteEvents')
+                    assert len(events)==4 and abs(events[0]['at']-events[1]['at'])<=34,(code,events)
+                    page.wait_for_timeout(450) # allow the visible Scratch list monitor to repaint
+                if code=='S169':
+                    import math
+                    lines=page.evaluate('window.penLines')
+                    assert len(lines)==3 and all(abs(math.hypot(x1-x0,y1-y0)-gesture['expect']['Dài'])<0.11 for x0,y0,x1,y1 in lines),(code,lines)
+                if code=='S194':
+                    lines=page.evaluate('window.penLines')
+                    assert all(abs(line[-2])<0.11 and abs(line[-1])<0.11 for line in lines[3::4]),(code,lines)
+                if code=='S162' and len(gesture['steps'])==1:
+                    path=page.evaluate('window.penLines')
+                    assert len(path)>3 and abs(path[-1][-2]+20)<0.11 and abs(path[-1][-1])<0.11,(code,path)
+                    assert any(line[-1]>10 for line in path) and any(line[-1]<-10 for line in path),(code,path)
                 if code=='S062' and gesture['expect'].get('Chữ')==2:
                     log=said()
                     assert log.index('Tin') < log.index('Tin học'), (code,log)

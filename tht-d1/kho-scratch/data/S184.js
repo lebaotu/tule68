@@ -3,188 +3,16 @@ makeLesson("S184", {
     [
       0,
       [
-        "receive",
-        "Nối"
-      ],
-      [
-        "set",
-        "Chéo",
-        0
-      ],
-      [
-        "set",
-        "Thẳng",
-        0
-      ],
-      [
-        "up"
-      ],
-      [
-        "go",
-        0,
-        0
-      ],
-      [
-        "down"
-      ],
-      [
-        "repeat",
-        2,
-        [
-          [
-            "set",
-            "CònX",
-            [
-              "-",
-              [
-                "var",
-                "Bx"
-              ],
-              [
-                "pos"
-              ]
-            ]
-          ],
-          [
-            "set",
-            "CònY",
-            [
-              "-",
-              [
-                "var",
-                "By"
-              ],
-              [
-                "height"
-              ]
-            ]
-          ],
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "CònX"
-              ],
-              0
-            ],
-            [
-              [
-                "dy",
-                40
-              ],
-              [
-                "add",
-                "Thẳng",
-                1
-              ]
-            ],
-            [
-              [
-                "either",
-                [
-                  "=",
-                  [
-                    "var",
-                    "CònY"
-                  ],
-                  0
-                ],
-                [
-                  [
-                    "dx",
-                    40
-                  ],
-                  [
-                    "add",
-                    "Thẳng",
-                    1
-                  ]
-                ],
-                [
-                  [
-                    "go",
-                    [
-                      "+",
-                      [
-                        "pos"
-                      ],
-                      40
-                    ],
-                    [
-                      "+",
-                      [
-                        "height"
-                      ],
-                      40
-                    ]
-                  ],
-                  [
-                    "add",
-                    "Chéo",
-                    1
-                  ]
-                ]
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "up"
-      ],
-      [
-        "push",
-        [
-          "var",
-          "Chéo"
-        ],
-        "Dãy"
-      ],
-      [
-        "send",
-        "Đếm"
-      ],
-      [
-        "either",
-        [
-          ">",
-          [
-            "var",
-            "Chéo"
-          ],
-          0
-        ],
-        [
-          [
-            "say",
-            [
-              "join",
-              "Chéo ",
-              [
-                "var",
-                "Chéo"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Chưa chéo"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
         "flag"
       ],
       [
         "set",
-        "Khóa",
+        "Ax",
+        0
+      ],
+      [
+        "set",
+        "Ay",
         0
       ],
       [
@@ -208,27 +36,85 @@ makeLesson("S184", {
         0
       ],
       [
-        "wipe",
-        "Dãy"
-      ],
-      [
         "clear"
       ],
       [
         "up"
       ],
       [
-        "dir",
-        90
-      ],
-      [
         "go",
         0,
         0
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Ax",
+        [
+          "-",
+          40,
+          [
+            "var",
+            "Ax"
+          ]
+        ]
       ],
       [
         "say",
-        "Chọn hai ô"
+        [
+          "join",
+          "Đầu x=",
+          [
+            "var",
+            "Ax"
+          ]
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Bx",
+        [
+          "-",
+          200,
+          [
+            "var",
+            "Bx"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "By",
+        [
+          "-",
+          120,
+          [
+            "var",
+            "By"
+          ]
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Đích x=",
+          [
+            "var",
+            "Bx"
+          ]
+        ]
       ]
     ],
     [
@@ -237,24 +123,142 @@ makeLesson("S184", {
         "click"
       ],
       [
-        "if",
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "go",
         [
-          "=",
+          "var",
+          "Ax"
+        ],
+        [
+          "var",
+          "Ay"
+        ]
+      ],
+      [
+        "set",
+        "Chéo",
+        0
+      ],
+      [
+        "set",
+        "Thẳng",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "down"
+      ],
+      [
+        "repeat",
+        [
+          "/",
           [
-            "var",
-            "Khóa"
+            "-",
+            [
+              "var",
+              "Bx"
+            ],
+            [
+              "var",
+              "Ax"
+            ]
           ],
-          0
+          40
         ],
         [
           [
             "set",
-            "Khóa",
-            1
+            "CònY",
+            [
+              "-",
+              [
+                "var",
+                "By"
+              ],
+              [
+                "height"
+              ]
+            ]
           ],
           [
-            "send",
-            "Nối"
+            "either",
+            [
+              ">",
+              [
+                "var",
+                "CònY"
+              ],
+              0
+            ],
+            [
+              [
+                "go",
+                [
+                  "+",
+                  [
+                    "pos"
+                  ],
+                  40
+                ],
+                [
+                  "+",
+                  [
+                    "height"
+                  ],
+                  40
+                ]
+              ],
+              [
+                "add",
+                "Chéo",
+                1
+              ]
+            ],
+            [
+              [
+                "dx",
+                40
+              ],
+              [
+                "add",
+                "Thẳng",
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "up"
+      ],
+      [
+        "push",
+        [
+          "var",
+          "Chéo"
+        ],
+        "Dãy"
+      ],
+      [
+        "send",
+        "Đếm"
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Chéo ",
+          [
+            "var",
+            "Chéo"
           ]
         ]
       ]
@@ -302,55 +306,60 @@ makeLesson("S184", {
     ]
   ],
   "vars": [
-    "Khóa",
+    "Ax",
+    "Ay",
     "Bx",
     "By",
-    "CònX",
-    "CònY",
     "Chéo",
     "Thẳng",
     "Biển",
-    "Giờ"
+    "Giờ",
+    "CònX",
+    "CònY"
   ],
   "lists": {
     "Dãy": []
   },
   "hiddenVars": [
-    "Khóa",
     "CònX",
     "CònY"
   ],
   "bugs": [
     {
       "path": [
+        3,
+        9,
+        2,
         1,
-        4
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "By",
+        "<",
+        [
+          "var",
+          "CònY"
+        ],
         0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Bx": 80,
-    "By": 40,
-    "Chéo": 1,
+    "Ax": 0,
+    "Bx": 120,
+    "By": 80,
+    "Chéo": 2,
     "Thẳng": 1,
-    "Biển": 1,
+    "Biển": 2,
     "Giờ": 1,
-    "list": "1",
-    "lines": 2,
-    "say": "Chéo 1",
-    "x": 80,
-    "y": 40,
-    "startX": 0
+    "x": 120,
+    "y": 80,
+    "lines": 3,
+    "list": "2",
+    "say": "Chéo 2"
   },
-  "hint": "Hạ ô đích:Đổi tâm dọc của ô đích từ 40 thành 0.",
+  "hint": "Sai hướng:Đảo dấu so sánh CònY.",
   "positions": [
     [
       0,
@@ -383,12 +392,92 @@ makeLesson("S184", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. Nối ô (0, 0) với ô (2, 1). Khi còn lệch cả hai phía thì kẻ một đoạn chéo 40. Hết một phía thì đi thẳng. Đếm số đoạn chéo.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số để đổi ô đầu giữa (0,0) và (40,0); bấm Đồng hồ đổi ô đích giữa (80,40) và (120,80). Bấm Bút vẽ để nối. Lúc còn lệch cả hai phía, đi chéo 40; sau đó đi thẳng và đếm.",
     "call": "Đếm số đoạn chéo đã kẻ",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Ax": 0,
+          "Bx": 120,
+          "By": 80,
+          "Chéo": 2,
+          "Thẳng": 1,
+          "Biển": 2,
+          "Giờ": 1,
+          "x": 120,
+          "y": 80,
+          "lines": 3,
+          "list": "2",
+          "say": "Chéo 2"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Ax": 40,
+          "Bx": 80,
+          "By": 40,
+          "Chéo": 1,
+          "Thẳng": 0,
+          "Biển": 1,
+          "Giờ": 0,
+          "x": 80,
+          "y": 40,
+          "lines": 1,
+          "list": "1",
+          "say": "Chéo 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Ax": 40,
+          "Bx": 120,
+          "By": 80,
+          "Chéo": 2,
+          "Thẳng": 0,
+          "Biển": 2,
+          "Giờ": 0,
+          "x": 120,
+          "y": 80,
+          "lines": 2,
+          "list": "2",
+          "say": "Chéo 2"
+        }
+      }
+    ]
   },
   "dense": true,
   "pen": true

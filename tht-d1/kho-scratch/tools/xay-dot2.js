@@ -155,6 +155,7 @@ function runBlock(state, row) {
   } else if (op === 'wipe') state.lists[a] = [];
   else if (op === 'push') state.lists[b].push(evalExpr(state, a));
   else if (op === 'note') state.notes += 1;
+  else if (op === 'volume') { /* Existing notes retain pitch and durations. */ }
   else if (op === 'rest') state.rests += 1;
   else if (op === 'tempo') state.tempo = num(evalExpr(state, a));
   else if (op === 'clear') state.lines = [];
@@ -8144,7 +8145,7 @@ function checkLesson(lesson) {
   const have = lesson.pixar[0].filter((n) => n.startsWith('@'));
   if (JSON.stringify(codes) !== JSON.stringify(have))
     throw new Error(lesson.id + ' mã vật thể ' + have.join(', ') + ' khác ' + codes.join(', '));
-  if (lesson.scripts.length < (['S261','S411'].includes(lesson.id) ? 3 : 4) || lesson.scripts.length > 10)
+  if (lesson.scripts.length < (['S261','S411','S162'].includes(lesson.id) ? 3 : 4) || lesson.scripts.length > 10)
     throw new Error(lesson.id + ' có ' + lesson.scripts.length + ' chồng lệnh');
   if (lesson.gestures?.some(g => g.kind === 'timeline')) {
     // Concurrent hats and glide timing are tested by test.cjs on actual generated SB3.
@@ -8243,6 +8244,7 @@ function emit() {
           }
         : { mode: 'click', target: 0, taps: 2, guide: lesson.guide, call: row[9], alt: 4 },
     };
+    if (lesson.visibleLists) body.visibleLists = lesson.visibleLists;
     if (lesson.printBreak) body.printBreak = lesson.printBreak;
     if (lesson.dense) body.dense = true;
     if (lesson.printCompact) body.printCompact = true;
@@ -8622,6 +8624,212 @@ const fixesD = {
   hint:'Sai dấu đỉnh 2:Đổi phép lấy số đối x2 thành giữ nguyên.'
  };
 }
+// D: interactive geometry, groups 3–4. All existing artwork is retained.
+Object.assign(fixesD,{
+ S162:{
+  positions:[[-20,0],[100,36],[0,-80]],
+  vars:[],hiddenVars:[],
+  guide:'Giữ chuột trên Bút vẽ, kéo qua một đỉnh đến đầu cánh rồi vòng về gần gốc ở phía kia. Khi thả, bút khép nét về gốc (-20,0). Bấm Hoa để xóa và thử cánh khác.',
+  scripts:[
+   [0,['flag'],['clear'],['loop',[['either',['pressed'],[['down'],['go',['mx'],['my']]],[['go',-20,0],['up']]]]]],
+   [2,['click'],['clear']],
+   [1,['flag'],['say','Kéo rồi thả']]
+  ],
+  gestures:[
+   {kind:'timeline',steps:[{drag:[[-20,0],[10,40],[70,0],[10,-30]]}],expect:{x:-20,y:0,say:'Kéo rồi thả'}},
+   {kind:'timeline',steps:[{drag:[[-20,0],[0,55],[100,0],[0,-45]]}],expect:{x:-20,y:0,say:'Kéo rồi thả'}},
+   {kind:'timeline',steps:[{drag:[[-20,0],[0,20],[40,0],[0,-20]]},{actor:2}],expect:{x:-20,y:0}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='either'),kind:'condition',wrong:['if',['pressed'],[['down'],['go',['mx'],['my']]]]}),
+  criteria:['Nét theo đường kéo thật của con trỏ','Vẽ cung đi và cung về, tự khép ở gốc khi thả','Xóa để tạo hình thứ hai khác','Cánh đầu tiên · không khép','Bỏ nhánh khi thả chuột, bút không về gốc.'],
+  hint:'Không khép:Thiếu nhánh khi thả chuột.'
+ },
+ S169:{
+  guide:'Bấm Mốc vàng để đổi độ dài 30 hoặc 60; bấm Bút vẽ để xóa và vẽ tam giác ba cạnh bằng nhau. Sau mỗi cạnh quay 120 độ. Bấm chọn lại rồi vẽ khung khác.',
+  scripts:[
+   [0,['flag'],['set','Dài',30],['set','Cạnh',0],['clear'],['go',-30,-20],['say','Chọn cạnh']],
+   [2,['click'],['set','Dài',['-',90,['var','Dài']]]],
+   [0,['click'],['clear'],['up'],['go',-30,-20],['dir',90],['set','Cạnh',0],['down'],['repeat',3,[['move',['var','Dài']],['turn',120],['add','Cạnh',1]]],['up'],['send','Xong']],
+   [1,['receive','Xong'],['say','Ba cạnh']]
+  ],
+  vars:['Dài','Cạnh'],hiddenVars:[],
+  gestures:[
+   {kind:'clicks',steps:[{actor:2},{actor:0}],expect:{Dài:60,Cạnh:3,x:-30,y:-20,dir:90,lines:3,say:'Ba cạnh'}},
+   {kind:'clicks',steps:[{actor:0}],expect:{Dài:30,Cạnh:3,x:-30,y:-20,dir:90,lines:3,say:'Ba cạnh'}},
+   {kind:'clicks',steps:[{actor:2},{actor:0},{actor:2},{actor:0}],expect:{Dài:30,Cạnh:3,x:-30,y:-20,dir:90,lines:3,say:'Ba cạnh'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='turn'),kind:'variable',wrong:['turn',90]}),
+  criteria:['Đổi từ cạnh 30 sang 60 và ngược lại','Ba cạnh cùng độ dài, quay đúng 120 độ','Khung khép gốc ở cả hai kích thước','Khung tam giác · quay thiếu','Đổi 120 thành 90.'],hint:'Quay thiếu:Đổi 120 thành 90.'
+ },
+ S175:{
+  vars:['Góc','Xoay','Nét'],hiddenVars:[],
+  guide:'Bấm Mốc vàng để đổi góc 10 hoặc 20. Mỗi lần bấm Bướm, bút xoay đúng một góc rồi in thêm một mép cánh, không tự xoay hết ba lần. Cờ xanh xóa hình và vẽ mép ban đầu.',
+  scripts:[
+   [0,['flag'],['set','Góc',20],['set','Xoay',0],['set','Nét',1],['clear'],['up'],['go',0,10],['dir',90],['down'],['move',50],['up'],['move',-50],['go',-65,-80]],
+   [2,['click'],['set','Góc',['-',30,['var','Góc']]]],
+   [1,['click'],['send','Mở']],
+   [0,['receive','Mở'],['go',0,10],['turn',['var','Góc']],['add','Xoay',['var','Góc']],['down'],['move',50],['up'],['move',-50],['add','Nét',1],['go',-65,-80],['either',['>',['var','Xoay'],30],[['say','Mở cánh']],[['say','Khép mép']]]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:1},{actor:1}],expect:{Góc:20,Xoay:40,Nét:3,x:-65,y:-80,lines:3,dir:130,say:'Mở cánh'}},
+   {kind:'clicks',steps:[{actor:2},{actor:1},{actor:1}],expect:{Góc:10,Xoay:20,Nét:3,x:-65,y:-80,lines:3,dir:110,say:'Khép mép'}},
+   {kind:'clicks',steps:[{actor:1}],expect:{Góc:20,Xoay:20,Nét:2,x:-65,y:-80,lines:2,dir:110,say:'Khép mép'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='turn'),kind:'variable',wrong:['turn',0]}),
+  criteria:['Mỗi cú bấm Bướm thêm đúng một nét','Chọn góc 10 hoặc 20, mép mới xoay đúng góc','Sau hai lần góc 20 mở hơn góc 10','Cánh mở · bỏ góc xoay','Thay góc xoay bằng 0 để nét chồng.'],hint:'Bỏ góc xoay:Đổi khối xoay thành 0.'
+ },
+ S184:{
+  vars:['Ax','Ay','Bx','By','Chéo','Thẳng','Biển','Giờ','CònX','CònY'],hiddenVars:['CònX','CònY'], lists:{Dãy:[]},
+  positions:[[0,0],[140,-40],[-150,80],[150,80]],
+  guide:'Bấm Thẻ số để đổi ô đầu giữa (0,0) và (40,0); bấm Đồng hồ đổi ô đích giữa (80,40) và (120,80). Bấm Bút vẽ để nối. Lúc còn lệch cả hai phía, đi chéo 40; sau đó đi thẳng và đếm.',
+  scripts:[
+   [0,['flag'],['set','Ax',0],['set','Ay',0],['set','Bx',80],['set','By',40],['set','Chéo',0],['set','Thẳng',0],['clear'],['up'],['go',0,0]],
+   [2,['click'],['set','Ax',['-',40,['var','Ax']]],['say',['join','Đầu x=', ['var','Ax']]]],
+   [3,['click'],['set','Bx',['-',200,['var','Bx']]],['set','By',['-',120,['var','By']]],['say',['join','Đích x=', ['var','Bx']]]],
+   [0,['click'],['clear'],['up'],['go',['var','Ax'],['var','Ay']],['set','Chéo',0],['set','Thẳng',0],['wipe','Dãy'],['down'],['repeat',['/',['-',['var','Bx'],['var','Ax']],40],[
+    ['set','CònY',['-',['var','By'],['height']]],['either',['>',['var','CònY'],0],[['go',['+',['pos'],40],['+',['height'],40]],['add','Chéo',1]],[['dx',40],['add','Thẳng',1]]]
+   ]],['up'],['push',['var','Chéo'],'Dãy'],['send','Đếm'],['say',['join','Chéo ',['var','Chéo']]]],
+   [1,['receive','Đếm'],['wear','Hai']],
+   [2,['receive','Đếm'],['set','Biển',['var','Chéo']]],
+   [3,['receive','Đếm'],['set','Giờ',['var','Thẳng']]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:3},{actor:0}],expect:{Ax:0,Bx:120,By:80,Chéo:2,Thẳng:1,Biển:2,Giờ:1,x:120,y:80,lines:3,list:'2',say:'Chéo 2'}},
+   {kind:'clicks',steps:[{actor:2},{actor:0}],expect:{Ax:40,Bx:80,By:40,Chéo:1,Thẳng:0,Biển:1,Giờ:0,x:80,y:40,lines:1,list:'1',say:'Chéo 1'}},
+   {kind:'clicks',steps:[{actor:2},{actor:3},{actor:0}],expect:{Ax:40,Bx:120,By:80,Chéo:2,Thẳng:0,Biển:2,Giờ:0,x:120,y:80,lines:2,list:'2',say:'Chéo 2'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='>'&&Array.isArray(r[1])&&r[1][1]==='CònY'),kind:'condition',wrong:['<',['var','CònY'],0]}),
+  criteria:['Chọn đầu và đích riêng biệt','Khi còn lệch hai phía, nối chéo trước, còn lại ngang','Đếm đúng đoạn vẽ ở ba cặp ô','Đường chéo ô · đảo điều kiện','Đổi còn y >0 thành <0.'],hint:'Sai hướng:Đảo dấu so sánh CònY.'
+ },
+ S194:{
+  vars:['Tầng','Cánh','R','Góc','Nửa','Lệch','Vòng','Nét','Biển','Giờ'],hiddenVars:['R','Nửa','Cánh','Góc'],lists:{Dãy:[]}, printCompact:true,
+  guide:'Bấm Thẻ số để chọn 1, 2 hoặc 3 tầng. Bấm Bút vẽ để xóa và vẽ năm cánh hình thoi mỗi tầng. Tầng trong giảm bán kính 14, xoay 36 độ giữa tầng; một cánh có bốn cạnh. Đếm tổng cánh và xem bán kính từng tầng.',
+  scripts:[
+   [0,['flag'],['set','Tầng',1],['set','Cánh',5],['set','Góc',72],['set','Vòng',0],['set','Nét',0],['set','Lệch',0],['clear'],['up'],['go',0,0],['say','Chọn tầng']],
+   [3,['click'],['set','Tầng',['+',1,['mod',['var','Tầng'],3]]],['say',['join','Tầng ',['var','Tầng']]]],
+   [0,['click'],['clear'],['up'],['go',0,0],['dir',90],['set','R',70],['set','Vòng',0],['set','Nét',0],['set','Lệch',0],['wipe','Dãy'],['width',3],
+    ['repeat',['var','Tầng'],[
+     ['set','R',['-',['var','R'],14]],['set','Nửa',['/',['var','Góc'],2]],['turn',['var','Nửa']],['add','Lệch',['var','Nửa']],
+     ['repeat',['var','Cánh'],[['down'],['turn',-25],['move',['var','R']],['turn',50],['move',['var','R']],['turn',130],['move',['var','R']],['turn',50],['move',['var','R']],['turn',155],['up'],['turn',['var','Góc']],['add','Nét',1]]],
+     ['add','Vòng',1],['push',['var','R'],'Dãy']
+    ]],['go',-100,-95],['send','Hoa'],['say',['join','Cánh ',['var','Nét']]]],
+   [1,['receive','Hoa'],['wear','Hai']],
+   [3,['receive','Hoa'],['set','Biển',['var','Nét']]],
+   [4,['receive','Hoa'],['set','Giờ',['var','Lệch']]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:3},{actor:3},{actor:0}],expect:{Tầng:3,Vòng:3,R:28,Nét:15,Lệch:108,Biển:15,Giờ:108,lines:60,list:'56,42,28',x:-100,y:-95,say:'Cánh 15'}},
+   {kind:'clicks',steps:[{actor:0}],expect:{Tầng:1,Vòng:1,R:56,Nét:5,Lệch:36,Biển:5,Giờ:36,lines:20,list:'56',x:-100,y:-95,say:'Cánh 5'}},
+   {kind:'clicks',steps:[{actor:3},{actor:0}],expect:{Tầng:2,Vòng:2,R:42,Nét:10,Lệch:72,Biển:10,Giờ:72,lines:40,list:'56,42',x:-100,y:-95,say:'Cánh 10'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Nửa'),kind:'variable',wrong:['set','Nửa',0]}),
+  criteria:['Chọn số tầng 1–3 và vẽ lại từ gốc','Năm cánh hình khép mỗi tầng, bán kính giảm 14','Tầng sau lệch 36 độ, thấy rõ tầng trong','Vườn hoa nhiều lớp · bỏ lệch tầng','Đặt Nửa bằng 0 làm tầng mới trùng hướng.'],hint:'Bỏ lệch tầng:Đặt Nửa thành 0.'
+ }
+});
+
+// Existing source pitches/beat lengths only; input is a note-recognition or
+// rhythmic-slot exercise, never a newly authored melody.
+Object.assign(fixesD,{
+ S112:{
+  vars:[],hiddenVars:[],
+  guide:'Bấm Trống để nghe đúng hai tiếng có sẵn: tiếng đầu mạnh, tiếng sau nhẹ. Bạn nhỏ trở về tư thế đứng trước khi gõ, chỉ cúi sau tiếng nhẹ. Bấm Nốt nhạc hay Bạn nhỏ không gõ trống.',
+  scripts:[
+   [0,['flag'],['go',-50,30],['say','Gõ trống']],
+   [2,['click'],['send','Chào']],
+   [0,['receive','Chào'],['go',-50,30],['volume',100],['note',48,0.5],['volume',35],['note',72,0.25],['dy',-28],['say','Cúi đầu']],
+   [1,['flag']]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:2}],expect:{notes:2,x:-50,y:2,say:'Cúi đầu'}},
+   {kind:'clicks',steps:[{actor:1}],expect:{notes:0,x:-50,y:30,say:'Gõ trống'}},
+   {kind:'clicks',steps:[{actor:0}],expect:{notes:0,x:-50,y:30,say:'Gõ trống'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='dy'),kind:'variable',wrong:['dy',12]}),
+  criteria:['Bấm đúng Trống, không phải nhân vật','Hai tiếng gốc có âm lượng 100 và 35','Cúi đầu sau tiếng nhẹ','Trống chào · quên cúi','Thay đi xuống 28 thành đi lên 12.'],hint:'Quên cúi:Đổi -28 thành 12.'
+ },
+ S118:{
+  positions:[[50,10],[50,60],[120,-24]],
+  vars:['Mã','Tiếng'],hiddenVars:[],
+  guide:'Bấm Chuông để đổi mã 1 hoặc 2; bấm Thuyền để thử hiệu lệnh. Mã 1 phát một tiếng gốc và rời bến sang phải. Mã 2 phát hai tiếng gốc và trở về bến bên trái. Thử cả hai mã.',
+  scripts:[
+   [0,['flag'],['set','Mã',1],['set','Tiếng',0],['go',50,10],['say','Chọn còi']],
+   [1,['click'],['set','Mã',['-',3,['var','Mã']]],['say',['join','Mã ',['var','Mã']]]],
+   [0,['click'],['set','Tiếng',1],['note',70,0.25],['either',['=',['var','Mã'],2],[['note',67,0.25],['add','Tiếng',1],['go',-90,10],['say','Quay lại']],[['go',110,10],['say','Rời bến']]]],
+   [2,['flag'],['go',120,-24]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:1},{actor:0}],expect:{Mã:2,Tiếng:2,notes:2,x:-90,y:10,say:'Quay lại'}},
+   {kind:'clicks',steps:[{actor:0}],expect:{Mã:1,Tiếng:1,notes:1,x:110,y:10,say:'Rời bến'}},
+   {kind:'clicks',steps:[{actor:1},{actor:1},{actor:0}],expect:{Mã:1,Tiếng:1,notes:1,x:110,y:10,say:'Rời bến'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='='&&Array.isArray(r[1])&&r[1][1]==='Mã'),kind:'condition',wrong:['=',['var','Mã'],1]}),
+  criteria:['Chọn 1 hoặc 2 bằng Chuông','Mã 1 phát đúng một tiếng; mã 2 hai tiếng','Đi đúng hai hướng theo hiệu lệnh','Còi bến · đảo mã','Đổi điều kiện mã 2 thành mã 1.'],hint:'Đảo mã:Thay 2 thành 1.'
+ },
+ S125:{
+  vars:['Đầu','Chọn','i','Nốt','Giờ','Vị'],hiddenVars:['i','Nốt','Vị'],lists:{Dãy:[60,64,67],Cuối:[67,64,60]},
+  guide:'Bấm Đồng hồ để chọn một trong ba nốt kết đã có (67,64,60). Bấm Nốt nhạc để nghe câu gốc 60,64,67, rồi kiểm nốt đã chọn. Chim sẻ chỉ đổi trang phục nếu nốt kết trùng nốt mở đầu. Thử cả đúng và sai.',
+  scripts:[
+   [0,['flag'],['set','Đầu',60],['set','Chọn',0],['set','Vị',0],['set','Giờ',0],['say','Chọn nốt']],
+   [2,['click'],['set','Vị',['+',1,['mod',['var','Vị'],3]]],['set','Chọn',['item',['var','Vị'],'Cuối']],['say',['join','Nốt ',['var','Chọn']]]],
+   [0,['click'],['either',['=',['var','Chọn'],0],[['say','Chọn nốt']],[['set','i',1],['repeat',['length','Dãy'],[['set','Nốt',['item',['var','i'],'Dãy']],['note',['var','Nốt'],0.25],['add','i',1]]],['note',['var','Chọn'],0.5],['either',['=',['var','Chọn'],['var','Đầu']],[['send','Liền'],['say','Nối được']],[['send','Đứt'],['say','Đứt câu']]]]]],
+   [1,['flag'],['wear','Một']],
+   [1,['receive','Liền'],['wear','Hai'],['set','Giờ',['var','Chọn']]],
+   [1,['receive','Đứt'],['wear','Một'],['set','Giờ',0]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:2},{actor:2},{actor:2},{actor:0}],expect:{Đầu:60,Chọn:60,Giờ:60,otherWear:2,notes:4,say:'Nối được'}},
+   {kind:'clicks',steps:[{actor:2},{actor:0}],expect:{Đầu:60,Chọn:67,Giờ:0,otherWear:1,notes:4,say:'Đứt câu'}},
+   {kind:'clicks',steps:[{actor:2},{actor:2},{actor:0}],expect:{Đầu:60,Chọn:64,Giờ:0,otherWear:1,notes:4,say:'Đứt câu'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Đầu'),kind:'variable',wrong:['set','Đầu',61]}),
+  criteria:['Chọn nốt kết thật từ ba nốt có sẵn','Nghe câu gốc rồi nốt đã chọn','Chim sẻ chỉ nối nếu nốt mở đầu bằng nốt kết','Đuôi câu nhạc · lệch nốt mở đầu','Đặt nốt mở đầu bằng 61.'],hint:'Lệch nốt:Đổi Đầu 60 thành 61.'
+ },
+ S134:{
+  positions:[[-40,20],[130,60],[-130,-90],[160,-80]],
+  vars:['Khóa','i','Nốt','Phải','Trái','Giờ','Số'],hiddenVars:['Khóa','i','Nốt'],lists:{Dãy:[]},
+  guide:'Bấm Chuông để thêm còi cao (74), Đồng hồ thêm còi thấp (55). Chọn đúng ba hiệu lệnh rồi bấm Xe nhỏ để thử: cao đi phải 40, thấp đi trái 20. Hai phải và một trái thì ghé trạm. Cờ xanh thử tổ hợp khác.',
+  scripts:[
+   [0,['flag'],['set','Khóa',0],['set','Số',0],['set','Phải',0],['set','Trái',0],['set','Giờ',0],['wipe','Dãy'],['go',-40,20],['say','Chọn còi']],
+   [1,['click'],['if',['<',['var','Số'],3],[['push',74,'Dãy'],['add','Số',1],['say','Cao']]]],
+   [2,['click'],['if',['<',['var','Số'],3],[['push',55,'Dãy'],['add','Số',1],['say','Thấp']]]],
+   [0,['click'],['either',['=',['var','Số'],3],[['if',['=',['var','Khóa'],0],[['set','Khóa',1],['tempo',100],['send','Lái']]]],[['say','Chọn đủ 3 còi']]]],
+   [0,['receive','Lái'],['set','i',1],['repeat',['length','Dãy'],[['set','Nốt',['item',['var','i'],'Dãy']],['note',['var','Nốt'],0.25],['add','i',1],['either',['>',['var','Nốt'],70],[['dir',90],['move',40],['add','Phải',1]],[['dir',-90],['move',20],['add','Trái',1]]]]],['either',['=',['var','Phải'],2],[['send','Ghé'],['say','Ghé trạm']],[['say','Lạc hướng']]]],
+   [3,['flag'],['go',160,-80]],
+   [3,['receive','Ghé'],['go',20,-10]],
+   [2,['receive','Ghé'],['set','Giờ',['var','Phải']]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:1},{actor:2},{actor:1},{actor:0}],expect:{Khóa:1,Phải:2,Trái:1,Giờ:2,Số:3,notes:3,x:20,y:20,say:'Ghé trạm',list:'74,55,74'}},
+   {kind:'clicks',steps:[{actor:2},{actor:2},{actor:1},{actor:0}],expect:{Khóa:1,Phải:1,Trái:2,Giờ:0,Số:3,notes:3,x:-40,y:20,say:'Lạc hướng',list:'55,55,74'}},
+   {kind:'clicks',steps:[{actor:1},{actor:0}],expect:{Khóa:0,Phải:0,Trái:0,Số:1,notes:0,x:-40,y:20,say:'Chọn đủ 3 còi',list:'74'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='>'&&Array.isArray(r[1])&&r[1][1]==='Nốt'),kind:'variable',wrong:['>',['var','Nốt'],80]}),
+  criteria:['Chọn từng còi cao/thấp thật, giới hạn ba','Xe phản ứng đúng với cao/thấp','Chỉ tổ hợp có đúng hai còi cao tới trạm','Đổi hướng theo còi · ngưỡng sai','Đổi ngưỡng nốt cao 70 thành 80.'],hint:'Ngưỡng sai:Đổi 70 thành 80.'
+ },
+ S144:{
+  positions:[[100,75],[170,20],[-125,-90],[140,-90],[25,-70]],
+  vars:['Khóa','Số','i','Ô','Kia','Tổng','Sáng','Gõ','Giờ','Biển'],hiddenVars:['Khóa','Số','i','Ô','Kia','Tổng','Giờ','Biển'],lists:{Dãy:[],Bè:[],Bạn:[]}, visibleLists:{Bè:[6,5,86,148],Bạn:[100,5,86,148],Dãy:[194,5,86,148]}, printCompact:true,
+  guide:'Bấm Thẻ số chọn hàng 1 hoặc 2. Bấm Trống để điền 1 (gõ), Đồng hồ để điền 0 (nghỉ), mỗi hàng đủ bốn ô. Chuyển hàng và điền tiếp. Bấm Bạn nhỏ phát từng ô cùng đồng hồ; ô hai hàng cùng gõ có số thứ tự trong Dãy. Cờ xanh thử mẫu khác.',
+  scripts:[
+   [0,['flag'],['set','Khóa',0],['set','Số',1],['set','Sáng',0],['set','Gõ',0],['set','Giờ',0],['set','Biển',0],['wipe','Dãy'],['wipe','Bè'],['wipe','Bạn'],['say','Điền hàng']],
+   [2,['click'],['set','Số',['-',3,['var','Số']]],['say',['join','Hàng ',['var','Số']]]],
+   [4,['click'],['either',['=',['var','Số'],1],[['if',['<',['length','Bè'],4],[['push',1,'Bè']]]],[['if',['<',['length','Bạn'],4],[['push',1,'Bạn']]]]]],
+   [3,['click'],['either',['=',['var','Số'],1],[['if',['<',['length','Bè'],4],[['push',0,'Bè']]]],[['if',['<',['length','Bạn'],4],[['push',0,'Bạn']]]]]],
+   [0,['click'],['if',['=',['var','Khóa'],0],[['either',['=',['+',['length','Bè'],['length','Bạn']],8],[['set','Khóa',1],['tempo',108],['send','Phối']],[['say','Điền đủ 8 ô']]]]]],
+   [0,['receive','Phối'],['set','i',1],['repeat',4,[['set','Ô',['item',['var','i'],'Bè']],['set','Kia',['item',['var','i'],'Bạn']],['set','Tổng',['+',['var','Ô'],['var','Kia']]],['add','Gõ',['var','Tổng']],['send','Nhịp'],['if',['>',['var','Tổng'],1],[['push',['var','i'],'Dãy'],['add','Sáng',1]]],['add','i',1]]],['set','Giờ',['var','Gõ']],['set','Biển',['var','Sáng']],['say',['join','Sáng ',['var','Sáng']]]],
+   [1,['receive','Nhịp'],['either',['=',['var','Ô'],1],[['note',62,0.25]],[['rest',0.25]]]],
+   [4,['receive','Nhịp'],['either',['=',['var','Kia'],1],[['wear','Hai'],['note',74,0.25]],[['wear','Một'],['rest',0.25]]]]
+  ],
+  gestures:[
+   {kind:'clicks',steps:[{actor:4},{actor:3},{actor:4},{actor:3},{actor:2},{actor:4},{actor:4},{actor:3},{actor:3},{actor:0}],expect:{Khóa:1,Số:2,Sáng:1,Gõ:4,Giờ:4,Biển:1,notes:4,tempo:108,list:'1',say:'Sáng 1'}},
+   {kind:'clicks',steps:[{actor:4},{actor:4},{actor:3},{actor:3},{actor:2},{actor:3},{actor:3},{actor:4},{actor:4},{actor:0}],expect:{Khóa:1,Số:2,Sáng:0,Gõ:4,Giờ:4,Biển:0,notes:4,tempo:108,list:'',say:'Sáng 0'}},
+   {kind:'clicks',steps:[{actor:4},{actor:0}],expect:{Khóa:0,Số:1,Sáng:0,Gõ:0,notes:0,list:'',say:'Điền đủ 8 ô'}}
+  ],
+  bug:s=>({path:findPath(s,r=>r[0]==='>'&&Array.isArray(r[1])&&r[1][1]==='Tổng'),kind:'variable',wrong:['>',['var','Tổng'],2]}),
+  criteria:['Chọn hàng và điền bốn ô thật cho từng hàng','Hai bè phát cùng một nhịp đồng hồ, gõ hoặc nghỉ','Chỉ ô cả hai gõ được đánh dấu trong Dãy','Dàn trống lớp · đòi ba bè','Đổi Tổng lớn hơn 1 thành lớn hơn 2.'],hint:'Đòi ba bè:Đổi ngưỡng 1 thành 2.'
+ }
+});
+
 for (const lesson of lessons) if (fixesD[lesson.id]) {
  Object.assign(lesson, fixesD[lesson.id]);
  lesson.expect = lesson.gestures[0].expect;

@@ -6,11 +6,6 @@ makeLesson("S112", {
         "flag"
       ],
       [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
         "go",
         -50,
         30
@@ -21,31 +16,13 @@ makeLesson("S112", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Chào"
-          ]
-        ]
+        "send",
+        "Chào"
       ]
     ],
     [
@@ -55,9 +32,22 @@ makeLesson("S112", {
         "Chào"
       ],
       [
+        "go",
+        -50,
+        30
+      ],
+      [
+        "volume",
+        100
+      ],
+      [
         "note",
         48,
         0.5
+      ],
+      [
+        "volume",
+        35
       ],
       [
         "note",
@@ -74,24 +64,20 @@ makeLesson("S112", {
       ]
     ],
     [
-      2,
+      1,
       [
         "flag"
       ]
     ]
   ],
-  "vars": [
-    "Khóa"
-  ],
+  "vars": [],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         2,
-        4
+        7
       ],
       "kind": "variable",
       "wrong": [
@@ -102,14 +88,12 @@ makeLesson("S112", {
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "notes": 2,
-    "say": "Cúi đầu",
     "x": -50,
     "y": 2,
-    "startX": -50
+    "say": "Cúi đầu"
   },
-  "hint": "Quên cúi:Đổi độ cúi từ trừ 28 thành cộng 12.",
+  "hint": "Quên cúi:Đổi -28 thành 12.",
   "positions": [
     [
       -50,
@@ -136,12 +120,56 @@ makeLesson("S112", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Tiếng mạnh là nốt trầm, tiếng nhẹ là nốt cao. Bạn cúi đầu sau tiếng nhẹ.",
+    "taps": 1,
+    "guide": "Bấm Trống để nghe đúng hai tiếng có sẵn: tiếng đầu mạnh, tiếng sau nhẹ. Bạn nhỏ trở về tư thế đứng trước khi gõ, chỉ cúi sau tiếng nhẹ. Bấm Nốt nhạc hay Bạn nhỏ không gõ trống.",
     "call": "Bạn cúi đầu ở tiếng nhẹ",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "notes": 2,
+          "x": -50,
+          "y": 2,
+          "say": "Cúi đầu"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "notes": 0,
+          "x": -50,
+          "y": 30,
+          "say": "Gõ trống"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "notes": 0,
+          "x": -50,
+          "y": 30,
+          "say": "Gõ trống"
+        }
+      }
+    ]
   },
   "music": true
 });

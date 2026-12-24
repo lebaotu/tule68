@@ -3456,74 +3456,74 @@ Object.assign(criteria, {
     "Luôn lọc kết buồn, kể cả khi chọn vui."
   ],
   "S112": [
-    "Lời chào có một tiếng mạnh rồi một tiếng nhẹ",
-    "Tiếng nhẹ cao hơn tiếng mạnh",
-    "Bạn nhỏ cúi đầu khi tiếng nhẹ đã vang",
+    "Bấm đúng Trống, không phải nhân vật",
+    "Hai tiếng gốc có âm lượng 100 và 35",
+    "Cúi đầu sau tiếng nhẹ",
     "Trống chào · quên cúi",
-    "Đổi độ cúi từ đi xuống 28 thành đi lên 12."
+    "Thay đi xuống 28 thành đi lên 12."
   ],
   "S118": [
-    "Mã 2 phát đúng hai tiếng",
-    "Hai tiếng giữ thuyền ở bến",
-    "Một tiếng đưa thuyền rời bến",
-    "Còi bến · chọn một tiếng",
-    "Đổi mã còi từ 2 thành 1 để thuyền rời bến."
+    "Chọn 1 hoặc 2 bằng Chuông",
+    "Mã 1 phát đúng một tiếng; mã 2 hai tiếng",
+    "Đi đúng hai hướng theo hiệu lệnh",
+    "Còi bến · đảo mã",
+    "Đổi điều kiện mã 2 thành mã 1."
   ],
   "S125": [
-    "Ba nốt kết được thử lần lượt",
-    "Nốt kết được giữ khi trùng nốt mở đầu",
-    "Chim sẻ nối câu khi nốt kết đúng",
+    "Chọn nốt kết thật từ ba nốt có sẵn",
+    "Nghe câu gốc rồi nốt đã chọn",
+    "Chim sẻ chỉ nối nếu nốt mở đầu bằng nốt kết",
     "Đuôi câu nhạc · lệch nốt mở đầu",
-    "Đổi nốt mở đầu từ 60 thành 61 để không nốt kết nào khớp."
+    "Đặt nốt mở đầu bằng 61."
   ],
   "S134": [
-    "Nốt cao rẽ phải và đi 40 bước",
-    "Nốt thấp rẽ trái và đi 20 bước",
-    "Xe ghé trạm khi có đúng hai lần rẽ phải",
-    "Đổi hướng theo còi · nâng ngưỡng cao",
-    "Đổi ngưỡng nốt cao từ 70 thành 80 để mọi tiếng đều rẽ trái."
+    "Chọn từng còi cao/thấp thật, giới hạn ba",
+    "Xe phản ứng đúng với cao/thấp",
+    "Chỉ tổ hợp có đúng hai còi cao tới trạm",
+    "Đổi hướng theo còi · ngưỡng sai",
+    "Đổi ngưỡng nốt cao 70 thành 80."
   ],
   "S144": [
-    "Bè đã chọn quyết định hàng ô của bạn",
-    "Hai hàng phát cùng một nhịp",
-    "Chỉ ô cả hai bè cùng gõ thì bảng sáng",
+    "Chọn hàng và điền bốn ô thật cho từng hàng",
+    "Hai bè phát cùng một nhịp đồng hồ, gõ hoặc nghỉ",
+    "Chỉ ô cả hai gõ được đánh dấu trong Dãy",
     "Dàn trống lớp · đòi ba bè",
-    "Đổi mức sáng từ hơn 1 thành hơn 2 để không ô nào sáng."
+    "Đổi Tổng lớn hơn 1 thành lớn hơn 2."
   ],
   "S162": [
-    "Cung đi qua một đỉnh",
-    "Cung về nối lại hai đầu",
-    "Bút trở về gốc cánh",
-    "Cánh đầu tiên · không khép đầu",
-    "Đổi điểm khép từ gốc cánh sang đầu cánh bên kia."
+    "Nét theo đường kéo thật của con trỏ",
+    "Vẽ cung đi và cung về, tự khép ở gốc khi thả",
+    "Xóa để tạo hình thứ hai khác",
+    "Cánh đầu tiên · không khép",
+    "Bỏ nhánh khi thả chuột, bút không về gốc."
   ],
   "S169": [
-    "Ba cạnh dài bằng nhau",
-    "Mỗi góc là một phần ba vòng",
-    "Bút khép khung tại điểm xuất phát",
+    "Đổi từ cạnh 30 sang 60 và ngược lại",
+    "Ba cạnh cùng độ dài, quay đúng 120 độ",
+    "Khung khép gốc ở cả hai kích thước",
     "Khung tam giác · quay thiếu",
-    "Đổi góc quay từ 120 độ thành 90 độ để khung không khép."
+    "Đổi 120 thành 90."
   ],
   "S175": [
-    "Mép cánh được in lại sau mỗi lần xoay",
-    "Mỗi lần xoay một góc nhỏ",
-    "Hình cho thấy cánh đã mở",
+    "Mỗi cú bấm Bướm thêm đúng một nét",
+    "Chọn góc 10 hoặc 20, mép mới xoay đúng góc",
+    "Sau hai lần góc 20 mở hơn góc 10",
     "Cánh mở · bỏ góc xoay",
-    "Đổi góc xoay từ 20 thành 0 để các mép chồng lên nhau."
+    "Thay góc xoay bằng 0 để nét chồng."
   ],
   "S184": [
-    "Đoạn chéo được kẻ khi còn lệch cả hai phía",
-    "Phần còn lại đi thẳng",
-    "Số đoạn chéo được đếm",
-    "Đường chéo ô · hạ ô đích",
-    "Đưa tâm dọc của ô đích từ 40 về 0 để không còn đoạn chéo."
+    "Chọn đầu và đích riêng biệt",
+    "Khi còn lệch hai phía, nối chéo trước, còn lại ngang",
+    "Đếm đúng đoạn vẽ ở ba cặp ô",
+    "Đường chéo ô · đảo điều kiện",
+    "Đổi còn y >0 thành <0."
   ],
   "S194": [
-    "Mỗi tầng giảm bán kính",
-    "Mỗi tầng xoay lệch nửa góc cánh",
-    "Đủ số cánh của mọi tầng được in",
+    "Chọn số tầng 1–3 và vẽ lại từ gốc",
+    "Năm cánh hình khép mỗi tầng, bán kính giảm 14",
+    "Tầng sau lệch 36 độ, thấy rõ tầng trong",
     "Vườn hoa nhiều lớp · bỏ lệch tầng",
-    "Đổi góc cánh từ 72 thành 0 để mọi tầng nằm chồng một hướng."
+    "Đặt Nửa bằng 0 làm tầng mới trùng hướng."
   ],
   "S212": [
     "Bánh được chia theo số bạn",

@@ -7,8 +7,8 @@ makeLesson("S169", {
       ],
       [
         "set",
-        "Khóa",
-        0
+        "Dài",
+        30
       ],
       [
         "set",
@@ -16,16 +16,7 @@ makeLesson("S169", {
         0
       ],
       [
-        "set",
-        "Dài",
-        50
-      ],
-      [
         "clear"
-      ],
-      [
-        "dir",
-        90
       ],
       [
         "go",
@@ -38,29 +29,19 @@ makeLesson("S169", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
+        "set",
+        "Dài",
         [
-          "=",
+          "-",
+          90,
           [
             "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Khung"
+            "Dài"
           ]
         ]
       ]
@@ -68,8 +49,27 @@ makeLesson("S169", {
     [
       0,
       [
-        "receive",
-        "Khung"
+        "click"
+      ],
+      [
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "go",
+        -30,
+        -20
+      ],
+      [
+        "dir",
+        90
+      ],
+      [
+        "set",
+        "Cạnh",
+        0
       ],
       [
         "down"
@@ -102,10 +102,6 @@ makeLesson("S169", {
       [
         "send",
         "Xong"
-      ],
-      [
-        "say",
-        "Ba cạnh"
       ]
     ],
     [
@@ -115,36 +111,22 @@ makeLesson("S169", {
         "Xong"
       ],
       [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        0,
-        80
+        "say",
+        "Ba cạnh"
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "Cạnh",
-    "Dài"
+    "Dài",
+    "Cạnh"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         2,
-        3,
+        8,
         2,
         1
       ],
@@ -157,17 +139,15 @@ makeLesson("S169", {
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
+    "Dài": 60,
     "Cạnh": 3,
-    "Dài": 50,
     "x": -30,
     "y": -20,
-    "startX": -30,
     "dir": 90,
     "lines": 3,
     "say": "Ba cạnh"
   },
-  "hint": "Quay thiếu:Đổi góc quay từ 120 thành 90.",
+  "hint": "Quay thiếu:Đổi 120 thành 90.",
   "positions": [
     [
       -30,
@@ -194,12 +174,77 @@ makeLesson("S169", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. Chọn cạnh dài 50. Sau mỗi cạnh quay 120 độ, đúng một phần ba vòng, để khép khung ba cạnh.",
+    "taps": 1,
+    "guide": "Bấm Mốc vàng để đổi độ dài 30 hoặc 60; bấm Bút vẽ để xóa và vẽ tam giác ba cạnh bằng nhau. Sau mỗi cạnh quay 120 độ. Bấm chọn lại rồi vẽ khung khác.",
     "call": "Khung ba cạnh bằng nhau",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Dài": 60,
+          "Cạnh": 3,
+          "x": -30,
+          "y": -20,
+          "dir": 90,
+          "lines": 3,
+          "say": "Ba cạnh"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Dài": 30,
+          "Cạnh": 3,
+          "x": -30,
+          "y": -20,
+          "dir": 90,
+          "lines": 3,
+          "say": "Ba cạnh"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Dài": 30,
+          "Cạnh": 3,
+          "x": -30,
+          "y": -20,
+          "dir": 90,
+          "lines": 3,
+          "say": "Ba cạnh"
+        }
+      }
+    ]
   },
   "pen": true
 });

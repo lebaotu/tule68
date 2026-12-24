@@ -24,3 +24,26 @@ Ngày 24/12/2026. Tú giao D tiếp tục đủ 500, chia từng lô 50, M làm 
 
 ## Tiếp tục
 Nhóm 3–4: S112 S118 S125 S134 S144 S162 S169 S175 S184 S194. Rà đúng KE_HOACH_500.md, giữ các chuỗi âm thanh có sẵn (không tạo nhạc mới), làm điều khiển chọn/thử thật và các bài vẽ/drag thực sự. Tiếp theo nhóm 5–6,7–8,9–10. Mỗi 10 bài commit/push nhánh D; đủ 50 mới mở PR sẵn sàng sau kiểm thử đầy đủ. Main chưa đổi. Không tự gộp.
+
+## Checkpoint 2 — 20/50, nhóm 3–4 (24/12/2026)
+Nền checkpoint 1: `f307c44f0fd2d7a3739a0a968cffbf539861ba58`. 10 bài bổ sung:
+| Mã | Cơ chế đã sửa | Khối |
+|---|---|---:|
+| S112 | Bấm đúng trống; hai nốt gốc giữ cao độ/thời lượng, âm lượng 100/35; cúi sau tiếng nhẹ | 14 |
+| S118 | Chọn mã 1/2 bằng Chuông, thuyền đi hoặc quay lại sau đúng số tiếng gốc | 23 |
+| S125 | Chọn nốt kết từ ba nốt có sẵn; thử với câu gốc, phân biệt đúng/sai | 40 |
+| S134 | Chọn độc lập ba còi cao/thấp; xe thực hiện từng hiệu lệnh, chỉ hai cao/ một thấp tới trạm | 57 |
+| S144 | Chọn hai hàng, điền từng ô gõ/nghỉ, hai bè phát cùng nhịp, bảng hiện hai hàng và các ô trùng | 82 |
+| S162 | Kéo chuột vẽ đường trên/dưới, thả để tự khép ở gốc; xóa và thử lại | 15 |
+| S169 | Chọn cạnh 30/60; vẽ ba cạnh bằng nhau, quay 120 độ, khép gốc | 24 |
+| S175 | Chọn góc 10/20; mỗi lần chạm Bướm tạo đúng một nét mới, bút tránh che hình | 32 |
+| S184 | Chọn ô đầu/đích riêng; vẽ đoạn chéo trước, phần còn lại đi thẳng, đếm đúng | 57 |
+| S194 | Chọn 1–3 tầng; vẽ 5 cánh khép mỗi tầng, bán kính 56/42/28, lệch 36 độ; dời bút khỏi hình | 61 |
+
+- 229 điều kiện VM ở 10 bài, 10/10 lỗi chủ đích lộ; hồi quy 200/200 bài, 248 lỗi chủ đích lộ, `weak/repeated/quiet/failed` rỗng. 3 bản SB3, không đổi mã/tệp đồ họa. Âm thanh dùng các cao độ và thời lượng hiện có trong bản gốc, bài nhận biết/chọn nốt và các ô gõ/nghỉ do người học nhập; không thêm nhạc nền/tạo bài nhạc mới.
+- Scratch GUI 5.3.0/Chromium: 10/10 bài, 3 ca đúng hoặc đối chứng và 1 ca lỗi mỗi bài. S112 kiểm nguyên hai sự kiện nốt 48/72 và âm lượng 100/35; S144 kiểm hai sự kiện nốt tại cùng nhịp (sai số ≤34ms), bảng Bè/Bạn/Dãy nhìn thấy; S162 kéo qua hai phía rồi về gốc; S169 đo độ dài ba cạnh; S194 các cánh đều khép ở tâm. Kiểm ảnh thật, dời bút và các điều khiển khỏi vùng hình/monitor. Ảnh bắt đầu/giữa/kết quả/lỗi lưu trên máy kiểm. Chưa kiểm loa hoặc máy lớp học thật.
+- Chromium 160 trang A4 (80 cũ + 80 đợt 2 của nhóm 3–4, 2 theme) đạt. Kiểm trang riêng từng mã, phiếu HS/GV; S144, S194 dùng bố cục GV gọn riêng. Chưa kiểm WebKitGTK, máy in, tablet thật.
+- 30 bài 2B còn lại chưa sửa, chưa hoàn tất 3 ca dựng từ cảnh mẫu của toàn lô. Không mở PR trước khi đủ 50; không gộp; main vẫn 100 bài chính thức.
+
+### Tiếp theo
+Nhóm 5–6: S212 S219 S225 S234 S244 S262 S269 S275 S284 S294. Sau đó nhóm 7–8 và 9–10; đọc kế hoạch, giữ nguyên chất lượng.

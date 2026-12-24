@@ -7,13 +7,8 @@ makeLesson("S118", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Mã",
-        2
+        1
       ],
       [
         "set",
@@ -22,7 +17,7 @@ makeLesson("S118", {
       ],
       [
         "go",
-        -90,
+        50,
         10
       ],
       [
@@ -31,33 +26,30 @@ makeLesson("S118", {
       ]
     ],
     [
-      0,
+      1,
       [
         "click"
       ],
       [
-        "if",
+        "set",
+        "Mã",
         [
-          "=",
+          "-",
+          3,
           [
             "var",
-            "Khóa"
-          ],
-          0
-        ],
+            "Mã"
+          ]
+        ]
+      ],
+      [
+        "say",
         [
+          "join",
+          "Mã ",
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "tempo",
-            96
-          ],
-          [
-            "send",
-            "Còi"
+            "var",
+            "Mã"
           ]
         ]
       ]
@@ -65,18 +57,17 @@ makeLesson("S118", {
     [
       0,
       [
-        "receive",
-        "Còi"
+        "click"
+      ],
+      [
+        "set",
+        "Tiếng",
+        1
       ],
       [
         "note",
         70,
         0.25
-      ],
-      [
-        "add",
-        "Tiếng",
-        1
       ],
       [
         "either",
@@ -111,25 +102,15 @@ makeLesson("S118", {
         ],
         [
           [
-            "dx",
-            140
+            "go",
+            110,
+            10
           ],
           [
             "say",
             "Rời bến"
           ]
         ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Còi"
-      ],
-      [
-        "wear",
-        "Hai"
       ]
     ],
     [
@@ -145,44 +126,42 @@ makeLesson("S118", {
     ]
   ],
   "vars": [
-    "Khóa",
     "Mã",
     "Tiếng"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        2,
+        4,
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Mã",
+        "=",
+        [
+          "var",
+          "Mã"
+        ],
         1
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Mã": 2,
     "Tiếng": 2,
     "notes": 2,
-    "tempo": 96,
-    "say": "Quay lại",
     "x": -90,
     "y": 10,
-    "startX": -90
+    "say": "Quay lại"
   },
-  "hint": "Chọn một tiếng:Đổi mã còi từ 2 thành 1.",
+  "hint": "Đảo mã:Thay 2 thành 1.",
   "positions": [
     [
-      -90,
+      50,
       10
     ],
     [
@@ -206,12 +185,71 @@ makeLesson("S118", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thuyền buồm. Mã 1 là một tiếng để rời bến. Mã 2 là hai tiếng để quay lại chỗ phao.",
+    "taps": 1,
+    "guide": "Bấm Chuông để đổi mã 1 hoặc 2; bấm Thuyền để thử hiệu lệnh. Mã 1 phát một tiếng gốc và rời bến sang phải. Mã 2 phát hai tiếng gốc và trở về bến bên trái. Thử cả hai mã.",
     "call": "Thuyền đáp đúng hiệu lệnh",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Mã": 2,
+          "Tiếng": 2,
+          "notes": 2,
+          "x": -90,
+          "y": 10,
+          "say": "Quay lại"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Mã": 1,
+          "Tiếng": 1,
+          "notes": 1,
+          "x": 110,
+          "y": 10,
+          "say": "Rời bến"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Mã": 1,
+          "Tiếng": 1,
+          "notes": 1,
+          "x": 110,
+          "y": 10,
+          "say": "Rời bến"
+        }
+      }
+    ]
   },
   "music": true
 });

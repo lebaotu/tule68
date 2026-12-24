@@ -3,18 +3,111 @@ makeLesson("S175", {
     [
       0,
       [
-        "receive",
-        "Mở"
+        "flag"
       ],
       [
         "set",
-        "Nét",
-        0
+        "Góc",
+        20
       ],
       [
         "set",
         "Xoay",
         0
+      ],
+      [
+        "set",
+        "Nét",
+        1
+      ],
+      [
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "go",
+        0,
+        10
+      ],
+      [
+        "dir",
+        90
+      ],
+      [
+        "down"
+      ],
+      [
+        "move",
+        50
+      ],
+      [
+        "up"
+      ],
+      [
+        "move",
+        -50
+      ],
+      [
+        "go",
+        -65,
+        -80
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Góc",
+        [
+          "-",
+          30,
+          [
+            "var",
+            "Góc"
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "send",
+        "Mở"
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Mở"
+      ],
+      [
+        "go",
+        0,
+        10
+      ],
+      [
+        "turn",
+        [
+          "var",
+          "Góc"
+        ]
+      ],
+      [
+        "add",
+        "Xoay",
+        [
+          "var",
+          "Góc"
+        ]
       ],
       [
         "down"
@@ -36,44 +129,9 @@ makeLesson("S175", {
         1
       ],
       [
-        "repeat",
-        3,
-        [
-          [
-            "turn",
-            [
-              "var",
-              "Góc"
-            ]
-          ],
-          [
-            "add",
-            "Xoay",
-            [
-              "var",
-              "Góc"
-            ]
-          ],
-          [
-            "down"
-          ],
-          [
-            "move",
-            50
-          ],
-          [
-            "up"
-          ],
-          [
-            "move",
-            -50
-          ],
-          [
-            "add",
-            "Nét",
-            1
-          ]
-        ]
+        "go",
+        -65,
+        -80
       ],
       [
         "either",
@@ -87,10 +145,6 @@ makeLesson("S175", {
         ],
         [
           [
-            "send",
-            "Hiện"
-          ],
-          [
             "say",
             "Mở cánh"
           ]
@@ -102,141 +156,40 @@ makeLesson("S175", {
           ]
         ]
       ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Góc",
-        20
-      ],
-      [
-        "set",
-        "Xoay",
-        0
-      ],
-      [
-        "set",
-        "Nét",
-        0
-      ],
-      [
-        "clear"
-      ],
-      [
-        "up"
-      ],
-      [
-        "dir",
-        90
-      ],
-      [
-        "go",
-        0,
-        10
-      ],
-      [
-        "say",
-        "Chạm cánh"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Mở"
-          ]
-        ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Hiện"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        0,
-        90
-      ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Góc",
     "Xoay",
     "Nét"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        1,
+        3,
         3
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Góc",
+        "turn",
         0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Góc": 20,
-    "Xoay": 60,
-    "Nét": 4,
-    "x": 0,
-    "y": 10,
-    "startX": 0,
-    "lines": 4,
-    "say": "Mở cánh",
-    "dir": 150
+    "Xoay": 40,
+    "Nét": 3,
+    "x": -65,
+    "y": -80,
+    "lines": 3,
+    "dir": 130,
+    "say": "Mở cánh"
   },
-  "hint": "Bỏ góc xoay:Đổi góc xoay từ 20 thành 0.",
+  "hint": "Bỏ góc xoay:Đổi khối xoay thành 0.",
   "positions": [
     [
       0,
@@ -263,12 +216,77 @@ makeLesson("S175", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bút vẽ. In mép cánh, rồi xoay thêm 20 độ và in lại. Ba lần xoay cho thấy độ mở của cánh.",
+    "taps": 1,
+    "guide": "Bấm Mốc vàng để đổi góc 10 hoặc 20. Mỗi lần bấm Bướm, bút xoay đúng một góc rồi in thêm một mép cánh, không tự xoay hết ba lần. Cờ xanh xóa hình và vẽ mép ban đầu.",
     "call": "Hình cho thấy độ mở của cánh",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "Góc": 20,
+          "Xoay": 40,
+          "Nét": 3,
+          "x": -65,
+          "y": -80,
+          "lines": 3,
+          "dir": 130,
+          "say": "Mở cánh"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "Góc": 10,
+          "Xoay": 20,
+          "Nét": 3,
+          "x": -65,
+          "y": -80,
+          "lines": 3,
+          "dir": 110,
+          "say": "Khép mép"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "Góc": 20,
+          "Xoay": 20,
+          "Nét": 2,
+          "x": -65,
+          "y": -80,
+          "lines": 2,
+          "dir": 110,
+          "say": "Khép mép"
+        }
+      }
+    ]
   },
   "pen": true
 });

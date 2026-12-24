@@ -614,7 +614,11 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             tick(4);
           } else {
             for (let i = 0; i < g.steps.length; i++) {
-              click(sprites[g.steps[i].actor], 48);
+              if (p.id === 'S112') {
+                // sound_setvolumeto yields a Promise. Run real microtasks between virtual ticks.
+                click(sprites[g.steps[i].actor],1);
+                for(let k=0;k<90;k++){await Promise.resolve();tick(1);}
+              } else click(sprites[g.steps[i].actor], 48);
               if (shot && i === 0) saveFrame(1);
             }
           }
