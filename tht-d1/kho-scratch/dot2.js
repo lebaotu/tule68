@@ -1671,25 +1671,25 @@ Object.assign(criteria, {
     "Đổi số cộng từ 1 thành 2 để số kế thành 6."
   ],
   "S218": [
-    "Mỗi hàng cộng đúng số trên thẻ",
-    "Có đủ ba hàng",
-    "Tổng bằng thẻ nhân ba",
-    "Gấp ba · thiếu một hàng",
-    "Lặp hai lần thay vì ba để thiếu một hàng."
+    "Chỗ thả chia 12 ra số trên thẻ",
+    "Tổng bằng số trên thẻ nhân ba",
+    "Thỏ đọc đúng tổng",
+    "Gấp ba · nhân thành 2",
+    "Đổi số hàng từ 3 thành 2 để tổng bị thiếu một hàng."
   ],
   "S224": [
     "Mỗi giây mực tăng đúng lượng vòi",
     "Chỉ ghi giây đầu tiên vượt vạch",
     "Cá đọc đúng giây đó",
     "Vòi nhỏ · mỗi giây chỉ 5",
-    "Đổi lượng mỗi giây từ 7 thành 5 để chạm vạch muộn hơn."
+    "Đổi lượng mỗi giây từ 7 thành 5 để bốn giây chưa vượt vạch."
   ],
   "S233": [
     "Mỗi lần chỉ giữ hàng đơn vị",
     "Dừng khi chữ số cuối trở lại gốc",
     "Đồng hồ khoanh đúng lần quay lại",
-    "Chữ số cuối · nhân với 5",
-    "Đổi số nhân từ 3 thành 5 để rơi vào 0 và không quay lại."
+    "Chữ số cuối · gốc thành 4",
+    "Đổi gốc từ 2 thành 4 để dừng sớm một lần."
   ],
   "S243": [
     "Bước một chỉ giữ số lớn hơn sàn",
@@ -1699,11 +1699,11 @@ Object.assign(criteria, {
     "Đổi sàn từ 13 thành 16 để không còn số nào khớp cả hai gợi ý."
   ],
   "S261": [
-    "Đèn tới một điểm trên đường ngang của mốc",
-    "Khoảng cách tới tâm được so với bán kính 25",
-    "Viền đổi khi đèn còn trong vòng",
-    "Vùng sáng · kéo ra ngoài vòng",
-    "Đưa đèn tới x 50 để tâm ra ngoài bán kính."
+    "Kéo gần mốc thì đèn báo trong vùng",
+    "Kéo đúng tâm mốc cũng còn trong vùng",
+    "Kéo xa mốc thì đèn báo ngoài vòng",
+    "Vùng sáng · bán kính co lại",
+    "Đổi bán kính từ 25 thành 5 để điểm x 10 ra ngoài vòng."
   ],
   "S268": [
     "Chỉ xe trước vạch được cộng",
@@ -1713,7 +1713,7 @@ Object.assign(criteria, {
     "Đổi mốc so sánh từ 40 thành 0 để chỉ còn xe âm được đếm."
   ],
   "S274": [
-    "Tổng tem là 10 cộng 5 cộng 5",
+    "Tem dán lần lượt 10, 5 rồi 5",
     "Phí bằng cân nặng nhân 6",
     "Thư hiện phần tem còn thiếu",
     "Thư đủ tem · cân thành 6",
@@ -1727,11 +1727,11 @@ Object.assign(criteria, {
     "Đổi ngưỡng khô từ 30 thành 60 để lần xanh bị tính nhầm thành héo."
   ],
   "S293": [
-    "Tắt tay thì đèn không sáng",
-    "Trời sáng hoặc không có người thì đèn không sáng",
-    "Chỉ tối, có người và không tắt tay thì đèn sáng",
-    "Mạch đèn · chế độ khóa",
-    "Đổi chế độ từ 1 thành 2 để mọi lúc đều bị khóa."
+    "Có kiểm tra tay thì tắt tay làm đèn không sáng",
+    "Bỏ qua tay thì có hai lúc đèn sáng",
+    "Chưa chọn chế độ thì đèn nhắc",
+    "Mạch đèn · chốt cuối sai",
+    "Đổi mốc cuối từ 1 thành 4 để lúc sáng đúng bị coi là tắt."
   ],
   "S311": [
     "Ếch so hai khoảng trước khi nhảy",

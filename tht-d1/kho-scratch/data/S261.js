@@ -11,51 +11,47 @@ makeLesson("S261", {
         40
       ],
       [
-        "say",
-        "Kéo đèn"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "go",
-        10,
-        40
-      ],
-      [
-        "either",
+        "loop",
         [
-          "<",
           [
-            "math",
-            "abs",
+            "either",
             [
-              "-",
+              "pressed"
+            ],
+            [
               [
-                "pos"
-              ],
-              20
+                "go",
+                [
+                  "mx"
+                ],
+                40
+              ]
+            ],
+            [
+              [
+                "either",
+                [
+                  "<",
+                  [
+                    "distance",
+                    "Mốc vàng"
+                  ],
+                  25
+                ],
+                [
+                  [
+                    "say",
+                    "Trong vùng"
+                  ]
+                ],
+                [
+                  [
+                    "say",
+                    "Ngoài vòng"
+                  ]
+                ]
+              ]
             ]
-          ],
-          25
-        ],
-        [
-          [
-            "wear",
-            "Hai"
-          ],
-          [
-            "say",
-            "Trong vùng"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Ngoài vòng"
           ]
         ]
       ]
@@ -71,6 +67,12 @@ makeLesson("S261", {
       [
         "flag"
       ]
+    ],
+    [
+      0,
+      [
+        "flag"
+      ]
     ]
   ],
   "vars": [],
@@ -78,14 +80,22 @@ makeLesson("S261", {
   "bugs": [
     {
       "path": [
+        0,
+        3,
         1,
-        2
+        0,
+        3,
+        0,
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "go",
-        50,
-        40
+        "<",
+        [
+          "distance",
+          "Mốc vàng"
+        ],
+        5
       ]
     }
   ],
@@ -94,10 +104,10 @@ makeLesson("S261", {
     "x": 10,
     "y": 40,
     "startX": -30,
-    "wear": 2,
+    "wear": 1,
     "say": "Trong vùng"
   },
-  "hint": "Kéo ra ngoài vòng:Đổi điểm tới từ x 10 thành x 50.",
+  "hint": "Bán kính co lại:Đổi bán kính từ 25 thành 5.",
   "positions": [
     [
       -30,
@@ -124,11 +134,85 @@ makeLesson("S261", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Đèn. Đèn về điểm xuất phát rồi tới điểm trên đường ngang của mốc. Nếu khoảng cách tới tâm mốc còn dưới 25 thì viền đổi và báo trong vùng. Bấm lần hai vẫn đứng tại điểm đó.",
+    "taps": 1,
+    "guide": "Đèn đang ngoài vòng. Giữ đèn kéo ngang. Thả ở x 10 hoặc đúng mốc thì trong vùng. Thả ở x 50 thì ngoài vòng.",
     "call": "Viền sáng đổi khi bạn đi vào",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -30,
+            40
+          ],
+          [
+            -10,
+            40
+          ],
+          [
+            10,
+            40
+          ]
+        ],
+        "expect": {
+          "x": 10,
+          "y": 40,
+          "startX": -30,
+          "wear": 1,
+          "say": "Trong vùng"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -30,
+            40
+          ],
+          [
+            0,
+            40
+          ],
+          [
+            20,
+            40
+          ]
+        ],
+        "expect": {
+          "x": 20,
+          "y": 40,
+          "startX": -30,
+          "wear": 1,
+          "say": "Trong vùng"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -30,
+            40
+          ],
+          [
+            10,
+            40
+          ],
+          [
+            50,
+            40
+          ]
+        ],
+        "expect": {
+          "x": 50,
+          "y": 40,
+          "startX": -30,
+          "wear": 1,
+          "say": "Ngoài vòng"
+        }
+      }
+    ]
   }
 });

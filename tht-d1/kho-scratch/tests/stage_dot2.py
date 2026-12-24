@@ -173,15 +173,71 @@ CASES = {
         bug=dict(x=0, y=8, say="Một ô"), twice=1,
     ),
     "S211": dict(who="Thẻ số", ready="Chạm thẻ", say="Chỗ trống", x=40, start=-80, var=("Kế", 5), bug=dict(x=40, say="Chỗ trống", var=("Kế", 6)), twice=1),
-    "S218": dict(who="Thẻ số", ready="Kéo thẻ", say="Tổng 12", x=42, start=-30, bug=dict(x=18, say="Thiếu hàng"), twice=1),
-    "S224": dict(who="Ếch", ready="Chọn giây", say="Giây 3", x=-100, start=-100, var=("Chạm", 3), bug=dict(x=-100, say="Giây 5", var=("Chạm", 5)), twice=1),
-    "S233": dict(who="Thẻ số", ready="Chọn số nhân", say="Lần 4", x=20, start=-40, bug=dict(x=80, say="Chưa quay"), twice=1),
+    "S218": dict(
+        who="Thẻ số", ready="Kéo thẻ", say="Tổng 12", x=48, y=10, start=-30, var=("Hàng", 12),
+        drag=[[-30, 10], [10, 10], [48, 10]],
+        tries=[
+            dict(drag=[[-30, 10], [0, 10], [24, 10]], say="Tổng 6", x=24, y=10, var=("Hàng", 6)),
+            dict(drag=[[-30, 10], [-10, 10], [0, 10]], say="Tổng 0", x=0, y=10, var=("Hàng", 0)),
+        ],
+        bug=dict(x=48, y=10, say="Tổng 8", var=("Hàng", 8)), twice=1,
+    ),
+    "S224": dict(
+        who="Ếch", ready="Chọn giây", say="Giây 3", x=-100, start=-100, var=("Chạm", 3),
+        clicks=["Giọt nước", "Giọt nước", "Giọt nước", "Giọt nước", "Ếch"],
+        tries=[
+            dict(clicks=["Giọt nước", "Giọt nước", "Ếch"], say="Chưa tới", x=-100, var=("Chạm", 0)),
+            dict(clicks=["Ếch"], say="Chưa chọn", x=-100, var=("Chạm", 0)),
+        ],
+        bug=dict(x=-100, say="Chưa tới", var=("Chạm", 0)), twice=1,
+    ),
+    "S233": dict(
+        who="Thẻ số", ready="Chọn số nhân", say="Lần 4", x=20, start=-40, var=("Giờ", 4),
+        clicks=["Bạn nhỏ", "Thẻ số"],
+        tries=[
+            dict(clicks=["Đồng hồ", "Thẻ số"], say="Lần 2", x=-10, var=("Giờ", 2)),
+            dict(clicks=["Thẻ số"], say="Chưa chọn", x=-40, var=("Giờ", 0)),
+        ],
+        bug=dict(x=5, say="Lần 3", var=("Giờ", 3)), twice=1,
+    ),
     "S243": dict(who="Thẻ số", ready="Mở gợi ý", say="Số 14", x=-20, start=-20, var=("Số", 14), bug=dict(x=-20, say="Còn thiếu", var=("Số", 0)), twice=1),
-    "S261": dict(who="Đèn", ready="Kéo đèn", say="Trong vùng", x=10, start=-30, wear=1, bug=dict(x=50, say="Ngoài vòng", wear=0), twice=1),
+    "S261": dict(
+        who="Đèn", ready="Ngoài vòng", say="Trong vùng", x=10, y=40, start=-30,
+        drag=[[-30, 40], [-10, 40], [10, 40]],
+        tries=[
+            dict(drag=[[-30, 40], [0, 40], [20, 40]], say="Trong vùng", x=20, y=40),
+            dict(drag=[[-30, 40], [10, 40], [50, 40]], say="Ngoài vòng", x=50, y=40),
+        ],
+        bug=dict(x=10, y=40, say="Ngoài vòng"), twice=1,
+    ),
     "S268": dict(who="Xe nhỏ", ready="Bật đỏ", say="Dừng 2", x=-90, start=-90, var=("Dừng", 2), bug=dict(x=-90, say="Dừng 1", var=("Dừng", 1)), twice=1),
-    "S274": dict(who="Bạn nhỏ", ready="Dán tem", say="Thiếu 4", x=-60, start=-60, var=("Thiếu", 4), bug=dict(x=-60, say="Thiếu 16", var=("Thiếu", 16)), twice=1),
-    "S283": dict(who="Mầm cây", ready="Chỉnh độ ẩm", say="Héo 2", x=-20, start=-20, wear=0, var=("Héo", 2), bug=dict(x=-20, say="Chưa lại", wear=2, var=("Héo", 4)), twice=1),
-    "S293": dict(who="Đèn", ready="Chọn chế độ", say="Tối và có người", x=-40, start=-40, wear=1, bug=dict(x=-40, say="Sai chế độ", wear=0), twice=1),
+    "S274": dict(
+        who="Bạn nhỏ", ready="Dán tem", say="Thiếu 4", x=-60, start=-60, var=("Thiếu", 4),
+        clicks=["Tem", "Tem", "Tem", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Tem", "Tem", "Bạn nhỏ"], say="Thiếu 9", x=-60, var=("Thiếu", 9)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa dán", x=-60, var=("Thiếu", 0)),
+        ],
+        bug=dict(x=-60, say="Thiếu 16", var=("Thiếu", 16)), twice=1,
+    ),
+    "S283": dict(
+        who="Mầm cây", ready="Chỉnh độ ẩm", say="Héo 2", x=-20, start=-20, wear=0, var=("Héo", 2),
+        clicks=["Giọt nước", "Giọt nước", "Thẻ số", "Thẻ số", "Mầm cây"],
+        tries=[
+            dict(clicks=["Giọt nước", "Thẻ số", "Mầm cây"], say="Chưa lại", x=-20, wear=0, var=("Héo", 1)),
+            dict(clicks=["Mầm cây"], say="Chưa chỉnh", x=-20, wear=0, var=("Héo", 0)),
+        ],
+        bug=dict(x=-20, say="Chưa lại", wear=2, var=("Héo", 4)), twice=1,
+    ),
+    "S293": dict(
+        who="Đèn", ready="Chọn chế độ", say="Tối và có người", x=-40, start=-40, wear=1, var=("Sáng", 1),
+        clicks=["Công tắc", "Đèn"],
+        tries=[
+            dict(clicks=["Bạn nhỏ", "Đèn"], say="Hai lúc", x=-40, wear=1, var=("Sáng", 2)),
+            dict(clicks=["Đèn"], say="Chưa chọn", x=-40, wear=0, var=("Sáng", 0)),
+        ],
+        bug=dict(x=-40, say="Sai chế độ", wear=0, var=("Sáng", 1)), twice=1,
+    ),
     "S311": dict(who="Ếch", ready="Chọn lá", say="Tới gần", x=-40, y=70, start=-40, bug=dict(x=-40, y=-30, say="Chỉ lá gần"), twice=1),
     "S321": dict(who="Bạn nhỏ", ready="Chạm tâm", say="Lần 2", x=-40, start=-40, var=("Lần", 2), bug=dict(x=-40, say="Lần 0", var=("Lần", 0)), twice=1),
     "S328": dict(who="Giỏ sao", ready="Đặt giỏ", say="Hụt 30", x=20, start=20, var=("Hụt", 30), bug=dict(x=20, say="Đỡ được", var=("Hụt", 0)), twice=1),

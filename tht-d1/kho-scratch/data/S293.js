@@ -13,7 +13,7 @@ makeLesson("S293", {
       [
         "set",
         "Chế",
-        1
+        -1
       ],
       [
         "set",
@@ -26,80 +26,18 @@ makeLesson("S293", {
         0
       ],
       [
-        "wipe",
-        "Trời"
+        "set",
+        "Giờ",
+        0
       ],
       [
-        "wipe",
-        "Người"
-      ],
-      [
-        "wipe",
-        "Tay"
+        "set",
+        "Số",
+        0
       ],
       [
         "wipe",
         "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Trời"
-      ],
-      [
-        "push",
-        0,
-        "Trời"
-      ],
-      [
-        "push",
-        1,
-        "Trời"
-      ],
-      [
-        "push",
-        1,
-        "Trời"
-      ],
-      [
-        "push",
-        1,
-        "Người"
-      ],
-      [
-        "push",
-        1,
-        "Người"
-      ],
-      [
-        "push",
-        0,
-        "Người"
-      ],
-      [
-        "push",
-        1,
-        "Người"
-      ],
-      [
-        "push",
-        1,
-        "Tay"
-      ],
-      [
-        "push",
-        0,
-        "Tay"
-      ],
-      [
-        "push",
-        0,
-        "Tay"
-      ],
-      [
-        "push",
-        0,
-        "Tay"
       ],
       [
         "wear",
@@ -116,24 +54,43 @@ makeLesson("S293", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
-          "=",
+          "<",
           [
             "var",
-            "Khóa"
+            "Chế"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Chạy"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Chạy"
+              ]
+            ]
           ]
         ]
       ]
@@ -288,33 +245,28 @@ makeLesson("S293", {
               "=",
               [
                 "var",
-                "H"
-              ],
-              1
-            ],
-            [
-              [
-                "set",
-                "Lý",
-                4
-              ]
-            ]
-          ],
-          [
-            "if",
-            [
-              ">",
-              [
-                "var",
                 "Chế"
               ],
               1
             ],
             [
               [
-                "set",
-                "Lý",
-                5
+                "if",
+                [
+                  "=",
+                  [
+                    "var",
+                    "H"
+                  ],
+                  1
+                ],
+                [
+                  [
+                    "set",
+                    "Lý",
+                    4
+                  ]
+                ]
               ]
             ]
           ],
@@ -365,9 +317,9 @@ makeLesson("S293", {
           "=",
           [
             "var",
-            "Cuối"
+            "Sáng"
           ],
-          1
+          2
         ],
         [
           [
@@ -375,20 +327,65 @@ makeLesson("S293", {
             "Hai"
           ],
           [
-            "send",
-            "Bảng"
+            "say",
+            "Hai lúc"
           ]
         ],
         [
           [
-            "wear",
-            "Một"
-          ],
-          [
-            "send",
-            "Tắt"
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Cuối"
+              ],
+              1
+            ],
+            [
+              [
+                "wear",
+                "Hai"
+              ],
+              [
+                "send",
+                "Bảng"
+              ]
+            ],
+            [
+              [
+                "wear",
+                "Một"
+              ],
+              [
+                "send",
+                "Tắt"
+              ]
+            ]
           ]
         ]
+      ]
+    ],
+    [
+      4,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Chế",
+        1
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Chế",
+        0
       ]
     ]
   ],
@@ -406,9 +403,24 @@ makeLesson("S293", {
     "Số"
   ],
   "lists": {
-    "Trời": [],
-    "Người": [],
-    "Tay": [],
+    "Trời": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "Người": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "Tay": [
+      1,
+      0,
+      0,
+      0
+    ],
     "Dãy": []
   },
   "hiddenVars": [
@@ -421,19 +433,28 @@ makeLesson("S293", {
   "bugs": [
     {
       "path": [
+        6,
+        4,
+        3,
         0,
-        3
+        1
       ],
       "kind": "condition",
       "wrong": [
-        "set",
-        "Chế",
-        2
+        "=",
+        [
+          "var",
+          "Cuối"
+        ],
+        4
       ]
     }
   ],
   "count": 1,
   "tests": {
+    "x": -40,
+    "y": 30,
+    "startX": -40,
     "Chế": 1,
     "Sáng": 1,
     "Cuối": 1,
@@ -445,7 +466,7 @@ makeLesson("S293", {
     "Khóa": 1,
     "say": "Tối và có người"
   },
-  "hint": "Chế độ khóa:Đổi Chế từ 1 thành 2.",
+  "hint": "Chốt cuối sai:Đổi mốc cuối từ 1 thành 4.",
   "positions": [
     [
       -40,
@@ -484,12 +505,88 @@ makeLesson("S293", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Đèn ở chế độ 1. Đèn sáng chỉ khi trời tối, có người và không bị tắt tay. Bốn lúc trong ngày được giải thích bằng mã lý do, mã 1 nghĩa là đang sáng đúng điều kiện.",
+    "taps": 1,
+    "guide": "Bấm Công tắc rồi bấm Đèn: chỉ một lúc trời tối, có người và không tắt tay. Bấm Bạn nhỏ rồi bấm Đèn thì bỏ qua tay, có hai lúc. Chưa chọn thì đèn nhắc.",
     "call": "Bảng giải thích lý do đèn đang sáng",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 4
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": 30,
+          "startX": -40,
+          "Chế": 1,
+          "Sáng": 1,
+          "Cuối": 1,
+          "Lý": 1,
+          "Giờ": 1,
+          "Số": 1,
+          "wear": 2,
+          "list": "4,3,2,1",
+          "Khóa": 1,
+          "say": "Tối và có người"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": 30,
+          "startX": -40,
+          "Chế": 0,
+          "Sáng": 2,
+          "Cuối": 1,
+          "Lý": 1,
+          "Giờ": 0,
+          "Số": 0,
+          "wear": 2,
+          "list": "1,3,2,1",
+          "Khóa": 1,
+          "say": "Hai lúc"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -40,
+          "y": 30,
+          "startX": -40,
+          "Chế": -1,
+          "Sáng": 0,
+          "Cuối": 0,
+          "Giờ": 0,
+          "Số": 0,
+          "wear": 1,
+          "list": "",
+          "Khóa": 0,
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   },
   "printBreak": {
     "6": 3

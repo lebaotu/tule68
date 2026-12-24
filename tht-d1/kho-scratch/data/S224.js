@@ -13,7 +13,7 @@ makeLesson("S224", {
       [
         "set",
         "Giây",
-        6
+        0
       ],
       [
         "set",
@@ -51,24 +51,43 @@ makeLesson("S224", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Giây"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Rót"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Rót"
+              ]
+            ]
           ]
         ]
       ]
@@ -211,6 +230,17 @@ makeLesson("S224", {
         "wear",
         "Hai"
       ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "add",
+        "Giây",
+        1
+      ]
     ]
   ],
   "vars": [
@@ -242,12 +272,15 @@ makeLesson("S224", {
   ],
   "count": 1,
   "tests": {
+    "x": -100,
+    "y": 30,
+    "startX": -100,
+    "Giây": 4,
     "Mực": 21,
     "Chạm": 3,
     "Lần": 3,
     "Vòi": 7,
     "Vạch": 20,
-    "Giây": 6,
     "Khóa": 1,
     "say": "Giây 3"
   },
@@ -284,11 +317,94 @@ makeLesson("S224", {
     2
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Mỗi giây vòi rót thêm 7. Vạch ở mức 20. Dừng đếm ở giây đầu tiên mực vượt vạch và đọc số giây đó.",
+    "taps": 1,
+    "guide": "Bấm Giọt nước để chọn số giây, rồi bấm Ếch. Bốn giây thì mực vượt vạch ở giây 3. Hai giây thì chưa tới. Bấm Ếch khi chưa chọn thì được nhắc.",
     "call": "Báo giây đầu tiên chạm vạch",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -100,
+          "y": 30,
+          "startX": -100,
+          "Giây": 4,
+          "Mực": 21,
+          "Chạm": 3,
+          "Lần": 3,
+          "Vòi": 7,
+          "Vạch": 20,
+          "Khóa": 1,
+          "say": "Giây 3"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -100,
+          "y": 30,
+          "startX": -100,
+          "Giây": 2,
+          "Mực": 14,
+          "Chạm": 0,
+          "Lần": 2,
+          "Vòi": 7,
+          "Vạch": 20,
+          "Khóa": 1,
+          "say": "Chưa tới"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "x": -100,
+          "y": 30,
+          "startX": -100,
+          "Giây": 0,
+          "Mực": 0,
+          "Chạm": 0,
+          "Lần": 0,
+          "Vòi": 7,
+          "Vạch": 20,
+          "Khóa": 0,
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   }
 });
