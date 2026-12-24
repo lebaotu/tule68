@@ -172,6 +172,7 @@ def verify_dot(out):
                 text=page.get_text()
                 assert code in text,(file,code,text[:90])
                 assert ('Gợi ý thử thách' if j%2 else 'Em tự chấm') in text,(file,code,text[-120:])
+                assert 'undefined' not in text,(file,code,'Gợi ý chưa hoàn chỉnh')
                 for x,y,r,b,*_ in page.get_text('words'):
                     assert x>8 and r<587 and y>8 and b<834,(file,code,x,y,r,b)
                 pix=page.get_pixmap(colorspace=fitz.csGRAY)

@@ -30,6 +30,9 @@ assert(all.filter(id=>fs.existsSync('data/'+id+'.js')).every(id=>lessons.some(l=
 const bounds=[[],[8,15],[15,28],[25,45],[40,75],[60,120]],scale=[[],[4,18],[4,25],[5,35],[5,45],[5,60]];
 const dial='<svg xmlns="http://www.w3.org/2000/svg" width="146" height="146" viewBox="0 0 146 146"><circle cx="73" cy="73" r="70" fill="#fffbef" stroke="#244969" stroke-width="4"/>'+Array.from({length:12},(_,i)=>{let n=i+1,a=n*Math.PI/6;return '<text x="'+(73+57*Math.sin(a)).toFixed(2)+'" y="'+(73-57*Math.cos(a)+4).toFixed(2)+'" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="11" fill="#244969">'+n+'</text>'}).join('')+'</svg>';
 const newTemps={
+ '@bo-so':{w:82,h:60,dir:'dot-3',poses:[2,4,7].map(n=>'<svg xmlns="http://www.w3.org/2000/svg" width="82" height="60"><rect x="2" y="2" width="78" height="56" rx="12" fill="#cfebf6" stroke="#285b75" stroke-width="3"/><text x="41" y="42" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="32" fill="#24435d">'+n+'</text></svg>')},
+ '@hoa-mat':{w:82,h:82,dir:'dot-3',poses:['A','B','C','D'].map((label,i)=>'<svg xmlns="http://www.w3.org/2000/svg" width="82" height="82"><g fill="'+['#f3bf79','#e9a6aa','#b6c6ec','#d8bfef'][i]+'" stroke="#78444a" stroke-width="2">'+Array.from({length:6},(_,j)=>'<ellipse cx="41" cy="16" rx="12" ry="15" transform="rotate('+j*60+' 41 41)"/>').join('')+'</g><circle cx="41" cy="41" r="17" fill="#fff4c4" stroke="#9f762b" stroke-width="2"/><text x="41" y="47" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="#6b4c2b">'+label+'</text></svg>')},
+
  '@the-muc':{w:112,h:84,dir:'dot-3',poses:[
  ['A','2','1 ô','#bce6df'],['B','2','2 ô','#bce6df'],['C','3','1 ô','#f8dba7']
  ].map(([label,level,duration,fill])=>'<svg xmlns="http://www.w3.org/2000/svg" width="112" height="84"><rect x="2" y="2" width="108" height="80" rx="12" fill="'+fill+'" stroke="#285a69" stroke-width="3"/><text x="56" y="21" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="16" fill="#24435d">'+label+'</text><text x="56" y="47" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="bold" fill="#24435d">Mức '+level+'</text><text x="56" y="68" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#24435d">'+duration+'</text></svg>')},
@@ -99,6 +102,7 @@ for(const lesson of lessons){
  const count=[...new Set(lesson.scripts.map(s=>s[0]))].reduce((n,actor)=>n+Object.values(globalThis.__compile(lesson.scripts,actor,false,{})).filter(b=>!b.shadow).length,0);
  assert(count>=bounds[level][0]&&count<=bounds[level][1],id+' '+count+' khối, cần '+bounds[level].join('–'));
  assert(lesson.scripts.length<=10,id);assert(lesson.gestures.length>=3,id);
+ assert(/^[^:]+:\s*\S/.test(lesson.hint),id+' gợi ý cần tiêu đề và chỉ dẫn');
  assert(lesson.gestures.every(g=>g.steps.length&&Object.keys(g.expect).length),id);
  assert(!/"(note|play|rest|volume|tempo)"/.test(JSON.stringify(lesson.scripts)),id+' không tạo âm thanh');
  const bug=lesson.bug(lesson.scripts);assert(bug.path,id);

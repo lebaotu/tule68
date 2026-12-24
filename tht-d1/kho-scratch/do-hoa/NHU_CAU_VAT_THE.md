@@ -37,6 +37,8 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | bac | Cầu thang | Đã có | S038, S174, S361, S369, S377, S385, S393 |
 | ban | Bàn | Chưa có | S412, S444 |
 | banh | Bánh | Chưa có | S212, S236 |
+| bo-so | Bộ số | Chưa có | S227 |
+| hoa-mat | Hoa | Chưa có | S238 |
 | binh | Bình | Chưa có | S216, S224, S232, S240, S248, S275, S285, S397, S414, S425, S433, S441 |
 | bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S265, S273, S289, S297, S313, S321, S329, S345 |
 | chay | Nút Chạy | Đã có | S014, S286, S382 |
@@ -45,13 +47,13 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | dem | Cửa trăng | Đã có | S067, S070, S075, S091, S237, S287, S368, S378, S384 |
 | dich | Vạch đích | Đã có | S022, S140, S164, S172, S196, S268, S276, S292, S297, S300, S337, S345, S462, S470, S478, S494 |
 | giay | Giấy | Chưa có | S417, S433, S441, S449 |
-| hoa | Hoa | Chưa có | S013, S021, S029, S037, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S214, S222, S230, S234, S238, S246, S263, S295, S314, S322, S330, S338, S346, S364, S372, S380, S388, S389, S396, S443 |
+| hoa | Hoa | Chưa có | S013, S021, S029, S037, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S214, S222, S230, S234, S246, S263, S295, S314, S322, S330, S338, S346, S364, S372, S380, S388, S389, S396, S443 |
 | hop | Hòm | Chưa có | S316, S418, S450 |
 | la-thap | Lá nhỏ | Chưa có | S016 |
 | lop-da | Lớp đá | Chưa có | S088 |
 | ngoc-quy | Ngọc quý | Chưa có | S088 |
-| la-cao | Lá sen | Chưa có | S016, S114 |
-| la | Lá sen | Chưa có | S024, S032, S040, S048, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
+| la-cao | Lá sen | Chưa có | S016, S114, S279 |
+| la | Lá sen | Chưa có | S024, S032, S040, S048, S130, S146, S165, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
 | vong-bao | Vòng báo | Chưa có | S313 |
 | bong-nho | Bóng nhỏ | Chưa có | S345 |
 | thanh-chan | Thanh chắn | Chưa có | S345 |

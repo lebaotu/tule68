@@ -257,4 +257,152 @@ scripts:[
 gestures:[T([D(1),{drag:[[20,-125],[60,-125],[100,-125]],startActor:3},D(1.2)],{Gió:40,lines:11,maxY:110,minY:-100,maxX:100,x:-140,y:70,penLength:290+8*Math.hypot(60,40)}),T([D(1),{drag:[[20,-125],[60,-125]],startActor:3},D(1.2)],{Gió:20,lines:11,maxY:90,minY:-100,penLength:290+8*Math.hypot(60,20)}),T([D(1),H(1),D(1.2)],{Gió:0,lines:11,maxY:70,minY:-100,penLength:770}),T([D(1),{drag:[[20,-125],[-20,-125]],startActor:3},D(1.2)],{Gió:0,lines:11,maxY:70})],
 bug:s=>bad(s,r=>r[0]==='go'&&Array.isArray(r[2])&&r[2][0]==='+'&&r[2][1]===10,['go',A(-140,X(60,V('i'))),10]),criteria:['Kéo gió thật, tính biên độ và giới hạn 0..80','Cột không đổi, hai mép cùng uốn qua mốc cách 60','Viền khép, hai mép giữ khoảng cách; thử nhiều mức gió','Cờ trong gió · mép dưới không uốn','Bỏ biên độ ở mép dưới tạo hai mép không song song.'],hint:'Mốc dày hơn:Thử 8 đoạn cách 30 và góc sin 45°.',printCompact:true
 }
+,
+{
+id:'S227',bg:'lop-hoc',positions:[[-165,-105],[160,-105],[-125,20]],sizes:[29,28,92],vars:['Chọn','Nhỏ','Lớn','Giữa'],hiddenVars:['Chọn','Nhỏ','Lớn'],lists:{Giá:[2,4,7],Dãy:[]},visibleLists:{Dãy:[178,8,124,116]},
+guide:'Bấm ba số bất kỳ trong bộ 2,4,7 (cho phép chọn lại cùng số). Dãy ghi từng số. Sau số thứ ba, tự bỏ đúng một lần số nhỏ nhất và một lần số lớn nhất; Cáo ghi thẻ còn giữa vào biến Giữa. Bấm Thẻ số ở góc trái để chọn bộ mới.',
+scripts:[
+[0,['flag'],['send','Mới']],
+[0,['click'],['send','Mới']],
+[1,['receive','Mới'],['wipe','Dãy'],S('Nhỏ',8),S('Lớn',1),S('Giữa','')],
+[2,['flag'],['go',-125,20],['wear','Một'],['clone','_myself_'],['go',0,20],['wear','Hai'],['clone','_myself_'],['go',125,20],['wear','Ba']],
+[2,['click'],['if',E(V('Giữa'),''),[S('Chọn',I(A(2,['round',['/',['pos'],125]]),'Giá')),['push',V('Chọn'),'Dãy'],['if',L(V('Chọn'),V('Nhỏ')),[S('Nhỏ',V('Chọn'))]],['if',G(V('Chọn'),V('Lớn')),[S('Lớn',V('Chọn'))]],['if',E(['length','Dãy'],3),[['send','Loại']]]]]],
+[1,['receive','Loại'],['del',['itemnum',V('Nhỏ'),'Dãy'],'Dãy'],['del',['itemnum',V('Lớn'),'Dãy'],'Dãy'],S('Giữa',I(1,'Dãy'))]
+],
+gestures:[T([P(0,20,'Bộ số'),P(-125,20,'Bộ số'),P(125,20,'Bộ số')],{Giữa:4,list:'4',cards:'-125:1,0:2,125:3'}),T([P(0,20,'Bộ số'),P(0,20,'Bộ số'),P(125,20,'Bộ số')],{Giữa:4,list:'4'}),T([P(-125,20,'Bộ số'),P(-125,20,'Bộ số'),P(-125,20,'Bộ số')],{Giữa:2,list:'2'}),T([P(125,20,'Bộ số'),H(0),P(-125,20,'Bộ số')],{Giữa:'',list:'2'})],
+bug:s=>bad(s,r=>r[0]==='del'&&r[1]?.[1]?.[1]==='Lớn',['del',1,'Dãy']),criteria:['Bấm số theo thứ tự tùy ý, Dãy nhận đúng số','Chỉ bỏ một phần tử nhỏ nhất và một lớn nhất','Còn đúng số giữa cả khi trùng; làm lại không dính lượt cũ','Thẻ giữa · xóa sai thẻ','Lần hai xóa vị trí 1 thay vì tìm số lớn nhất.'],hint:'Bộ khác:Thử thêm một giá trị mới.',printCompact:true
+},
+{
+id:'S236',bg:'lop-hoc',positions:[[-135,5],[135,5],[0,-125],[0,95]],sizes:[36,36,32,65],vars:['Trái','Phải','Đã chuyển','Bận'],hiddenVars:['Bận'],
+guide:'Bấm từng bạn chọn số bánh từ 0 đến 8 (ban đầu trái 6, phải 2). Bấm Thẻ số để chia lại: mỗi lần chỉ chuyển một bánh từ bên nhiều tới bên ít; Bánh lướt thật giữa hai bạn. Dừng khi lệch tối đa 1, không làm mất bánh.',
+scripts:[
+[2,['flag'],S('Trái',6),S('Phải',2),S('Đã chuyển',0),S('Bận',0)],
+[0,['click'],['if',E(V('Bận'),0),[S('Trái',['mod',A(V('Trái'),1),9])]]],
+[1,['click'],['if',E(V('Bận'),0),[S('Phải',['mod',A(V('Phải'),1),9])]]],
+[2,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Chạy lượt']]]],
+[2,['receive','Chạy lượt'],S('Đã chuyển',0),['until',L(abs(M(V('Trái'),V('Phải'))),2),[['either',G(V('Trái'),V('Phải')),[['send','Sang phải'],C('Trái',-1),C('Phải',1)],[['send','Sang trái'],C('Phải',-1),C('Trái',1)]],C('Đã chuyển',1)]],S('Bận',0),['send','Đủ']],
+[3,['receive','Sang phải'],['go',-135,70],['glide',.35,135,70],['go',0,95]],
+[3,['receive','Sang trái'],['go',135,70],['glide',.35,-135,70],['go',0,95]],
+[0,['receive','Đủ'],['say',J('Phần: ',V('Trái'))]],
+[1,['receive','Đủ'],['say',J('Phần: ',V('Phải'))]]
+],
+gestures:[T([H(2),D(1.5)],{Trái:4,Phải:4,'Đã chuyển':2,Bận:0}),T([H(0),H(2),D(1.8)],{Trái:5,Phải:4,'Đã chuyển':2}),T([H(0),H(0),H(0),H(2),D(1.3)],{Trái:1,Phải:1,'Đã chuyển':1}),T([H(1),H(1),H(1),H(1),H(2),D(.5)],{Trái:6,Phải:6,'Đã chuyển':0})],
+bug:s=>bad(s,r=>r[0]==='<'&&r[2]===2,L(abs(M(V('Trái'),V('Phải'))),4),'condition'),criteria:['Hai bạn tự chọn số phần, giữ tổng ban đầu','Mỗi lần chuyển đúng một bánh theo phía nhiều hơn','Đủ cân: chênh ≤1, Bánh lướt đúng phía và dừng','Chia công bằng · dừng quá sớm','Đổi ngưỡng lệch nhỏ hơn 2 thành nhỏ hơn 4.'],hint:'Thêm bạn:Thử chia tổng thành ba phần.',printCompact:true
+},
+{
+id:'S237',bg:'lop-hoc',positions:[[-125,20],[125,20],[160,-110],[0,-105]],sizes:[36,32,26,62],vars:['Ngủ','Thức','Phút','Qua đêm','i','j','A','B','Giờ','Lẻ'],hiddenVars:['i','j','A','B','Giờ','Lẻ'],
+lists:{GiờN:[1350,1425,360],GiờT:[375,450,1380],TênN:['22:30','23:45','06:00'],TênT:['06:15','07:30','23:00']},
+guide:'Bấm Đồng hồ chọn giờ ngủ 22:30,23:45,06:00; bấm Bạn nhỏ chọn giờ thức 06:15,07:30,23:00. Bấm Cửa trăng để tính số phút ngủ. Nếu giờ thức sớm hơn giờ ngủ, thêm 1440 phút và đếm một lần qua đêm; nếu không thì lấy hiệu trực tiếp.',
+scripts:[
+[0,['flag'],S('i',1),S('j',1),S('Ngủ','22:30'),S('Thức','06:15'),S('Phút',0),S('Qua đêm',0)],
+[0,['click'],S('i',A(1,['mod',V('i'),3])),S('Ngủ',I(V('i'),'TênN'))],
+[1,['click'],S('j',A(1,['mod',V('j'),3])),S('Thức',I(V('j'),'TênT'))],
+[3,['click'],S('A',I(V('i'),'GiờN')),S('B',I(V('j'),'GiờT')),S('Phút',M(V('B'),V('A'))),S('Qua đêm',0),['either',L(V('Phút'),0),[C('Phút',1440),S('Qua đêm',1),['wear','Hai']],[['wear','Một']]],['send','Kết']],
+[2,['receive','Kết'],S('Giờ',['math','floor',['/',V('Phút'),60]]),S('Lẻ',['mod',V('Phút'),60]),['say',J(J(V('Giờ'),' giờ '),J(V('Lẻ'),' phút'))]]
+],
+gestures:[T([H(3)],{Ngủ:'22:30',Thức:'06:15',Phút:465,'Qua đêm':1,fourthWear:2}),T([H(0),H(1),H(3)],{Ngủ:'23:45',Thức:'07:30',Phút:465,'Qua đêm':1}),T([H(0),H(0),H(3)],{Ngủ:'06:00',Thức:'06:15',Phút:15,'Qua đêm':0,fourthWear:1}),T([H(1),H(1),H(3)],{Ngủ:'22:30',Thức:'23:00',Phút:30,'Qua đêm':0})],
+bug:s=>bad(s,r=>r[0]==='add'&&r[1]==='Phút',C('Phút',60)),criteria:['Chọn giờ ngủ/thức thực từ hai bảng phút','Chỉ cộng 1440 khi qua mốc nửa đêm','Phút và số lần qua đêm đúng ở cả cùng ngày/qua ngày','Qua nửa đêm · cộng sai đơn vị','Cộng 60 thay cho 1440 phút.'],hint:'Đổi mốc:Thêm giờ ngủ 21:15 và giờ thức 05:45.',printCompact:true
+},
+{
+id:'S238',bg:'khu-vuon',positions:[[-165,-120],[155,-120],[0,-120],[-150,25]],sizes:[27,27,29,84],vars:['Kỷ lục','Đã ghé','i','Mật','Tên'],hiddenVars:['i','Tên'],lists:{MậtL:[3,7,7,4],TênL:['A','B','C','D'],Ghé:[],Dãy:[]},visibleLists:{Dãy:[315,8,155,95]},
+guide:'Bốn hoa A,B,C,D. Bấm từng hoa để đọc lượng mật; mỗi hoa chỉ tính một lần. Giữ kỷ lục lớn nhất và danh sách mọi hoa cùng kỷ lục. Hoa dẫn đầu đổi màu, nếu có hoa nhiều mật hơn thì bỏ dấu cũ. Thẻ số làm lại.',
+scripts:[
+[0,['flag'],['send','Mới']],
+[2,['click'],['send','Mới']],
+[0,['receive','Mới'],S('Kỷ lục',0),S('Đã ghé',0),S('Mật',0),['wipe','Ghé'],['wipe','Dãy']],
+[3,['flag'],['go',-150,25],['wear','Một'],['clone','_myself_'],['go',-50,25],['wear','Hai'],['clone','_myself_'],['go',50,25],['wear','Ba'],['clone','_myself_'],['go',150,25],['wear','Bốn']],
+[3,['click'],S('i',A(1,['round',['/',A(['pos'],150),100]])),S('Tên',I(V('i'),'TênL')),S('Mật',I(V('i'),'MậtL')),['if',not(['contains',V('Tên'),'Ghé']),[['push',V('Tên'),'Ghé'],C('Đã ghé',1),['if',G(V('Mật'),V('Kỷ lục')),[S('Kỷ lục',V('Mật')),['wipe','Dãy']]],['if',E(V('Mật'),V('Kỷ lục')),[['push',V('Tên'),'Dãy']]],['send','Dấu']]]],
+[3,['receive','Dấu'],['either',['contains',I(A(1,['round',['/',A(['pos'],150),100]]),'TênL'),'Dãy'],[['effect','color',75],['size',100]],[['effect','color',0],['size',84]]]],
+[3,['receive','Mới'],['effect','color',0],['size',84]],
+[1,['receive','Dấu'],['say',J('Kỷ lục: ',V('Kỷ lục'))]]
+],
+gestures:[T([P(-150,25,'Hoa'),P(-50,25,'Hoa'),P(50,25,'Hoa'),P(150,25,'Hoa')],{'Kỷ lục':7,'Đã ghé':4,list:'B,C',flowerCount:4,markedFlowers:'-50,50'}),T([P(150,25,'Hoa'),P(-150,25,'Hoa')],{'Kỷ lục':4,'Đã ghé':2,list:'D',markedFlowers:'150'}),T([P(50,25,'Hoa'),P(-50,25,'Hoa'),P(50,25,'Hoa')],{'Kỷ lục':7,'Đã ghé':2,list:'C,B',markedFlowers:'-50,50'}),T([P(-50,25,'Hoa'),H(2),P(-150,25,'Hoa')],{'Kỷ lục':3,'Đã ghé':1,list:'A',markedFlowers:'-150'})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[1]==='Mật',L(V('Mật'),V('Kỷ lục')),'condition'),criteria:['Bốn hoa bấm độc lập; không đếm trùng','Kỷ lục thay khi gặp số lớn hơn, giữ mọi hoa bằng nhau','Danh sách và màu đánh dấu đúng sau mỗi lần chọn','Bông nhiều mật · bỏ đồng hạng','Chỉ lưu hoa có mật nhỏ hơn kỷ lục.'],hint:'Thêm hoa:Thử số mật khác và thêm một bông.',printCompact:true
+},
+{
+id:'S246',bg:'khu-vuon',positions:[[-165,-80],[165,-80],[-105,-130],[100,-130],[0,25]],sizes:[29,29,30,27,74],vars:['Mục tiêu','Thu','Dùng','Mật','Ngày','Ròng','Báo','Bận'],hiddenVars:['Bận','Ròng'],lists:{Dãy:[]},visibleLists:{Dãy:[303,6,165,161]},
+guide:'Thẻ số chọn mục tiêu 12,18,24. Ong chọn lượng thu mỗi ngày 3,5,7; Mầm cây chọn lượng dùng 1,3,5. Bấm Hoa, chạy từng ngày: cộng Thu rồi trừ Dùng, ghi số mật cuối ngày; dừng ngày đầu đủ mục tiêu. Nếu thu không vượt dùng, báo chưa khả thi; tránh lặp vô hạn.',
+scripts:[
+[2,['flag'],S('Mục tiêu',12),S('Thu',5),S('Dùng',1),S('Mật',0),S('Ngày',0),S('Báo','Chọn'),S('Bận',0),['wipe','Dãy']],
+[0,['click'],['if',E(V('Bận'),0),[S('Thu',A(3,['mod',M(V('Thu'),1),6]))]]],
+[1,['click'],['if',E(V('Bận'),0),[S('Dùng',A(1,['mod',A(V('Dùng'),1),6]))]]],
+[2,['click'],['if',E(V('Bận'),0),[S('Mục tiêu',A(12,['mod',M(V('Mục tiêu'),6),18]))]]],
+[4,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Chạy lượt']]]],
+[4,['receive','Chạy lượt'],S('Ròng',M(V('Thu'),V('Dùng'))),S('Mật',0),S('Ngày',0),['wipe','Dãy'],['either',G(V('Ròng'),0),[S('Báo','Đang thu'),['until',not(L(V('Mật'),V('Mục tiêu'))),[C('Ngày',1),C('Mật',V('Thu')),C('Mật',X(-1,V('Dùng'))),['push',J(J(V('Ngày'),': '),V('Mật')),'Dãy'],['wear','Hai'],['wait',.22]]],S('Báo','Đủ')],[S('Báo','Thu quá thấp'),['wear','Một']]],S('Bận',0),['send','Kết']],
+[3,['receive','Kết'],['tell',J(V('Báo'),J(' · ngày ',V('Ngày'))),1]]
+],
+gestures:[T([H(4),D(1.3)],{'Mục tiêu':12,Thu:5,Dùng:1,Mật:12,Ngày:3,Báo:'Đủ',list:'1: 4,2: 8,3: 12'}),T([H(2),H(0),H(4),D(1.6)],{'Mục tiêu':18,Thu:7,Dùng:1,Mật:18,Ngày:3,list:'1: 6,2: 12,3: 18'}),T([H(2),H(4),D(2)],{'Mục tiêu':18,Thu:5,Dùng:1,Mật:20,Ngày:5,Báo:'Đủ',list:'1: 4,2: 8,3: 12,4: 16,5: 20'}),T([H(1),H(1),H(4),D(.5)],{Thu:5,Dùng:5,Mật:0,Ngày:0,Báo:'Thu quá thấp',list:''}),T([H(1),H(0),H(0),H(4),D(.5)],{Thu:3,Dùng:3,Mật:0,Ngày:0,Báo:'Thu quá thấp'})],
+bug:s=>bad(s,r=>r[0]==='add'&&r[1]==='Mật'&&r[2]?.[0]==='×'&&r[2]?.[1]===-1,C('Mật',0)),criteria:['Chọn độc lập mục tiêu, thu và dùng mỗi ngày','Tính thu ròng, kiểm khả thi trước khi lặp','Ghi lượng cuối từng ngày, dừng ngày đầu đủ; không lặp nếu thu≤dùng','Ngày đủ mật · quên trừ phần dùng','Bỏ phép trừ Dùng khiến đạt quá sớm.'],hint:'Mục tiêu lẻ:Thử 18 khi thu ròng 4, xem ngày đủ đầu tiên.',printCompact:true
+},
+{
+id:'S277',bg:'lop-hoc',positions:[[-155,-105],[-140,0],[-150,100],[125,0]],sizes:[28,40,50,80],vars:['Khoảng','Mức'],guide:'Giữ kéo Đèn theo hàng ngang, Sách ở x=125. Khi thả, tính khoảng cách thật đến Sách: dưới 55 là quá gần, từ 55 đến 120 là sáng dịu, xa hơn 120 là tối. Mốc vàng đặt lại đèn; xem Mức và độ sáng của Sách.',
+scripts:[
+[1,['flag'],['go',-140,0],['send','Đo']],
+[1,['click'],['until',not(['pressed']),[['x',['mx']]]],['send','Đo']],
+[2,['click'],['send','Đặt']],
+[1,['receive','Đặt'],['go',-140,0],['send','Đo']],
+[1,['receive','Đo'],S('Khoảng',['round',['distance','Sách']]),['either',L(V('Khoảng'),55),[S('Mức','Quá gần')],[['either',G(V('Khoảng'),120),[S('Mức','Tối')],[S('Mức','Dịu')]]]],['send','Sáng']],
+[3,['receive','Sáng'],['either',E(V('Mức'),'Dịu'),[['effect','brightness',20]],[['either',E(V('Mức'),'Tối'),[['effect','brightness',-45]],[['effect','brightness',70]]]]]],
+[0,['receive','Sáng'],['say',V('Mức')]]
+],
+gestures:[T([{drag:[[-140,0],[-30,0],[35,0]],startActor:1}],{Khoảng:90,Mức:'Dịu',other:35,say:'Dịu',bookBrightness:20}),T([{drag:[[-140,0],[20,0],[100,0]],startActor:1}],{Khoảng:25,Mức:'Quá gần',other:100,bookBrightness:70}),T([{drag:[[-140,0],[-80,0],[-20,0]],startActor:1}],{Khoảng:145,Mức:'Tối',other:-20,bookBrightness:-45}),T([{drag:[[-140,0],[35,0]],startActor:1},H(2)],{Khoảng:265,Mức:'Tối',other:-140})],
+bug:s=>bad(s,r=>r[0]==='>'&&r[2]===120,G(V('Khoảng'),70),'condition'),criteria:['Đèn kéo thật và đo tới Sách, Mốc đặt lại','Ba vùng khoảng cách đúng cả gần/vừa/xa','Sách thay độ sáng theo mức và bạn đọc báo bằng chữ','Đèn theo khoảng cách · hẹp vùng sáng dịu','Đổi ngưỡng xa 120 thành 70.'],hint:'Hai ranh giới:Thử ngay x=5 và x=70.',printCompact:true
+},
+{
+id:'S278',bg:'san-truong',positions:[[-130,20],[130,20],[0,-70]],sizes:[36,36,75],vars:['Trái','Phải','Mở','Báo'],
+guide:'Chọn bạn gác trái và phải bằng cách bấm từng bạn. Mỗi người chỉ xác nhận một lần trong lượt. Khi đủ hai người, cửa mới mở. Cửa báo đang chờ ai; bấm Cửa mặt trời để hủy lượt cũ hoặc bắt đầu lượt mới.',
+scripts:[
+[2,['flag'],['send','Lượt']],
+[2,['click'],['send','Lượt']],
+[2,['receive','Lượt'],S('Trái',0),S('Phải',0),S('Mở',0),S('Báo','Chờ cả hai'),['wear','Một'],['send','Dấu']],
+[0,['click'],S('Trái',1),['send','Kiểm']],
+[1,['click'],S('Phải',1),['send','Kiểm']],
+[2,['receive','Kiểm'],['either',E(A(V('Trái'),V('Phải')),2),[S('Mở',1),S('Báo','Đủ hai'),['wear','Hai']],[['either',E(V('Trái'),1),[S('Báo','Chờ phải')],[S('Báo','Chờ trái')]]]],['send','Dấu']],
+[0,['receive','Dấu'],['either',E(V('Trái'),1),[['wear','Hai']],[['wear','Một']]]],
+[1,['receive','Dấu'],['either',E(V('Phải'),1),[['wear','Hai']],[['wear','Một']]]]
+],
+gestures:[T([H(0),H(0)],{Trái:1,Phải:0,Mở:0,Báo:'Chờ phải',thirdWear:1,wear:2,otherWear:1}),T([H(1),H(0)],{Trái:1,Phải:1,Mở:1,Báo:'Đủ hai',thirdWear:2,wear:2,otherWear:2}),T([H(0),H(2),H(1)],{Trái:0,Phải:1,Mở:0,Báo:'Chờ trái',thirdWear:1,wear:1,otherWear:2}),T([H(0),H(1),H(2)],{Mở:0,Trái:0,Phải:0,Báo:'Chờ cả hai'})],
+bug:s=>bad(s,r=>r[0]==='='&&r[2]===2,E(A(V('Trái'),V('Phải')),1),'condition'),criteria:['Hai người gác xác nhận riêng, không tính bấm lặp','Cửa mở nếu và chỉ nếu cả hai xác nhận cùng lượt','Hủy lượt xóa cả hai cờ; báo đúng người còn thiếu','Hai người gác · mở quá sớm','So tổng xác nhận với 1 thay vì 2.'],hint:'Ba người gác:Thêm một cờ và sửa tổng.',printCompact:true
+},
+{
+id:'S279',bg:'ao-sen',positions:[[-145,-50],[150,-100],[0,0]],sizes:[27,29,110],vars:['Lượt','Trong','Kéo'],hiddenVars:['Kéo'],layers:[4,3,1],
+guide:'Giữ kéo Ếch đến lá sen. Chỉ tính khi đi vào vùng tâm lá cách dưới 35 bước và chưa ở trong lá. Phải rời xa hẳn (cách trên 55 bước) mới tính lượt mới; giữ đứng trên lá không tăng. Cá báo lượt, cờ xanh đưa Ếch về bờ.',
+scripts:[
+[0,['flag'],['go',-145,-50],S('Lượt',0),S('Trong',0),S('Kéo',0),['loop',[['if',['pressed'],[['if',L(['distance','_mouse_'],35),[S('Kéo',1)]],['if',E(V('Kéo'),1),[['goMouse','_mouse_']]]]],['if',not(['pressed']),[S('Kéo',0)]],['if',L(['distance','Lá sen'],35),[['if',E(V('Trong'),0),[C('Lượt',1),S('Trong',1),['send','Báo']]]]],['if',G(['distance','Lá sen'],55),[S('Trong',0)]]]]],
+[1,['receive','Báo'],['say',J('Lượt: ',V('Lượt'))]]
+],
+gestures:[T([{drag:[[-145,-50],[-80,-25],[-20,0],[0,0],[0,0],[0,0]]},D(.6)],{Lượt:1,Trong:1,x:0,y:0,say:'Lượt: 1'}),T([{drag:[[-145,-50],[-20,0],[0,0],[85,0],[20,0],[0,0]]}],{Lượt:2,Trong:1}),T([{drag:[[-145,-50],[-20,0],[0,0],[44,0],[0,0]]}],{Lượt:1,Trong:1}),T([{drag:[[-145,-50],[-80,-40],[-65,0]]}],{Lượt:0,Trong:0})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[1]==='Trong',E(V('Trong'),1),'condition'),criteria:['Kéo Ếch thật để đi vào vùng lá','Dùng hai ngưỡng vào/rời; đứng trên lá không tính thêm','Cá báo lượt đúng và chỉ đếm lại sau khi rời hẳn','Chạm rồi rời · đảo cờ Trong','So Trong=1 thay vì 0.'],hint:'Đổi vùng:Thử ngưỡng vào 30 và rời 60.',printCompact:true
+},
+{
+id:'S286',bg:'san-truong',positions:[[-160,50],[-160,-45],[160,-105],[0,-125]],sizes:[30,30,29,78],vars:['Phiên','Lượt','Thỏ chạy','Rùa chạy','Bận','Tiếp'],hiddenVars:['Bận','Phiên'],
+guide:'Bấm nút Chạy. Mỗi lượt hợp lệ chỉ bạn đang giữ phiên tiến 20 bước. Ba lượt xong mới nhường cho bạn kia. Không tính bấm trong lúc đang lướt. Thẻ số đọc tên bạn tiếp theo. Cờ xanh đặt lại đường chạy.',
+scripts:[
+[3,['flag'],S('Phiên',1),S('Lượt',0),S('Thỏ chạy',0),S('Rùa chạy',0),S('Bận',0),S('Tiếp','Thỏ')],
+[0,['flag'],['go',-160,50]],
+[1,['flag'],['go',-160,-45]],
+[3,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Chạy lượt']]]],
+[3,['receive','Chạy lượt'],['either',E(V('Phiên'),1),[['send','Thỏ chạy'],C('Thỏ chạy',1)],[['send','Rùa chạy'],C('Rùa chạy',1)]],C('Lượt',1),['if',E(V('Lượt'),3),[S('Lượt',0),S('Phiên',M(3,V('Phiên'))),['either',E(V('Phiên'),1),[S('Tiếp','Thỏ')],[S('Tiếp','Rùa')]]]],['send','Tiếp'],S('Bận',0)],
+[0,['receive','Thỏ chạy'],['glide',.28,A(['pos'],20),50]],
+[1,['receive','Rùa chạy'],['glide',.28,A(['pos'],20),-45]],
+[2,['receive','Tiếp'],['say',J('Tiếp: ',V('Tiếp'))]]
+],
+gestures:[T([H(3),D(.4),H(3),D(.4),H(3),D(.4)],{Phiên:2,Lượt:0,'Thỏ chạy':3,'Rùa chạy':0,x:-100,other:-160,Tiếp:'Rùa'}),T([H(3),D(.4),H(3),D(.4)],{Phiên:1,Lượt:2,'Thỏ chạy':2,x:-120,Tiếp:'Thỏ'}),T([H(3),D(.4),H(3),D(.4),H(3),D(.4),H(3),D(.4)],{Phiên:2,Lượt:1,'Thỏ chạy':3,'Rùa chạy':1,other:-140}),T([H(3),D(.4),H(3),D(.4),H(3),D(.4),H(3),D(.4),H(3),D(.4),H(3),D(.4)],{Phiên:1,Lượt:0,'Thỏ chạy':3,'Rùa chạy':3,other:-100,Tiếp:'Thỏ'}),T([{burst:{actor:3,count:3}},D(.65)],{Phiên:1,Lượt:1,'Thỏ chạy':1,'Rùa chạy':0,x:-140,Bận:0})],
+bug:s=>bad(s,r=>r[0]==='='&&r[2]===3,E(V('Lượt'),2),'condition'),criteria:['Một nút phát lượt cho đúng người đang giữ phiên','Đếm lượt khi di chuyển xong; hết ba lượt mới đổi','Hiện tên tiếp theo, hai vị trí đúng theo số lượt','Đổi phiên · đổi sau hai lượt','So Lượt=2 thay vì 3.'],hint:'Đổi lượt:Thử bốn lượt/phiên và bước 15.',printCompact:true
+},
+{
+id:'S287',bg:'san-truong',positions:[[-145,-90],[145,-70],[140,100],[0,0]],sizes:[30,35,26,88],vars:['Giữ','Mở','Báo','Bận'],hiddenVars:['Bận'],
+guide:'Giữ chuột liên tục trên Cửa trăng. Mỗi nửa giây còn giữ đúng vùng cửa thì Giữ tăng một. Rời tay sớm hoặc kéo ra khỏi cửa: Giữ về 0, ổ khóa vẫn đóng. Đủ 3 nhịp liền mới mở, cờ xanh khóa lại.',
+scripts:[
+[3,['flag'],S('Giữ',0),S('Mở',0),S('Bận',0),S('Báo','Giữ cửa'),['wear','Một']],
+[1,['flag'],['wear','Một']],
+[3,['click'],['if',E(A(V('Mở'),V('Bận')),0),[S('Bận',1),S('Giữ',0),S('Báo','Đang giữ'),['until',or(or(not(['pressed']),G(['distance','_mouse_'],50)),E(V('Giữ'),3)),[['reset'],['waitFor',or(or(not(['pressed']),G(['distance','_mouse_'],50)),G(['timer'],.5))],['if',not(or(not(['pressed']),G(['distance','_mouse_'],50))),[C('Giữ',1)]]]],['either',E(V('Giữ'),3),[S('Mở',1),S('Báo','Đã mở'),['wear','Hai'],['send','Mở']],[S('Giữ',0),S('Báo','Thử lại'),['send','Lại']]],S('Bận',0)]]],
+[1,['receive','Mở'],['wear','Hai']],
+[2,['receive','Mở'],['say','Đủ 3 nhịp']],
+[0,['receive','Lại'],['say','Giữ liền nhé']]
+],
+gestures:[T([{hold:{x:0,y:0,actor:3,until:{Giữ:2}}},D(.3)],{Giữ:0,Mở:0,Báo:'Thử lại',otherWear:1,fourthWear:1}),T([{hold:{x:0,y:0,actor:3,until:{Giữ:3}}},D(.3)],{Giữ:3,Mở:1,Báo:'Đã mở',otherWear:2,fourthWear:2}),T([{hold:{x:0,y:0,actor:3,until:{Giữ:1}}},D(.3),{hold:{x:0,y:0,actor:3,until:{Giữ:2}}},D(.3)],{Giữ:0,Mở:0,otherWear:1}),T([{drag:[[0,0],[0,0],[0,0],[90,0]],startActor:3},D(.4)],{Giữ:0,Mở:0})],
+bug:s=>({path:findPath(s,r=>r[0]==='either'&&r[1]?.[1]?.[1]==='Giữ').concat(3,0),kind:'variable',wrong:S('Giữ',1)}),criteria:['Giữ cửa theo chuột thật, đếm từng nửa giây','Thả hoặc ra vùng cửa đặt lại toàn bộ tiến độ','Ổ khóa chỉ mở sau 3 nhịp liền, không cộng dồn hai lần','Chờ đủ lâu · không xóa đủ tiến độ','Đặt Giữ=1 thay vì 0 khi rời tay sớm.'],hint:'Đổi thời gian:Thử yêu cầu 4 nhịp liên tục.',printCompact:true
+}
+
 ]};

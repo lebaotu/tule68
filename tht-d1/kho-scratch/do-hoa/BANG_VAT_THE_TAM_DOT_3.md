@@ -92,3 +92,16 @@ S016 Ếch nằm ở lớp trên lá, tâm cao hơn mặt lá 16 bước để k
 | hoa | Hoa | giữ khung cũ | giữ tâm | đổi trạng thái khi Ong/Bướm vào vườn, nhụy bấm tại tâm đường xoáy, nút vẽ vòng hoa | S129, S178, S186 | Dùng tạm Đợt 2 |
 
 Các bài nhóm 3 này đều dùng mức, ký hiệu và thời lượng **trực quan**, không tạo thêm âm thanh. S127 cân đối ba thẻ và kết quả, không che chữ A/B/C. S129 ranh giới vườn ở x=0, hai bạn kéo độc lập. S164 giữ hai đường dọc x±55; S177 khung vuông 160, chia đúng ô; S178 nhụy ở gốc (0,0), Ong ở góc dưới trái; S186 tâm bông bán kính 70, cánh hình thoi cạnh 14 góc 60°/120°, không nét nối giữa tâm. S187 đường cờ theo mốc cách 60, hai mép cách 60 và cột đứng cố định. Chưa nghiệm thu đồ họa M.
+
+## Đợt 3B — checkpoint 3, nhóm 5/6
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| bo-so | Bộ số | 82×60 | 41,30 | 3 mặt 2/4/7, bấm tâm độc lập x=-125,0,125 | S227 | Tạm, chờ M |
+| hoa-mat | Hoa | 82×82 | 41,41 | 4 mặt A/B/C/D, tâm cách 100; kỷ lục có cỡ 100 và đổi màu, bình thường cỡ 84 | S238 | Tạm, chờ M |
+| la-cao | Lá sen | 96×60 | 48,30 | lá ở tâm (0,0); cỡ 110, ngưỡng tâm vào 35/rời 55 | S279 | Dùng tạm 3B |
+| banh | Bánh | giữ khung cũ | giữ tâm | di chuyển từng chiếc giữa 2 phía | S236 | Dùng tạm Đợt 2 |
+| hoa | Hoa | giữ khung cũ | giữ tâm | nút chạy tích lũy mỗi ngày | S246 | Dùng tạm Đợt 2 |
+| sach | Sách | giữ khung cũ | giữ tâm | 3 cấp sáng theo khoảng cách thật tới Đèn | S277 | Dùng tạm Đợt 2 |
+
+Giữ chữ số dễ đọc, không đặt monitor lên tâm thẻ. S238 cần dấu đồng hạng rõ, không phụ thuộc riêng màu; tên A/B/C/D phải giữ nguyên. S279 lá phải nằm sau Ếch, vùng kéo thật và hai ngưỡng tách biệt. S236 bánh đi đủ chiều, không đổi tổng; S278 không cần tô đổi màu da người, đổi dáng để biểu thị xác nhận và kèm Báo. Tất cả chỉ là tài nguyên tạm trước nghiệm thu của M, không phát âm thanh.

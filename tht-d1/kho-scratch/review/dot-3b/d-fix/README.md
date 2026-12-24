@@ -48,3 +48,27 @@ Không dùng loa. Không tạo nhạc hoặc âm thanh mới. Giữ cùng module
 - S178 nhụy đặt đúng gốc, Ong không bị monitor che. S186 đã đổi hình vuông chồng thành 4 cánh hình thoi thật, 3/4/6 tâm không trùng. S114 chuyển Ếch xuống góc phải để lời nói không che lá. Đã kiểm lại giao diện/mô hình sau chỉnh.
 - **240 trang A4** nhóm 3/4 Chromium (80 nền, 80 đợt 2, 80 đợt 3; HS/GV sáng/tối), kiểm ZIP/bộ lọc trên ứng viên 270. Không WebKitGTK, máy lớp học hoặc in giấy thật; M vẫn nghiệm thu đồ họa riêng.
 - Main vẫn 250. Tiếp checkpoint 3: S227 S236 S237 S238 S246 S277 S278 S279 S286 S287. Chỉ phát hành mốc 300 khi đủ mọi gate.
+
+## Checkpoint 3 — nhóm 5/6 (thêm 10 bài)
+
+| Mã | Mức | Cơ chế và ca kiểm |
+|---|---:|---|
+| S227 | 3 | Bấm độc lập số 2/4/7, chọn được giá trị trùng. Tìm cực trị, xóa đúng một phần tử mỗi cực trị bằng vị trí đầu tiên trong danh sách; còn số giữa. Ba mặt thẻ thực, có làm lại. |
+| S236 | 4 | Chọn số bánh hai phía 0..8, chuyển từng bánh bằng lướt thực theo chiều cần, dừng khi chênh 0 hoặc 1; giữ tổng. |
+| S237 | 4 | Chọn giờ ngủ/thức từ hai bảng giờ-phút; nếu hiệu âm cộng 1440 phút, chỉ đếm qua đêm khi cần; tách giờ và phút lẻ. |
+| S238 | 4 | 4 hoa độc lập A/B/C/D; tránh đếm lặp, cập nhật kỷ lục, giữ mọi hoa đồng kỷ lục; đánh dấu bằng cỡ và màu, xóa dấu khi làm mới. |
+| S246 | 5 | Mục tiêu, thu, dùng độc lập; tính ròng, chặn thu≤dùng, ghi từng ngày, dừng ngay ngày đạt/vượt (không chỉ trường hợp chia hết). |
+| S277 | 3 | Kéo Đèn theo hàng, tính khoảng cách đến Sách; 3 mức và hiệu ứng độ sáng thật; Mốc đặt lại. |
+| S278 | 3 | 2 cờ xác nhận trong cùng lượt, không tăng khi bấm lặp; cửa chỉ mở đủ hai, hủy lượt xóa cả hai; đổi dáng và báo người thiếu. |
+| S279 | 3 | Kéo Ếch trên lá thật, ngưỡng vào 35/rời 55; giữ trên lá hoặc chưa rời hẳn không tăng, quay lại sau khi rời tăng đúng. |
+| S286 | 4 | Ba lượt hợp lệ mới đổi người; tách sự kiện bấm khỏi worker di chuyển để bỏ qua bấm dồn khi bận; tên người giữ phiên và bước đi thực. |
+| S287 | 4 | Giữ chuột ở cửa liên tục, mỗi nửa giây tăng một nhịp; thả/ra khỏi vùng làm về 0; đủ 3 nhịp mới mở, không cộng dồn. |
+
+Mô-đun nguồn riêng; không thay nội dung 270 dự án trước. Giữ mã, mục tiêu và mức theo kế hoạch, bổ sung vai thao tác/thông báo và vật thể tạm khi cần. Generator thêm reporter vị trí mục danh sách native và hỗ trợ trang phục thứ tư cho hoa, không đổi logic các bài cũ. Không thêm âm thanh; đồ họa M nghiệm thu riêng.
+
+### Nghiệm thu checkpoint 3 — 25/12, 01:19 ICT
+
+- 10/10 dự án mới, **184** điều kiện VM, 10/10 lỗi chủ đích lộ. Hồi quy **280/280**, **3701** điều kiện, **328** lỗi; weak/repeated/quiet/failed rỗng; `vat-the.cjs --check` đạt. So sánh chính xác toàn bộ 270 frames và data cũ, không thay tài nguyên đã duyệt.
+- Scratch GUI Chromium: **42 ca đúng/đối chứng + 10 ca lỗi** trên ứng viên cuối. S227 kiểm 3 mặt thẻ; S238 kiểm bông đồng hạng theo cỡ/màu; S277 độ sáng thật -45/20/70; S278 tư thế xác nhận; S279 kéo vào/rời và trung gian; S286 3 lần bấm dồn lúc đang lướt chỉ tính 1. S287 giữ 2 nhịp 1,09s, giữ đủ 3 nhịp 1,75s, hai lần giữ rời nhau không cộng (lần cuối 1,10s); kéo ra ngoài cũng đặt lại. Đo thời gian thật, chạy mô phỏng tách riêng.
+- **240 trang A4** nhóm 5/6 Chromium (80 nền, 80 đợt 2, 80 đợt 3; HS/GV sáng/tối), bộ lọc và ZIP toàn 280 đạt. Đã đọc phiếu thực, sửa gợi ý 4 bài thiếu dấu phân tách, sửa lỗi chủ đích S246 đúng phép trừ Dùng, chạy lại S246 GUI/VM và toàn bộ hồi quy/in. Thêm kiểm gợi ý nguồn đầy đủ và không còn chữ undefined trong phiếu; cả 240 trang đều sạch.
+- Main vẫn 250. Chưa kiểm WebKitGTK, thiết bị lớp học, máy in thật; đồ họa M chưa nghiệm thu. Tiếp checkpoint 4: S314 S324 S325 S326 S340 S364 S365 S396 S397 S398. Chỉ phát hành khi nghiệm thu đủ 300.

@@ -84,6 +84,7 @@ const spec = {
   set: ['data_setvariableto', 'đặt %1 thành %2', '#VARIABLE', 'VALUE'],
   add: ['data_changevariableby', 'thay đổi %1 một lượng %2', '#VARIABLE', 'VALUE'],
   item: ['data_itemoflist', 'phần tử thứ %1 của %2', 'INDEX', '#LIST'],
+  itemnum: ['data_itemnumoflist', 'vị trí đầu tiên của %1 trong %2', 'ITEM', '#LIST'],
   contains: ['data_listcontainsitem', '%2 chứa %1?', 'ITEM', '#LIST'],
   replace: ['data_replaceitemoflist', 'thay phần tử %1 bằng %2 trong %3', 'INDEX', 'ITEM', '#LIST'],
   length: ['data_lengthoflist', 'kích thước của %1', '#LIST'],
@@ -311,6 +312,12 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
             rotationCenterY: cy,
           }),
         );
+      }
+      if (obj && obj.poses.length > 3) {
+        for (let pose=3;pose<obj.poses.length;pose++)
+          target.costumes.push(asset(pixarCostume(p, i - 1, pose), 'svg', ['Một','Hai','Ba','Bốn','Năm','Sáu'][pose] || String(pose+1), {
+            bitmapResolution: 1, rotationCenterX: cx, rotationCenterY: cy
+          }));
       }
       if (pixar && !isStage && !obj)
         target.costumes.push(
