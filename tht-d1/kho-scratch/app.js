@@ -327,6 +327,8 @@ function worksheet(p, l, teacher) {
         best = gap;
       }
     }
+    // Một số chồng lệnh dài có biểu thức rộng xuống dòng; cho phép cân cột riêng đã nghiệm thu.
+    if (Number.isInteger(l.printSplit) && l.printSplit > 0 && l.printSplit < stacks.length) split = l.printSplit;
     const code = [stacks.slice(0, split), stacks.slice(split)]
       .map((col) => '<div>' + col.join('') + '</div>')
       .join('');

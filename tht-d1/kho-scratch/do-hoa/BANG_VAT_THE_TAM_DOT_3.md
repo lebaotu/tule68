@@ -67,3 +67,76 @@ S313 giữ Bóng trực tiếp, vòng không được che khu vực bấm. S345 
 | phao | Phao | giữ khung cũ | giữ tâm | nút đỉnh sóng bấm theo giờ; trạm đo | S483, S499 | Dùng tạm Đợt 2 |
 
 D giữ nguyên các hình M đã duyệt. Kim dài của S413 gắn trên mặt số và không xoay; kim giờ có tâm đồng nhất. Cột bóng không chen vào nét Pen dưới chân. Cành cây phải trụi khi bốn lá riêng đều ẩn; cây nhân vật ở góc là người dẫn, không phải cành được đo. Phao phải có vùng bấm rõ ở tâm tại đỉnh cao hoặc khi đang thấp.
+
+## Đợt 3B — checkpoint 1, nhóm 1/2
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| la-cao | Lá sen | 96×60 | 48,30 | lá lớn, có khía; tâm dùng chọn độ cao | S016 | Tạm, chờ M |
+| la-thap | Lá nhỏ | 90×58 | 45,29 | lá tròn, tâm y=-30 cố định | S016 | Tạm, chờ M |
+| na | Mặt nạ | 100×65 | 50,32.5 | xanh / vàng, phân biệt hai người dẫn; bấm phần đặc | S087 | Tạm, chờ M |
+| lop-da | Lớp đá | 96×72 | 48,36 | xanh / cam / tím; bấm độc lập ba tâm x=-125,0,125 | S088 | Tạm, chờ M |
+| ngoc-quy | Ngọc quý | 75×75 | 37.5,37.5 | ban đầu ẩn; khi đủ 3 lớp đá mới xuất hiện | S088 | Tạm, chờ M |
+| phao | Phao | giữ khung cũ | giữ tâm | để kéo thật và đặt đường tham quan | S015, S088, S096 | Dùng tạm Đợt 2 |
+| sach | Sách | giữ khung cũ | giữ tâm | hai trang, nút chọn Về ở ngã thứ hai | S086 | Dùng tạm Đợt 2 |
+
+S016 Ếch nằm ở lớp trên lá, tâm cao hơn mặt lá 16 bước để không che mặt. S020 hai bạn giữ hướng khi lùi, chỉ lật trái/phải (không lộn ngược nhân vật); cuối cách nhau 80 bước. S036 giữ Bút vẽ ở góc dưới trái và Mốc vàng ở dưới phải; đường chéo qua gốc. S088 cần giữ ba màu rõ, không lệ thuộc hình có chữ, Báo hiển thị tên màu tiếng Việt. S096 giữ vùng đường vẽ giữa các loài, danh sách bên phải không phủ mục tiêu. S097 phân biệt áo/màu từng mùa, có album văn bản. Không tạo âm thanh.
+
+## Đợt 3B — checkpoint 2, nhóm 3/4
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| the-muc | Bộ thẻ mức | 112×84 | 56,42 | A mức 2 dài 1 ô; B mức 2 dài 2 ô; C mức 3 dài 1 ô. Bấm từng thẻ độc lập, giữ chữ rõ | S127 | Tạm, chờ M |
+| la-cao | Lá sen | 96×60 | 48,30 | ba lá đồng hình ở y=-60,0,60; vùng bấm đặc để nhận đúng mức | S114 | Dùng tạm 3B |
+| trong-nhac | Trống | giữ khung cũ | giữ tâm | nút khởi động hai hàng tín hiệu hình, không phát âm | S128 | Dùng tạm Đợt 2 |
+| hoa | Hoa | giữ khung cũ | giữ tâm | đổi trạng thái khi Ong/Bướm vào vườn, nhụy bấm tại tâm đường xoáy, nút vẽ vòng hoa | S129, S178, S186 | Dùng tạm Đợt 2 |
+
+Các bài nhóm 3 này đều dùng mức, ký hiệu và thời lượng **trực quan**, không tạo thêm âm thanh. S127 cân đối ba thẻ và kết quả, không che chữ A/B/C. S129 ranh giới vườn ở x=0, hai bạn kéo độc lập. S164 giữ hai đường dọc x±55; S177 khung vuông 160, chia đúng ô; S178 nhụy ở gốc (0,0), Ong ở góc dưới trái; S186 tâm bông bán kính 70, cánh hình thoi cạnh 14 góc 60°/120°, không nét nối giữa tâm. S187 đường cờ theo mốc cách 60, hai mép cách 60 và cột đứng cố định. Chưa nghiệm thu đồ họa M.
+
+## Đợt 3B — checkpoint 3, nhóm 5/6
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| bo-so | Bộ số | 82×60 | 41,30 | 3 mặt 2/4/7, bấm tâm độc lập x=-125,0,125 | S227 | Tạm, chờ M |
+| hoa-mat | Hoa | 82×82 | 41,41 | 4 mặt A/B/C/D, tâm cách 100; kỷ lục có cỡ 100 và đổi màu, bình thường cỡ 84 | S238 | Tạm, chờ M |
+| la-cao | Lá sen | 96×60 | 48,30 | lá ở tâm (0,0); cỡ 110, ngưỡng tâm vào 35/rời 55 | S279 | Dùng tạm 3B |
+| banh | Bánh | giữ khung cũ | giữ tâm | di chuyển từng chiếc giữa 2 phía | S236 | Dùng tạm Đợt 2 |
+| hoa | Hoa | giữ khung cũ | giữ tâm | nút chạy tích lũy mỗi ngày | S246 | Dùng tạm Đợt 2 |
+| sach | Sách | giữ khung cũ | giữ tâm | 3 cấp sáng theo khoảng cách thật tới Đèn | S277 | Dùng tạm Đợt 2 |
+
+Giữ chữ số dễ đọc, không đặt monitor lên tâm thẻ. S238 cần dấu đồng hạng rõ, không phụ thuộc riêng màu; tên A/B/C/D phải giữ nguyên. S279 lá phải nằm sau Ếch, vùng kéo thật và hai ngưỡng tách biệt. S236 bánh đi đủ chiều, không đổi tổng; S278 không cần tô đổi màu da người, đổi dáng để biểu thị xác nhận và kèm Báo. Tất cả chỉ là tài nguyên tạm trước nghiệm thu của M, không phát âm thanh.
+
+## Đợt 3B — checkpoint 4, nhóm 7/8
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| hoa-vang | Hoa | 82×82 | 41,41 | đỏ / vàng; trang phục số 2 là vàng, điều kiện đọc trang phục, không xét tọa độ | S314 | Tạm, chờ M |
+| may / may-duoi | Mây trên / dưới | 120×70 | 60,35 | hai vật thể riêng chuyển động trái chiều ở y=±60; vùng né xét tâm 45 bước | S324 | Tạm, chờ M |
+| phao / phao-duoi | Hai phao | 56×88 | 28,44 | phao trên hai dáng mở/đóng; dưới làm mốc, chừa làn y=0 | S325 | Dùng lại hình tạm |
+| hoa-giong | Hoa | 82×82 | 41,41 | 3 mặt A·1/B·2/C·3 mùa, độ sáng 35 đánh dấu nở trong mùa | S396 | Tạm, chờ M |
+| binh-so | Bình | 82×96 | 41,48 | A sức 9, B sức 6, C sức 12, ba bình riêng ở x=-120/0/120 | S397 | Tạm, chờ M |
+| the-one / the-two / the-three | Thẻ 1/2/3 | 82×60 | 41,30 | mỗi thẻ một số, vùng bấm rõ, cùng hàng | S398 | Tạm, chờ M |
+| hoa-nu | Hoa | 82×82 | 41,41 | nụ và dáng nở; đếm luống trong 60s | S364 | Tạm, chờ M |
+| nuoc-dot-ba | Giọt nước | 48×64 | 24,32 | kéo thật, khi thả tới tọa độ thấp hơn mới lướt; ở trên vật còn lại | S365, S397 | Tạm, chờ M |
+| sach / thu | Sách / Lá thư | giữ khung cũ | giữ tâm | nút tìm dấu trang / đổi số thư; giữ vùng bấm | S326, S340 | Dùng lại hình tạm |
+
+Đừng đổi tên trang phục Hoa vàng; block kiểm số trang phục 2, không dùng màu phông. Mây phải giữ hai tâm chuyển động ngang. Hàng S340 tách khách đã xong xuống hàng dưới, giữ nút thư dưới giữa và danh sách không che người bấm. S396 không che chữ số mùa; S397 giữ ký hiệu sức chứa không thay dù nước thay đổi. S398 chỉ hiện mẫu một khoảng thời gian; thẻ riêng vẫn còn, không để danh sách mẫu lộ. Hình tạm, không thay hình đã duyệt, không thêm âm thanh.
+
+## Đợt 3B — checkpoint 5, nhóm 9/10
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| binh-nghieng | Bình | 140×140 | 70,70 | thành trong x=±40, bình xoay quanh tâm, mặt nước là sprite riêng | S414 | Tạm, chờ M |
+| mat-nuoc | Mặt nước | 80×8 | 40,4 | đường ngang ở tâm bình; độ dài đổi theo cos, không xoay | S414 | Tạm, chờ M |
+| mat-dong-ho | Mặt đồng hồ | 146×146 | 73,73 | mặt số đứng yên; hai kim cùng tâm | S421 | Dùng tạm 3A |
+| kim-dai / kim-ngan | Kim dài / Kim ngắn | 146×146 | 73,73 | xanh dài, nâu ngắn, mặc định hướng phải; kích cỡ 80/55 | S421 | Tạm, chờ M |
+| phao | Phao | giữ khung cũ | giữ tâm | nút rà chuyến; tàu lướt khi đủ nước | S446 | Dùng tạm Đợt 2 |
+| cong | Công tắc | giữ khung cũ | giữ tâm | bật/tắt đèn từng ô giờ | S447 | Dùng tạm Đợt 2 |
+| nuoc-dot-ba / la-cao | Giọt nước / Lá sen | 48×64 / 96×60 | 24,32 / 48,30 | báo thức ăn và nút đổi mùa; vẽ trục, không che đường đồ thị | S448 | Dùng tạm 3B |
+| co | Cờ đỉnh | giữ khung cũ | giữ tâm | nút đi hai hướng, chừa hành lang y=25 | S474 | Dùng lại |
+| nuoc-dot-ba / vach-nguong | Giọt nước / Vạch ngưỡng | 48×64 / 156×24 | 24,32 / 78,12 | giọt kéo dọc qua vạch y=0, vạch cố định ở lớp sau | S475 | Tạm, chờ M |
+| o-a / o-b / o-c | Ô A/B/C | 82×60 | 41,30 | độc lập, chữ số hiện ở biến A/B/C | S484 | Tạm, chờ M |
+| ve-a / ve-b | Vé A/B | 88×60 | 44,30 | A ưu tiên, B thường, vùng bấm tách 2 hàng | S485 | Dùng lại |
+| the-hang | Bộ thẻ hạng | 82×60 | 41,30 | 4 mặt A/B/C/D; điểm thực nằm trong danh sách ĐiểmL | S486 | Tạm, chờ M |
+
+S414 chiều dài mặt nước phải cắt đúng hai thành, không gắn chung trang phục để xoay cùng bình. S421 mặt số bất động, kim dài và ngắn tách rời, không đổi tâm; phút 30 là nửa vòng, kim ngắn 15°. S446 không che bảng chuyến và danh sách giờ an toàn, S447 phải đọc được lịch ngoài và pin. S448 giữ hai đường xanh/vàng cùng trục, không đổi dữ liệu/logic khi thay hình. S484/485/486 giữ nhãn vùng bấm, danh sách số và kết quả thật. Toàn bộ hình bổ sung là tài nguyên tạm chờ M, không thêm âm thanh.

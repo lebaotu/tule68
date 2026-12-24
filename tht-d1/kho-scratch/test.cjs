@@ -309,7 +309,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3 || lessons[p.id]?.pen || p.id==='S381')
+  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414'].includes(p.id))
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -336,7 +336,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       draw() {},
     };
 
-  if(p.id==='S381') for(const t of r.targets) t.renderer=r.renderer;
+  if(['S381','S238','S414'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
   // Đồng hồ ảo tăng 34 ms mỗi khung. Trong khung vẫn tăng nhẹ để bộ lập lịch có thể nhường lượt.
   const realNow = Date.now;
   Date.now = () => (time += 0.003);
@@ -569,7 +569,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
-            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthDir:e?.direction,fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -579,7 +579,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             minY:Math.min(...lines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...lines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...lines.flatMap(l=>[l[0],l[2]])),
             sounds,
             tempo: stage.tempo,
-            list: stage.variables[listId('Dãy')]?.value?.join(','),mauList:stage.variables[listId('Mẫu')]?.value?.join(','),
+            list: stage.variables[listId('Dãy')]?.value?.join(','),mauList:stage.variables[listId('Mẫu')]?.value?.join(','),tripList:stage.variables[listId('Chuyến')]?.value?.join(','),scoreList:stage.variables[listId('ĐiểmL')]?.value?.join(','),priorityList:stage.variables[listId('Ưu')]?.value?.join(','),normalList:stage.variables[listId('Thường')]?.value?.join(','),rankCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ thẻ hạng').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
           };
           for (const v of l.vars) state[v] = value(v);
           return state;
@@ -608,6 +608,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             for (let i = 0; i < g.steps.length; i++) {
               const step = g.steps[i];
               if (step.drag) {
+                if(step.startActor!==undefined) { pointer(...step.drag[0],true);r.startHats('event_whenthisspriteclicked',null,sprites[step.startActor]);tick(1); }
                 for (const xy of step.drag) pointer(xy[0],xy[1],true);
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
               } else if(step.point) {
@@ -648,7 +649,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                   if (Object.entries(step.waitVar).every(([name,want])=>Number(value(name))===want)) break;
                   tick(1);
                 }
-              } else if (step.actor !== undefined) click(sprites[step.actor],2);
+              } else if(step.burst) {for(let j=0;j<step.burst.count;j++)click(sprites[step.burst.actor],2);}
+              else if (step.actor !== undefined) click(sprites[step.actor],2);
               if (shot && i === 1) saveFrame(1);
             }
             tick(4);
