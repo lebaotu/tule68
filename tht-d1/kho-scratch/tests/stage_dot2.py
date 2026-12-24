@@ -497,7 +497,7 @@ def pos(name):
 HIT_POINTS = {}
 
 
-def hit_name(name):
+def hit_point(name):
     # Tâm trang phục Pixar thường trong suốt. Bấm đúng điểm ảnh mà Scratch pick nhận ra nhân vật.
     x, y, wear = pos(name)
     key = (name, x, y, wear)
@@ -561,7 +561,10 @@ def hit_name(name):
         )
         point = (float(point[0]), float(point[1]))
         HIT_POINTS[key] = point
-    page.mouse.click(point[0], point[1])
+    return point
+
+def hit_name(name):
+    page.mouse.click(*hit_point(name))
 
 
 def wait_say(text):
@@ -825,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294'}
+D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -838,7 +841,7 @@ def d2b_state(names,startx):
      const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
      const v=Object.values(r.getTargetForStage().variables);
      let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
-       thirdX:c?.x,thirdY:c?.y,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,brightness:a.effects?.brightness,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
+       thirdX:c?.x,thirdY:c?.y,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fifthVisible:Number(ts[4]?.visible),flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
        startX,dir:a.direction,lines:window.penLines.length,notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(',')};
      for(const o of v) if(o.type==='')s[o.name]=o.value;
      return s
@@ -860,6 +863,11 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
     set_fullscreen(True)
     start()
     startx=pos(names[0])[0]
+    if code=='S338':
+        for actor in (1,2,3): hit_point(names[actor])
+    elif code=='S344': hit_point(names[3])
+    elif code in {'S372','S388'}:
+        for actor in (range(2) if code=='S372' else range(3)):hit_point(names[actor])
     if shot_mid: shot(code,'start')
     import time
     began=time.monotonic(); held_elapsed=None
@@ -868,6 +876,22 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
     else:
         for i,step in enumerate(gesture['steps']):
             if 'drag' in step: drag_path(step['drag'])
+            elif 'delay' in step: page.wait_for_timeout(int(step['delay']*1000))
+            elif 'flagUntil' in step:
+                h=step['flagUntil']
+                for k in range(40):
+                    if int(d2b_state(names,startx)[h['var']])==h['value']:break
+                    start()
+                assert int(d2b_state(names,startx)[h['var']])==h['value'],(code,'random flag draw')
+            elif 'seek' in step:
+                h=step['seek']
+                for k in range(40):
+                    before=d2b_state(names,startx)
+                    if int(before[h['var']])==h['value']:break
+                    hit_name(names[h['actor']]);page.wait_for_timeout(200);pump(8)
+                    after=d2b_state(names,startx)
+                    assert int(after['Mật'])-int(before['Mật'])==int(after['Lượt']),(code,before,after)
+                assert int(d2b_state(names,startx)[h['var']])==h['value'],(code,'random award')
             elif 'hold' in step:
                 h=step['hold'];page.mouse.move(*stage_xy(h['x'],h['y']));page.mouse.down()
                 hold_started=time.monotonic()
@@ -880,23 +904,31 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                 for key,num in step['waitVar'].items():
                     try:
                         if code=='S062' and key=='Chữ' and num==1: wait_say('Tin')
-                        else: wait_value(key,num,timeout=12000 if code=='S284' else 3000)
+                        else: wait_value(key,num,timeout=22000 if code=='S338' else 14000 if code in {'S284','S329','S344'} else 3000)
                     except Exception:
-                        if not bug: raise
+                        if not bug: raise AssertionError((code,'waitVar',key,num,d2b_state(names,startx)))
             elif 'waitX' in step:
                 page.wait_for_function("([name,x])=>Math.abs(vm.runtime.targets.find(t=>t.getName()===name).x-x)<0.1",arg=[names[step['waitX']['actor']],step['waitX']['x']],timeout=8000)
             else:
-                hit_name(names[step['actor']])
-                page.wait_for_timeout(150)
-                pump(8)
-            if shot_mid and i==0: shot(code,'mid')
+                actor=step['actor']
+                if code=='S338' and actor==3 or code=='S344' and actor==0:
+                    # These solid centered controls move/change pose in the timed round.
+                    page.mouse.click(*stage_xy(*pos(names[actor])[:2]))
+                    page.wait_for_timeout(75)
+                elif code in {'S338','S344','S372','S388'}:
+                    hit_name(names[actor]);page.wait_for_timeout(75)
+                else:
+                    hit_name(names[actor])
+                    page.wait_for_timeout(150)
+                    pump(8)
+            if shot_mid and i==0 and code not in {'S338','S344','S372','S388'}: shot(code,'mid')
     # Allow actual timed animation/broadcasts to complete, not just click dispatch.
     if bug:
         page.wait_for_timeout(1800)
         assert d2b_matches(names,startx,gesture['expect']), (code,'bug matched good')
     else:
         import time
-        deadline=time.monotonic()+14 if code=='S284' else time.monotonic()+8
+        deadline=time.monotonic()+14 if code in {'S284','S329','S338','S344'} else time.monotonic()+8
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
@@ -938,7 +970,7 @@ def run_d2b(code):
     for i,gesture in enumerate(g):
         d2b_trial(code,gesture,names,shot_mid=i==0)
         if i==0:shot(code,'result')
-        elif code in {'S244','S275','S284','S294'}:
+        elif code in {'S244','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394'}:
             page.wait_for_timeout(200);shot(code,f'alt-{i+1}')
         print(code,'trial',i+1,'OK',flush=True)
     load(tmp.name+f'/{code}-3-tim-loi.sb3')

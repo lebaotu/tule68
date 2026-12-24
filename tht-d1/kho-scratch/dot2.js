@@ -3596,74 +3596,74 @@ Object.assign(criteria, {
     "Bỏ modulo 24 của D khiến giờ trước hẹn bị hiểu sai."
   ],
   "S312": [
-    "Quả chín được giữ trong giỏ",
-    "Quả xanh bị bỏ ra ngoài",
-    "Giỏ chỉ nhận quả chín đầu tiên",
-    "Quả đầu tiên · đổi quả đầu",
-    "Đổi màu quả từ 1 thành 2 để giỏ bỏ quả xanh."
+    "Giỏ di chuyển ngang theo chuột thật",
+    "Chạm quả chín thì quả vào giỏ (ẩn)",
+    "Chạm quả xanh hay chưa chạm thì quả vẫn hiện",
+    "Quả đầu tiên · đảo màu",
+    "Đảo điều kiện có màu chín."
   ],
   "S322": [
-    "Bông đã nở từ trước không được chọn",
-    "Bông mới là bông đổi từ đóng sang nở",
-    "Ong đọc đúng số của bông mới",
-    "Bông nào vừa nở · bông chưa nở",
-    "Đổi bông sau từ nở thành đóng để không còn bông mới."
+    "Quan sát bông cũ, che cảnh, hiện lại hai vị trí",
+    "Chọn bên mới nở sau khi nhìn hai cảnh",
+    "Đúng/sai tính từ vị trí mới, không chọn cứng",
+    "Bông nào vừa nở · đảo đáp án trái",
+    "Đổi Mới = -60 thành Mới = 60 ở Ong."
   ],
   "S329": [
-    "Bóng đếm số lần chạm thành",
-    "Về ô chỉ đúng khi chạm một thành",
-    "Thỏ đổi dáng khi bóng về đúng ô",
-    "Bóng về ô · bỏ lần chạm thành",
-    "Đổi lần chạm thành thành bước thường để bóng về sai."
+    "Vuốt thật quyết định tốc độ ngang",
+    "Bóng bật thành, đếm từng lần chạm",
+    "Đạt chỉ khi một lần chạm và gần mốc đích",
+    "Bóng về ô · không đảo chiều",
+    "Bỏ phép đổi dấu Bước khi chạm thành."
   ],
   "S338": [
-    "Nốt cao hợp lệ được đếm sang phải",
-    "Nốt thấp được đếm sang trái",
-    "Ong đọc độ lệch khi còn trong vườn",
-    "Đổi hoa đúng nhịp · nâng ngưỡng nốt",
-    "Đổi ngưỡng nốt cao từ 60 thành 80 để Ong không sang phải."
+    "Hiển thị từng tín hiệu cao/thấp với thời hạn thật",
+    "Bấm trái/phải đúng tín hiệu mới di chuyển Ong",
+    "Ghi đáp án đúng, sai hoặc bỏ lỡ từng lượt",
+    "Đổi hoa đúng nhịp · ngưỡng sai",
+    "Đổi ngưỡng từ 60 thành 80."
   ],
   "S344": [
-    "Quả vào ngăn cùng màu khi còn chỗ",
-    "Quả thừa được ghi riêng",
-    "Số quả thừa khớp danh sách",
-    "Giỏ chia ngăn · bớt chỗ ngăn đỏ",
-    "Đổi chỗ ngăn đỏ từ 2 thành 1 để thêm một quả thừa."
+    "Quả rơi từng lượt, người chơi xoay ngăn thật",
+    "Chỉ nhận khi đúng màu và ngăn còn chỗ",
+    "Đúng/lẫn và danh sách sai khớp với từng quả",
+    "Giỏ chia ngăn · giảm sức chứa",
+    "Đổi Chỗ1 từ 2 thành 1."
   ],
   "S362": [
-    "Buổi sáng khớp tầng thì cửa chào",
-    "Buổi lệch tầng thì lời chào bị nhầm",
-    "Cửa đổi dáng khi lời chào đúng",
-    "Cửa chào · đổi buổi",
-    "Đổi buổi từ 1 thành 2 để lời chào bị nhầm."
+    "Đổi được lời chào sáng/chiều bằng thao tác",
+    "Đúng buổi mới lên tầng kế, sai giữ nguyên",
+    "Hoàn thành hai tầng khi chọn đúng cả hai lời",
+    "Cửa chào · chỉ nhận sáng",
+    "So buổi với 1 thay vì tầng hiện tại."
   ],
   "S372": [
-    "Khoảng cách hai lúc nở được tính",
-    "Hạt chỉ sinh khi khoảng nhỏ hơn bề rộng",
-    "Hoa đổi dáng khi có hạt",
-    "Cặp hoa mở · đổi bông sau",
-    "Đổi lúc nở của bông sau từ 4 thành 6 để hai bông lệch khoảng."
+    "Hai thời điểm đến từ hai lần chạm thực",
+    "Khoảng cách tuyệt đối dưới 2 giây mới sinh hạt",
+    "Đổi dáng và lời báo đúng khi nhanh/chậm và đảo thứ tự",
+    "Cặp hoa mở · ngưỡng bằng 0",
+    "Đổi ngưỡng 2 giây thành 0."
   ],
   "S380": [
-    "Lượt thưởng được cộng mật hai lần",
-    "Các lượt khác chỉ cộng một lần",
-    "Thưởng không còn ở lượt sau",
-    "Bông may mắn · dời lượt thưởng",
-    "Đổi lượt thưởng từ 2 thành 1 để mật tổng đổi."
+    "Chọn bông 2/3 mật, máy trao thưởng ngẫu nhiên",
+    "Chỉ lượt sau khi có thưởng được gấp đôi",
+    "Thưởng bị tiêu đúng một lượt, phần thêm hiển thị riêng",
+    "Bông may mắn · không nhân đôi",
+    "Bỏ mật cộng thêm khi đang có thưởng."
   ],
   "S388": [
-    "Khoảng nghỉ đủ ngắn nối dài chuỗi",
-    "Khoảng nghỉ dài làm chuỗi về một",
-    "Ong giữ chuỗi dài nhất",
-    "Vòng hoa liên tục · kéo dài một khoảng nghỉ",
-    "Đổi khoảng nghỉ 2 thành 4 để chuỗi dài nhất ngắn lại."
+    "Bấm luân phiên hai bông, đo khoảng cách thật",
+    "Nghỉ đủ ngắn nối chuỗi; quá ngưỡng thì về 1",
+    "Không tính bấm lặp cùng bông, lưu kỷ lục dài nhất",
+    "Vòng hoa liên tục · đảo ngưỡng",
+    "Đổi lớn hơn thành nhỏ hơn."
   ],
   "S394": [
-    "Ngã rẽ sai được ghi lại",
-    "Lượt về kiểm từng ngã đã ghi",
-    "Số cờ khớp số ngã sai",
-    "Cung đường về · sửa một ngã sai",
-    "Đổi một ngã sai thành ngã đúng để bớt một cờ."
+    "Chọn thực từng ngã trên đường đi và ghi lại ngã sai",
+    "Lượt về chỉ hiện cờ ở ngã đã rẽ sai",
+    "Bấm cờ mới được lùi tiếp, cuối đường đếm đủ",
+    "Cung đường về · quên đếm cờ",
+    "Đổi cộng Thu 1 thành 0."
   ],
   "S412": [
     "Ba gang trọn được đếm dọc cạnh bàn",

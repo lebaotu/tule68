@@ -3,12 +3,11 @@ makeLesson("S380", {
     [
       0,
       [
-        "receive",
-        "Hái"
+        "flag"
       ],
       [
         "set",
-        "i",
+        "Thưởng",
         0
       ],
       [
@@ -22,151 +21,9 @@ makeLesson("S380", {
         0
       ],
       [
-        "repeat",
-        [
-          "length",
-          "Dãy"
-        ],
-        [
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "set",
-            "Giọt",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "i"
-              ],
-              [
-                "var",
-                "Thưởng"
-              ]
-            ],
-            [
-              [
-                "add",
-                "Mật",
-                [
-                  "var",
-                  "Giọt"
-                ]
-              ],
-              [
-                "add",
-                "Mật",
-                [
-                  "var",
-                  "Giọt"
-                ]
-              ],
-              [
-                "set",
-                "Đôi",
-                1
-              ]
-            ],
-            [
-              [
-                "add",
-                "Mật",
-                [
-                  "var",
-                  "Giọt"
-                ]
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Đôi"
-          ],
-          1
-        ],
-        [
-          [
-            "send",
-            "Báo"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Mật ",
-              [
-                "var",
-                "Mật"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Chưa thưởng"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
         "set",
-        "Khóa",
+        "Lượt",
         0
-      ],
-      [
-        "set",
-        "Thưởng",
-        2
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        3,
-        "Dãy"
-      ],
-      [
-        "push",
-        4,
-        "Dãy"
-      ],
-      [
-        "go",
-        -36,
-        8
       ],
       [
         "say",
@@ -174,45 +31,119 @@ makeLesson("S380", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Hái"
-          ]
-        ]
+        "set",
+        "Giọt",
+        2
+      ],
+      [
+        "send",
+        "Hái"
       ]
     ],
     [
       1,
       [
-        "receive",
-        "Báo"
+        "click"
       ],
       [
         "set",
-        "Biển",
+        "Giọt",
+        3
+      ],
+      [
+        "send",
+        "Hái"
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Hái"
+      ],
+      [
+        "set",
+        "Đôi",
+        0
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Thưởng"
+          ],
+          1
+        ],
+        [
+          [
+            "set",
+            "Đôi",
+            [
+              "var",
+              "Giọt"
+            ]
+          ],
+          [
+            "set",
+            "Thưởng",
+            0
+          ]
+        ],
+        [
+          [
+            "set",
+            "Thưởng",
+            [
+              "random",
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Lượt",
+        [
+          "+",
+          [
+            "var",
+            "Giọt"
+          ],
+          [
+            "var",
+            "Đôi"
+          ]
+        ]
+      ],
+      [
+        "add",
+        "Mật",
         [
           "var",
-          "Đôi"
+          "Lượt"
+        ]
+      ],
+      [
+        "send",
+        "Báo"
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Mật ",
+          [
+            "var",
+            "Lượt"
+          ]
         ]
       ]
     ],
@@ -223,67 +154,80 @@ makeLesson("S380", {
         "Báo"
       ],
       [
-        "wear",
-        "Hai"
+        "either",
+        [
+          ">",
+          [
+            "var",
+            "Đôi"
+          ],
+          0
+        ],
+        [
+          [
+            "wear",
+            "Hai"
+          ]
+        ],
+        [
+          [
+            "wear",
+            "Một"
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
-    "Giọt",
     "Thưởng",
     "Mật",
+    "Giọt",
     "Đôi",
-    "Biển"
+    "Lượt"
   ],
   "lists": {
     "Dãy": []
   },
   "hiddenVars": [
-    "Khóa",
-    "i",
     "Giọt"
   ],
   "bugs": [
     {
       "path": [
-        1,
-        3
+        3,
+        3,
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Thưởng",
-        1
+        "Đôi",
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Thưởng": 2,
-    "Mật": 12,
-    "Đôi": 1,
-    "Biển": 1,
-    "list": "2,3,4",
-    "say": "Mật 12",
-    "x": -36,
-    "startX": -36
+    "Thưởng": 0,
+    "Đôi": 3,
+    "Lượt": 6,
+    "say": "Mật 6",
+    "thirdWear": 2
   },
-  "hint": "Dời lượt thưởng:Đổi lượt thưởng từ 2 thành 1.",
+  "hint": "Không nhân đôi:Đặt Đôi thành 0 trong nhánh thưởng.",
   "positions": [
     [
-      -36,
-      8
+      -30,
+      30
     ],
     [
-      88,
-      26
+      120,
+      -60
     ],
     [
-      6,
-      -28
+      -100,
+      -55
     ]
   ],
   "upright": true,
@@ -298,11 +242,81 @@ makeLesson("S380", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ong. Lượt được thưởng nhân đôi mật, lượt sau thưởng hết hiệu lực.",
+    "taps": 1,
+    "guide": "Bấm Hoa để lấy 2 mật hoặc Bướm để lấy 3 mật. Sau lượt thường, máy chọn ngẫu nhiên có/không thưởng cho lượt kế. Khi Thưởng=1, lượt tiếp được nhân đôi rồi thưởng về 0. Bảng Đôi ghi riêng mật cộng thêm; Lượt là mật vừa nhận.",
     "call": "Báo phần mật được thưởng riêng",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "seek": {
+              "actor": 2,
+              "var": "Thưởng",
+              "value": 1
+            }
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "Thưởng": 0,
+          "Đôi": 3,
+          "Lượt": 6,
+          "say": "Mật 6",
+          "thirdWear": 2
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "seek": {
+              "actor": 1,
+              "var": "Thưởng",
+              "value": 1
+            }
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Thưởng": 0,
+          "Đôi": 2,
+          "Lượt": 4,
+          "say": "Mật 4",
+          "thirdWear": 2
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "seek": {
+              "actor": 2,
+              "var": "Thưởng",
+              "value": 1
+            }
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Đôi": 0,
+          "Lượt": 2,
+          "say": "Mật 2",
+          "thirdWear": 1
+        }
+      }
+    ]
   }
 });

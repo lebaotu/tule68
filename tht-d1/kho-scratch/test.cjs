@@ -348,6 +348,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const lesson = lessons[p.id];
   const sprites = r.targets.slice(1);
   const [, , c, d, e, f] = sprites;
+  // Geometry-only stub for VM without renderer. Real costume hitbox is tested in Scratch GUI.
+  if(p.id==='S312') c.isTouchingObject = name => name==='Giỏ sao' && Math.hypot(c.x-a.x,c.y-a.y)<35;
   const click = (t = a, n = 4) => {
     r.startHats('event_whenthisspriteclicked', null, t);
     tick(n);
@@ -558,7 +560,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             thirdVisible: Number(c?.visible),
-            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, brightness:a.effects?.brightness,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -597,6 +599,19 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               if (step.drag) {
                 for (const xy of step.drag) pointer(xy[0],xy[1],true);
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
+              } else if(step.delay!==undefined) {
+                tick(Math.ceil(step.delay*1000/34));
+              } else if(step.flagUntil) {
+                const h=step.flagUntil;
+                for(let k=0;k<40&&Number(value(h.var))!==h.value;k++){vm.greenFlag();tick(5);}
+                assert.equal(Number(value(h.var)),h.value,p.id+' random flag draw');
+              } else if(step.seek) {
+                const h=step.seek;
+                for(let k=0;k<40&&Number(value(h.var))!==h.value;k++){
+                  const before=Number(value('Mật'));click(sprites[h.actor],12);
+                  assert.equal(Number(value('Mật'))-before,Number(value('Lượt')),p.id+' actual turn total');
+                }
+                assert.equal(Number(value(h.var)),h.value,p.id+' random award');
               } else if(step.hold) {
                 const h=step.hold;pointer(h.x,h.y,true);
                 for(let k=0;k<500;k++){

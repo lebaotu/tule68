@@ -71,3 +71,27 @@ Nền checkpoint 2: `a54947c5bf56caa007db3489030a74563efda953`. Theo định hư
 
 ### Tiếp theo
 Nhóm 7–8: S312 S322 S329 S338 S344 S362 S372 S380 S388 S394. Sau đó nhóm 9–10. Giữ nguyên 100 bài main, chưa gộp. 20 bài 2B còn lại và 3 ca dựng lại cảnh mẫu toàn lô chưa hoàn tất.
+
+## Checkpoint 4 — 40/50, nhóm 7–8 (24/12/2026)
+Nền checkpoint 3: `d586cf211605a31c8e24f6e41d35ab85a70c54bb`. 10 bài mới ưu tiên thao tác, trạng thái và luật chơi trực quan, không thêm nhạc/âm thanh; S338 dùng mã tín hiệu thị giác.
+
+| Mã | Cơ chế đã sửa | Khối |
+|---|---|---:|
+| S312 | Kéo giỏ ngang thật, cảm biến chạm quả; mã chín/xanh ngẫu nhiên, chỉ chín được nhận | 15 |
+| S322 | Hai lần nhìn và che cảnh, bản sao bông cũ mờ (ghost 55), chọn vị trí bông mới ngẫu nhiên | 28 |
+| S329 | Vuốt theo sức người chơi, phản xạ chính xác tại thành ±120, đếm số va chạm, về ô khi đúng một lần | 45 |
+| S338 | Từng tín hiệu 70/40, cửa sổ phản hồi tối đa 3 giây; chốt khi bấm, ong di chuyển và hoa nháy khi đúng | 57 |
+| S344 | Quả rơi theo thời gian, xoay ngăn theo lựa chọn, sức chứa hai ngăn, đếm lẫn riêng mỗi ngăn | 77 |
+| S362 | Chọn hai lời chào theo hai buổi, đúng mới qua tầng tiếp, cửa nói lời chào bằng chữ | 14 |
+| S372 | Chạm hai bông theo hai thứ tự, tính chênh thời gian thật, chờ bông kia khi chỉ mới chạm một | 28 |
+| S380 | Chọn bông 2/3 mật, thưởng ngẫu nhiên cho lượt kế, nhân đôi đúng một lượt và tách phần thêm | 31 |
+| S388 | Chạm luân phiên hai bông, ngưỡng nghỉ 1/2 giây, không tính bấm lặp, giữ kỷ lục chuỗi | 44 |
+| S394 | Tự chọn từng ngã, ghi ngã sai; lượt về chỉ hiện cờ tại ngã sai, thu bằng cú bấm trước khi lùi | 93 |
+
+- 171 điều kiện VM ở 10 bài; 10 lỗi chủ đích lộ. VM mô phỏng hình học cảm biến chạm riêng cho S312 vì không có bộ render; Scratch GUI đã kiểm vùng chạm thực. Random S312/S322/S380 kiểm bằng cờ xanh/vòng lượt thật đến khi có kết quả cần thử, không gán biến trò chơi hay ép RNG. Hồi quy toàn bộ 200/200, 248 lỗi chủ đích, đúng giới hạn từng mức; 3 bản SB3; không đổi mã/tệp đồ họa.
+- Scratch GUI 5.3.0/Chromium: 10/10 bài thật, đúng/sai/đối chứng. S322 kiểm hai bông hiện, clone cũ ghost 55; S329 ba sức vuốt: một lần về đúng ô, hai lần, một lần nhưng sai ô; S338 thử đúng hết, sai một, bỏ lỡ hết; S344 3 chiến lược và quả thừa; S372 thử nhanh/chậm/đảo thứ tự/chờ; S380 thử hai mức thưởng và lượt sau hết hiệu lực; S388 khoảng nghỉ, ngưỡng, bấm lặp; S394 đường đúng, đường sai, chặn khi chưa nhặt cờ. Chỉnh điểm điều khiển/list tránh che khuất; lấy ảnh thực tế mỗi dự án. Với ca thời gian, tìm điểm bấm trước khi chạy, không chụp giữa nhịp làm trễ lượt; không thay đổi trạng thái trò chơi trong test. Chưa kiểm thiết bị thật.
+- Chromium 160 trang A4 (80 bài cũ + 80 trang đợt 2 nhóm 7–8, 2 theme) đạt. Phiếu riêng HS/GV từng mã; S344, S394 dùng bố cục GV gọn. Chưa thử WebKitGTK hoặc máy in thật.
+- 10 bài 2B còn lại chưa sửa, 3 ca dựng lại cảnh mẫu chưa kiểm. Chưa hoàn thành 50 bài; chưa mở PR, main vẫn 100, không tự gộp.
+
+### Tiếp theo
+Nhóm 9–10: S412 S419 S426 S434 S444 S462 S472 S482 S491 S498. Sau sửa đủ 50, chạy VM/GUI/phiếu sáng tối toàn lô, dựng lại 3 cảnh mẫu tương ứng S012/S062/S212 theo phiên bản đã sửa. Mở PR riêng vào nhánh Grok 2B, chờ Tú duyệt/gộp.

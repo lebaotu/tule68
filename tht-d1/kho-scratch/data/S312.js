@@ -6,44 +6,27 @@ makeLesson("S312", {
         "flag"
       ],
       [
-        "set",
-        "Màu",
-        1
+        "go",
+        -100,
+        -30
       ],
       [
-        "say",
-        "Kéo giỏ"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Màu"
-          ],
-          1
-        ],
+        "loop",
         [
           [
-            "say",
-            "Chín"
-          ],
-          [
-            "send",
-            "Giữ"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Bỏ"
+            "if",
+            [
+              "pressed"
+            ],
+            [
+              [
+                "go",
+                [
+                  "mx"
+                ],
+                -30
+              ]
+            ]
           ]
         ]
       ]
@@ -51,18 +34,38 @@ makeLesson("S312", {
     [
       2,
       [
-        "receive",
-        "Giữ"
+        "flag"
       ],
       [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      1,
+        "set",
+        "Màu",
+        [
+          "random",
+          0,
+          1
+        ]
+      ],
       [
-        "flag"
+        "show"
+      ],
+      [
+        "waitFor",
+        [
+          "touch",
+          "Giỏ sao"
+        ]
+      ],
+      [
+        "if",
+        [
+          "var",
+          "Màu"
+        ],
+        [
+          [
+            "hide"
+          ]
+        ]
       ]
     ]
   ],
@@ -70,39 +73,50 @@ makeLesson("S312", {
     "Màu"
   ],
   "lists": {},
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        2
+        1,
+        5
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Màu",
-        2
+        "if",
+        [
+          "not",
+          [
+            "var",
+            "Màu"
+          ]
+        ],
+        [
+          [
+            "hide"
+          ]
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
     "Màu": 1,
-    "say": "Chín",
-    "x": -40,
-    "startX": -40
+    "x": 50,
+    "y": -30,
+    "thirdVisible": 0
   },
-  "hint": "Đổi quả đầu:Đổi màu quả từ 1 thành 2.",
+  "hint": "Đảo màu:Thêm không phải Màu.",
   "positions": [
     [
-      -40,
-      0
+      -100,
+      -30
     ],
     [
-      80,
-      20
+      115,
+      65
     ],
     [
-      10,
+      50,
       -30
     ]
   ],
@@ -118,11 +132,112 @@ makeLesson("S312", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm giỏ. Quả màu 1 là chín và được giữ. Quả màu 2 là xanh và bị bỏ.",
+    "taps": 1,
+    "guide": "Máy chọn ngẫu nhiên Màu 1 (chín) hoặc 0 (xanh) khi bấm cờ xanh. Giữ chuột kéo Giỏ ngang dưới Quả. Quả chín biến mất vào giỏ khi Giỏ chạm; quả xanh vẫn ở ngoài. Cờ xanh thử lượt mới.",
     "call": "Giỏ chỉ giữ quả chín",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "flagUntil": {
+              "var": "Màu",
+              "value": 1
+            }
+          },
+          {
+            "drag": [
+              [
+                -100,
+                -30
+              ],
+              [
+                -40,
+                -30
+              ],
+              [
+                50,
+                -30
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "Màu": 1,
+          "x": 50,
+          "y": -30,
+          "thirdVisible": 0
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "flagUntil": {
+              "var": "Màu",
+              "value": 0
+            }
+          },
+          {
+            "drag": [
+              [
+                -100,
+                -30
+              ],
+              [
+                -40,
+                -30
+              ],
+              [
+                50,
+                -30
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "Màu": 0,
+          "x": 50,
+          "y": -30,
+          "thirdVisible": 1
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "flagUntil": {
+              "var": "Màu",
+              "value": 1
+            }
+          },
+          {
+            "drag": [
+              [
+                -100,
+                -30
+              ],
+              [
+                -80,
+                -30
+              ],
+              [
+                -65,
+                -30
+              ]
+            ]
+          }
+        ],
+        "expect": {
+          "Màu": 1,
+          "x": -65,
+          "y": -30,
+          "thirdVisible": 1
+        }
+      }
+    ]
   }
 });

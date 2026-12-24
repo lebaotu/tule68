@@ -1,43 +1,101 @@
 makeLesson("S322", {
   "scripts": [
     [
-      0,
+      2,
       [
         "flag"
       ],
       [
         "set",
-        "A1",
-        1
+        "Mới",
+        [
+          "-",
+          [
+            "×",
+            120,
+            [
+              "random",
+              1,
+              2
+            ]
+          ],
+          180
+        ]
       ],
       [
         "set",
-        "A2",
-        0
-      ],
-      [
-        "set",
-        "B1",
-        1
-      ],
-      [
-        "set",
-        "B2",
-        1
-      ],
-      [
-        "set",
-        "Số",
-        0
+        "Đúng",
+        "?"
       ],
       [
         "go",
-        -40,
-        10
+        [
+          "-",
+          0,
+          [
+            "var",
+            "Mới"
+          ]
+        ],
+        30
       ],
       [
-        "say",
-        "Nhìn vườn"
+        "show"
+      ],
+      [
+        "wear",
+        "Hai"
+      ],
+      [
+        "clone",
+        "_myself_"
+      ],
+      [
+        "wait",
+        1
+      ],
+      [
+        "hide"
+      ],
+      [
+        "wait",
+        0.6
+      ],
+      [
+        "go",
+        [
+          "var",
+          "Mới"
+        ],
+        30
+      ],
+      [
+        "show"
+      ]
+    ],
+    [
+      2,
+      [
+        "start"
+      ],
+      [
+        "wait",
+        1
+      ],
+      [
+        "hide"
+      ],
+      [
+        "wait",
+        0.6
+      ],
+      [
+        "show"
+      ],
+      [
+        "effect",
+        "GHOST",
+        55
       ]
     ],
     [
@@ -46,167 +104,83 @@ makeLesson("S322", {
         "click"
       ],
       [
-        "send",
-        "Xem"
+        "set",
+        "Đúng",
+        [
+          "=",
+          [
+            "var",
+            "Mới"
+          ],
+          -60
+        ]
       ]
     ],
     [
-      0,
+      1,
       [
-        "receive",
-        "Xem"
+        "click"
       ],
       [
         "set",
-        "Số",
-        0
-      ],
-      [
-        "if",
+        "Đúng",
         [
           "=",
           [
             "var",
-            "A1"
+            "Mới"
           ],
-          0
-        ],
-        [
-          [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "B1"
-              ],
-              1
-            ],
-            [
-              [
-                "set",
-                "Số",
-                1
-              ]
-            ]
-          ]
+          60
         ]
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "A2"
-          ],
-          0
-        ],
-        [
-          [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "B2"
-              ],
-              1
-            ],
-            [
-              [
-                "set",
-                "Số",
-                2
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          ">",
-          [
-            "var",
-            "Số"
-          ],
-          0
-        ],
-        [
-          [
-            "say",
-            [
-              "join",
-              "Nở ",
-              [
-                "var",
-                "Số"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Chưa thấy"
-          ]
-        ]
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
       ]
     ]
   ],
   "vars": [
-    "A1",
-    "A2",
-    "B1",
-    "B2",
-    "Số"
+    "Mới",
+    "Đúng"
   ],
   "lists": {},
+  "hiddenVars": [
+    "Mới"
+  ],
   "bugs": [
     {
       "path": [
-        0,
-        5
+        2,
+        2,
+        2
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "B2",
-        0
+        "=",
+        [
+          "var",
+          "Mới"
+        ],
+        60
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "A1": 1,
-    "A2": 0,
-    "B1": 1,
-    "B2": 1,
-    "Số": 2,
-    "say": "Nở 2",
-    "x": -40,
-    "startX": -40
+    "Đúng": true,
+    "thirdX": -60,
+    "flowerCount": 2,
+    "oldGhost": 55
   },
-  "hint": "Bông chưa nở:Đổi bông sau từ 1 thành 0.",
+  "hint": "Đảo đáp án:Ong phải xét bên trái, không phải bên phải.",
   "positions": [
     [
-      -40,
-      10
+      -130,
+      -75
     ],
     [
-      90,
-      24
+      130,
+      -75
     ],
     [
-      10,
-      -30
+      -60,
+      30
     ]
   ],
   "upright": true,
@@ -221,11 +195,82 @@ makeLesson("S322", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ong. Bông đổi từ đóng sang nở giữa hai lần nhìn là bông mới.",
+    "taps": 1,
+    "guide": "Nhìn bông đã nở ở trái hoặc phải. Sau khoảng che cảnh, cả hai bông hiện, bông cũ mờ hơn; bông mới nằm ở phía còn lại. Bấm Ong nếu mới bên trái, Bướm nếu mới bên phải. Bảng Đúng hiện true (đúng) hoặc false (sai). Cờ xanh đổi ngẫu nhiên vị trí.",
     "call": "Hoa cũ mờ đi để lộ đáp án",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "flagUntil": {
+              "var": "Mới",
+              "value": -60
+            }
+          },
+          {
+            "delay": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đúng": true,
+          "thirdX": -60,
+          "flowerCount": 2,
+          "oldGhost": 55
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "flagUntil": {
+              "var": "Mới",
+              "value": 60
+            }
+          },
+          {
+            "delay": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đúng": false,
+          "thirdX": 60,
+          "flowerCount": 2,
+          "oldGhost": 55
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "flagUntil": {
+              "var": "Mới",
+              "value": 60
+            }
+          },
+          {
+            "delay": 2
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "Đúng": true,
+          "thirdX": 60,
+          "flowerCount": 2,
+          "oldGhost": 55
+        }
+      }
+    ]
   }
 });
