@@ -26,7 +26,7 @@ makeLesson("S018", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
@@ -141,12 +141,13 @@ makeLesson("S018", {
     {
       "path": [
         3,
-        4
+        2
       ],
       "kind": "variable",
       "wrong": [
-        "say",
-        "Còn trong"
+        "go",
+        30,
+        0
       ]
     }
   ],
@@ -161,7 +162,7 @@ makeLesson("S018", {
     "other": 200,
     "otherY": 10
   },
-  "hint": "Cổng khép sớm:Đổi tín hiệu khép cổng thành lời còn trong sân.",
+  "hint": "Bạn thứ hai chưa ra:Đổi x 200 thành 30.",
   "positions": [
     [
       -30,
@@ -188,11 +189,70 @@ makeLesson("S018", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Hai bạn tỏa về hai mép. Cổng chỉ khép sau khi bạn đi sau cùng đã ra khỏi sân.",
+    "taps": 1,
+    "guide": "Bấm Trường học (cổng) để hai bạn lần lượt đi ra hai mép trái và phải. Chỉ khi bạn đi sau đã ra mép, cổng mới khép. Bấm một bạn thay vì cổng thì chưa tan học.",
     "call": "Cổng khép khi bạn cuối ra",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Cuối": 1,
+          "say": "Khép",
+          "x": -200,
+          "y": 10,
+          "startX": -30,
+          "other": 200,
+          "otherY": 10
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Cuối": 1,
+          "say": "Khép",
+          "x": -200,
+          "y": 10,
+          "startX": -30,
+          "other": 200,
+          "otherY": 10
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Cuối": 0,
+          "say": "Tan học",
+          "x": -30,
+          "y": 0,
+          "startX": -30,
+          "other": 30,
+          "otherY": 0
+        }
+      }
+    ]
   }
 });

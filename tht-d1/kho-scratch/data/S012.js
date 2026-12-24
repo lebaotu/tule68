@@ -9,36 +9,6 @@ makeLesson("S012", {
         "go",
         -80,
         40
-      ],
-      [
-        "say",
-        "Kéo cánh"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "send",
-        "Khép"
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Khép"
-      ],
-      [
-        "go",
-        -18,
-        20
-      ],
-      [
-        "say",
-        "Khép"
       ]
     ],
     [
@@ -49,19 +19,55 @@ makeLesson("S012", {
       [
         "go",
         80,
-        -30
+        40
+      ]
+    ],
+    [
+      0,
+      [
+        "flag"
+      ],
+      [
+        "loop",
+        [
+          [
+            "if",
+            [
+              "pressed"
+            ],
+            [
+              [
+                "go",
+                [
+                  "mx"
+                ],
+                40
+              ],
+              [
+                "send",
+                "Đối"
+              ]
+            ]
+          ]
+        ]
       ]
     ],
     [
       1,
       [
         "receive",
-        "Khép"
+        "Đối"
       ],
       [
         "go",
-        18,
-        20
+        [
+          "-",
+          0,
+          [
+            "mx"
+          ]
+        ],
+        40
       ]
     ]
   ],
@@ -71,27 +77,29 @@ makeLesson("S012", {
   "bugs": [
     {
       "path": [
+        3,
         2,
-        2
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "go",
-        -18,
-        -20
+        "+",
+        0,
+        [
+          "mx"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "say": "Khép",
-    "x": -18,
-    "y": 20,
-    "startX": -80,
-    "other": 18,
-    "otherY": 20
+    "x": -20,
+    "y": 40,
+    "other": 20,
+    "otherY": 40,
+    "startX": -80
   },
-  "hint": "Lệch độ cao:Đổi độ cao cánh trái từ 20 thành âm 20.",
+  "hint": "Sai phía:Bướm không đổi dấu tọa độ x.",
   "positions": [
     [
       -80,
@@ -99,7 +107,7 @@ makeLesson("S012", {
     ],
     [
       80,
-      -30
+      40
     ],
     [
       0,
@@ -118,11 +126,85 @@ makeLesson("S012", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Chim sẻ. Kéo cánh trái vào gần trục. Bướm sang phía đối diện và giữ đúng độ cao của cánh trái.",
+    "taps": 1,
+    "guide": "Kéo Chim sẻ ngang theo chuột. Bướm tự đi sang phía đối diện trục x=0; giữ chung độ cao y=40. Thả tay để cả hai giữ chỗ. Cờ xanh đưa hai bạn về vị trí ban đầu.",
     "call": "Hai cánh khép tại trục giữa",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            40
+          ],
+          [
+            -50,
+            40
+          ],
+          [
+            -20,
+            40
+          ]
+        ],
+        "expect": {
+          "x": -20,
+          "y": 40,
+          "other": 20,
+          "otherY": 40,
+          "startX": -80
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            40
+          ],
+          [
+            -30,
+            40
+          ],
+          [
+            -50,
+            40
+          ]
+        ],
+        "expect": {
+          "x": -50,
+          "y": 40,
+          "other": 50,
+          "otherY": 40,
+          "startX": -80
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -80,
+            40
+          ],
+          [
+            -20,
+            40
+          ],
+          [
+            30,
+            40
+          ]
+        ],
+        "expect": {
+          "x": 30,
+          "y": 40,
+          "other": -30,
+          "otherY": 40,
+          "startX": -80
+        }
+      }
+    ]
   }
 });

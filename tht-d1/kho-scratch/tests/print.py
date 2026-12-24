@@ -48,14 +48,16 @@ def chromium(out):
         first = [f'S{i:03}' for i in range(1, 452, 50)]
         original = page.evaluate('Object.keys(roundOne)')
         dot = sorted(page.evaluate('catalog.filter(p=>p.batch===2).map(p=>p.id)'))
-        assert len(samples) == 10 and len(original) == 80 and len(dot) == 50 and not set(first).intersection(original)
-        assert page.evaluate('doneCount') == 150
+        expected_dot=int(os.getenv('EXPECTED_DOT_COUNT','100'))
+        expected_total=100+expected_dot
+        assert len(samples) == 10 and len(original) == 80 and len(dot) == expected_dot and not set(first).intersection(original)
+        assert page.evaluate('doneCount') == expected_total
         for scope, label, ids in [
             ('sample', 'Mẫu đã nâng cấp · 10', samples),
             ('round', 'Đợt 1 và 1b · 90', sorted(original + first)),
             ('legacy', 'Bài cũ · 0', []),
-            ('dot2', 'Đợt 2 · 50', dot),
-            ('all', 'Tất cả · 150/150 đã hoàn thiện', sorted(original + samples + first + dot)),
+            ('dot2', f'Đợt 2 · {expected_dot}', dot),
+            ('all', f'Tất cả · {expected_total}/{expected_total} đã hoàn thiện', sorted(original + samples + first + dot)),
         ]:
             button = page.locator(f'[data-scope="{scope}"]')
             assert button.inner_text() == label

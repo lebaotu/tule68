@@ -14,37 +14,23 @@ makeLesson("S461", {
         "set",
         "Hôm",
         5
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
       ],
       [
-        "say",
-        "Đặt vé"
+        "add",
+        "Hôm",
+        1
       ]
     ],
     [
       2,
       [
         "click"
-      ],
-      [
-        "send",
-        "So"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "say",
-        "Chưa đặt"
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "So"
       ],
       [
         "either",
@@ -68,7 +54,14 @@ makeLesson("S461", {
         [
           [
             "say",
-            "Vào ngày 5"
+            [
+              "join",
+              "Vào ngày ",
+              [
+                "var",
+                "In"
+              ]
+            ]
           ]
         ]
       ]
@@ -114,7 +107,7 @@ makeLesson("S461", {
     "startX": -40,
     "other": 70
   },
-  "hint": "Lệch một ngày:Đổi ngày tham quan từ 5 thành 6.",
+  "hint": "Lệch một ngày:Đổi ngày tham quan ban đầu từ 5 thành 6.",
   "positions": [
     [
       -40,
@@ -144,7 +137,7 @@ makeLesson("S461", {
     "mode": "gesture",
     "target": 0,
     "taps": 1,
-    "guide": "Bấm Vé A để đặt vé trước cổng. Ngày in trùng ngày tham quan thì khóa báo hợp lệ. Bấm Bạn nhỏ khi chưa đặt thì được nhắc. Mức 1 hết khối nên vé không kéo tự do và khóa không trượt.",
+    "guide": "Cờ xanh: ngày in và ngày tham quan đều là 5. Bấm Bạn nhỏ để đổi ngày tham quan thêm 1; bấm Vé A để so ngày. Khóa báo hợp lệ khi trùng, vé nhắc ngày được vào khi lệch.",
     "call": "In dấu hợp lệ hoặc nhắc ngày được vào",
     "alt": 4,
     "gestures": [
@@ -169,12 +162,37 @@ makeLesson("S461", {
         "steps": [
           {
             "actor": 0
+          },
+          {
+            "actor": 2
           }
         ],
         "expect": {
           "In": 5,
-          "Hôm": 5,
-          "say": "Chưa đặt",
+          "Hôm": 6,
+          "say": "Vào ngày 5",
+          "x": -40,
+          "startX": -40,
+          "other": 70
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "In": 5,
+          "Hôm": 7,
+          "say": "Vào ngày 5",
           "x": -40,
           "startX": -40,
           "other": 70

@@ -7,22 +7,12 @@ makeLesson("S068", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Lời",
         0
       ],
       [
         "set",
         "Nhận",
-        0
-      ],
-      [
-        "go",
-        -40,
         0
       ],
       [
@@ -31,29 +21,46 @@ makeLesson("S068", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
+        "set",
+        "Lời",
+        [
+          "+",
+          1,
+          [
+            "mod",
+            [
+              "var",
+              "Lời"
+            ],
+            2
+          ]
+        ]
+      ],
+      [
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Lời"
           ],
-          0
+          2
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Mình xin lỗi vì đã làm sai"
+          ]
+        ],
+        [
           [
-            "send",
-            "Nói"
+            "say",
+            "Tại bạn"
           ]
         ]
       ]
@@ -61,21 +68,31 @@ makeLesson("S068", {
     [
       0,
       [
+        "click"
+      ],
+      [
+        "send",
+        "Nói"
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      1,
+      [
         "receive",
         "Nói"
       ],
       [
-        "set",
-        "Lời",
-        2
-      ],
-      [
-        "set",
-        "Nhận",
-        0
-      ],
-      [
-        "if",
+        "either",
         [
           "=",
           [
@@ -89,105 +106,68 @@ makeLesson("S068", {
             "set",
             "Nhận",
             1
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Nhận"
           ],
-          1
-        ],
-        [
           [
-            "send",
-            "Hòa"
+            "wear",
+            "Hai"
+          ],
+          [
+            "say",
+            "Làm hòa"
           ]
         ],
         [
+          [
+            "set",
+            "Nhận",
+            0
+          ],
+          [
+            "wear",
+            "Một"
+          ],
           [
             "say",
             "Thử lại"
           ]
         ]
       ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Hòa"
-      ],
-      [
-        "wear",
-        "Hai"
-      ],
-      [
-        "say",
-        "Làm hòa"
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        50,
-        10
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ],
-      [
-        "wear",
-        "Một"
-      ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Lời",
     "Nhận"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
+        4,
         2,
-        2
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Lời",
+        "=",
+        [
+          "var",
+          "Lời"
+        ],
         1
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Lời": 2,
     "Nhận": 1,
     "say": "Làm hòa",
+    "otherWear": 2,
     "x": -40,
-    "startX": -40,
-    "other": 50,
-    "otherY": 10
+    "startX": -40
   },
-  "hint": "Chọn lời đổ lỗi:Đổi mã lời từ 2 thành 1.",
+  "hint": "Nhận sai lời:Đổi điều kiện Làm hòa từ lời 2 thành lời 1.",
   "positions": [
     [
       -40,
@@ -214,11 +194,70 @@ makeLesson("S068", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Chọn lời xin lỗi. Bạn chỉ mỉm cười khi lời đó nhận trách nhiệm. Lời khác thì cả hai thử nói lại.",
+    "taps": 1,
+    "guide": "Bấm Lá thư lần 1 chọn “Tại bạn”; lần 2 chọn “Mình xin lỗi vì đã làm sai”. Bấm Bạn nhỏ để gửi lời. Bạn đồng hành chỉ mỉm cười với lời nhận trách nhiệm. Cờ xanh thử lại.",
     "call": "Hai bạn làm hòa hoặc thử nói lại",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Lời": 2,
+          "Nhận": 1,
+          "say": "Làm hòa",
+          "otherWear": 2,
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Lời": 1,
+          "Nhận": 0,
+          "say": "Thử lại",
+          "otherWear": 1,
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Lời": 0,
+          "Nhận": 0,
+          "say": "Thử lại",
+          "otherWear": 1,
+          "x": -40,
+          "startX": -40
+        }
+      }
+    ]
   }
 });

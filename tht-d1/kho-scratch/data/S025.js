@@ -7,32 +7,12 @@ makeLesson("S025", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Hướng",
-        80
+        0
       ],
       [
         "set",
         "Chạm",
-        0
-      ],
-      [
-        "set",
-        "Chỗ",
-        0
-      ],
-      [
-        "set",
-        "Bước",
-        0
-      ],
-      [
-        "go",
-        -40,
         0
       ],
       [
@@ -46,72 +26,69 @@ makeLesson("S025", {
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Bật"
-          ]
-        ]
+        "set",
+        "Hướng",
+        -80
       ]
     ],
     [
       1,
       [
-        "receive",
-        "Bật"
+        "click"
       ],
       [
-        "repeat",
-        3,
+        "set",
+        "Hướng",
+        80
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        0,
+        -30
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Hướng"
+          ],
+          0
+        ],
         [
           [
-            "dx",
-            [
-              "var",
-              "Hướng"
-            ]
+            "say",
+            "Chọn hướng"
+          ]
+        ],
+        [
+          [
+            "set",
+            "Chạm",
+            0
           ],
           [
-            "add",
-            "Bước",
-            1
+            "go",
+            0,
+            -30
           ],
           [
-            "either",
+            "repeat",
+            3,
             [
-              ">",
-              [
-                "pos"
-              ],
-              100
-            ],
-            [
-              [
-                "set",
-                "Hướng",
-                [
-                  "-",
-                  0,
-                  [
-                    "var",
-                    "Hướng"
-                  ]
-                ]
-              ],
               [
                 "dx",
                 [
@@ -120,41 +97,77 @@ makeLesson("S025", {
                 ]
               ],
               [
-                "add",
-                "Chạm",
-                1
-              ]
-            ],
-            [
+                "dy",
+                12
+              ],
               [
-                "set",
-                "Chỗ",
+                "if",
                 [
-                  "pos"
+                  ">",
+                  [
+                    "math",
+                    "abs",
+                    [
+                      "pos"
+                    ]
+                  ],
+                  100
+                ],
+                [
+                  [
+                    "x",
+                    [
+                      "×",
+                      100,
+                      [
+                        "/",
+                        [
+                          "var",
+                          "Hướng"
+                        ],
+                        80
+                      ]
+                    ]
+                  ],
+                  [
+                    "set",
+                    "Hướng",
+                    [
+                      "-",
+                      0,
+                      [
+                        "var",
+                        "Hướng"
+                      ]
+                    ]
+                  ],
+                  [
+                    "add",
+                    "Chạm",
+                    1
+                  ]
                 ]
+              ],
+              [
+                "wait",
+                0.12
               ]
             ]
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Chỗ",
-        [
-          "pos"
-        ]
-      ],
-      [
-        "either",
-        [
-          ">",
-          [
-            "var",
-            "Chạm"
           ],
-          0
-        ],
-        [
+          [
+            "set",
+            "Chỗ",
+            [
+              "pos"
+            ]
+          ],
+          [
+            "set",
+            "Cao",
+            [
+              "height"
+            ]
+          ],
           [
             "send",
             "Đón"
@@ -170,17 +183,11 @@ makeLesson("S025", {
               ]
             ]
           ]
-        ],
-        [
-          [
-            "say",
-            "Hụt"
-          ]
         ]
       ]
     ],
     [
-      2,
+      1,
       [
         "receive",
         "Đón"
@@ -191,7 +198,10 @@ makeLesson("S025", {
           "var",
           "Chỗ"
         ],
-        30
+        [
+          "var",
+          "Cao"
+        ]
       ]
     ],
     [
@@ -204,58 +214,53 @@ makeLesson("S025", {
         -60,
         30
       ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        40,
-        -40
-      ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Hướng",
     "Chạm",
     "Chỗ",
-    "Bước"
+    "Cao"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        4,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Hướng",
-        20
+        "+",
+        0,
+        [
+          "var",
+          "Hướng"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Hướng": -80,
     "Chạm": 1,
-    "Chỗ": 100,
-    "Bước": 3,
-    "say": "Bật 1",
-    "x": -40,
-    "startX": -40,
-    "other": 100,
-    "otherY": 30
+    "Chỗ": 20,
+    "Cao": 6,
+    "other": 20,
+    "otherY": 6,
+    "thirdX": 20,
+    "thirdY": 6,
+    "say": "Bật 1"
   },
-  "hint": "Hướng quá ngắn:Đổi bước ngang từ 80 thành 20.",
+  "hint": "Không đảo chiều:Giữ nguyên Hướng sau va tường.",
   "positions": [
     [
       -40,
@@ -266,8 +271,8 @@ makeLesson("S025", {
       30
     ],
     [
-      40,
-      -40
+      0,
+      -30
     ]
   ],
   "upright": true,
@@ -282,11 +287,72 @@ makeLesson("S025", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Bóng đi theo hướng đã chọn. Chạm tường thì chỉ đổi chiều ngang, rồi bạn đồng hành đón đúng chỗ bóng dừng.",
+    "taps": 1,
+    "guide": "Bấm Bạn nhỏ để chọn trái, hoặc Bạn đồng hành để chọn phải. Bấm Bóng: bóng chạy chéo lên, tới tường x=100 hay -100 thì đảo riêng bước ngang, vẫn lên cao. Sau ba bước bạn đón tại vị trí bóng. Chưa chọn thì bóng nhắc.",
     "call": "Bạn đón sau một lần bật",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Hướng": -80,
+          "Chạm": 1,
+          "Chỗ": 20,
+          "Cao": 6,
+          "other": 20,
+          "otherY": 6,
+          "thirdX": 20,
+          "thirdY": 6,
+          "say": "Bật 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Hướng": 80,
+          "Chạm": 1,
+          "Chỗ": -20,
+          "Cao": 6,
+          "other": -20,
+          "otherY": 6,
+          "thirdX": -20,
+          "thirdY": 6,
+          "say": "Bật 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Hướng": 0,
+          "Chạm": 0,
+          "say": "Chọn hướng",
+          "thirdX": 0,
+          "thirdY": -30
+        }
+      }
+    ]
   }
 });
