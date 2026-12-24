@@ -1805,10 +1805,10 @@ Object.assign(criteria, {
   ],
   "S411": [
     "Mặt trời chỉ được tính khi vượt mốc",
-    "Mầm quay về phía nắng sau khi vượt mốc",
+    "Mặt trời nói ngày sau khi vượt mốc",
     "Dưới mốc thì trời vẫn là đêm",
     "Nắng đầu ngày · dưới mốc",
-    "Đổi vượt mốc thành còn dưới mốc để mầm không quay."
+    "Đổi vượt mốc thành còn dưới mốc để trời không sang ngày."
   ],
   "S418": [
     "Mỗi người có đúng một lá trong hòm",
@@ -1840,7 +1840,7 @@ Object.assign(criteria, {
   ],
   "S461": [
     "Ngày in được so với ngày tham quan",
-    "Trùng ngày thì cổng mở",
+    "Trùng ngày thì khóa báo hợp lệ",
     "Lệch ngày thì vé nhắc ngày được vào",
     "Vé vào cổng · lệch một ngày",
     "Đổi ngày tham quan từ 5 thành 6 để vé không trùng."

@@ -34,48 +34,40 @@ makeLesson("S481", {
         "Bạn"
       ],
       [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        0,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Bạn"
-      ],
-      [
-        "push",
-        0,
-        "Bạn"
-      ],
-      [
-        "push",
-        1,
-        "Bạn"
-      ],
-      [
-        "push",
-        1,
-        "Bạn"
-      ],
-      [
         "say",
         "Tô lịch"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "push",
+        1,
+        "Dãy"
+      ],
+      [
+        "push",
+        1,
+        "Bạn"
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "push",
+        0,
+        "Dãy"
+      ],
+      [
+        "push",
+        0,
+        "Bạn"
       ]
     ],
     [
@@ -84,21 +76,22 @@ makeLesson("S481", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Dãy"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa tô"
+          ]
+        ],
+        [
           [
             "send",
             "Giao"
@@ -114,12 +107,25 @@ makeLesson("S481", {
       ],
       [
         "set",
+        "Dài",
+        0
+      ],
+      [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
         "i",
         1
       ],
       [
         "repeat",
-        4,
+        [
+          "length",
+          "Dãy"
+        ],
         [
           [
             "set",
@@ -241,18 +247,6 @@ makeLesson("S481", {
           ]
         ]
       ]
-    ],
-    [
-      1,
-      [
-        "flag"
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ]
     ]
   ],
   "vars": [
@@ -288,10 +282,10 @@ makeLesson("S481", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 0,
     "Cần": 2,
     "Dài": 2,
     "Giờ": 3,
-    "Khóa": 1,
     "list": "1,0,1,1",
     "say": "Giờ 3",
     "x": -40,
@@ -324,11 +318,91 @@ makeLesson("S481", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Ô chỉ được giữ khi cả hai lịch cùng rảnh. Báo giờ bắt đầu của đoạn rảnh liền nhau đủ độ dài cần.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ cho giờ rảnh, bấm Sách cho giờ bận, rồi bấm Bạn nhỏ. Rảnh, bận, rảnh, rảnh thì gặp ở giờ 3. Bốn giờ rảnh thì gặp ở giờ 1. Chưa tô thì được nhắc.",
     "call": "Báo giờ chung sớm nhất đủ dài",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Cần": 2,
+          "Dài": 2,
+          "Giờ": 3,
+          "list": "1,0,1,1",
+          "say": "Giờ 3",
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Cần": 2,
+          "Dài": 4,
+          "Giờ": 1,
+          "list": "1,1,1,1",
+          "say": "Giờ 1",
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Cần": 2,
+          "Dài": 0,
+          "Giờ": 0,
+          "list": "",
+          "say": "Chưa tô",
+          "x": -40,
+          "startX": -40
+        }
+      }
+    ]
   }
 });

@@ -21,13 +21,23 @@ makeLesson("S461", {
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
         "send",
         "So"
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "say",
+        "Chưa đặt"
       ]
     ],
     [
@@ -66,19 +76,8 @@ makeLesson("S461", {
     [
       1,
       [
-        "flag"
-      ]
-    ],
-    [
-      1,
-      [
         "receive",
         "Mở"
-      ],
-      [
-        "go",
-        110,
-        20
       ],
       [
         "say",
@@ -113,7 +112,7 @@ makeLesson("S461", {
     "say": "Hợp lệ",
     "x": -40,
     "startX": -40,
-    "other": 110
+    "other": 70
   },
   "hint": "Lệch một ngày:Đổi ngày tham quan từ 5 thành 6.",
   "positions": [
@@ -142,11 +141,45 @@ makeLesson("S461", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Vé hợp lệ khi ngày in trùng ngày tham quan. Khóa mở và in dấu. Nếu lệch ngày, vé nhắc đúng ngày được vào.",
+    "taps": 1,
+    "guide": "Bấm Vé A để đặt vé trước cổng. Ngày in trùng ngày tham quan thì khóa báo hợp lệ. Bấm Bạn nhỏ khi chưa đặt thì được nhắc. Mức 1 hết khối nên vé không kéo tự do và khóa không trượt.",
     "call": "In dấu hợp lệ hoặc nhắc ngày được vào",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "In": 5,
+          "Hôm": 5,
+          "say": "Hợp lệ",
+          "x": -40,
+          "startX": -40,
+          "other": 70
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "In": 5,
+          "Hôm": 5,
+          "say": "Chưa đặt",
+          "x": -40,
+          "startX": -40,
+          "other": 70
+        }
+      }
+    ]
   }
 });

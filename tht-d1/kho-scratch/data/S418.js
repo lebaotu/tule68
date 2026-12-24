@@ -7,7 +7,17 @@ makeLesson("S418", {
       ],
       [
         "set",
-        "Khóa",
+        "Đã1",
+        0
+      ],
+      [
+        "set",
+        "Đã2",
+        0
+      ],
+      [
+        "set",
+        "Số",
         0
       ],
       [
@@ -30,48 +40,28 @@ makeLesson("S418", {
           "=",
           [
             "var",
-            "Khóa"
+            "Đã1"
           ],
           0
         ],
         [
           [
             "set",
-            "Khóa",
+            "Đã1",
             1
           ],
           [
-            "send",
-            "Bỏ"
+            "push",
+            1,
+            "Dãy"
           ]
         ]
       ]
     ],
     [
-      0,
+      1,
       [
-        "receive",
-        "Bỏ"
-      ],
-      [
-        "set",
-        "Đã1",
-        1
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "set",
-        "Đã2",
-        1
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
+        "click"
       ],
       [
         "if",
@@ -79,50 +69,20 @@ makeLesson("S418", {
           "=",
           [
             "var",
-            "Đã1"
+            "Đã2"
           ],
           0
         ],
         [
           [
+            "set",
+            "Đã2",
+            1
+          ],
+          [
             "push",
-            1,
+            2,
             "Dãy"
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Số",
-        [
-          "length",
-          "Dãy"
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Số"
-          ],
-          2
-        ],
-        [
-          [
-            "send",
-            "Niêm"
-          ],
-          [
-            "say",
-            "Niêm"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Thừa"
           ]
         ]
       ]
@@ -130,12 +90,61 @@ makeLesson("S418", {
     [
       2,
       [
-        "receive",
-        "Niêm"
+        "click"
       ],
       [
-        "wear",
-        "Hai"
+        "either",
+        [
+          "=",
+          [
+            "length",
+            "Dãy"
+          ],
+          0
+        ],
+        [
+          [
+            "say",
+            "Chưa đủ"
+          ]
+        ],
+        [
+          [
+            "set",
+            "Số",
+            [
+              "length",
+              "Dãy"
+            ]
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Số"
+              ],
+              2
+            ],
+            [
+              [
+                "wear",
+                "Hai"
+              ],
+              [
+                "say",
+                "Niêm"
+              ]
+            ],
+            [
+              [
+                "say",
+                "Thừa"
+              ]
+            ]
+          ]
+        ]
       ]
     ]
   ],
@@ -154,8 +163,10 @@ makeLesson("S418", {
   "bugs": [
     {
       "path": [
+        1,
         2,
-        2
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
@@ -167,10 +178,10 @@ makeLesson("S418", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 0,
     "Đã1": 1,
     "Đã2": 1,
     "Số": 2,
-    "Khóa": 1,
     "list": "1,2",
     "say": "Niêm",
     "x": -50,
@@ -203,11 +214,79 @@ makeLesson("S418", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Mỗi người chỉ vào hòm một lá. Lá thứ hai của cùng một người bị chặn, rồi hòm niêm khi đủ hai người.",
+    "taps": 1,
+    "guide": "Bấm Bạn nhỏ và Bạn đồng hành, mỗi người một lá. Bấm lại người đã bỏ thì lá không vào hòm. Rồi bấm Hòm. Đủ hai lá thì niêm. Một lá thì thừa. Chưa bấm ai thì được nhắc.",
     "call": "Hòm niêm phong sau lượt xác nhận",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Đã1": 1,
+          "Đã2": 1,
+          "Số": 2,
+          "list": "1,2",
+          "say": "Niêm",
+          "x": -50,
+          "startX": -50
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Đã1": 0,
+          "Đã2": 1,
+          "Số": 1,
+          "list": "2",
+          "say": "Thừa",
+          "x": -50,
+          "startX": -50
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Đã1": 0,
+          "Đã2": 0,
+          "Số": 0,
+          "list": "",
+          "say": "Chưa đủ",
+          "x": -50,
+          "startX": -50
+        }
+      }
+    ]
   }
 });

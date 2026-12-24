@@ -13,7 +13,10 @@ makeLesson("S497", {
       ],
       [
         "repeat",
-        4,
+        [
+          "var",
+          "Món"
+        ],
         [
           [
             "set",
@@ -256,51 +259,21 @@ makeLesson("S497", {
         0
       ],
       [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
+        "Món",
+        0
+      ],
+      [
         "wipe",
         "Dãy"
       ],
       [
         "wipe",
-        "Đơn"
-      ],
-      [
-        "push",
-        4,
-        "Đơn"
-      ],
-      [
-        "push",
-        1,
-        "Đơn"
-      ],
-      [
-        "push",
-        3,
-        "Đơn"
-      ],
-      [
-        "push",
-        2,
-        "Đơn"
-      ],
-      [
-        "push",
-        5,
-        "Đơn"
-      ],
-      [
-        "push",
-        3,
-        "Đơn"
-      ],
-      [
-        "push",
-        2,
-        "Đơn"
-      ],
-      [
-        "push",
-        1,
         "Đơn"
       ],
       [
@@ -319,32 +292,108 @@ makeLesson("S497", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Món"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Xếp"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Xếp"
+              ]
+            ]
           ]
         ]
       ]
     ],
     [
+      4,
+      [
+        "click"
+      ],
+      [
+        "push",
+        4,
+        "Đơn"
+      ],
+      [
+        "push",
+        1,
+        "Đơn"
+      ],
+      [
+        "add",
+        "Món",
+        1
+      ]
+    ],
+    [
       1,
       [
-        "flag"
+        "click"
+      ],
+      [
+        "push",
+        3,
+        "Đơn"
+      ],
+      [
+        "push",
+        2,
+        "Đơn"
+      ],
+      [
+        "add",
+        "Món",
+        1
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "push",
+        2,
+        "Đơn"
+      ],
+      [
+        "push",
+        1,
+        "Đơn"
+      ],
+      [
+        "add",
+        "Món",
+        1
       ]
     ],
     [
@@ -372,12 +421,6 @@ makeLesson("S497", {
         130,
         -40
       ]
-    ],
-    [
-      4,
-      [
-        "flag"
-      ]
     ]
   ],
   "vars": [
@@ -391,7 +434,8 @@ makeLesson("S497", {
     "Trùng",
     "Thầy1",
     "Thầy2",
-    "Giờ"
+    "Giờ",
+    "Món"
   ],
   "lists": {
     "Dãy": [],
@@ -402,7 +446,8 @@ makeLesson("S497", {
     "i",
     "Lớp",
     "Thầy",
-    "Trùng"
+    "Trùng",
+    "Món"
   ],
   "bugs": [
     {
@@ -420,14 +465,15 @@ makeLesson("S497", {
   ],
   "count": 1,
   "tests": {
+    "Khóa": 1,
     "Còn": 3,
     "Xếp": 2,
-    "Đổi": 2,
+    "Đổi": 1,
     "Thầy1": 1,
     "Thầy2": 2,
-    "Giờ": 2,
-    "Khóa": 1,
-    "list": "1,1,0,0",
+    "Giờ": 1,
+    "Món": 3,
+    "list": "1,1,0",
     "say": "Xếp 2",
     "x": -40,
     "startX": -40
@@ -471,11 +517,97 @@ makeLesson("S497", {
     2
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Mỗi đơn là số máy rồi mã giáo viên. Nhận đơn khi còn đủ máy và giáo viên chưa có tiết. Đơn bị từ chối cần đổi tiết.",
+    "taps": 1,
+    "guide": "Bấm Sách, Rô-bốt hoặc Trường học để gửi đơn, rồi bấm Bạn nhỏ. Sách cần 4 máy và thầy 1, rô-bốt cần 3 máy và thầy 2, trường cần 2 máy nhưng trùng thầy 1. Đủ máy và thầy chưa có tiết thì được xếp. Chưa chọn thì được nhắc.",
     "call": "Bảng phòng máy kèm các lớp cần đổi tiết",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 4
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Còn": 3,
+          "Xếp": 2,
+          "Đổi": 1,
+          "Thầy1": 1,
+          "Thầy2": 2,
+          "Giờ": 1,
+          "Món": 3,
+          "list": "1,1,0",
+          "say": "Xếp 2",
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 4
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 1,
+          "Còn": 3,
+          "Xếp": 2,
+          "Đổi": 0,
+          "Thầy1": 1,
+          "Thầy2": 2,
+          "Giờ": 0,
+          "Món": 2,
+          "list": "1,1",
+          "say": "Xếp 2",
+          "x": -40,
+          "startX": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Khóa": 0,
+          "Còn": 10,
+          "Xếp": 0,
+          "Đổi": 0,
+          "Thầy1": 0,
+          "Thầy2": 0,
+          "Giờ": 0,
+          "Món": 0,
+          "list": "",
+          "say": "Chưa chọn",
+          "x": -40,
+          "startX": -40
+        }
+      }
+    ]
+  },
+  "printBreak": {
+    "1": 4
   }
 });
