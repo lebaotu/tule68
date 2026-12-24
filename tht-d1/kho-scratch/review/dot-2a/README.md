@@ -11,7 +11,7 @@ Nhánh `grok/kho-scratch-dot-2a`. Mốc bài: lô 1 `f547f87`, lô 2 `0ff82c01f7
 | 1. Tệp và tài nguyên | VM nạp và chạy 150 bài sau khi gộp. Khung cảnh 0 của 150 bài khớp `frames.js`. Giữ 70 mã và 88 SVG đã duyệt. Mười hai vật tạm nằm ở bảng riêng, không đưa vào `objects`. |
 | 2. Cảnh mẫu | Cảnh mẫu của 50 bài để trống lệnh học sinh. Khối đáp án chỉ có ở bản hoàn chỉnh. Ba bài ráp lại từ cảnh mẫu bằng Scratch Blocks. |
 | 3. Dựng theo từng bước | Mỗi bài có 4–10 bước, mỗi tập lệnh một bước. Ráp độc lập S011, S061, S067 trong `tests/student_blocks.py`, không lấy khối từ tệp đáp án. Công thức S001, S051, S201 của Đợt 1b vẫn còn. |
-| 4. Kết quả và cờ xanh | 150 bài, 747 điều kiện, mỗi bài ít nhất 3. Năm mươi bài mới có 389 điều kiện và 1896 khối không tính bóng. Bản hoàn chỉnh chạy hai lượt trên cùng VM. GUI đặt lại khớp vị trí sau cờ. |
+| 4. Kết quả và cờ xanh | 150 bài, 841 điều kiện sau khi sửa tương tác lô 1, mỗi bài ít nhất 3. Năm mươi bài mới có 483 điều kiện và 1934 khối không tính bóng. Bản hoàn chỉnh chạy hai lượt trên cùng VM. GUI đặt lại khớp vị trí sau cờ. |
 | 5. Phản hồi sau cờ | `quiet` rỗng. Cả 150 bài có lời nói, chuyển động hoặc biến đổi trong cửa sổ đầu của VM. |
 | 6. Chơi trên sân khấu | 50/50 bản hoàn chỉnh và bản tìm lỗi chơi bằng chuột hoặc chạm của Playwright trên Scratch GUI 5.3.0. Kiểm cờ xanh, đặt lại, kết thúc và bấm lần hai. Ảnh kết thúc nằm trong [san-khau.jpg](san-khau.jpg). |
 | 7. Tìm lỗi | 198 lỗi cài sẵn đều làm hỏng ít nhất một điều kiện khi tách riêng. Khôi phục khối thì tập lệnh và kết quả VM trở lại đúng. Năm mươi bài mới mỗi bài một lỗi. |
@@ -25,6 +25,10 @@ Nhánh `grok/kho-scratch-dot-2a`. Mốc bài: lô 1 `f547f87`, lô 2 `0ff82c01f7
 
 Phiếu của 50 bài đã đạt trước lần gộp, vì lớp `long-solution` của bài có `n` vẫn chỉ bật ở mức 5 hoặc khi bài đặt `dense`. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{0..9}.pdf`. Ảnh GUI ở `/tmp/dot2-stage` và `/tmp/dot2-stage-{20,30,40,50}`.
 
+## Sửa tương tác · lô 1
+
+Mốc `71b616803095b9f3945971472f241f0fc5c6a3f9`. Sáu bài có thao tác thật: S017 vuốt bóng, S024 chạm lá, S033 kéo đỉnh, S043 kéo cờ, S061 chạm giọt hai lần, S074 kéo chân trời. Mỗi bài thử hai thao tác ra hai kết quả và một phản hồi sai. S011, S067, S083, S093 vẫn một lần bấm. `node test.cjs` 150 bài, `bugCount` 198. Phiếu nhóm 1–2 in lại đủ 40 trang tại `/tmp/dot2-print-fix/`. GUI 10 bài, ảnh đầu / giữa / cuối tại `/tmp/dot2-stage-fix/`. Ráp S011, S061, S067. Chưa sửa 40 bài còn lại. Chưa kiểm WebKitGTK, màn hình chạm vật lý, loa và máy in giấy.
+
 ## Năm mươi bài
 
 Cột khối không tính khối bóng. Cột điều kiện là số khóa VM của bản hoàn chỉnh.
@@ -32,13 +36,13 @@ Cột khối không tính khối bóng. Cột điều kiện là số khóa VM c
 | Mã | Khối | Điều kiện |
 |---|---|---|
 | S011 | 15 | 4 |
-| S017 | 26 | 5 |
-| S024 | 40 | 5 |
-| S033 | 42 | 5 |
-| S043 | 68 | 6 |
-| S061 | 15 | 3 |
+| S017 | 25 | 15 |
+| S024 | 45 | 21 |
+| S033 | 56 | 21 |
+| S043 | 83 | 28 |
+| S061 | 15 | 12 |
 | S067 | 18 | 4 |
-| S074 | 40 | 5 |
+| S074 | 45 | 26 |
 | S083 | 42 | 5 |
 | S093 | 62 | 8 |
 | S111 | 15 | 4 |

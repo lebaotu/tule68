@@ -16,6 +16,12 @@ Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`.
 
 S011, S017, S024, S033, S043, S061, S067, S074, S083, S093.
 
+Mốc sửa tương tác: `71b616803095b9f3945971472f241f0fc5c6a3f9`. S017 vuốt bóng, S024 chạm lá, S033 kéo đỉnh, S043 kéo cờ, S061 chạm giọt hai lần, S074 kéo chân trời. S011, S067, S083, S093 giữ một lần bấm.
+
+- `node test.cjs` trên 150 bài sau sửa: mã 0, `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng, 198 lỗi cài sẵn đều lộ. Ngưỡng không hạ. S017 25 khối / 15 điều kiện, S024 45 / 21, S033 56 / 21, S043 83 / 28, S061 15 / 12, S074 45 / 26.
+- Phiếu Chromium sáng và tối, nhóm 1 và nhóm 2, in lại sau sửa: 40 trang A4, mỗi bài 2 trang, mép chữ, tỷ lệ điểm tối và dải đen phiếu học sinh đạt. PDF ở `/tmp/dot2-print-fix/chromium-dot2-{light,dark}-{0,1}.pdf`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cả 10 bài, ảnh đầu / giữa / cuối của bài kéo hoặc chạm ở `/tmp/dot2-stage-fix/`. Mỗi bài kéo hoặc chọn có hai thao tác ra hai kết quả và một phản hồi sai, cộng bản tìm lỗi. Ráp lại từ cảnh mẫu: S011, S061, S067. Chưa thử màn hình chạm vật lý, loa và máy in giấy.
+
 - `node test.cjs --sample` trên 110 bài: `weak` đúng mười bài cũ đầu nhóm, `repeated` rỗng, `quiet` rỗng, `failed` rỗng, 157 lỗi cài sẵn đều lộ.
 - Phiếu Chromium sáng và tối, nhóm 1 và nhóm 2: 40 trang A4, mỗi bài 2 trang, mép chữ và mảng đen đạt. WebKitGTK không chạy được trên máy macOS này.
 - Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ráp từ cảnh mẫu bằng Scratch Blocks: S011, S061, S067.
