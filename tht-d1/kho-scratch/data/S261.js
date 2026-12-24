@@ -9,12 +9,18 @@ makeLesson("S261", {
         "go",
         -30,
         40
+      ]
+    ],
+    [
+      0,
+      [
+        "flag"
       ],
       [
         "loop",
         [
           [
-            "either",
+            "if",
             [
               "pressed"
             ],
@@ -26,31 +32,6 @@ makeLesson("S261", {
                 ],
                 40
               ]
-            ],
-            [
-              [
-                "either",
-                [
-                  "<",
-                  [
-                    "distance",
-                    "Mốc vàng"
-                  ],
-                  25
-                ],
-                [
-                  [
-                    "say",
-                    "Trong vùng"
-                  ]
-                ],
-                [
-                  [
-                    "say",
-                    "Ngoài vòng"
-                  ]
-                ]
-              ]
             ]
           ]
         ]
@@ -60,18 +41,32 @@ makeLesson("S261", {
       1,
       [
         "flag"
-      ]
-    ],
-    [
-      2,
+      ],
       [
-        "flag"
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
+        "loop",
+        [
+          [
+            "either",
+            [
+              "<",
+              [
+                "distance",
+                "Đèn"
+              ],
+              25
+            ],
+            [
+              [
+                "show"
+              ]
+            ],
+            [
+              [
+                "hide"
+              ]
+            ]
+          ]
+        ]
       ]
     ]
   ],
@@ -80,11 +75,9 @@ makeLesson("S261", {
   "bugs": [
     {
       "path": [
-        0,
-        3,
+        2,
+        2,
         1,
-        0,
-        3,
         0,
         1
       ],
@@ -93,7 +86,7 @@ makeLesson("S261", {
         "<",
         [
           "distance",
-          "Mốc vàng"
+          "Đèn"
         ],
         5
       ]
@@ -104,10 +97,9 @@ makeLesson("S261", {
     "x": 10,
     "y": 40,
     "startX": -30,
-    "wear": 1,
-    "say": "Trong vùng"
+    "otherVisible": 1
   },
-  "hint": "Bán kính co lại:Đổi bán kính từ 25 thành 5.",
+  "hint": "Thu nhỏ bán kính:Đổi bán kính từ 25 thành 5.",
   "positions": [
     [
       -30,
@@ -115,7 +107,7 @@ makeLesson("S261", {
     ],
     [
       20,
-      90
+      40
     ],
     [
       20,
@@ -137,7 +129,7 @@ makeLesson("S261", {
     "mode": "gesture",
     "target": 0,
     "taps": 1,
-    "guide": "Đèn đang ngoài vòng. Giữ đèn kéo ngang. Thả ở x 10 hoặc đúng mốc thì trong vùng. Thả ở x 50 thì ngoài vòng.",
+    "guide": "Giữ và kéo Đèn tới Bạn nhỏ. Bạn nhỏ chỉ hiện khi đèn cách tâm bạn dưới 25; kéo xa thì bạn ẩn. Cờ xanh đặt lại đèn ngoài vùng.",
     "call": "Viền sáng đổi khi bạn đi vào",
     "alt": 4,
     "gestures": [
@@ -161,8 +153,7 @@ makeLesson("S261", {
           "x": 10,
           "y": 40,
           "startX": -30,
-          "wear": 1,
-          "say": "Trong vùng"
+          "otherVisible": 1
         }
       },
       {
@@ -185,8 +176,7 @@ makeLesson("S261", {
           "x": 20,
           "y": 40,
           "startX": -30,
-          "wear": 1,
-          "say": "Trong vùng"
+          "otherVisible": 1
         }
       },
       {
@@ -209,8 +199,7 @@ makeLesson("S261", {
           "x": 50,
           "y": 40,
           "startX": -30,
-          "wear": 1,
-          "say": "Ngoài vòng"
+          "otherVisible": 0
         }
       }
     ]

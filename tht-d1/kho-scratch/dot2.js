@@ -1699,11 +1699,11 @@ Object.assign(criteria, {
     "Đổi sàn từ 13 thành 16 để không còn số nào khớp cả hai gợi ý."
   ],
   "S261": [
-    "Kéo gần mốc thì đèn báo trong vùng",
-    "Kéo đúng tâm mốc cũng còn trong vùng",
-    "Kéo xa mốc thì đèn báo ngoài vòng",
-    "Vùng sáng · bán kính co lại",
-    "Đổi bán kính từ 25 thành 5 để điểm x 10 ra ngoài vòng."
+    "Kéo đèn gần tâm bạn thì bạn hiện",
+    "Kéo xa thì bạn ẩn",
+    "Cờ xanh đặt đèn về ngoài vùng sáng",
+    "Vùng sáng · thu nhỏ bán kính",
+    "Đổi bán kính từ 25 thành 5 để bạn không hiện ở điểm x 10."
   ],
   "S268": [
     "Chỉ xe trước vạch được cộng",
@@ -1741,11 +1741,11 @@ Object.assign(criteria, {
     "Đổi so sánh nhỏ hơn thành lớn hơn để ếch chỉ lá mà không nhảy."
   ],
   "S321": [
-    "Độ lệch là khoảng từ bóng tới tâm",
-    "Điểm bằng 10 trừ độ lệch đó",
-    "Thả càng xa tâm thì điểm càng thấp",
-    "Chạm đúng lúc · trừ nhầm không",
-    "Đổi số trừ từ 10 thành 0 để điểm bị âm dù bóng ở gần tâm."
+    "Bóng tự đi qua tâm sân",
+    "Chạm ở tâm đạt điểm tối đa; càng lệch càng ít điểm",
+    "Kỷ lục không giảm khi lần chạm sau xa tâm",
+    "Chạm đúng lúc · thang điểm sai",
+    "Đổi 10 thành 0 để mọi lần chạm bị tính thiếu 10 điểm."
   ],
   "S328": [
     "Mỗi bước quả trôi thêm một đoạn gió",
@@ -1783,11 +1783,11 @@ Object.assign(criteria, {
     "Đổi phép lật màu thành luôn đặt 1 để chuỗi xen không còn tác dụng."
   ],
   "S379": [
-    "Ngọc hứng được thì giỏ tăng",
-    "Ngọc rơi thì nước hồ dâng",
-    "Qua màn khi giỏ đủ trước vạch ngập",
-    "Mưa ngọc · vạch ngập sớm",
-    "Đổi vạch ngập từ 2 thành 1 để hồ bị tính là ngập."
+    "Ngọc tự rơi từ trên xuống luân phiên trái phải",
+    "Hứng thật khi giỏ dưới Ngọc, hụt khi giỏ ở xa",
+    "Mỗi lần hụt nước dâng, đạt 3 ngọc trước 2 lần hụt mới thắng",
+    "Mưa ngọc · vùng hứng quá nhỏ",
+    "Đổi vùng hứng 25 thành 5 để giỏ bị hụt khi lệch 10."
   ],
   "S387": [
     "Nhánh ngọc đóng cửa lấy thời gian",
@@ -1804,11 +1804,11 @@ Object.assign(criteria, {
     "Đổi chỗ đặt tầng theo mốc thành đặt 0 để mọi lần sai đều về đầu."
   ],
   "S411": [
-    "Mặt trời chỉ được tính khi vượt mốc",
-    "Mặt trời nói ngày sau khi vượt mốc",
-    "Dưới mốc thì trời vẫn là đêm",
-    "Nắng đầu ngày · dưới mốc",
-    "Đổi vượt mốc thành còn dưới mốc để trời không sang ngày."
+    "Mặt trời vượt mốc thì mầm đổi dáng",
+    "Dưới mốc thì mầm ở dáng ban đầu",
+    "Mầm giữ dáng sau lần đầu vượt mốc; cờ xanh đặt lại",
+    "Nắng đầu ngày · mốc quá cao",
+    "Đổi mốc 0 thành 100 để mầm không đổi dáng khi mặt trời vừa lên."
   ],
   "S418": [
     "Mỗi người có đúng một lá trong hòm",
@@ -1839,11 +1839,11 @@ Object.assign(criteria, {
     "Đổi mưa từ hai giọt thành một giọt để không còn nước dư."
   ],
   "S461": [
-    "Ngày in được so với ngày tham quan",
+    "Ngày in được so với ngày tham quan do người chơi thay đổi",
     "Trùng ngày thì khóa báo hợp lệ",
     "Lệch ngày thì vé nhắc ngày được vào",
     "Vé vào cổng · lệch một ngày",
-    "Đổi ngày tham quan từ 5 thành 6 để vé không trùng."
+    "Đổi ngày tham quan ban đầu từ 5 thành 6 để vé không trùng."
   ],
   "S471": [
     "Mượn làm giảm sách trên kệ",

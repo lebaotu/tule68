@@ -555,6 +555,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             y: a.y,
             dir: a.direction,
             otherY: b?.y,
+            otherVisible: Number(b?.visible),
+            otherWear: b?.currentCostume + 1,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -586,6 +588,25 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             const end = g.path.at(-1);
             pointer(end[0], end[1], false);
             tick(48);
+          } else if (g.kind === 'timeline') {
+            // Drive time and real Scratch VM input; never mutate game variables/positions.
+            for (let i = 0; i < g.steps.length; i++) {
+              const step = g.steps[i];
+              if (step.mouse) pointer(step.mouse[0],step.mouse[1],false);
+              else if (step.waitX) {
+                for (let k=0;k<500;k++) {
+                  if (Math.abs(sprites[step.waitX.actor].x-step.waitX.x)<0.01) break;
+                  tick(1);
+                }
+              } else if (step.waitVar) {
+                for (let k=0;k<500;k++) {
+                  if (Object.entries(step.waitVar).every(([name,want])=>Number(value(name))===want)) break;
+                  tick(1);
+                }
+              } else if (step.actor !== undefined) click(sprites[step.actor],2);
+              if (shot && i === 1) saveFrame(1);
+            }
+            tick(4);
           } else {
             for (let i = 0; i < g.steps.length; i++) {
               click(sprites[g.steps[i].actor], 48);
@@ -596,7 +617,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         const runOne = async (g, shot) => {
           const initial = { startX: a.x };
           for (const k of l.vars) initial['start' + k] = value(k);
+          const beforeAction = JSON.stringify(frame());
           await act(g, shot);
+          if (shot && JSON.stringify(frame()) !== beforeAction) quiet.delete(p.id);
           return snap(initial);
         };
         const checks = judge(await runOne(l.round.gestures[0], true), {

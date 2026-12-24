@@ -201,15 +201,7 @@ CASES = {
         bug=dict(x=5, say="Lần 3", var=("Giờ", 3)), twice=1,
     ),
     "S243": dict(who="Thẻ số", ready="Mở gợi ý", say="Số 14", x=-20, start=-20, var=("Số", 14), bug=dict(x=-20, say="Còn thiếu", var=("Số", 0)), twice=1),
-    "S261": dict(
-        who="Đèn", ready="Ngoài vòng", say="Trong vùng", x=10, y=40, start=-30,
-        drag=[[-30, 40], [-10, 40], [10, 40]],
-        tries=[
-            dict(drag=[[-30, 40], [0, 40], [20, 40]], say="Trong vùng", x=20, y=40),
-            dict(drag=[[-30, 40], [10, 40], [50, 40]], say="Ngoài vòng", x=50, y=40),
-        ],
-        bug=dict(x=10, y=40, say="Ngoài vòng"), twice=1,
-    ),
+    "S261": dict(d_fix=True),
     "S268": dict(who="Xe nhỏ", ready="Bật đỏ", say="Dừng 2", x=-90, start=-90, var=("Dừng", 2), bug=dict(x=-90, say="Dừng 1", var=("Dừng", 1)), twice=1),
     "S274": dict(
         who="Bạn nhỏ", ready="Dán tem", say="Thiếu 4", x=-60, start=-60, var=("Thiếu", 4),
@@ -244,15 +236,7 @@ CASES = {
         tries=[dict(clicks=["Cá"], say="Chỉ lá gần", x=-40, y=-30)],
         bug=dict(x=-40, y=-30, say="Chỉ lá gần"), twice=1,
     ),
-    "S321": dict(
-        who="Bóng", ready="Chạm tâm", say="Điểm 6", x=4, y=-30, start=0, var=("Điểm", 6),
-        drag=[[0, -30], [2, -30], [4, -30]],
-        tries=[
-            dict(drag=[[0, -30], [-2, -30], [0, -30]], say="Điểm 10", x=0, y=-30, var=("Điểm", 10)),
-            dict(drag=[[0, -30], [10, -30], [30, -30]], say="Điểm -20", x=30, y=-30, var=("Điểm", -20)),
-        ],
-        bug=dict(x=4, y=-30, say="Điểm -4", var=("Điểm", -4)), twice=1,
-    ),
+    "S321": dict(d_fix=True),
     "S328": dict(
         who="Giỏ sao", ready="Đặt giỏ", say="Đỡ được", x=-10, y=-30, start=20, var=("Hụt", 0),
         drag=[[20, -30], [0, -30], [-10, -30]],
@@ -290,15 +274,7 @@ CASES = {
         ],
         bug=dict(x=-20, say="Sai màu", var=("Tầng", 2)), twice=1,
     ),
-    "S379": dict(
-        who="Giỏ sao", ready="Hứng ngọc", say="Qua màn", x=-30, y=20, start=-30, var=("Giỏ", 3),
-        clicks=["Ngọc", "Ngọc", "Ngọc", "Giọt nước", "Giỏ sao"],
-        tries=[
-            dict(clicks=["Ngọc", "Ngọc", "Giỏ sao"], say="Thiếu", x=-30, y=20, var=("Giỏ", 2)),
-            dict(clicks=["Giỏ sao"], say="Chưa hứng", x=-30, y=20, var=("Giỏ", 0)),
-        ],
-        bug=dict(x=-30, y=20, say="Ngập", var=("Vạch", 1)), twice=1,
-    ),
+    "S379": dict(d_fix=True),
     "S387": dict(
         who="Ếch", ready="Chọn nhánh", say="Điểm 4", x=-40, start=-40, var=("Điểm", 4),
         clicks=["Thẻ số", "Ngọc", "Thẻ số", "Thẻ số", "Ếch"],
@@ -317,12 +293,7 @@ CASES = {
         ],
         bug=dict(x=-16, y=-20, say="Tầng 1", wear=0), twice=1,
     ),
-    "S411": dict(
-        who="Mặt Trời", ready="Còn đêm", say="Ngày", x=-40, y=40, start=-40,
-        drag=[[-40, -50], [-40, 10], [-40, 40]],
-        tries=[dict(drag=[[-40, -50], [-40, -30], [-40, -20]], say="Còn đêm", x=-40, y=-20)],
-        bug=dict(x=-40, y=40, say="Còn đêm"), twice=1,
-    ),
+    "S411": dict(d_fix=True),
     "S418": dict(
         who="Hòm", ready="Bỏ phiếu", say="Niêm", x=0, y=-40, start=0, var=("Số", 2),
         clicks=["Bạn nhỏ", "Bạn nhỏ", "Bạn đồng hành", "Hòm"],
@@ -359,12 +330,7 @@ CASES = {
         ],
         bug=dict(x=-20, say="Lớn 3", wear=0, var=("Lớn", 3)), twice=1,
     ),
-    "S461": dict(
-        who="Vé A", ready="Đặt vé", say="Hợp lệ", x=-120, y=30, start=-120,
-        clicks=["Vé A"],
-        tries=[dict(clicks=["Bạn nhỏ"], say="Chưa đặt", x=-120, y=30)],
-        bug=dict(x=-120, y=30, say="Vào ngày 5"), twice=1,
-    ),
+    "S461": dict(d_fix=True),
     "S471": dict(
         who="Cú", ready="Nhập kho", say="Kệ 3", x=-50, start=-50, var=("Kệ", 3),
         clicks=["Sách", "Bạn nhỏ", "Cú"],
@@ -680,10 +646,136 @@ def play(code, spec, bug=False):
     check(code, spec, bug)
 
 
+
+# Five corrected mechanisms: real pointer and in-game state, not old canned bubbles.
+def visible(name):
+    return page.evaluate("name=>vm.runtime.targets.find(t=>t.getName()===name).visible",name)
+
+def wait_value(name,n,timeout=8000):
+    page.wait_for_function(
+        "([name,n])=>Number(Object.values(vm.runtime.getTargetForStage().variables).find(v=>v.name===name).value)===n",
+        arg=[name,n],timeout=timeout)
+
+def good_d_input(code, bug=False):
+    set_fullscreen(True)
+    start()
+    if not bug:
+        shot(code,'start')
+    if code == 'S261':
+        assert not visible('Bạn nhỏ'), (code,'outside on flag')
+        drag_path([[-30,40],[-10,40],[10,40]], None if bug else code)
+        assert visible('Bạn nhỏ') != bug, (code,'near lamp')
+        if not bug:
+            shot(code,'result')
+            drag_path([[10,40],[30,40],[50,40]])
+            assert not visible('Bạn nhỏ'), (code,'outside')
+            drag_path([[50,40],[35,40],[20,40]])
+            assert visible('Bạn nhỏ'), (code,'center')
+            start()
+            assert not visible('Bạn nhỏ'), (code,'reset')
+    elif code == 'S411':
+        assert pos('Mầm cây')[2] == 0
+        if not bug:
+            drag_path([[-40,-50],[-40,-35],[-40,-20]])
+            assert pos('Mầm cây')[2] == 0
+            start()
+        drag_path([[-40,-50],[-40,10],[-40,40]], None if bug else code)
+        assert pos('Mầm cây')[2] == (0 if bug else 1)
+        if not bug:
+            shot(code,'result')
+            drag_path([[-40,40],[-40,10],[-40,-20]])
+            assert pos('Mầm cây')[2] == 1
+            start()
+            assert pos('Mầm cây')[2] == 0
+    elif code == 'S461':
+        do_clicks(['Vé A'], None if bug else code)
+        wait_say('Vào ngày 5' if bug else 'Hợp lệ')
+        if not bug:
+            shot(code,'result')
+            start()
+            do_clicks(['Bạn nhỏ','Vé A'])
+            wait_say('Vào ngày 5')
+            assert int(value('Hôm')) == 6
+            shot(code,'wrong-day')
+            start()
+            do_clicks(['Bạn nhỏ','Bạn nhỏ','Vé A'])
+            wait_say('Vào ngày 5')
+            assert int(value('Hôm')) == 7
+            start()
+            do_clicks(['Vé A'])
+            wait_say('Hợp lệ')
+    elif code == 'S321':
+        def tap_running(x):
+            page.evaluate("window.said=[]")
+            page.wait_for_function(
+                "x=>Math.abs(vm.runtime.targets.find(t=>t.getName()==='Bóng').x-x)<0.1",
+                arg=x,timeout=10000)
+            page.mouse.click(*stage_xy(x,-30))
+            page.wait_for_function("()=>window.said.some(s=>String(s).startsWith('Điểm '))",timeout=3000)
+            return int(value('Điểm'))
+        center=tap_running(0)
+        if bug:
+            assert center <= 0, (code,center)
+        else:
+            assert center >= 8,(code,'center',center)
+            shot(code,'result')
+            edge=tap_running(64)
+            shot(code,'off-center')
+            assert edge <= 4 and int(value('Kỷ lục')) >= center,(code,edge,center)
+            start()
+            assert int(value('Kỷ lục')) == 0
+    elif code == 'S379':
+        def aim(x):
+            page.mouse.move(*stage_xy(x,-100))
+        if bug:
+            aim(-70)
+            wait_value('Nước',1)
+            aim(70)
+            wait_value('Nước',2)
+            wait_say('Ngập')
+            assert int(value('Giỏ')) == 0
+        else:
+            aim(-70)
+            wait_value('Giỏ',1)
+            shot(code,'mid')
+            aim(70)
+            wait_value('Giỏ',2)
+            aim(-70)
+            wait_value('Giỏ',3)
+            wait_say('Qua màn')
+            assert int(value('Nước')) == 0
+            shot(code,'result')
+            start()
+            aim(0)
+            wait_value('Nước',2)
+            wait_say('Ngập')
+            assert int(value('Giỏ')) == 0
+            shot(code,'flood')
+            start()
+            aim(0)
+            wait_value('Nước',1)
+            aim(70)
+            wait_value('Giỏ',1)
+            aim(-70)
+            wait_value('Giỏ',2)
+            aim(70)
+            wait_value('Giỏ',3)
+            wait_say('Qua màn')
+            assert int(value('Nước')) == 1
+
 codes = sys.argv[1:] or list(CASES)
 try:
     for code in codes:
         spec = CASES[code]
+        if spec.get("d_fix"):
+            load(tmp.name + f"/{code}-2-hoan-chinh.sb3")
+            good_d_input(code)
+            shot(code,"end")
+            load(tmp.name + f"/{code}-3-tim-loi.sb3")
+            good_d_input(code,bug=True)
+            shot(code,"bug")
+            print(code,"D interaction and bug OK")
+            continue
         if code in recipes:
             set_fullscreen(False)
             load(tmp.name + f"/{code}-1-canh-mau.sb3")

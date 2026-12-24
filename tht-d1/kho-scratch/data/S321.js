@@ -7,122 +7,118 @@ makeLesson("S321", {
       ],
       [
         "set",
-        "Khóa",
+        "Sát",
         0
       ],
       [
         "set",
-        "Giữ",
+        "Điểm",
         0
       ],
       [
         "set",
-        "Lần",
+        "Kỷ lục",
         0
       ],
       [
         "go",
-        0,
+        -80,
         -30
-      ],
-      [
-        "say",
-        "Chạm tâm"
       ],
       [
         "loop",
         [
           [
+            "dx",
+            8
+          ],
+          [
             "if",
             [
-              "=",
+              ">",
               [
-                "var",
-                "Khóa"
+                "pos"
               ],
-              0
+              80
             ],
             [
               [
-                "either",
-                [
-                  "pressed"
-                ],
-                [
-                  [
-                    "go",
-                    [
-                      "mx"
-                    ],
-                    -30
-                  ],
-                  [
-                    "set",
-                    "Giữ",
-                    1
-                  ]
-                ],
-                [
-                  [
-                    "if",
-                    [
-                      "=",
-                      [
-                        "var",
-                        "Giữ"
-                      ],
-                      1
-                    ],
-                    [
-                      [
-                        "set",
-                        "Khóa",
-                        1
-                      ],
-                      [
-                        "set",
-                        "Sát",
-                        [
-                          "math",
-                          "abs",
-                          [
-                            "pos"
-                          ]
-                        ]
-                      ],
-                      [
-                        "set",
-                        "Điểm",
-                        [
-                          "-",
-                          10,
-                          [
-                            "var",
-                            "Sát"
-                          ]
-                        ]
-                      ],
-                      [
-                        "set",
-                        "Lần",
-                        1
-                      ],
-                      [
-                        "say",
-                        [
-                          "join",
-                          "Điểm ",
-                          [
-                            "var",
-                            "Điểm"
-                          ]
-                        ]
-                      ]
-                    ]
-                  ]
-                ]
+                "x",
+                -80
               ]
             ]
+          ],
+          [
+            "wait",
+            0.22
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Sát",
+        [
+          "math",
+          "abs",
+          [
+            "pos"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "Điểm",
+        [
+          "-",
+          10,
+          [
+            "/",
+            [
+              "var",
+              "Sát"
+            ],
+            8
+          ]
+        ]
+      ],
+      [
+        "if",
+        [
+          ">",
+          [
+            "var",
+            "Điểm"
+          ],
+          [
+            "var",
+            "Kỷ lục"
+          ]
+        ],
+        [
+          [
+            "set",
+            "Kỷ lục",
+            [
+              "var",
+              "Điểm"
+            ]
+          ]
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Điểm ",
+          [
+            "var",
+            "Điểm"
           ]
         ]
       ]
@@ -138,39 +134,20 @@ makeLesson("S321", {
       [
         "flag"
       ]
-    ],
-    [
-      2,
-      [
-        "flag"
-      ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Sát",
-    "Lần",
-    "Giữ",
-    "Điểm"
+    "Điểm",
+    "Kỷ lục"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa",
-    "Giữ"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        7,
         1,
-        0,
-        2,
-        0,
         3,
-        0,
-        2,
-        2,
         2
       ],
       "kind": "variable",
@@ -178,25 +155,24 @@ makeLesson("S321", {
         "-",
         0,
         [
-          "var",
-          "Sát"
+          "/",
+          [
+            "var",
+            "Sát"
+          ],
+          8
         ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "x": -40,
-    "y": 20,
-    "startX": -40,
-    "Sát": 4,
-    "Lần": 1,
-    "Điểm": 6,
-    "Giữ": 1,
-    "Khóa": 1,
-    "say": "Điểm 6"
+    "Sát": 0,
+    "Điểm": 10,
+    "Kỷ lục": 10,
+    "say": "Điểm 10"
   },
-  "hint": "Trừ nhầm không:Đổi số trừ từ 10 thành 0.",
+  "hint": "Thang điểm sai:Đổi số trừ từ 10 thành 0.",
   "positions": [
     [
       -40,
@@ -207,7 +183,7 @@ makeLesson("S321", {
       40
     ],
     [
-      0,
+      -80,
       -30
     ]
   ],
@@ -226,92 +202,95 @@ makeLesson("S321", {
     "mode": "gesture",
     "target": 2,
     "taps": 1,
-    "guide": "Giữ bóng rồi kéo ngang và thả. Thả ở x 4 thì lệch 4, điểm 6. Thả đúng tâm thì điểm 10. Thả ở x 30 thì điểm âm.",
+    "guide": "Bóng tự chạy ngang qua tâm. Chạm Bóng đang chạy: lệch mỗi 8 đơn vị mất một điểm. Tâm được 10 điểm, rìa 0 điểm. Chạm nhiều lần, giữ điểm cao nhất. Cờ xanh chơi lại.",
     "call": "Vạch lưu lần chạm sát nhất",
     "alt": 4,
     "gestures": [
       {
-        "kind": "drag",
-        "path": [
-          [
-            0,
-            -30
-          ],
-          [
-            2,
-            -30
-          ],
-          [
-            4,
-            -30
-          ]
+        "kind": "timeline",
+        "steps": [
+          {
+            "waitX": {
+              "actor": 2,
+              "x": -48
+            }
+          },
+          {
+            "actor": 2
+          },
+          {
+            "waitX": {
+              "actor": 2,
+              "x": 0
+            }
+          },
+          {
+            "actor": 2
+          }
         ],
         "expect": {
-          "x": -40,
-          "y": 20,
-          "startX": -40,
-          "Sát": 4,
-          "Lần": 1,
-          "Điểm": 6,
-          "Giữ": 1,
-          "Khóa": 1,
-          "say": "Điểm 6"
-        }
-      },
-      {
-        "kind": "drag",
-        "path": [
-          [
-            0,
-            -30
-          ],
-          [
-            -2,
-            -30
-          ],
-          [
-            0,
-            -30
-          ]
-        ],
-        "expect": {
-          "x": -40,
-          "y": 20,
-          "startX": -40,
           "Sát": 0,
-          "Lần": 1,
           "Điểm": 10,
-          "Giữ": 1,
-          "Khóa": 1,
+          "Kỷ lục": 10,
           "say": "Điểm 10"
         }
       },
       {
-        "kind": "drag",
-        "path": [
-          [
-            0,
-            -30
-          ],
-          [
-            10,
-            -30
-          ],
-          [
-            30,
-            -30
-          ]
+        "kind": "timeline",
+        "steps": [
+          {
+            "waitX": {
+              "actor": 2,
+              "x": 48
+            }
+          },
+          {
+            "actor": 2
+          }
         ],
         "expect": {
-          "x": -40,
-          "y": 20,
-          "startX": -40,
-          "Sát": 30,
-          "Lần": 1,
-          "Điểm": -20,
-          "Giữ": 1,
-          "Khóa": 1,
-          "say": "Điểm -20"
+          "Sát": 48,
+          "Điểm": 4,
+          "Kỷ lục": 4,
+          "say": "Điểm 4"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "waitX": {
+              "actor": 2,
+              "x": -72
+            }
+          },
+          {
+            "actor": 2
+          },
+          {
+            "waitX": {
+              "actor": 2,
+              "x": 0
+            }
+          },
+          {
+            "actor": 2
+          },
+          {
+            "waitX": {
+              "actor": 2,
+              "x": 64
+            }
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Sát": 64,
+          "Điểm": 2,
+          "Kỷ lục": 10,
+          "say": "Điểm 2"
         }
       }
     ]
