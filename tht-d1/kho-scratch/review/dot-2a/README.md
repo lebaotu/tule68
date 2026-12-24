@@ -1,0 +1,106 @@
+# Đợt 2A · 50 bài mới
+
+Nhánh `grok/kho-scratch-dot-2a`. Mốc bài: lô 1 `f547f87`, lô 2 `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`, lô 3 `c52d90a6d03974c201ae6df01e41661788ed31dd`, lô 4 `c797e1e191b52194a2c7ec3cf040dde521c58f13`, lô 5 `4c9176497ec6e2e4e955b068e5ce45a52c4147d0`. Tiến độ `80dffce`. Tích hợp main `e2d7dc5` (PR #58) tại `85db192`. Kho có 150 bài. Không gộp PR này.
+
+[50 sân khấu lúc kết thúc](san-khau.jpg) · [Ba bài tự ráp](tu-lap.jpg) · [Nhật ký VM](kiem-thu.txt)
+
+## Mười mục nghiệm thu
+
+| Mục | Kết quả Đợt 2A |
+|---|---|
+| 1. Tệp và tài nguyên | VM nạp và chạy 150 bài sau khi gộp. Khung cảnh 0 của 150 bài khớp `frames.js`. Giữ 70 mã và 88 SVG đã duyệt. Mười hai vật tạm nằm ở bảng riêng, không đưa vào `objects`. |
+| 2. Cảnh mẫu | Cảnh mẫu của 50 bài để trống lệnh học sinh. Khối đáp án chỉ có ở bản hoàn chỉnh. Ba bài ráp lại từ cảnh mẫu bằng Scratch Blocks. |
+| 3. Dựng theo từng bước | Mỗi bài có 4–10 bước, mỗi tập lệnh một bước. Ráp độc lập S011, S061, S067 trong `tests/student_blocks.py`, không lấy khối từ tệp đáp án. Công thức S001, S051, S201 của Đợt 1b vẫn còn. |
+| 4. Kết quả và cờ xanh | 150 bài, 747 điều kiện, mỗi bài ít nhất 3. Năm mươi bài mới có 389 điều kiện và 1896 khối không tính bóng. Bản hoàn chỉnh chạy hai lượt trên cùng VM. GUI đặt lại khớp vị trí sau cờ. |
+| 5. Phản hồi sau cờ | `quiet` rỗng. Cả 150 bài có lời nói, chuyển động hoặc biến đổi trong cửa sổ đầu của VM. |
+| 6. Chơi trên sân khấu | 50/50 bản hoàn chỉnh và bản tìm lỗi chơi bằng chuột hoặc chạm của Playwright trên Scratch GUI 5.3.0. Kiểm cờ xanh, đặt lại, kết thúc và bấm lần hai. Ảnh kết thúc nằm trong [san-khau.jpg](san-khau.jpg). |
+| 7. Tìm lỗi | 198 lỗi cài sẵn đều làm hỏng ít nhất một điều kiện khi tách riêng. Khôi phục khối thì tập lệnh và kết quả VM trở lại đúng. Năm mươi bài mới mỗi bài một lỗi. |
+| 8. Kích thước và vật thể | `weak` rỗng trên `node test.cjs` không có `--sample`. Ngưỡng khối và số vai giữ nguyên. Đối chiếu tên vai và mã `@` với kế hoạch. |
+| 9. Độ khác biệt | `repeated` rỗng trên cả 150 bài. Mỗi bài có hướng dẫn và hai thử thách. Bộ quét từ cấm và lỗi chính tả trên các tệp nguồn trả về sạch. |
+| 10. In A4 | Chromium sáng và tối, mười nhóm, 200 trang. Mỗi phiếu một A4. Kiểm câu “Em tự chấm” hoặc “Gợi ý thử thách”, mép chữ và tỷ lệ điểm tối. WebKitGTK không chạy được trên máy macOS này. Không hạ ngưỡng. |
+
+## Hồi quy sau PR #58
+
+`node vat-the.cjs --check` và `node test.cjs` cùng trả mã 0 tại `85db192`. `weak`, `repeated`, `quiet`, `failed` đều rỗng. `bugCount` là 198. Mười bài đầu nhóm đủ khối và nhân vật. Dữ liệu mười bài đó lấy từ main `e2d7dc5`. Dữ liệu 50 bài mới không đổi trong lần gộp.
+
+Phiếu của 50 bài đã đạt trước lần gộp, vì lớp `long-solution` của bài có `n` vẫn chỉ bật ở mức 5 hoặc khi bài đặt `dense`. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{0..9}.pdf`. Ảnh GUI ở `/tmp/dot2-stage` và `/tmp/dot2-stage-{20,30,40,50}`.
+
+## Năm mươi bài
+
+Cột khối không tính khối bóng. Cột điều kiện là số khóa VM của bản hoàn chỉnh.
+
+| Mã | Khối | Điều kiện |
+|---|---|---|
+| S011 | 15 | 4 |
+| S017 | 26 | 5 |
+| S024 | 40 | 5 |
+| S033 | 42 | 5 |
+| S043 | 68 | 6 |
+| S061 | 15 | 3 |
+| S067 | 18 | 4 |
+| S074 | 40 | 5 |
+| S083 | 42 | 5 |
+| S093 | 62 | 8 |
+| S111 | 15 | 4 |
+| S117 | 23 | 4 |
+| S124 | 36 | 8 |
+| S133 | 44 | 9 |
+| S143 | 67 | 9 |
+| S161 | 15 | 5 |
+| S168 | 28 | 8 |
+| S174 | 37 | 8 |
+| S183 | 58 | 10 |
+| S193 | 64 | 10 |
+| S211 | 15 | 6 |
+| S218 | 23 | 8 |
+| S224 | 36 | 8 |
+| S233 | 46 | 13 |
+| S243 | 68 | 13 |
+| S261 | 15 | 5 |
+| S268 | 27 | 6 |
+| S274 | 37 | 8 |
+| S283 | 47 | 11 |
+| S293 | 70 | 10 |
+| S311 | 14 | 7 |
+| S321 | 28 | 8 |
+| S328 | 34 | 10 |
+| S337 | 45 | 12 |
+| S343 | 68 | 10 |
+| S361 | 14 | 5 |
+| S371 | 28 | 7 |
+| S379 | 42 | 9 |
+| S387 | 43 | 11 |
+| S393 | 62 | 13 |
+| S411 | 15 | 5 |
+| S418 | 26 | 8 |
+| S425 | 28 | 8 |
+| S433 | 52 | 9 |
+| S443 | 62 | 13 |
+| S461 | 15 | 6 |
+| S471 | 25 | 7 |
+| S481 | 45 | 8 |
+| S490 | 46 | 9 |
+| S497 | 65 | 11 |
+
+## Vật thể tạm — An/M thay hình, chưa nghiệm thu
+
+| Mã | Bài |
+|---|---|
+| binh | S224, S425, S433 |
+| bong | S017, S033, S321 |
+| cong | S293 |
+| giay | S433 |
+| hoa | S061, S193, S443 |
+| hop | S418 |
+| la | S024, S311, S343, S371 |
+| nuoc | S061, S224, S283, S379, S443 |
+| qua | S328, S433 |
+| sach | S083, S093, S133, S471, S481, S497 |
+| tem | S274 |
+| trong-nhac | S124 |
+
+Bảng đủ khung, tâm và trạng thái ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`. Tình trạng từng dòng: Tạm — An/M thay hình, chưa nghiệm thu.
+
+## Giới hạn
+
+Chưa thử với học sinh, trên màn hình chạm vật lý, loa hoặc máy in giấy. WebKitGTK không có trên máy này. `tests/print.py` chính thức không chạy local vì symlink Chromium treo; phiếu dùng Chrome for Testing đúng đường dẫn và cùng ngưỡng `verify_dot`.

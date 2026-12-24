@@ -8,7 +8,7 @@ Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`.
 
 ### Hồi quy sau khi tích hợp main e2d7dc5
 
-- `node test.cjs --sample` trên 150 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 198 lỗi cài sẵn đều lộ. Mười bài đầu nhóm đủ số khối và nhân vật theo mức. Năm mươi bài mới có 1896 khối không tính bóng và 389 điều kiện. Cả kho có 747 điều kiện. Ngưỡng giữ nguyên.
+- `node test.cjs --sample` và `node test.cjs` (không `--sample`) trên 150 bài cùng trả mã 0 tại `85db192`. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 198 lỗi cài sẵn đều lộ. Mười bài đầu nhóm đủ số khối và nhân vật theo mức. Năm mươi bài mới có 1896 khối không tính bóng và 389 điều kiện. Cả kho có 747 điều kiện. Ngưỡng giữ nguyên. [Báo cáo 10 mục](review/dot-2a/README.md).
 - Phiếu Chromium sáng và tối, nhóm 1 đến nhóm 10, đã đạt trước lần gộp: 200 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{0..9}.pdf`. Lớp `long-solution` của bài Đợt 2 vẫn bật khi mức 5 hoặc khi `dense`. WebKitGTK không chạy được trên máy macOS này.
 - Scratch GUI 5.3.0 của 50 bài đã đạt trước lần gộp. PR #58 đổi dữ liệu mười bài đầu nhóm, không đổi 50 mã mới. Khung cảnh 0 của 150 bài khớp lần chạy VM sau gộp. Ảnh ở `/tmp/dot2-stage`, `/tmp/dot2-stage-20`, `/tmp/dot2-stage-30`, `/tmp/dot2-stage-40`, `/tmp/dot2-stage-50`. Ráp từ cảnh mẫu: S011, S061, S067, cùng S001, S051, S201 của Đợt 1b.
 
