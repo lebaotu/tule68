@@ -45,6 +45,7 @@ const spec = {
   dy: ['motion_changeyby', 'thay đổi y một lượng %1', 'DY'],
   pos: ['motion_xposition', 'tọa độ x'],
   height: ['motion_yposition', 'tọa độ y'],
+  heading: ['motion_direction', 'hướng'],
   glideTo: ['motion_glideto', 'lướt trong %1 giây tới %2', 'SECS', 'TO'],
   toward: ['motion_pointtowards', 'hướng về phía %1', 'TOWARDS'],
   dir: ['motion_pointindirection', 'đặt hướng bằng %1', 'DIRECTION'],

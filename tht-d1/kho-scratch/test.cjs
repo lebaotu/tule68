@@ -574,6 +574,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             back: stage.currentCostume + 1,
             say: last,
             lines: lines.length,
+            penLength:lines.reduce((n,l)=>n+Math.hypot(l[2]-l[0],l[3]-l[1]),0),
+            minY:Math.min(...lines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...lines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...lines.flatMap(l=>[l[0],l[2]])),
             sounds,
             tempo: stage.tempo,
             list: stage.variables[listId('Dãy')]?.value?.join(','),

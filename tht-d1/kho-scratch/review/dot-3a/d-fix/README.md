@@ -42,3 +42,29 @@ Nền ứng viên: e3be2b242d1a351f2ff55b4e7c6fbd246d752b63 (200 bài gồm 100 
 - Chưa thử WebKitGTK, máy phòng Tin, bản in vật lý; chưa nghiệm thu đồ họa M. Dựng lại cảnh mẫu thao tác Blockly trực tiếp 3 bài đại diện sẽ thực hiện lúc đủ 50 bài, trước mở lô tiếp.
 
 Kiểm bổ sung S095: thu dấu thời gian thực lúc vai bước vào/ra giữa sân trong Scratch GUI, theo đúng thứ tự. Lịch A–B–A (1,2,2 giây): 1.02/2.01/2.01 giây; B–B–A (1,1,1): 1.03/1.02/1.02; B–A–B (3,3,1): 3.00/3.00/1.02. Ca chưa đủ 3 cảnh không chạy, bản lỗi thời lượng không qua ca đúng.
+
+# Checkpoint 2 · 20/50 (nhóm 3 và 4)
+
+Nền ứng viên: `6caab90ce74ebd8fd45d4e8bc86847f8007da89e`. Giữ nguyên 210 bài trước. Các mã nhóm 3 dùng tín hiệu nhìn được (mức, vị trí, ký hiệu, thời gian chờ) thay vì tạo âm thanh, theo yêu cầu phòng Tin. Nhóm 4 dùng Pen Scratch thực. Không tự gộp main.
+
+| Mã | Khối | Cơ chế và kiểm đối chứng |
+|---|---:|---|
+| S113 | 14 | Giữ chuột vùng gốc trái, Ong lên từng mức; thả sau mức 1 giữ y=-20, giữ tới mức 3 dừng y=40, không giữ/giữ vùng phải không tiến. |
+| S119 | 28 | Bấm Mây, giọt lướt thật đến y=-65 mới ghi lượt và phát tín hiệu hình; đang rơi chưa ghi, hai lần rơi ghi đúng hai. |
+| S126 | 38 | Bấm Chuông/Phao nhập N/D; nối từng ký tự, đủ NDN mới cho thuyền đi, sai/thiếu đứng lại; bấm thuyền đặt lại. |
+| S135 | 52 | Chọn xa 1/2/3, mốc dịch thật; Đồng hồ đếm từng nửa giây, Cú đáp sau 0.5/1/1.5 giây với mức 75/50/25; đặt lại tín hiệu trước lần hai. |
+| S145 | 77 | Hai dãy 4 ký hiệu, đúng một vị trí đổi thành D; duyệt từng phần tử để tìm chỗ khác. Chọn đúng/sai, chưa xem thì chưa xét. Danh sách hiện đủ 9 hàng và lời báo không bị che. |
+| S163 | 14 | Kéo thật từ chân tới cờ: Bút giữ x=0, lấy y chuột; cả tay lệch ngang vẫn vẽ đứng. Kiểm độ dài 190/115, biên x/y; không dựa vào số frame chuột. |
+| S170 | 28 | Kéo tay quạt, tính Góc=x/2, vẽ 4 nan cùng gốc, chia 3 khoảng; kiểm 15°/30°/60° và 4 nét. |
+| S176 | 34 | Chọn rộng 80/120/160, vẽ ngang rồi quay đúng nửa chiều dài, thân T ở x=-60/-40/-20. |
+| S185 | 63 | Cờ xanh vẽ lục giác 45; sáu bản sao Hoa nằm giữa từng cạnh, bấm trực tiếp cạnh. Đọc hướng bản sao, xác định cạnh, đảo hướng và dựng ô bên kia. Kiểm ba cạnh, không chọn chỉ có một ô; đo 270/540 độ dài nét, biên đúng. |
+| S195 | 68 | Chọn bước 30/40/50 và 2 mẫu nhô, chia 160 lấy phần nguyên/dư, lặp mô-típ bốn cạnh rồi xoay đúng góc. Kiểm khép kín, dư 10/0/10, 64/48/40 nét và tổng độ dài đường vẽ. |
+
+Mây ở tệp mới Đợt 3 (120×70, tâm60,35); giữ nguyên tệp Phao, Rèm, Hoa và Giọt nước trước đó. S185 dùng sáu bản Flower cùng một tài nguyên, không thêm minh họa chưa duyệt. [Bảng bàn giao hình tạm](../../../do-hoa/BANG_VAT_THE_TAM_DOT_3.md).
+
+## Kiểm thử checkpoint 2
+
+- `node vat-the.cjs --check` và `node test.cjs` (không ghi khung): exit 0; 220/220 bài, 2.792 điều kiện, 268 lỗi cài sẵn bộc lộ; riêng 10 mới 167 điều kiện, 10 lỗi. Weak/repeated/quiet/failed đều rỗng. 210 tệp data trước không bị sửa; 210 mục frame trước khớp nội dung, thêm 10 mục.
+- GUI Chromium Scratch GUI 5.3.0: 38 ca đúng/đối chứng và 10 ca bản lỗi từ chương trình thực trên sân khấu; dùng kéo, giữ/thả, bấm, chờ thật và điểm chạm bản sao. Đã xem ảnh kết quả cả mười bài. S163 sửa điểm chân cờ để nối thật với nét, kiểm độ dài thay số frame (GUI phát nhiều sự kiện hơn VM); S145 sửa bố cục để đủ 9 hàng và lời báo; S185 chọn cạnh bằng sáu bản sao; S195 thu gọn monitor, kiểm đủ 4 hàng, kết quả viền không bị che. Các ca sửa đã chạy lại.
+- Chromium `PRINT_GROUPS=2,3 EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":20}' python3 tests/print.py chromium`: exit 0, 200 trang (80 nền, 80 đợt 2, 40 đợt 3; HS/GV sáng/tối). S145 từng tràn một dòng, đã rút gọn logic, kiểm lại đủ đúng 10 trang/nhóm/biến thể. Ba ZIP của phạm vi Đợt 3, lọc, tìm kiếm, tải lẻ và bố cục 390px đạt; không hạ tiêu chuẩn.
+- WebKitGTK, máy phòng Tin và bản in vật lý chưa thử; đồ họa M chưa nghiệm thu. Dựng mẫu Blockly độc lập 3 bài và kiểm toàn lô phiếu thực hiện khi đủ 50. Không gộp main.

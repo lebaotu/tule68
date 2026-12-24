@@ -29,6 +29,10 @@ const lessons=modules.flatMap(f=>require('./'+f)(helpers));
 assert(all.filter(id=>fs.existsSync('data/'+id+'.js')).every(id=>lessons.some(l=>l.id===id)),'Không được làm mất bài đã có trên nhánh ứng viên');
 const bounds=[[],[8,15],[15,28],[25,45],[40,75],[60,120]],scale=[[],[4,18],[4,25],[5,35],[5,45],[5,60]];
 const newTemps={
+ '@may':{w:120,h:70,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70"><path d="M25 60Q5 52 11 34Q15 21 35 25Q38 6 59 8Q82 5 88 27Q110 23 113 44Q111 61 92 61Z" fill="#dcebf1" stroke="#648ba0" stroke-width="3"/></svg>',
+ '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70"><path d="M25 60Q5 52 11 34Q15 21 35 25Q38 6 59 8Q82 5 88 27Q110 23 113 44Q111 61 92 61Z" fill="#92b9ce" stroke="#648ba0" stroke-width="3"/></svg>'
+ ]},
  '@rem':{w:164,h:136,dir:'dot-3',poses:[
  '<svg xmlns="http://www.w3.org/2000/svg" width="164" height="136" viewBox="0 0 164 136"><rect x="1" y="1" width="162" height="134" rx="4" fill="#b25266" stroke="#54283b" stroke-width="2"/><path d="M28 4v128M55 4v128M82 4v128M109 4v128M136 4v128" stroke="#813d51" stroke-width="3"/></svg>',
  '<svg xmlns="http://www.w3.org/2000/svg" width="164" height="136" viewBox="0 0 164 136"><rect x="1" y="1" width="162" height="134" rx="4" fill="#d3a6b0" stroke="#54283b" stroke-width="2"/><path d="M28 4v128M55 4v128M82 4v128M109 4v128M136 4v128" stroke="#aa7885" stroke-width="3"/></svg>'
