@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -841,8 +841,8 @@ def d2b_state(names,startx):
      const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
      const v=Object.values(r.getTargetForStage().variables);
      let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
-       thirdX:c?.x,thirdY:c?.y,size:a.size,otherSize:b?.size,thirdSize:c?.size,fourthWear:ts[3]?.currentCostume+1,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fourthDir:ts[3]?.direction,fourthSize:ts[3]?.size,fifthDir:ts[4]?.direction,fifthVisible:Number(ts[4]?.visible),cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,bookBrightness:ts[3]?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),thirdVisible:Number(c?.visible),visible:Number(a.visible),thirdDir:c?.direction,wear:a.currentCostume+1,
-       startX,dir:a.direction,lines:window.penLines.length,penLength:window.penLines.reduce((n,l)=>n+Math.hypot(l[2]-l[0],l[3]-l[1]),0),minY:Math.min(...window.penLines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...window.penLines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...window.penLines.flatMap(l=>[l[0],l[2]])),notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(','),mauList:(v.find(o=>o.name==='Mẫu')?.value||[]).join(','),tripList:(v.find(o=>o.name==='Chuyến')?.value||[]).join(','),scoreList:(v.find(o=>o.name==='ĐiểmL')?.value||[]).join(','),priorityList:(v.find(o=>o.name==='Ưu')?.value||[]).join(','),normalList:(v.find(o=>o.name==='Thường')?.value||[]).join(','),rankCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ thẻ hạng').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(',')};
+       thirdX:c?.x,thirdY:c?.y,size:a.size,otherSize:b?.size,thirdSize:c?.size,fourthWear:ts[3]?.currentCostume+1,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fourthDir:ts[3]?.direction,fourthSize:ts[3]?.size,fifthDir:ts[4]?.direction,fourthVisible:Number(ts[3]?.visible),fifthVisible:Number(ts[4]?.visible),cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,bookBrightness:ts[3]?.effects?.brightness,fifthBrightness:ts[4]?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible:Number(c?.visible),visible:Number(a.visible),thirdDir:c?.direction,wear:a.currentCostume+1,
+       startX,dir:a.direction,back:r.getTargetForStage().currentCostume+1,lines:window.penLines.length,penLength:window.penLines.reduce((n,l)=>n+Math.hypot(l[2]-l[0],l[3]-l[1]),0),minY:Math.min(...window.penLines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...window.penLines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...window.penLines.flatMap(l=>[l[0],l[2]])),notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.type==='list'&&o.name==='Dãy')?.value||[]).join(','),mauList:(v.find(o=>o.type==='list'&&o.name==='Mẫu')?.value||[]).join(','),tripList:(v.find(o=>o.type==='list'&&o.name==='Chuyến')?.value||[]).join(','),scoreList:(v.find(o=>o.type==='list'&&o.name==='ĐiểmL')?.value||[]).join(','),priorityList:(v.find(o=>o.type==='list'&&o.name==='Ưu')?.value||[]).join(','),normalList:(v.find(o=>o.type==='list'&&o.name==='Thường')?.value||[]).join(','),rankCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ thẻ hạng').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(',')};
      for(const o of v) if(o.type==='')s[o.name]=o.value;
      return s
     }""",[names,startx])
@@ -870,6 +870,11 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
           if(code==='S120'&&who==='Bạn nhỏ'||code==='S128'&&(who==='Bạn nhỏ'||who==='Nốt nhạc'))
             window.timedVisualEvents.push({who,at:performance.now()});
           return old(args,util)};wrapped._dVisualTiming=true;rt._primitives[op]=wrapped;}}''',code)
+    if code=='S038':
+        page.evaluate('''()=>{window.gearMoves=[];const rt=vm.runtime,old=rt._primitives.motion_changexby;
+        if(!old._dGear){const wrapped=(args,util)=>{const who=util.target.getName();
+         if(who==='Xe nhỏ')window.gearMoves.push({dx:Number(args.DX),at:performance.now()});
+         return old(args,util)};wrapped._dGear=true;rt._primitives.motion_changexby=wrapped;}}''')
     if code=='S095':
         # Observe the actual role entrances/exits through the VM primitive with wall-clock time.
         page.evaluate('''()=>{window.roleMoves=[];const rt=vm.runtime,go=rt._primitives.motion_gotoxy;
@@ -935,7 +940,13 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                 page.wait_for_function("([name,x])=>Math.abs(vm.runtime.targets.find(t=>t.getName()===name).x-x)<0.1",arg=[names[step['waitX']['actor']],step['waitX']['x']],timeout=8000)
             else:
                 actor=step['actor']
-                if code in {'S128','S325','S340','S398'}:
+                if code=='S037' and actor==2:
+                    # Click the visibly rotating petal, not the center common to every clone.
+                    import math
+                    ang=page.evaluate("()=>vm.runtime.targets.find(t=>t.isOriginal&&t.getName()==='Hoa').direction")
+                    page.mouse.click(*stage_xy(46*math.sin(math.radians(ang)),46*math.cos(math.radians(ang))))
+                    page.wait_for_timeout(200);pump(8)
+                elif code in {'S128','S325','S340','S398'}:
                     page.mouse.click(*timed_points[actor]);page.wait_for_timeout(120 if code!='S128' else 75)
                 elif code=='S338' and actor==3 or code=='S344' and actor==0:
                     # These solid centered controls move/change pose in the timed round.
@@ -958,6 +969,12 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
+                if code=='S038':
+                    distances=[int(n) for n in gesture['expect']['list'].split(',')]
+                    moves=page.evaluate('window.gearMoves')[-3*len(distances):]
+                    assert len(moves)==3*len(distances),(code,moves)
+                    assert all(abs(m['dx']-distances[j//3]/3)<.01 for j,m in enumerate(moves)),(code,moves)
+                    print(code,'actual gear displacements',[round(m['dx'],2) for m in moves],flush=True)
                 if code=='S120' and gesture['expect'].get('Ô')==4:
                     ev=page.evaluate('window.timedVisualEvents')
                     assert len(ev)==4,(code,ev)

@@ -44,6 +44,7 @@ const spec = {
   send: ['event_broadcastandwait', 'phát tin %1 và đợi', 'BROADCAST_INPUT'],
   go: ['motion_gotoxy', 'đi tới điểm x: %1 y: %2', 'X', 'Y'],
   glide: ['motion_glidesecstoxy', 'lướt trong %1 giây tới điểm x: %2 y: %3', 'SECS', 'X', 'Y'],
+  sety: ['motion_sety', 'đặt y bằng %1', 'Y'],
   x: ['motion_setx', 'đặt x bằng %1', 'X'],
   dx: ['motion_changexby', 'thay đổi x một lượng %1', 'DX'],
   dy: ['motion_changeyby', 'thay đổi y một lượng %1', 'DY'],
@@ -89,6 +90,7 @@ const spec = {
   item: ['data_itemoflist', 'phần tử thứ %1 của %2', 'INDEX', '#LIST'],
   itemnum: ['data_itemnumoflist', 'vị trí đầu tiên của %1 trong %2', 'ITEM', '#LIST'],
   contains: ['data_listcontainsitem', '%2 chứa %1?', 'ITEM', '#LIST'],
+  insert: ['data_insertatlist', 'chèn %1 vào vị trí %2 của %3', 'ITEM', 'INDEX', '#LIST'],
   replace: ['data_replaceitemoflist', 'thay phần tử %1 bằng %2 trong %3', 'INDEX', 'ITEM', '#LIST'],
   length: ['data_lengthoflist', 'kích thước của %1', '#LIST'],
   define: ['procedures_definition', 'định nghĩa %1', 'custom_block'],
@@ -108,6 +110,7 @@ for (const [sign, name] of Object.entries({
   '<': 'lt',
   '=': 'equals',
   hoặc: 'or',
+  và: "and",
 })) {
   const prefix = ['+', '-', '×', '/'].includes(sign) ? 'NUM' : 'OPERAND';
   spec[sign] = ['operator_' + name, '%1 ' + sign + ' %2', prefix + '1', prefix + '2'];

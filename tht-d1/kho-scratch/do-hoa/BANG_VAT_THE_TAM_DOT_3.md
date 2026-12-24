@@ -140,3 +140,19 @@ Giữ chữ số dễ đọc, không đặt monitor lên tâm thẻ. S238 cần 
 | the-hang | Bộ thẻ hạng | 82×60 | 41,30 | 4 mặt A/B/C/D; điểm thực nằm trong danh sách ĐiểmL | S486 | Tạm, chờ M |
 
 S414 chiều dài mặt nước phải cắt đúng hai thành, không gắn chung trang phục để xoay cùng bình. S421 mặt số bất động, kim dài và ngắn tách rời, không đổi tâm; phút 30 là nửa vòng, kim ngắn 15°. S446 không che bảng chuyến và danh sách giờ an toàn, S447 phải đọc được lịch ngoài và pin. S448 giữ hai đường xanh/vàng cùng trục, không đổi dữ liệu/logic khi thay hình. S484/485/486 giữ nhãn vùng bấm, danh sách số và kết quả thật. Toàn bộ hình bổ sung là tài nguyên tạm chờ M, không thêm âm thanh.
+
+## Đợt 4A — checkpoint 1, nhóm 1/2
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| canh-hoa | Hoa | 132×132 | 66,66 | cánh hướng phải ở 90°, điểm bấm khoảng cách 46 từ tâm, quay mọi hướng, các bản sao chung tâm | S037 | Tạm, chờ M |
+| nhuy | Nhụy | 55×55 | 27.5,27.5 | nhụy tĩnh, lớp trên, đường kính nhỏ hơn vùng bấm của cánh | S037 | Tạm, chờ M |
+| tram-dau / tram-giua / tram-cuoi | Trạm 1/2/3 | 90×90 | 45,45 | ba biển trạm, số rõ, ở x=-55/55/165, đánh dấu sáng khi đến, không ghi thời gian cố định | S046 | Tạm, chờ M |
+| tram-cho | Trạm chờ | 106×90 | 53,45 | biển Chờ xe / 4 phút, vùng đặc, không nhầm với mốc thời gian 5 phút ở bài khác | S089 | Tạm, chờ M |
+| ga | Ga | 100×96 | 50,48 | 3 dáng Chờ/Kịp/Lỡ, thứ tự trang phục logic cố định | S089 | Tạm, chờ M |
+| den-phong-b / den-phong-c | Đèn phòng B/C | 105×105 | 52.5,52.5 | hai vật riêng, giữ nhãn B/C, độ sáng +25 / -35 | S091 | Tạm, chờ M |
+| hoa-nu | Hoa | 82×82 | 41,41 | dùng lại trang phục 2 hoa nở, ẩn tới khi có cả hai lời hứa | S077 | Dùng tạm 3B |
+| phao / phao-duoi | Phao trên/dưới | giữ khung cũ | giữ tâm | kéo thật theo y; hai đường Pen cùng y và chừa dải 20 tối thiểu | S039 | Dùng lại tạm |
+| co / bac / sach / thu / dem | Cờ / Cầu thang / Sách / Thư / Cửa | giữ khung cũ | giữ tâm | giữ vùng bấm cố định, không đổi logic và thứ tự trang phục | S027/S038/S078/S090/S091 | Dùng lại |
+
+S037 phải giữ tâm cánh đúng cuống, không cắt sprite thành cánh hướng tâm khác. S038 giữ 5 hàng bảng đoạn hiển thị trọn và cờ không che xe. S039 giữ tâm Phao trùng nét bờ; xét tâm thuyền, không thay hình làm lệch tâm. S046 ba trạm không ghi phút cố định, bảng là thời gian đến / độ lệch. S077 hoa nở hiện riêng trên Mầm cây. S078 phải đọc đủ danh sách năm trang. S091 cửa ở cuối hành lang, phải đọc được nhãn phòng và trạng thái sáng. Hình tạm; không thay các hình M đã duyệt, không thêm âm thanh.
