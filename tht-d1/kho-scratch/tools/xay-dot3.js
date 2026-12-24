@@ -30,6 +30,11 @@ assert(all.filter(id=>fs.existsSync('data/'+id+'.js')).every(id=>lessons.some(l=
 const bounds=[[],[8,15],[15,28],[25,45],[40,75],[60,120]],scale=[[],[4,18],[4,25],[5,35],[5,45],[5,60]];
 const dial='<svg xmlns="http://www.w3.org/2000/svg" width="146" height="146" viewBox="0 0 146 146"><circle cx="73" cy="73" r="70" fill="#fffbef" stroke="#244969" stroke-width="4"/>'+Array.from({length:12},(_,i)=>{let n=i+1,a=n*Math.PI/6;return '<text x="'+(73+57*Math.sin(a)).toFixed(2)+'" y="'+(73-57*Math.cos(a)+4).toFixed(2)+'" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="11" fill="#244969">'+n+'</text>'}).join('')+'</svg>';
 const newTemps={
+ '@canh-cay':{w:202,h:126,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="202" height="126" viewBox="0 0 202 126"><path d="M100 122V63L70 30M100 77L137 28M70 30L20 17M137 28L182 17M70 30L69 9M137 28L136 9" stroke="#704629" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 118V66L71 33" stroke="#b28053" stroke-width="2" fill="none" stroke-linecap="round"/></svg>']},
+
+ '@mat-gio-tron':{w:146,h:146,dir:'dot-3',poses:[dial.replace('</svg>','<path d="M73 73V23l-5 9m5-9 5 9" stroke="#b65327" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')]},
+ '@cot-bong':{w:28,h:120,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="28" height="120" viewBox="0 0 28 120"><rect x="10" y="2" width="8" height="114" rx="3" fill="#526f82"/><rect x="2" y="114" width="24" height="4" rx="2" fill="#2b4b61"/></svg>']},
+
  '@vong-bao':{w:100,h:100,dir:'dot-3',poses:[
  '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#12415d" stroke-width="3" stroke-dasharray="14 4"/><circle cx="50" cy="50" r="44" fill="#fff5d9" fill-opacity=".35" stroke="#f9b968" stroke-width="2"/></svg>'
  ]},

@@ -52,8 +52,11 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | bong-nho | Bóng nhỏ | Chưa có | S345 |
 | thanh-chan | Thanh chắn | Chưa có | S345 |
 | hai-vach | Hai vạch | Chưa có | S285 |
-| kim-gio | Kim giờ | Chưa có | S213 |
-| mat-dong-ho | Mặt đồng hồ | Chưa có | S213 |
+| kim-gio | Kim giờ | Chưa có | S213, S413, S473 |
+| mat-gio-tron | Mặt giờ tròn | Chưa có | S413 |
+| cot-bong | Cột bóng | Chưa có | S435 |
+| canh-cay | Cành cây | Chưa có | S427 |
+| mat-dong-ho | Mặt đồng hồ | Chưa có | S213, S473 |
 | moc-phai | Mốc phải | Chưa có | S226 |
 | may | Mây | Chưa có | S119, S324, S381 |
 | mic | Nút thu | Chưa có | S141 |

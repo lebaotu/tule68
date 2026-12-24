@@ -120,3 +120,30 @@ Thêm 3 hình tạm vòng báo, bóng nhỏ, thanh chắn; giữ tài nguyên c�
 - Scratch GUI Chromium 5.3.0: 40 ca đúng/đối chứng + 10 ca bản lỗi, trên sân khấu bằng chuột thật và thời gian thật. Sửa và kiểm lại S313 vòng báo và tăng cỡ, S330 tránh lời nói che bông, S339 thêm ca đủ bốn ô, S345 dời nút khỏi monitor và đón hai bóng bằng thời điểm thật, S389 dời cây khỏi monitor, S395 dời sổ khỏi nút/lời báo. Đã xem ảnh kết quả và kiểm tác vụ.
 - Chromium `PRINT_GROUPS=6,7 EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":40}' python3 tests/print.py chromium`: 200 trang A4 nhóm 7/8 (80 nền, 80 Đợt 2, 40 mới; HS/GV sáng/tối); lọc và ba ZIP đúng phạm vi.
 - Chưa kiểm WebKitGTK, thiết bị phòng Tin và in thật, đồ họa M chưa nghiệm thu. Còn 10 bài nhóm 9/10. Sau đủ 50: toàn 250 VM/1.000 trang A4, 3 mẫu dựng Blockly thực, GUI và phát hành theo chỉ dẫn thầy 19:33.
+
+# Checkpoint 5 · 50/50 (nhóm 9 và 10)
+
+Nền ứng viên: `e61d3215b1f3db0c530c74e19fcc04ccaa1e8061`. Mốc đã phát hành trước đợt này: 200 bài tại `82ad7570b952afbde9d9b1278ac468663e228c1d`. 10 mã cuối, đúng phân bố 3A và mức 1–5 của mỗi nhóm:
+
+| Mã | Khối | Cơ chế và kiểm đối chứng |
+|---|---:|---|
+| S413 | 12 | Kim ngắn nhận bấm xoay 30°; kim dài cam cố định ở 12; đọc 1/3/12 giờ, quay đủ 12 lần về 12. |
+| S420 | 28 | Kéo thước theo nhiều bước liên tiếp, tính x từ vạch 0; 150→1m50, 100→1m0, kéo lùi 30→0m30, kéo xa thước không đổi. |
+| S427 | 45 | Bốn lá độc lập trên cành; Hạ 4, Thu 2, Đông 0; ghi mùa trơ đầu Đông, Xuân mọc lại bốn nhưng giữ mốc. Cành cây trụi thật và Mầm chỉ làm người dẫn. |
+| S435 | 57 | Kéo nắng theo vòm, độ cao biến đổi; Pen vẽ bóng ngược phía và độ dài abs(x)/2; tiết diện qua x=0 ngắn nhất lúc 12 giờ. Kiểm hai phía, giữ thời điểm thấp nhất đã qua. |
+| S445 | 63 | Chọn công việc 30/45/60 phút, vị trí và giờ xuất phát; khác vị trí cần 15 phút di chuyển; cùng nơi không mất thời gian chuyển. Lịch trùng từ chối, tổng bận/nghỉ/đã qua tách riêng. |
+| S463 | 15 | Chọn kệ A/B/C, ký tự đầu tựa Bút so với nhãn; chỉ B thì Sách chuyển bên phải, reset đưa Sách về gốc. |
+| S473 | 27 | Bắt đầu 7/8/9 giờ, cộng tuần tự 35+5+35; kim giờ dừng góc tương ứng 8:15/9:15/10:15, không bỏ khoảng nghỉ. |
+| S483 | 45 | Bấm Thuyền bắt đầu đồng hồ thật, Phao nhô ở các mốc 2/6/11/15 trong khoảng hai giây; bấm từng đỉnh, chống bấm trùng, bỏ khi thấp; ghi khoảng 4/5 và cực đại 5. |
+| S492 | 60 | Chọn màu 1/2/3 có đổi màu Ngọc thực, xếp tối đa 8; thử mọi độ dài từ 1 đến lúc khớp toàn dãy kể cả đuôi thiếu; mẫu 1,2 tái tạo 1,2,1,2,1; dãy một màu, ba màu khác nhau và xóa. |
+| S499 | 87 | Hai trạm giữ ba mức đo mới nhất riêng; đủ ba mới tính TB; hai TB liên tiếp vượt 8 mới báo. Kiểm trạm 1 báo giờ 4 hết giờ 6, chọn xen trạm 2 báo giờ 7, mới ba lần đo chưa báo, mức thấp không báo. |
+
+Tài nguyên thêm: mặt giờ tròn, cành cây, cột bóng; dùng lại hình tạm đã có và giữ hình M đã duyệt. Xem [manifest đồ họa](../../../do-hoa/BANG_VAT_THE_TAM_DOT_3.md). Không tạo âm thanh.
+
+## Nghiệm thu toàn lô 3A — 250 bài
+
+- `node vat-the.cjs --check` và `node test.cjs` không ghi lại khung: exit 0; **250/250**, 3.223 điều kiện, 298 lỗi cài sẵn bộc lộ; 10 mới 145 điều kiện, 10 lỗi. Weak/repeated/quiet/failed đều rỗng. 240 data cũ không bị sửa; so JSON 240 khung cũ khớp từng mục, thêm đúng 10 mục. Không hạ chuẩn.
+- **35 ca GUI đúng/đối chứng + 10 bản lỗi** cho checkpoint cuối chạy Scratch GUI 5.3.0 Chromium bằng chuột, thời gian thật và Pen; toàn 50 bài 3A đã kiểm 180 ca đúng/đối chứng và 50 bản lỗi qua 5 checkpoint. Đã xem ảnh đầu/kết quả: kim đúng tâm, thước không nhảy từ vị trí xa, cành trụi và bảng mùa, bóng không bị che, lịch có đủ ô bận/nghỉ và lời báo, sách tách nhân vật, Phao đỉnh và ô Dài nhất rõ, hai bảng mẫu, trạm và biên báo/hết. Đã chạy lại từng bài sau sửa bố cục.
+- Dựng mới **3 cảnh mẫu bằng Scratch Blocks thực**, không nhập khối từ SB3 hoàn chỉnh: S413 (3 ca), S220 (3 ca), S276 (4 ca), tổng 10/10 ca đúng. Recipe độc lập trong `tests/student_blocks.py`; chạy `REBUILD_STARTERS=1` với ba mã. Sau dựng, chạy kiểm bản hoàn chỉnh và bản tìm lỗi đều đạt.
+- `EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":50}' python3 tests/print.py chromium` toàn 10 nhóm, không giới hạn PRINT_GROUPS: exit 0. **1.000 trang A4** gồm 400 nền, 400 đợt 2 và 200 đợt 3 (HS/GV sáng/tối), không tràn hoặc trang rỗng. Ba biến thể ZIP/phạm vi, tải lẻ, lọc/tìm kiếm và 390px được script kiểm. S499 từng tràn phần gợi ý, đã thu gọn mà giữ logic lưu/đo riêng và tái kiểm toàn bộ đúng số trang.
+- Chưa test WebKitGTK, máy phòng Tin, máy in vật lý. Đồ họa tạm chưa nghiệm thu M. Mốc này chỉ nghiệm thu kỹ thuật; phát hành sau khi xác minh chính xác cây nguồn, GitHub Pages và số lượng live theo ủy quyền thầy Tú ngày 24/12 lúc 19:33.

@@ -52,3 +52,18 @@ Mặt đồng hồ không xoay cùng kim; tâm đồng nhất. Kim mặc định
 | may | Mây | 120×70 | 60,35 | Mây lớn cỡ95, bản sao nhỏ cỡ52 | S381 | Dùng tạm Đợt 3 |
 
 S313 giữ Bóng trực tiếp, vòng không được che khu vực bấm. S345 thanh phải có phần đặc ở tâm, hai bóng dễ phân biệt ngay và giữ thể hiện va chạm theo hai hàng; không đổi điểm chạm / ngưỡng logic. S330 giữ hộp hoa độc lập, bấm 4 vị trí; S381 kích thước phân biệt rõ, clone nhỏ vẫn bấm được. Tạm chờ M; không thay tài nguyên đã duyệt.
+
+## Checkpoint 5 — nhóm 9/10
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| mat-gio-tron | Mặt giờ tròn | 146×146 | 73,73 | mặt số tĩnh; kim dài cam đúng 12 | S413 | Tạm, chờ M |
+| kim-gio, mat-dong-ho | Kim ngắn, mặt số | 120×120; 146×146 | 60,60; 73,73 | kim xanh xoay quanh tâm, mặt số độc lập | S413, S473 | Dùng tạm Đợt 3 |
+| canh-cay | Cành cây | 202×126 | 101,63 | cành trụi độc lập; bốn Lá sen nằm phía trên | S427 | Tạm, chờ M |
+| cot-bong | Cột bóng | 28×120 | 14,60 | cột dọc, chân ở y=-105 khi tâm y=-45 | S435 | Tạm, chờ M |
+| thuoc | Thước | giữ khung cũ | giữ tâm | kéo ngang và đọc mét, cm lẻ | S420 | Dùng tạm Đợt 2 |
+| la | Lá sen | giữ khung cũ | giữ tâm | đổi màu, Thu còn hai, Đông rụng hết | S427 | Dùng tạm Đợt 2 |
+| sach | Sách | giữ khung cũ | giữ tâm | nút chọn việc/đọc chữ đầu | S445, S463 | Dùng tạm Đợt 2 |
+| phao | Phao | giữ khung cũ | giữ tâm | nút đỉnh sóng bấm theo giờ; trạm đo | S483, S499 | Dùng tạm Đợt 2 |
+
+D giữ nguyên các hình M đã duyệt. Kim dài của S413 gắn trên mặt số và không xoay; kim giờ có tâm đồng nhất. Cột bóng không chen vào nét Pen dưới chân. Cành cây phải trụi khi bốn lá riêng đều ẩn; cây nhân vật ở góc là người dẫn, không phải cành được đo. Phao phải có vùng bấm rõ ở tâm tại đỉnh cao hoặc khi đang thấp.

@@ -569,7 +569,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
-            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -579,7 +579,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             minY:Math.min(...lines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...lines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...lines.flatMap(l=>[l[0],l[2]])),
             sounds,
             tempo: stage.tempo,
-            list: stage.variables[listId('Dãy')]?.value?.join(','),
+            list: stage.variables[listId('Dãy')]?.value?.join(','),mauList:stage.variables[listId('Mẫu')]?.value?.join(','),
           };
           for (const v of l.vars) state[v] = value(v);
           return state;

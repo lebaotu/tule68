@@ -571,5 +571,140 @@ scripts:[
 gestures:[T([H(1),H(1),H(1),H(1),H(1),H(1),H(2),H(4)],{Kiếm:6,Tiêu:6,Còn:0,Thêm:5,Tầng:2,list:'Kiếm: 6,Tiêu: 6,Còn: 0,Thêm: 5'}),T([H(1),H(1),H(4)],{Kiếm:2,Tiêu:0,Còn:2,Thêm:0,Tầng:1,Báo:'Thiếu phí'}),T([H(1),H(1),H(1),H(1),H(1),H(1),H(2),H(2),H(4)],{Kiếm:6,Tiêu:4,Còn:2,Thêm:10,Tầng:1,Báo:'Thiếu phí'}),T([H(1),H(1),H(1),H(1),H(4),H(1),H(4)],{Kiếm:4,Tiêu:4,Còn:0,Tầng:2}),T([{waitVar:{Giây:29}}],{Giây:29,Tầng:1,Kiếm:0})],
 bug:s=>bad(s,r=>r[0]==='add'&&r[1]==='Tiêu'&&r[2]===2,C('Tiêu',0)),
 criteria:['Kiếm tối đa 6 và đếm giây thực','Đổi 2 lấy 5 giây, trả 4 để qua tầng, không tiêu âm','Bảng kiếm/tiêu/còn/thêm riêng và đúng tổng','Đổi thưởng · quên ghi tiêu','Bỏ cộng tiêu khi mua giờ.'],hint:'Cửa khó hơn:Thử phí 5 ngọc và chọn chiến lược.',printCompact:true
+},
+{
+id:'S413',bg:'lop-hoc',positions:[[-140,-90],[145,-90],[0,55],[0,55]],sizes:[32,32,75,100],layers:[2,2,4,1],upright:false,vars:['Giờ'],
+guide:'Bấm vào kim ngắn màu xanh để xoay thêm một giờ. Kim dài cam luôn chỉ 12. Bấm Bạn nhỏ để đọc giờ tròn vừa đặt. Từ 12 xoay tiếp về 1.',
+scripts:[
+[0,['flag'],S('Giờ',12)],
+[2,['flag'],['dir',0]],
+[2,['click'],['turn',30],S('Giờ',A(['mod',V('Giờ'),12],1))],
+[1,['click'],['say',J(V('Giờ'),' giờ tròn')]]
+],
+gestures:[T([H(2),H(1)],{Giờ:1,thirdDir:30,say:'1 giờ tròn'}),T([H(2),H(2),H(2),H(1)],{Giờ:3,thirdDir:90,say:'3 giờ tròn'}),T([H(2),H(2),H(2),H(2),H(2),H(2),H(2),H(2),H(2),H(2),H(2),H(2),H(1)],{Giờ:12,thirdDir:0,say:'12 giờ tròn'})],
+bug:s=>bad(s,r=>r[0]==='turn',['turn',-30]),
+criteria:['Kim ngắn xoay đúng 30 độ khi bấm','Kim dài giữ số 12 và giờ quay vòng','Bạn đọc đúng giờ theo kim','Giờ tròn · xoay trái','Đổi 30 thành -30.'],hint:'Quay lùi:Đổi hướng xoay và công thức giờ.'
+},
+{
+id:'S420',bg:'lop-hoc',positions:[[-145,0],[145,85],[-160,-65]],sizes:[30,32,72],vars:['Cm','Mét','Lẻ'],
+guide:'Thước bắt đầu tại vạch x=-160 (0 cm). Kéo sang phải dọc hàng y=-65; mỗi bước ngang là 1 cm. Rô-bốt đổi từng 100 cm thành 1 mét, phần còn lại tính bằng cm. Kéo lùi để kiểm lại.',
+scripts:[
+[0,['flag'],S('Cm',0),S('Mét',0),S('Lẻ',0)],
+[2,['flag'],['go',-160,-65],['loop',[['if',['pressed'],[['if',L(['distance','_mouse_'],46),[['if',G(['mx'],-161),[['x',['mx']],S('Cm',A(160,['pos'])),S('Lẻ',['mod',V('Cm'),100]),S('Mét',['/',M(V('Cm'),V('Lẻ')),100])]]]]]]]]],
+[1,['click'],['say',J(V('Mét'),' m')]]
+],
+gestures:[T([{drag:[[-160,-65],[-130,-65],[-100,-65],[-70,-65],[-40,-65],[-10,-65]]},H(1)],{Cm:150,Mét:1,Lẻ:50,thirdX:-10,say:'1 m'}),T([{drag:[[-160,-65],[-125,-65],[-90,-65],[-60,-65]]}],{Cm:100,Mét:1,Lẻ:0,thirdX:-60}),T([{drag:[[-160,-65],[-125,-65],[-90,-65],[-55,-65],[-20,-65],[15,-65],[50,-65],[90,-65]]},{drag:[[90,-65],[50,-65],[10,-65],[-30,-65],[-70,-65],[-105,-65],[-130,-65]]}],{Cm:30,Mét:0,Lẻ:30,thirdX:-130}),T([{drag:[[100,-110],[150,-110],[175,-110]]}],{Cm:0,Mét:0,Lẻ:0,thirdX:-160})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Lẻ'&&Array.isArray(r[2]),S('Lẻ',['mod',V('Cm'),10])),
+criteria:['Kéo vị trí thước thực','Mỗi 100 cm ra đúng một mét, giữ phần lẻ','Kéo lùi tính lại, không cộng dồn','Đổi đơn vị · chia dư 10','Nhầm 10 cm thành phần lẻ.'],hint:'Đổi đề:Thử kéo đúng 200 cm.'
+},
+{
+id:'S427',bg:'khu-vuon',positions:[[145,-100],[150,115],[-75,55],[0,8]],sizes:[30,30,55,100],layers:[3,3,4,1],vars:['Mùa','Lá','Trơ'],lists:{Mùa:['Xuân','Hạ','Thu','Đông'],'Số lá':[4,4,2,0],Dãy:[]},visibleLists:{Dãy:[6,125,130,145]},
+guide:'Cờ xanh là Xuân, bốn lá. Bấm Mặt Trời lần lượt sang Hạ, Thu, Đông; lá chuyển màu, Thu còn hai và Đông rụng hết. Ghi tên mùa đầu tiên cây trơ lá, sang Xuân mọc lại nhưng giữ mốc đầu tiên.',
+scripts:[
+[0,['flag'],S('Mùa',1),S('Lá',4),S('Trơ','Chưa'),['wipe','Dãy']],
+[1,['click'],S('Mùa',A(['mod',V('Mùa'),4],1)),S('Lá',I(V('Mùa'),'Số lá')),['if',E(V('Lá'),0),[['if',E(V('Trơ'),'Chưa'),[S('Trơ',I(V('Mùa'),'Mùa'))]]]],['push',I(V('Mùa'),'Mùa'),'Dãy'],['send','Đổi lá']],
+[2,['flag'],['go',-75,55],['show'],['wear','Một'],['repeat',3,[['clone','_myself_'],['dx',50]]]],
+[2,['receive','Đổi lá'],['either',E(V('Lá'),0),[['hide']],[['either',E(V('Mùa'),3),[['wear','Hai'],['effect','COLOR',25],['either',G(['pos'],0),[['hide']],[['show']]]],[['wear','Một'],['effect','COLOR',X(30,M(V('Mùa'),1))],['show']]]]]]
+],
+gestures:[T([H(1),H(1),H(1)],{Mùa:4,Lá:0,Trơ:'Đông',leafCount:0,list:'Hạ,Thu,Đông'}),T([H(1)],{Mùa:2,Lá:4,Trơ:'Chưa',leafCount:4,list:'Hạ'}),T([H(1),H(1)],{Mùa:3,Lá:2,leafCount:2,list:'Hạ,Thu'}),T([H(1),H(1),H(1),H(1)],{Mùa:1,Lá:4,Trơ:'Đông',leafCount:4})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Lá'&&Array.isArray(r[2]),S('Lá',4)),
+criteria:['Bốn lá thật đổi trạng thái theo chu kỳ mùa','Lá rụng còn hai vào Thu, hết ở Đông','Ghi mùa trơ lá lần đầu và giữ khi Xuân trở lại','Lá theo mùa · giữ bốn','Đặt Lá luôn 4.'],hint:'Thay mùa:Thử Thu còn một lá.'
+},
+{
+id:'S435',bg:'san-truong',positions:[[-160,50],[150,-100],[0,135],[0,-45]],sizes:[27,30,45,100],layers:[4,3,2,1],vars:['Bóng','Ngắn','Lúc','Nắng','Kéo','Độ cao'],hiddenVars:['Nắng','Kéo','Độ cao'],pen:true,
+guide:'Kéo Mặt Trời ngang: x=-160..160. Nắng đi cao dần đến đỉnh x=0 rồi xuống; cột đứng cố định ở x=0. Bóng dưới chân cột vẽ sang bên đối diện với nắng, độ dài bằng |x|/2; lúc nắng thẳng đỉnh bóng dài 0. Bạn nhỏ đọc lúc bóng ngắn nhất đã đi qua.',
+scripts:[
+[0,['flag'],S('Nắng',-160),S('Bóng',80),S('Ngắn',80),S('Lúc',8),S('Kéo',0),S('Độ cao',50),['go',-160,50],['loop',[['if',['pressed'],[['if',L(['distance','_mouse_'],40),[S('Kéo',1)]],['if',E(V('Kéo'),1),[['x',['mx']],S('Nắng',['pos']),S('Độ cao',M(130,['/',abs(V('Nắng')),2])),['go',V('Nắng'),V('Độ cao')],S('Bóng',['/',abs(V('Nắng')),2]),['if',L(V('Bóng'),V('Ngắn')),[S('Ngắn',V('Bóng')),S('Lúc',A(12,['/',V('Nắng'),40]))]],['send','Vẽ']]]]],['if',['not',['pressed']],[S('Kéo',0)]]]]],
+[3,['flag'],['send','Vẽ']],
+[3,['receive','Vẽ'],['up'],['clear'],['go',0,-105],['width',5],['down'],['go',X(-0.5,V('Nắng')),-105],['up'],['go',0,-45]],
+[1,['click'],['say',J(J('Ngắn ',V('Ngắn')),J(' lúc ',V('Lúc')))]]
+],
+gestures:[T([{drag:[[-160,50],[-100,80],[-40,110],[0,130],[80,90],[160,50]]},H(1)],{Nắng:160,Bóng:80,Ngắn:0,Lúc:12,'Độ cao':50,minY:-105,maxY:-105,maxX:0,say:'Ngắn 0 lúc 12'}),T([{drag:[[-160,50],[-120,70],[-80,90]]}],{Nắng:-80,Bóng:40,Ngắn:40,Lúc:10,maxX:40}),T([{drag:[[-160,50],[-80,90],[0,130],[80,90]]}],{Nắng:80,Bóng:40,Ngắn:0,Lúc:12,maxX:0})],
+bug:s=>bad(s,r=>r[0]==='go'&&Array.isArray(r[1])&&JSON.stringify(r[1])===JSON.stringify(X(-0.5,V('Nắng'))),['go',X(0.5,V('Nắng')),-105]),
+criteria:['Kéo nắng trên vòm cao giữa hai bên','Vẽ bóng ngược phía nắng và ngắn dần ở đỉnh','Giữ đúng thời điểm bóng ngắn nhất','Góc nắng · vẽ cùng phía','Đổi hệ số -0.5 thành 0.5.'],hint:'Ngày khác:Thay chiều cao cột và tỉ lệ bóng.',printCompact:true
+},
+{
+id:'S445',bg:'lop-hoc',positions:[[145,-90],[-20,120],[140,110],[100,-25],[-5,-95]],sizes:[30,30,30,26,64],vars:['Việc','Bắt đầu','Cuối','Bận','Nghỉ','Đã qua','Chỗ','Chuyển','Mới','Dài','Báo'],hiddenVars:['Chỗ','Mới','Dài','Chuyển','Báo'],lists:{Tên:['Đọc','Vẽ','Tập'],Thời:[30,45,60],Nơi:[1,2,1],Dãy:[]},visibleLists:{Dãy:[6,175,205,157]},
+guide:'Phút tính từ 8:00. Bấm Sách chọn Đọc (30 phút, chỗ 1), Vẽ (45, chỗ 2), Tập (60, chỗ 1). Bấm Đồng hồ chỉnh phút bắt đầu theo bước 30. Bấm Bạn nhỏ thêm việc; phải đủ 15 phút để chuyển chỗ nếu khác nơi. Rô-bốt báo bận gồm làm và chuyển chỗ, Thẻ báo nghỉ thực. Bấm cờ xanh xóa lịch.',
+scripts:[
+[0,['flag'],S('Việc',1),S('Bắt đầu',0),S('Cuối',0),S('Bận',0),S('Nghỉ',0),S('Chỗ',0),S('Đã qua',0),S('Báo','Chọn việc'),['wipe','Dãy']],
+[4,['click'],S('Việc',A(['mod',V('Việc'),3],1)),['say',I(V('Việc'),'Tên')]],
+[1,['click'],S('Bắt đầu',['mod',A(V('Bắt đầu'),30),240])],
+[0,['click'],['send','Thôi chọn'],S('Mới',I(V('Việc'),'Nơi')),S('Dài',I(V('Việc'),'Thời')),S('Chuyển',0),['if',G(V('Chỗ'),0),[['if',['not',E(V('Chỗ'),V('Mới'))],[S('Chuyển',15)]]]],['either',L(V('Bắt đầu'),A(V('Cuối'),V('Chuyển'))),[S('Báo','Không đủ giờ'),['say',V('Báo')]],[
+C('Nghỉ',M(M(V('Bắt đầu'),V('Cuối')),V('Chuyển'))),C('Bận',A(V('Dài'),V('Chuyển'))),S('Cuối',A(V('Bắt đầu'),V('Dài'))),S('Đã qua',A(V('Bận'),V('Nghỉ'))),S('Chỗ',V('Mới')),['push',J(J(I(V('Việc'),'Tên'),' @ '),V('Bắt đầu')),'Dãy'],S('Báo','Đã thêm'),['say',V('Báo')],['send','Sổ']]]],
+[4,['receive','Thôi chọn'],['say','']],
+[2,['receive','Sổ'],['say',J('Bận ',V('Bận'))]],
+[3,['receive','Sổ'],['say',J('Nghỉ ',V('Nghỉ'))]]
+],
+gestures:[T([H(0),H(4),H(1),H(0)],{Việc:2,'Bắt đầu':30,Cuối:30,Bận:30,Nghỉ:0,Báo:'Không đủ giờ',list:'Đọc @ 0'}),T([H(0),H(4),H(1),H(1),H(0)],{Cuối:105,Bận:90,Nghỉ:15,Báo:'Đã thêm',list:'Đọc @ 0,Vẽ @ 60'}),T([H(0),H(1),H(0)],{Cuối:60,Bận:60,Nghỉ:0,list:'Đọc @ 0,Đọc @ 30'}),T([H(1),H(1),H(0)],{Cuối:90,Bận:30,Nghỉ:60})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Chuyển'&&r[2]===15,S('Chuyển',0)),
+criteria:['Chọn việc và giờ bắt đầu riêng, đúng thời lượng/nơi','Từ chối khi không đủ 15 phút chuyển chỗ; cùng nơi không mất chuyển','Cộng giờ bận và thời gian nghỉ thật, lịch không bị đổi nếu từ chối','Tuần bận · quên chuyển chỗ','Đặt Chuyển bằng 0.'],hint:'Đổi tuần:Thử chuyển chỗ mất 20 phút.',printCompact:true
+},
+{
+id:'S463',bg:'lop-hoc',positions:[[-140,75],[145,85],[-80,-65]],sizes:[34,32,70],vars:['Kệ'],
+guide:'Cuốn Bút cần về kệ B. Bấm Cú đổi kệ 1=A, 2=B, 3=C. Bấm Sách để kiểm chữ đầu tựa sách. Chỉ kệ phù hợp, cuốn sách mới chuyển sang bên phải.',
+scripts:[
+[0,['flag'],S('Kệ',1)],
+[0,['click'],S('Kệ',A(['mod',V('Kệ'),3],1))],
+[2,['flag'],['go',-80,-65],['say','Bút']],
+[2,['click'],['if',E(['letter',1,'Bút'],['letter',V('Kệ'),'ABC']),[['x',100]]]]
+],
+gestures:[T([H(0),H(2)],{Kệ:2,thirdX:100}),T([H(2)],{Kệ:1,thirdX:-80}),T([H(0),H(0),H(2)],{Kệ:3,thirdX:-80})],
+bug:s=>bad(s,r=>r[0]==='='&&Array.isArray(r[1]),E(['letter',1,'Bút'],['letter',1,'ABC']),'condition'),
+criteria:['Cú chọn kệ A/B/C','So ký tự đầu tựa sách với nhãn kệ','Sách chỉ chuyển nếu đúng kệ B','Sách đúng kệ · luôn so A','Đổi chỉ số kệ thành 1.'],hint:'Cuốn Cá:Đổi tựa sách và kiểm kệ C.'
+},
+{
+id:'S473',bg:'lop-hoc',positions:[[-135,-100],[145,-100],[155,110],[0,35],[0,35]],sizes:[32,32,54,100,100],layers:[3,3,3,4,1],upright:false,vars:['Giờ','Phút','Chặng','Bận'],hiddenVars:['Bận'],lists:{Thời:[35,5,35]},
+guide:'Bấm Đồng hồ nhỏ chọn 7, 8 hoặc 9 giờ. Bấm Bạn nhỏ bắt đầu, hai tiết 35 phút và nghỉ 5 phút. Kim trên mặt số tiến lần lượt sau từng chặng (mỗi chặng mất nửa giây mô phỏng), đồng hồ phút giữ tổng phút từ 0 giờ. Kim dừng khi tan tiết thứ hai.',
+scripts:[
+[0,['flag'],S('Giờ',7),S('Chặng',0),S('Bận',0),S('Phút',420)],
+[0,['click'],['if',E(V('Bận'),0),[S('Giờ',A(7,['mod',M(V('Giờ'),6),3])),S('Phút',X(60,V('Giờ')))]]],
+[1,['click'],S('Bận',1),S('Chặng',0),['repeat',3,[['wait',0.5],C('Chặng',1),C('Phút',I(V('Chặng'),'Thời'))]],S('Bận',0)],
+[3,['flag'],['loop',[['dir',X(0.5,V('Phút'))]]]]
+],
+gestures:[T([H(1),D(2)],{Giờ:7,Phút:495,Chặng:3,thirdX:155,fourthDir:-112.5}),T([H(0),H(1),D(2)],{Giờ:8,Phút:555,Chặng:3,fourthDir:-82.5}),T([H(0),H(0),H(1),D(2)],{Giờ:9,Phút:615,Chặng:3,fourthDir:-52.5})],
+bug:s=>bad(s,r=>r[0]==='add'&&r[1]==='Phút',C('Phút',35)),
+criteria:['Chọn giờ xuất phát','Cộng tiết 35, nghỉ 5, tiết 35 theo thứ tự thực','Kim giờ dừng đúng sau 75 phút','Hai tiết · bỏ thời gian nghỉ','Luôn cộng 35 phút cho mỗi chặng.'],hint:'Tiết khác:Thay thời lượng trong danh sách.'
+},
+{
+id:'S483',bg:'bien-dao',positions:[[-10,-125],[145,-90],[0,-35]],sizes:[30,30,75],vars:['Giây','Đỉnh','Trước','Khoảng','Dài nhất','Số','Chạy'],hiddenVars:['Trước','Chạy'],lists:{Mốc:[2,6,11,15],Dãy:[]},visibleLists:{Dãy:[315,12,150,145]},
+guide:'Bấm Thuyền một lần để bắt đầu. Phao nhô lên ở các đỉnh sóng vào giây 2, 6, 11, 15, ở trên đỉnh khoảng hai giây. Bấm lúc phao cao; ghi thời điểm bắt đầu đỉnh, không phải lúc bấm. Không tính bấm thấp hoặc bấm hai lần cùng đỉnh. Cá báo khoảng giữa hai đỉnh liên tiếp đã bấm, giữ khoảng dài nhất.',
+scripts:[
+[0,['flag'],S('Trước',0),S('Khoảng',0),S('Dài nhất',0),S('Số',0),S('Giây',0),S('Đỉnh',0),S('Chạy',0),['wipe','Dãy']],
+[0,['click'],['if',E(V('Chạy'),0),[['reset'],S('Chạy',1)]]],
+[2,['flag'],['loop',[['if',E(V('Chạy'),1),[S('Giây',['math','floor',['timer']]),['if',['contains',V('Giây'),'Mốc'],[S('Đỉnh',V('Giây')),['go',0,65]]],['if',G(V('Giây'),A(V('Đỉnh'),1)),[S('Đỉnh',0),['go',0,-35]]]]]]]],
+[2,['click'],['if',G(V('Đỉnh'),0),[['if',G(V('Đỉnh'),V('Trước')),[['if',G(V('Trước'),0),[S('Khoảng',M(V('Đỉnh'),V('Trước'))),['push',V('Khoảng'),'Dãy'],['if',G(V('Khoảng'),V('Dài nhất')),[S('Dài nhất',V('Khoảng'))]]]],S('Trước',V('Đỉnh')),C('Số',1)]]]]]
+],
+gestures:[T([H(0),{waitVar:{Đỉnh:2}},P(0,65,'Phao'),{waitVar:{Đỉnh:6}},P(0,65,'Phao'),{waitVar:{Đỉnh:11}},P(0,65,'Phao')],{Số:3,Khoảng:5,'Dài nhất':5,list:'4,5'}),T([H(0),{waitVar:{Đỉnh:2}},P(0,65,'Phao'),P(0,65,'Phao'),{waitVar:{Đỉnh:6}},P(0,65,'Phao')],{Số:2,'Dài nhất':4,list:'4'}),T([H(0),{waitVar:{Giây:4}},P(0,-35,'Phao'),{waitVar:{Đỉnh:6}},P(0,65,'Phao'),{waitVar:{Đỉnh:11}},P(0,65,'Phao')],{Số:2,'Dài nhất':5,list:'5'})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Khoảng'&&Array.isArray(r[2]),S('Khoảng',1)),
+criteria:['Phao nhô theo đồng hồ thật, người chơi bấm đúng đỉnh','Mỗi đỉnh chỉ tính một lần, bấm lúc thấp bị bỏ qua','Tính khoảng giữa đỉnh đã bấm và cực đại','Đợt sóng · khoảng cố định','Đặt Khoảng luôn 1.'],hint:'Đổi sóng:Thay các mốc trong danh sách.',printCompact:true
+},
+{
+id:'S492',bg:'lop-hoc',positions:[[-10,-105],[0,0],[150,110],[-15,110]],sizes:[30,32,30,30],vars:['Màu','Dài','Thử','i','Khớp','Báo'],hiddenVars:['i','Thử','Khớp','Báo'],lists:{Dãy:[],Mẫu:[]},visibleLists:{Dãy:[6,95,135,204],Mẫu:[300,165,130,132]},
+guide:'Bấm Ngọc đổi màu số 1,2,3. Bấm Thẻ số để nối màu vào dãy (tối đa 8), Bạn nhỏ xóa dãy. Bấm Rô-bốt tìm chu kỳ ngắn nhất. Thử độ dài từ 1 lên, so mọi phần tử với vị trí (i-1) chia dư độ dài +1. Phần cuối thiếu vẫn phải đúng. Mẫu là dãy con đầu tiên ngắn nhất tái tạo được toàn dãy.',
+scripts:[
+[0,['flag'],S('Màu',1),S('Dài',0),['wipe','Dãy'],['wipe','Mẫu']],
+[3,['flag'],['effect','COLOR',40]],[3,['click'],S('Màu',A(['mod',V('Màu'),3],1)),['effect','COLOR',X(40,V('Màu'))],['say',J('Màu ',V('Màu'))]],
+[0,['click'],['if',L(['length','Dãy'],8),[['push',V('Màu'),'Dãy'],S('Dài',0),['wipe','Mẫu']]]],
+[2,['click'],['wipe','Dãy'],['wipe','Mẫu'],S('Dài',0)],
+[1,['click'],['if',G(['length','Dãy'],0),[S('Dài',0),S('Thử',0),['wipe','Mẫu'],['until',G(V('Dài'),0),[C('Thử',1),S('i',0),S('Khớp',1),['repeat',['length','Dãy'],[C('i',1),['if',['not',E(I(V('i'),'Dãy'),I(A(['mod',M(V('i'),1),V('Thử')],1),'Dãy'))],[S('Khớp',0)]]]],['if',E(V('Khớp'),1),[S('Dài',V('Thử'))]]]],S('i',0),['repeat',V('Dài'),[C('i',1),['push',I(V('i'),'Dãy'),'Mẫu']]],['say',J('Mẫu dài ',V('Dài'))]]]]
+],
+gestures:[T([H(0),H(3),H(0),H(3),H(3),H(0),H(3),H(0),H(3),H(3),H(0),H(1)],{Dài:2,list:'1,2,1,2,1',mauList:'1,2'}),T([H(0),H(0),H(0),H(1)],{Dài:1,list:'1,1,1',mauList:'1'}),T([H(0),H(3),H(0),H(3),H(0),H(1)],{Dài:3,list:'1,2,3',mauList:'1,2,3'}),T([H(0),H(3),H(0),H(2),H(1)],{Dài:0,list:'',mauList:''})],
+bug:s=>bad(s,r=>r[0]==='repeat'&&JSON.stringify(r[1])===JSON.stringify(['length','Dãy']),['repeat',V('Thử'),[C('i',1),['if',['not',E(I(V('i'),'Dãy'),I(A(['mod',M(V('i'),1),V('Thử')],1),'Dãy'))],[S('Khớp',0)]]]]),
+criteria:['Tạo dãy màu và xóa thử lại','Duyệt các độ dài tăng dần; so cả đuôi không đủ chu kỳ','Giữ mẫu đầu tiên tái tạo toàn dãy','Mẫu ngắn · chỉ so đoạn đầu','Đổi số lần so thành Thử.'],hint:'Thử mẫu 3:Nhập 1,2,3,1,2.',printCompact:true
+},
+{
+id:'S499',bg:'bien-dao',positions:[[-10,-120],[155,-115],[155,120],[0,115],[100,-35]],sizes:[34,32,30,30,65],vars:['Trạm','Mức','Giờ','TB','Đầu','Hết','Lần','i','Cao','Cũ','Đang','Nền'],hiddenVars:['Lần','i','Cao','Cũ','Đang','Nền'],lists:{Ba:[0,0,0,0,0,0],Đếm:[0,0],Vượt:[0,0],Báo:[0,0],Dãy:[]},visibleLists:{Dãy:[6,180,160,160]},
+guide:'Bấm Thuyền chọn trạm 1 hoặc 2. Bấm Ngọc đổi mức đo 4,8,12. Bấm Phao ghi mẫu mới vào đúng trạm và sang giờ kế tiếp. Mỗi trạm giữ ba lần đo mới nhất; đủ ba mới tính TB. Hai TB liên tiếp vượt 8 thì báo. Xem ô Đầu để biết trạm báo sớm nhất và ô Hết để biết giờ hết cảnh báo khi TB không vượt 8.',
+scripts:[
+[0,['flag'],S('Trạm',1),S('Mức',4),S('Giờ',0),S('TB','Chưa đủ'),S('Đầu',0),S('Hết',0),['wipe','Dãy'],['wipe','Ba'],['repeat',6,[['push',0,'Ba']]],['wipe','Đếm'],['wipe','Vượt'],['wipe','Báo'],['repeat',2,[['push',0,'Đếm'],['push',0,'Vượt'],['push',0,'Báo']]]],
+[0,['click'],S('Trạm',M(3,V('Trạm'))),S('TB','Đo tiếp')],
+[3,['click'],S('Mức',A(4,['mod',V('Mức'),12]))],
+[4,['click'],C('Giờ',1),S('Nền',X(3,M(V('Trạm'),1))),S('Lần',A(I(V('Trạm'),'Đếm'),1)),['replace',V('Trạm'),V('Lần'),'Đếm'],['replace',A(V('Nền'),1),I(A(V('Nền'),2),'Ba'),'Ba'],['replace',A(V('Nền'),2),I(A(V('Nền'),3),'Ba'),'Ba'],['replace',A(V('Nền'),3),V('Mức'),'Ba'],S('Cao',I(V('Trạm'),'Vượt')),S('Cũ',I(V('Trạm'),'Báo')),S('TB','Chưa đủ'),['if',G(V('Lần'),2),[S('TB',['/',A(A(I(A(V('Nền'),1),'Ba'),I(A(V('Nền'),2),'Ba')),I(A(V('Nền'),3),'Ba')),3]),['either',G(V('TB'),8),[C('Cao',1),['if',G(V('Cao'),1),[['if',E(V('Cũ'),0),[['replace',V('Trạm'),1,'Báo'],['if',E(V('Đầu'),0),[S('Đầu',V('Trạm'))]],['push',J(J('Báo ',V('Trạm')),J(' @ ',V('Giờ'))),'Dãy']]]]]],[S('Cao',0),['if',E(V('Cũ'),1),[['replace',V('Trạm'),0,'Báo'],S('Hết',V('Giờ')),['push',J(J('Hết ',V('Trạm')),J(' @ ',V('Giờ'))),'Dãy']]]]],['replace',V('Trạm'),V('Cao'),'Vượt']]]]
+],
+gestures:[T([H(3),H(3),H(4),H(4),H(4),H(4),H(3),H(4),H(4)],{Giờ:6,Trạm:1,Đầu:1,Hết:6,TB:20/3,list:'Báo 1 @ 4,Hết 1 @ 6'}),T([H(3),H(3),H(4),H(4),H(4),H(0),H(4),H(4),H(4),H(4)],{Giờ:7,Trạm:2,Đầu:2,Hết:0,TB:12,list:'Báo 2 @ 7'}),T([H(3),H(3),H(4),H(4),H(4)],{Giờ:3,Đầu:0,Hết:0,TB:12,list:''}),T([H(4),H(4),H(4),H(4)],{Giờ:4,Đầu:0,Hết:0,TB:4,list:''})],
+bug:s=>bad(s,r=>r[0]==='>'&&JSON.stringify(r[1])===JSON.stringify(V('Cao')),G(V('Cao'),0),'condition'),
+criteria:['Hai trạm chọn và giữ ba số mới nhất riêng','Tính TB chỉ khi đủ ba, hai lần liên tiếp vượt thì báo','Ghi trạm báo đầu, giờ hết khi giảm dưới hoặc bằng 8','Cảnh báo · báo quá sớm','Chỉ một lần TB vượt đã báo.'],hint:'Đổi mức nguy hiểm:Thử ngưỡng TB 9.',printCompact:true
 }
+
 ]};
