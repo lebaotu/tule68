@@ -81,6 +81,12 @@ S411, S418, S425, S433, S443, S461, S471, S481, S490, S497.
 - Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2-stage-50/`. Ráp từ cảnh mẫu của cả lô 2A vẫn là S011, S061, S067.
 - Thêm vật thể tạm hop cho S418 và giay cho S433. binh, qua, nuoc, hoa, sach dùng lại. moc, ve-a, truong là đồ đã có, không sửa SVG. Chưa nghiệm thu đồ họa tạm. Bảng ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`.
 
+Mốc sửa tương tác: `93ec14d77c51fd904667baf9f4bd823cbeb42852`. S411 kéo mặt trời, S418 bỏ phiếu, S425 chọn chai, S433 chọn thùng, S443 chọn mưa hoặc nắng, S461 bấm vé, S471 mượn và trả, S481 tô giờ rảnh, S490 đặt chốt, S497 chọn đơn.
+
+- `node test.cjs` trên 150 bài sau sửa: mã 0, `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng, 198 lỗi cài sẵn đều lộ. Ngưỡng không hạ. Kho có 1463 điều kiện. Năm mươi bài mới có 2072 khối không tính bóng và 1105 điều kiện. S411 15 khối / 10 điều kiện, S418 28 / 24, S425 28 / 24, S433 61 / 27, S443 67 / 39, S461 15 / 12, S471 20 / 21, S481 45 / 24, S490 53 / 26, S497 72 / 36.
+- Phiếu Chromium sáng và tối, nhóm 9 và nhóm 10, in lại sau sửa: 40 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print-lot5/chromium-dot2-{light,dark}-{8,9}.pdf`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cả 10 bài, ảnh đầu / giữa / cuối ở `/tmp/dot2-stage-lot5/`. Bài chọn hoặc kéo có hai thao tác ra hai kết quả và một phản hồi sai, cộng bản tìm lỗi. S411 không có lời nhắc thứ ba vì mức 1 đúng 15 khối; thả dưới mốc là phản hồi sai. Mặt trời nói ngày, mầm không nói hộ và không đổi trang phục. S461 bấm vé chứ không kéo, khóa không trượt, vì 15 khối không đủ cho kéo và so ngày. S433 đặt `dense` và S497 tách cờ trên phiếu để giáo viên vừa một A4. Vật thể tạm giữ mã, kích thước, tâm và vùng chạm. Chưa thử màn hình chạm vật lý, loa và máy in giấy.
+
 ## Đợt 1b · Mười bài đầu nhóm
 
 **Đã hoàn thiện 100/100 bài. PR #58 chờ thầy Tú và D duyệt.** Nhánh `codex/kho-scratch-dot-1b` từ main `826e79a`. Thầy Tú đã duyệt và gộp PR #55. Kho hiện có 100 bài. Lượt này chỉ sửa 10 bài trong [bảng đầu nhóm](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm).
