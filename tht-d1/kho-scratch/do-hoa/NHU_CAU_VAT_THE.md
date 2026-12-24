@@ -50,8 +50,8 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | la-thap | Lá nhỏ | Chưa có | S016 |
 | lop-da | Lớp đá | Chưa có | S088 |
 | ngoc-quy | Ngọc quý | Chưa có | S088 |
-| la-cao | Lá sen | Chưa có | S016 |
-| la | Lá sen | Chưa có | S024, S032, S040, S048, S114, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
+| la-cao | Lá sen | Chưa có | S016, S114 |
+| la | Lá sen | Chưa có | S024, S032, S040, S048, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
 | vong-bao | Vòng báo | Chưa có | S313 |
 | bong-nho | Bóng nhỏ | Chưa có | S345 |
 | thanh-chan | Thanh chắn | Chưa có | S345 |
@@ -64,7 +64,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | moc-phai | Mốc phải | Chưa có | S226 |
 | may | Mây | Chưa có | S119, S324, S381 |
 | mic | Nút thu | Chưa có | S141 |
-| moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S411, S429, S466, S482, S490 |
+| moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S187, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S411, S429, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378, S386 |
 | nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S181, S197, S216, S224, S232, S248, S267, S275, S283, S285, S291, S299, S365, S373, S379, S389, S397, S414, S419, S424, S443, S448, S449, S475 |
@@ -72,6 +72,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S480, S488, S496 |
 | rem | Rèm | Chưa có | S063, S095, S099, S170 |
 | sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S318, S326, S334, S342, S350, S437, S445, S463, S471, S479, S481, S487, S489, S495, S497 |
+| the-muc | Bộ thẻ mức | Chưa có | S127 |
 | tem | Tem | Chưa có | S274, S298 |
 | thu | Lá thư | Đã có | S068, S076, S084, S090, S092, S100, S266, S274, S282, S290, S298, S316, S332, S340, S348 |
 | thuoc | Thước | Chưa có | S412, S420, S428, S436, S444 |

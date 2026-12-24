@@ -81,3 +81,14 @@ D giữ nguyên các hình M đã duyệt. Kim dài của S413 gắn trên mặt
 | sach | Sách | giữ khung cũ | giữ tâm | hai trang, nút chọn Về ở ngã thứ hai | S086 | Dùng tạm Đợt 2 |
 
 S016 Ếch nằm ở lớp trên lá, tâm cao hơn mặt lá 16 bước để không che mặt. S020 hai bạn giữ hướng khi lùi, chỉ lật trái/phải (không lộn ngược nhân vật); cuối cách nhau 80 bước. S036 giữ Bút vẽ ở góc dưới trái và Mốc vàng ở dưới phải; đường chéo qua gốc. S088 cần giữ ba màu rõ, không lệ thuộc hình có chữ, Báo hiển thị tên màu tiếng Việt. S096 giữ vùng đường vẽ giữa các loài, danh sách bên phải không phủ mục tiêu. S097 phân biệt áo/màu từng mùa, có album văn bản. Không tạo âm thanh.
+
+## Đợt 3B — checkpoint 2, nhóm 3/4
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| the-muc | Bộ thẻ mức | 112×84 | 56,42 | A mức 2 dài 1 ô; B mức 2 dài 2 ô; C mức 3 dài 1 ô. Bấm từng thẻ độc lập, giữ chữ rõ | S127 | Tạm, chờ M |
+| la-cao | Lá sen | 96×60 | 48,30 | ba lá đồng hình ở y=-60,0,60; vùng bấm đặc để nhận đúng mức | S114 | Dùng tạm 3B |
+| trong-nhac | Trống | giữ khung cũ | giữ tâm | nút khởi động hai hàng tín hiệu hình, không phát âm | S128 | Dùng tạm Đợt 2 |
+| hoa | Hoa | giữ khung cũ | giữ tâm | đổi trạng thái khi Ong/Bướm vào vườn, nhụy bấm tại tâm đường xoáy, nút vẽ vòng hoa | S129, S178, S186 | Dùng tạm Đợt 2 |
+
+Các bài nhóm 3 này đều dùng mức, ký hiệu và thời lượng **trực quan**, không tạo thêm âm thanh. S127 cân đối ba thẻ và kết quả, không che chữ A/B/C. S129 ranh giới vườn ở x=0, hai bạn kéo độc lập. S164 giữ hai đường dọc x±55; S177 khung vuông 160, chia đúng ô; S178 nhụy ở gốc (0,0), Ong ở góc dưới trái; S186 tâm bông bán kính 70, cánh hình thoi cạnh 14 góc 60°/120°, không nét nối giữa tâm. S187 đường cờ theo mốc cách 60, hai mép cách 60 và cột đứng cố định. Chưa nghiệm thu đồ họa M.

@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -863,13 +863,22 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
     set_fullscreen(True)
     start()
     startx=pos(names[0])[0]
+    if code in {'S120','S128'}:
+        page.evaluate('''code=>{window.timedVisualEvents=[];const rt=vm.runtime;
+        const op=code==='S120'?'data_addtolist':'motion_changexby',old=rt._primitives[op];
+        if(!old._dVisualTiming){const wrapped=(args,util)=>{const who=util.target.getName();
+          if(code==='S120'&&who==='Bạn nhỏ'||code==='S128'&&(who==='Bạn nhỏ'||who==='Nốt nhạc'))
+            window.timedVisualEvents.push({who,at:performance.now()});
+          return old(args,util)};wrapped._dVisualTiming=true;rt._primitives[op]=wrapped;}}''',code)
     if code=='S095':
         # Observe the actual role entrances/exits through the VM primitive with wall-clock time.
         page.evaluate('''()=>{window.roleMoves=[];const rt=vm.runtime,go=rt._primitives.motion_gotoxy;
         if(!go._dRoleHook){const wrapped=(args,util)=>{const who=util.target.getName();
          if(who==='Bạn nhỏ'||who==='Rô-bốt')window.roleMoves.push({who,x:Number(args.X),at:performance.now()});
          return go(args,util)};wrapped._dRoleHook=true;rt._primitives.motion_gotoxy=wrapped;}}''')
-    if code=='S338':
+    if code=='S128':
+        timed_points={actor:hit_point(names[actor]) for actor in (0,2)}
+    elif code=='S338':
         for actor in (1,2,3): hit_point(names[actor])
     elif code=='S344': hit_point(names[3])
     elif code in {'S372','S388'}:
@@ -921,7 +930,9 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                 page.wait_for_function("([name,x])=>Math.abs(vm.runtime.targets.find(t=>t.getName()===name).x-x)<0.1",arg=[names[step['waitX']['actor']],step['waitX']['x']],timeout=8000)
             else:
                 actor=step['actor']
-                if code=='S338' and actor==3 or code=='S344' and actor==0:
+                if code=='S128':
+                    page.mouse.click(*timed_points[actor]);page.wait_for_timeout(75)
+                elif code=='S338' and actor==3 or code=='S344' and actor==0:
                     # These solid centered controls move/change pose in the timed round.
                     page.mouse.click(*stage_xy(*pos(names[actor])[:2]))
                     page.wait_for_timeout(75)
@@ -931,7 +942,7 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     hit_name(names[actor])
                     page.wait_for_timeout(150)
                     pump(8)
-            if shot_mid and i==0 and code not in {'S338','S344','S372','S388','S295','S483'}: shot(code,'mid')
+            if shot_mid and i==0 and code not in {'S338','S344','S372','S388','S295','S483','S128'}: shot(code,'mid')
     # Allow actual timed animation/broadcasts to complete, not just click dispatch.
     if bug:
         page.wait_for_timeout(1800)
@@ -942,6 +953,49 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
+                if code=='S120' and gesture['expect'].get('Ô')==4:
+                    ev=page.evaluate('window.timedVisualEvents')
+                    assert len(ev)==4,(code,ev)
+                    gap=[(ev[i+1]['at']-ev[i]['at'])/1000 for i in range(3)]
+                    assert all(.45<=g<=1.2 for g in gap),(code,gap)
+                    print(code,'visual slot gaps', [round(g,2) for g in gap],flush=True)
+                if code=='S128' and gesture['expect'].get('Sau')==3:
+                    ev=page.evaluate('window.timedVisualEvents')
+                    a=[e['at'] for e in ev if e['who']=='Bạn nhỏ']
+                    b=[e['at'] for e in ev if e['who']=='Nốt nhạc']
+                    assert len(a)==len(b)==3,(code,ev)
+                    delay=[(y-x)/1000 for x,y in zip(a,b)]
+                    assert all(.95<=v<=1.8 for v in delay),(code,delay)
+                    print(code,'actual row delay', [round(v,2) for v in delay],flush=True)
+                if code=='S164' and gesture['expect'].get('lines')==2:
+                    ls=page.evaluate('window.penLines')
+                    assert len(ls)==2 and all(abs(l[0]-l[2])<.11 and abs(abs(l[3]-l[1])-200)<.11 for l in ls),(code,ls)
+                    assert sorted(round(l[0]) for l in ls)==[-55,55],(code,ls)
+                if code=='S177':
+                    ls=page.evaluate('window.penLines'); n=gesture['expect']['Số ô']; step=160/n
+                    inner=ls[4:]
+                    assert len(inner)==2*(n-1),(code,ls)
+                    for j in range(1,n):
+                        v,h=inner[2*j-2:2*j]
+                        assert abs(v[0]-(-80+j*step))<.11 and abs(v[2]-v[0])<.11,(code,v)
+                        assert abs(h[1]-(80-j*step))<.11 and abs(h[3]-h[1])<.11,(code,h)
+                if code=='S186':
+                    import math
+                    ls=page.evaluate('window.penLines');n=gesture['expect']['Bông']
+                    assert len(ls)==16*n,(code,len(ls))
+                    centers=[]
+                    for j in range(n):
+                        g=ls[16*j:16*j+16]; x,y=g[0][:2]
+                        assert abs(math.hypot(x,y)-70)<.11 and math.hypot(g[-1][2]-x,g[-1][3]-y)<.11,(code,g)
+                        centers.append((x,y))
+                    assert all(math.hypot(x-u,y-v)>55 for j,(x,y) in enumerate(centers) for u,v in centers[:j]),(code,centers)
+                    print(code,'independent flower centers',n,flush=True)
+                if code=='S187':
+                    ls=page.evaluate('window.penLines')
+                    assert len(ls)==11 and all(abs(a-b)<.11 for a,b in zip(ls[0],[-140,-100,-140,70])),(code,ls)
+                    top=[ls[1][:2]]+[q[2:] for q in ls[1:5]]
+                    bot=([ls[6][:2]]+[q[2:] for q in ls[6:10]])[::-1]
+                    assert all(abs(tx-bx)<.11 and abs(ty-by-60)<.11 for (tx,ty),(bx,by) in zip(top,bot)),(code,top,bot)
                 if code=='S275':
                     n=gesture['expect']['Mực'];assert held_elapsed is not None and n*.2-.2 <= held_elapsed <= n*.2+1.4,(code,n,held_elapsed)
                 if code=='S284':

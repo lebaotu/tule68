@@ -117,7 +117,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S111 | Gọi giờ học | 3 | 1 | Chọn giờ vào lớp, chuông chỉ vang khi kim lần đầu chạm mốc. | Chuông, Đồng hồ | Trường học (truong) | Chuông hẹn | Chọn giờ vào lớp | Cả lớp nghe đúng một hồi |
 | S112 | Trống chào | 3 | 1 | Gõ trống, mỗi lần chào gồm một tiếng mạnh và một tiếng nhẹ. | Nốt nhạc, Bạn nhỏ | Trống [dự kiến trong-nhac] | Âm lượng | Gõ trống | Bạn cúi đầu ở tiếng nhẹ |
 | S113 | Ong vo ve | 3 | 1 | Giữ Ong, tiếng vo ve cao dần khi bay lên. | Ong, Nốt nhạc | Hoa [dự kiến hoa] | Cao độ | Giữ Ong | Ong hạ giọng lúc đậu hoa |
-| S114 | Nốt trên lá | 3 | 1 | Chạm lá, độ cao lá chọn nốt nhạc. | Ếch, Nốt nhạc | Lá sen [dự kiến la] | Nốt theo vị trí | Chạm lá | Ếch hát đúng nốt của lá |
+| S114 | Nốt trên lá | 3 | 1 | Chạm lá, độ cao lá chọn nốt nhạc. | Ếch, Nốt nhạc | Lá sen [dự kiến la-cao] | Nốt theo vị trí | Chạm lá | Ếch hát đúng nốt của lá |
 | S115 | Âm nào đây | 3 | 1 | Nghe âm mẫu, chọn nhạc cụ đã phát tiếng trong hai bạn. | Nốt nhạc, Chuông | — | Âm sắc | Nghe âm mẫu | Nhạc cụ đúng tự chơi lại |
 | S116 | Đều như tích tắc | 3 | 1 | Bật đồng hồ, phát tiếng ngắn đều xen khoảng nghỉ. | Nốt nhạc, Đồng hồ | — | Phách đều | Bật đồng hồ | Kim dừng cùng phách cuối |
 | S117 | Một nốt nhớ lâu | 3 | 2 | Bấm nghe, kéo dài riêng nốt cuối của câu. | Nốt nhạc, Cú | — | Độ ngân | Bấm nghe | Cú nhắc lại nốt ngân |
@@ -130,7 +130,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S124 | Bước theo nhịp | 3 | 3 | Chọn nhịp, chân trái bước vào phách mạnh và chân phải vào phách nhẹ. | Bạn nhỏ, Thỏ | Trống [dự kiến trong-nhac] | Phách mạnh | Chọn nhịp | Hai bạn khép chân cuối ô nhịp |
 | S125 | Đuôi câu nhạc | 3 | 3 | Hát thử, chọn nốt kết trở về nốt mở đầu. | Nốt nhạc, Chim sẻ, Đồng hồ | — | Nốt kết | Hát thử | Chim sẻ nối được hai câu liền |
 | S126 | Tín hiệu sương | 3 | 3 | Gõ mã ngắn dài, thuyền chỉ đi khi nghe trọn mẫu. | Thuyền buồm, Chuông | Phao [dự kiến phao] | Mã dài ngắn | Gõ mã ngắn dài | Phao sáng theo từng tiếng đã hiểu |
-| S127 | Cặp nốt song sinh | 3 | 3 | Chạm hai thẻ, so độ cao dù hai tiếng dài khác nhau. | Nốt nhạc, Bạn nhỏ, Thẻ số | — | So nốt | Chạm hai thẻ | Ghép được cặp cùng cao độ |
+| S127 | Cặp nốt song sinh | 3 | 3 | Chạm hai thẻ, so độ cao dù hai tiếng dài khác nhau. | Nốt nhạc, Bạn nhỏ, Thẻ số | Bộ thẻ mức [dự kiến the-muc] | So nốt | Chạm hai thẻ | Ghép được cặp cùng cao độ |
 | S128 | Nhịp diễu hành | 3 | 3 | Bấm dẫn đầu, nhóm sau lặp tiết tấu trễ một ô nhịp. | Bạn nhỏ, Nốt nhạc | Trống [dự kiến trong-nhac] | Nhịp trễ | Bấm dẫn đầu | Hai hàng về đích cách nhau một ô |
 | S129 | Bầy ong | 3 | 3 | Kéo bầy ong, mỗi bạn vào vườn thêm một lớp âm. | Ong, Bướm | Hoa [dự kiến hoa] | Nhiều bè | Kéo bầy ong | Vườn yên khi bạn cuối rời |
 | S130 | Dàn nhạc ao | 3 | 3 | Bấm từng lá, bật tắt tiếng của từng bạn trên vòng nhịp. | Ếch, Cá | Lá sen [dự kiến la] | Vòng nhạc | Bấm từng lá | Nghe vòng nhạc chỉ gồm lá sáng |
@@ -189,8 +189,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S183 | Diều giấy | 4 | 4 | Kéo giao điểm, lấy hai đầu dọc cách tâm khác nhau và hai đầu ngang cân nhau. | Bút vẽ, Bướm, Thẻ số | Mốc vàng (moc) | Hai trục | Kéo giao điểm | Diều hiện cả hai thanh chéo |
 | S184 | Đường chéo ô | 4 | 4 | Chọn hai ô, nối tâm bằng từng đoạn chéo trước khi đi thẳng. | Bút vẽ, Rô-bốt, Thẻ số, Đồng hồ | — | Đường chéo | Chọn hai ô | Đếm số đoạn chéo đã kẻ |
 | S185 | Hình lục giác đôi | 4 | 4 | Chạm cạnh, dựng lục giác bên kia cạnh đã chọn. | Bút vẽ, Ong, Đồng hồ | Hoa [dự kiến hoa] | Cạnh chung | Chạm cạnh | Hai ô chung đúng một cạnh |
-| S186 | Vòng hoa | 4 | 4 | Chọn số bông, dời tâm từng bông trên đường tròn rồi vẽ cánh. | Bút vẽ, Bướm | Hoa [dự kiến hoa] | Tâm hoa | Chọn số bông | Vành hoa khép không chồng tâm |
-| S187 | Cờ trong gió | 4 | 4 | Kéo gió, hai mép cờ cùng uốn theo các mốc cách đều. | Bút vẽ, Bạn nhỏ | Cờ đỉnh (co) | Đường sóng | Kéo gió | Cột đứng yên khi vải đổi dáng |
+| S186 | Vòng hoa | 4 | 4 | Chọn số bông, dời tâm từng bông trên đường tròn rồi vẽ cánh. | Bút vẽ, Bướm, Thẻ số | Hoa [dự kiến hoa] | Tâm hoa | Chọn số bông | Vành hoa khép không chồng tâm |
+| S187 | Cờ trong gió | 4 | 4 | Kéo gió, hai mép cờ cùng uốn theo các mốc cách đều. | Bút vẽ, Bạn nhỏ | Cờ đỉnh (co), Mốc vàng (moc) | Đường sóng | Kéo gió | Cột đứng yên khi vải đổi dáng |
 | S188 | Vạch ô vuông | 4 | 4 | Kéo góc lưới, dùng hai vòng lặp vẽ các hàng rồi các cột. | Bút vẽ, Rô-bốt, Thẻ số | — | Lưới | Kéo góc lưới | Hiện số ô trọn vẹn trong khung |
 | S189 | Mặt hồ | 4 | 4 | Chọn đường nước, vẽ lại phần nổi ở dưới với nét nhạt và ngắn dần. | Bút vẽ, Cá | Phao [dự kiến phao] | Soi bóng | Chọn đường nước | Bóng soi mờ dần dưới hồ |
 | S190 | Phố em | 4 | 4 | Chạm từng lô, chiều cao nhà theo thẻ còn đường đất nối liền. | Bút vẽ, Xe nhỏ | Trường học (truong) | Độ cao | Chạm từng lô | Đường chân trời hiện đúng thứ tự lô |
