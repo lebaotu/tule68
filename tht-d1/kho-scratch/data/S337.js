@@ -31,22 +31,12 @@ makeLesson("S337", {
         -80
       ],
       [
+        "set",
+        "Kế",
+        0
+      ],
+      [
         "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        3,
         "Dãy"
       ],
       [
@@ -65,24 +55,43 @@ makeLesson("S337", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
-            "var",
-            "Khóa"
+            "length",
+            "Dãy"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Làn"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Làn"
+              ]
+            ]
           ]
         ]
       ]
@@ -100,7 +109,10 @@ makeLesson("S337", {
       ],
       [
         "repeat",
-        3,
+        [
+          "length",
+          "Dãy"
+        ],
         [
           [
             "set",
@@ -252,6 +264,50 @@ makeLesson("S337", {
         150,
         0
       ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "push",
+        2,
+        "Dãy"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "push",
+        1,
+        "Dãy"
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "push",
+        3,
+        "Dãy"
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        -140,
+        20
+      ]
     ]
   ],
   "vars": [
@@ -340,14 +396,95 @@ makeLesson("S337", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thỏ. Rùa chặn đúng làn vừa rời, nên trở lại làn đó thì không tính. Mỗi lần sang làn khác mới được cộng và tiến lên.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ, Rùa hoặc Vạch đích để xếp làn, rồi bấm Thỏ. Đồng hồ, Rùa, Vạch thì lần về làn cũ bị chặn và chỉ đổi được 2. Chỉ bấm Vạch thì đổi 1. Bấm Thỏ khi chưa chọn thì được nhắc.",
     "call": "Thỏ đếm số lần đổi làn thành công",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Làn": 3,
+          "Chặn": 2,
+          "Đổi": 2,
+          "Kế": 3,
+          "Ngang": 0,
+          "Khóa": 1,
+          "x": 0,
+          "y": 50,
+          "startX": -80,
+          "otherY": 0,
+          "list": "2,1,3",
+          "say": "Đổi 2"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Làn": 3,
+          "Chặn": 1,
+          "Đổi": 1,
+          "Kế": 3,
+          "Ngang": -40,
+          "Khóa": 1,
+          "x": -40,
+          "y": 50,
+          "startX": -80,
+          "otherY": -50,
+          "list": "3",
+          "say": "Đổi 1"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Làn": 1,
+          "Chặn": 0,
+          "Đổi": 0,
+          "Kế": 0,
+          "Ngang": -80,
+          "Khóa": 0,
+          "x": -80,
+          "y": -50,
+          "startX": -80,
+          "otherY": 20,
+          "list": "",
+          "say": "Chưa chọn"
+        }
+      }
+    ]
   },
   "printBreak": {
     "2": 2
-  }
+  },
+  "dense": true
 });

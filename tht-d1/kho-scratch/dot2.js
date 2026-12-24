@@ -1736,23 +1736,23 @@ Object.assign(criteria, {
   "S311": [
     "Ếch so hai khoảng trước khi nhảy",
     "Ếch tới lá gần hơn khi so đúng",
-    "Ếch chỉ hướng nếu chọn chỗ xa",
+    "Ếch đứng yên nếu chọn chỗ xa",
     "Chọn lá gần · đảo dấu",
     "Đổi so sánh nhỏ hơn thành lớn hơn để ếch chỉ lá mà không nhảy."
   ],
   "S321": [
     "Độ lệch là khoảng từ bóng tới tâm",
-    "Vạch giữ lần có độ lệch nhỏ nhất",
     "Điểm bằng 10 trừ độ lệch đó",
-    "Chạm đúng lúc · mốc sát bằng không",
-    "Đổi mốc sát từ 99 thành 0 để không lần nào được lưu."
+    "Thả càng xa tâm thì điểm càng thấp",
+    "Chạm đúng lúc · trừ nhầm không",
+    "Đổi số trừ từ 10 thành 0 để điểm bị âm dù bóng ở gần tâm."
   ],
   "S328": [
     "Mỗi bước quả trôi thêm một đoạn gió",
     "Giỏ đứng ở vị trí đã chọn",
     "Khoảng hụt là độ lệch giữa giỏ và quả",
     "Quả theo gió · gió thành 20",
-    "Đổi gió từ 10 thành 20 để quả rơi trúng giỏ."
+    "Đổi gió từ 10 thành 20 để quả vượt giỏ đang thả ở -10."
   ],
   "S337": [
     "Rùa chặn làn vừa rời",

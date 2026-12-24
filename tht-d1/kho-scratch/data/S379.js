@@ -1,6 +1,17 @@
 makeLesson("S379", {
   "scripts": [
     [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        40,
+        -80
+      ]
+    ],
+    [
       0,
       [
         "flag"
@@ -26,187 +37,30 @@ makeLesson("S379", {
         2
       ],
       [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        0,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
         "say",
         "Hứng ngọc"
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Hứng"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Hứng"
-      ],
-      [
-        "set",
-        "i",
+        "add",
+        "Giỏ",
         1
-      ],
-      [
-        "repeat",
-        4,
-        [
-          [
-            "set",
-            "Món",
-            [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "either",
-            [
-              "=",
-              [
-                "var",
-                "Món"
-              ],
-              1
-            ],
-            [
-              [
-                "add",
-                "Giỏ",
-                1
-              ]
-            ],
-            [
-              [
-                "add",
-                "Nước",
-                1
-              ]
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "send",
-        "Dâng"
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Giỏ"
-          ],
-          3
-        ],
-        [
-          [
-            "either",
-            [
-              "<",
-              [
-                "var",
-                "Nước"
-              ],
-              [
-                "var",
-                "Vạch"
-              ]
-            ],
-            [
-              [
-                "send",
-                "Qua"
-              ]
-            ],
-            [
-              [
-                "say",
-                "Ngập"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Thiếu"
-          ]
-        ]
       ]
     ],
     [
       1,
       [
-        "flag"
+        "click"
       ],
       [
-        "go",
-        40,
-        -80
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Dâng"
+        "add",
+        "Nước",
+        1
       ],
       [
         "go",
@@ -226,14 +80,84 @@ makeLesson("S379", {
       ]
     ],
     [
-      2,
+      0,
       [
-        "receive",
-        "Qua"
+        "click"
       ],
       [
-        "say",
-        "Qua màn"
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Giỏ"
+          ],
+          0
+        ],
+        [
+          [
+            "say",
+            "Chưa hứng"
+          ]
+        ],
+        [
+          [
+            "set",
+            "Khóa",
+            1
+          ],
+          [
+            "either",
+            [
+              "<",
+              [
+                "var",
+                "Giỏ"
+              ],
+              3
+            ],
+            [
+              [
+                "say",
+                "Thiếu"
+              ]
+            ],
+            [
+              [
+                "either",
+                [
+                  "<",
+                  [
+                    "var",
+                    "Nước"
+                  ],
+                  [
+                    "var",
+                    "Vạch"
+                  ]
+                ],
+                [
+                  [
+                    "say",
+                    "Qua màn"
+                  ]
+                ],
+                [
+                  [
+                    "say",
+                    "Ngập"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
       ]
     ]
   ],
@@ -241,22 +165,16 @@ makeLesson("S379", {
     "Khóa",
     "Giỏ",
     "Nước",
-    "Vạch",
-    "i",
-    "Món"
+    "Vạch"
   ],
-  "lists": {
-    "Dãy": []
-  },
+  "lists": {},
   "hiddenVars": [
-    "Khóa",
-    "i",
-    "Món"
+    "Khóa"
   ],
   "bugs": [
     {
       "path": [
-        0,
+        1,
         5
       ],
       "kind": "condition",
@@ -273,9 +191,9 @@ makeLesson("S379", {
     "Nước": 1,
     "Vạch": 2,
     "Khóa": 1,
-    "list": "1,0,1,1",
     "say": "Qua màn",
     "x": -30,
+    "y": 20,
     "startX": -30,
     "otherY": -40
   },
@@ -306,11 +224,88 @@ makeLesson("S379", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Giỏ sao. Ngọc hứng được thì giỏ tăng, ngọc rơi thì nước hồ dâng. Qua màn khi giỏ đủ ba mà nước chưa tới vạch.",
+    "taps": 1,
+    "guide": "Bấm Ngọc để hứng, bấm Giọt nước nếu bỏ lỡ. Ba ngọc và một giọt thì qua màn. Hai ngọc thì thiếu. Bấm Giỏ sao khi chưa hứng thì được nhắc. Nước tới vạch thì ngập.",
     "call": "Qua màn khi giỏ đủ trước lúc ngập",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Giỏ": 3,
+          "Nước": 1,
+          "Vạch": 2,
+          "Khóa": 1,
+          "say": "Qua màn",
+          "x": -30,
+          "y": 20,
+          "startX": -30,
+          "otherY": -40
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Giỏ": 2,
+          "Nước": 0,
+          "Vạch": 2,
+          "Khóa": 1,
+          "say": "Thiếu",
+          "x": -30,
+          "y": 20,
+          "startX": -30,
+          "otherY": -80
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Giỏ": 0,
+          "Nước": 0,
+          "Vạch": 2,
+          "Khóa": 0,
+          "say": "Chưa hứng",
+          "x": -30,
+          "y": 20,
+          "startX": -30,
+          "otherY": -80
+        }
+      }
+    ]
   }
 });

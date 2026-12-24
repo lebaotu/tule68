@@ -1,7 +1,7 @@
 makeLesson("S321", {
   "scripts": [
     [
-      0,
+      2,
       [
         "flag"
       ],
@@ -12,148 +12,135 @@ makeLesson("S321", {
       ],
       [
         "set",
-        "Sát",
-        99
+        "Giữ",
+        0
       ],
       [
-        "wipe",
-        "Dãy"
+        "set",
+        "Lần",
+        0
       ],
       [
-        "push",
-        30,
-        "Dãy"
-      ],
-      [
-        "push",
-        4,
-        "Dãy"
+        "go",
+        0,
+        -30
       ],
       [
         "say",
         "Chạm tâm"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Chấm"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Chấm"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        2,
+        "loop",
         [
           [
             "if",
             [
-              "<",
-              [
-                "math",
-                "abs",
-                [
-                  "item",
-                  [
-                    "var",
-                    "i"
-                  ],
-                  "Dãy"
-                ]
-              ],
+              "=",
               [
                 "var",
-                "Sát"
-              ]
+                "Khóa"
+              ],
+              0
             ],
             [
               [
-                "set",
-                "Sát",
+                "either",
                 [
-                  "item",
+                  "pressed"
+                ],
+                [
                   [
-                    "var",
-                    "i"
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    -30
                   ],
-                  "Dãy"
-                ]
-              ],
-              [
-                "set",
-                "Lần",
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
                 [
-                  "var",
-                  "i"
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "set",
+                        "Sát",
+                        [
+                          "math",
+                          "abs",
+                          [
+                            "pos"
+                          ]
+                        ]
+                      ],
+                      [
+                        "set",
+                        "Điểm",
+                        [
+                          "-",
+                          10,
+                          [
+                            "var",
+                            "Sát"
+                          ]
+                        ]
+                      ],
+                      [
+                        "set",
+                        "Lần",
+                        1
+                      ],
+                      [
+                        "say",
+                        [
+                          "join",
+                          "Điểm ",
+                          [
+                            "var",
+                            "Điểm"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
                 ]
               ]
             ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Điểm",
-        [
-          "-",
-          10,
-          [
-            "var",
-            "Sát"
-          ]
-        ]
-      ],
-      [
-        "say",
-        [
-          "join",
-          "Lần ",
-          [
-            "var",
-            "Lần"
           ]
         ]
       ]
     ],
     [
+      0,
+      [
+        "flag"
+      ]
+    ],
+    [
       1,
+      [
+        "flag"
+      ]
+    ],
+    [
+      2,
       [
         "flag"
       ]
@@ -163,42 +150,53 @@ makeLesson("S321", {
     "Khóa",
     "Sát",
     "Lần",
-    "i",
+    "Giữ",
     "Điểm"
   ],
-  "lists": {
-    "Dãy": []
-  },
+  "lists": {},
   "hiddenVars": [
     "Khóa",
-    "i"
+    "Giữ"
   ],
   "bugs": [
     {
       "path": [
         0,
-        3
+        7,
+        1,
+        0,
+        2,
+        0,
+        3,
+        0,
+        2,
+        2,
+        2
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Sát",
-        0
+        "-",
+        0,
+        [
+          "var",
+          "Sát"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Sát": 4,
-    "Lần": 2,
-    "Điểm": 6,
-    "Khóa": 1,
-    "list": "30,4",
-    "say": "Lần 2",
     "x": -40,
-    "startX": -40
+    "y": 20,
+    "startX": -40,
+    "Sát": 4,
+    "Lần": 1,
+    "Điểm": 6,
+    "Giữ": 1,
+    "Khóa": 1,
+    "say": "Điểm 6"
   },
-  "hint": "Sát bằng không:Đổi mốc sát từ 99 thành 0.",
+  "hint": "Trừ nhầm không:Đổi số trừ từ 10 thành 0.",
   "positions": [
     [
       -40,
@@ -225,11 +223,97 @@ makeLesson("S321", {
     1
   ],
   "round": {
-    "mode": "click",
-    "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Bóng có hai vị trí, độ lệch là khoảng tới tâm. Vạch lưu lần gần tâm nhất và điểm bằng 10 trừ độ lệch đó.",
+    "mode": "gesture",
+    "target": 2,
+    "taps": 1,
+    "guide": "Giữ bóng rồi kéo ngang và thả. Thả ở x 4 thì lệch 4, điểm 6. Thả đúng tâm thì điểm 10. Thả ở x 30 thì điểm âm.",
     "call": "Vạch lưu lần chạm sát nhất",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -30
+          ],
+          [
+            2,
+            -30
+          ],
+          [
+            4,
+            -30
+          ]
+        ],
+        "expect": {
+          "x": -40,
+          "y": 20,
+          "startX": -40,
+          "Sát": 4,
+          "Lần": 1,
+          "Điểm": 6,
+          "Giữ": 1,
+          "Khóa": 1,
+          "say": "Điểm 6"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -30
+          ],
+          [
+            -2,
+            -30
+          ],
+          [
+            0,
+            -30
+          ]
+        ],
+        "expect": {
+          "x": -40,
+          "y": 20,
+          "startX": -40,
+          "Sát": 0,
+          "Lần": 1,
+          "Điểm": 10,
+          "Giữ": 1,
+          "Khóa": 1,
+          "say": "Điểm 10"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            0,
+            -30
+          ],
+          [
+            10,
+            -30
+          ],
+          [
+            30,
+            -30
+          ]
+        ],
+        "expect": {
+          "x": -40,
+          "y": 20,
+          "startX": -40,
+          "Sát": 30,
+          "Lần": 1,
+          "Điểm": -20,
+          "Giữ": 1,
+          "Khóa": 1,
+          "say": "Điểm -20"
+        }
+      }
+    ]
   }
 });

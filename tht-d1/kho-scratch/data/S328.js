@@ -1,6 +1,17 @@
 makeLesson("S328", {
   "scripts": [
     [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        -40,
+        60
+      ]
+    ],
+    [
       0,
       [
         "flag"
@@ -12,13 +23,13 @@ makeLesson("S328", {
       ],
       [
         "set",
-        "Gió",
-        10
+        "Giữ",
+        0
       ],
       [
         "set",
-        "Giỏ",
-        20
+        "Gió",
+        10
       ],
       [
         "set",
@@ -43,32 +54,73 @@ makeLesson("S328", {
       [
         "say",
         "Đặt giỏ"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
+        "loop",
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Rơi"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "either",
+                [
+                  "pressed"
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    -30
+                  ],
+                  [
+                    "set",
+                    "Giữ",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "if",
+                    [
+                      "=",
+                      [
+                        "var",
+                        "Giữ"
+                      ],
+                      1
+                    ],
+                    [
+                      [
+                        "set",
+                        "Khóa",
+                        1
+                      ],
+                      [
+                        "set",
+                        "Giỏ",
+                        [
+                          "pos"
+                        ]
+                      ],
+                      [
+                        "send",
+                        "Rơi"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
           ]
         ]
       ]
@@ -156,17 +208,6 @@ makeLesson("S328", {
     [
       1,
       [
-        "flag"
-      ],
-      [
-        "go",
-        -40,
-        60
-      ]
-    ],
-    [
-      1,
-      [
         "receive",
         "Đến"
       ],
@@ -205,18 +246,20 @@ makeLesson("S328", {
     "Chỗ",
     "Bước",
     "Hụt",
+    "Giữ",
     "i"
   ],
   "lists": {},
   "hiddenVars": [
     "Khóa",
+    "Giữ",
     "i"
   ],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        1,
+        4
       ],
       "kind": "variable",
       "wrong": [
@@ -228,15 +271,17 @@ makeLesson("S328", {
   ],
   "count": 1,
   "tests": {
+    "x": -10,
+    "y": -30,
+    "startX": 20,
     "Gió": 10,
-    "Giỏ": 20,
+    "Giỏ": -10,
     "Chỗ": -10,
     "Bước": 3,
-    "Hụt": 30,
+    "Hụt": 0,
+    "Giữ": 1,
     "Khóa": 1,
-    "say": "Hụt 30",
-    "x": 20,
-    "startX": 20,
+    "say": "Đỡ được",
     "other": -10
   },
   "hint": "Gió mạnh hơn:Đổi gió từ 10 thành 20.",
@@ -266,11 +311,106 @@ makeLesson("S328", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Giỏ sao. Quả trôi thêm một đoạn gió ở mỗi bước. Khoảng hụt là độ lệch giữa giỏ và chỗ quả dừng.",
+    "taps": 1,
+    "guide": "Kéo giỏ rồi thả. Quả đi từ -40, mỗi bước cộng gió 10, ba bước thì dừng ở -10. Thả giỏ ở -10 thì đỡ được. Thả ở 20 thì hụt 30. Thả ở 50 thì hụt 60.",
     "call": "Vẽ khoảng hụt từ giỏ tới quả",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            20,
+            -30
+          ],
+          [
+            0,
+            -30
+          ],
+          [
+            -10,
+            -30
+          ]
+        ],
+        "expect": {
+          "x": -10,
+          "y": -30,
+          "startX": 20,
+          "Gió": 10,
+          "Giỏ": -10,
+          "Chỗ": -10,
+          "Bước": 3,
+          "Hụt": 0,
+          "Giữ": 1,
+          "Khóa": 1,
+          "say": "Đỡ được",
+          "other": -10
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            20,
+            -30
+          ],
+          [
+            0,
+            -30
+          ],
+          [
+            20,
+            -30
+          ]
+        ],
+        "expect": {
+          "x": 20,
+          "y": -30,
+          "startX": 20,
+          "Gió": 10,
+          "Giỏ": 20,
+          "Chỗ": -10,
+          "Bước": 3,
+          "Hụt": 30,
+          "Giữ": 1,
+          "Khóa": 1,
+          "say": "Hụt 30",
+          "other": -10
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            20,
+            -30
+          ],
+          [
+            30,
+            -30
+          ],
+          [
+            50,
+            -30
+          ]
+        ],
+        "expect": {
+          "x": 50,
+          "y": -30,
+          "startX": 20,
+          "Gió": 10,
+          "Giỏ": 50,
+          "Chỗ": -10,
+          "Bước": 3,
+          "Hụt": 60,
+          "Giữ": 1,
+          "Khóa": 1,
+          "say": "Hụt 60",
+          "other": -10
+        }
+      }
+    ]
   }
 });

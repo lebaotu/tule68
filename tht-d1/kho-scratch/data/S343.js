@@ -247,7 +247,7 @@ makeLesson("S343", {
       [
         "set",
         "Đích",
-        3
+        0
       ],
       [
         "set",
@@ -257,6 +257,16 @@ makeLesson("S343", {
       [
         "set",
         "Khớp",
+        0
+      ],
+      [
+        "set",
+        "Giờ",
+        0
+      ],
+      [
+        "set",
+        "Số",
         0
       ],
       [
@@ -313,26 +323,67 @@ makeLesson("S343", {
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Đích"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
+            "say",
+            "Chưa chọn"
+          ]
+        ],
+        [
           [
-            "send",
-            "Đảo"
+            "if",
+            [
+              "=",
+              [
+                "var",
+                "Khóa"
+              ],
+              0
+            ],
+            [
+              [
+                "set",
+                "Khóa",
+                1
+              ],
+              [
+                "send",
+                "Đảo"
+              ]
+            ]
           ]
         ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Đích",
+        3
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Đích",
+        1
       ]
     ],
     [
@@ -375,12 +426,6 @@ makeLesson("S343", {
           "Khớp"
         ]
       ]
-    ],
-    [
-      4,
-      [
-        "flag"
-      ]
     ]
   ],
   "vars": [
@@ -412,7 +457,7 @@ makeLesson("S343", {
     {
       "path": [
         1,
-        12
+        14
       ],
       "kind": "variable",
       "wrong": [
@@ -474,11 +519,79 @@ makeLesson("S343", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Hai lượt hoán đổi lá theo mã tiến, nhớ lá đích, rồi làm ngược các lượt để cả ba lá về chỗ cũ.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ để nhớ lá 3, hoặc bấm Cá để nhớ lá 1, rồi bấm Ếch. Cả hai cách đều đảo về chỗ cũ, nhưng số nhớ khác nhau. Bấm Ếch khi chưa chọn thì được nhắc.",
     "call": "Phục hồi đường đi bằng cách đảo các lượt",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đích": 3,
+          "Thẻ": 4,
+          "Khớp": 3,
+          "Giờ": 3,
+          "Số": 4,
+          "Khóa": 1,
+          "list": "4,1,7",
+          "say": "Về chỗ",
+          "x": -30,
+          "startX": -30
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đích": 1,
+          "Thẻ": 1,
+          "Khớp": 3,
+          "Giờ": 3,
+          "Số": 1,
+          "Khóa": 1,
+          "list": "4,1,7",
+          "say": "Về chỗ",
+          "x": -30,
+          "startX": -30
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Đích": 0,
+          "Thẻ": 0,
+          "Khớp": 0,
+          "Giờ": 0,
+          "Số": 0,
+          "Khóa": 0,
+          "list": "4,1,7",
+          "say": "Chưa chọn",
+          "x": -30,
+          "startX": -30
+        }
+      }
+    ]
   }
 });

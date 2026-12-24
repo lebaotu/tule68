@@ -21,32 +21,114 @@ makeLesson("S371", {
         0
       ],
       [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
         "say",
         "Chọn màu"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Yêu"
+          ],
+          1
+        ],
+        [
+          [
+            "add",
+            "Tầng",
+            1
+          ],
+          [
+            "set",
+            "Yêu",
+            [
+              "-",
+              3,
+              [
+                "var",
+                "Yêu"
+              ]
+            ]
+          ],
+          [
+            "say",
+            [
+              "join",
+              "Tầng ",
+              [
+                "var",
+                "Tầng"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "say",
+            "Sai màu"
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Yêu"
+          ],
+          2
+        ],
+        [
+          [
+            "add",
+            "Tầng",
+            1
+          ],
+          [
+            "set",
+            "Yêu",
+            [
+              "-",
+              3,
+              [
+                "var",
+                "Yêu"
+              ]
+            ]
+          ],
+          [
+            "say",
+            [
+              "join",
+              "Tầng ",
+              [
+                "var",
+                "Tầng"
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            "say",
+            "Sai màu"
+          ]
+        ]
       ]
     ],
     [
@@ -60,98 +142,16 @@ makeLesson("S371", {
           "=",
           [
             "var",
-            "Khóa"
+            "Tầng"
           ],
           0
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Nhặt"
+            "say",
+            "Chưa chọn"
           ]
         ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Nhặt"
-      ],
-      [
-        "set",
-        "i",
-        1
-      ],
-      [
-        "repeat",
-        4,
-        [
-          [
-            "if",
-            [
-              "=",
-              [
-                "item",
-                [
-                  "var",
-                  "i"
-                ],
-                "Dãy"
-              ],
-              [
-                "var",
-                "Yêu"
-              ]
-            ],
-            [
-              [
-                "add",
-                "Tầng",
-                1
-              ],
-              [
-                "set",
-                "Yêu",
-                [
-                  "-",
-                  3,
-                  [
-                    "var",
-                    "Yêu"
-                  ]
-                ]
-              ]
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ]
-        ]
-      ],
-      [
-        "say",
-        [
-          "join",
-          "Tầng ",
-          [
-            "var",
-            "Tầng"
-          ]
-        ]
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
       ]
     ]
   ],
@@ -171,10 +171,8 @@ makeLesson("S371", {
   "bugs": [
     {
       "path": [
+        1,
         2,
-        3,
-        2,
-        0,
         2,
         1
       ],
@@ -190,8 +188,7 @@ makeLesson("S371", {
   "tests": {
     "Yêu": 1,
     "Tầng": 4,
-    "Khóa": 1,
-    "list": "1,2,1,2",
+    "Khóa": 0,
     "say": "Tầng 4",
     "x": -20,
     "startX": -20
@@ -223,11 +220,89 @@ makeLesson("S371", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Màu yêu cầu bắt đầu bằng 1 và đổi sang màu kia ngay sau mỗi lần nhặt đúng. Tầng là số lần nhặt đúng.",
+    "taps": 1,
+    "guide": "Màu yêu cầu bắt đầu là 1. Bấm Ngọc khi đang cần 1, bấm Lá sen khi đang cần 2. Đủ bốn lần xen màu thì tầng 4. Hai lần thì tầng 2. Bấm Lá sen ngay từ đầu thì sai màu. Bấm Ếch khi chưa nhặt thì được nhắc.",
     "call": "Chuỗi xen màu quyết định tầng tới",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Yêu": 1,
+          "Tầng": 4,
+          "Khóa": 0,
+          "say": "Tầng 4",
+          "x": -20,
+          "startX": -20
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Yêu": 1,
+          "Tầng": 2,
+          "Khóa": 0,
+          "say": "Tầng 2",
+          "x": -20,
+          "startX": -20
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Yêu": 1,
+          "Tầng": 0,
+          "Khóa": 0,
+          "say": "Sai màu",
+          "x": -20,
+          "startX": -20
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Yêu": 1,
+          "Tầng": 0,
+          "Khóa": 0,
+          "say": "Chưa chọn",
+          "x": -20,
+          "startX": -20
+        }
+      }
+    ]
   }
 });
