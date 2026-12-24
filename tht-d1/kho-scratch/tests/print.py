@@ -49,7 +49,13 @@ def chromium(out):
         original = page.evaluate('Object.keys(roundOne)')
         dot = sorted(page.evaluate('catalog.filter(p=>p.batch===2).map(p=>p.id)'))
         expected_dot=int(os.getenv('EXPECTED_DOT_COUNT','100'))
-        expected_total=100+expected_dot
+        extra = page.evaluate('Object.fromEntries([...new Set(catalog.filter(p=>p.batch>2).map(p=>p.batch))].sort().map(b=>[b,catalog.filter(p=>p.batch===b).map(p=>p.id).sort()]))')
+        expected_ids=json.loads(Path('tests/expected-expansions.json').read_text())
+        assert extra==expected_ids,(extra,expected_ids)
+        expected_extra=json.loads(os.getenv('EXPECTED_EXTRA_COUNTS',json.dumps({b:len(v) for b,v in expected_ids.items()})))
+        assert {b:len(v) for b,v in extra.items()}==expected_extra,(extra,expected_extra)
+        expanded=sum(extra.values(),[])
+        expected_total=100+expected_dot+len(expanded)
         assert len(samples) == 10 and len(original) == 80 and len(dot) == expected_dot and not set(first).intersection(original)
         assert page.evaluate('doneCount') == expected_total
         for scope, label, ids in [
@@ -57,7 +63,8 @@ def chromium(out):
             ('round', 'Đợt 1 và 1b · 90', sorted(original + first)),
             ('legacy', 'Bài cũ · 0', []),
             ('dot2', f'Đợt 2 · {expected_dot}', dot),
-            ('all', f'Tất cả · {expected_total}/{expected_total} đã hoàn thiện', sorted(original + samples + first + dot)),
+            *(('dot'+b, f'Đợt {b} · {len(ids)}', ids) for b,ids in extra.items()),
+            ('all', f'Tất cả · {expected_total}/{expected_total} đã hoàn thiện', sorted(original + samples + first + dot + expanded)),
         ]:
             button = page.locator(f'[data-scope="{scope}"]')
             assert button.inner_text() == label
@@ -71,6 +78,16 @@ def chromium(out):
             assert page.locator('#packRange option').count() == (len(ids) + 24) // 25
             if scope == 'legacy':
                 assert page.locator('#reset').is_visible()
+            if scope.startswith('dot') and scope != 'dot2':
+                # Verify newly generated batch scope really downloads its SB3s,
+                # not just a catalog badge. Test all three package variants.
+                for mode in range(3):
+                    page.select_option('#kind',index=mode)
+                    with page.expect_download(timeout=60000) as item:
+                        page.locator('#bundle').click()
+                    with zipfile.ZipFile(item.value.path()) as z:
+                        assert sorted(n.split('-')[0] for n in z.namelist())==ids[:25]
+                        assert all(f'-{mode+1}-' in n for n in z.namelist())
             if scope in ('round', 'all'):
                 cards = page.locator('.card .small').all_text_contents()
                 assert [i for i, text in zip(ids, cards) if text.endswith(' · Đợt 1b')] == first
@@ -113,10 +130,11 @@ def chromium(out):
                 assert len(ids)==10
                 page.pdf(path=out/f'chromium-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
                 if theme=='light' and os.environ.get('RECORD'):review(page,i)
-                ids=page.evaluate('([g,t])=>sheetsDot(g,t)',[i,theme])
-                if ids:
-                    dot_pages[(theme,i)]=ids
-                    page.pdf(path=out/f'chromium-dot2-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
+                for batch in [2,*map(int,extra)]:
+                    ids=page.evaluate('([g,t,b])=>sheets(g,t,b)',[i,theme,batch])
+                    if ids:
+                        dot_pages[(batch,theme,i)]=ids
+                        page.pdf(path=out/f'chromium-dot{batch}-{theme}-{i}.pdf',format='A4',prefer_css_page_size=True,print_background=True)
         assert not errors,errors
         browser.close()
 
@@ -144,8 +162,8 @@ def verify(out,engine):
 def verify_dot(out):
     if not dot_pages:return
     pages=0
-    for (theme,i),ids in dot_pages.items():
-        file=out/f'chromium-dot2-{theme}-{i}.pdf'
+    for (batch,theme,i),ids in dot_pages.items():
+        file=out/f'chromium-dot{batch}-{theme}-{i}.pdf'
         with fitz.open(file) as doc:
             assert len(doc)==len(ids)*2,(file,len(doc),ids)
             for j,page in enumerate(doc):
@@ -162,7 +180,7 @@ def verify_dot(out):
                 if j%2==0:
                     assert not np.any(np.convolve((pixels[340:,40:-40]<80).mean(axis=1),np.ones(8),'valid')>5),(file,code)
                 pages+=1
-    print('chromium đợt 2 ·',pages,'trang A4 đạt')
+    print('chromium các đợt mở rộng ·',pages,'trang A4 đạt')
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         out=Path(os.getenv('PDF_DIR',tmp))

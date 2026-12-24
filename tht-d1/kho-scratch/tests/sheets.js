@@ -2,7 +2,7 @@
 async function sheets(group, theme, batch) {
   document.querySelector('#segTheme [data-v="' + theme + '"]').click();
   if (document.documentElement.dataset.theme !== theme) throw Error(theme);
-  const list = catalog.filter((p) => p.index === group && (batch === 2 ? p.batch === 2 : p.batch !== 2));
+  const list = catalog.filter((p) => p.index === group && (batch >= 2 ? p.batch === batch : !(p.batch >= 2)));
   if (!list.length) return [];
   await Promise.all(list.map(ensure));
   const paper = document.querySelector('#paper');

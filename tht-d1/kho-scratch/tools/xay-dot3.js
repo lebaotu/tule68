@@ -1,0 +1,66 @@
+// Sinh bài Đợt 3 trở đi từ các mô-đun riêng. Không viết lại 200 bài đã kiểm.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+process.chdir(path.join(__dirname,'..'));
+vm.runInThisContext(fs.readFileSync('generator.js','utf8')+'\nglobalThis.__compile=compile;');
+const rows=new Map(fs.readFileSync('KE_HOACH_500.md','utf8').split('\n').filter(s=>s.startsWith('| S')).map(s=>{let a=s.split('|').slice(1,-1).map(x=>x.trim());return [a[0],a]}));
+const roles=new Map(fs.readFileSync('do-hoa/NHU_CAU_VAT_THE.md','utf8').split('\n').filter(l=>/^\| [^|]+ \| [a-z-]+ \|$/.test(l)).map(l=>l.split('|').slice(1,-1).map(s=>s.trim())));
+const allocation=JSON.parse(fs.readFileSync('review/dot-3a/d-fix/PHAN_BO_300.json','utf8'));
+const all=Object.values(allocation).flat();
+assert.equal(new Set(all).size,300);
+assert.equal(rows.size,500);
+assert(all.every(id=>rows.has(id)));
+const base=[...rows.keys()].filter(id=>!all.includes(id));
+assert.equal(base.length,200);
+assert(base.every(id=>fs.existsSync('data/'+id+'.js')));
+for(const [lot,ids] of Object.entries(allocation)){
+ assert.equal(ids.length,50,lot);
+ for(let g=1;g<=10;g++)assert.equal(ids.filter(id=>+rows.get(id)[2]===g).length,5,lot+' / '+g);
+}
+function findPath(node,pred,here=[]){
+ if(Array.isArray(node)&&typeof node[0]==='string'&&pred(node))return here;
+ if(!Array.isArray(node))return null;
+ for(let i=0;i<node.length;i++){let hit=findPath(node[i],pred,here.concat(i));if(hit)return hit;}
+ return null;
+}
+const V=n=>['var',n], E=(a,b)=>['=',a,b], L=(a,b)=>['<',a,b], G=(a,b)=>['>',a,b], A=(a,b)=>['+',a,b], M=(a,b)=>['-',a,b], X=(a,b)=>['×',a,b], abs=a=>['math','abs',a], J=(a,b)=>['join',a,b], S=(n,v)=>['set',n,v], C=(n,v)=>['add',n,v], I=(i,l)=>['item',i,l], H=actor=>({actor}), T=(steps,expect)=>({kind:'timeline',steps,expect}), D=delay=>({delay}), P=(x,y,name)=>({point:[x,y],name});
+const helpers={V,E,L,G,A,M,X,abs,J,S,C,I,H,T,D,P,findPath};
+const modules=fs.readdirSync('tools').filter(f=>/^dot[3-5][ab]-lessons\.cjs$/.test(f)).sort();
+const lessons=modules.flatMap(f=>require('./'+f)(helpers));
+assert(all.filter(id=>fs.existsSync('data/'+id+'.js')).every(id=>lessons.some(l=>l.id===id)),'Không được làm mất bài đã có trên nhánh ứng viên');
+const bounds=[[],[8,15],[15,28],[25,45],[40,75],[60,120]],scale=[[],[4,18],[4,25],[5,35],[5,45],[5,60]];
+const newTemps={
+ '@rem':{w:164,h:136,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="164" height="136" viewBox="0 0 164 136"><rect x="1" y="1" width="162" height="134" rx="4" fill="#b25266" stroke="#54283b" stroke-width="2"/><path d="M28 4v128M55 4v128M82 4v128M109 4v128M136 4v128" stroke="#813d51" stroke-width="3"/></svg>',
+ '<svg xmlns="http://www.w3.org/2000/svg" width="164" height="136" viewBox="0 0 164 136"><rect x="1" y="1" width="162" height="134" rx="4" fill="#d3a6b0" stroke="#54283b" stroke-width="2"/><path d="M28 4v128M55 4v128M82 4v128M109 4v128M136 4v128" stroke="#aa7885" stroke-width="3"/></svg>'
+ ]}
+};
+const used={},catalog=[],criteria={},art={};
+const assigned=new Set();
+for(const lesson of lessons){
+ const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
+ assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);
+ const level=+row[3], [grade,time]=scale[level];
+ const names=row[5].split(', '),objects=row[6]==='—'?[]:row[6].split(', ');
+ const expected=[...names,...objects.map(s=>s.replace(/ (?:\([^)]+\)|\[dự kiến [a-z0-9-]+\])$/,''))];
+ const pixar=[...names.map(n=>roles.get(n)),...objects.map(s=>'@'+s.match(/\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/).slice(1).find(Boolean))];
+ assert(pixar.every(Boolean),id);assert.equal(lesson.positions.length,expected.length,id);
+ for(const key of pixar)if(newTemps[key])used[key]=newTemps[key];
+ const count=[...new Set(lesson.scripts.map(s=>s[0]))].reduce((n,actor)=>n+Object.values(globalThis.__compile(lesson.scripts,actor,false,{})).filter(b=>!b.shadow).length,0);
+ assert(count>=bounds[level][0]&&count<=bounds[level][1],id+' '+count+' khối, cần '+bounds[level].join('–'));
+ assert(lesson.scripts.length<=10,id);assert(lesson.gestures.length>=3,id);
+ assert(lesson.gestures.every(g=>g.steps.length&&Object.keys(g.expect).length),id);
+ assert(!/"(note|play|rest|volume|tempo)"/.test(JSON.stringify(lesson.scripts)),id+' không tạo âm thanh');
+ const bug=lesson.bug(lesson.scripts);assert(bug.path,id);
+ catalog.push({id,index:+row[2]-1,n:11,batch:+lot[0],lot,title:row[1],level,grade,time,topics:row[7].split(', '),goal:row[4],actors:expected,color:false,control:row[8]});
+ criteria[id]=lesson.criteria;art[id]=[pixar,lesson.bg];
+ const body={scripts:lesson.scripts,vars:lesson.vars||[],lists:lesson.lists||{},hiddenVars:lesson.hiddenVars||[],bugs:[bug],count:1,tests:lesson.gestures[0].expect,hint:lesson.hint,positions:lesson.positions,upright:lesson.upright??true,sizes:lesson.sizes,layers:lesson.layers,round:{mode:'gesture',target:lesson.dragActor||0,taps:1,guide:lesson.guide,call:row[9],alt:4,gestures:lesson.gestures}};
+ for(const k of ['visibleLists','printCompact','pen'])if(lesson[k])body[k]=lesson[k];
+ fs.writeFileSync('data/'+id+'.js','makeLesson('+JSON.stringify(id)+', '+JSON.stringify(body,null,2)+');\n');
+ console.log(id,count,'khối');
+}
+fs.mkdirSync('do-hoa/pixar3d/dot-3',{recursive:true});
+for(const [c,obj] of Object.entries(used))obj.poses.forEach((s,i)=>fs.writeFileSync('do-hoa/pixar3d/dot-3/'+c.slice(1)+'-'+(i+1)+'.svg',s));
+fs.writeFileSync('dot3.js','// Bài mới đợt 3+; tài nguyên tạm chờ M duyệt.\nconst newStandIns = '+JSON.stringify(used)+';\nObject.assign(standIns,newStandIns);\nfor(const [code,obj] of Object.entries(newStandIns))obj.poses.forEach((svg,i)=>{pixarCache["do-hoa/pixar3d/"+obj.dir+"/"+code.slice(1)+"-"+(i+1)+".svg"]=svg;});\nconst expansionLessons='+JSON.stringify(catalog,null,2)+';\ncatalog.push(...expansionLessons);\ncatalog.sort((a,b)=>a.id.localeCompare(b.id));\nObject.assign(pixarArt,'+JSON.stringify(art,null,2)+');\nObject.assign(criteria,'+JSON.stringify(criteria,null,2)+');\n');
+
+// Danh sách độc lập từ mô-đun nguồn để kiểm loader, bộ lọc và đóng gói.
+fs.writeFileSync('tests/expected-expansions.json',JSON.stringify(Object.fromEntries([3,4,5].map(b=>[b,catalog.filter(p=>p.batch===b).map(p=>p.id).sort()]).filter(([,ids])=>ids.length)),null,2)+'\n');

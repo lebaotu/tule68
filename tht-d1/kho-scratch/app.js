@@ -96,14 +96,15 @@ const meta = (p) =>
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
 const dotTwo = (p) => p.batch === 2;
+const expansion = (p) => p.batch >= 2;
 const batchLabels = { sample: 'Mẫu đã duyệt', 1: 'Đợt 1', '1b': 'Đợt 1b' };
-const statusLabel = (p) => (dotTwo(p) ? 'Đợt 2' : batchLabels[completionBatch.get(p.id)] ?? 'Bài cũ');
+const statusLabel = (p) => (expansion(p) ? 'Đợt ' + p.batch : batchLabels[completionBatch.get(p.id)] ?? 'Bài cũ');
 const matchesScope = {
   all: () => true,
   sample: (p) => completionBatch.get(p.id) === 'sample',
   round: (p) => ['1', '1b'].includes(completionBatch.get(p.id)),
   dot2: (p) => dotTwo(p),
-  legacy: (p) => !completionBatch.has(p.id) && !dotTwo(p),
+  legacy: (p) => !completionBatch.has(p.id) && !expansion(p),
 };
 const doneCount = catalog.length - catalog.filter(matchesScope.legacy).length;
 $('[data-scope="all"]').textContent = `Tất cả · ${doneCount}/${catalog.length} đã hoàn thiện`;
@@ -111,6 +112,16 @@ $('[data-scope="sample"]').textContent = 'Mẫu đã nâng cấp · ' + catalog.
 $('[data-scope="round"]').textContent = 'Đợt 1 và 1b · ' + catalog.filter(matchesScope.round).length;
 $('[data-scope="legacy"]').textContent = 'Bài cũ · ' + catalog.filter(matchesScope.legacy).length;
 $('[data-scope="dot2"]').textContent = 'Đợt 2 · ' + catalog.filter(dotTwo).length;
+// Add a scope only when that expansion batch contains actual lessons.
+for (const batch of [...new Set(catalog.filter(p => p.batch > 2).map(p => p.batch))].sort()) {
+  const key = 'dot' + batch;
+  matchesScope[key] = p => p.batch === batch;
+  const button = document.createElement('button');
+  button.dataset.scope = key;
+  button.setAttribute('aria-pressed', 'false');
+  button.textContent = 'Đợt ' + batch + ' · ' + catalog.filter(matchesScope[key]).length;
+  $('[data-scope="dot2"]').parentNode.append(button);
+}
 const scopes = document.querySelectorAll('[data-scope]');
 for (const button of scopes)
   button.onclick = () => {

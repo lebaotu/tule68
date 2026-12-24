@@ -16,8 +16,11 @@ for (const f of [
   'catalog.js',
   'criteria.js',
   'dot2.js',
+  'dot3.js',
 ])
   load(f);
+const expectedExpansion=JSON.parse(read('tests/expected-expansions.json'));
+assert.deepEqual(Object.fromEntries([...new Set(catalog.filter(p=>p.batch>2).map(p=>p.batch))].map(b=>[b,catalog.filter(p=>p.batch===b).map(p=>p.id).sort()])),expectedExpansion);
 const pilot = new Set('S002 S059 S102 S152 S207 S253 S305 S352 S410 S460'.split(' '));
 const plan = read('KE_HOACH_500.md')
   .split('\n')
@@ -89,7 +92,7 @@ for (const [code, o] of Object.entries(objects))
 if (typeof standIns !== 'undefined')
   for (const [code, o] of Object.entries(standIns))
     o.poses.forEach((svg, i) =>
-      assert.equal(read('do-hoa/pixar3d/dot-2/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg.trim(), code),
+      assert.equal(read('do-hoa/pixar3d/' + (o.dir || 'dot-2') + '/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg.trim(), code),
     );
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
@@ -287,9 +290,11 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     }
   });
   // Mô phỏng riêng kích thước trang phục, ghi nhận yêu cầu phát âm và nét vẽ.
-  if (p.id === 'S051' || p.id === 'S401')
-    r.targets[p.id === 'S051' ? 1 : 3].renderer = {
+  if (['S051','S401','S069','S085'].includes(p.id))
+    for(const idx of p.id==='S085'?[1,3,4]:[p.id==='S401'?3:1])r.targets[idx].renderer = {
       getCurrentSkinSize: () => [80, 80],
+      getFencedPositionOfDrawable: (_,xy)=>xy,
+      updateDrawablePosition() {},updateDrawableVisible() {},updateDrawableSkinId() {},destroyDrawable(){},
       updateDrawableDirectionScale() {},
       updateDrawableEffect() {},
     };
@@ -312,6 +317,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       getBoundsForBubble: () => ({ left: -20, right: 20, top: 20, bottom: -20 }),
       getNativeSize: () => [480, 360],
       getCurrentSkinSize: () => [40, 24],
+      getFencedPositionOfDrawable:(_,xy)=>xy,
+      getDrawableOrder:()=>0,setDrawableOrder:()=>0,
+      updateDrawableVisible(){},updateDrawableEffect(){},updateDrawableDirectionScale(){},
       updateDrawablePosition() {},
       destroyDrawable() {},
       destroySkin() {},
@@ -556,7 +564,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             x: a.x,
             y: a.y,
             dir: a.direction,
-            otherY: b?.y,
+            otherY: b?.y, size:a.size, otherSize:b?.size, thirdSize:c?.size, fourthWear:d?.currentCostume+1,
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             thirdVisible: Number(c?.visible),
@@ -599,6 +607,12 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               if (step.drag) {
                 for (const xy of step.drag) pointer(xy[0],xy[1],true);
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
+              } else if(step.point) {
+                const [px,py]=step.point;
+                const targets=r.targets.filter(t=>!t.isStage && t.visible && t.getName()===step.name);
+                targets.sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py));
+                assert(targets[0]&&Math.hypot(targets[0].x-px,targets[0].y-py)<30,p.id+' point target '+step.name);
+                click(targets[0],12);
               } else if(step.delay!==undefined) {
                 tick(Math.ceil(step.delay*1000/34));
               } else if(step.flagUntil) {
@@ -707,7 +721,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         x: a.x,
         y: a.y,
         dir: a.direction,
-        otherY: b?.y,
+        otherY: b?.y, size:a.size, otherSize:b?.size, thirdSize:c?.size, fourthWear:d?.currentCostume+1,
         other: b?.x,
         wear: a.currentCostume + 1,
         back: stage.currentCostume + 1,
@@ -1083,7 +1097,7 @@ async function check(p) {
   const bytes = variants.map((_, i) => pack(p, i));
   const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
   if (p.n) {
-    const token = p.batch === 2 ? /\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/g : /\(([a-z0-9-]+)\)/g;
+    const token = p.batch >= 2 ? /\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/g : /\(([a-z0-9-]+)\)/g;
     assert.deepEqual(
       Array.from(row[6].matchAll(token), (m) => '@' + (m[1] || m[2])),
       pixarArt[p.id][0].filter((name) => name.startsWith('@')),
