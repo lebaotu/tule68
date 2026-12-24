@@ -28,7 +28,20 @@ const modules=fs.readdirSync('tools').filter(f=>/^dot[3-5][ab]-lessons\.cjs$/.te
 const lessons=modules.flatMap(f=>require('./'+f)(helpers));
 assert(all.filter(id=>fs.existsSync('data/'+id+'.js')).every(id=>lessons.some(l=>l.id===id)),'Không được làm mất bài đã có trên nhánh ứng viên');
 const bounds=[[],[8,15],[15,28],[25,45],[40,75],[60,120]],scale=[[],[4,18],[4,25],[5,35],[5,45],[5,60]];
+const dial='<svg xmlns="http://www.w3.org/2000/svg" width="146" height="146" viewBox="0 0 146 146"><circle cx="73" cy="73" r="70" fill="#fffbef" stroke="#244969" stroke-width="4"/>'+Array.from({length:12},(_,i)=>{let n=i+1,a=n*Math.PI/6;return '<text x="'+(73+57*Math.sin(a)).toFixed(2)+'" y="'+(73-57*Math.cos(a)+4).toFixed(2)+'" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="11" fill="#244969">'+n+'</text>'}).join('')+'</svg>';
 const newTemps={
+ '@hai-vach':{w:180,h:140,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140"><path d="M30 20H147" stroke="#943e26" stroke-width="4" stroke-dasharray="5 3"/><path d="M30 120H147" stroke="#244969" stroke-width="4" stroke-dasharray="5 3"/><rect x="146" y="6" width="33" height="22" rx="4" fill="#fff5d9"/><rect x="146" y="106" width="33" height="22" rx="4" fill="#e2f5fc"/><text x="162" y="21" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#943e26">50</text><text x="162" y="121" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#244969">-50</text></svg>'
+ ]},
+ '@mat-dong-ho':{w:146,h:146,dir:'dot-3',poses:[dial]},
+ '@moc-phai':{w:56,h:88,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="88" viewBox="0 0 56 88"><path d="M28 8V80" stroke="#37485b" stroke-width="5"/><path d="M28 10L52 23L28 37Z" fill="#da824d" stroke="#623b25" stroke-width="2"/><circle cx="28" cy="44" r="6" fill="#da824d"/></svg>',
+ '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="88" viewBox="0 0 56 88"><path d="M28 8V80" stroke="#37485b" stroke-width="5"/><path d="M28 10L52 23L28 37Z" fill="#b95e3f" stroke="#623b25" stroke-width="2"/><circle cx="28" cy="44" r="6" fill="#b95e3f"/></svg>'
+ ]},
+ '@kim-gio':{w:120,h:120,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="6" fill="#244969"/><path d="M61 60H108L92 49M108 60L92 71" stroke="#244969" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+ '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="6" fill="#ad532b"/><path d="M61 60H108L92 49M108 60L92 71" stroke="#ad532b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+ ]},
  '@may':{w:120,h:70,dir:'dot-3',poses:[
  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70"><path d="M25 60Q5 52 11 34Q15 21 35 25Q38 6 59 8Q82 5 88 27Q110 23 113 44Q111 61 92 61Z" fill="#dcebf1" stroke="#648ba0" stroke-width="3"/></svg>',
  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70"><path d="M25 60Q5 52 11 34Q15 21 35 25Q38 6 59 8Q82 5 88 27Q110 23 113 44Q111 61 92 61Z" fill="#92b9ce" stroke="#648ba0" stroke-width="3"/></svg>'

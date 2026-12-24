@@ -567,7 +567,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherY: b?.y, size:a.size, otherSize:b?.size, thirdSize:c?.size, fourthWear:d?.currentCostume+1,
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
-            thirdVisible: Number(c?.visible),
+            thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
             thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,

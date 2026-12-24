@@ -22,3 +22,18 @@ S063 cần rèm kín toàn khung 164×136, không có lỗ trong khi đóng; hai
 | hoa | Hoa | 80×80 | 40, 40 | Nụ/Nở | S113 | Dùng tạm Đợt 2 |
 
 Mây phải có vùng hình kín, bấm được ở tâm, không che giọt nước lúc rơi. Phao là nút tín hiệu dài; các tín hiệu nhóm 3 hiện bằng biến, chữ, vị trí, trang phục và độ trễ thật, không tạo âm thanh.
+
+## Checkpoint 3 — nhóm 5/6
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| kim-gio | Kim giờ | 120×120 | 60,60 | Kim hướng phải ở hướng Scratch 90°, Hai đổi màu | S213 | Tạm, chờ M |
+| mat-dong-ho | Mặt đồng hồ | 146×146 | 73,73 | Mặt số 1–12 tĩnh, kim độc lập | S213 | Tạm, chờ M |
+| moc-phai | Mốc phải | 56×88 | 28,44 | Cờ phải phân biệt mốc vàng bên trái | S226 | Tạm, chờ M |
+| hai-vach | Hai vạch | 180×140 | 90,70 | Hai vạch ngang y=±50, nhãn số, nền trong | S285 | Tạm, chờ M |
+| qua | Quả | Giữ khung Đợt 2 | Giữ tâm | Nút chọn số quả | S220 | Dùng tạm Đợt 2 |
+| sach | Sách | Giữ khung Đợt 2 | Giữ tâm | Nút chọn số trang | S245 | Dùng tạm Đợt 2 |
+| hoa | Hoa | 80×80 | 40,40 | Dấu chạm, ba bông tương đương | S263, S295 | Dùng tạm Đợt 2 |
+| nuoc, binh | Giọt nước, Bình | Giữ khung Đợt 2 | Giữ tâm | Tay kéo mực và bình, vạch ngưỡng độc lập | S285 | Dùng tạm Đợt 2 |
+
+Mặt đồng hồ không xoay cùng kim; tâm đồng nhất. Kim mặc định hướng phải là 90°, 0° hướng lên. Hai vạch phải nằm đúng tọa độ Scratch ±50, không cản kéo. Mốc phải phân biệt rõ với mốc trái, giữ gốc mốc ở tâm kéo. Ba Hoa S295 phải có vùng bấm độc lập tại x=-110,0,110, y=65; không trùm monitor.

@@ -81,6 +81,8 @@ const spec = {
   set: ['data_setvariableto', 'đặt %1 thành %2', '#VARIABLE', 'VALUE'],
   add: ['data_changevariableby', 'thay đổi %1 một lượng %2', '#VARIABLE', 'VALUE'],
   item: ['data_itemoflist', 'phần tử thứ %1 của %2', 'INDEX', '#LIST'],
+  contains: ['data_listcontainsitem', '%2 chứa %1?', 'ITEM', '#LIST'],
+  replace: ['data_replaceitemoflist', 'thay phần tử %1 bằng %2 trong %3', 'INDEX', 'ITEM', '#LIST'],
   length: ['data_lengthoflist', 'kích thước của %1', '#LIST'],
   define: ['procedures_definition', 'định nghĩa %1', 'custom_block'],
   call: ['procedures_call', '%1', 'procedure'],

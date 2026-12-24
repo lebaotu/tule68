@@ -68,3 +68,29 @@ Mây ở tệp mới Đợt 3 (120×70, tâm60,35); giữ nguyên tệp Phao, R�
 - GUI Chromium Scratch GUI 5.3.0: 38 ca đúng/đối chứng và 10 ca bản lỗi từ chương trình thực trên sân khấu; dùng kéo, giữ/thả, bấm, chờ thật và điểm chạm bản sao. Đã xem ảnh kết quả cả mười bài. S163 sửa điểm chân cờ để nối thật với nét, kiểm độ dài thay số frame (GUI phát nhiều sự kiện hơn VM); S145 sửa bố cục để đủ 9 hàng và lời báo; S185 chọn cạnh bằng sáu bản sao; S195 thu gọn monitor, kiểm đủ 4 hàng, kết quả viền không bị che. Các ca sửa đã chạy lại.
 - Chromium `PRINT_GROUPS=2,3 EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":20}' python3 tests/print.py chromium`: exit 0, 200 trang (80 nền, 80 đợt 2, 40 đợt 3; HS/GV sáng/tối). S145 từng tràn một dòng, đã rút gọn logic, kiểm lại đủ đúng 10 trang/nhóm/biến thể. Ba ZIP của phạm vi Đợt 3, lọc, tìm kiếm, tải lẻ và bố cục 390px đạt; không hạ tiêu chuẩn.
 - WebKitGTK, máy phòng Tin và bản in vật lý chưa thử; đồ họa M chưa nghiệm thu. Dựng mẫu Blockly độc lập 3 bài và kiểm toàn lô phiếu thực hiện khi đủ 50. Không gộp main.
+
+# Checkpoint 3 · 30/50 (nhóm 5 và 6)
+
+Nền ứng viên: `6837dec63fb7d2649353c25c483a95f5cd4edef0` (220 bài đã kiểm). Main phát hành 200 bài qua PR63 tại `82ad7570b952afbde9d9b1278ac468663e228c1d`; Đợt 3A mới 30/50, chưa phát hành phần dở. Theo ủy quyền mới của thầy Tú 19:33 ngày 24/12, D phát hành mỗi lô đủ 50 sau nghiệm thu toàn lô.
+
+| Mã | Khối | Cơ chế, kết quả kiểm |
+|---|---:|---|
+| S213 | 15 | Chỉnh giờ +3 và tiến +1, dùng chia dư 12; 12→1, 3→4, 9→10; kim riêng quay góc đúng trên mặt số tĩnh. |
+| S220 | 23 | Chọn 7/8/9 quả; trừ từng giỏ 3, đếm giỏ đầy, rời 1/2/0; không âm và hiện kết quả. |
+| S226 | 45 | Kéo hai mốc riêng; 2 hoặc 4 phần, tính khoảng giữa và vẽ phần+1 vạch thật. Mốc trái -90/phải 120 cho bước 105 (3 vạch); -120/60 cho 45 (5 vạch); kéo cả hai -60/150 cho 105 (3 vạch). Cờ xanh đưa mốc về vị trí gốc, Bút về chỗ nút sau vẽ. |
+| S235 | 51 | Chọn ba chữ số độc lập; duyệt i,j và k=6-i-j; không cho 0 đứng đầu. 0/2/7 cho 720 và 4 hoán vị, 1/4/9 cho 941 và 6 hoán vị, 0/4/7 cho 740. Danh sách hiển thị đủ sáu hàng. |
+| S245 | 61 | Chọn hạn 3/5/7 và trang 11/14/17; đếm ngày rảnh theo lịch [1,3,4,6,7], chia nguyên, dồn dư vào ngày đầu; 6+5, 6+4+4, 5+3+3+3+3. Nút và đủ năm hàng không bị che. |
+| S263 | 14 | Bướm theo chuột, dấu Hoa ở điểm cánh phải Ong, chỉ hiện khi tâm Bướm gần điểm đó dưới 22 bước. GUI so sát và xa, rời thì dấu ẩn. Dùng cảm biến khoảng cách thay cho nhận diện pixel toàn bộ hai cánh. |
+| S270 | 26 | Chọn thẻ 2..5; chia dư 2 và tra danh sách đã dùng. Chẵn mới, lẻ không qua, dùng thẻ lại không thêm; thẻ hợp lệ ẩn, Cửa chọn thẻ kế. |
+| S276 | 30 | Kéo xe, chỉ cộng khi x trước âm và x sau không âm. Qua trái→phải một lần, trái→trái không cộng, qua hai lượt, đi lùi không cộng. |
+| S285 | 48 | Tay kéo mực dọc bình, thật sự mở dưới -50 và tắt từ 50; giữ trạng thái vùng giữa. Hai vạch tĩnh đúng y=±50, ca bật→25 còn bật, đạt 65 tắt, chưa xuống thấp không bật, hai lượt bật. |
+| S295 | 65 | Ba bông ở (-110,65), (0,65), (110,65), nhận bấm trực tiếp. Lưu múi thời gian theo từng bông, chờ 3 giây mới thu lại; bông khác độc lập, bảng sẵn/chờ cập nhật đều. Kiểm bấm lại sớm và sau 3,5 giây, bấm bông thứ ba. |
+
+Tài nguyên tạm mới kim-gio/mat-dong-ho/moc-phai/hai-vach, hình M hoàn thiện theo [manifest](../../../do-hoa/BANG_VAT_THE_TAM_DOT_3.md). Không tạo âm thanh. Thêm hai opcode Scratch nguyên bản cho tra danh sách và thay phần tử; không đổi 220 data cũ.
+
+## Kiểm thử checkpoint 3
+
+- `node vat-the.cjs --check`, `node test.cjs` (không ghi khung): exit 0, 230/230 bài, 2.921 điều kiện, 278 lỗi cài sẵn lộ; riêng 10 bài mới 129 điều kiện, 10 lỗi. Weak/repeated/quiet/failed rỗng. So nội dung JSON frames cũ: 220/220 không đổi, thêm đúng 10; git diff các data cũ rỗng.
+- Scratch GUI 5.3.0 Chromium: 34 ca đúng/đối chứng và 10 ca bản lỗi bằng chuột và thời gian thực, đã xem ảnh đầu/cuối. S213 bổ sung mặt số tĩnh; S226 tách monitor khỏi nút, đặt lại mốc và Bút; S235 hiện đủ 6 hoán vị, S245 hiện đủ 5 ngày rảnh và di chuyển nút không bị monitor che; S270 chuyển bảng đã dùng khỏi cửa; S285 vạch tĩnh đúng y±50; S295 bảng không che bông thứ ba, tránh chụp giữa hai lần bấm nhằm kiểm đúng cửa sổ 3 giây, ca bấm lại sau 3,5 giây. Tất cả ca sau sửa đều chạy lại.
+- Chromium `PRINT_GROUPS=4,5 EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":30}' python3 tests/print.py chromium`: exit 0, 200 trang A4 nhóm 5/6 (80 nền, 80 Đợt 2, 40 mới), HS/GV sáng/tối; kiểm 3 biến thể ZIP, lọc và tìm.
+- Chưa test WebKitGTK, máy phòng Tin, máy in thật; đồ họa M tạm. Còn 20 bài 3A. Sau đủ 50: hồi quy 250, kiểm 1000 A4, kiểm GUI toàn lô, dựng Blockly ba cảnh mẫu độc lập rồi phát hành PR đúng SHA vào main và kiểm Pages.
