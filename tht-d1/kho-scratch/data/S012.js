@@ -91,7 +91,7 @@ makeLesson("S012", {
     "other": 18,
     "otherY": 20
   },
-  "hint": "Lệch độ cao:Đổi độ cao cánh phải từ 20 thành âm 20.",
+  "hint": "Lệch độ cao:Đổi độ cao cánh trái từ 20 thành âm 20.",
   "positions": [
     [
       -80,

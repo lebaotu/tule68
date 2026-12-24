@@ -107,7 +107,7 @@ makeLesson("S062", {
     "x": -40,
     "startX": -40
   },
-  "hint": "Thiếu một chữ:Đổi số lần hiện chữ từ 2 thành 1.",
+  "hint": "Thiếu một chữ:Đổi lần gán chữ thứ hai từ 2 thành 1.",
   "positions": [
     [
       -40,
