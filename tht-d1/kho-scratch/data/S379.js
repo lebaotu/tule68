@@ -1,153 +1,156 @@
 makeLesson("S379", {
   "scripts": [
     [
-      1,
-      [
-        "flag"
-      ],
-      [
-        "go",
-        40,
-        -80
-      ]
-    ],
-    [
       0,
       [
         "flag"
       ],
       [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Giỏ",
-        0
-      ],
-      [
-        "set",
-        "Nước",
-        0
-      ],
-      [
-        "set",
-        "Vạch",
-        2
-      ],
-      [
-        "say",
-        "Hứng ngọc"
-      ]
-    ],
-    [
-      2,
-      [
-        "click"
-      ],
-      [
-        "add",
-        "Giỏ",
-        1
-      ]
-    ],
-    [
-      1,
-      [
-        "click"
-      ],
-      [
-        "add",
-        "Nước",
-        1
-      ],
-      [
-        "go",
-        40,
+        "loop",
         [
-          "+",
-          -80,
           [
-            "×",
+            "go",
             [
-              "var",
-              "Nước"
+              "mx"
             ],
-            40
+            -100
           ]
         ]
       ]
     ],
     [
-      0,
+      2,
       [
-        "click"
+        "flag"
       ],
       [
-        "either",
+        "set",
+        "Giỏ",
+        0
+      ],
+      [
+        "set",
+        "Nước",
+        0
+      ],
+      [
+        "go",
+        80,
+        130
+      ],
+      [
+        "until",
         [
-          "=",
+          "hoặc",
           [
-            "var",
-            "Giỏ"
+            ">",
+            [
+              "var",
+              "Giỏ"
+            ],
+            2
           ],
-          0
-        ],
-        [
           [
-            "say",
-            "Chưa hứng"
+            ">",
+            [
+              "var",
+              "Nước"
+            ],
+            1
           ]
         ],
         [
           [
-            "set",
-            "Khóa",
-            1
+            "go",
+            [
+              "-",
+              0,
+              [
+                "pos"
+              ]
+            ],
+            130
+          ],
+          [
+            "glide",
+            1.2,
+            [
+              "pos"
+            ],
+            -100
           ],
           [
             "either",
             [
               "<",
               [
-                "var",
-                "Giỏ"
+                "distance",
+                "Giỏ sao"
               ],
-              3
+              25
             ],
             [
               [
-                "say",
-                "Thiếu"
+                "add",
+                "Giỏ",
+                1
               ]
             ],
             [
               [
-                "either",
+                "add",
+                "Nước",
+                1
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          ">",
+          [
+            "var",
+            "Giỏ"
+          ],
+          2
+        ],
+        [
+          [
+            "say",
+            "Qua màn"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Ngập"
+          ]
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "loop",
+        [
+          [
+            "go",
+            40,
+            [
+              "+",
+              -80,
+              [
+                "×",
                 [
-                  "<",
-                  [
-                    "var",
-                    "Nước"
-                  ],
-                  [
-                    "var",
-                    "Vạch"
-                  ]
+                  "var",
+                  "Nước"
                 ],
-                [
-                  [
-                    "say",
-                    "Qua màn"
-                  ]
-                ],
-                [
-                  [
-                    "say",
-                    "Ngập"
-                  ]
-                ]
+                40
               ]
             ]
           ]
@@ -155,61 +158,58 @@ makeLesson("S379", {
       ]
     ],
     [
-      2,
+      0,
       [
         "flag"
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Giỏ",
-    "Nước",
-    "Vạch"
+    "Nước"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         1,
-        5
+        5,
+        2,
+        2,
+        1
       ],
       "kind": "condition",
       "wrong": [
-        "set",
-        "Vạch",
-        1
+        "<",
+        [
+          "distance",
+          "Giỏ sao"
+        ],
+        5
       ]
     }
   ],
   "count": 1,
   "tests": {
     "Giỏ": 3,
-    "Nước": 1,
-    "Vạch": 2,
-    "Khóa": 1,
+    "Nước": 0,
     "say": "Qua màn",
-    "x": -30,
-    "y": 20,
-    "startX": -30,
-    "otherY": -40
+    "otherY": -80
   },
-  "hint": "Vạch ngập sớm:Đổi vạch ngập từ 2 thành 1.",
+  "hint": "Vùng hứng quá nhỏ:Đổi khoảng cách 25 thành 5.",
   "positions": [
     [
       -30,
-      20
+      -100
     ],
     [
       40,
       -80
     ],
     [
-      110,
-      40
+      80,
+      130
     ]
   ],
   "upright": true,
@@ -227,83 +227,129 @@ makeLesson("S379", {
     "mode": "gesture",
     "target": 0,
     "taps": 1,
-    "guide": "Bấm Ngọc để hứng, bấm Giọt nước nếu bỏ lỡ. Ba ngọc và một giọt thì qua màn. Hai ngọc thì thiếu. Bấm Giỏ sao khi chưa hứng thì được nhắc. Nước tới vạch thì ngập.",
+    "guide": "Ngọc tự rơi luân phiên hai phía. Di chuyển con trỏ để đưa giỏ ngay dưới Ngọc khi chạm đáy; hứng được cộng 1, bỏ lỡ làm nước dâng. Hứng đủ 3 trước khi bỏ lỡ 2 thì qua màn; nếu nước lên vạch thì ngập. Cờ xanh chơi lại.",
     "call": "Qua màn khi giỏ đủ trước lúc ngập",
     "alt": 4,
     "gestures": [
       {
-        "kind": "clicks",
+        "kind": "timeline",
         "steps": [
           {
-            "actor": 2
+            "mouse": [
+              -70,
+              -100
+            ]
           },
           {
-            "actor": 2
+            "waitVar": {
+              "Giỏ": 1
+            }
           },
           {
-            "actor": 2
+            "mouse": [
+              70,
+              -100
+            ]
           },
           {
-            "actor": 1
+            "waitVar": {
+              "Giỏ": 2
+            }
           },
           {
-            "actor": 0
+            "mouse": [
+              -70,
+              -100
+            ]
+          },
+          {
+            "waitVar": {
+              "Giỏ": 3
+            }
+          }
+        ],
+        "expect": {
+          "Giỏ": 3,
+          "Nước": 0,
+          "say": "Qua màn",
+          "otherY": -80
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "mouse": [
+              0,
+              -100
+            ]
+          },
+          {
+            "waitVar": {
+              "Nước": 1
+            }
+          },
+          {
+            "mouse": [
+              70,
+              -100
+            ]
+          },
+          {
+            "waitVar": {
+              "Giỏ": 1
+            }
+          },
+          {
+            "mouse": [
+              -70,
+              -100
+            ]
+          },
+          {
+            "waitVar": {
+              "Giỏ": 2
+            }
+          },
+          {
+            "mouse": [
+              70,
+              -100
+            ]
+          },
+          {
+            "waitVar": {
+              "Giỏ": 3
+            }
           }
         ],
         "expect": {
           "Giỏ": 3,
           "Nước": 1,
-          "Vạch": 2,
-          "Khóa": 1,
           "say": "Qua màn",
-          "x": -30,
-          "y": 20,
-          "startX": -30,
           "otherY": -40
         }
       },
       {
-        "kind": "clicks",
+        "kind": "timeline",
         "steps": [
           {
-            "actor": 2
+            "mouse": [
+              0,
+              -100
+            ]
           },
           {
-            "actor": 2
-          },
-          {
-            "actor": 0
-          }
-        ],
-        "expect": {
-          "Giỏ": 2,
-          "Nước": 0,
-          "Vạch": 2,
-          "Khóa": 1,
-          "say": "Thiếu",
-          "x": -30,
-          "y": 20,
-          "startX": -30,
-          "otherY": -80
-        }
-      },
-      {
-        "kind": "clicks",
-        "steps": [
-          {
-            "actor": 0
+            "waitVar": {
+              "Nước": 2
+            }
           }
         ],
         "expect": {
           "Giỏ": 0,
-          "Nước": 0,
-          "Vạch": 2,
-          "Khóa": 0,
-          "say": "Chưa hứng",
-          "x": -30,
-          "y": 20,
-          "startX": -30,
-          "otherY": -80
+          "Nước": 2,
+          "say": "Ngập",
+          "otherY": 0
         }
       }
     ]

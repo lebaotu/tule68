@@ -1,6 +1,16 @@
 makeLesson("S411", {
   "scripts": [
     [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
       0,
       [
         "flag"
@@ -14,7 +24,7 @@ makeLesson("S411", {
         "loop",
         [
           [
-            "either",
+            "if",
             [
               "pressed"
             ],
@@ -26,29 +36,21 @@ makeLesson("S411", {
                   "my"
                 ]
               ]
+            ]
+          ],
+          [
+            "if",
+            [
+              ">",
+              [
+                "height"
+              ],
+              0
             ],
             [
               [
-                "either",
-                [
-                  ">",
-                  [
-                    "height"
-                  ],
-                  0
-                ],
-                [
-                  [
-                    "say",
-                    "Ngày"
-                  ]
-                ],
-                [
-                  [
-                    "say",
-                    "Còn đêm"
-                  ]
-                ]
+                "send",
+                "Nắng"
               ]
             ]
           ]
@@ -58,19 +60,12 @@ makeLesson("S411", {
     [
       1,
       [
-        "flag"
-      ]
-    ],
-    [
-      2,
+        "receive",
+        "Nắng"
+      ],
       [
-        "flag"
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
+        "wear",
+        "Hai"
       ]
     ]
   ],
@@ -80,21 +75,19 @@ makeLesson("S411", {
   "bugs": [
     {
       "path": [
-        0,
+        1,
         3,
         1,
-        0,
-        3,
-        0,
+        1,
         1
       ],
       "kind": "condition",
       "wrong": [
-        "<",
+        ">",
         [
           "height"
         ],
-        0
+        100
       ]
     }
   ],
@@ -103,10 +96,9 @@ makeLesson("S411", {
     "x": -40,
     "y": 40,
     "startX": -40,
-    "say": "Ngày",
-    "wear": 1
+    "otherWear": 2
   },
-  "hint": "Dưới mốc:Đổi vượt chân trời thành còn ở dưới.",
+  "hint": "Mốc quá cao:Đổi mốc 0 thành 100.",
   "positions": [
     [
       -40,
@@ -136,7 +128,7 @@ makeLesson("S411", {
     "mode": "gesture",
     "target": 0,
     "taps": 1,
-    "guide": "Giữ mặt trời kéo dọc. Thả ở y 40, trên chân trời, thì mặt trời nói ngày. Thả ở y -20 thì còn đêm. Mức 1 hết khối nên mầm không nói hộ và không đổi trang phục.",
+    "guide": "Giữ mặt trời kéo dọc. Khi lên qua đường chân trời, mầm đổi sang dáng hướng về nắng và giữ dáng đến khi bấm cờ xanh. Nếu chưa vượt mốc, mầm vẫn ở dáng ban đầu.",
     "call": "Hiện khoảnh khắc bắt đầu ngày",
     "alt": 4,
     "gestures": [
@@ -160,8 +152,7 @@ makeLesson("S411", {
           "x": -40,
           "y": 40,
           "startX": -40,
-          "wear": 1,
-          "say": "Ngày"
+          "otherWear": 2
         }
       },
       {
@@ -184,8 +175,30 @@ makeLesson("S411", {
           "x": -40,
           "y": -20,
           "startX": -40,
-          "wear": 1,
-          "say": "Còn đêm"
+          "otherWear": 1
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            -40,
+            -50
+          ],
+          [
+            -40,
+            40
+          ],
+          [
+            -40,
+            -20
+          ]
+        ],
+        "expect": {
+          "x": -40,
+          "y": -20,
+          "startX": -40,
+          "otherWear": 2
         }
       }
     ]
