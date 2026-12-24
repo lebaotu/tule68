@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394'}
+D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -957,6 +957,11 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     path=page.evaluate('window.penLines')
                     assert len(path)>3 and abs(path[-1][-2]+20)<0.11 and abs(path[-1][-1])<0.11,(code,path)
                     assert any(line[-1]>10 for line in path) and any(line[-1]<-10 for line in path),(code,path)
+                if code=='S434':
+                    lines=page.evaluate('window.penLines')
+                    a,b=gesture['expect']['A'],gesture['expect']['B']
+                    expected=[[-85,-65,85,-65],[-55,-65,-55,-65+22*a],[55,-65,55,-65+22*b]]
+                    assert len(lines)==3 and all(all(abs(float(x)-y)<0.11 for x,y in zip(l,e)) for l,e in zip(lines,expected)),(code,lines)
                 if code=='S062' and gesture['expect'].get('Chữ')==2:
                     log=said()
                     assert log.index('Tin') < log.index('Tin học'), (code,log)
@@ -966,11 +971,22 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
 
 def run_d2b(code):
     g,names=d2b_contract(code)
+    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S012','S062','S212'}:
+        set_fullscreen(False)
+        load(tmp.name+f'/{code}-1-canh-mau.sb3')
+        shot(code,'starter')
+        assemble(page, code)
+        shot(code,'blocks')
+        for j,gesture in enumerate(g):
+            d2b_trial(code,gesture,names)
+            shot(code,f'assembled-{j+1}')
+            print(code,'starter rebuilt trial',j+1,'OK',flush=True)
+        set_fullscreen(False)
     load(tmp.name+f'/{code}-2-hoan-chinh.sb3')
     for i,gesture in enumerate(g):
         d2b_trial(code,gesture,names,shot_mid=i==0)
         if i==0:shot(code,'result')
-        elif code in {'S244','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394'}:
+        elif code in {'S244','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}:
             page.wait_for_timeout(200);shot(code,f'alt-{i+1}')
         print(code,'trial',i+1,'OK',flush=True)
     load(tmp.name+f'/{code}-3-tim-loi.sb3')

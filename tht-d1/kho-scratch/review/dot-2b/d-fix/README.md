@@ -95,3 +95,27 @@ Nền checkpoint 3: `d586cf211605a31c8e24f6e41d35ab85a70c54bb`. 10 bài mới ư
 
 ### Tiếp theo
 Nhóm 9–10: S412 S419 S426 S434 S444 S462 S472 S482 S491 S498. Sau sửa đủ 50, chạy VM/GUI/phiếu sáng tối toàn lô, dựng lại 3 cảnh mẫu tương ứng S012/S062/S212 theo phiên bản đã sửa. Mở PR riêng vào nhánh Grok 2B, chờ Tú duyệt/gộp.
+
+## Checkpoint 5 — 50/50, nhóm 9–10 (24/12/2026)
+Nền checkpoint 4: `7125bdd294303bbbccd3d635cda4656697041d73`. Hoàn thiện 10 bài còn lại, không thêm âm thanh.
+
+| Mã | Cơ chế đã sửa | Khối |
+|---|---|---:|
+| S412 | Từng lần đặt thước dài 3, dời dọc cạnh bàn, đếm gang trọn và phần dư, chặn lần thừa | 14 |
+| S419 | Chọn 3/5 giọt, bay hơi theo nhịp nửa giây, lá đổi dáng và giọt biến mất | 28 |
+| S426 | Chia từng quả sang hai bên, ghép từng đôi thực, bảng chấm và số quả lẻ | 39 |
+| S434 | Kéo thẻ chọn A/B và 3/5 ô, đổi đơn vị 1/2, dựng hai cột từ vạch gốc chung | 71 |
+| S444 | Kéo bàn, đổi ngang 60/120, tính giao với ba lối, vẽ đường từ cửa và ghi dãy bị chặn | 97 |
+| S462 | Cờ xanh, Thỏ đi từng bước, Rùa đếm, đọc phần vượt vạch | 15 |
+| S472 | Chọn quả 2/4/6, tính cân thử, chỉ chuyển thật nếu lệch giảm | 26 |
+| S482 | Chọn giờ mở chắn và tuyến; chạy/chờ thực, so thời gian, khóa lựa chọn đến hết lượt | 41 |
+| S491 | Chọn ngưỡng 1/2/4, duyệt dãy, tìm chuỗi dài nhất; bằng thì giữ đoạn đầu tiên | 51 |
+| S498 | Chọn điểm đón theo thứ tự tùy ý; tính giờ tới từ vị trí hiện tại; từ chối trễ/đủ ghế/đã đón; lưu giờ và ghế còn | 74 |
+
+## Nghiệm thu kỹ thuật toàn lô 2B — đã kiểm
+- 50/50 bài theo cơ chế trong kế hoạch, 5 mức đúng ngân sách khối; 3 bản SB3 mỗi bài. 10 bài cuối: 158 điều kiện VM; toàn 2B: 1.038 điều kiện VM. Hồi quy **200/200 dự án VM, 2.476 điều kiện, 248 lỗi chủ đích đều lộ**; không có `weak/repeated/quiet/failed`. `node vat-the.cjs --check` và `git diff --check` đạt. Tệp dữ liệu 40 bài đã nghiệm thu ở các checkpoint trước không đổi trong checkpoint cuối; tệp hình và danh mục kế hoạch không đổi.
+- **50/50 Scratch GUI thực**: tất cả ca tương tác khai báo từ 5 checkpoint và bản lỗi, không gán thẳng biến/toạ độ để làm kết quả. 10 bài cuối kiểm mọi phương án, gồm trường hợp biên, kết quả sai và nhiều trình tự. S434 kiểm tọa độ vạch gốc và chính xác độ dài hai nét cột bằng pen renderer. S444 có hành lang nối cửa tới ba dãy, bàn giới hạn x để chừa trục hành lang; ca 0/1/2 dãy bị chặn. S462 quan sát ở bước 1, 2 và 4. S491 ngưỡng 1 có hai đoạn dài 2, giữ đoạn bắt đầu 4 thay vì 7. S498 thử ghép 1→3 kín ghế, 2→1 trễ, đón trùng và hết ghế; bảng Dãy đủ giờ/ghế, biến Báo nhìn thấy. S472 khôi phục quả về chỗ chọn ở cờ xanh, đặt quả lên lớp trước để nhìn rõ. S434, S444, S472, S491, S498 chạy lại sau sửa bố trí hoặc kiểm thử thực. Ảnh đầu/giữa/kết quả/đối chứng/lỗi được lưu ở bộ chứng cứ kiểm.
+- **3/3 dựng cảnh mẫu thật** S012, S062, S212: mở bản 1, khẳng định tất cả sprite không có chồng lệnh, dựng bằng Scratch Blocks/Blockly từ công thức độc lập, chạy lại cả 3 ca một bài (9/9 ca). Không chép mã đáp án. Khớp các thao tác kéo đối xứng, mở sách đọc hai chữ đúng trình tự và chia 12 bánh cho 2/4/6 bạn.
+- 5 bài của PR #61 (S261, S321, S379, S411, S461): SHA blob của cả 5 trùng bản PR #61 `1141166fba77ab5453ae146933d04bff03a5719c`, chạy lại GUI đúng/sai trên bản ứng viên 2B đầy đủ, 5/5 đạt.
+- **Chromium 800 trang A4**, đủ 10 nhóm trên bản ứng viên cuối (400 trang 100 bài đã phát hành + 400 trang 100 bài đợt 2, HS/GV × sáng/tối). Kiểm số trang, nội dung/mép chữ và tải gói/tải SB3, màn nhỏ 390px. Các mã phiếu GV gọn có phạm vi riêng. Chưa thử WebKitGTK, máy lớp học không mạng, tablet vật lý hoặc in thật.
+- Giữ đúng 70 mã vật thể/88 SVG đã duyệt và 16 mã vật thể tạm của đợt 2, không can thiệp nhiệm vụ đồ họa M. Đồ họa tạm cần nghiệm thu riêng. Chưa công bố 200 bài; main vẫn 100 bài chính thức. Mở PR ứng viên 2B vào **grok/kho-scratch-dot-2b**, không vào main. Chờ Tú xem và chỉ gộp theo chỉ đạo rõ ràng.

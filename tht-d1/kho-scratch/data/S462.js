@@ -8,35 +8,37 @@ makeLesson("S462", {
       [
         "set",
         "Bước",
-        4
+        0
       ],
       [
         "set",
-        "Dài",
-        30
+        "Vượt",
+        0
       ],
       [
-        "say",
-        "Bấm bước"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
+        "go",
+        -100,
+        -20
       ],
       [
-        "set",
-        "Quãng",
+        "wait",
+        1.2
+      ],
+      [
+        "repeat",
+        4,
         [
-          "×",
           [
-            "var",
-            "Bước"
+            "dx",
+            35
           ],
           [
-            "var",
-            "Dài"
+            "send",
+            "Đếm"
+          ],
+          [
+            "wait",
+            0.6
           ]
         ]
       ],
@@ -46,37 +48,22 @@ makeLesson("S462", {
         [
           "-",
           [
-            "var",
-            "Quãng"
+            "pos"
           ],
-          100
+          20
         ]
-      ],
-      [
-        "say",
-        [
-          "join",
-          "Vượt ",
-          [
-            "var",
-            "Vượt"
-          ]
-        ]
-      ],
-      [
-        "send",
-        "Tới"
       ]
     ],
     [
       1,
       [
         "receive",
-        "Tới"
+        "Đếm"
       ],
       [
-        "wear",
-        "Hai"
+        "add",
+        "Bước",
+        1
       ]
     ],
     [
@@ -88,48 +75,44 @@ makeLesson("S462", {
   ],
   "vars": [
     "Bước",
-    "Dài",
-    "Quãng",
     "Vượt"
   ],
   "lists": {},
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         0,
-        3
+        6,
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Dài",
-        40
+        "dx",
+        30
       ]
     }
   ],
   "count": 1,
   "tests": {
     "Bước": 4,
-    "Dài": 30,
-    "Quãng": 120,
     "Vượt": 20,
-    "say": "Vượt 20",
-    "x": -40,
-    "startX": -40
+    "x": 40
   },
-  "hint": "Dài thêm một bước:Đổi mỗi bước từ 30 thành 40.",
+  "hint": "Bước ngắn:Đổi 35 thành 30.",
   "positions": [
     [
-      -40,
-      0
+      -100,
+      -20
     ],
     [
-      80,
-      16
+      105,
+      85
     ],
     [
       20,
-      -40
+      -20
     ]
   ],
   "upright": true,
@@ -144,11 +127,56 @@ makeLesson("S462", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thỏ. Bốn bước, mỗi bước dài 30. Vạch ở mốc 100. Đọc đoạn vượt quá.",
+    "taps": 1,
+    "guide": "Bấm cờ xanh. Thỏ từ x=-100 đi bốn bước, mỗi bước 35 pixel. Rùa đếm từng bước. Vạch ở x=20. Đọc độ vượt sau bước cuối. Cờ xanh bắt đầu lại.",
     "call": "Báo số bước và đoạn vượt quá",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "delay": 4.1
+          }
+        ],
+        "expect": {
+          "Bước": 4,
+          "Vượt": 20,
+          "x": 40
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "waitVar": {
+              "Bước": 2
+            }
+          }
+        ],
+        "expect": {
+          "Bước": 2,
+          "Vượt": 0,
+          "x": -30
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "waitVar": {
+              "Bước": 1
+            }
+          }
+        ],
+        "expect": {
+          "Bước": 1,
+          "Vượt": 0,
+          "x": -65
+        }
+      }
+    ]
   }
 });

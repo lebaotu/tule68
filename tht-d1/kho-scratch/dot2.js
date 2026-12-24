@@ -3666,73 +3666,73 @@ Object.assign(criteria, {
     "Đổi cộng Thu 1 thành 0."
   ],
   "S412": [
-    "Ba gang trọn được đếm dọc cạnh bàn",
-    "Phần còn lại ngắn hơn một gang",
-    "Lời nói ghi đúng số gang trọn",
-    "Một gang tay · bớt một gang",
-    "Đổi số gang lặp từ 3 thành 2 để phần dư dài hơn."
+    "Đặt một gang thực bằng mỗi lần bấm Thước",
+    "Thước dịch dọc cạnh bàn, đếm chính xác gang và phần dư",
+    "Không đặt thêm gang khi còn dưới 3",
+    "Một gang tay · bớt sai độ dài",
+    "Trừ 2 thay vì 3."
   ],
   "S419": [
-    "Mỗi giờ lấy đi đúng một giọt",
-    "Lá khô hẳn khi không còn giọt",
-    "Giờ đọc được là lúc giọt cuối biến mất",
-    "Ngày khô · quên lấy giọt",
-    "Đổi giọt mỗi giờ từ âm 1 thành 0 để lá không khô."
+    "Chọn 3 hoặc 5 giọt trước khi bật nắng",
+    "Mỗi nhịp mới giảm một giọt và tăng một giờ",
+    "Đổi dáng lá, báo đúng giờ khi hết giọt",
+    "Ngày khô · quên bay hơi",
+    "Giọt không giảm mỗi giờ."
   ],
   "S426": [
-    "Mỗi đôi lấy một quả mỗi bên",
-    "Bên nhiều hơn là bên còn quả lẻ",
-    "Hai bên bằng nhau thì không bên nào thừa",
-    "Bên nào nhiều · san đều hai bên",
-    "Đổi bên trái từ 5 thành 3 để hai bên hết quả lẻ."
+    "Từng lần bấm chia một quả về một bên",
+    "Ghép đến khi một bên hết; mỗi đôi có hai quả",
+    "Đọc quả lẻ, đúng ba trường hợp trái/phải/đều",
+    "Bên nào nhiều · quên lấy quả trái",
+    "Không trừ A khi ghép."
   ],
   "S434": [
-    "Hai cột được dựng từ cùng một ô",
-    "Độ chênh là phần cột cao hơn cột thấp",
-    "Cộng chênh với cột thấp thì khớp cột cao",
-    "Cột cao thấp · hạ ô",
-    "Đổi số bạn mỗi ô từ 2 thành 1 để hai cột thấp đi."
+    "Thẻ số theo chuột thật; đặt dữ liệu cột trái/phải",
+    "Hai cột có vạch gốc chung, số bạn tính theo ô đã chọn",
+    "Chênh tuyệt đối đúng cả hai thứ tự và bằng nhau",
+    "Cột cao thấp · bỏ tính chênh",
+    "Đặt Chênh bằng 0."
   ],
   "S444": [
-    "Dãy bị chặn được ghi lại",
-    "Số ghế thiếu bằng số dãy chặn nhân số ghế mỗi dãy",
-    "Cửa bị chặn thì mọi ghế đều không có lối ra",
-    "Bản đồ lớp · đóng một lối",
-    "Đổi lối mở đầu từ 0 thành 1 để cửa bị chặn và thêm ghế kẹt."
+    "Kéo bàn đến chỗ thực, đổi cỡ bằng thước",
+    "Kiểm cả ba lối ngang dựa vào vị trí và kích thước bàn",
+    "Vẽ lối còn thông, liệt kê dãy tắc và đếm ghế",
+    "Bản đồ lớp · bỏ chặn",
+    "Luôn coi lối thông."
   ],
   "S462": [
-    "Quãng đi bằng số bước nhân chiều dài mỗi bước",
-    "Đoạn vượt quá là phần qua mốc 100",
-    "Rùa đổi dáng khi Thỏ tới vạch",
-    "Chạm đích · dài thêm một bước",
-    "Đổi mỗi bước từ 30 thành 40 để đoạn vượt quá dài hơn."
+    "Cờ xanh thực hiện từng bước dịch chuyển",
+    "Rùa đếm đúng bốn bước, cả ở giữa lượt",
+    "Tính vượt từ tọa độ cuối trừ tọa độ vạch",
+    "Chạm đích · bước ngắn",
+    "Đổi mỗi bước 35 thành 30."
   ],
   "S472": [
-    "Quả chuyển làm một giỏ nhẹ và giỏ kia nặng thêm",
-    "Độ lệch mới nhỏ hơn thì quả đó nên chuyển",
-    "Quả quá nặng làm hai giỏ lệch thêm",
-    "Giỏ nhẹ hơn · chuyển quả nặng hơn",
-    "Đổi quả chuyển từ 2 thành 6 để độ lệch mới lớn hơn."
+    "Chọn quả nặng 2/4/6 bằng click thật",
+    "Tính độ lệch giả định khi chuyển quả",
+    "Chỉ chuyển quả thật nếu lệch nhỏ hơn ban đầu",
+    "Giỏ nhẹ hơn · chọn ngược",
+    "Đổi nhỏ hơn thành lớn hơn."
   ],
   "S482": [
-    "Thời gian đi là tổng các đoạn",
-    "Thời gian chờ được cộng thêm vào đường đang chắn",
-    "Đường phụ ngắn hơn thì xe đi vòng",
-    "Đường có chắn · đường phụ dài hơn",
-    "Đổi đường phụ từ 11 thành 16 để chờ ngắn hơn đi vòng."
+    "Chọn được giờ mở và tuyến chờ/vòng độc lập",
+    "Xe đi thật từng tuyến; thời gian chờ tính từ lúc đến chắn",
+    "So tổng thời gian với tuyến kia, chọn tốt ở từng trường hợp",
+    "Đường có chắn · quên thời gian chờ",
+    "Tổng chỉ gồm thời gian chạy."
   ],
   "S491": [
-    "Lần đo trong giới hạn được nối vào đoạn êm",
-    "Lần đo vượt giới hạn làm đoạn đang nối về không",
-    "Đoạn dài nhất giữ lại lần đo đầu của nó",
-    "Sóng êm · siết sóng",
-    "Đổi giới hạn sóng từ 2 thành 1 để đoạn êm dài nhất ngắn lại."
+    "Chọn ngưỡng 1/2/4, đọc từng giá trị danh sách",
+    "Chuỗi qua ngưỡng bị ngắt; sóng bằng ngưỡng vẫn êm",
+    "Giữ đúng cả độ dài và vị trí đầu chuỗi dài nhất",
+    "Sóng êm · lưu điểm cuối",
+    "Lưu i thay cho i - Nay + 1."
   ],
   "S498": [
-    "Điểm kịp giờ và còn ghế thì khách lên xe",
-    "Điểm trễ giờ không được đón",
-    "Số ghế còn cộng số khách đã lên thì khớp số chỗ",
-    "Xe đưa đón · siết giờ đón",
-    "Đổi hạn từ 10 thành 5 để điểm giữa bị trễ."
+    "Chọn từng điểm đón thay đổi thứ tự tuyến",
+    "Tính giờ tới theo vị trí hiện tại, không đón khi trễ/thiếu ghế hoặc lặp",
+    "Xe tới đúng điểm được chấp nhận, bảng ghi giờ và ghế còn",
+    "Xe đưa đón · quên thời gian đi",
+    "Giờ tới không cộng quãng đường."
   ]
 });

@@ -7,27 +7,32 @@ makeLesson("S426", {
       ],
       [
         "set",
-        "Khóa",
+        "Trái",
         0
       ],
       [
         "set",
-        "Trái",
-        5
+        "Phải",
+        0
       ],
       [
         "set",
-        "Phải",
-        3
+        "Đôi",
+        0
       ],
       [
-        "go",
-        -36,
-        8
+        "set",
+        "A",
+        0
       ],
       [
-        "say",
-        "Chia quả"
+        "set",
+        "B",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
       ]
     ],
     [
@@ -38,36 +43,64 @@ makeLesson("S426", {
       [
         "if",
         [
-          "=",
+          "<",
           [
-            "var",
-            "Khóa"
+            "+",
+            [
+              "var",
+              "Trái"
+            ],
+            [
+              "var",
+              "Phải"
+            ]
           ],
-          0
+          6
         ],
         [
           [
-            "set",
-            "Khóa",
+            "add",
+            "Trái",
             1
-          ],
-          [
-            "send",
-            "Ghép"
           ]
         ]
       ]
     ],
     [
-      0,
+      1,
       [
-        "receive",
-        "Ghép"
+        "click"
       ],
       [
-        "set",
-        "Đôi",
-        0
+        "if",
+        [
+          "<",
+          [
+            "+",
+            [
+              "var",
+              "Trái"
+            ],
+            [
+              "var",
+              "Phải"
+            ]
+          ],
+          6
+        ],
+        [
+          [
+            "add",
+            "Phải",
+            1
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
       ],
       [
         "set",
@@ -86,49 +119,55 @@ makeLesson("S426", {
         ]
       ],
       [
-        "repeat",
-        5,
+        "set",
+        "Đôi",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "until",
+        [
+          "hoặc",
+          [
+            "=",
+            [
+              "var",
+              "A"
+            ],
+            0
+          ],
+          [
+            "=",
+            [
+              "var",
+              "B"
+            ],
+            0
+          ]
+        ],
         [
           [
-            "if",
-            [
-              ">",
-              [
-                "var",
-                "A"
-              ],
-              0
-            ],
-            [
-              [
-                "if",
-                [
-                  ">",
-                  [
-                    "var",
-                    "B"
-                  ],
-                  0
-                ],
-                [
-                  [
-                    "add",
-                    "Đôi",
-                    1
-                  ],
-                  [
-                    "add",
-                    "A",
-                    -1
-                  ],
-                  [
-                    "add",
-                    "B",
-                    -1
-                  ]
-                ]
-              ]
-            ]
+            "add",
+            "A",
+            -1
+          ],
+          [
+            "add",
+            "B",
+            -1
+          ],
+          [
+            "add",
+            "Đôi",
+            1
+          ],
+          [
+            "push",
+            "● — ●",
+            "Dãy"
           ]
         ]
       ],
@@ -153,10 +192,6 @@ makeLesson("S426", {
                 "A"
               ]
             ]
-          ],
-          [
-            "send",
-            "Lẻ"
           ]
         ],
         [
@@ -192,76 +227,58 @@ makeLesson("S426", {
           ]
         ]
       ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Lẻ"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
-      ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Trái",
     "Phải",
+    "Đôi",
     "A",
-    "B",
-    "Đôi"
+    "B"
   ],
-  "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "lists": {
+    "Dãy": []
+  },
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        3,
+        6,
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Trái",
-        3
+        "add",
+        "A",
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Trái": 5,
-    "Phải": 3,
-    "A": 2,
+    "Trái": 3,
+    "Phải": 2,
+    "A": 1,
     "B": 0,
-    "Đôi": 3,
-    "say": "Trái 2",
-    "x": -36,
-    "startX": -36
+    "Đôi": 2,
+    "list": "● — ●,● — ●",
+    "say": "Trái 1"
   },
-  "hint": "San đều hai bên:Đổi bên trái từ 5 thành 3.",
+  "hint": "Quên lấy quả trái:Đổi A trừ 1 thành 0.",
   "positions": [
     [
-      -36,
-      8
+      -90,
+      80
     ],
     [
-      88,
-      20
+      60,
+      80
     ],
     [
-      8,
-      -28
+      0,
+      -65
     ]
   ],
   "upright": true,
@@ -276,11 +293,110 @@ makeLesson("S426", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Ghép từng đôi quả đối diện. Bên còn quả lẻ là bên nhiều hơn.",
+    "taps": 1,
+    "guide": "Bấm Bạn nhỏ để chia một quả sang trái, Bạn đồng hành chia sang phải, tối đa 6 quả. Bấm Quả để ghép từng đôi đối diện, bảng Dãy ghi từng đôi. Phần A/B còn lại chỉ bên nhiều hơn; chia thêm rồi ghép lại được.",
     "call": "Chỉ bên nhiều hơn bằng phần không có đôi",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.6
+          }
+        ],
+        "expect": {
+          "Trái": 3,
+          "Phải": 2,
+          "A": 1,
+          "B": 0,
+          "Đôi": 2,
+          "list": "● — ●,● — ●",
+          "say": "Trái 1"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.6
+          }
+        ],
+        "expect": {
+          "Trái": 1,
+          "Phải": 3,
+          "A": 0,
+          "B": 2,
+          "Đôi": 1,
+          "say": "Phải 2"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          },
+          {
+            "delay": 0.5
+          }
+        ],
+        "expect": {
+          "A": 0,
+          "B": 0,
+          "Đôi": 1,
+          "say": "Đều"
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      335,
+      130,
+      140,
+      145
+    ]
   }
 });

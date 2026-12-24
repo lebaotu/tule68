@@ -1,35 +1,9 @@
 makeLesson("S412", {
   "scripts": [
     [
-      0,
+      2,
       [
         "flag"
-      ],
-      [
-        "set",
-        "Dài",
-        10
-      ],
-      [
-        "say",
-        "Đặt gang"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "send",
-        "Đo"
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Đo"
       ],
       [
         "set",
@@ -39,14 +13,29 @@ makeLesson("S412", {
       [
         "set",
         "Còn",
-        [
-          "var",
-          "Dài"
-        ]
+        10
       ],
       [
-        "repeat",
-        3,
+        "go",
+        -117.5,
+        -20
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "if",
+        [
+          ">",
+          [
+            "var",
+            "Còn"
+          ],
+          2
+        ],
         [
           [
             "add",
@@ -57,103 +46,88 @@ makeLesson("S412", {
             "add",
             "Còn",
             -3
+          ],
+          [
+            "dx",
+            45
           ]
         ]
-      ],
+      ]
+    ],
+    [
+      0,
       [
-        "set",
-        "Dư",
-        [
-          "var",
-          "Còn"
-        ]
+        "click"
       ],
       [
         "say",
-        [
-          "join",
-          "Gang ",
-          [
-            "var",
-            "Trọn"
-          ]
-        ]
+        "Bàn 10"
       ]
     ],
     [
       1,
       [
-        "flag"
+        "click"
+      ],
+      [
+        "say",
+        "Gang 3"
       ]
     ]
   ],
   "vars": [
-    "Dài",
-    "Còn",
     "Trọn",
-    "Dư"
+    "Còn"
   ],
   "lists": {},
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
+        1,
         2,
-        4
+        2,
+        1
       ],
       "kind": "variable",
       "wrong": [
-        "repeat",
-        2,
-        [
-          [
-            "add",
-            "Trọn",
-            1
-          ],
-          [
-            "add",
-            "Còn",
-            -3
-          ]
-        ]
+        "add",
+        "Còn",
+        -2
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Dài": 10,
-    "Còn": 1,
     "Trọn": 3,
-    "Dư": 1,
-    "say": "Gang 3",
-    "x": -30,
-    "startX": -30
+    "Còn": 1,
+    "thirdX": 17.5
   },
-  "hint": "Bớt một gang:Đổi số gang lặp từ 3 thành 2.",
+  "hint": "Bớt sai độ dài:Đổi Còn trừ 3 thành trừ 2.",
   "positions": [
     [
-      -30,
-      0
+      -100,
+      95
     ],
     [
-      80,
-      20
+      100,
+      95
     ],
     [
-      0,
+      -117.5,
       -20
     ],
     [
-      0,
-      40
+      -20,
+      -50
     ]
   ],
   "upright": true,
   "sizes": [
-    36,
-    36,
-    50,
-    70
+    32,
+    32,
+    46.875,
+    125
   ],
   "layers": [
     4,
@@ -162,11 +136,70 @@ makeLesson("S412", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Gang tay dài 3, đặt liền nhau trên cạnh bàn dài 10. Phần dư ngắn hơn một gang.",
+    "taps": 1,
+    "guide": "Bàn dài 10 đơn vị. Bấm Thước (một gang dài 3) để đặt thêm một gang liền cạnh bàn. Mỗi lần thước dịch 45 pixel, số gang trọn tăng 1, phần còn giảm 3. Khi còn ít hơn 3 thì không đặt thêm. Cờ xanh đo lại.",
     "call": "Ghi số gang trọn và phần ngắn hơn",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Trọn": 3,
+          "Còn": 1,
+          "thirdX": 17.5
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Trọn": 2,
+          "Còn": 4,
+          "thirdX": -27.5
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Trọn": 3,
+          "Còn": 1,
+          "thirdX": 17.5
+        }
+      }
+    ]
   }
 });

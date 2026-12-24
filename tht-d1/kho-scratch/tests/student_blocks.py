@@ -357,37 +357,29 @@ recipes.update(
     }
 )
 
-# Đợt 2B, ba bài ráp từ cảnh mẫu. Khối viết theo phiếu, không chép từ máy sinh.
+# Đợt 2B, ba bài ráp từ cảnh mẫu. Viết độc lập từ phiếu HS/GV, không đọc SB3 đáp án.
+mx = block("sensing_mousex")
 recipes.update(
     {
         "S012": [
-            ("Chim sẻ", flag, go(-80, 40), say("Kéo cánh")),
-            ("Chim sẻ", click, send("Khép")),
-            ("Chim sẻ", receive("Khép"), go(-18, 20), say("Khép")),
-            ("Bướm", flag, go(80, -30)),
-            ("Bướm", receive("Khép"), go(18, 20)),
+            ("Chim sẻ", flag, go(-80, 40)),
+            ("Bướm", flag, go(80, 40)),
+            ("Chim sẻ", flag, block("control_forever", sub(
+                choose(block("sensing_mousedown"), [go(mx, 40), send("Đối")])
+            ))),
+            ("Bướm", receive("Đối"), go(num("subtract", 0, mx), 40)),
         ],
         "S062": [
-            ("Cú", flag, setv("Chữ", 0), say("Mở sách")),
-            ("Cú", click, send("Đọc")),
-            (
-                "Cú",
-                receive("Đọc"),
-                setv("Chữ", 1),
-                setv("Chữ", 2),
-                choose(equals("Chữ", 2), [send("Đủ")], [say("Thiếu")]),
-            ),
-            ("Sách", receive("Đủ"), wear("Hai"), say("Tựa")),
+            ("Cú", flag, setv("Chữ", 0)),
+            ("Sách", flag, wear("Một")),
+            ("Sách", click, wear("Hai"), send("Đọc")),
+            ("Cú", receive("Đọc"), setv("Chữ", 1), say("Tin"), wait(0.5), setv("Chữ", 2), say("Tin học")),
         ],
         "S212": [
-            ("Bạn nhỏ", flag, setv("Khóa", 0), setv("Bạn", 4), say("Chọn bạn")),
-            ("Bạn nhỏ", click, choose(equals("Khóa", 0), [setv("Khóa", 1), send("Chia")])),
-            (
-                "Bạn nhỏ",
-                receive("Chia"),
-                setv("Phần", num("divide", 12, read("Bạn"))),
-                say(block("operator_join", txt("STRING1", "Phần "), txt("STRING2", read("Phần")))),
-            ),
+            ("Bạn nhỏ", flag, setv("Bạn", 2), setv("Phần", 0), say("Chọn số bạn")),
+            ("Bạn đồng hành", click, setv("Bạn", num("add", 2, num("mod", read("Bạn"), 6)))),
+            ("Bánh", click, setv("Phần", num("divide", 12, read("Bạn"))),
+                say(block("operator_join", txt("STRING1", "Phần "), txt("STRING2", read("Phần"))))),
             ("Bánh", flag),
         ],
     }

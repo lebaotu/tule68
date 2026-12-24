@@ -3,13 +3,12 @@ makeLesson("S444", {
     [
       0,
       [
-        "receive",
-        "Sơ"
+        "flag"
       ],
       [
         "set",
-        "i",
-        0
+        "Rộng",
+        60
       ],
       [
         "set",
@@ -18,7 +17,229 @@ makeLesson("S444", {
       ],
       [
         "set",
-        "Mở",
+        "Ghế",
+        0
+      ],
+      [
+        "set",
+        "BX",
+        0
+      ],
+      [
+        "set",
+        "BY",
+        105
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ]
+    ],
+    [
+      4,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        0,
+        105
+      ],
+      [
+        "size",
+        50
+      ],
+      [
+        "loop",
+        [
+          [
+            "waitFor",
+            [
+              "pressed"
+            ]
+          ],
+          [
+            "if",
+            [
+              "<",
+              [
+                "math",
+                "abs",
+                [
+                  "-",
+                  [
+                    "mx"
+                  ],
+                  [
+                    "pos"
+                  ]
+                ]
+              ],
+              35
+            ],
+            [
+              [
+                "if",
+                [
+                  "<",
+                  [
+                    "math",
+                    "abs",
+                    [
+                      "-",
+                      [
+                        "my"
+                      ],
+                      [
+                        "height"
+                      ]
+                    ]
+                  ],
+                  24
+                ],
+                [
+                  [
+                    "until",
+                    [
+                      "not",
+                      [
+                        "pressed"
+                      ]
+                    ],
+                    [
+                      [
+                        "go",
+                        [
+                          "mx"
+                        ],
+                        [
+                          "my"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "if",
+                    [
+                      "<",
+                      [
+                        "pos"
+                      ],
+                      -20
+                    ],
+                    [
+                      [
+                        "x",
+                        -20
+                      ]
+                    ]
+                  ],
+                  [
+                    "if",
+                    [
+                      ">",
+                      [
+                        "pos"
+                      ],
+                      40
+                    ],
+                    [
+                      [
+                        "x",
+                        40
+                      ]
+                    ]
+                  ],
+                  [
+                    "set",
+                    "BX",
+                    [
+                      "pos"
+                    ]
+                  ],
+                  [
+                    "set",
+                    "BY",
+                    [
+                      "height"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "waitFor",
+            [
+              "not",
+              [
+                "pressed"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      3,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Rộng",
+        [
+          "-",
+          180,
+          [
+            "var",
+            "Rộng"
+          ]
+        ]
+      ],
+      [
+        "send",
+        "Cỡ"
+      ]
+    ],
+    [
+      4,
+      [
+        "receive",
+        "Cỡ"
+      ],
+      [
+        "size",
+        [
+          "/",
+          [
+            "var",
+            "Rộng"
+          ],
+          1.2
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Bán",
+        [
+          "/",
+          [
+            "var",
+            "Rộng"
+          ],
+          2
+        ]
+      ],
+      [
+        "set",
+        "Kẹt",
         0
       ],
       [
@@ -26,11 +247,72 @@ makeLesson("S444", {
         "Dãy"
       ],
       [
-        "repeat",
+        "send",
+        "Kiểm"
+      ],
+      [
+        "set",
+        "Ghế",
         [
-          "length",
-          "Lối"
-        ],
+          "×",
+          [
+            "var",
+            "Kẹt"
+          ],
+          3
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        "receive",
+        "Kiểm"
+      ],
+      [
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "width",
+        4
+      ],
+      [
+        "go",
+        -125,
+        -10
+      ],
+      [
+        "down"
+      ],
+      [
+        "go",
+        -100,
+        -10
+      ],
+      [
+        "go",
+        -100,
+        -60
+      ],
+      [
+        "go",
+        -100,
+        60
+      ],
+      [
+        "up"
+      ],
+      [
+        "set",
+        "i",
+        0
+      ],
+      [
+        "repeat",
+        3,
         [
           [
             "add",
@@ -39,14 +321,83 @@ makeLesson("S444", {
           ],
           [
             "set",
-            "Ô",
+            "Hàng",
             [
               "item",
               [
                 "var",
                 "i"
               ],
-              "Lối"
+              "Hàng"
+            ]
+          ],
+          [
+            "set",
+            "Chặn",
+            0
+          ],
+          [
+            "if",
+            [
+              "<",
+              [
+                "math",
+                "abs",
+                [
+                  "-",
+                  [
+                    "var",
+                    "BY"
+                  ],
+                  [
+                    "var",
+                    "Hàng"
+                  ]
+                ]
+              ],
+              [
+                "×",
+                [
+                  "var",
+                  "Rộng"
+                ],
+                [
+                  "/",
+                  32,
+                  120
+                ]
+              ]
+            ],
+            [
+              [
+                "if",
+                [
+                  "<",
+                  [
+                    "math",
+                    "abs",
+                    [
+                      "var",
+                      "BX"
+                    ]
+                  ],
+                  [
+                    "+",
+                    100,
+                    [
+                      "var",
+                      "Bán"
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Chặn",
+                    1
+                  ]
+                ]
+              ]
             ]
           ],
           [
@@ -55,7 +406,7 @@ makeLesson("S444", {
               "=",
               [
                 "var",
-                "Ô"
+                "Chặn"
               ],
               1
             ],
@@ -76,393 +427,125 @@ makeLesson("S444", {
             ],
             [
               [
-                "add",
-                "Mở",
-                1
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Thiếu",
-        [
-          "×",
-          [
-            "var",
-            "Kẹt"
-          ],
-          [
-            "var",
-            "Ghế"
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Tổng",
-        [
-          "+",
-          [
-            "var",
-            "Kẹt"
-          ],
-          [
-            "var",
-            "Mở"
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Tổng"
-          ],
-          [
-            "length",
-            "Lối"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Đếm"
-          ]
-        ],
-        [
-          [
-            "say",
-            "Thiếu dãy"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Ghế",
-        3
-      ],
-      [
-        "set",
-        "Kẹt",
-        0
-      ],
-      [
-        "set",
-        "Mở",
-        0
-      ],
-      [
-        "wipe",
-        "Lối"
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        0,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "push",
-        0,
-        "Lối"
-      ],
-      [
-        "push",
-        1,
-        "Lối"
-      ],
-      [
-        "go",
-        -24,
-        0
-      ],
-      [
-        "say",
-        "Kéo bàn"
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Đếm"
-      ],
-      [
-        "set",
-        "Cửa",
-        [
-          "item",
-          1,
-          "Lối"
-        ]
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Cửa"
-          ],
-          1
-        ],
-        [
-          [
-            "set",
-            "Thiếu",
-            [
-              "×",
-              [
-                "+",
+                "go",
+                -100,
                 [
                   "var",
-                  "Kẹt"
-                ],
-                [
-                  "var",
-                  "Mở"
+                  "Hàng"
                 ]
               ],
               [
-                "var",
-                "Ghế"
-              ]
-            ]
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Khớp",
-        [
-          "length",
-          "Dãy"
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Khớp"
-          ],
-          [
-            "var",
-            "Kẹt"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Đánh"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Thiếu ",
+                "down"
+              ],
               [
-                "var",
-                "Thiếu"
+                "go",
+                100,
+                [
+                  "var",
+                  "Hàng"
+                ]
+              ],
+              [
+                "up"
               ]
             ]
           ]
-        ],
-        [
-          [
-            "say",
-            "Lệch lối"
-          ]
         ]
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Sơ"
-          ]
-        ]
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
       ],
       [
         "go",
-        90,
-        16
-      ]
-    ],
-    [
-      3,
-      [
-        "receive",
-        "Đánh"
-      ],
-      [
-        "set",
-        "Biển",
-        [
-          "var",
-          "Thiếu"
-        ]
-      ]
-    ],
-    [
-      4,
-      [
-        "receive",
-        "Đánh"
-      ],
-      [
-        "set",
-        "Giờ",
-        [
-          "var",
-          "Kẹt"
-        ]
-      ]
-    ],
-    [
-      2,
-      [
-        "flag"
+        -110,
+        -100
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
-    "Ô",
-    "Ghế",
+    "Rộng",
     "Kẹt",
-    "Mở",
-    "Thiếu",
-    "Tổng",
-    "Khớp",
-    "Cửa",
-    "Biển",
-    "Giờ"
+    "Ghế",
+    "i",
+    "Hàng",
+    "BX",
+    "BY",
+    "Bán",
+    "Chặn"
   ],
   "lists": {
     "Dãy": [],
-    "Lối": []
+    "Hàng": [
+      -60,
+      0,
+      60
+    ]
   },
   "hiddenVars": [
-    "Khóa",
     "i",
-    "Ô",
-    "Tổng",
-    "Khớp",
-    "Cửa"
+    "Hàng",
+    "BX",
+    "BY",
+    "Bán",
+    "Chặn"
   ],
   "bugs": [
     {
       "path": [
-        1,
-        8
+        5,
+        12,
+        2,
+        3,
+        2,
+        0,
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
-        "push",
-        1,
-        "Lối"
+        "set",
+        "Chặn",
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
+    "Rộng": 60,
+    "BX": 0,
+    "BY": 0,
+    "Kẹt": 1,
     "Ghế": 3,
-    "Kẹt": 2,
-    "Mở": 2,
-    "Thiếu": 6,
-    "Tổng": 4,
-    "Khớp": 2,
-    "Cửa": 0,
-    "Biển": 6,
-    "Giờ": 2,
-    "list": "2,4",
-    "say": "Thiếu 6",
-    "x": -24,
-    "startX": -24
+    "list": "2",
+    "lines": 5
   },
-  "hint": "Đóng một lối:Đổi lối mở đầu từ 0 thành 1.",
+  "hint": "Bỏ chặn:Đổi Chặn 1 thành 0.",
   "positions": [
     [
-      -24,
-      0
+      160,
+      -120
     ],
     [
-      90,
-      16
+      -110,
+      -100
     ],
     [
-      20,
-      -50
+      -125,
+      -10
     ],
     [
-      -150,
-      40
+      145,
+      125
     ],
     [
-      40,
-      40
+      0,
+      105
     ]
   ],
   "upright": true,
   "sizes": [
+    34,
     36,
-    36,
-    50,
     40,
-    60
+    45,
+    50
   ],
   "layers": [
     5,
@@ -472,11 +555,132 @@ makeLesson("S444", {
     2
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Dãy bị chặn không có lối ra. Mỗi dãy chặn có 3 ghế. Nếu cửa cũng bị chặn thì mọi ghế đều kẹt.",
+    "taps": 1,
+    "guide": "Ba dãy ghế có lối ngang từ cửa bên trái, tại y=-60,0,60. Kéo Bàn đến vị trí muốn thử (giới hạn x từ -20 đến 40 để chừa hành lang dọc), bấm Thước đổi ngang 60/120 pixel. Bấm Bạn nhỏ kiểm sơ đồ: bàn chắn lối nếu chạm đường ngang (x từ -100 đến 100). Rô-bốt vẽ các lối còn thông; bảng Dãy chỉ số dãy bị chặn và mỗi dãy 3 ghế. Kéo/đổi cỡ rồi kiểm lại.",
     "call": "Đánh dấu chỗ ngồi chưa có lối ra",
-    "alt": 4
-  }
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                0,
+                105
+              ],
+              [
+                0,
+                30
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0
+          },
+          {
+            "delay": 0.5
+          }
+        ],
+        "expect": {
+          "Rộng": 60,
+          "BX": 0,
+          "BY": 0,
+          "Kẹt": 1,
+          "Ghế": 3,
+          "list": "2",
+          "lines": 5
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "drag": [
+              [
+                0,
+                105
+              ],
+              [
+                -10,
+                70
+              ],
+              [
+                0,
+                30
+              ]
+            ]
+          },
+          {
+            "actor": 0
+          },
+          {
+            "delay": 0.5
+          }
+        ],
+        "expect": {
+          "Rộng": 120,
+          "Kẹt": 2,
+          "Ghế": 6,
+          "list": "2,3",
+          "lines": 4
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                0,
+                105
+              ],
+              [
+                20,
+                110
+              ],
+              [
+                35,
+                120
+              ]
+            ]
+          },
+          {
+            "actor": 0
+          },
+          {
+            "delay": 0.5
+          }
+        ],
+        "expect": {
+          "Rộng": 60,
+          "BX": 35,
+          "BY": 120,
+          "Kẹt": 0,
+          "Ghế": 0,
+          "list": "",
+          "lines": 6
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      344,
+      70,
+      130,
+      130
+    ]
+  },
+  "printCompact": true,
+  "pen": true
 });

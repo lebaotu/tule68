@@ -8147,7 +8147,7 @@ function checkLesson(lesson) {
   const have = lesson.pixar[0].filter((n) => n.startsWith('@'));
   if (JSON.stringify(codes) !== JSON.stringify(have))
     throw new Error(lesson.id + ' mã vật thể ' + have.join(', ') + ' khác ' + codes.join(', '));
-  if (lesson.scripts.length < (lesson.id==='S312'?2:['S261','S411','S162','S262'].includes(lesson.id) ? 3 : 4) || lesson.scripts.length > 10)
+  if (lesson.scripts.length < (lesson.id==='S312'?2:['S261','S411','S162','S262','S462'].includes(lesson.id) ? 3 : 4) || lesson.scripts.length > 10)
     throw new Error(lesson.id + ' có ' + lesson.scripts.length + ' chồng lệnh');
   if (lesson.gestures?.some(g => g.kind === 'timeline')) {
     // Concurrent hats and glide timing are tested by test.cjs on actual generated SB3.
@@ -9231,6 +9231,153 @@ Object.assign(fixesD,{
   criteria:['Chọn thực từng ngã trên đường đi và ghi lại ngã sai','Lượt về chỉ hiện cờ ở ngã đã rẽ sai','Bấm cờ mới được lùi tiếp, cuối đường đếm đủ','Cung đường về · quên đếm cờ','Đổi cộng Thu 1 thành 0.'],hint:'Quên đếm cờ:Đổi Thu cộng 1 thành 0.'
  }
 });
+
+// Checkpoint 5: the planned measuring, data and routing mechanisms.
+{
+const V=n=>['var',n], E=(a,b)=>['=',a,b], L=(a,b)=>['<',a,b], G=(a,b)=>['>',a,b], A=(a,b)=>['+',a,b], M=(a,b)=>['-',a,b], X=(a,b)=>['×',a,b], abs=a=>['math','abs',a], J=(a,b)=>['join',a,b], S=(n,v)=>['set',n,v], C=(n,v)=>['add',n,v], I=(i,l)=>['item',i,l], H=(actor)=>({actor}), T=(steps,expect)=>({kind:'timeline',steps,expect}), K=(actors,expect)=>({kind:'clicks',steps:actors.map(H),expect});
+Object.assign(fixesD,{
+ S412:{
+  vars:['Trọn','Còn'],hiddenVars:[],positions:[[-100,95],[100,95],[-117.5,-20],[-20,-50]],sizes:[32,32,46.875,125],
+  guide:'Bàn dài 10 đơn vị. Bấm Thước (một gang dài 3) để đặt thêm một gang liền cạnh bàn. Mỗi lần thước dịch 45 pixel, số gang trọn tăng 1, phần còn giảm 3. Khi còn ít hơn 3 thì không đặt thêm. Cờ xanh đo lại.',
+  scripts:[
+   [2,['flag'],S('Trọn',0),S('Còn',10),['go',-117.5,-20]],
+   [2,['click'],['if',G(V('Còn'),2),[C('Trọn',1),C('Còn',-3),['dx',45]]]],
+   [0,['click'],['say','Bàn 10']],
+   [1,['click'],['say','Gang 3']]
+  ],
+  gestures:[K([2,2,2],{Trọn:3,Còn:1,thirdX:17.5}),K([2,2],{Trọn:2,Còn:4,thirdX:-27.5}),K([2,2,2,2],{Trọn:3,Còn:1,thirdX:17.5})],
+  bug:s=>({path:findPath(s,r=>r[0]==='add'&&r[1]==='Còn'),kind:'variable',wrong:C('Còn',-2)}),
+  criteria:['Đặt một gang thực bằng mỗi lần bấm Thước','Thước dịch dọc cạnh bàn, đếm chính xác gang và phần dư','Không đặt thêm gang khi còn dưới 3','Một gang tay · bớt sai độ dài','Trừ 2 thay vì 3.'],hint:'Bớt sai độ dài:Đổi Còn trừ 3 thành trừ 2.'
+ },
+ S419:{
+  vars:['Giọt','Giờ','Trời'],hiddenVars:[],positions:[[-65,80],[115,-45],[0,-35]],
+  guide:'Bấm Giọt nước trước khi phơi để đổi 3/5 giọt. Bấm Mặt Trời: mỗi nửa giây mô phỏng một giờ, mất đúng một giọt. Bộ đếm giọt giảm dần; giọt ẩn và lá đổi dáng khi hết giọt. Cờ xanh làm lại.',
+  scripts:[
+   [0,['flag'],S('Giọt',3),S('Giờ',0),S('Trời',0)],
+   [2,['click'],['if',E(V('Trời'),0),[S('Giọt',M(8,V('Giọt')))]]],
+   [0,['click'],['if',E(V('Trời'),0),[S('Trời',1),['repeat',V('Giọt'),[['wait',0.5],C('Giờ',1),C('Giọt',-1)]],['send','Khô']]]],
+   [2,['flag'],['show']],
+   [2,['receive','Khô'],['hide']],
+   [1,['flag'],['wear','Một']],
+   [1,['receive','Khô'],['wear','Hai'],['say',J('Khô ',V('Giờ'))]]
+  ],
+  gestures:[T([H(0),{delay:2.4}],{Giọt:0,Giờ:3,otherWear:2,say:'Khô 3'}),T([H(2),H(0),{delay:3.3}],{Giọt:0,Giờ:5,otherWear:2,say:'Khô 5'}),T([H(2)],{Giọt:5,Giờ:0,Trời:0,otherWear:1})],
+  bug:s=>({path:findPath(s,r=>r[0]==='add'&&r[1]==='Giọt'),kind:'variable',wrong:C('Giọt',0)}),
+  criteria:['Chọn 3 hoặc 5 giọt trước khi bật nắng','Mỗi nhịp mới giảm một giọt và tăng một giờ','Đổi dáng lá, báo đúng giờ khi hết giọt','Ngày khô · quên bay hơi','Giọt không giảm mỗi giờ.'],hint:'Quên bay hơi:Đổi -1 thành 0.'
+ },
+ S426:{
+  vars:['Trái','Phải','Đôi','A','B'],hiddenVars:[],positions:[[-90,80],[60,80],[0,-65]],lists:{Dãy:[]},visibleLists:{Dãy:[335,130,140,145]},
+  guide:'Bấm Bạn nhỏ để chia một quả sang trái, Bạn đồng hành chia sang phải, tối đa 6 quả. Bấm Quả để ghép từng đôi đối diện, bảng Dãy ghi từng đôi. Phần A/B còn lại chỉ bên nhiều hơn; chia thêm rồi ghép lại được.',
+  scripts:[
+   [0,['flag'],S('Trái',0),S('Phải',0),S('Đôi',0),S('A',0),S('B',0),['wipe','Dãy']],
+   [0,['click'],['if',L(A(V('Trái'),V('Phải')),6),[C('Trái',1)]]],
+   [1,['click'],['if',L(A(V('Trái'),V('Phải')),6),[C('Phải',1)]]],
+   [2,['click'],S('A',V('Trái')),S('B',V('Phải')),S('Đôi',0),['wipe','Dãy'],['until',['hoặc',E(V('A'),0),E(V('B'),0)],[C('A',-1),C('B',-1),C('Đôi',1),['push','● — ●','Dãy']]],['either',G(V('A'),0),[['say',J('Trái ',V('A'))]],[['either',G(V('B'),0),[['say',J('Phải ',V('B'))]],[['say','Đều']]]]]]
+  ],
+  gestures:[T([H(0),H(0),H(0),H(1),H(1),H(2),{delay:0.6}],{Trái:3,Phải:2,A:1,B:0,Đôi:2,list:'● — ●,● — ●',say:'Trái 1'}),T([H(0),H(1),H(1),H(1),H(2),{delay:0.6}],{Trái:1,Phải:3,A:0,B:2,Đôi:1,say:'Phải 2'}),T([H(0),H(1),H(2),{delay:0.5}],{A:0,B:0,Đôi:1,say:'Đều'})],
+  bug:s=>({path:findPath(s,r=>r[0]==='add'&&r[1]==='A'),kind:'variable',wrong:C('A',0)}),
+  criteria:['Từng lần bấm chia một quả về một bên','Ghép đến khi một bên hết; mỗi đôi có hai quả','Đọc quả lẻ, đúng ba trường hợp trái/phải/đều','Bên nào nhiều · quên lấy quả trái','Không trừ A khi ghép.'],hint:'Quên lấy quả trái:Đổi A trừ 1 thành 0.'
+ },
+ S434:{
+  vars:['Ô','A','B','CaoA','CaoB','Chênh','Kéo'],hiddenVars:['Kéo'],positions:[[160,-100],[0,-110],[-10,130],[130,130]],pen:true,printCompact:true,
+  guide:'Bấm Đồng hồ để chọn mỗi ô 1 hay 2 bạn. Kéo Thẻ số từ trên xuống vùng trái (cột A) hoặc phải (cột B); thả ở y dưới 0 chọn 3 ô, y từ 0 trở lên chọn 5 ô. Hai cột cùng gốc y=-65; Bút vẽ dựng lại và ghi chênh số bạn. Kéo lại để đổi dữ liệu.',
+  scripts:[
+   [0,['flag'],S('Ô',1),S('A',0),S('B',0),S('CaoA',0),S('CaoB',0),S('Chênh',0)],
+   [3,['click'],S('Ô',M(3,V('Ô'))),['send','Vẽ']],
+   [2,['flag'],['go',-10,130],['loop',[['waitFor',['pressed']],['if',L(['distance','_mouse_'],28),[['until',['not',['pressed']],[['go',['mx'],['my']]]],['either',L(['height'],0),[S('Kéo',3)],[S('Kéo',5)]],['either',L(['pos'],0),[S('A',V('Kéo'))],[S('B',V('Kéo'))]],['go',-10,130],['send','Vẽ']]],['waitFor',['not',['pressed']]]]]],
+   [1,['receive','Vẽ'],['clear'],['up'],['width',4],['go',-85,-65],['down'],['go',85,-65],['up'],['width',25],S('CaoA',X(V('A'),V('Ô'))),S('CaoB',X(V('B'),V('Ô'))),['go',-55,-65],['if',G(V('A'),0),[['down'],['dy',X(V('A'),22)],['up']]],['go',55,-65],['if',G(V('B'),0),[['down'],['dy',X(V('B'),22)],['up']]],['go',0,-110],S('Chênh',abs(M(V('CaoA'),V('CaoB'))))]
+  ],
+  gestures:[T([{drag:[[-10,130],[-60,30],[-65,-25]]},{drag:[[-10,130],[60,60],[65,25]]},{delay:0.4}],{Ô:1,A:3,B:5,CaoA:3,CaoB:5,Chênh:2,lines:3}),T([H(3),{drag:[[-10,130],[-65,60],[-65,25]]},{drag:[[-10,130],[65,20],[65,-25]]},{delay:0.4}],{Ô:2,A:5,B:3,CaoA:10,CaoB:6,Chênh:4,lines:3}),T([{drag:[[-10,130],[-65,30],[-65,-25]]},{drag:[[-10,130],[65,30],[65,-25]]},{delay:0.4}],{A:3,B:3,Chênh:0,lines:3})],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Chênh'&&Array.isArray(r[2])),kind:'variable',wrong:S('Chênh',0)}),
+  criteria:['Thẻ số theo chuột thật; đặt dữ liệu cột trái/phải','Hai cột có vạch gốc chung, số bạn tính theo ô đã chọn','Chênh tuyệt đối đúng cả hai thứ tự và bằng nhau','Cột cao thấp · bỏ tính chênh','Đặt Chênh bằng 0.'],hint:'Bỏ tính chênh:Đổi phép hiệu tuyệt đối thành 0.'
+ },
+ S444:{
+  vars:['Rộng','Kẹt','Ghế','i','Hàng','BX','BY','Bán','Chặn'],hiddenVars:['i','Hàng','BX','BY','Bán','Chặn'],positions:[[160,-120],[-110,-100],[-125,-10],[145,125],[0,105]],sizes:[34,36,40,45,50],pen:true,lists:{Dãy:[],Hàng:[-60,0,60]},visibleLists:{Dãy:[344,70,130,130]},printCompact:true,
+  guide:'Ba dãy ghế có lối ngang từ cửa bên trái, tại y=-60,0,60. Kéo Bàn đến vị trí muốn thử (giới hạn x từ -20 đến 40 để chừa hành lang dọc), bấm Thước đổi ngang 60/120 pixel. Bấm Bạn nhỏ kiểm sơ đồ: bàn chắn lối nếu chạm đường ngang (x từ -100 đến 100). Rô-bốt vẽ các lối còn thông; bảng Dãy chỉ số dãy bị chặn và mỗi dãy 3 ghế. Kéo/đổi cỡ rồi kiểm lại.',
+  scripts:[
+   [0,['flag'],S('Rộng',60),S('Kẹt',0),S('Ghế',0),S('BX',0),S('BY',105),['wipe','Dãy']],
+   [4,['flag'],['go',0,105],['size',50],['loop',[['waitFor',['pressed']],['if',L(abs(M(['mx'],['pos'])),35),[['if',L(abs(M(['my'],['height'])),24),[['until',['not',['pressed']],[['go',['mx'],['my']]]],['if',L(['pos'],-20),[['x',-20]]],['if',G(['pos'],40),[['x',40]]],S('BX',['pos']),S('BY',['height'])]]]],['waitFor',['not',['pressed']]]]]],
+   [3,['click'],S('Rộng',M(180,V('Rộng'))),['send','Cỡ']],
+   [4,['receive','Cỡ'],['size',['/',V('Rộng'),1.2]]],
+   [0,['click'],S('Bán',['/',V('Rộng'),2]),S('Kẹt',0),['wipe','Dãy'],['send','Kiểm'],S('Ghế',X(V('Kẹt'),3))],
+   [1,['receive','Kiểm'],['clear'],['up'],['width',4],['go',-125,-10],['down'],['go',-100,-10],['go',-100,-60],['go',-100,60],['up'],S('i',0),['repeat',3,[C('i',1),S('Hàng',I(V('i'),'Hàng')),S('Chặn',0),['if',L(abs(M(V('BY'),V('Hàng'))),X(V('Rộng'),['/',32,120])),[['if',L(abs(V('BX')),A(100,V('Bán'))),[S('Chặn',1)]]]],['either',E(V('Chặn'),1),[C('Kẹt',1),['push',V('i'),'Dãy']],[['go',-100,V('Hàng')],['down'],['go',100,V('Hàng')],['up']]]]],['go',-110,-100]]
+  ],
+  gestures:[T([{drag:[[0,105],[0,30],[0,0]]},H(0),{delay:0.5}],{Rộng:60,BX:0,BY:0,Kẹt:1,Ghế:3,list:'2',lines:5}),T([H(3),{drag:[[0,105],[-10,70],[0,30]]},H(0),{delay:0.5}],{Rộng:120,Kẹt:2,Ghế:6,list:'2,3',lines:4}),T([{drag:[[0,105],[20,110],[35,120]]},H(0),{delay:0.5}],{Rộng:60,BX:35,BY:120,Kẹt:0,Ghế:0,list:'',lines:6})],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Chặn'&&r[2]===1),kind:'variable',wrong:S('Chặn',0)}),
+  criteria:['Kéo bàn đến chỗ thực, đổi cỡ bằng thước','Kiểm cả ba lối ngang dựa vào vị trí và kích thước bàn','Vẽ lối còn thông, liệt kê dãy tắc và đếm ghế','Bản đồ lớp · bỏ chặn','Luôn coi lối thông.'],hint:'Bỏ chặn:Đổi Chặn 1 thành 0.'
+ },
+ S462:{
+  vars:['Bước','Vượt'],hiddenVars:[],positions:[[-100,-20],[105,85],[20,-20]],
+  guide:'Bấm cờ xanh. Thỏ từ x=-100 đi bốn bước, mỗi bước 35 pixel. Rùa đếm từng bước. Vạch ở x=20. Đọc độ vượt sau bước cuối. Cờ xanh bắt đầu lại.',
+  scripts:[
+   [0,['flag'],S('Bước',0),S('Vượt',0),['go',-100,-20],['wait',1.2],['repeat',4,[['dx',35],['send','Đếm'],['wait',0.6]]],S('Vượt',M(['pos'],20))],
+   [1,['receive','Đếm'],C('Bước',1)],
+   [2,['flag']]
+  ],
+  gestures:[T([{delay:4.1}],{Bước:4,Vượt:20,x:40}),T([{waitVar:{Bước:2}}],{Bước:2,Vượt:0,x:-30}),T([{waitVar:{Bước:1}}],{Bước:1,Vượt:0,x:-65})],
+  bug:s=>({path:findPath(s,r=>r[0]==='dx'&&r[1]===35),kind:'variable',wrong:['dx',30]}),
+  criteria:['Cờ xanh thực hiện từng bước dịch chuyển','Rùa đếm đúng bốn bước, cả ở giữa lượt','Tính vượt từ tọa độ cuối trừ tọa độ vạch','Chạm đích · bước ngắn','Đổi mỗi bước 35 thành 30.'],hint:'Bước ngắn:Đổi 35 thành 30.'
+ },
+ S472:{
+  vars:['QuảNặng','A','B','Mới'],hiddenVars:[],positions:[[-65,-25],[120,-25],[0,75]],layers:[2,1,3],
+  guide:'Hai giỏ đang nặng 8 và 3. Bấm Quả để đổi khối lượng 2/4/6; bấm Giỏ sao thử chuyển. A/B hiện số cân thử. Quả dịch qua bên Bạn nhỏ chỉ khi độ lệch mới nhỏ hơn 5. Nếu không, quả trở lại giỏ cũ. Bấm cờ xanh thử lại.',
+  scripts:[
+   [0,['flag'],S('A',8),S('B',3),S('QuảNặng',2),S('Mới',5)],
+   [2,['flag'],['go',0,75]],
+   [2,['click'],S('QuảNặng',A(2,['mod',V('QuảNặng'),6])),['go',0,75]],
+   [0,['click'],S('A',M(8,V('QuảNặng'))),S('B',A(3,V('QuảNặng'))),S('Mới',abs(M(V('A'),V('B')))),['send','Cân']],
+   [2,['receive','Cân'],['either',L(V('Mới'),5),[['go',120,5]],[['go',-65,5]]]]
+  ],
+  gestures:[K([0],{QuảNặng:2,A:6,B:5,Mới:1,thirdX:120}),K([2,0],{QuảNặng:4,A:4,B:7,Mới:3,thirdX:120}),K([2,2,0],{QuảNặng:6,A:2,B:9,Mới:7,thirdX:-65})],
+  bug:s=>({path:findPath(s,r=>r[0]==='<'&&Array.isArray(r[1])&&r[1][1]==='Mới'),kind:'condition',wrong:G(V('Mới'),5)}),
+  criteria:['Chọn quả nặng 2/4/6 bằng click thật','Tính độ lệch giả định khi chuyển quả','Chỉ chuyển quả thật nếu lệch nhỏ hơn ban đầu','Giỏ nhẹ hơn · chọn ngược','Đổi nhỏ hơn thành lớn hơn.'],hint:'Chọn ngược:Đổi < thành >.'
+ },
+ S482:{
+  vars:['Mở','ChờT','Vòng','Tổng','Chọn'],hiddenVars:[],positions:[[-120,-60],[-75,95],[100,95]],
+  guide:'Bấm Xe nhỏ đổi giờ mở chắn 4 hoặc 8. Đến chắn ở giờ 2, đi nốt 4 giờ; đường vòng mất 10 giờ. Bấm Rô-bốt chọn chờ, hoặc Mốc vàng chọn đi vòng. Xe chạy theo đúng lựa chọn; đọc Tổng và so ChờT/Vòng; cờ xanh thử tuyến khác, có trường hợp chờ tốt hơn, có trường hợp vòng tốt hơn.',
+  scripts:[
+   [0,['flag'],S('Mở',4),S('Vòng',10),S('ChờT',8),S('Tổng',0),S('Chọn',0),['go',-120,-60]],
+   [0,['click'],['if',E(V('Chọn'),0),[S('Mở',M(12,V('Mở'))),S('ChờT',A(V('Mở'),4))]]],
+   [1,['click'],['if',E(V('Chọn'),0),[S('Chọn',1),['send','Tuyến']]]],
+   [2,['click'],['if',E(V('Chọn'),0),[S('Chọn',2),['send','Tuyến']]]],
+   [0,['receive','Tuyến'],['either',E(V('Chọn'),1),[['glide',0.3,-30,-60],['wait',['/',M(V('Mở'),2),5]],['glide',0.3,120,-60],S('Tổng',V('ChờT'))], [['glide',0.3,-30,20],['glide',0.3,80,20],['glide',0.3,120,-60],S('Tổng',V('Vòng'))]],['either',G(V('ChờT'),V('Vòng')),[['say','Vòng nhanh hơn']],[['say','Chờ nhanh hơn']]]]
+  ],
+  gestures:[T([H(1),{delay:1.5}],{Mở:4,ChờT:8,Tổng:8,Chọn:1,x:120,say:'Chờ nhanh hơn'}),T([H(2),{delay:1.5}],{Mở:4,Tổng:10,Chọn:2,x:120,say:'Chờ nhanh hơn'}),T([H(0),H(2),{delay:1.5}],{Mở:8,ChờT:12,Tổng:10,Chọn:2,x:120,say:'Vòng nhanh hơn'}),T([H(0),H(1),{delay:2.7}],{Mở:8,ChờT:12,Tổng:12,Chọn:1,x:120,say:'Vòng nhanh hơn'})],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Tổng'&&Array.isArray(r[2])&&r[2][1]==='ChờT'),kind:'variable',wrong:S('Tổng',6)}),
+  criteria:['Chọn được giờ mở và tuyến chờ/vòng độc lập','Xe đi thật từng tuyến; thời gian chờ tính từ lúc đến chắn','So tổng thời gian với tuyến kia, chọn tốt ở từng trường hợp','Đường có chắn · quên thời gian chờ','Tổng chỉ gồm thời gian chạy.'],hint:'Quên thời gian chờ:Đổi Tổng thành Đi.'
+ },
+ S491:{
+  vars:['Giới','Nay','Dài','Đầu','i','Sóng'],hiddenVars:['i'],lists:{Dãy:[1,4,2,1,1,5,1,1]},visibleLists:{Dãy:[350,8,125,245]},positions:[[-65,-60],[120,-125],[30,105],[-35,70]],printCompact:true,
+  guide:'Đồng hồ chọn giới hạn 1/2/4, mặc định 2. Bấm Thuyền: đọc 8 lần đo trong Dãy; mỗi giá trị ≤ Giới nối tiếp chuỗi, lớn hơn thì ngắt. Chỉ cập nhật Dài và Đầu khi tìm thấy chuỗi dài hơn; nếu bằng nhau giữ đoạn đầu tiên. Cá đổi dáng theo nhịp sóng.',
+  scripts:[
+   [0,['flag'],S('Giới',2),S('Nay',0),S('Dài',0),S('Đầu',0),['go',-65,-60]],
+   [2,['click'],['either',E(V('Giới'),4),[S('Giới',1)],[S('Giới',X(V('Giới'),2))]]],
+   [0,['click'],S('i',0),S('Nay',0),S('Dài',0),S('Đầu',0),['repeat',['length','Dãy'],[C('i',1),S('Sóng',I(V('i'),'Dãy')),['either',G(V('Sóng'),V('Giới')),[S('Nay',0),['send','Gợn']],[C('Nay',1),['send','Êm'],['if',G(V('Nay'),V('Dài')),[S('Dài',V('Nay')),S('Đầu',A(M(V('i'),V('Nay')),1))]]]],['go',M(X(25,V('i')),130),M(70,X(12,V('Sóng')))],['wait',0.12]]],['go',-65,-60],['say',J(J('Đầu ',V('Đầu')),J(' dài ',V('Dài')))]],
+   [1,['flag'],['wear','Một']],
+   [1,['receive','Êm'],['wear','Hai']],
+   [1,['receive','Gợn'],['wear','Một']]
+  ],
+  gestures:[T([H(0),{delay:2.5}],{Giới:2,Dài:3,Đầu:3,Nay:2,say:'Đầu 3 dài 3'}),T([H(2),H(0),{delay:2.5}],{Giới:4,Dài:5,Đầu:1,Nay:2,say:'Đầu 1 dài 5'}),T([H(2),H(2),H(0),{delay:2.5}],{Giới:1,Dài:2,Đầu:4,Nay:2,say:'Đầu 4 dài 2'})],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Đầu'&&Array.isArray(r[2])),kind:'variable',wrong:S('Đầu',V('i'))}),
+  criteria:['Chọn ngưỡng 1/2/4, đọc từng giá trị danh sách','Chuỗi qua ngưỡng bị ngắt; sóng bằng ngưỡng vẫn êm','Giữ đúng cả độ dài và vị trí đầu chuỗi dài nhất','Sóng êm · lưu điểm cuối','Lưu i thay cho i - Nay + 1.'],hint:'Lưu điểm cuối:Đổi Đầu thành i.'
+ },
+ S498:{
+  vars:['Giờ','Còn','Điểm','Báo','Chọn','Đích','KháchN','Hạn','Tới','i','Trùng','Bận'],hiddenVars:['Chọn','Đích','KháchN','Hạn','Tới','i','Trùng','Bận'],positions:[[-120,-115],[-120,-30],[0,125],[-80,125],[90,125]],lists:{Dãy:[],Đón:[],Chỗ:[2,1,2],Vị:[-80,-20,40],Hạn:[6,6,10]},visibleLists:{Dãy:[330,90,145,165]},printCompact:true,
+  guide:'Xe có 4 ghế, xuất phát x=-120 lúc giờ 0. Chọn Đồng hồ (điểm 1: 2 khách, x=-80, hạn 6), Thẻ số (điểm 2: 1 khách, x=-20, hạn 6), Trạm nghỉ (điểm 3: 2 khách, x=40, hạn 10). Mỗi 20 pixel mất 1 giờ. Tính giờ tới từ vị trí xe hiện tại; chỉ đón nếu không trễ/đủ ghế/chưa đón. Dãy ghi điểm, giờ và ghế còn. Thử nhiều thứ tự.',
+  scripts:[
+   [0,['flag'],S('Giờ',0),S('Còn',4),S('Điểm',0),S('Báo','Chọn điểm'),S('Bận',0),['wipe','Dãy'],['wipe','Đón']],
+   [1,['flag'],['go',-120,-30]],
+   [2,['click'],['if',E(V('Bận'),0),[S('Chọn',1),['together','Xét']]]],
+   [3,['click'],['if',E(V('Bận'),0),[S('Chọn',2),['together','Xét']]]],
+   [4,['click'],['if',E(V('Bận'),0),[S('Chọn',3),['together','Xét']]]],
+   [1,['receive','Xét'],['if',E(V('Bận'),0),[S('Bận',1),S('Đích',I(V('Chọn'),'Vị')),S('KháchN',I(V('Chọn'),'Chỗ')),S('Hạn',I(V('Chọn'),'Hạn')),S('Tới',A(V('Giờ'),['/',abs(M(V('Đích'),['pos'])),20])),S('Trùng',0),S('i',0),['repeat',['length','Đón'],[C('i',1),['if',E(I(V('i'),'Đón'),V('Chọn')),[S('Trùng',1)]]]],['either',E(V('Trùng'),1),[S('Báo','Đã đón')],[['either',G(V('KháchN'),V('Còn')),[S('Báo','Hết ghế')],[['either',G(V('Tới'),V('Hạn')),[S('Báo','Trễ giờ')],[['glide',0.4,V('Đích'),-30],S('Giờ',V('Tới')),C('Còn',M(0,V('KháchN'))),S('Điểm',V('Chọn')),['push',V('Chọn'),'Đón'],['push',J(J(J(J('P',V('Chọn')),' giờ '),V('Giờ')),J(' ghế ',V('Còn'))),'Dãy'],S('Báo',J('Còn ',V('Còn')))]]]]]],S('Bận',0)]]]
+  ],
+  gestures:[T([H(2),{delay:0.8},H(4),{delay:0.8}],{Giờ:8,Còn:0,Điểm:3,other:40,list:'P1 giờ 2 ghế 2,P3 giờ 8 ghế 0',Báo:'Còn 0'}),T([H(3),{delay:0.8},H(2),{delay:0.8}],{Giờ:5,Còn:3,Điểm:2,other:-20,list:'P2 giờ 5 ghế 3',Báo:'Trễ giờ'}),T([H(2),{delay:0.8},H(2),{delay:0.8}],{Giờ:2,Còn:2,Điểm:1,other:-80,Báo:'Đã đón'}),T([H(2),{delay:0.8},H(4),{delay:0.8},H(3),{delay:0.5}],{Giờ:8,Còn:0,Điểm:3,Báo:'Hết ghế'})],
+  bug:s=>({path:findPath(s,r=>r[0]==='set'&&r[1]==='Tới'),kind:'variable',wrong:S('Tới',V('Giờ'))}),
+  criteria:['Chọn từng điểm đón thay đổi thứ tự tuyến','Tính giờ tới theo vị trí hiện tại, không đón khi trễ/thiếu ghế hoặc lặp','Xe tới đúng điểm được chấp nhận, bảng ghi giờ và ghế còn','Xe đưa đón · quên thời gian đi','Giờ tới không cộng quãng đường.'],hint:'Quên thời gian đi:Đổi Tới thành Giờ.'
+ }
+});
+}
 
 for (const lesson of lessons) if (fixesD[lesson.id]) {
  Object.assign(lesson, fixesD[lesson.id]);

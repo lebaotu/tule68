@@ -7,77 +7,18 @@ makeLesson("S434", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Ô",
-        2
+        1
       ],
       [
         "set",
-        "SốA",
-        3
-      ],
-      [
-        "set",
-        "SốB",
-        5
-      ],
-      [
-        "set",
-        "CaoA",
+        "A",
         0
       ],
       [
         "set",
-        "CaoB",
+        "B",
         0
-      ],
-      [
-        "go",
-        -30,
-        10
-      ],
-      [
-        "say",
-        "Kéo thẻ"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Dựng"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "receive",
-        "Dựng"
       ],
       [
         "set",
@@ -93,159 +34,154 @@ makeLesson("S434", {
         "set",
         "Chênh",
         0
-      ],
-      [
-        "repeat",
-        [
-          "var",
-          "SốA"
-        ],
-        [
-          [
-            "add",
-            "CaoA",
-            [
-              "var",
-              "Ô"
-            ]
-          ]
-        ]
-      ],
-      [
-        "repeat",
-        [
-          "var",
-          "SốB"
-        ],
-        [
-          [
-            "add",
-            "CaoB",
-            [
-              "var",
-              "Ô"
-            ]
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          ">",
-          [
-            "var",
-            "CaoB"
-          ],
-          [
-            "var",
-            "CaoA"
-          ]
-        ],
-        [
-          [
-            "set",
-            "Chênh",
-            [
-              "-",
-              [
-                "var",
-                "CaoB"
-              ],
-              [
-                "var",
-                "CaoA"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "set",
-            "Chênh",
-            0
-          ]
-        ]
-      ],
-      [
-        "set",
-        "Kiểm",
-        [
-          "+",
-          [
-            "var",
-            "Chênh"
-          ],
-          [
-            "var",
-            "CaoA"
-          ]
-        ]
-      ],
-      [
-        "either",
-        [
-          "=",
-          [
-            "var",
-            "Kiểm"
-          ],
-          [
-            "var",
-            "CaoB"
-          ]
-        ],
-        [
-          [
-            "send",
-            "Xong"
-          ],
-          [
-            "say",
-            [
-              "join",
-              "Chênh ",
-              [
-                "var",
-                "Chênh"
-              ]
-            ]
-          ]
-        ],
-        [
-          [
-            "say",
-            "Lệch gốc"
-          ]
-        ]
-      ]
-    ],
-    [
-      2,
-      [
-        "receive",
-        "Xong"
-      ],
-      [
-        "set",
-        "Biển",
-        [
-          "var",
-          "Chênh"
-        ]
       ]
     ],
     [
       3,
       [
-        "receive",
-        "Xong"
+        "click"
       ],
       [
         "set",
-        "Giờ",
+        "Ô",
         [
-          "var",
-          "CaoB"
+          "-",
+          3,
+          [
+            "var",
+            "Ô"
+          ]
+        ]
+      ],
+      [
+        "send",
+        "Vẽ"
+      ]
+    ],
+    [
+      2,
+      [
+        "flag"
+      ],
+      [
+        "go",
+        -10,
+        130
+      ],
+      [
+        "loop",
+        [
+          [
+            "waitFor",
+            [
+              "pressed"
+            ]
+          ],
+          [
+            "if",
+            [
+              "<",
+              [
+                "distance",
+                "_mouse_"
+              ],
+              28
+            ],
+            [
+              [
+                "until",
+                [
+                  "not",
+                  [
+                    "pressed"
+                  ]
+                ],
+                [
+                  [
+                    "go",
+                    [
+                      "mx"
+                    ],
+                    [
+                      "my"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "either",
+                [
+                  "<",
+                  [
+                    "height"
+                  ],
+                  0
+                ],
+                [
+                  [
+                    "set",
+                    "Kéo",
+                    3
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "Kéo",
+                    5
+                  ]
+                ]
+              ],
+              [
+                "either",
+                [
+                  "<",
+                  [
+                    "pos"
+                  ],
+                  0
+                ],
+                [
+                  [
+                    "set",
+                    "A",
+                    [
+                      "var",
+                      "Kéo"
+                    ]
+                  ]
+                ],
+                [
+                  [
+                    "set",
+                    "B",
+                    [
+                      "var",
+                      "Kéo"
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "go",
+                -10,
+                130
+              ],
+              [
+                "send",
+                "Vẽ"
+              ]
+            ]
+          ],
+          [
+            "waitFor",
+            [
+              "not",
+              [
+                "pressed"
+              ]
+            ]
+          ]
         ]
       ]
     ],
@@ -253,82 +189,218 @@ makeLesson("S434", {
       1,
       [
         "receive",
-        "Xong"
+        "Vẽ"
+      ],
+      [
+        "clear"
+      ],
+      [
+        "up"
+      ],
+      [
+        "width",
+        4
       ],
       [
         "go",
-        90,
+        -85,
+        -65
+      ],
+      [
+        "down"
+      ],
+      [
+        "go",
+        85,
+        -65
+      ],
+      [
+        "up"
+      ],
+      [
+        "width",
+        25
+      ],
+      [
+        "set",
+        "CaoA",
         [
-          "var",
-          "Chênh"
+          "×",
+          [
+            "var",
+            "A"
+          ],
+          [
+            "var",
+            "Ô"
+          ]
+        ]
+      ],
+      [
+        "set",
+        "CaoB",
+        [
+          "×",
+          [
+            "var",
+            "B"
+          ],
+          [
+            "var",
+            "Ô"
+          ]
+        ]
+      ],
+      [
+        "go",
+        -55,
+        -65
+      ],
+      [
+        "if",
+        [
+          ">",
+          [
+            "var",
+            "A"
+          ],
+          0
+        ],
+        [
+          [
+            "down"
+          ],
+          [
+            "dy",
+            [
+              "×",
+              [
+                "var",
+                "A"
+              ],
+              22
+            ]
+          ],
+          [
+            "up"
+          ]
+        ]
+      ],
+      [
+        "go",
+        55,
+        -65
+      ],
+      [
+        "if",
+        [
+          ">",
+          [
+            "var",
+            "B"
+          ],
+          0
+        ],
+        [
+          [
+            "down"
+          ],
+          [
+            "dy",
+            [
+              "×",
+              [
+                "var",
+                "B"
+              ],
+              22
+            ]
+          ],
+          [
+            "up"
+          ]
+        ]
+      ],
+      [
+        "go",
+        0,
+        -110
+      ],
+      [
+        "set",
+        "Chênh",
+        [
+          "math",
+          "abs",
+          [
+            "-",
+            [
+              "var",
+              "CaoA"
+            ],
+            [
+              "var",
+              "CaoB"
+            ]
+          ]
         ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Ô",
-    "SốA",
-    "SốB",
+    "A",
+    "B",
     "CaoA",
     "CaoB",
     "Chênh",
-    "Kiểm",
-    "Biển",
-    "Giờ"
+    "Kéo"
   ],
   "lists": {},
   "hiddenVars": [
-    "Khóa",
-    "Kiểm"
+    "Kéo"
   ],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        3,
+        17
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Ô",
-        1
+        "Chênh",
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Ô": 2,
-    "SốA": 3,
-    "SốB": 5,
-    "CaoA": 6,
-    "CaoB": 10,
-    "Chênh": 4,
-    "Kiểm": 10,
-    "Biển": 4,
-    "Giờ": 10,
-    "say": "Chênh 4",
-    "x": -30,
-    "startX": -30
+    "Ô": 1,
+    "A": 3,
+    "B": 5,
+    "CaoA": 3,
+    "CaoB": 5,
+    "Chênh": 2,
+    "lines": 3
   },
-  "hint": "Hạ ô:Đổi số bạn mỗi ô từ 2 thành 1.",
+  "hint": "Bỏ tính chênh:Đổi phép hiệu tuyệt đối thành 0.",
   "positions": [
     [
-      -30,
-      10
+      160,
+      -100
     ],
     [
-      90,
-      20
+      0,
+      -110
     ],
     [
-      -140,
-      70
+      -10,
+      130
     ],
     [
-      140,
-      70
+      130,
+      130
     ]
   ],
   "upright": true,
@@ -345,12 +417,163 @@ makeLesson("S434", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Mỗi ô là số bạn. Dựng hai cột từ cùng vạch gốc rồi đọc độ chênh.",
+    "taps": 1,
+    "guide": "Bấm Đồng hồ để chọn mỗi ô 1 hay 2 bạn. Kéo Thẻ số từ trên xuống vùng trái (cột A) hoặc phải (cột B); thả ở y dưới 0 chọn 3 ô, y từ 0 trở lên chọn 5 ô. Hai cột cùng gốc y=-65; Bút vẽ dựng lại và ghi chênh số bạn. Kéo lại để đổi dữ liệu.",
     "call": "Nhìn thấy độ chênh giữa hai cột",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                -10,
+                130
+              ],
+              [
+                -60,
+                30
+              ],
+              [
+                -65,
+                -25
+              ]
+            ]
+          },
+          {
+            "drag": [
+              [
+                -10,
+                130
+              ],
+              [
+                60,
+                60
+              ],
+              [
+                65,
+                25
+              ]
+            ]
+          },
+          {
+            "delay": 0.4
+          }
+        ],
+        "expect": {
+          "Ô": 1,
+          "A": 3,
+          "B": 5,
+          "CaoA": 3,
+          "CaoB": 5,
+          "Chênh": 2,
+          "lines": 3
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 3
+          },
+          {
+            "drag": [
+              [
+                -10,
+                130
+              ],
+              [
+                -65,
+                60
+              ],
+              [
+                -65,
+                25
+              ]
+            ]
+          },
+          {
+            "drag": [
+              [
+                -10,
+                130
+              ],
+              [
+                65,
+                20
+              ],
+              [
+                65,
+                -25
+              ]
+            ]
+          },
+          {
+            "delay": 0.4
+          }
+        ],
+        "expect": {
+          "Ô": 2,
+          "A": 5,
+          "B": 3,
+          "CaoA": 10,
+          "CaoB": 6,
+          "Chênh": 4,
+          "lines": 3
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "drag": [
+              [
+                -10,
+                130
+              ],
+              [
+                -65,
+                30
+              ],
+              [
+                -65,
+                -25
+              ]
+            ]
+          },
+          {
+            "drag": [
+              [
+                -10,
+                130
+              ],
+              [
+                65,
+                30
+              ],
+              [
+                65,
+                -25
+              ]
+            ]
+          },
+          {
+            "delay": 0.4
+          }
+        ],
+        "expect": {
+          "A": 3,
+          "B": 3,
+          "Chênh": 0,
+          "lines": 3
+        }
+      }
+    ]
   },
-  "dense": true
+  "dense": true,
+  "printCompact": true,
+  "pen": true
 });

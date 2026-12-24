@@ -7,11 +7,6 @@ makeLesson("S491", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Giới",
         2
       ],
@@ -31,73 +26,45 @@ makeLesson("S491", {
         0
       ],
       [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        4,
-        "Dãy"
-      ],
-      [
-        "push",
-        2,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        1,
-        "Dãy"
-      ],
-      [
-        "push",
-        5,
-        "Dãy"
-      ],
-      [
         "go",
-        -30,
-        8
-      ],
-      [
-        "say",
-        "Chọn sóng"
+        -65,
+        -60
       ]
     ],
     [
-      0,
+      2,
       [
         "click"
       ],
       [
-        "if",
+        "either",
         [
           "=",
           [
             "var",
-            "Khóa"
+            "Giới"
           ],
-          0
+          4
         ],
         [
           [
             "set",
-            "Khóa",
+            "Giới",
             1
-          ],
+          ]
+        ],
+        [
           [
-            "send",
-            "Đo"
+            "set",
+            "Giới",
+            [
+              "×",
+              [
+                "var",
+                "Giới"
+              ],
+              2
+            ]
           ]
         ]
       ]
@@ -105,8 +72,7 @@ makeLesson("S491", {
     [
       0,
       [
-        "receive",
-        "Đo"
+        "click"
       ],
       [
         "set",
@@ -155,28 +121,25 @@ makeLesson("S491", {
           [
             "either",
             [
-              "hoặc",
+              ">",
               [
-                "<",
-                [
-                  "var",
-                  "Sóng"
-                ],
-                [
-                  "var",
-                  "Giới"
-                ]
+                "var",
+                "Sóng"
               ],
               [
-                "=",
-                [
-                  "var",
-                  "Sóng"
-                ],
-                [
-                  "var",
-                  "Giới"
-                ]
+                "var",
+                "Giới"
+              ]
+            ],
+            [
+              [
+                "set",
+                "Nay",
+                0
+              ],
+              [
+                "send",
+                "Gợn"
               ]
             ],
             [
@@ -186,25 +149,8 @@ makeLesson("S491", {
                 1
               ],
               [
-                "if",
-                [
-                  "=",
-                  [
-                    "var",
-                    "Nay"
-                  ],
-                  1
-                ],
-                [
-                  [
-                    "set",
-                    "Đầu",
-                    [
-                      "var",
-                      "i"
-                    ]
-                  ]
-                ]
+                "send",
+                "Êm"
               ],
               [
                 "if",
@@ -227,53 +173,99 @@ makeLesson("S491", {
                       "var",
                       "Nay"
                     ]
+                  ],
+                  [
+                    "set",
+                    "Đầu",
+                    [
+                      "+",
+                      [
+                        "-",
+                        [
+                          "var",
+                          "i"
+                        ],
+                        [
+                          "var",
+                          "Nay"
+                        ]
+                      ],
+                      1
+                    ]
                   ]
                 ]
               ]
+            ]
+          ],
+          [
+            "go",
+            [
+              "-",
+              [
+                "×",
+                25,
+                [
+                  "var",
+                  "i"
+                ]
+              ],
+              130
             ],
             [
+              "-",
+              70,
               [
-                "set",
-                "Nay",
-                0
+                "×",
+                12,
+                [
+                  "var",
+                  "Sóng"
+                ]
               ]
             ]
+          ],
+          [
+            "wait",
+            0.12
           ]
         ]
       ],
       [
-        "either",
+        "go",
+        -65,
+        -60
+      ],
+      [
+        "say",
         [
-          ">",
+          "join",
           [
-            "var",
-            "Dài"
-          ],
-          1
-        ],
-        [
-          [
-            "send",
-            "Êm"
-          ],
-          [
-            "say",
+            "join",
+            "Đầu ",
             [
-              "join",
-              "Êm ",
-              [
-                "var",
-                "Dài"
-              ]
+              "var",
+              "Đầu"
+            ]
+          ],
+          [
+            "join",
+            " dài ",
+            [
+              "var",
+              "Dài"
             ]
           ]
-        ],
-        [
-          [
-            "say",
-            "Gợn"
-          ]
         ]
+      ]
+    ],
+    [
+      1,
+      [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
       ]
     ],
     [
@@ -288,90 +280,88 @@ makeLesson("S491", {
       ]
     ],
     [
-      2,
+      1,
       [
         "receive",
-        "Êm"
+        "Gợn"
       ],
       [
-        "set",
-        "Biển",
-        [
-          "var",
-          "Đầu"
-        ]
-      ]
-    ],
-    [
-      3,
-      [
-        "flag"
+        "wear",
+        "Một"
       ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "i",
-    "Sóng",
     "Giới",
     "Nay",
     "Dài",
     "Đầu",
-    "Biển"
-  ],
-  "lists": {
-    "Dãy": []
-  },
-  "hiddenVars": [
-    "Khóa",
     "i",
     "Sóng"
+  ],
+  "lists": {
+    "Dãy": [
+      1,
+      4,
+      2,
+      1,
+      1,
+      5,
+      1,
+      1
+    ]
+  },
+  "hiddenVars": [
+    "i"
   ],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        2,
+        6,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Giới",
-        1
+        "Đầu",
+        [
+          "var",
+          "i"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Giới": 2,
-    "Nay": 0,
     "Dài": 3,
     "Đầu": 3,
-    "Biển": 3,
-    "i": 6,
-    "list": "1,4,2,1,1,5",
-    "say": "Êm 3",
-    "x": -30,
-    "startX": -30
+    "Nay": 2,
+    "say": "Đầu 3 dài 3"
   },
-  "hint": "Siết sóng:Đổi giới hạn sóng từ 2 thành 1.",
+  "hint": "Lưu điểm cuối:Đổi Đầu thành i.",
   "positions": [
     [
-      -30,
-      8
+      -65,
+      -60
     ],
     [
-      88,
-      24
+      120,
+      -125
     ],
     [
-      140,
+      30,
+      105
+    ],
+    [
+      -35,
       70
-    ],
-    [
-      8,
-      -36
     ]
   ],
   "upright": true,
@@ -388,12 +378,86 @@ makeLesson("S491", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thuyền buồm. Lần đo êm khi sóng không vượt giới hạn. Giữ đoạn êm dài nhất và nhớ lần đo đầu của đoạn đó.",
+    "taps": 1,
+    "guide": "Đồng hồ chọn giới hạn 1/2/4, mặc định 2. Bấm Thuyền: đọc 8 lần đo trong Dãy; mỗi giá trị ≤ Giới nối tiếp chuỗi, lớn hơn thì ngắt. Chỉ cập nhật Dài và Đầu khi tìm thấy chuỗi dài hơn; nếu bằng nhau giữ đoạn đầu tiên. Cá đổi dáng theo nhịp sóng.",
     "call": "Chỉ thời điểm đầu và độ dài đoạn biển êm nhất",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "delay": 2.5
+          }
+        ],
+        "expect": {
+          "Giới": 2,
+          "Dài": 3,
+          "Đầu": 3,
+          "Nay": 2,
+          "say": "Đầu 3 dài 3"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          },
+          {
+            "delay": 2.5
+          }
+        ],
+        "expect": {
+          "Giới": 4,
+          "Dài": 5,
+          "Đầu": 1,
+          "Nay": 2,
+          "say": "Đầu 1 dài 5"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          },
+          {
+            "delay": 2.5
+          }
+        ],
+        "expect": {
+          "Giới": 1,
+          "Dài": 2,
+          "Đầu": 4,
+          "Nay": 2,
+          "say": "Đầu 4 dài 2"
+        }
+      }
+    ]
   },
-  "dense": true
+  "visibleLists": {
+    "Dãy": [
+      350,
+      8,
+      125,
+      245
+    ]
+  },
+  "dense": true,
+  "printCompact": true
 });
