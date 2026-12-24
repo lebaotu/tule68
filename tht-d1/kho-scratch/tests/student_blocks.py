@@ -309,6 +309,82 @@ recipes.update(
     }
 )
 
+# Đợt 2A, ba bài đầu ráp từ cảnh mẫu. Khối viết theo phiếu, không chép từ máy sinh.
+recipes.update(
+    {
+        "S011": [
+            ("Thỏ", flag, setv("Khóa", 0), go(-40, 0), say("Sân đã sẵn")),
+            (
+                "Thỏ",
+                click,
+                choose(equals("Khóa", 0), [setv("Khóa", 1), dx(50), send("Xong")]),
+            ),
+            ("Rùa", receive("Xong"), wear("Hai"), say("Giơ cờ")),
+            ("Cờ đỉnh", flag, go(70, 40)),
+        ],
+        "S061": [
+            ("Mầm cây", flag, setv("Giọt", 0), wear("Một"), say("Chờ giọt")),
+            (
+                "Giọt nước",
+                click,
+                add("Giọt", 1),
+                choose(cond("gt", read("Giọt"), 1), [send("Nở")], [say("Chưa đủ")]),
+            ),
+            ("Mầm cây", click, say("Chưa phải giọt")),
+            ("Mầm cây", receive("Nở"), wear("Hai"), say("Hoa hé")),
+        ],
+        "S067": [
+            (
+                "Đèn",
+                flag,
+                setv("Khóa", 0),
+                setv("Lời", 0),
+                back("Ngày"),
+                go(-40, 10),
+                say("Đêm chưa tắt"),
+            ),
+            (
+                "Đèn",
+                click,
+                choose(
+                    equals("Khóa", 0),
+                    [setv("Khóa", 1), back("Đêm"), wear("Hai"), add("Lời", 1), send("Im")],
+                ),
+            ),
+            ("Cú", receive("Im"), say("Chúc ngủ ngon")),
+            ("Cửa trăng", receive("Im"), wear("Hai")),
+        ],
+    }
+)
+
+# Đợt 2B, ba bài ráp từ cảnh mẫu. Viết độc lập từ phiếu HS/GV, không đọc SB3 đáp án.
+mx = block("sensing_mousex")
+recipes.update(
+    {
+        "S012": [
+            ("Chim sẻ", flag, go(-80, 40)),
+            ("Bướm", flag, go(80, 40)),
+            ("Chim sẻ", flag, block("control_forever", sub(
+                choose(block("sensing_mousedown"), [go(mx, 40), send("Đối")])
+            ))),
+            ("Bướm", receive("Đối"), go(num("subtract", 0, mx), 40)),
+        ],
+        "S062": [
+            ("Cú", flag, setv("Chữ", 0)),
+            ("Sách", flag, wear("Một")),
+            ("Sách", click, wear("Hai"), send("Đọc")),
+            ("Cú", receive("Đọc"), setv("Chữ", 1), say("Tin"), wait(0.5), setv("Chữ", 2), say("Tin học")),
+        ],
+        "S212": [
+            ("Bạn nhỏ", flag, setv("Bạn", 2), setv("Phần", 0), say("Chọn số bạn")),
+            ("Bạn đồng hành", click, setv("Bạn", num("add", 2, num("mod", read("Bạn"), 6)))),
+            ("Bánh", click, setv("Phần", num("divide", 12, read("Bạn"))),
+                say(block("operator_join", txt("STRING1", "Phần "), txt("STRING2", read("Phần"))))),
+            ("Bánh", flag),
+        ],
+    }
+)
+
 # Đợt 1b. Dùng trường và đầu vào Scratch Blocks, không đọc mã đáp án SB3.
 recipes.update(
     {

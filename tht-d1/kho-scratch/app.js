@@ -95,19 +95,22 @@ const meta = (p) =>
   `<div class="meta">${icon('book')} Lớp ${p.grade === 4 ? '4–5' : 5} ${icon('clock')} ${duration(p)}</div>`;
 const groupProjects = () => catalog.filter((p) => !group.value || p.index + 1 === +group.value);
 let scope = 'all';
+const dotTwo = (p) => p.batch === 2;
 const batchLabels = { sample: 'Mẫu đã duyệt', 1: 'Đợt 1', '1b': 'Đợt 1b' };
-const statusLabel = (p) => batchLabels[completionBatch.get(p.id)] ?? 'Bài cũ';
+const statusLabel = (p) => (dotTwo(p) ? 'Đợt 2' : batchLabels[completionBatch.get(p.id)] ?? 'Bài cũ');
 const matchesScope = {
   all: () => true,
   sample: (p) => completionBatch.get(p.id) === 'sample',
   round: (p) => ['1', '1b'].includes(completionBatch.get(p.id)),
-  legacy: (p) => !completionBatch.has(p.id),
+  dot2: (p) => dotTwo(p),
+  legacy: (p) => !completionBatch.has(p.id) && !dotTwo(p),
 };
 const doneCount = catalog.length - catalog.filter(matchesScope.legacy).length;
 $('[data-scope="all"]').textContent = `Tất cả · ${doneCount}/${catalog.length} đã hoàn thiện`;
 $('[data-scope="sample"]').textContent = 'Mẫu đã nâng cấp · ' + catalog.filter(matchesScope.sample).length;
 $('[data-scope="round"]').textContent = 'Đợt 1 và 1b · ' + catalog.filter(matchesScope.round).length;
-$('[data-scope="legacy"]').textContent = 'Bài cũ · ' + (catalog.length - doneCount);
+$('[data-scope="legacy"]').textContent = 'Bài cũ · ' + catalog.filter(matchesScope.legacy).length;
+$('[data-scope="dot2"]').textContent = 'Đợt 2 · ' + catalog.filter(dotTwo).length;
 const scopes = document.querySelectorAll('[data-scope]');
 for (const button of scopes)
   button.onclick = () => {
@@ -317,10 +320,10 @@ function worksheet(p, l, teacher) {
       .map((col) => '<div>' + col.join('') + '</div>')
       .join('');
     return (
-      header +
-      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${(l.round && p.level === 5) || (!p.n && p.level >= 4) ? ' long-solution' : ''}">${code}</div>
+      (l.printCompact ? '<div class="teacher-compact">' : '') + header +
+      `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${(l.round && p.level === 5) || l.dense || (!p.n && p.level >= 4) ? ' long-solution' : ''}${l.printCompact ? ' compact-solution' : ''}">${code}</div>
       <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
-      ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}`
+      ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}` + (l.printCompact ? '</div>' : '')
     );
   }
   const hints = new Set();

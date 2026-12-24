@@ -1,0 +1,1052 @@
+"""Sân khấu Đợt 2 trên Scratch GUI. Không đổi phép thử của 10 bài mẫu."""
+
+from pathlib import Path
+from urllib.parse import urlsplit
+import os, sys, shutil, tempfile, subprocess, json, zipfile
+from playwright.sync_api import sync_playwright
+from student_blocks import assemble, recipes
+
+base = Path(os.environ["SCRATCH_GUI"]).resolve()
+out = Path(os.environ["STAGE_DIR"]).resolve()
+out.mkdir(exist_ok=True, parents=True)
+chrome = os.environ.get(
+    "CHROMIUM",
+    "/Users/lebaotu/Library/Caches/ms-playwright/chromium-1260/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+)
+tmp = tempfile.TemporaryDirectory()
+env = os.environ.copy()
+env["DOT2"] = "1"
+env["IDS"] = env.get(
+    "IDS",
+    "S011,S017,S024,S033,S043,S061,S067,S074,S083,S093,S111,S117,S124,S133,S143,S161,S168,S174,S183,S193,S211,S218,S224,S233,S243,S261,S268,S274,S283,S293,S311,S321,S328,S337,S343,S361,S371,S379,S387,S393,S411,S418,S425,S433,S443,S461,S471,S481,S490,S497,S012,S018,S025,S034,S044,S062,S068,S075,S084,S094,S112,S118,S125,S134,S144,S162,S169,S175,S184,S194,S212,S219,S225,S234,S244,S262,S269,S275,S284,S294,S312,S322,S329,S338,S344,S362,S372,S380,S388,S394,S412,S419,S426,S434,S444,S462,S472,S482,S491,S498",
+)
+subprocess.run(["node", "tests/stage_files.cjs", tmp.name], check=True, env=env)
+
+html = """<!doctype html><html><head><meta charset="utf-8"><style>html,body,#app{height:100%;margin:0}</style></head><body><div id="app"></div>
+<script src="/react.js"></script><script src="/react-dom.js"></script>
+<script>window.react=React;window['react-dom']=ReactDOM;</script>
+<script src="/scratch-gui.js"></script>
+<script>ReactDOM.render(React.createElement(GUI.AppStateHOC(GUI.default),{canSave:false,canCreateNew:false,isScratchDesktop:false,showComingSoon:false}),document.getElementById("app"));</script></body></html>"""
+
+
+def serve(route):
+    path = urlsplit(route.request.url).path[1:]
+    if urlsplit(route.request.url).hostname != "localhost":
+        return route.abort()
+    if not path:
+        return route.fulfill(body=html, content_type="text/html")
+    f = base / "package/dist" / path
+    if path in ["react.js", "react-dom.js"]:
+        pkg = path[:-3]
+        f = base / f"node_modules/{pkg}/umd/{pkg}.production.min.js"
+    if (f.resolve().is_relative_to(base / "package/dist") or path in ["react.js", "react-dom.js"]) and f.is_file():
+        route.fulfill(path=f)
+    else:
+        route.abort()
+
+
+# Kết quả sau một lần bấm đúng, sau cờ xanh, và sau bản có lỗi cài sẵn.
+# taps=2 trên bản lỗi với những bài bỏ chốt Khóa.
+CASES = {
+    "S011": dict(who="Thỏ", ready="Sân đã sẵn", say="Giơ cờ", x=10, start=-40, bug=dict(x=-10, say="Giơ cờ"), twice=1),
+    "S017": dict(
+        who="Bóng", ready="Sân chơi sẵn", say="Bắt được", x=100, y=20, start=-80,
+        drag=[[-80, 20], [-10, 20], [100, 20]],
+        tries=[
+            dict(drag=[[-80, 20], [-50, 20], [-20, 20]], say="Dừng non", x=-20, y=20),
+            dict(drag=[[-80, 20], [-80, 50], [-80, 90]], say="Chưa vuốt", x=-80, y=20),
+        ],
+        bug=dict(x=100, say="Dừng non"), twice=1,
+    ),
+    "S024": dict(
+        who="Ếch", ready="Ao đã sẵn", say="Đủ lá", x=80, y=10, start=-100,
+        clicks=["Lá sen", "Lá sen", "Lá sen"],
+        tries=[
+            dict(clicks=["Lá sen"], say="Lá 1", x=-40, y=10),
+            dict(clicks=["Ếch"], say="Hãy chạm lá", x=-100, y=10),
+        ],
+        bug=dict(x=-100, say="Quá xa"), twice=1,
+    ),
+    "S033": dict(
+        who="Bóng", ready="Sân chơi sẵn", say="Cao 60", x=-20, y=0, start=-20,
+        drag=[[-20, 0], [-20, 30], [-20, 60]],
+        tries=[
+            dict(drag=[[-20, 0], [-20, 20], [-20, 40]], say="Cao 40", x=-20, y=0),
+            dict(drag=[[-20, 0], [-20, 5], [-20, 10]], say="Chưa kéo", x=-20, y=0),
+        ],
+        bug=dict(x=-20, y=0, say="Cao 40"), twice=1,
+    ),
+    "S043": dict(
+        who="Thỏ", ready="Sân đã sẵn", say="Ngắn 3", x=90, y=0, start=0,
+        drag=[[170, 20], [120, 20], [90, 20]],
+        tries=[
+            dict(drag=[[170, 20], [100, 20], [40, 20]], say="Ngắn 2", x=40, y=0),
+            dict(drag=[[170, 20], [80, 20], [10, 20]], say="Đặt lại", x=0, y=0),
+        ],
+        bug=dict(x=0, say="Chưa có đường"), twice=1,
+    ),
+    "S061": dict(
+        who="Mầm cây", ready="Chờ giọt", say="Hoa hé", wear=1,
+        clicks=["Giọt nước", "Giọt nước"],
+        tries=[
+            dict(clicks=["Giọt nước"], say="Chưa đủ", wear=0),
+            dict(clicks=["Mầm cây"], say="Chưa phải giọt", wear=0),
+        ],
+        bug=dict(wear=0, say="Hoa hé"), twice=1,
+    ),
+    "S067": dict(who="Đèn", ready="Đêm chưa tắt", say="Chúc ngủ ngon", back=1, var=("Lời", 1), bug=dict(var=("Lời", 2), say="Chúc ngủ ngon"), twice=2),
+    "S074": dict(
+        who="Chim sẻ", ready="Kéo chân trời", say="Xa nhỏ hơn", x=-50, y=100, start=-50,
+        drag=[[0, -10], [0, 20], [0, 60]],
+        tries=[
+            dict(drag=[[0, -10], [0, 50], [0, 100]], say="Ngang hàng", x=-50, y=100),
+            dict(drag=[[0, -10], [0, 80], [0, 160]], say="Quá cao", x=-50, y=40),
+        ],
+        bug=dict(x=-50, y=100, say="Ngang hàng"), twice=1,
+    ),
+    "S083": dict(who="Đèn", ready="Đèn còn tắt", say="Mưa", var=("Chỗ", 1), bug=dict(var=("Chỗ", 2), say="Nắng"), twice=2),
+    "S093": dict(who="Mầm cây", ready="Vườn đã sẵn", say="Nụ ngày 3", var=("Nụ", 3), bug=dict(var=("Nụ", 4), say="Nụ ngày 4"), twice=1),
+    "S111": dict(
+        who="Chuông", ready="Lớp chưa vào", say="Một hồi", x=-70, start=-70, var=("Giờ", 8),
+        clicks=["Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Chuông"],
+        tries=[
+            dict(clicks=["Chuông"], say="Chưa tới", x=-70, var=("Giờ", 0)),
+            dict(clicks=["Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Chuông"], say="Chưa tới", x=-70, var=("Giờ", 7)),
+        ],
+        bug=dict(x=-70, say="Chưa tới", var=("Giờ", 8)), twice=1,
+    ),
+    "S117": dict(who="Nốt nhạc", ready="Nghe câu", say="Nốt ngân", x=-40, start=-40, bug=dict(x=-40, say="Ngắn"), twice=1),
+    "S124": dict(
+        who="Bạn nhỏ", ready="Chọn nhịp", say="Khép chân", x=-90, start=-90, var=("Phách", 2),
+        clicks=["Trống", "Trống", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Trống", "Bạn nhỏ"], say="Ô cụt", x=-90, var=("Phách", 1)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa chọn", x=-90, var=("Phách", 0)),
+        ],
+        bug=dict(x=-90, say="Ô cụt", var=("Phách", 2)), twice=1,
+    ),
+    "S133": dict(
+        who="Sách", ready="Sách đang mở", say="Hót ngược", x=-100, y=-40, start=20, var=("Số", 4),
+        drag=[[20, -40], [-20, -40], [-100, -40]],
+        tries=[
+            dict(drag=[[20, -40], [0, -40], [-40, -40]], say="Sai đuôi", x=-40, y=-40, var=("Số", 0)),
+            dict(drag=[[20, -40], [40, -40], [80, -40]], say="Chưa kéo", x=80, y=-40, var=("Số", 0)),
+        ],
+        bug=dict(x=-100, y=-40, say="Sai đuôi", var=("Số", 0)), twice=1,
+    ),
+    "S143": dict(
+        who="Nốt nhạc", ready="Câu đã nâng", say="Hai nốt đầu", x=-30, start=-30, var=("Số", 2),
+        clicks=["Thẻ số", "Thẻ số", "Nốt nhạc"],
+        tries=[
+            dict(clicks=["Thẻ số", "Nốt nhạc"], say="Lệch", x=-30, var=("Số", 0)),
+            dict(clicks=["Nốt nhạc"], say="Chưa chọn", x=-30, var=("Số", 0)),
+        ],
+        bug=dict(x=-30, say="Lệch", var=("Số", 0)), twice=1,
+    ),
+    "S161": dict(who="Bút vẽ", ready="Chạm mốc", say="Phía trên", x=0, y=60, start=-80, bug=dict(x=0, y=20, say="Phía trên"), twice=1),
+    "S168": dict(who="Bút vẽ", ready="Bấm cạnh", say="Khép ô", x=-60, y=40, start=-60, bug=dict(x=140, y=40, say="Khép ô"), twice=1),
+    "S174": dict(
+        who="Bút vẽ", ready="Chọn bậc", say="Chạm ngưỡng", x=24, y=40, start=-40,
+        clicks=["Cầu thang", "Cầu thang", "Cầu thang", "Cầu thang", "Bút vẽ"],
+        tries=[
+            dict(clicks=["Cầu thang", "Cầu thang", "Cầu thang", "Bút vẽ"], say="Bậc khác", x=8, y=40),
+            dict(clicks=["Bút vẽ"], say="Chưa chọn", x=-40, y=-80),
+        ],
+        bug=dict(x=24, y=10, say="Hụt"), twice=1,
+    ),
+    "S183": dict(
+        who="Bút vẽ", ready="Kéo tâm", say="Hai thanh", x=50, y=-30, start=0,
+        drag=[[0, -80], [30, -80], [60, -80]],
+        tries=[
+            dict(drag=[[0, -80], [20, -80], [40, -80]], say="Lệch ngang", x=0, y=80),
+            dict(drag=[[0, -80], [0, -40], [0, -20]], say="Chưa kéo", x=0, y=0),
+        ],
+        bug=dict(x=0, y=80, say="Lệch ngang"), twice=1,
+    ),
+    "S193": dict(
+        who="Bút vẽ", ready="Kéo biên", say="Trong tổ", x=18, y=32, start=0,
+        drag=[[-130, -30], [-40, -30], [40, -30]],
+        tries=[
+            dict(drag=[[-130, -30], [-50, -30], [28, -30]], say="Một ô", x=0, y=8),
+            dict(drag=[[-130, -30], [-60, -30], [8, -30]], say="Trống", x=0, y=0),
+        ],
+        bug=dict(x=0, y=8, say="Một ô"), twice=1,
+    ),
+    "S211": dict(who="Thẻ số", ready="Chạm thẻ", say="Chỗ trống", x=40, start=-80, var=("Kế", 5), bug=dict(x=40, say="Chỗ trống", var=("Kế", 6)), twice=1),
+    "S218": dict(
+        who="Thẻ số", ready="Kéo thẻ", say="Tổng 12", x=48, y=10, start=-30, var=("Hàng", 12),
+        drag=[[-30, 10], [10, 10], [48, 10]],
+        tries=[
+            dict(drag=[[-30, 10], [0, 10], [24, 10]], say="Tổng 6", x=24, y=10, var=("Hàng", 6)),
+            dict(drag=[[-30, 10], [-10, 10], [0, 10]], say="Tổng 0", x=0, y=10, var=("Hàng", 0)),
+        ],
+        bug=dict(x=48, y=10, say="Tổng 8", var=("Hàng", 8)), twice=1,
+    ),
+    "S224": dict(
+        who="Ếch", ready="Chọn giây", say="Giây 3", x=-100, start=-100, var=("Chạm", 3),
+        clicks=["Giọt nước", "Giọt nước", "Giọt nước", "Giọt nước", "Ếch"],
+        tries=[
+            dict(clicks=["Giọt nước", "Giọt nước", "Ếch"], say="Chưa tới", x=-100, var=("Chạm", 0)),
+            dict(clicks=["Ếch"], say="Chưa chọn", x=-100, var=("Chạm", 0)),
+        ],
+        bug=dict(x=-100, say="Chưa tới", var=("Chạm", 0)), twice=1,
+    ),
+    "S233": dict(
+        who="Thẻ số", ready="Chọn số nhân", say="Lần 4", x=20, start=-40, var=("Giờ", 4),
+        clicks=["Bạn nhỏ", "Thẻ số"],
+        tries=[
+            dict(clicks=["Đồng hồ", "Thẻ số"], say="Lần 2", x=-10, var=("Giờ", 2)),
+            dict(clicks=["Thẻ số"], say="Chưa chọn", x=-40, var=("Giờ", 0)),
+        ],
+        bug=dict(x=5, say="Lần 3", var=("Giờ", 3)), twice=1,
+    ),
+    "S243": dict(who="Thẻ số", ready="Mở gợi ý", say="Số 14", x=-20, start=-20, var=("Số", 14), bug=dict(x=-20, say="Còn thiếu", var=("Số", 0)), twice=1),
+    "S261": dict(d_fix=True),
+    "S268": dict(who="Xe nhỏ", ready="Bật đỏ", say="Dừng 2", x=-90, start=-90, var=("Dừng", 2), bug=dict(x=-90, say="Dừng 1", var=("Dừng", 1)), twice=1),
+    "S274": dict(
+        who="Bạn nhỏ", ready="Dán tem", say="Thiếu 4", x=-60, start=-60, var=("Thiếu", 4),
+        clicks=["Tem", "Tem", "Tem", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Tem", "Tem", "Bạn nhỏ"], say="Thiếu 9", x=-60, var=("Thiếu", 9)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa dán", x=-60, var=("Thiếu", 0)),
+        ],
+        bug=dict(x=-60, say="Thiếu 16", var=("Thiếu", 16)), twice=1,
+    ),
+    "S283": dict(
+        who="Mầm cây", ready="Chỉnh độ ẩm", say="Héo 2", x=-20, start=-20, wear=0, var=("Héo", 2),
+        clicks=["Giọt nước", "Giọt nước", "Thẻ số", "Thẻ số", "Mầm cây"],
+        tries=[
+            dict(clicks=["Giọt nước", "Thẻ số", "Mầm cây"], say="Chưa lại", x=-20, wear=0, var=("Héo", 1)),
+            dict(clicks=["Mầm cây"], say="Chưa chỉnh", x=-20, wear=0, var=("Héo", 0)),
+        ],
+        bug=dict(x=-20, say="Chưa lại", wear=2, var=("Héo", 4)), twice=1,
+    ),
+    "S293": dict(
+        who="Đèn", ready="Chọn chế độ", say="Tối và có người", x=-40, start=-40, wear=1, var=("Sáng", 1),
+        clicks=["Công tắc", "Đèn"],
+        tries=[
+            dict(clicks=["Bạn nhỏ", "Đèn"], say="Hai lúc", x=-40, wear=1, var=("Sáng", 2)),
+            dict(clicks=["Đèn"], say="Chưa chọn", x=-40, wear=0, var=("Sáng", 0)),
+        ],
+        bug=dict(x=-40, say="Sai chế độ", wear=0, var=("Sáng", 1)), twice=1,
+    ),
+    "S311": dict(
+        who="Ếch", ready="Chọn lá", say="Tới gần", x=-40, y=70, start=-40,
+        clicks=["Lá sen"],
+        tries=[dict(clicks=["Cá"], say="Chỉ lá gần", x=-40, y=-30)],
+        bug=dict(x=-40, y=-30, say="Chỉ lá gần"), twice=1,
+    ),
+    "S321": dict(d_fix=True),
+    "S328": dict(
+        who="Giỏ sao", ready="Đặt giỏ", say="Đỡ được", x=-10, y=-30, start=20, var=("Hụt", 0),
+        drag=[[20, -30], [0, -30], [-10, -30]],
+        tries=[
+            dict(drag=[[20, -30], [0, -30], [20, -30]], say="Hụt 30", x=20, y=-30, var=("Hụt", 30)),
+            dict(drag=[[20, -30], [30, -30], [50, -30]], say="Hụt 60", x=50, y=-30, var=("Hụt", 60)),
+        ],
+        bug=dict(x=-10, y=-30, say="Hụt 30", var=("Hụt", 30)), twice=1,
+    ),
+    "S337": dict(
+        who="Thỏ", ready="Đổi làn", say="Đổi 2", x=0, y=50, start=-80,
+        clicks=["Đồng hồ", "Rùa", "Vạch đích", "Thỏ"],
+        tries=[
+            dict(clicks=["Vạch đích", "Thỏ"], say="Đổi 1", x=-40, y=50),
+            dict(clicks=["Thỏ"], say="Chưa chọn", x=-80, y=-50),
+        ],
+        bug=dict(x=40, y=50, say="Đổi 3"), twice=1,
+    ),
+    "S343": dict(
+        who="Ếch", ready="Chọn lá", say="Về chỗ", x=-30, start=-30, var=("Số", 4),
+        clicks=["Đồng hồ", "Ếch"],
+        tries=[
+            dict(clicks=["Cá", "Ếch"], say="Về chỗ", x=-30, var=("Số", 1)),
+            dict(clicks=["Ếch"], say="Chưa chọn", x=-30, var=("Số", 0)),
+        ],
+        bug=dict(x=-30, say="Lạc", var=("Khớp", 0)), twice=1,
+    ),
+    "S361": dict(who="Thỏ", ready="Bước đi", say="Hết giờ", x=-60, start=-60, var=("Bậc", 4), bug=dict(x=-60, say="Hết giờ", var=("Bậc", 2)), twice=1),
+    "S371": dict(
+        who="Ếch", ready="Chọn màu", say="Tầng 4", x=-20, start=-20, var=("Tầng", 4),
+        clicks=["Ngọc", "Lá sen", "Ngọc", "Lá sen"],
+        tries=[
+            dict(clicks=["Ngọc", "Lá sen"], say="Tầng 2", x=-20, var=("Tầng", 2)),
+            dict(clicks=["Lá sen"], say="Sai màu", x=-20, var=("Tầng", 0)),
+        ],
+        bug=dict(x=-20, say="Sai màu", var=("Tầng", 2)), twice=1,
+    ),
+    "S379": dict(d_fix=True),
+    "S387": dict(
+        who="Ếch", ready="Chọn nhánh", say="Điểm 4", x=-40, start=-40, var=("Điểm", 4),
+        clicks=["Thẻ số", "Ngọc", "Thẻ số", "Thẻ số", "Ếch"],
+        tries=[
+            dict(clicks=["Thẻ số", "Thẻ số", "Thẻ số", "Thẻ số", "Ếch"], say="Điểm 12", x=-40, var=("Điểm", 12)),
+            dict(clicks=["Ếch"], say="Chưa chọn", x=-40, var=("Điểm", 0)),
+        ],
+        bug=dict(x=-40, say="Điểm 10", var=("Điểm", 10)), twice=1,
+    ),
+    "S393": dict(
+        who="Bạn nhỏ", ready="Chọn tầng", say="Tầng 5", x=80, y=-20, start=-40, wear=1, var=("Số", 2),
+        clicks=["Thẻ số", "Thẻ số", "Cầu thang", "Thẻ số", "Thẻ số", "Cầu thang", "Thẻ số", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Thẻ số", "Thẻ số", "Thẻ số", "Thẻ số", "Thẻ số", "Bạn nhỏ"], say="Tầng 5", x=80, y=-20, wear=1, var=("Số", 0)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa chọn", x=-40, y=-20, wear=0, var=("Số", 0)),
+        ],
+        bug=dict(x=-16, y=-20, say="Tầng 1", wear=0), twice=1,
+    ),
+    "S411": dict(d_fix=True),
+    "S418": dict(
+        who="Hòm", ready="Bỏ phiếu", say="Niêm", x=0, y=-40, start=0, var=("Số", 2),
+        clicks=["Bạn nhỏ", "Bạn nhỏ", "Bạn đồng hành", "Hòm"],
+        tries=[
+            dict(clicks=["Bạn đồng hành", "Hòm"], say="Thừa", x=0, y=-40, var=("Số", 1)),
+            dict(clicks=["Hòm"], say="Chưa đủ", x=0, y=-40, var=("Số", 0)),
+        ],
+        bug=dict(x=0, y=-40, say="Thừa", var=("Số", 3)), twice=1,
+    ),
+    "S425": dict(
+        who="Bạn nhỏ", ready="Chọn chai", say="Tránh 3", x=-40, start=-40, var=("Tránh", 3),
+        clicks=["Bình", "Bình", "Bình", "Bình"],
+        tries=[
+            dict(clicks=["Bình", "Bình"], say="Tránh 2", x=-40, var=("Tránh", 2)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa chọn", x=-40, var=("Tránh", 0)),
+        ],
+        bug=dict(x=-40, say="Tránh 1", var=("Tránh", 1)), twice=1,
+    ),
+    "S433": dict(
+        who="Bạn nhỏ", ready="Chọn thùng", say="Giấy 2", x=-30, start=-30, var=("Giấy", 2),
+        clicks=["Giấy", "Quả", "Bình", "Quả", "Giấy", "Bình", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Giấy", "Quả", "Bạn nhỏ"], say="Giấy 1", x=-30, var=("Giấy", 1)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa chọn", x=-30, var=("Giấy", 0)),
+        ],
+        bug=dict(x=-30, say="Giấy 4", var=("Giấy", 4)), twice=1,
+    ),
+    "S443": dict(
+        who="Mầm cây", ready="Lập lịch", say="Lớn 6", x=-20, start=-20, wear=1, var=("Lớn", 6),
+        clicks=["Giọt nước", "Mặt Trời", "Giọt nước", "Mặt Trời", "Mặt Trời", "Giọt nước", "Mặt Trời", "Mầm cây"],
+        tries=[
+            dict(clicks=["Giọt nước", "Giọt nước", "Giọt nước", "Mầm cây"], say="Lớn 3", x=-20, wear=0, var=("Lớn", 3)),
+            dict(clicks=["Mầm cây"], say="Chưa lập", x=-20, wear=0, var=("Lớn", 0)),
+        ],
+        bug=dict(x=-20, say="Lớn 3", wear=0, var=("Lớn", 3)), twice=1,
+    ),
+    "S461": dict(d_fix=True),
+    "S471": dict(
+        who="Cú", ready="Nhập kho", say="Kệ 3", x=-50, start=-50, var=("Kệ", 3),
+        clicks=["Sách", "Bạn nhỏ", "Cú"],
+        tries=[
+            dict(clicks=["Sách", "Sách", "Bạn nhỏ", "Cú"], say="Kệ 2", x=-50, var=("Kệ", 2)),
+            dict(clicks=["Bạn nhỏ"], say="Thừa", x=-50, var=("Kệ", 3)),
+        ],
+        bug=dict(x=-50, say="Kệ 2", var=("Kệ", 2)), twice=1,
+    ),
+    "S481": dict(
+        who="Bạn nhỏ", ready="Tô lịch", say="Giờ 3", x=-40, start=-40, var=("Giờ", 3),
+        clicks=["Đồng hồ", "Sách", "Đồng hồ", "Đồng hồ", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Đồng hồ", "Đồng hồ", "Đồng hồ", "Đồng hồ", "Bạn nhỏ"], say="Giờ 1", x=-40, var=("Giờ", 1)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa tô", x=-40, var=("Giờ", 0)),
+        ],
+        bug=dict(x=-40, say="Không gặp", var=("Giờ", 0)), twice=1,
+    ),
+    "S490": dict(
+        who="Xe nhỏ", ready="Đặt chốt", say="Về 2", x=0, start=-80, var=("Đi", 2),
+        clicks=["Mốc vàng", "Mốc vàng", "Rô-bốt", "Mốc vàng", "Mốc vàng", "Xe nhỏ"],
+        tries=[
+            dict(clicks=["Mốc vàng", "Mốc vàng", "Mốc vàng", "Mốc vàng", "Xe nhỏ"], say="Về 4", x=80, var=("Đi", 4)),
+            dict(clicks=["Xe nhỏ"], say="Chưa đặt", x=-80, var=("Đi", 0)),
+        ],
+        bug=dict(x=80, say="Về 4"), twice=1,
+    ),
+    "S497": dict(
+        who="Bạn nhỏ", ready="Chọn lớp", say="Xếp 2", x=-40, y=-10, start=-40, var=("Xếp", 2),
+        clicks=["Sách", "Rô-bốt", "Trường học", "Bạn nhỏ"],
+        tries=[
+            dict(clicks=["Sách", "Rô-bốt", "Bạn nhỏ"], say="Xếp 2", x=-40, y=-10, var=("Đổi", 0)),
+            dict(clicks=["Bạn nhỏ"], say="Chưa chọn", x=-40, y=-10, var=("Xếp", 0)),
+        ],
+        bug=dict(x=-40, y=-10, say="Xếp 1", var=("Xếp", 1)), twice=1,
+    ),
+    "S012": dict(who="Chim sẻ", ready="Kéo cánh", say="Khép", x=-18, y=20, start=-80, bug=dict(x=-18, y=-20, say="Khép"), twice=1),
+    "S018": dict(who="Bạn nhỏ", ready="Tan học", say="Khép", x=-200, y=10, start=-30, bug=dict(x=-200, y=10, say="Còn trong"), twice=1),
+    "S025": dict(who="Bạn nhỏ", ready="Chọn hướng", say="Bật 1", x=-40, start=-40, var=("Chạm", 1), bug=dict(x=-40, say="Hụt", var=("Chạm", 0)), twice=1),
+    "S034": dict(who="Xe nhỏ", ready="Chặn phố", say="Lùi 5", x=20, start=-80, var=("Gần", 5), bug=dict(x=-80, say="Lùi 0", var=("Gần", 0)), twice=1),
+    "S044": dict(who="Chim sẻ", ready="Kéo đỉnh", say="Khớp 3", x=-40, y=-20, start=40, var=("Khớp", 3), bug=dict(x=40, y=20, say="Khớp 0", var=("Khớp", 0)), twice=1),
+    "S062": dict(who="Cú", ready="Mở sách", say="Tựa", x=-40, start=-40, var=("Chữ", 2), bug=dict(x=-40, say="Thiếu", var=("Chữ", 1)), twice=1),
+    "S068": dict(who="Bạn nhỏ", ready="Chọn lời", say="Làm hòa", x=-40, start=-40, var=("Nhận", 1), bug=dict(x=-40, say="Thử lại", var=("Nhận", 0)), twice=1),
+    "S075": dict(who="Đèn", ready="Di đèn", say="Hiện", x=30, y=-10, start=-80, var=("Thấy", 1), bug=dict(x=30, y=-10, say="Tối", var=("Thấy", 0)), twice=1),
+    "S084": dict(who="Bạn nhỏ", ready="Chọn khách", say="2 giờ 10", x=-40, start=-40, var=("Giờ", 10), bug=dict(x=-40, say="Thiếu", var=("Giờ", 0)), twice=1),
+    "S094": dict(who="Cú", ready="Gắn nhãn", say="Hợp 2", x=-40, start=-40, var=("Hợp", 2), bug=dict(x=-40, say="Hợp 1", var=("Hợp", 1)), twice=1),
+    "S112": dict(who="Bạn nhỏ", ready="Gõ trống", say="Cúi đầu", x=-50, y=2, start=-50, bug=dict(x=-50, y=42, say="Cúi đầu"), twice=1),
+    "S118": dict(who="Thuyền buồm", ready="Chọn còi", say="Quay lại", x=-90, y=10, start=-90, var=("Tiếng", 2), bug=dict(x=50, y=10, say="Rời bến", var=("Tiếng", 1)), twice=1),
+    "S125": dict(who="Nốt nhạc", ready="Hát thử", say="Nối được", x=-40, start=-40, var=("Chọn", 60), bug=dict(x=-40, say="Đứt câu", var=("Chọn", 0)), twice=1),
+    "S134": dict(who="Xe nhỏ", ready="Chọn còi", say="Ghé trạm", x=20, y=20, start=-40, var=("Phải", 2), bug=dict(x=-100, y=20, say="Lạc hướng", var=("Phải", 0)), twice=1),
+    "S144": dict(who="Bạn nhỏ", ready="Chọn bè", say="Sáng 1", x=-30, start=-30, var=("Sáng", 1), bug=dict(x=-30, say="Sáng 0", var=("Sáng", 0)), twice=1),
+    "S162": dict(who="Bút vẽ", ready="Kéo cánh", say="Khép cánh", x=-20, y=0, start=-20, bug=dict(x=40, y=0, say="Khép cánh"), twice=1),
+    "S169": dict(who="Bút vẽ", ready="Chọn cạnh", say="Ba cạnh", x=-30, y=-20, start=-30, bug=dict(x=-30, y=-70, say="Ba cạnh"), twice=1),
+    "S175": dict(who="Bút vẽ", ready="Chạm cánh", say="Mở cánh", x=0, y=10, start=0, var=("Xoay", 60), bug=dict(x=0, y=10, say="Khép mép", var=("Xoay", 0)), twice=1),
+    "S184": dict(who="Bút vẽ", ready="Chọn hai ô", say="Chéo 1", x=80, y=40, start=0, var=("Chéo", 1), bug=dict(x=80, y=0, say="Chưa chéo", var=("Chéo", 0)), twice=1),
+    "S194": dict(who="Bút vẽ", ready="Chọn tầng", say="Lệch tầng", x=0, y=0, start=0, var=("Lệch", 108), bug=dict(x=0, y=0, say="Che khuất", var=("Lệch", 0)), twice=1),
+    "S212": dict(who="Bạn nhỏ", ready="Chọn bạn", say="Phần 3", x=-40, start=-40, var=("Phần", 3), bug=dict(x=-40, say="Phần 2", var=("Phần", 2)), twice=1),
+    "S219": dict(who="Thẻ số", ready="Chọn thẻ", say="Cân", x=-20, start=-20, var=("Trái", 7), bug=dict(x=-20, say="Lệch", var=("Trái", 8)), twice=1),
+    "S225": dict(who="Cú", ready="Chọn trang", say="Mở 6", x=-40, start=-40, var=("Đối", 6), bug=dict(x=-40, say="Thiếu trang", var=("Đối", 0)), twice=1),
+    "S234": dict(who="Thẻ số", ready="Chọn màu", say="Đỏ 4", x=-20, start=-20, var=("Đỏ", 4), bug=dict(x=-20, say="Đỏ 3", var=("Đỏ", 3)), twice=1),
+    "S244": dict(who="Giỏ sao", ready="Đổi cỡ", say="Cỡ 6", x=-20, start=-20, var=("Chọn", 6), bug=dict(x=-20, say="Cỡ 2", var=("Chọn", 2)), twice=1),
+    "S262": dict(who="Ổ khóa", ready="Chạm số", say="Mở", x=-10, start=-10, var=("Tổng", 9), bug=dict(x=-10, say="Lệch", var=("Tổng", 7)), twice=1),
+    "S269": dict(who="Cáo", ready="Chạm điểm", say="Trái", x=-120, y=10, start=-40, bug=dict(x=0, y=10, say="Trên"), twice=1),
+    "S275": dict(who="Ếch", ready="Giữ rót", say="Vừa", x=-50, start=-50, var=("Mực", 7), bug=dict(x=-50, say="Non", var=("Mực", 4)), twice=1),
+    "S284": dict(who="Đèn", ready="Bật đèn", say="Hết 9", x=-30, start=-30, var=("Tắt", 9), bug=dict(x=-30, say="Hết 6", var=("Tắt", 6)), twice=1),
+    "S294": dict(who="Đồng hồ", ready="Chọn giờ", say="Còn 3", x=-20, start=-20, var=("Chờ", 3), bug=dict(x=-20, say="Còn 5", var=("Chờ", 5)), twice=1),
+    "S312": dict(who="Giỏ sao", ready="Kéo giỏ", say="Chín", x=-40, start=-40, var=("Màu", 1), bug=dict(x=-40, say="Bỏ", var=("Màu", 2)), twice=1),
+    "S322": dict(who="Ong", ready="Nhìn vườn", say="Nở 2", x=-40, start=-40, var=("Số", 2), bug=dict(x=-40, say="Chưa thấy", var=("Số", 0)), twice=1),
+    "S329": dict(who="Bạn nhỏ", ready="Vuốt bóng", say="Về ô", x=-40, start=-40, var=("Về", 1), bug=dict(x=-40, say="Sai thành", var=("Về", 0)), twice=1),
+    "S338": dict(who="Ong", ready="Chạm nhịp", say="Phải 1", x=-30, start=-30, var=("Vị", 1), bug=dict(x=-30, say="Trái", var=("Vị", -5)), twice=1),
+    "S344": dict(who="Giỏ sao", ready="Xoay giỏ", say="Lẫn 1", x=-20, start=-20, var=("Lẫn", 1), bug=dict(x=-20, say="Lẫn 2", var=("Lẫn", 2)), twice=1),
+    "S362": dict(who="Bạn nhỏ", ready="Chạm cửa", say="Chào", x=-20, start=-20, var=("Sáng", 1), bug=dict(x=-20, say="Nhầm", var=("Sáng", 2)), twice=1),
+    "S372": dict(who="Ong", ready="Chạm hoa", say="Hạt", x=-40, start=-40, var=("Lệch", 1), bug=dict(x=-40, say="Lệch", var=("Lệch", 3)), twice=1),
+    "S380": dict(who="Ong", ready="Chọn bông", say="Mật 12", x=-36, start=-36, var=("Mật", 12), bug=dict(x=-36, say="Mật 11", var=("Mật", 11)), twice=1),
+    "S388": dict(who="Ong", ready="Nối bông", say="Chuỗi 3", x=-30, start=-30, var=("Dài", 3), bug=dict(x=-30, say="Chuỗi 2", var=("Dài", 2)), twice=1),
+    "S394": dict(who="Thỏ", ready="Đánh dấu", say="Cờ 2", x=-30, start=-30, var=("Sai", 2), bug=dict(x=-30, say="Cờ 1", var=("Sai", 1)), twice=1),
+    "S412": dict(who="Bạn nhỏ", ready="Đặt gang", say="Gang 3", x=-30, start=-30, var=("Trọn", 3), bug=dict(x=-30, say="Gang 2", var=("Trọn", 2)), twice=1),
+    "S419": dict(who="Mặt Trời", ready="Chọn nắng", say="Khô 5", x=-40, start=-40, var=("Giọt", 0), bug=dict(x=-40, say="Còn 5", var=("Giọt", 5)), twice=1),
+    "S426": dict(who="Bạn nhỏ", ready="Chia quả", say="Trái 2", x=-36, start=-36, var=("A", 2), bug=dict(x=-36, say="Đều", var=("A", 0)), twice=1),
+    "S434": dict(who="Bạn nhỏ", ready="Kéo thẻ", say="Chênh 4", x=-30, start=-30, var=("Chênh", 4), bug=dict(x=-30, say="Chênh 2", var=("Chênh", 2)), twice=1),
+    "S444": dict(who="Bạn nhỏ", ready="Kéo bàn", say="Thiếu 6", x=-24, start=-24, var=("Thiếu", 6), bug=dict(x=-24, say="Thiếu 12", var=("Thiếu", 12)), twice=1),
+    "S462": dict(who="Thỏ", ready="Bấm bước", say="Vượt 20", x=-40, start=-40, var=("Vượt", 20), bug=dict(x=-40, say="Vượt 60", var=("Vượt", 60)), twice=1),
+    "S472": dict(who="Giỏ sao", ready="Chọn quả", say="Lệch 1", x=-40, start=-40, var=("Mới", 1), bug=dict(x=-40, say="Nặng thêm", var=("Mới", 7)), twice=1),
+    "S482": dict(who="Xe nhỏ", ready="Chọn đường", say="Vòng 11", x=-36, start=-36, var=("Vòng", 11), bug=dict(x=-36, say="Chờ 15", var=("Vòng", 16)), twice=1),
+    "S491": dict(who="Thuyền buồm", ready="Chọn sóng", say="Êm 3", x=-30, start=-30, var=("Dài", 3), bug=dict(x=-30, say="Êm 2", var=("Dài", 2)), twice=1),
+    "S498": dict(who="Bạn nhỏ", ready="Chọn điểm", say="Còn 1", x=-28, start=-28, var=("Còn", 1), bug=dict(x=-28, say="Còn 2", var=("Còn", 2)), twice=1),
+}
+
+pw = sync_playwright().start()
+browser = pw.chromium.launch(
+    executable_path=chrome,
+    args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--autoplay-policy=no-user-gesture-required"],
+)
+page = browser.new_page(viewport={"width": 1410, "height": 920}, has_touch=True)
+page.on("pageerror", lambda e: print("error", str(e)[:250]))
+page.route("**/*", serve)
+def fresh_gui():
+    # Renew editor per project so equal variable IDs cannot reuse old monitor positions.
+    global canvas
+    page.goto("http://localhost/")
+    page.wait_for_timeout(3800)
+    page.evaluate("""()=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
+    function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
+     if(x?.vm?.runtime)window.vm=x.vm;
+     walk(t.child);walk(t.sibling)}walk(root)}""")
+    assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
+    canvas = page.locator("canvas").first.bounding_box()
+fresh_gui()
+
+
+def set_fullscreen(on):
+    # Trình soạn thảo kéo cả nhân vật không draggable. Toàn màn hình thì chỉ còn vòng lặp đọc chuột.
+    global canvas
+    page.evaluate(
+        """on=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
+        function walk(t){if(!t)return null;const p=t.memoizedProps;
+          if(p&&p.store&&p.store.getState&&p.store.dispatch)return p.store;
+          return walk(t.child)||walk(t.sibling)}
+        walk(root).dispatch({type:'scratch-gui/mode/SET_FULL_SCREEN',isFullScreen:!!on})}""",
+        on,
+    )
+    page.wait_for_timeout(400)
+    canvas = page.locator("canvas").first.bounding_box()
+
+
+def load(file):
+    import base64
+
+    HIT_POINTS.clear()
+    data = base64.b64encode(Path(file).read_bytes()).decode()
+    page.evaluate(
+        """async data=>{await vm.loadProject(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer); vm.emitWorkspaceUpdate();vm.runtime.requestRedraw()}""",
+        data,
+    )
+    page.wait_for_timeout(700)
+    page.evaluate(
+        "window.said=[];if(!window.heard)vm.runtime.on('SAY',(t,k,s)=>{if(s)window.said.push(s)});window.heard=true"
+    )
+
+
+def shot(code, name):
+    page.screenshot(path=out / f"{code}-{name}.jpg", quality=80)
+
+
+def start():
+    page.evaluate("""()=>{window.said=[];window.penLines=[];window.noteEvents=[];const r=vm.runtime.renderer;
+    const rt=vm.runtime, note=rt._primitives.music_playNoteForBeats;
+    if(note&&!note._dNoteHook){ const wrapped=(...args)=>{if(!args[1].stackFrame.timer)window.noteEvents.push({pitch:args[0].NOTE,volume:args[1].target.volume,at:rt.currentMSecs});return note(...args)};wrapped._dNoteHook=true;rt._primitives.music_playNoteForBeats=wrapped;}
+    if(!r._dPenHook){ const line=r.penLine.bind(r),clear=r.penClear.bind(r);
+    r.penLine=(...args)=>{window.penLines.push(args.slice(2));return line(...args)};
+    r.penClear=(...args)=>{window.penLines=[];return clear(...args)};r._dPenHook=true;}}""")
+    page.locator("img[class*=green-flag]").first.click()
+    page.wait_for_timeout(350)
+
+
+def pos(name):
+    return page.evaluate(
+        "name=>{const t=vm.runtime.targets.find(t=>t.getName()===name);return [Math.round(t.x),Math.round(t.y),t.currentCostume]}",
+        name,
+    )
+
+
+# Điểm đặc đã tìm, theo tên và chỗ đứng. Tám lần bấm đồng hồ không quét lại.
+HIT_POINTS = {}
+
+
+def hit_point(name):
+    # Tâm trang phục Pixar thường trong suốt. Bấm đúng điểm ảnh mà Scratch pick nhận ra nhân vật.
+    x, y, wear = pos(name)
+    key = (name, x, y, wear)
+    point = HIT_POINTS.get(key)
+    if point is None:
+        point = page.evaluate(
+            """([name, x, y]) => {
+              const r = vm.runtime.renderer;
+              const t = vm.runtime.targets.find(s => s.getName() === name);
+              const id = t.drawableID;
+              const c = document.querySelector('canvas');
+              const rect = c.getBoundingClientRect();
+              const w = c.clientWidth, h = c.clientHeight;
+              const pixel = (sx, sy) => {
+                const idealX = w * (240 + sx) / 480;
+                const idealY = h * (180 - sy) / 360;
+                let px = Math.round(idealX), py = Math.round(idealY);
+                for (let d = 0; d < 6; d++) {
+                  let done = false;
+                  for (const cand of [Math.round(idealX) - d, Math.round(idealX) + d]) {
+                    if (Math.round(480 * (cand / w - 0.5)) === sx) { px = cand; done = true; break; }
+                  }
+                  if (done) break;
+                }
+                for (let d = 0; d < 6; d++) {
+                  let done = false;
+                  for (const cand of [Math.round(idealY) - d, Math.round(idealY) + d]) {
+                    if (Math.round(-360 * (cand / h - 0.5)) === sy) { py = cand; done = true; break; }
+                  }
+                  if (done) break;
+                }
+                return [px, py];
+              };
+              const accepts = (sx, sy) => {
+                const [px, py] = pixel(sx, sy);
+                return r.pick(px, py) === id ? [rect.left + px, rect.top + py] : null;
+              };
+              const center = accepts(x, y);
+              if (center) return center;
+              const b = r.getBounds(id);
+              const y0 = Math.max(-179, Math.ceil(b.bottom) + 4);
+              const y1 = Math.min(179, Math.floor(b.top) - 4);
+              const x0 = Math.max(-239, Math.ceil(b.left) + 4);
+              const x1 = Math.min(239, Math.floor(b.right) - 4);
+              let edge = null;
+              for (let step = 4; step <= 80; step += 4) {
+                for (let py = y - step; py <= y + step; py += 4) {
+                  for (let px = x - step; px <= x + step; px += 4) {
+                    if (Math.abs(px - x) !== step && Math.abs(py - y) !== step) continue;
+                    if (px < x0 || px > x1 || py < y0 || py > y1) continue;
+                    const [cx, cy] = pixel(px, py);
+                    if (!r.drawableTouching(id, cx, cy)) continue;
+                    if (!edge) edge = [rect.left + cx, rect.top + cy];
+                    if (r.pick(cx, cy) === id) return [rect.left + cx, rect.top + cy];
+                  }
+                }
+              }
+              return edge || [rect.left + pixel(x, y)[0], rect.top + pixel(x, y)[1]];
+            }""",
+            [name, x, y],
+        )
+        point = (float(point[0]), float(point[1]))
+        HIT_POINTS[key] = point
+    return point
+
+def hit_name(name):
+    page.mouse.click(*hit_point(name))
+
+
+def wait_say(text):
+    page.wait_for_function("t => window.said.includes(t)", arg=text, timeout=6000)
+
+
+def said():
+    return page.evaluate("window.said")
+
+
+def value(name):
+    return page.evaluate(
+        """name=>{const v=Object.values(vm.runtime.getTargetForStage().variables).find(v=>v.name===name);return v?v.value:null}""",
+        name,
+    )
+
+
+def backdrop():
+    return page.evaluate("vm.runtime.getTargetForStage().currentCostume")
+
+
+def check(code, spec, bug=False):
+    want = spec["bug"] if bug else spec
+    xy = pos(spec["who"])
+    if "x" in want:
+        assert xy[0] == want["x"], (code, "x", xy, want["x"])
+    if "y" in want:
+        assert xy[1] == want["y"], (code, "y", xy, want["y"])
+    if "wear" in want:
+        assert xy[2] == want["wear"], (code, "wear", xy[2], want["wear"])
+    if "back" in want:
+        assert backdrop() == want["back"], (code, "back", backdrop())
+    if "var" in want:
+        key, num = want["var"]
+        assert int(value(key)) == num, (code, key, value(key), num)
+    assert want["say"] in said(), (code, said(), want["say"])
+
+
+def stage_xy(x, y):
+    # Chuột trình duyệt làm tròn theo điểm ảnh. Chọn điểm ảnh mà Scratch đọc lại đúng tọa độ sân.
+    w, h = canvas["width"], canvas["height"]
+    ideal_x = w * (240 + x) / 480
+    ideal_y = h * (180 - y) / 360
+    px = round(ideal_x)
+    py = round(ideal_y)
+    for dx in range(0, 6):
+        for cand in (round(ideal_x) - dx, round(ideal_x) + dx):
+            if round(480 * (cand / w - 0.5)) == x:
+                px = cand
+                break
+        else:
+            continue
+        break
+    for dy in range(0, 6):
+        for cand in (round(ideal_y) - dy, round(ideal_y) + dy):
+            if round(-360 * (cand / h - 0.5)) == y:
+                py = cand
+                break
+        else:
+            continue
+        break
+    return canvas["x"] + px, canvas["y"] + py
+
+
+def pump(n=8):
+    page.evaluate("(n)=>{for(let i=0;i<n;i++)vm.runtime._step()}", n)
+
+
+def drag_path(path, code=None):
+    x, y = stage_xy(*path[0])
+    page.mouse.move(x, y)
+    page.wait_for_timeout(40)
+    page.mouse.down()
+    pump(4)
+    for i, point in enumerate(path[1:], start=1):
+        x, y = stage_xy(*point)
+        page.mouse.move(x, y, steps=6)
+        pump(6)
+        if code and i == 1:
+            shot(code, "mid")
+    page.mouse.up()
+    pump(70)
+
+
+def do_clicks(names, code=None):
+    for i, name in enumerate(names):
+        hit_name(name)
+        pump(70)
+        if code and i == 0:
+            shot(code, "mid")
+
+
+def expect_now(code, who, trial):
+    xy = pos(who)
+    if "x" in trial:
+        assert xy[0] == trial["x"], (code, "lần", xy, trial)
+    if "y" in trial:
+        assert xy[1] == trial["y"], (code, "lần", xy, trial)
+    if "wear" in trial:
+        assert xy[2] == trial["wear"], (code, "lần", xy, trial)
+    if "var" in trial:
+        key, num = trial["var"]
+        assert int(value(key)) == num, (code, "lần", key, value(key), num)
+    assert trial["say"] in said(), (code, said(), trial["say"])
+
+
+def run_trial(code, spec, trial):
+    start()
+    wait_say(spec["ready"])
+    if "drag" in trial:
+        drag_path(trial["drag"])
+    else:
+        do_clicks(trial["clicks"])
+    wait_say(trial["say"])
+    expect_now(code, spec["who"], trial)
+
+
+def play(code, spec, bug=False):
+    set_fullscreen(True)
+    phrase = (spec["bug"] if bug else spec)["say"]
+    start()
+    if not bug:
+        wait_say(spec["ready"])
+        xy = pos(spec["who"])
+        assert xy[0] == spec.get("start", xy[0]), (code, "start", xy)
+        if spec.get("drag") or spec.get("clicks"):
+            shot(code, "start")
+    if spec.get("drag"):
+        drag_path(spec["drag"], None if bug else code)
+        wait_say(phrase)
+    elif spec.get("clicks"):
+        do_clicks(spec["clicks"], None if bug else code)
+        wait_say(phrase)
+    else:
+        taps = spec["twice"] if bug else 1
+        for i in range(taps):
+            if i:
+                page.evaluate("window.said=[]")
+            hit_name(spec["who"])
+            wait_say(phrase if i == taps - 1 else spec["say"])
+    check(code, spec, bug)
+
+
+
+# Five corrected mechanisms: real pointer and in-game state, not old canned bubbles.
+def visible(name):
+    return page.evaluate("name=>vm.runtime.targets.find(t=>t.getName()===name).visible",name)
+
+def wait_value(name,n,timeout=8000):
+    page.wait_for_function(
+        "([name,n])=>Number(Object.values(vm.runtime.getTargetForStage().variables).find(v=>v.name===name).value)===n",
+        arg=[name,n],timeout=timeout)
+
+def good_d_input(code, bug=False):
+    set_fullscreen(True)
+    start()
+    if not bug:
+        shot(code,'start')
+    if code == 'S261':
+        assert not visible('Bạn nhỏ'), (code,'outside on flag')
+        drag_path([[-30,40],[-10,40],[10,40]], None if bug else code)
+        assert visible('Bạn nhỏ') != bug, (code,'near lamp')
+        if not bug:
+            shot(code,'result')
+            drag_path([[10,40],[30,40],[50,40]])
+            assert not visible('Bạn nhỏ'), (code,'outside')
+            drag_path([[50,40],[35,40],[20,40]])
+            assert visible('Bạn nhỏ'), (code,'center')
+            start()
+            assert not visible('Bạn nhỏ'), (code,'reset')
+    elif code == 'S411':
+        assert pos('Mầm cây')[2] == 0
+        if not bug:
+            drag_path([[-40,-50],[-40,-35],[-40,-20]])
+            assert pos('Mầm cây')[2] == 0
+            start()
+        drag_path([[-40,-50],[-40,10],[-40,40]], None if bug else code)
+        assert pos('Mầm cây')[2] == (0 if bug else 1)
+        if not bug:
+            shot(code,'result')
+            drag_path([[-40,40],[-40,10],[-40,-20]])
+            assert pos('Mầm cây')[2] == 1
+            start()
+            assert pos('Mầm cây')[2] == 0
+    elif code == 'S461':
+        do_clicks(['Vé A'], None if bug else code)
+        wait_say('Vào ngày 5' if bug else 'Hợp lệ')
+        if not bug:
+            shot(code,'result')
+            start()
+            do_clicks(['Bạn nhỏ','Vé A'])
+            wait_say('Vào ngày 5')
+            assert int(value('Hôm')) == 6
+            shot(code,'wrong-day')
+            start()
+            do_clicks(['Bạn nhỏ','Bạn nhỏ','Vé A'])
+            wait_say('Vào ngày 5')
+            assert int(value('Hôm')) == 7
+            start()
+            do_clicks(['Vé A'])
+            wait_say('Hợp lệ')
+    elif code == 'S321':
+        def tap_running(x):
+            page.evaluate("window.said=[]")
+            page.wait_for_function(
+                "x=>Math.abs(vm.runtime.targets.find(t=>t.getName()==='Bóng').x-x)<0.1",
+                arg=x,timeout=10000)
+            page.mouse.click(*stage_xy(x,-30))
+            page.wait_for_function("()=>window.said.some(s=>String(s).startsWith('Điểm '))",timeout=3000)
+            return int(value('Điểm'))
+        center=tap_running(0)
+        if bug:
+            assert center <= 0, (code,center)
+        else:
+            assert center >= 8,(code,'center',center)
+            shot(code,'result')
+            edge=tap_running(64)
+            shot(code,'off-center')
+            assert edge <= 4 and int(value('Kỷ lục')) >= center,(code,edge,center)
+            start()
+            assert int(value('Kỷ lục')) == 0
+    elif code == 'S379':
+        def aim(x):
+            page.mouse.move(*stage_xy(x,-100))
+        if bug:
+            aim(-70)
+            wait_value('Nước',1)
+            aim(70)
+            wait_value('Nước',2)
+            wait_say('Ngập')
+            assert int(value('Giỏ')) == 0
+        else:
+            aim(-70)
+            wait_value('Giỏ',1)
+            shot(code,'mid')
+            aim(70)
+            wait_value('Giỏ',2)
+            aim(-70)
+            wait_value('Giỏ',3)
+            wait_say('Qua màn')
+            assert int(value('Nước')) == 0
+            shot(code,'result')
+            start()
+            aim(0)
+            wait_value('Nước',2)
+            wait_say('Ngập')
+            assert int(value('Giỏ')) == 0
+            shot(code,'flood')
+            start()
+            aim(0)
+            wait_value('Nước',1)
+            aim(70)
+            wait_value('Giỏ',1)
+            aim(-70)
+            wait_value('Giỏ',2)
+            aim(70)
+            wait_value('Giỏ',3)
+            wait_say('Qua màn')
+            assert int(value('Nước')) == 1
+
+
+# D 2B data-driven real GUI interaction tests. Values come from the same published
+# lesson contract as VM, but all interaction is via real browser pointer.
+D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+def d2b_contract(code):
+    src=Path(f'data/{code}.js').read_text()
+    doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
+    with zipfile.ZipFile(tmp.name+f'/{code}-2-hoan-chinh.sb3') as f:
+        names=[t['name'] for t in json.loads(f.read('project.json'))['targets'] if not t['isStage']]
+    return doc['round']['gestures'],names
+
+def d2b_state(names,startx):
+    return page.evaluate("""([names,startX])=>{
+     const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
+     const v=Object.values(r.getTargetForStage().variables);
+     let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
+       thirdX:c?.x,thirdY:c?.y,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fifthVisible:Number(ts[4]?.visible),flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
+       startX,dir:a.direction,lines:window.penLines.length,notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(',')};
+     for(const o of v) if(o.type==='')s[o.name]=o.value;
+     return s
+    }""",[names,startx])
+
+def d2b_matches(names,startx,expect):
+    state=d2b_state(names,startx)
+    bad={}
+    for key,want in expect.items():
+        got=state.get(key)
+        if isinstance(want,(int,float)) and not isinstance(want,bool):
+            try: match=abs(float(got)-float(want))<0.11
+            except (ValueError,TypeError): match=False
+        else: match=str(got)==str(want)
+        if not match: bad[key]=[want,got]
+    return bad
+
+def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
+    set_fullscreen(True)
+    start()
+    startx=pos(names[0])[0]
+    if code=='S338':
+        for actor in (1,2,3): hit_point(names[actor])
+    elif code=='S344': hit_point(names[3])
+    elif code in {'S372','S388'}:
+        for actor in (range(2) if code=='S372' else range(3)):hit_point(names[actor])
+    if shot_mid: shot(code,'start')
+    import time
+    began=time.monotonic(); held_elapsed=None
+    if gesture['kind']=='drag':
+        drag_path(gesture['path'],code if shot_mid else None)
+    else:
+        for i,step in enumerate(gesture['steps']):
+            if 'drag' in step: drag_path(step['drag'])
+            elif 'delay' in step: page.wait_for_timeout(int(step['delay']*1000))
+            elif 'flagUntil' in step:
+                h=step['flagUntil']
+                for k in range(40):
+                    if int(d2b_state(names,startx)[h['var']])==h['value']:break
+                    start()
+                assert int(d2b_state(names,startx)[h['var']])==h['value'],(code,'random flag draw')
+            elif 'seek' in step:
+                h=step['seek']
+                for k in range(40):
+                    before=d2b_state(names,startx)
+                    if int(before[h['var']])==h['value']:break
+                    hit_name(names[h['actor']]);page.wait_for_timeout(200);pump(8)
+                    after=d2b_state(names,startx)
+                    assert int(after['Mật'])-int(before['Mật'])==int(after['Lượt']),(code,before,after)
+                assert int(d2b_state(names,startx)[h['var']])==h['value'],(code,'random award')
+            elif 'hold' in step:
+                h=step['hold'];page.mouse.move(*stage_xy(h['x'],h['y']));page.mouse.down()
+                hold_started=time.monotonic()
+                if shot_mid and not bug and code=='S275':
+                    wait_value('Mực',2,timeout=3000); shot(code,'holding')
+                for key,num in h['until'].items(): wait_value(key,num,timeout=5000)
+                held_elapsed=time.monotonic()-hold_started;page.mouse.up();page.wait_for_timeout(250)
+            elif 'mouse' in step: page.mouse.move(*stage_xy(*step['mouse']))
+            elif 'waitVar' in step:
+                for key,num in step['waitVar'].items():
+                    try:
+                        if code=='S062' and key=='Chữ' and num==1: wait_say('Tin')
+                        else: wait_value(key,num,timeout=22000 if code=='S338' else 14000 if code in {'S284','S329','S344'} else 3000)
+                    except Exception:
+                        if not bug: raise AssertionError((code,'waitVar',key,num,d2b_state(names,startx)))
+            elif 'waitX' in step:
+                page.wait_for_function("([name,x])=>Math.abs(vm.runtime.targets.find(t=>t.getName()===name).x-x)<0.1",arg=[names[step['waitX']['actor']],step['waitX']['x']],timeout=8000)
+            else:
+                actor=step['actor']
+                if code=='S338' and actor==3 or code=='S344' and actor==0:
+                    # These solid centered controls move/change pose in the timed round.
+                    page.mouse.click(*stage_xy(*pos(names[actor])[:2]))
+                    page.wait_for_timeout(75)
+                elif code in {'S338','S344','S372','S388'}:
+                    hit_name(names[actor]);page.wait_for_timeout(75)
+                else:
+                    hit_name(names[actor])
+                    page.wait_for_timeout(150)
+                    pump(8)
+            if shot_mid and i==0 and code not in {'S338','S344','S372','S388'}: shot(code,'mid')
+    # Allow actual timed animation/broadcasts to complete, not just click dispatch.
+    if bug:
+        page.wait_for_timeout(1800)
+        assert d2b_matches(names,startx,gesture['expect']), (code,'bug matched good')
+    else:
+        import time
+        deadline=time.monotonic()+14 if code in {'S284','S329','S338','S344'} else time.monotonic()+8
+        while True:
+            bad=d2b_matches(names,startx,gesture['expect'])
+            if not bad:
+                if code=='S275':
+                    n=gesture['expect']['Mực'];assert held_elapsed is not None and n*.2-.2 <= held_elapsed <= n*.2+1.4,(code,n,held_elapsed)
+                if code=='S284':
+                    elapsed=time.monotonic()-began;n=gesture['expect']['Tắt']
+                    assert n-.2 <= elapsed <= n+2.5,(code,n,elapsed)
+                    log=said();assert 'Sắp tắt' in log and log.count('Thêm 3') == (1 if n==9 else 0),(code,log)
+                    print(code,'elapsed',round(elapsed,2),'s',flush=True)
+                if code=='S112' and gesture['expect'].get('notes')==2:
+                    events=page.evaluate('window.noteEvents')
+                    assert [(int(e['pitch']),e['volume']) for e in events]==[(48,100),(72,35)],(code,events)
+                if code=='S144' and gesture['expect'].get('Sáng')==1:
+                    events=page.evaluate('window.noteEvents')
+                    assert len(events)==4 and abs(events[0]['at']-events[1]['at'])<=34,(code,events)
+                    page.wait_for_timeout(450) # allow the visible Scratch list monitor to repaint
+                if code=='S169':
+                    import math
+                    lines=page.evaluate('window.penLines')
+                    assert len(lines)==3 and all(abs(math.hypot(x1-x0,y1-y0)-gesture['expect']['Dài'])<0.11 for x0,y0,x1,y1 in lines),(code,lines)
+                if code=='S194':
+                    lines=page.evaluate('window.penLines')
+                    assert all(abs(line[-2])<0.11 and abs(line[-1])<0.11 for line in lines[3::4]),(code,lines)
+                if code=='S162' and len(gesture['steps'])==1:
+                    path=page.evaluate('window.penLines')
+                    assert len(path)>3 and abs(path[-1][-2]+20)<0.11 and abs(path[-1][-1])<0.11,(code,path)
+                    assert any(line[-1]>10 for line in path) and any(line[-1]<-10 for line in path),(code,path)
+                if code=='S434':
+                    lines=page.evaluate('window.penLines')
+                    a,b=gesture['expect']['A'],gesture['expect']['B']
+                    expected=[[-85,-65,85,-65],[-55,-65,-55,-65+22*a],[55,-65,55,-65+22*b]]
+                    assert len(lines)==3 and all(all(abs(float(x)-y)<0.11 for x,y in zip(l,e)) for l,e in zip(lines,expected)),(code,lines)
+                if code=='S062' and gesture['expect'].get('Chữ')==2:
+                    log=said()
+                    assert log.index('Tin') < log.index('Tin học'), (code,log)
+                break
+            if time.monotonic()>=deadline: raise AssertionError((code,'real GUI mismatch',bad))
+            page.wait_for_timeout(100)
+
+def run_d2b(code):
+    g,names=d2b_contract(code)
+    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S012','S062','S212'}:
+        set_fullscreen(False)
+        load(tmp.name+f'/{code}-1-canh-mau.sb3')
+        shot(code,'starter')
+        assemble(page, code)
+        shot(code,'blocks')
+        for j,gesture in enumerate(g):
+            d2b_trial(code,gesture,names)
+            shot(code,f'assembled-{j+1}')
+            print(code,'starter rebuilt trial',j+1,'OK',flush=True)
+        set_fullscreen(False)
+    load(tmp.name+f'/{code}-2-hoan-chinh.sb3')
+    for i,gesture in enumerate(g):
+        d2b_trial(code,gesture,names,shot_mid=i==0)
+        if i==0:shot(code,'result')
+        elif code in {'S244','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}:
+            page.wait_for_timeout(200);shot(code,f'alt-{i+1}')
+        print(code,'trial',i+1,'OK',flush=True)
+    load(tmp.name+f'/{code}-3-tim-loi.sb3')
+    d2b_trial(code,g[0],names,bug=True)
+    shot(code,'bug')
+    print(code,'GUI bug OK',flush=True)
+
+codes = sys.argv[1:] or list(CASES)
+try:
+    for index,code in enumerate(codes):
+        if code in D_2B_CODES:
+            if index: fresh_gui()
+            run_d2b(code)
+            continue
+        spec = CASES[code]
+        if spec.get("d_fix"):
+            load(tmp.name + f"/{code}-2-hoan-chinh.sb3")
+            good_d_input(code)
+            shot(code,"end")
+            load(tmp.name + f"/{code}-3-tim-loi.sb3")
+            good_d_input(code,bug=True)
+            shot(code,"bug")
+            print(code,"D interaction and bug OK")
+            continue
+        if code in recipes:
+            set_fullscreen(False)
+            load(tmp.name + f"/{code}-1-canh-mau.sb3")
+            shot(code, "starter")
+            assemble(page, code)
+            shot(code, "blocks")
+            play(code, spec)
+            shot(code, "assembled")
+            print(code, "assembled OK", said())
+        load(tmp.name + f"/{code}-2-hoan-chinh.sb3")
+        play(code, spec)
+        shot(code, "end")
+        if spec.get("drag") or spec.get("clicks"):
+            hit_name(spec["who"])
+            page.wait_for_timeout(400)
+            check(code, spec)
+            print(code, "twice OK")
+            for trial in spec.get("tries", []):
+                run_trial(code, spec, trial)
+                print(code, "try", trial["say"])
+        else:
+            start()
+            assert spec["ready"] in said(), (code, "reset", said())
+            xy = pos(spec["who"])
+            assert xy[0] == spec.get("start", xy[0]), (code, "reset-x", xy)
+            hit_name(spec["who"])
+            wait_say(spec["say"])
+            hit_name(spec["who"])
+            page.wait_for_timeout(400)
+            check(code, spec)
+            print(code, "twice OK")
+        load(tmp.name + f"/{code}-3-tim-loi.sb3")
+        play(code, spec, bug=True)
+        shot(code, "bug")
+        print(code, "bug OK", said())
+finally:
+    browser.close()
+    pw.stop()
+    tmp.cleanup()

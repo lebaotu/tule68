@@ -9,6 +9,7 @@ const menus = {
 const spec = {
   click: ['event_whenthisspriteclicked', 'khi bấm vào nhân vật này'],
   tell: ['looks_sayforsecs', 'nói %1 trong %2 giây', 'MESSAGE', 'SECS'],
+  not: ['operator_not', 'không phải %1', 'OPERAND'],
   pressed: ['sensing_mousedown', 'chuột được nhấn?'],
   sky: ['looks_backdropnumbername', 'phông nền %1', '#NUMBER_NAME'],
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
@@ -24,6 +25,7 @@ const spec = {
   param: ['argument_reporter_string_number', '%1', '#VALUE'],
   def: ['procedures_definition', 'định nghĩa %1 %2', 'custom_block', 'label'],
   use: ['procedures_call', '%1 %2', 'procedure', 'arg'],
+  volume: ['sound_setvolumeto', 'đặt âm lượng thành %1 %', 'VOLUME'],
   note: ['music_playNoteForBeats', 'phát nốt %1 trong %2 nhịp', 'NOTE', 'BEATS'],
   rest: ['music_restForBeats', 'nghỉ %1 nhịp', 'BEATS'],
   tempo: ['music_setTempo', 'đặt nhịp độ bằng %1', 'TEMPO'],
@@ -170,7 +172,7 @@ function compile(scripts, actor, broken, messages) {
         if (Array.isArray(v)) {
           const expr = v[0] === 'var' ? [12, v[1], variableId(v[1])] : build(v, id);
           b.inputs[slot] =
-            slot === 'CONDITION' || key === 'hoặc' ? [2, expr] : [3, expr, [type, string ? '' : '0']];
+            slot === 'CONDITION' || key === 'hoặc' || key === 'not' ? [2, expr] : [3, expr, [type, string ? '' : '0']];
         } else b.inputs[slot] = [1, [type, String(v)]];
       }
     });
@@ -345,7 +347,15 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
           isDiscrete: true,
         });
       }
-      for (const [v, values] of Object.entries(lesson.lists || {})) target.lists[listId(v)] = [v, values];
+      for (const [v, values] of Object.entries(lesson.lists || {})) {
+        const id = listId(v);
+        target.lists[id] = [v, values];
+        const layout = lesson.visibleLists?.[v];
+        if (layout) {
+          const [x,y,width,height] = layout;
+          monitors.push({id,mode:'list',opcode:'data_listcontents',params:{LIST:v},spriteName:null,value:values.slice(),x,y,width,height,visible:true});
+        }
+      }
     } else {
       const [x, y] = lesson.positions?.[i - 1] || [0, 0];
       Object.assign(target, {

@@ -407,24 +407,30 @@ const pixarArt = {
 };
 const pixarCache = {};
 const pixarPoses = ['1-dung-vay', '2-buoc', '3-nhay-vui'];
+function standIn(c) {
+  return typeof standIns !== 'undefined' ? standIns[c] : undefined;
+}
 function pixarPaths(p) {
   const row = pixarArt[p.id];
   if (!row) return null;
   return {
     stage: 'do-hoa/pixar3d/phong-nen/' + row[1] + '.svg',
-    actors: row[0].map((c) =>
-      objects[c]
-        ? objects[c].poses.map(
+    actors: row[0].map((c) => {
+      const made = objects[c];
+      const temp = !made && standIn(c);
+      const obj = made || temp;
+      return obj
+        ? obj.poses.map(
             (_, i) =>
               'do-hoa/pixar3d/' +
-              (objects[c].title ? 'dot-1/' : 'vat-the/') +
+              (made ? (made.title ? 'dot-1/' : 'vat-the/') : 'dot-2/') +
               c.slice(1) +
               '-' +
               (i + 1) +
               '.svg',
           )
-        : pixarPoses.map((v) => 'do-hoa/pixar3d/nhan-vat/' + c + '-' + v + '.svg'),
-    ),
+        : pixarPoses.map((v) => 'do-hoa/pixar3d/nhan-vat/' + c + '-' + v + '.svg');
+    }),
   };
 }
 function pixarReady(p) {
@@ -450,7 +456,7 @@ function loadPixarArt(p) {
   // Nạp bằng thẻ script như dữ liệu bài học để mở offline file:// vẫn có hình.
   const srcs = [
     'do-hoa/pixar3d/phong-nen/' + row[1] + '.js',
-    ...row[0].filter((c) => !objects[c]).map((c) => 'do-hoa/pixar3d/nhan-vat/' + c + '.js'),
+    ...row[0].filter((c) => !objects[c] && !standIn(c)).map((c) => 'do-hoa/pixar3d/nhan-vat/' + c + '.js'),
   ];
   return Promise.all(srcs.map(loadPixarScript)).then(() => {
     if (!pixarReady(p)) throw Error(p.id);
@@ -478,7 +484,8 @@ function pixarCostume(p, actor, pose) {
   );
 }
 function prop(p, i) {
-  return objects[p.n ? pixarArt[p.id]?.[0][i] : arts[p.index][i]];
+  const code = p.n ? pixarArt[p.id]?.[0][i] : arts[p.index][i];
+  return objects[code] || standIn(code);
 }
 for (const [code, obj] of Object.entries(objects)) {
   obj.poses.forEach((art, i) => {

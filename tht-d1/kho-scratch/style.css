@@ -729,3 +729,15 @@ th,
   #paper .long-solution .block { padding: .12mm 1mm; line-height: 1.15; }
   #paper .long-solution .inner { margin-top: .4mm; }
 }
+
+/* Only the explicitly flagged complex Scratch teacher sheet; preserve all other prints. */
+@media print {
+  #paper .teacher-compact { font-size:9.6pt; line-height:1.16; }
+  #paper .teacher-compact h1 { font-size:17pt; margin:0.6mm 0 1mm; }
+  #paper .teacher-compact h2 { font-size:11pt; margin:1.2mm 0 .5mm; }
+  #paper .teacher-compact p { margin:.45mm 0; }
+  #paper .compact-solution { font-size:8pt; }
+  #paper .compact-solution .stack { margin-bottom:.6mm; }
+  #paper .compact-solution .block { padding:.08mm .6mm; line-height:1.04; }
+  #paper .compact-solution .inner { margin:.3mm 0 0 1.5mm; }
+}

@@ -15,6 +15,7 @@ for (const f of [
   'art.js',
   'catalog.js',
   'criteria.js',
+  'dot2.js',
 ])
   load(f);
 const pilot = new Set('S002 S059 S102 S152 S207 S253 S305 S352 S410 S460'.split(' '));
@@ -84,6 +85,11 @@ for (const [code, o] of Object.entries(objects))
   if (o.title)
     o.poses.forEach((svg, i) =>
       assert.equal(read('do-hoa/pixar3d/dot-1/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg),
+    );
+if (typeof standIns !== 'undefined')
+  for (const [code, o] of Object.entries(standIns))
+    o.poses.forEach((svg, i) =>
+      assert.equal(read('do-hoa/pixar3d/dot-2/' + code.slice(1) + '-' + (i + 1) + '.svg').trim(), svg.trim(), code),
     );
 for (const [id, , , size, center, , count, project] of existing) {
   const obj = objects['@' + id];
@@ -296,14 +302,14 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       setEffects() {},
       stop() {},
     };
-  a.getBoundsForBubble = () => ({ left: a.x - 25, right: a.x + 25, top: a.y + 25, bottom: a.y - 25 });
-  if (p.id === 'S151')
-    b.getBoundsForBubble = () => ({ left: b.x - 40, right: b.x + 40, top: b.y + 40, bottom: b.y - 40 });
-  if (p.index === 3)
+  for (const t of r.targets)
+    t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
+  if (p.index === 3 || lessons[p.id]?.pen)
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
       updateTextSkin() {},
+      getBoundsForBubble: () => ({ left: -20, right: 20, top: 20, bottom: -20 }),
       getNativeSize: () => [480, 360],
       getCurrentSkinSize: () => [40, 24],
       updateDrawablePosition() {},
@@ -342,6 +348,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const lesson = lessons[p.id];
   const sprites = r.targets.slice(1);
   const [, , c, d, e, f] = sprites;
+  // Geometry-only stub for VM without renderer. Real costume hitbox is tested in Scratch GUI.
+  if(p.id==='S312') c.isTouchingObject = name => name==='Giỏ sao' && Math.hypot(c.x-a.x,c.y-a.y)<35;
   const click = (t = a, n = 4) => {
     r.startHats('event_whenthisspriteclicked', null, t);
     tick(n);
@@ -387,6 +395,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     last = '';
     log.length = 0;
     const before = frame();
+    if (p.n && lessons[p.id]?.round?.mode === 'gesture')
+      vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
     vm.greenFlag();
     tick(5);
     saveFrame(1);
@@ -530,6 +540,138 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
 
     if (p.n) {
       const l = lessons[p.id];
+      if (l.round?.mode === 'gesture') {
+        const judge = (state, expect) =>
+          Object.entries(expect).map(([k, v]) => {
+            v = String(v).replaceAll('_', ' ');
+            const ok = String(state[k]) === v || Math.abs(+state[k] - Number(v)) < 0.01;
+            if (!ok && process.env.DEBUG_TEST) console.log(p.id, k, v, state[k]);
+            return ok;
+          });
+        const snap = (initial) => {
+          const state = {
+            ...initial,
+            maxList,
+            notes,
+            x: a.x,
+            y: a.y,
+            dir: a.direction,
+            otherY: b?.y,
+            otherVisible: Number(b?.visible),
+            otherWear: b?.currentCostume + 1,
+            thirdVisible: Number(c?.visible),
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
+            other: b?.x,
+            wear: a.currentCostume + 1,
+            back: stage.currentCostume + 1,
+            say: last,
+            lines: lines.length,
+            sounds,
+            tempo: stage.tempo,
+            list: stage.variables[listId('Dãy')]?.value?.join(','),
+          };
+          for (const v of l.vars) state[v] = value(v);
+          return state;
+        };
+        const pointer = (x, y, down) => {
+          vm.postIOData('mouse', {
+            isDown: down,
+            canvasWidth: 480,
+            canvasHeight: 360,
+            x: x + 240,
+            y: 180 - y,
+          });
+          tick(1);
+        };
+        const act = async (g, shot) => {
+          if (g.kind === 'drag') {
+            for (let i = 0; i < g.path.length; i++) {
+              pointer(g.path[i][0], g.path[i][1], true);
+              if (shot && i === 1) saveFrame(1);
+            }
+            const end = g.path.at(-1);
+            pointer(end[0], end[1], false);
+            tick(48);
+          } else if (g.kind === 'timeline') {
+            // Drive time and real Scratch VM input; never mutate game variables/positions.
+            for (let i = 0; i < g.steps.length; i++) {
+              const step = g.steps[i];
+              if (step.drag) {
+                for (const xy of step.drag) pointer(xy[0],xy[1],true);
+                const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
+              } else if(step.delay!==undefined) {
+                tick(Math.ceil(step.delay*1000/34));
+              } else if(step.flagUntil) {
+                const h=step.flagUntil;
+                for(let k=0;k<40&&Number(value(h.var))!==h.value;k++){vm.greenFlag();tick(5);}
+                assert.equal(Number(value(h.var)),h.value,p.id+' random flag draw');
+              } else if(step.seek) {
+                const h=step.seek;
+                for(let k=0;k<40&&Number(value(h.var))!==h.value;k++){
+                  const before=Number(value('Mật'));click(sprites[h.actor],12);
+                  assert.equal(Number(value('Mật'))-before,Number(value('Lượt')),p.id+' actual turn total');
+                }
+                assert.equal(Number(value(h.var)),h.value,p.id+' random award');
+              } else if(step.hold) {
+                const h=step.hold;pointer(h.x,h.y,true);
+                for(let k=0;k<500;k++){
+                  if(Object.entries(h.until).every(([name,want])=>Number(value(name))===want))break;
+                  tick(1);
+                }
+                pointer(h.x,h.y,false);tick(10);
+              } else if (step.mouse) pointer(step.mouse[0],step.mouse[1],false);
+              else if (step.waitX) {
+                for (let k=0;k<500;k++) {
+                  if (Math.abs(sprites[step.waitX.actor].x-step.waitX.x)<0.01) break;
+                  tick(1);
+                }
+              } else if (step.waitVar) {
+                for (let k=0;k<500;k++) {
+                  if (Object.entries(step.waitVar).every(([name,want])=>Number(value(name))===want)) break;
+                  tick(1);
+                }
+              } else if (step.actor !== undefined) click(sprites[step.actor],2);
+              if (shot && i === 1) saveFrame(1);
+            }
+            tick(4);
+          } else {
+            for (let i = 0; i < g.steps.length; i++) {
+              if (p.id === 'S112') {
+                // sound_setvolumeto yields a Promise. Run real microtasks between virtual ticks.
+                click(sprites[g.steps[i].actor],1);
+                for(let k=0;k<90;k++){await Promise.resolve();tick(1);}
+              } else click(sprites[g.steps[i].actor], 48);
+              if (shot && i === 0) saveFrame(1);
+            }
+          }
+        };
+        const runOne = async (g, shot) => {
+          const initial = { startX: a.x };
+          for (const k of l.vars) initial['start' + k] = value(k);
+          const beforeAction = JSON.stringify(frame());
+          await act(g, shot);
+          if (shot && JSON.stringify(frame()) !== beforeAction) quiet.delete(p.id);
+          return snap(initial);
+        };
+        const checks = judge(await runOne(l.round.gestures[0], true), {
+          ...l.tests,
+          ...l.round.gestures[0].expect,
+        });
+        for (const g of l.round.gestures.slice(1)) {
+          notes = 0;
+          lines.length = 0;
+          last = '';
+          vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
+          vm.greenFlag();
+          tick(5);
+          checks.push(...judge(await runOne(g, false), g.expect));
+        }
+        vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
+        vm.greenFlag();
+        tick(5);
+        await act(l.round.gestures[0], false);
+        return checks;
+      }
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
       a.isTouchingObject = (target) =>
         target === 'Ô hồng'
@@ -876,7 +1018,9 @@ async function check(p) {
   if (p.n) {
     const [chars, bg] = pixarArt[p.id];
     load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
-    for (const name of chars) if (!objects[name]) load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
+    for (const name of chars)
+      if (!objects[name] && !(typeof standIns !== 'undefined' && standIns[name]))
+        load('do-hoa/pixar3d/nhan-vat/' + name + '.js');
     assert(pixarReady(p));
   }
   scan(JSON.stringify(l));
@@ -938,15 +1082,21 @@ async function check(p) {
   stepsSeen.add(guide);
   const bytes = variants.map((_, i) => pack(p, i));
   const [start, full] = await Promise.all(bytes.map((file) => inspect(file, p)));
-  if (p.n)
+  if (p.n) {
+    const token = p.batch === 2 ? /\(([a-z0-9-]+)\)|\[dự kiến ([a-z0-9-]+)\]/g : /\(([a-z0-9-]+)\)/g;
     assert.deepEqual(
-      Array.from(row[6].matchAll(/\(([a-z0-9-]+)\)/g), (m) => '@' + m[1]),
+      Array.from(row[6].matchAll(token), (m) => '@' + (m[1] || m[2])),
       pixarArt[p.id][0].filter((name) => name.startsWith('@')),
       p.id,
     );
+  }
   const planned = row[5]
     .split(', ')
-    .concat(row[6] === '—' ? [] : row[6].split(', ').map((name) => name.replace(/ \(.+\)$/, '')));
+    .concat(
+      row[6] === '—'
+        ? []
+        : row[6].split(', ').map((name) => name.replace(/ (?:\([^)]+\)|\[dự kiến [a-z0-9-]+\])$/, '')),
+    );
   assert.deepEqual(
     planned.sort(),
     full.targets
@@ -1055,6 +1205,19 @@ async function check(p) {
         0,
         weak.length + ' bài chưa đủ số khối hoặc nhân vật theo mức. Xem danh sách weak.',
       );
+  }
+  if (process.env.WRITE_FRAMES && process.env.ONLY && !failed.length) {
+    let text = read('frames.js');
+    if (!text.endsWith('\n')) text += '\n';
+    for (const [id, shots] of Object.entries(frames)) {
+      if (!process.env.ONLY.includes(id)) continue;
+      const line = '  ' + id + ': ' + JSON.stringify(shots);
+      const have = new RegExp('^  ' + id + ': .*$', 'm');
+      if (have.test(text)) text = text.replace(have, (old) => line + (/,$/.test(old) ? ',' : ''));
+      else text = text.replace(/,?\n};\n?$/, ',\n' + line + '\n};\n');
+    }
+    fs.writeFileSync('frames.js', text);
+    console.log('Đã ghi khung', Object.keys(frames).filter((id) => process.env.ONLY.includes(id)).join(' '));
   }
   if (!process.env.ONLY && !failed.length) {
     if (process.env.RECORD)
