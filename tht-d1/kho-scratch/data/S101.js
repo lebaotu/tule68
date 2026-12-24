@@ -1,59 +1,75 @@
-lessons.S101 = {
+sample('S101', {
   vars: ['Nhịp'],
   bell: true,
+  positions: [
+    [-100, 0],
+    [94, 0],
+  ],
+  sizes: [135, 125],
+  hints: ['play', 'timer', '<'],
+  notes: ['Gõ tiếng mở đầu và nghe bạn yêu cầu gõ lại.', 'Canh một giây rồi nhắc chuông gõ lại.'],
   scripts: [
-    [0, ['flag'], ['set', 'Nhịp', 0], ['dir', 90], ['tell', 'Bấm chuông để nghe!', 1]],
+    [0, ['flag'], ['set', 'Nhịp', 1], ['play', 'Chuông']],
     [
-      0,
+      1,
       ['click'],
-      ['set', 'Nhịp', 0],
       [
-        'repeat',
-        fault(2, 3),
+        'if',
+        ['=', ['var', 'Nhịp'], 1],
         [
-          ['turn', 15],
-          ['add', 'Nhịp', 1],
-          ['play', 'Chuông'],
-          ['dir', 90],
-          ['wait', 0.2],
+          [
+            'either',
+            ['<', ['timer'], 1],
+            [['tell', 'Sớm quá!', 0.5]],
+            [
+              ['set', 'Nhịp', 2],
+              ['send', 'Gõ lại'],
+            ],
+          ],
         ],
       ],
-      ['say', 'Hết một ô nhịp!'],
     ],
+    [0, ['receive', 'Gõ lại'], ['play', 'Chuông'], ['say', 'Hết một ô nhịp!']],
   ],
-  steps: [
+  guide: [
     [
       0,
-      0,
-      4,
-      'Tạo biến Nhịp và đặt hướng ban đầu để chuông đứng thẳng.',
-      'Bấm cờ xanh, Nhịp bằng 0 và hướng bằng 90.',
+      'Ghi số thứ tự tiếng đầu. Cờ xanh tự đặt lại đồng hồ để em canh khoảng cách.',
+      'Bấm cờ. Nhịp là 1 và đồng hồ bắt đầu chạy.',
+      2,
     ],
     [
-      1,
       0,
-      2,
-      'Đưa bộ đếm về 0 khi bấm vào nhân vật để mỗi lượt có số riêng.',
-      'Thử đổi Nhịp rồi bấm vào nhân vật để kiểm tra việc đặt lại.',
-    ],
-    [
-      1,
-      2,
+      'Dùng âm Chuông có sẵn trong thẻ Âm thanh. Chọn phát đến hết để nghe đủ tiếng đầu.',
+      'Khởi động lại, nghe một tiếng.',
       3,
-      'Trong mỗi lượt, nghiêng chuông, đếm, phát âm đến hết rồi dựng thẳng. Khoảng nghỉ tách hai tiếng.',
-      'Nghe hai tiếng cách nhau, Nhịp lần lượt là 1 và 2.',
     ],
-    [1, 3, 4, 'Thêm lời báo ngoài vòng lặp để đánh dấu hết ô nhịp.', 'Chuông thẳng đứng khi hiện lời báo.'],
+    [
+      1,
+      'Chọn Bạn máy. Tạo tin Gõ lại. Chỉ nhận yêu cầu khi Nhịp còn là 1. Bấm sớm thì nhắc chờ, đủ một giây mới đổi nhịp và gửi tin.',
+      'Thử bấm ngay lúc nghe chuông. Nhịp vẫn là 1. Đợi rồi bấm lại, Nhịp thành 2.',
+    ],
+    [
+      2,
+      'Chọn Chuông. Khi bạn gửi tin, gõ tiếng đáp rồi báo hết ô nhịp.',
+      'Bấm lại nhiều lần, không có tiếng thứ ba.',
+    ],
   ],
-  fix: 'Ở chồng lệnh bấm vào nhân vật của Chuông, lặp 3 lần tạo dư một tiếng. Đổi số lần lặp từ 3 thành 2.',
+  bugs: [
+    {
+      path: [1, 2, 2, 0, 1, 2],
+      wrong: 3,
+      fix: 'Đổi mốc chờ 3 giây thành 1 giây trong điều kiện của Bạn máy.',
+    },
+  ],
   extra: [
-    ['Tạo khoảng nghỉ dài hơn.', 'Đổi thời gian đợi thành nửa giây.'],
-    ['Gõ một tiếng mạnh và một tiếng nhẹ.', 'Đặt âm lượng theo giá trị Nhịp trước khi phát.'],
+    ['Đổi nhịp chờ', 'Cho bạn đợi hai giây và nhắc mốc mới bằng lời.'],
+    ['Nhịp thứ ba', 'Sau tiếng thứ hai, đặt lại đồng hồ và cho phép gõ thêm đúng một lần.'],
   ],
   score: [
-    'Nhịp bắt đầu ở 0',
-    'Nghe đúng hai tiếng chuông',
-    'Chuông nghiêng theo từng tiếng và Nhịp kết thúc ở 2',
-    'Chuông thẳng lại và báo hết ô nhịp',
+    'Cờ xanh phát tiếng đầu',
+    'Bấm trước một giây có lời nhắc',
+    'Đợi đủ rồi bấm được tiếng thứ hai',
+    'Sau hai tiếng, bấm thêm không phát âm',
   ],
-};
+});

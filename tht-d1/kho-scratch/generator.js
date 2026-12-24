@@ -2,6 +2,7 @@
 const menus = {
   COSTUME: 'looks_costume',
   BACKDROP: 'looks_backdrops',
+  DISTANCETOMENU: 'sensing_distancetomenu',
   TOUCHINGOBJECTMENU: 'sensing_touchingobjectmenu',
   KEY_OPTION: 'sensing_keyoptions',
 };
@@ -13,6 +14,7 @@ const spec = {
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
   wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],
   back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
+  distance: ['sensing_distanceto', 'khoảng cách tới %1', 'DISTANCETOMENU'],
   touch: ['sensing_touchingobject', 'đang chạm %1?', 'TOUCHINGOBJECTMENU'],
   color: ['sensing_touchingcolor', 'đang chạm màu %1?', 'COLOR'],
   held: ['sensing_keypressed', 'phím %1 được bấm?', 'KEY_OPTION'],
@@ -254,6 +256,24 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
       volume: 100,
       layerOrder: lesson.layers?.[i - 1] ?? i,
     };
+    if (!p.n && isStage && lighting[p.index]) {
+      target.costumes = lighting[p.index].map(([title], pose) =>
+        asset(scene(p.index, pose), 'svg', title, {
+          bitmapResolution: 1,
+          rotationCenterX: cx,
+          rotationCenterY: cy,
+        }),
+      );
+    }
+    if (!p.n && obj) {
+      target.costumes = obj.poses.map((svg, pose) =>
+        asset(svg, 'svg', ['Một', 'Hai', 'Ba'][pose], {
+          bitmapResolution: 1,
+          rotationCenterX: cx,
+          rotationCenterY: cy,
+        }),
+      );
+    }
     if (p.n) {
       target.costumes[0].name = isStage ? 'Ngày' : 'Một';
       if (!obj || obj.poses.length > 1)
@@ -708,7 +728,7 @@ function sample(id, l) {
   });
   l.count = l.bugs.length;
   l.vars ??= [];
-  l.upright = true;
+  l.upright ??= true;
   l.fix = l.bugs.map(({ path, fix }) => p.actors[l.scripts[path[0]][0]] + ' · ' + fix).join(' ');
   lessons[id] = l;
 }

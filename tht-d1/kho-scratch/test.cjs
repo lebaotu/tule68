@@ -143,6 +143,14 @@ for (const [code, , state, list] of forecast) {
   assert.deepEqual(refs.get(code), list.split(', '));
 }
 assert.deepEqual(upgraded, pilot);
+const firstIds = new Set('S001 S051 S101 S151 S201 S251 S301 S351 S401 S451'.split(' '));
+assert.equal(completionBatch.size, 100);
+for (const id of firstIds) {
+  assert.equal(completionBatch.get(id), '1b', id);
+  assert(!roundOne[id] && !pixarArt[id], id);
+}
+for (const id of pilot) assert.equal(completionBatch.get(id), 'sample', id);
+for (const id of Object.keys(roundOne)) assert.equal(completionBatch.get(id), '1', id);
 
 const spaceUsers = [];
 
@@ -279,8 +287,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     }
   });
   // Mô phỏng riêng kích thước trang phục, ghi nhận yêu cầu phát âm và nét vẽ.
-  if (p.id === 'S051')
-    a.renderer = {
+  if (p.id === 'S051' || p.id === 'S401')
+    r.targets[p.id === 'S051' ? 1 : 3].renderer = {
       getCurrentSkinSize: () => [80, 80],
       updateDrawableDirectionScale() {},
       updateDrawableEffect() {},
@@ -380,7 +388,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     notes = 0;
     maxList = 0;
     sounds = 0;
-    lines.length = 0;
+    // S151 phải tự xóa nét của lượt trước bằng lệnh Bút vẽ.
+    if (p.id !== 'S151') lines.length = 0;
     last = '';
     log.length = 0;
     const before = frame();
@@ -585,79 +594,166 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       });
     }
     switch (p.id) {
-      case 'S001':
-        click();
-        tick(32);
+      case 'S001': {
+        click(b);
+        const early = last === 'Hãy đi ngang trước!' && a.x === -160 && a.y === -80;
+        click(a, 35);
         saveFrame(1);
-        const east = a.x === 140 && a.y < 0;
-        tick(35);
-        return [east, a.y === 80, last === 'Đã cập bến!'];
-      case 'S051':
-        click();
-        tick(50);
-        return [a.size === 150, log.includes('Nắng lên rồi!'), last === 'Mình đã lớn!'];
-      case 'S101':
-        click();
-        tick(100);
-        return [sounds === 2, value('Nhịp') === 2, a.direction === 90, last === 'Hết một ô nhịp!'];
-      case 'S151':
-        click();
-        tick(50);
-        return [lines.length === 4, Math.abs(a.x + 80) < 0.01, Math.abs(a.y - 80) < 0.01, a.direction === 90];
-      case 'S201':
-        click();
-        r.emit('ANSWER', '4');
-        await new Promise((resolve) => setImmediate(resolve));
-        tick(5);
-        return [+value('Số quả') === 4, +value('Tiền') === 12, last === '12 nghìn đồng'];
-      case 'S251':
+        const east = a.x === 140 && a.y === -80;
+        click(b, 35);
+        return [early, east, a.x === 140, a.y === 80, last === 'Đã cập bến!'];
+      }
+      case 'S051': {
+        click(b);
+        const dry = a.size === 50 && last === 'Mình cần nước!';
+        click(c);
+        saveFrame(1);
+        click(b);
+        click(b);
+        return [
+          dry,
+          +value('Nước') === 1,
+          a.size === 150,
+          log.includes('Nắng lên rồi!'),
+          last === 'Mình đã lớn!',
+        ];
+      }
+      case 'S101': {
+        click(b);
+        const early = sounds === 1 && +value('Nhịp') === 1 && log.includes('Sớm quá!');
+        saveFrame(1);
+        tick(27);
+        click(b, 25);
+        click(b);
+        return [early, sounds === 2, +value('Nhịp') === 2, a.direction === 90, last === 'Hết một ô nhịp!'];
+      }
+      case 'S151': {
+        const clean = lines.length === 0;
+        click(b);
+        const wrong = !lines.length && last === '60 độ chưa vuông!';
+        click(c, 13);
+        saveFrame(1);
+        click(b, 39);
+        const closed = lines.length === 4 && Math.abs(a.x + 80) < 0.01 && Math.abs(a.y - 80) < 0.01;
+        a.setXY(-60, 80);
+        const up = lines.length === 4;
+        a.setXY(-80, 80);
+        return [clean, wrong, closed, up, a.direction === 90, last === 'Đã về vạch!'];
+      }
+      case 'S201': {
+        click(c);
+        const empty = +value('Số quả') === 0 && +value('Tiền') === 0 && last === 'Giỏ trống rồi!';
+        click(b, 20);
+        const one = +value('Giá') === 3 && +value('Tiền') === 3;
+        saveFrame(1);
+        click(c);
+        const back = +value('Tiền') === 0;
+        for (let i = 0; i < 4; i++) click(b);
+        return [
+          empty,
+          one,
+          back,
+          +value('Số quả') === 4,
+          +value('Tiền') === 12,
+          last === '12 nghìn đồng',
+          log.includes('4 quả'),
+        ];
+      }
+      case 'S251': {
         tick(20);
-        mouse(0, 50);
-        const warm = last === 'Nóng!';
-        mouse(0, -50);
-        return [warm, last === 'Mát!', a.effects.color === 65];
-      case 'S301':
-        for (let i = 0; i < 260; i++) {
-          const x = value('Điểm') === 1 && i < 110 ? (b.x > 0 ? -200 : 200) : b.x;
-          vm.postIOData('mouse', { isDown: true, canvasWidth: 480, canvasHeight: 360, x: x + 240, y: 180 });
-          tick();
+        mouse(-78, 50);
+        saveFrame(1);
+        const warm = +value('Độ C') === 40 && last === 'Nóng!';
+        mouse(-78, 0);
+        const edge = +value('Độ C') === 30 && last === 'Mát!';
+        mouse(-78, 5);
+        const up = +value('Độ C') === 31 && last === 'Nóng!';
+        mouse(-78, -50);
+        return [warm, edge, up, last === 'Mát!', +value('Độ C') === 20, a.effects.color === 65];
+      }
+      case 'S301': {
+        for (let i = 0; i < 60; i++) {
+          mouse(+value('Lượt') === 1 ? -140 : b.x);
+          if (i === 23) saveFrame(1);
         }
-        return [a.y === -120, !b.visible, value('Điểm') === 2, last === 'Bạn hứng được 2 sao!'];
+        const end = a.x;
+        mouse(-100);
+        return [
+          a.y === -120,
+          !b.visible,
+          value('Điểm') === 2,
+          +value('Lượt') === 3,
+          log.filter((s) => s === 'Trúng!').length === 2,
+          log.includes('Lỡ rồi!'),
+          a.x === end,
+          last === 'Bạn hứng được 2 sao!',
+        ];
+      }
       case 'S351': {
         const clones = () => r.targets.filter((t) => !t.isOriginal).length;
-        const first = clones() === 3;
+        tick(5);
+        const first = clones() === 3 && stage.currentCostume === 0;
         for (const x of [-130, 0, 130]) mouse(x, -70);
         tick(10);
         saveFrame(1);
-        const second = +value('Tầng') === 2 && clones() === 3;
+        const second =
+          +value('Tầng') === 2 && clones() === 3 && stage.currentCostume === 1 && d.currentCostume === 1;
         for (const x of [-130, 0, 130]) mouse(x, 70);
         tick(10);
-        const won = value('Điểm') === 6 && last === 'Đủ sáu viên!';
+        const won = value('Điểm') === 6 && last === 'Đủ sáu viên!' && clones() === 0;
         saveFrame(2);
         mouse(200, 140);
         vm.greenFlag();
+        tick(10);
+        mouse(-130, -70);
+        mouse(0, -70);
         tick(620);
-        return [first, second, won, last === 'Hết giờ!' && clones() === 0];
+        mouse(130, -70);
+        mouse(200, 140);
+        return [
+          first,
+          second,
+          won,
+          last === 'Hết giờ!' && clones() === 0,
+          +value('Tầng') === 1 && stage.currentCostume === 0 && d.currentCostume === 0,
+          +value('Điểm') === 2 && +value('Còn lại') === 0,
+        ];
       }
-      case 'S401':
+      case 'S401': {
         for (let i = 0; i < 6; i++) click();
         saveFrame(1);
-        const noon = Math.abs(a.x) < 0.01 && a.y === 120;
-        for (let i = 0; i < 7; i++) click();
-        const sunset = value('Giờ') === 18 && Math.abs(a.x - 170) < 0.01;
+        const noon = Math.abs(a.x) < 0.01 && a.y === 120 && stage.currentCostume === 1 && c.size === 40;
+        for (let i = 0; i < 3; i++) click();
+        const afternoon = +value('Giờ') === 15 && stage.currentCostume === 2;
+        for (let i = 0; i < 4; i++) click();
+        const sunset = value('Giờ') === 18 && Math.abs(a.x - 170) < 0.01 && c.size === 130;
         saveFrame(2);
         vm.greenFlag();
         tick(5);
-        return [noon, sunset, a.x === -170];
-      case 'S451':
-        click();
-        tick(90);
+        return [noon, afternoon, sunset, a.x === -170, stage.currentCostume === 0];
+      }
+      case 'S451': {
+        click(f, 25);
+        click(a, 12);
+        const empty = last === 'Không có kiện!' && +value('Tổng kg') === 0 && +value('Số kiện nặng') === 0;
+        vm.greenFlag();
+        tick(8);
+        click(a, 22);
+        saveFrame(1);
+        click(a, 110);
+        const once = +value('Tổng kg') === 24 && +value('Đang đọc') === 0;
+        click(a, 130);
         return [
+          empty,
+          once,
           value('Thứ tự') === 6,
           value('Số kiện nặng') === 3,
+          value('Số kiện nhẹ') === 2,
+          +value('Tổng kg') === 24,
           log.includes('5 kg'),
           last === 'Đã kiểm tra xong!',
         ];
+      }
       default:
         throw Error(p.id);
     }
@@ -671,6 +767,26 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       const again = await play();
       if (!again.every(Boolean)) console.log('Lượt hai', p.id, again);
       assert(again.every(Boolean), p.id);
+      if (p.id === 'S201') {
+        // Một khung VM mỗi lần bấm. Kiểm lời hiện tại của từng vai, kể cả sau khi lời nhắc tắt.
+        const cart = (count) => {
+          assert.equal(+value('Số quả'), count);
+          assert.equal(+value('Tiền'), 3 * count);
+          assert.equal(d.getCustomState('Scratch.looks').text, count + ' quả');
+          assert.equal(a.getCustomState('Scratch.looks').text, 3 * count + ' nghìn đồng');
+        };
+        vm.greenFlag();
+        tick(5);
+        for (let i = 0; i < 8; i++) click(b, 1);
+        tick(2);
+        cart(8);
+        for (let i = 0; i < 10; i++) click(c, 1);
+        tick(2);
+        cart(0);
+        assert.equal(c.getCustomState('Scratch.looks').text, 'Giỏ trống rồi!');
+        tick(25);
+        cart(0);
+      }
       if (p.id === 'S305') {
         vm.greenFlag();
         tick(36);
@@ -785,6 +901,25 @@ async function check(p) {
     assert.equal(row[8], p.control);
     assert.equal(row[4], p.goal);
     assert(!/"(ask|key|held|answer)"/.test(JSON.stringify(l.scripts)));
+  }
+  if (!p.n) {
+    assert.equal(row[4], p.goal);
+    assert.equal(row[8], p.control);
+    assert(!/"(ask|key|held|answer)"/.test(JSON.stringify(l.scripts)));
+    assert.deepEqual(
+      row[6].match(/\([a-z0-9-]+\)/g)?.map((x) => '@' + x.slice(1, -1)) || [],
+      arts[p.index].filter((x) => x.startsWith('@')),
+    );
+    assert(l.guide && l.notes.length === p.actors.length);
+    const commands = new Set();
+    function visit(row) {
+      if (!Array.isArray(row)) return;
+      if (typeof row[0] === 'string') commands.add(row[0]);
+      row.forEach(visit);
+    }
+    for (const [actor, ...blocks] of l.scripts) if (!l.given?.includes(actor)) visit(blocks);
+    assert.equal(new Set(l.hints).size, 3);
+    for (const key of l.hints) assert(commands.has(key) && spec[key], p.id + ' · ' + key);
   }
   if (pilot.has(p.id)) assert(l.guide);
   if (l.scripts.some((s) => s[1][1] === 'space')) {

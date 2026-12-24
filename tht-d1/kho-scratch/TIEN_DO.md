@@ -2,9 +2,15 @@
 
 ## Đợt 2A · 50/100 bài mới
 
-Nhánh `grok/kho-scratch-dot-2a` tách từ `826e79a`. Năm mươi mã mới bên dưới đã qua kiểm. Chưa sửa 100 mã bài cũ. `npm test` vẫn dừng đúng ở S001, S051, S101, S151, S201, S251, S301, S351, S401, S451. Chưa mở PR. Chưa làm lô 2B.
+Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. Chưa mở PR. Chưa làm lô 2B.
 
 Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`. Mốc lô 3: `c52d90a6d03974c201ae6df01e41661788ed31dd`. Mốc lô 4: `c797e1e191b52194a2c7ec3cf040dde521c58f13`. Mốc lô 5: `4c9176497ec6e2e4e955b068e5ce45a52c4147d0`.
+
+### Hồi quy sau khi tích hợp main e2d7dc5
+
+- `node test.cjs --sample` trên 150 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 198 lỗi cài sẵn đều lộ. Mười bài đầu nhóm đủ số khối và nhân vật theo mức. Năm mươi bài mới có 1896 khối không tính bóng và 389 điều kiện. Cả kho có 747 điều kiện. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 1 đến nhóm 10, đã đạt trước lần gộp: 200 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{0..9}.pdf`. Lớp `long-solution` của bài Đợt 2 vẫn bật khi mức 5 hoặc khi `dense`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0 của 50 bài đã đạt trước lần gộp. PR #58 đổi dữ liệu mười bài đầu nhóm, không đổi 50 mã mới. Khung cảnh 0 của 150 bài khớp lần chạy VM sau gộp. Ảnh ở `/tmp/dot2-stage`, `/tmp/dot2-stage-20`, `/tmp/dot2-stage-30`, `/tmp/dot2-stage-40`, `/tmp/dot2-stage-50`. Ráp từ cảnh mẫu: S011, S061, S067, cùng S001, S051, S201 của Đợt 1b.
 
 ### Lô 1 · 10 bài
 
@@ -51,9 +57,23 @@ S411, S418, S425, S433, S443, S461, S471, S481, S490, S497.
 - Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2-stage-50/`. Ráp từ cảnh mẫu của cả lô 2A vẫn là S011, S061, S067.
 - Thêm vật thể tạm hop cho S418 và giay cho S433. binh, qua, nuoc, hoa, sach dùng lại. moc, ve-a, truong là đồ đã có, không sửa SVG. Chưa nghiệm thu đồ họa tạm. Bảng ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`.
 
+## Đợt 1b · Mười bài đầu nhóm
+
+**Đã hoàn thiện 100/100 bài. PR #58 chờ thầy Tú và D duyệt.** Nhánh `codex/kho-scratch-dot-1b` từ main `826e79a`. Thầy Tú đã duyệt và gộp PR #55. Kho hiện có 100 bài. Lượt này chỉ sửa 10 bài trong [bảng đầu nhóm](#kế-hoạch-riêng-cho-mười-bài-đầu-nhóm).
+
+[Báo cáo 10 mục](review/dot-1b/README.md) · [Ảnh 10 sân khấu](review/dot-1b/san-khau.jpg) · [Các mốc cần kiểm](review/dot-1b/moc-kiem.jpg) · [Ba bài tự ráp](review/dot-1b/tu-lap.jpg) · [Phiếu HS và GV](review/dot-1b/Phieu-10-bai.pdf) · [Nhật ký](review/dot-1b/kiem-thu.txt)
+
+- Sau `c74f302`, [bộ lọc](review/dot-1b/bo-loc.jpg) hiển thị 10 mẫu, 90 bài Đợt 1 và 1b, 0 bài cũ. Thẻ và trang chi tiết của 10 bài đầu nhóm ghi Đợt 1b. Bảng tiến độ theo mã tách khỏi `roundOne` và `pixarArt`. Đối chiếu 300/300 SB3 với `c74f302` cho kết quả trùng từng tệp sau giải nén.
+- [S201 khi bấm nhanh](review/dot-1b/S201-bam-nhanh.jpg) báo 8 quả, 24 nghìn sau khi thêm tám lần. Sau mười lần bớt, cả biến và lời báo đều về 0, kể cả khi hết lời nhắc. Cả bản hoàn chỉnh và bản ráp độc lập đều đạt với hai khoảng chờ 100 và 50 ms. Giữ nguyên lệnh bài. [Nhật ký kiểm lại](review/dot-1b/kiem-lai.txt).
+- `1e964ca` hoàn thiện bài và `2eaf661` giữ giao diện đã phát hành. [Chín ca bổ sung](review/dot-1b/thu-them.jpg) kiểm thêm bấm lặp, cờ giữa lượt và hai mức điểm 0, 3.
+- Đã tạo và kiểm 30 SB3. Chín cảnh không có lệnh. S451 cho sẵn phần Kiện và hai giỏ, ghi rõ trên web và phiếu. S201 dùng nút thêm, bớt. Hoàn tất 88/88 trường hợp thiếu khối hoặc vai và 20/20 trường hợp phụ thuộc bàn phím đã ghi trước đây.
+- `npm test` đạt 100/100 bài, 358 điều kiện, 148 lỗi cài riêng, 800 trang A4 trên Chromium và WebKitGTK ở Sáng và Tối. Giữ nguyên ngưỡng. Đã sửa tràn phiếu giáo viên S351 và kiểm lại cả hai trình duyệt.
+- Chơi 10 bài bằng chuột hoặc chạm trình duyệt, thử sai, kết quả và cờ mới. S351 chặn cả hai tầng khi muộn và nhận viên cuối ở lượt bấm sát hạn. Ráp S001, S051, S201 từ cảnh trống bằng Scratch Blocks tự động. Chưa thử với học sinh, trên màn hình chạm vật lý, loa và máy in thật.
+- So nội dung giải nén của 270 SB3 đã duyệt với main cho kết quả trùng khớp. Giữ 70 mã và 88 SVG của M. [Danh sách chi tiết cho D](do-hoa/NHU_CAU_VAT_THE.md#đợt-1b--danh-sách-riêng-để-d-rà) ghi các hình dùng lại và phần bổ sung theo phong cách gốc. Giữ nguyên bố cục, PIN và cơ chế sinh bài. Không triển khai lô 2A/2B.
+
 ## PR #55 · Hồi quy sau khi tích hợp đồ họa của M
 
-**Chờ D nghiệm thu 10 mẫu và 80 bài Đợt 1.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).
+**Lịch sử trước khi gộp PR #55.** [Báo cáo 10 mục](review/dot-1/README.md) · [Ảnh 10 mẫu](review/dot-1/mau-10.jpg) · [Sáu bài trọng điểm](review/dot-1/trong-diem.jpg) · [42 trang PDF đủ 5 mức](review/dot-1/Phieu-5-muc.pdf) · [Nhật ký](review/dot-1/kiem-thu.txt).
 
 - `ecb8c56` đưa main `77a9f28` có PR #56 vào nhánh Đợt 1 sau `55bdc98` của PR #57. Giữ nguyên 19 mã/22 SVG mẫu và 51 mã/66 SVG Đợt 1, không đổi dữ liệu bài.
 - `ce6761b` sửa [hai nét đo S404](review/dot-1/S404.jpg) khi xuất trang phục. Ba hình bản đồ không đổi alpha ở 1× và 2×. Kiểm cả màu nét lẫn kết quả thả 40 m, giữ 60 m.
@@ -147,7 +167,7 @@ Số bài từ mức 1 tới mức 5 lần lượt là 3, 3, 6, 6, 2. Đã chạ
 
 ### Kế hoạch riêng cho mười bài đầu nhóm
 
-Giữ toàn bộ hình. Trước khi chốt mốc 500, dành một lượt riêng cho mười bài sau, mỗi bài phải qua lại đủ mười mục. Tổng đích gồm 10 mẫu, 80 bài đợt này, 10 bài dưới đây và 400 bài theo kế hoạch. Chưa sửa logic hay tính đạt cho các mã dưới đây.
+Đã thực hiện bảng này ở Đợt 1b. [Kết quả từng bài và giới hạn kiểm thử](review/dot-1b/README.md). Còn 400 bài theo kế hoạch ngoài phạm vi lượt này.
 
 | Mã | Việc cần làm và ca kiểm |
 |---|---|
@@ -177,7 +197,7 @@ Nhánh `codex/kho-scratch-khung-moi` tách từ `main` tại `d64c69b`. Chỉ s�
 
 ## Bản sửa để nghiệm thu
 
-Trên trang chủ, chọn **Mẫu đã nâng cấp** để xem hoặc tải riêng 10 mẫu. Bộ lọc **Bài cũ chưa hoàn thiện** gồm 90 bài còn lại. Trạng thái có trên cả thẻ và trang chi tiết.
+Ở thời điểm PR #54, trang chủ tách 10 mẫu đã nâng cấp và 90 bài cũ. Trạng thái khi đó có trên cả thẻ và trang chi tiết.
 
 Đã viết lại cách chơi và kết quả của 400 dòng dự kiến trong [kế hoạch](KE_HOACH_500.md). Trước đây mỗi kết quả trong 80 kết quả lặp năm lần. Hiện có 400 mô tả luật và 400 kết quả riêng sau khi bỏ khác biệt về số và dấu câu. Ví dụ, S015 điều khiển theo hai chặng ngang và dọc, S031 thay vị trí khúc quanh để so đường trước và sau, còn S039 giới hạn vùng đi an toàn giữa hai phao. Kiểm tra chuỗi giúp phát hiện trùng chữ. Sự khác biệt khi chơi của 400 ý tưởng còn cần kiểm chứng khi triển khai. S160 đổi thành “Đường cong chữ U” và dùng cách nói “X nhân với chính nó”. S431 dùng các hàng ô để so mức dùng điện.
 

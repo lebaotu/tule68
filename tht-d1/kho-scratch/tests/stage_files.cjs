@@ -11,6 +11,14 @@ for (const f of [
   'dot2.js',
 ])
   load(f);
+if (process.env.ROUND_1B) {
+  for (const p of catalog.filter((p) => !p.n)) {
+    load('data/' + p.id + '.js');
+    for (const mode of [0, 1, 2])
+      fs.writeFileSync(require('node:path').join(process.argv[2], fileName(p, mode)), pack(p, mode));
+  }
+  process.exit(0);
+}
 const picks = (process.env.IDS ? process.env.IDS.split(',').filter(Boolean) : Array.from(process.env.ROUND_ONE ? Object.keys(roundOne) : upgraded)).map(
   (id) => catalog.find((p) => p.id === id),
 );
