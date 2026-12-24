@@ -4,7 +4,7 @@
 
 Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. PR vào main: https://github.com/lebaotu/tule68/pull/59 — chưa gộp.
 
-Nhánh `grok/kho-scratch-dot-2b` tách từ Đợt 2A. Đang làm lô 2B. PR của lô 2B sẽ vào nhánh 2A, chưa mở.
+Nhánh `grok/kho-scratch-dot-2b` tách từ Đợt 2A. Lô 2B đủ 50 bài. PR vào nhánh 2A: https://github.com/lebaotu/tule68/pull/60 — chưa gộp. [Báo cáo 10 mục](review/dot-2b/README.md).
 
 ### Lô 2B · Cụm 1 · 10 bài
 
