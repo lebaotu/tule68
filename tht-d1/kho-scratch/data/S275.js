@@ -3,8 +3,17 @@ makeLesson("S275", {
     [
       0,
       [
-        "receive",
-        "Rót"
+        "flag"
+      ],
+      [
+        "set",
+        "Đáy",
+        5
+      ],
+      [
+        "set",
+        "Miệng",
+        9
       ],
       [
         "set",
@@ -13,24 +22,99 @@ makeLesson("S275", {
       ],
       [
         "set",
-        "Giọt",
+        "Kết",
         0
       ],
       [
-        "repeat",
-        7,
+        "say",
+        "Giữ giọt nước"
+      ]
+    ],
+    [
+      3,
+      [
+        "flag"
+      ],
+      [
+        "loop",
         [
           [
-            "add",
-            "Mực",
-            1
+            "waitFor",
+            [
+              "pressed"
+            ]
           ],
           [
-            "add",
-            "Giọt",
-            1
+            "if",
+            [
+              "<",
+              [
+                "distance",
+                "_mouse_"
+              ],
+              40
+            ],
+            [
+              [
+                "set",
+                "Mực",
+                0
+              ],
+              [
+                "send",
+                "Bắt đầu"
+              ],
+              [
+                "until",
+                [
+                  "not",
+                  [
+                    "pressed"
+                  ]
+                ],
+                [
+                  [
+                    "wait",
+                    0.2
+                  ],
+                  [
+                    "if",
+                    [
+                      "pressed"
+                    ],
+                    [
+                      [
+                        "add",
+                        "Mực",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "send",
+                "Xét"
+              ]
+            ]
+          ],
+          [
+            "waitFor",
+            [
+              "not",
+              [
+                "pressed"
+              ]
+            ]
           ]
         ]
+      ]
+    ],
+    [
+      0,
+      [
+        "receive",
+        "Xét"
       ],
       [
         "either",
@@ -46,6 +130,11 @@ makeLesson("S275", {
           ]
         ],
         [
+          [
+            "set",
+            "Kết",
+            1
+          ],
           [
             "say",
             "Non"
@@ -67,14 +156,20 @@ makeLesson("S275", {
             ],
             [
               [
+                "set",
+                "Kết",
+                3
+              ],
+              [
                 "say",
                 "Tràn"
               ]
             ],
             [
               [
-                "send",
-                "Vừa"
+                "set",
+                "Kết",
+                2
               ],
               [
                 "say",
@@ -83,163 +178,102 @@ makeLesson("S275", {
             ]
           ]
         ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
       ],
       [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Đáy",
-        5
-      ],
-      [
-        "set",
-        "Miệng",
-        9
-      ],
-      [
-        "set",
-        "Mực",
-        0
-      ],
-      [
-        "set",
-        "Giọt",
-        0
-      ],
-      [
-        "go",
-        -50,
-        0
-      ],
-      [
-        "say",
-        "Giữ rót"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Rót"
-          ]
-        ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Vừa"
-      ],
-      [
-        "wear",
-        "Hai"
+        "send",
+        "Hiện"
       ]
     ],
     [
       2,
       [
         "receive",
-        "Vừa"
+        "Bắt đầu"
       ],
       [
         "wear",
-        "Hai"
+        "Một"
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Hiện"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Kết"
+          ],
+          2
+        ],
+        [
+          [
+            "wear",
+            "Hai"
+          ]
+        ],
+        [
+          [
+            "wear",
+            "Một"
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Mực",
     "Đáy",
     "Miệng",
-    "Giọt"
+    "Kết"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
         0,
-        4
+        2
       ],
       "kind": "variable",
       "wrong": [
-        "repeat",
-        4,
-        [
-          [
-            "add",
-            "Mực",
-            1
-          ],
-          [
-            "add",
-            "Giọt",
-            1
-          ]
-        ]
+        "set",
+        "Đáy",
+        8
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Mực": 7,
     "Đáy": 5,
     "Miệng": 9,
-    "Giọt": 7,
-    "say": "Vừa",
-    "x": -50,
-    "startX": -50
+    "Kết": 2,
+    "thirdWear": 2,
+    "say": "Vừa"
   },
-  "hint": "Rót thiếu giọt:Đổi số giọt từ 7 thành 4.",
+  "hint": "Nâng vạch đáy:Đổi 5 thành 8.",
   "positions": [
     [
-      -50,
-      0
+      -40,
+      30
     ],
     [
-      90,
-      24
+      125,
+      25
     ],
     [
-      16,
-      -24
+      20,
+      -55
     ],
     [
-      -130,
-      40
+      -90,
+      -75
     ]
   ],
   "upright": true,
@@ -256,11 +290,140 @@ makeLesson("S275", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ếch. Rót 7 giọt. Dưới vạch 5 là non, trên vạch 9 là tràn, khoảng giữa là vừa đủ.",
+    "taps": 1,
+    "guide": "Giữ chuột trên Giọt nước để rót từng giọt, mỗi 0,2 giây. Quan sát Mực. Thả khi 5–9 thì vừa đủ, dưới 5 là non, trên 9 là tràn. Mỗi lượt giữ mới đặt lại Mực.",
     "call": "Báo non, vừa đủ hay tràn vạch",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "hold": {
+              "x": -90,
+              "y": -75,
+              "until": {
+                "Mực": 7
+              }
+            }
+          },
+          {
+            "waitVar": {
+              "Kết": 2
+            }
+          }
+        ],
+        "expect": {
+          "Mực": 7,
+          "Đáy": 5,
+          "Miệng": 9,
+          "Kết": 2,
+          "thirdWear": 2,
+          "say": "Vừa"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "hold": {
+              "x": -90,
+              "y": -75,
+              "until": {
+                "Mực": 3
+              }
+            }
+          },
+          {
+            "waitVar": {
+              "Kết": 1
+            }
+          }
+        ],
+        "expect": {
+          "Mực": 3,
+          "Kết": 1,
+          "thirdWear": 1,
+          "say": "Non"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "hold": {
+              "x": -90,
+              "y": -75,
+              "until": {
+                "Mực": 11
+              }
+            }
+          },
+          {
+            "waitVar": {
+              "Kết": 3
+            }
+          }
+        ],
+        "expect": {
+          "Mực": 11,
+          "Kết": 3,
+          "thirdWear": 1,
+          "say": "Tràn"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "hold": {
+              "x": -90,
+              "y": -75,
+              "until": {
+                "Mực": 5
+              }
+            }
+          },
+          {
+            "waitVar": {
+              "Kết": 2
+            }
+          }
+        ],
+        "expect": {
+          "Mực": 5,
+          "Kết": 2,
+          "thirdWear": 2,
+          "say": "Vừa"
+        }
+      },
+      {
+        "kind": "timeline",
+        "steps": [
+          {
+            "hold": {
+              "x": -90,
+              "y": -75,
+              "until": {
+                "Mực": 9
+              }
+            }
+          },
+          {
+            "waitVar": {
+              "Kết": 2
+            }
+          }
+        ],
+        "expect": {
+          "Mực": 9,
+          "Kết": 2,
+          "thirdWear": 2,
+          "say": "Vừa"
+        }
+      }
+    ]
   }
 });

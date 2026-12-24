@@ -9,6 +9,7 @@ const menus = {
 const spec = {
   click: ['event_whenthisspriteclicked', 'khi bấm vào nhân vật này'],
   tell: ['looks_sayforsecs', 'nói %1 trong %2 giây', 'MESSAGE', 'SECS'],
+  not: ['operator_not', 'không phải %1', 'OPERAND'],
   pressed: ['sensing_mousedown', 'chuột được nhấn?'],
   sky: ['looks_backdropnumbername', 'phông nền %1', '#NUMBER_NAME'],
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
@@ -171,7 +172,7 @@ function compile(scripts, actor, broken, messages) {
         if (Array.isArray(v)) {
           const expr = v[0] === 'var' ? [12, v[1], variableId(v[1])] : build(v, id);
           b.inputs[slot] =
-            slot === 'CONDITION' || key === 'hoặc' ? [2, expr] : [3, expr, [type, string ? '' : '0']];
+            slot === 'CONDITION' || key === 'hoặc' || key === 'not' ? [2, expr] : [3, expr, [type, string ? '' : '0']];
         } else b.inputs[slot] = [1, [type, String(v)]];
       }
     });

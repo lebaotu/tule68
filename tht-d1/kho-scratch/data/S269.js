@@ -7,23 +7,13 @@ makeLesson("S269", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
         "Vị",
-        -40
+        100
       ],
       [
         "set",
         "Bên",
-        0
-      ],
-      [
-        "go",
-        -40,
-        10
+        2
       ],
       [
         "say",
@@ -31,29 +21,43 @@ makeLesson("S269", {
       ]
     ],
     [
-      0,
+      1,
       [
-        "click"
+        "flag"
       ],
       [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
+        "go",
+        100,
+        0
+      ],
+      [
+        "loop",
         [
           [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Xét"
+            "if",
+            [
+              "pressed"
+            ],
+            [
+              [
+                "go",
+                [
+                  "mx"
+                ],
+                0
+              ],
+              [
+                "set",
+                "Vị",
+                [
+                  "pos"
+                ]
+              ],
+              [
+                "send",
+                "Xét"
+              ]
+            ]
           ]
         ]
       ]
@@ -81,11 +85,6 @@ makeLesson("S269", {
             1
           ],
           [
-            "go",
-            -120,
-            10
-          ],
-          [
             "say",
             "Trái"
           ]
@@ -108,11 +107,6 @@ makeLesson("S269", {
                 2
               ],
               [
-                "go",
-                80,
-                10
-              ],
-              [
                 "say",
                 "Phải"
               ]
@@ -124,28 +118,12 @@ makeLesson("S269", {
                 0
               ],
               [
-                "go",
-                0,
-                10
-              ],
-              [
                 "say",
                 "Trên"
               ]
             ]
           ]
         ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Xét"
-      ],
-      [
-        "wear",
-        "Hai"
       ]
     ],
     [
@@ -156,47 +134,46 @@ makeLesson("S269", {
     ]
   ],
   "vars": [
-    "Khóa",
     "Vị",
     "Bên"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        2,
+        2,
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Vị",
+        ">",
+        [
+          "var",
+          "Vị"
+        ],
         0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Vị": -40,
+    "Vị": -60,
     "Bên": 1,
-    "say": "Trái",
-    "x": -120,
-    "y": 10,
-    "startX": -40
+    "other": -60,
+    "otherY": 0,
+    "say": "Trái"
   },
-  "hint": "Đặt điểm lên vạch:Đổi điểm từ âm 40 thành 0.",
+  "hint": "Đảo dấu:Đổi nhỏ hơn thành lớn hơn.",
   "positions": [
     [
       -40,
-      10
+      -60
     ],
     [
       100,
-      30
+      0
     ],
     [
       0,
@@ -215,11 +192,85 @@ makeLesson("S269", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Cáo. Điểm nhỏ hơn 0 là bên trái, lớn hơn 0 là bên phải. Điểm bằng 0 nằm trên vạch.",
+    "taps": 1,
+    "guide": "Chạm hoặc kéo điểm Rô-bốt ngang sang trái, phải hoặc đúng x=0 (mốc vàng). Cáo đọc tọa độ x và phân biệt ba trường hợp. Thả chuột ở điểm mới để đọc lại.",
     "call": "Cáo đọc trái, phải hoặc trên vạch",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "drag",
+        "path": [
+          [
+            100,
+            0
+          ],
+          [
+            35,
+            0
+          ],
+          [
+            -60,
+            0
+          ]
+        ],
+        "expect": {
+          "Vị": -60,
+          "Bên": 1,
+          "other": -60,
+          "otherY": 0,
+          "say": "Trái"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            100,
+            0
+          ],
+          [
+            65,
+            0
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "expect": {
+          "Vị": 50,
+          "Bên": 2,
+          "other": 50,
+          "otherY": 0,
+          "say": "Phải"
+        }
+      },
+      {
+        "kind": "drag",
+        "path": [
+          [
+            100,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "expect": {
+          "Vị": 0,
+          "Bên": 0,
+          "other": 0,
+          "otherY": 0,
+          "say": "Trên"
+        }
+      }
+    ]
   }
 });

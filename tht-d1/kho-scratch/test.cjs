@@ -558,7 +558,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             thirdVisible: Number(c?.visible),
-            thirdX: c?.x, thirdY: c?.y,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -597,6 +597,13 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               if (step.drag) {
                 for (const xy of step.drag) pointer(xy[0],xy[1],true);
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
+              } else if(step.hold) {
+                const h=step.hold;pointer(h.x,h.y,true);
+                for(let k=0;k<500;k++){
+                  if(Object.entries(h.until).every(([name,want])=>Number(value(name))===want))break;
+                  tick(1);
+                }
+                pointer(h.x,h.y,false);tick(10);
               } else if (step.mouse) pointer(step.mouse[0],step.mouse[1],false);
               else if (step.waitX) {
                 for (let k=0;k<500;k++) {

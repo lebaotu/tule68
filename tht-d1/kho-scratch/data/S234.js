@@ -3,8 +3,119 @@ makeLesson("S234", {
     [
       0,
       [
-        "receive",
-        "Tô"
+        "flag"
+      ],
+      [
+        "set",
+        "Màu",
+        1
+      ],
+      [
+        "set",
+        "Dài",
+        5
+      ],
+      [
+        "set",
+        "Đỏ",
+        0
+      ],
+      [
+        "set",
+        "Xanh",
+        0
+      ],
+      [
+        "wipe",
+        "Dãy"
+      ],
+      [
+        "say",
+        "Chọn màu và đoạn"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Màu",
+        [
+          "-",
+          3,
+          [
+            "var",
+            "Màu"
+          ]
+        ]
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Màu"
+          ],
+          1
+        ],
+        [
+          [
+            "say",
+            "Đỏ đầu"
+          ]
+        ],
+        [
+          [
+            "say",
+            "Xanh đầu"
+          ]
+        ]
+      ]
+    ],
+    [
+      2,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Dài",
+        [
+          "+",
+          5,
+          [
+            "mod",
+            [
+              "-",
+              [
+                "var",
+                "Dài"
+              ],
+              3
+            ],
+            6
+          ]
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Đoạn ",
+          [
+            "var",
+            "Dài"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
       ],
       [
         "set",
@@ -22,8 +133,15 @@ makeLesson("S234", {
         0
       ],
       [
+        "wipe",
+        "Dãy"
+      ],
+      [
         "repeat",
-        7,
+        [
+          "var",
+          "Dài"
+        ],
         [
           [
             "add",
@@ -46,76 +164,61 @@ makeLesson("S234", {
             ],
             [
               [
-                "either",
+                "set",
+                "Mã",
                 [
-                  "=",
-                  [
-                    "var",
-                    "Màu"
-                  ],
-                  1
-                ],
-                [
-                  [
-                    "add",
-                    "Đỏ",
-                    1
-                  ],
-                  [
-                    "push",
-                    1,
-                    "Dãy"
-                  ]
-                ],
-                [
-                  [
-                    "add",
-                    "Xanh",
-                    1
-                  ],
-                  [
-                    "push",
-                    2,
-                    "Dãy"
-                  ]
+                  "var",
+                  "Màu"
                 ]
               ]
             ],
             [
               [
-                "either",
+                "set",
+                "Mã",
                 [
-                  "=",
+                  "-",
+                  3,
                   [
                     "var",
                     "Màu"
-                  ],
-                  1
-                ],
-                [
-                  [
-                    "add",
-                    "Xanh",
-                    1
-                  ],
-                  [
-                    "push",
-                    2,
-                    "Dãy"
-                  ]
-                ],
-                [
-                  [
-                    "add",
-                    "Đỏ",
-                    1
-                  ],
-                  [
-                    "push",
-                    1,
-                    "Dãy"
                   ]
                 ]
+              ]
+            ]
+          ],
+          [
+            "either",
+            [
+              "=",
+              [
+                "var",
+                "Mã"
+              ],
+              1
+            ],
+            [
+              [
+                "add",
+                "Đỏ",
+                1
+              ],
+              [
+                "push",
+                "Đỏ",
+                "Dãy"
+              ]
+            ],
+            [
+              [
+                "add",
+                "Xanh",
+                1
+              ],
+              [
+                "push",
+                "Xanh",
+                "Dãy"
               ]
             ]
           ]
@@ -135,84 +238,6 @@ makeLesson("S234", {
             "Đỏ"
           ]
         ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Màu",
-        1
-      ],
-      [
-        "set",
-        "Đỏ",
-        0
-      ],
-      [
-        "set",
-        "Xanh",
-        0
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "go",
-        -20,
-        10
-      ],
-      [
-        "say",
-        "Chọn màu"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Tô"
-          ]
-        ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Đếm"
-      ],
-      [
-        "wear",
-        "Hai"
       ]
     ],
     [
@@ -237,69 +262,98 @@ makeLesson("S234", {
         "Đếm"
       ],
       [
-        "wear",
-        "Hai"
+        "either",
+        [
+          "=",
+          [
+            "var",
+            "Màu"
+          ],
+          1
+        ],
+        [
+          [
+            "wear",
+            "Một"
+          ]
+        ],
+        [
+          [
+            "wear",
+            "Hai"
+          ]
+        ]
       ]
     ]
   ],
   "vars": [
-    "Khóa",
     "Màu",
+    "Dài",
     "i",
     "Đỏ",
     "Xanh",
-    "Giờ"
+    "Giờ",
+    "Mã"
   ],
   "lists": {
     "Dãy": []
   },
   "hiddenVars": [
-    "Khóa",
-    "i"
+    "i",
+    "Mã",
+    "Giờ"
   ],
   "bugs": [
     {
       "path": [
+        3,
+        6,
+        2,
         1,
-        3
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "Màu",
-        2
+        "=",
+        [
+          "mod",
+          [
+            "var",
+            "i"
+          ],
+          2
+        ],
+        0
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Màu": 1,
+    "Dài": 7,
     "Đỏ": 4,
     "Xanh": 3,
     "Giờ": 3,
-    "list": "1,2,1,2,1,2,1",
-    "say": "Đỏ 4",
-    "x": -20,
-    "startX": -20
+    "list": "Đỏ,Xanh,Đỏ,Xanh,Đỏ,Xanh,Đỏ",
+    "say": "Đỏ 4"
   },
-  "hint": "Đổi màu đầu:Đổi màu đầu từ 1 thành 2.",
+  "hint": "Đảo lẻ/chẵn:Đổi 1 thành 0.",
   "positions": [
     [
-      -20,
-      10
+      -45,
+      -80
     ],
     [
-      90,
-      30
+      -130,
+      -65
     ],
     [
-      -140,
+      140,
+      -90
+    ],
+    [
+      165,
       70
-    ],
-    [
-      10,
-      -40
     ]
   ],
   "upright": true,
@@ -316,12 +370,88 @@ makeLesson("S234", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thẻ số. Màu đầu 1 tô số lẻ. Số chẵn lấy màu còn lại. Đếm từng màu trong bảy vị trí.",
+    "taps": 1,
+    "guide": "Bấm Bướm để chọn đỏ hoặc xanh cho vị trí đầu. Bấm Đồng hồ để chọn đoạn 5, 7 hoặc 9 vị trí. Bấm Thẻ số tạo dãy; vị trí lẻ dùng màu đã chọn, vị trí chẵn dùng màu kia. Danh sách và hai bộ đếm hiển thị kết quả.",
     "call": "Đếm từng màu trong đoạn chỉ định",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Màu": 1,
+          "Dài": 7,
+          "Đỏ": 4,
+          "Xanh": 3,
+          "Giờ": 3,
+          "list": "Đỏ,Xanh,Đỏ,Xanh,Đỏ,Xanh,Đỏ",
+          "say": "Đỏ 4"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Màu": 2,
+          "Dài": 5,
+          "Đỏ": 2,
+          "Xanh": 3,
+          "Giờ": 3,
+          "list": "Xanh,Đỏ,Xanh,Đỏ,Xanh",
+          "say": "Đỏ 2"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          },
+          {
+            "actor": 2
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Màu": 2,
+          "Dài": 9,
+          "Đỏ": 4,
+          "Xanh": 5,
+          "Giờ": 5,
+          "list": "Xanh,Đỏ,Xanh,Đỏ,Xanh,Đỏ,Xanh,Đỏ,Xanh",
+          "say": "Đỏ 4"
+        }
+      }
+    ]
+  },
+  "visibleLists": {
+    "Dãy": [
+      238,
+      5,
+      105,
+      248
+    ]
   },
   "dense": true
 });

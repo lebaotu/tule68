@@ -7,23 +7,8 @@ makeLesson("S219", {
       ],
       [
         "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "A",
-        2
-      ],
-      [
-        "set",
         "B",
         5
-      ],
-      [
-        "set",
-        "C",
-        3
       ],
       [
         "set",
@@ -31,13 +16,8 @@ makeLesson("S219", {
         4
       ],
       [
-        "go",
-        -20,
-        10
-      ],
-      [
-        "say",
-        "Chọn thẻ"
+        "send",
+        "So"
       ]
     ],
     [
@@ -46,30 +26,46 @@ makeLesson("S219", {
         "click"
       ],
       [
-        "if",
+        "set",
+        "B",
         [
-          "=",
+          "-",
+          11,
           [
             "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "So"
+            "B"
           ]
         ]
+      ],
+      [
+        "send",
+        "So"
       ]
     ],
     [
-      0,
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "D",
+        [
+          "-",
+          9,
+          [
+            "var",
+            "D"
+          ]
+        ]
+      ],
+      [
+        "send",
+        "So"
+      ]
+    ],
+    [
+      1,
       [
         "receive",
         "So"
@@ -79,10 +75,7 @@ makeLesson("S219", {
         "Trái",
         [
           "+",
-          [
-            "var",
-            "A"
-          ],
+          2,
           [
             "var",
             "B"
@@ -94,13 +87,33 @@ makeLesson("S219", {
         "Phải",
         [
           "+",
-          [
-            "var",
-            "C"
-          ],
+          3,
           [
             "var",
             "D"
+          ]
+        ]
+      ],
+      [
+        "go",
+        80,
+        [
+          "+",
+          10,
+          [
+            "×",
+            25,
+            [
+              "-",
+              [
+                "var",
+                "Trái"
+              ],
+              [
+                "var",
+                "Phải"
+              ]
+            ]
           ]
         ]
       ],
@@ -119,8 +132,8 @@ makeLesson("S219", {
         ],
         [
           [
-            "send",
-            "Cân"
+            "wear",
+            "Hai"
           ],
           [
             "say",
@@ -129,73 +142,62 @@ makeLesson("S219", {
         ],
         [
           [
+            "wear",
+            "Một"
+          ],
+          [
             "say",
             "Lệch"
           ]
         ]
       ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Cân"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
     ]
   ],
   "vars": [
-    "Khóa",
-    "A",
     "B",
-    "C",
     "D",
     "Trái",
     "Phải"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        4
+        3,
+        3,
+        2
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "B",
-        6
+        "+",
+        4,
+        [
+          "var",
+          "D"
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "A": 2,
-    "B": 5,
-    "C": 3,
-    "D": 4,
-    "Trái": 7,
-    "Phải": 7,
-    "say": "Cân",
-    "x": -20,
-    "startX": -20
+    "B": 6,
+    "D": 5,
+    "Trái": 8,
+    "Phải": 8,
+    "otherWear": 2,
+    "otherY": 10,
+    "say": "Cân"
   },
-  "hint": "Thêm một chấm:Đổi chấm B từ 5 thành 6.",
+  "hint": "Thêm chấm:Đổi 3 thành 4 ở tổng phải.",
   "positions": [
     [
-      -20,
+      -70,
       10
     ],
     [
-      90,
-      20
+      80,
+      10
     ]
   ],
   "upright": true,
@@ -208,11 +210,67 @@ makeLesson("S219", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Thẻ số. Cộng chấm trên từng thẻ rồi so hai tổng. Hai tổng bằng nhau thì cân.",
+    "taps": 1,
+    "guide": "Thẻ trái có 2 chấm và B chấm, thẻ phải có 3 chấm và D chấm. Bấm Thẻ số để đổi B (5/6); bấm Cáo để đổi D (4/5). Mỗi lựa chọn đều tính lại tổng. Cáo nâng/hạ theo độ lệch; hai tổng bằng nhau thì hai thẻ ngang nhau.",
     "call": "Cân ngang khi hai tổng bằng nhau",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "B": 6,
+          "D": 5,
+          "Trái": 8,
+          "Phải": 8,
+          "otherWear": 2,
+          "otherY": 10,
+          "say": "Cân"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "B": 6,
+          "D": 4,
+          "Trái": 8,
+          "Phải": 7,
+          "otherY": 35,
+          "otherWear": 1,
+          "say": "Lệch"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          }
+        ],
+        "expect": {
+          "B": 5,
+          "D": 5,
+          "Trái": 7,
+          "Phải": 8,
+          "otherY": -15,
+          "otherWear": 1,
+          "say": "Lệch"
+        }
+      }
+    ]
   }
 });

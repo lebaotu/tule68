@@ -427,14 +427,18 @@ browser = pw.chromium.launch(
 page = browser.new_page(viewport={"width": 1410, "height": 920}, has_touch=True)
 page.on("pageerror", lambda e: print("error", str(e)[:250]))
 page.route("**/*", serve)
-page.goto("http://localhost/")
-page.wait_for_timeout(3800)
-page.evaluate("""()=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
-function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
- if(x?.vm?.runtime)window.vm=x.vm;
- walk(t.child);walk(t.sibling)}walk(root)}""")
-assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
-canvas = page.locator("canvas").first.bounding_box()
+def fresh_gui():
+    # Renew editor per project so equal variable IDs cannot reuse old monitor positions.
+    global canvas
+    page.goto("http://localhost/")
+    page.wait_for_timeout(3800)
+    page.evaluate("""()=>{const root=document.querySelector('#app')._reactRootContainer._internalRoot.current;
+    function walk(t){if(!t||window.vm)return;let x=t.memoizedProps;
+     if(x?.vm?.runtime)window.vm=x.vm;
+     walk(t.child);walk(t.sibling)}walk(root)}""")
+    assert page.evaluate("!!window.vm && typeof Blockly.getMainWorkspace === 'function'")
+    canvas = page.locator("canvas").first.bounding_box()
+fresh_gui()
 
 
 def set_fullscreen(on):
@@ -821,7 +825,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194'}
+D_2B_CODES={'S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -834,7 +838,7 @@ def d2b_state(names,startx):
      const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
      const v=Object.values(r.getTargetForStage().variables);
      let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
-       thirdX:c?.x,thirdY:c?.y,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
+       thirdX:c?.x,thirdY:c?.y,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,brightness:a.effects?.brightness,thirdVisible:Number(c?.visible),wear:a.currentCostume+1,
        startX,dir:a.direction,lines:window.penLines.length,notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.name==='Dãy')?.value||[]).join(',')};
      for(const o of v) if(o.type==='')s[o.name]=o.value;
      return s
@@ -857,17 +861,26 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
     start()
     startx=pos(names[0])[0]
     if shot_mid: shot(code,'start')
+    import time
+    began=time.monotonic(); held_elapsed=None
     if gesture['kind']=='drag':
         drag_path(gesture['path'],code if shot_mid else None)
     else:
         for i,step in enumerate(gesture['steps']):
             if 'drag' in step: drag_path(step['drag'])
+            elif 'hold' in step:
+                h=step['hold'];page.mouse.move(*stage_xy(h['x'],h['y']));page.mouse.down()
+                hold_started=time.monotonic()
+                if shot_mid and not bug and code=='S275':
+                    wait_value('Mực',2,timeout=3000); shot(code,'holding')
+                for key,num in h['until'].items(): wait_value(key,num,timeout=5000)
+                held_elapsed=time.monotonic()-hold_started;page.mouse.up();page.wait_for_timeout(250)
             elif 'mouse' in step: page.mouse.move(*stage_xy(*step['mouse']))
             elif 'waitVar' in step:
                 for key,num in step['waitVar'].items():
                     try:
                         if code=='S062' and key=='Chữ' and num==1: wait_say('Tin')
-                        else: wait_value(key,num,timeout=3000)
+                        else: wait_value(key,num,timeout=12000 if code=='S284' else 3000)
                     except Exception:
                         if not bug: raise
             elif 'waitX' in step:
@@ -883,10 +896,17 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         assert d2b_matches(names,startx,gesture['expect']), (code,'bug matched good')
     else:
         import time
-        deadline=time.monotonic()+8
+        deadline=time.monotonic()+14 if code=='S284' else time.monotonic()+8
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
+                if code=='S275':
+                    n=gesture['expect']['Mực'];assert held_elapsed is not None and n*.2-.2 <= held_elapsed <= n*.2+1.4,(code,n,held_elapsed)
+                if code=='S284':
+                    elapsed=time.monotonic()-began;n=gesture['expect']['Tắt']
+                    assert n-.2 <= elapsed <= n+2.5,(code,n,elapsed)
+                    log=said();assert 'Sắp tắt' in log and log.count('Thêm 3') == (1 if n==9 else 0),(code,log)
+                    print(code,'elapsed',round(elapsed,2),'s',flush=True)
                 if code=='S112' and gesture['expect'].get('notes')==2:
                     events=page.evaluate('window.noteEvents')
                     assert [(int(e['pitch']),e['volume']) for e in events]==[(48,100),(72,35)],(code,events)
@@ -918,6 +938,8 @@ def run_d2b(code):
     for i,gesture in enumerate(g):
         d2b_trial(code,gesture,names,shot_mid=i==0)
         if i==0:shot(code,'result')
+        elif code in {'S244','S275','S284','S294'}:
+            page.wait_for_timeout(200);shot(code,f'alt-{i+1}')
         print(code,'trial',i+1,'OK',flush=True)
     load(tmp.name+f'/{code}-3-tim-loi.sb3')
     d2b_trial(code,g[0],names,bug=True)
@@ -926,8 +948,9 @@ def run_d2b(code):
 
 codes = sys.argv[1:] or list(CASES)
 try:
-    for code in codes:
+    for index,code in enumerate(codes):
         if code in D_2B_CODES:
+            if index: fresh_gui()
             run_d2b(code)
             continue
         spec = CASES[code]

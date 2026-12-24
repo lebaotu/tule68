@@ -3526,74 +3526,74 @@ Object.assign(criteria, {
     "Đặt Nửa bằng 0 làm tầng mới trùng hướng."
   ],
   "S212": [
-    "Bánh được chia theo số bạn",
-    "Mỗi phần là một số nguyên bằng nhau",
-    "Lời thoại nêu phần mỗi bạn nhận",
-    "Chia bánh · thêm hai bạn",
-    "Đổi số bạn từ 4 thành 6 để mỗi phần nhỏ đi."
+    "Thay đổi số bạn 2, 4, 6 bằng cú bấm",
+    "Chia 12 miếng theo đúng số bạn",
+    "Hiện đúng phần của mỗi bạn, số bạn được đổi thật",
+    "Chia bánh · chia cố định",
+    "Chia 12 cho 2 thay vì Bạn."
   ],
   "S219": [
-    "Mỗi thẻ có tổng các chấm",
-    "Hai tổng được so với nhau",
-    "Cân khi hai tổng bằng nhau",
-    "Cặp bằng nhau · thêm một chấm",
-    "Đổi chấm thứ hai của thẻ trái từ 5 thành 6."
+    "Chọn độc lập hai thẻ số",
+    "Tính tổng chấm của mỗi thẻ sau mỗi thao tác",
+    "Cáo báo cân hoặc lệch đúng hai tổng",
+    "Cặp bằng nhau · thêm chấm",
+    "Đổi 3 thành 4 khi cộng tổng bên phải."
   ],
   "S225": [
-    "Trang chẵn và trang lẻ được xét khác nhau",
-    "Trang đối diện kề đúng một bên",
-    "Sách mở khi tìm được trang đối diện",
-    "Trang đối diện · chọn trang ngoài sách",
-    "Đổi trang chọn từ 7 thành 4 để trang đối diện đổi theo."
+    "Chọn trang tùy ý trong 5–8",
+    "Trang chẵn tìm bên phải, trang lẻ tìm bên trái",
+    "Sách mở đúng cặp, báo thiếu trang ở biên",
+    "Trang đối diện · trừ nhầm",
+    "Trang chẵn phải cộng 1, không trừ 1."
   ],
   "S234": [
-    "Số lẻ và số chẵn lấy hai màu khác nhau",
-    "Màu đầu quyết định màu của số lẻ",
-    "Đếm đủ hai màu trong đoạn",
-    "Dãy xen màu · đổi màu đầu",
-    "Đổi màu đầu từ 1 thành 2 để số lẻ và số chẵn đổi màu."
+    "Chọn màu đầu và độ dài độc lập",
+    "Dãy luân phiên đúng lẻ/chẵn",
+    "Tổng đỏ/xanh đúng số vị trí ở các đoạn",
+    "Dãy xen màu · đảo lẻ/chẵn",
+    "Đổi phần dư 1 thành 0 trong nhánh lẻ."
   ],
   "S244": [
-    "Chỉ cỡ chia hết cả hai lô được giữ",
-    "Cỡ được chọn là cỡ chung lớn nhất",
-    "Hai lô lắp vừa số giỏ theo cỡ đó",
-    "Đổi cỡ giỏ · đổi lô thứ nhất",
-    "Đổi lô thứ nhất từ 12 thành 10 để cỡ chung lớn nhất đổi."
+    "Chọn sức chứa và thử phần dư thật",
+    "Đổi hai lô, duyệt các ứng viên và giữ các ước chung",
+    "Tìm cỡ lớn nhất, số giỏ hai lô đúng",
+    "Đổi cỡ giỏ · chọn cỡ nhỏ",
+    "Đảo điều kiện tìm cỡ lớn nhất."
   ],
   "S262": [
-    "Hai chữ số được cộng lại",
-    "Tổng được đối chiếu với mã",
-    "Khóa mở khi tổng đúng mã",
-    "Chìa số · hạ chữ số đầu",
-    "Đổi chữ số đầu từ 4 thành 2 để tổng lệch mã."
+    "Chọn chữ số 3 hoặc 4, không gán sẵn kết quả",
+    "Tính tổng với 5 và so mã 9",
+    "Khóa mở đúng tổng, đóng lại khi tổng lệch",
+    "Chìa số · sai mã",
+    "So tổng với 8 thay cho 9."
   ],
   "S269": [
-    "Điểm âm được đọc là bên trái",
-    "Điểm dương được đọc là bên phải",
-    "Điểm bằng không được đọc là trên vạch",
-    "Ranh giới · đặt điểm lên vạch",
-    "Đổi điểm từ âm 40 thành 0 để Cáo đứng trên vạch."
+    "Chạm/kéo tọa độ x thật trên sân khấu",
+    "Tách điểm âm, dương và bằng 0",
+    "Cáo đọc đúng vị trí, thả giữ điểm",
+    "Ranh giới · đảo dấu",
+    "Đổi nhỏ hơn 0 thành lớn hơn 0."
   ],
   "S275": [
-    "Mỗi lần rót thêm một giọt",
-    "Mực dưới vạch đáy được báo non",
-    "Mực trong khoảng hai vạch được báo vừa",
-    "Vừa đủ · rót thiếu giọt",
-    "Đổi số giọt từ 7 thành 4 để mực xuống dưới vạch đáy."
+    "Giữ và thả chuột quyết định lượng nước thật",
+    "So mực với hai vạch gồm hai đầu 5–9",
+    "Bình và lời báo phân biệt non/vừa/tràn",
+    "Vừa đủ · nâng vạch đáy",
+    "Đổi vạch dưới 5 thành 8 làm 7 giọt bị báo non."
   ],
   "S284": [
-    "Đèn nháy trong khoảng trước hạn",
-    "Chạm trong lúc nháy thì được thêm giờ",
-    "Giờ tắt bằng hạn cộng phần thêm",
-    "Đèn sắp tắt · chạm trước lúc nháy",
-    "Đổi giây chạm từ 5 thành 2 để chưa vào khoảng nháy."
+    "Đếm thời gian thật và nháy ở hai giây trước hạn",
+    "Chạm khi nháy kéo dài 3 giây; chạm sớm không kéo dài",
+    "Đèn tắt tại hạn thực tế mới hoặc cũ",
+    "Đèn sắp tắt · không cộng hạn",
+    "Bỏ phần cộng 3 vào Hạn."
   ],
   "S294": [
-    "Khoảng mở được tính theo giờ hẹn",
-    "Giờ sau nửa đêm vẫn nằm trong khoảng",
-    "Đồng hồ đếm số giờ tới lần mở",
-    "Cửa có hẹn · dời giờ hẹn",
-    "Đổi giờ hẹn từ 23 thành 1 để lần mở kế đổi."
+    "Chọn giờ hẹn và giờ hiện tại độc lập",
+    "Lập đúng 4 giờ mở, chuẩn hóa qua nửa đêm",
+    "Thử cửa thực tế, tính giờ chờ cả khi hẹn = 0",
+    "Cửa có hẹn · quên modulo",
+    "Bỏ modulo 24 của D khiến giờ trước hẹn bị hiểu sai."
   ],
   "S312": [
     "Quả chín được giữ trong giỏ",

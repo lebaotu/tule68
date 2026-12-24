@@ -47,3 +47,27 @@ Nền checkpoint 1: `f307c44f0fd2d7a3739a0a968cffbf539861ba58`. 10 bài bổ sun
 
 ### Tiếp theo
 Nhóm 5–6: S212 S219 S225 S234 S244 S262 S269 S275 S284 S294. Sau đó nhóm 7–8 và 9–10; đọc kế hoạch, giữ nguyên chất lượng.
+
+## Checkpoint 3 — 30/50, nhóm 5–6 (24/12/2026)
+Nền checkpoint 2: `a54947c5bf56caa007db3489030a74563efda953`. Theo định hướng mới của thầy Tú, 10 bài này không phụ thuộc âm thanh; ưu tiên thuật toán và phản hồi trực quan.
+
+| Mã | Cơ chế đã sửa | Khối |
+|---|---|---:|
+| S212 | Chọn 2/4/6 bạn, chia 12 miếng và hiện phần mỗi bạn | 14 |
+| S219 | Đổi từng thẻ, cộng chấm; Cáo nâng/hạ theo độ lệch, ngang nhau khi cân | 27 |
+| S225 | Chọn trang 5–8, kiểm chẵn/lẻ và trang đối diện có thực, sách mở/đóng theo kết quả | 40 |
+| S234 | Chọn màu đầu và đoạn 5/7/9, danh sách xen màu, hai bộ đếm | 50 |
+| S244 | Chọn cỡ giỏ, thử phần dư thật; đổi cặp lô, duyệt 8 ứng viên để tìm cỡ chung lớn nhất | 78 |
+| S262 | Chạm số 3/4 rồi thử tổng với mã 9; đổi dáng khóa mở/đóng | 15 |
+| S269 | Kéo điểm ngang thật, Cáo phân biệt x âm, dương hay đúng 0 | 26 |
+| S275 | Giữ giọt nước để rót theo thời gian, thả ở 3/5/7/9/11; phân biệt non/vừa/tràn | 45 |
+| S284 | Đếm từng giây, nháy trước hạn; bấm đúng lúc nối 3 giây (chỉ một lần), tự tắt | 61 |
+| S294 | Chọn giờ hẹn/giờ hiện tại độc lập, lập khoảng 4 giờ modulo 24, cửa mở/đóng và đếm giờ chờ | 77 |
+
+- 226 điều kiện VM ở 10 bài, các lỗi chủ đích đều lộ. Hồi quy 200/200 bài, 248 lỗi cài sẵn, không có `weak/repeated/quiet/failed`. Giữ đúng năm mức, 3 bản SB3, tệp đồ họa không đổi.
+- Scratch GUI 5.3.0/Chromium: chọn/kéo/giữ bằng chuột thật; kiểm đúng, đối chứng, bản lỗi và kết quả trung gian. S275 thử đúng hai biên 5 và 9; S284 kiểm bấm sớm, bấm lúc cảnh báo, không bấm, bấm thêm lần nữa; thời gian quan sát GUI (gồm thao tác) 10,20/6,25/6,43/9,47 giây, trạng thái tắt đúng nhịp 9/6/6/9; S294 kiểm 20h trước hẹn, 0h qua nửa đêm, 3h hết hạn, hẹn đúng 0h. Kiểm trạng thái dáng sách/bình, độ sáng đèn và tọa độ cửa; ảnh thật lưu trên máy kiểm; không tuyên bố kiểm trên thiết bị lớp học.
+- Chromium 160 trang A4 (80 cũ + 80 đợt 2 nhóm 5–6, 2 theme) đạt. Đọc phiếu từng mã, kiểm hai trang HS/GV; S244, S294 có bố cục GV gọn riêng. Chưa kiểm WebKitGTK/máy in thật.
+- Phát hiện khi kiểm liên tiếp: Scratch GUI có thể tái sử dụng vị trí monitor cùng ID từ dự án trước. Bổ sung khởi tạo editor mới giữa các dự án D; kiểm mở từng dự án và quan sát bảng biến/danh sách thật, không thay hình của M. S294 dời khóa/cửa và bỏ lời chọn giờ trùng vùng bấm; kiểm riêng cả bốn trường hợp và bản lỗi sau sửa.
+
+### Tiếp theo
+Nhóm 7–8: S312 S322 S329 S338 S344 S362 S372 S380 S388 S394. Sau đó nhóm 9–10. Giữ nguyên 100 bài main, chưa gộp. 20 bài 2B còn lại và 3 ca dựng lại cảnh mẫu toàn lô chưa hoàn tất.

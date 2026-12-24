@@ -3,13 +3,12 @@ makeLesson("S225", {
     [
       0,
       [
-        "receive",
-        "Mở"
+        "flag"
       ],
       [
         "set",
-        "i",
-        1
+        "Chọn",
+        5
       ],
       [
         "set",
@@ -17,86 +16,133 @@ makeLesson("S225", {
         0
       ],
       [
-        "repeat",
+        "set",
+        "Trái",
+        0
+      ],
+      [
+        "set",
+        "Phải",
+        0
+      ],
+      [
+        "say",
+        "Chọn trang"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
+      ],
+      [
+        "set",
+        "Chọn",
         [
-          "length",
-          "Dãy"
+          "+",
+          5,
+          [
+            "mod",
+            [
+              "-",
+              [
+                "var",
+                "Chọn"
+              ],
+              4
+            ],
+            4
+          ]
+        ]
+      ],
+      [
+        "say",
+        [
+          "join",
+          "Trang ",
+          [
+            "var",
+            "Chọn"
+          ]
+        ]
+      ]
+    ],
+    [
+      0,
+      [
+        "click"
+      ],
+      [
+        "either",
+        [
+          "=",
+          [
+            "mod",
+            [
+              "var",
+              "Chọn"
+            ],
+            2
+          ],
+          0
         ],
         [
           [
             "set",
-            "Trang",
+            "Đối",
             [
-              "item",
-              [
-                "var",
-                "i"
-              ],
-              "Dãy"
-            ]
-          ],
-          [
-            "add",
-            "i",
-            1
-          ],
-          [
-            "if",
-            [
-              "=",
-              [
-                "var",
-                "Trang"
-              ],
+              "+",
               [
                 "var",
                 "Chọn"
-              ]
-            ],
+              ],
+              1
+            ]
+          ],
+          [
+            "set",
+            "Trái",
             [
+              "var",
+              "Chọn"
+            ]
+          ],
+          [
+            "set",
+            "Phải",
+            [
+              "var",
+              "Đối"
+            ]
+          ]
+        ],
+        [
+          [
+            "set",
+            "Đối",
+            [
+              "-",
               [
-                "either",
-                [
-                  "=",
-                  [
-                    "mod",
-                    [
-                      "var",
-                      "Trang"
-                    ],
-                    2
-                  ],
-                  0
-                ],
-                [
-                  [
-                    "set",
-                    "Đối",
-                    [
-                      "+",
-                      [
-                        "var",
-                        "Trang"
-                      ],
-                      1
-                    ]
-                  ]
-                ],
-                [
-                  [
-                    "set",
-                    "Đối",
-                    [
-                      "-",
-                      [
-                        "var",
-                        "Trang"
-                      ],
-                      1
-                    ]
-                  ]
-                ]
-              ]
+                "var",
+                "Chọn"
+              ],
+              1
+            ]
+          ],
+          [
+            "set",
+            "Phải",
+            [
+              "var",
+              "Chọn"
+            ]
+          ],
+          [
+            "set",
+            "Trái",
+            [
+              "var",
+              "Đối"
             ]
           ]
         ]
@@ -104,17 +150,38 @@ makeLesson("S225", {
       [
         "either",
         [
-          ">",
+          "hoặc",
           [
-            "var",
-            "Đối"
+            "<",
+            [
+              "var",
+              "Đối"
+            ],
+            5
           ],
-          0
+          [
+            ">",
+            [
+              "var",
+              "Đối"
+            ],
+            8
+          ]
         ],
         [
           [
             "send",
-            "Kề"
+            "Đóng"
+          ],
+          [
+            "say",
+            "Thiếu trang"
+          ]
+        ],
+        [
+          [
+            "send",
+            "Mở"
           ],
           [
             "say",
@@ -127,102 +194,35 @@ makeLesson("S225", {
               ]
             ]
           ]
-        ],
-        [
-          [
-            "say",
-            "Thiếu trang"
-          ]
-        ]
-      ]
-    ],
-    [
-      0,
-      [
-        "flag"
-      ],
-      [
-        "set",
-        "Khóa",
-        0
-      ],
-      [
-        "set",
-        "Chọn",
-        7
-      ],
-      [
-        "set",
-        "Đối",
-        0
-      ],
-      [
-        "wipe",
-        "Dãy"
-      ],
-      [
-        "push",
-        5,
-        "Dãy"
-      ],
-      [
-        "push",
-        6,
-        "Dãy"
-      ],
-      [
-        "push",
-        7,
-        "Dãy"
-      ],
-      [
-        "push",
-        8,
-        "Dãy"
-      ],
-      [
-        "go",
-        -40,
-        10
-      ],
-      [
-        "say",
-        "Chọn trang"
-      ]
-    ],
-    [
-      0,
-      [
-        "click"
-      ],
-      [
-        "if",
-        [
-          "=",
-          [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Mở"
-          ]
         ]
       ]
     ],
     [
       2,
       [
+        "flag"
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      2,
+      [
         "receive",
-        "Kề"
+        "Đóng"
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      2,
+      [
+        "receive",
+        "Mở"
       ],
       [
         "wear",
@@ -231,57 +231,65 @@ makeLesson("S225", {
     ]
   ],
   "vars": [
-    "Khóa",
     "Chọn",
-    "Trang",
     "Đối",
-    "i"
+    "Trái",
+    "Phải"
   ],
   "lists": {
-    "Dãy": []
+    "Dãy": [
+      5,
+      6,
+      7,
+      8
+    ]
   },
-  "hiddenVars": [
-    "Khóa",
-    "i",
-    "Trang"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        1,
-        3
+        2,
+        2,
+        2,
+        0
       ],
       "kind": "variable",
       "wrong": [
         "set",
-        "Chọn",
-        4
+        "Đối",
+        [
+          "-",
+          [
+            "var",
+            "Chọn"
+          ],
+          1
+        ]
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
-    "Chọn": 7,
-    "Đối": 6,
-    "list": "5,6,7,8",
-    "say": "Mở 6",
-    "x": -40,
-    "startX": -40
+    "Chọn": 6,
+    "Đối": 7,
+    "Trái": 6,
+    "Phải": 7,
+    "thirdWear": 2,
+    "say": "Mở 7"
   },
-  "hint": "Chọn trang ngoài sách:Đổi trang chọn từ 7 thành 4.",
+  "hint": "Trừ nhầm:Đổi cộng thành trừ ở nhánh chẵn.",
   "positions": [
     [
       -40,
       10
     ],
     [
-      80,
-      20
+      100,
+      -65
     ],
     [
-      10,
-      -36
+      20,
+      -45
     ]
   ],
   "upright": true,
@@ -296,11 +304,91 @@ makeLesson("S225", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Cú. Trang chẵn ở bên trái thì trang đối diện là trang kế. Trang lẻ ở bên phải thì trang đối diện là trang liền trước.",
+    "taps": 1,
+    "guide": "Bấm Bạn nhỏ để chọn trang 5, 6, 7 hoặc 8. Bấm Cú: trang chẵn nằm trái, trang lẻ nằm phải; tìm trang kề và kiểm có trong sách. Nếu thiếu trang (5 hoặc 8), sách đóng. Nếu có thì hiện số trái/phải.",
     "call": "Mở đúng cặp trang kề nhau",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 6,
+          "Đối": 7,
+          "Trái": 6,
+          "Phải": 7,
+          "thirdWear": 2,
+          "say": "Mở 7"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 7,
+          "Đối": 6,
+          "Trái": 6,
+          "Phải": 7,
+          "thirdWear": 2,
+          "say": "Mở 6"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 5,
+          "Đối": 4,
+          "thirdWear": 1,
+          "say": "Thiếu trang"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "Chọn": 8,
+          "Đối": 9,
+          "thirdWear": 1,
+          "say": "Thiếu trang"
+        }
+      }
+    ]
   }
 });

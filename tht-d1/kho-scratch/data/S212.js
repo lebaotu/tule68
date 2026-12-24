@@ -7,52 +7,45 @@ makeLesson("S212", {
       ],
       [
         "set",
-        "Khóa",
-        0
+        "Bạn",
+        2
       ],
       [
         "set",
-        "Bạn",
-        4
+        "Phần",
+        0
       ],
       [
         "say",
-        "Chọn bạn"
+        "Chọn số bạn"
       ]
     ],
     [
-      0,
+      1,
       [
         "click"
       ],
       [
-        "if",
+        "set",
+        "Bạn",
         [
-          "=",
+          "+",
+          2,
           [
-            "var",
-            "Khóa"
-          ],
-          0
-        ],
-        [
-          [
-            "set",
-            "Khóa",
-            1
-          ],
-          [
-            "send",
-            "Chia"
+            "mod",
+            [
+              "var",
+              "Bạn"
+            ],
+            6
           ]
         ]
       ]
     ],
     [
-      0,
+      2,
       [
-        "receive",
-        "Chia"
+        "click"
       ],
       [
         "set",
@@ -86,50 +79,45 @@ makeLesson("S212", {
     ]
   ],
   "vars": [
-    "Khóa",
     "Bạn",
     "Phần"
   ],
   "lists": {},
-  "hiddenVars": [
-    "Khóa"
-  ],
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        3
+        2,
+        2,
+        2
       ],
       "kind": "variable",
       "wrong": [
-        "set",
-        "Bạn",
-        6
+        "/",
+        12,
+        2
       ]
     }
   ],
   "count": 1,
   "tests": {
-    "Khóa": 1,
     "Bạn": 4,
     "Phần": 3,
-    "say": "Phần 3",
-    "x": -40,
-    "startX": -40
+    "say": "Phần 3"
   },
-  "hint": "Thêm hai bạn:Đổi số bạn từ 4 thành 6.",
+  "hint": "Chia cố định:Thay biến Bạn bằng số 2.",
   "positions": [
     [
-      -40,
-      0
+      -90,
+      15
     ],
     [
-      70,
-      10
+      110,
+      20
     ],
     [
       0,
-      -30
+      -55
     ]
   ],
   "upright": true,
@@ -144,11 +132,61 @@ makeLesson("S212", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Bạn nhỏ. Chia 12 phần bánh cho số bạn đã chọn. Mỗi bạn nhận một phần bằng nhau.",
+    "taps": 1,
+    "guide": "Có 12 miếng bánh. Bấm Bạn đồng hành để đổi số bạn 2, 4 hoặc 6. Bấm Bánh để chia; đọc số miếng mỗi bạn nhận. Thử cả ba số bạn.",
     "call": "Hiện phần mỗi bạn được ăn",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Bạn": 4,
+          "Phần": 3,
+          "say": "Phần 3"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Bạn": 2,
+          "Phần": 6,
+          "say": "Phần 6"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 2
+          }
+        ],
+        "expect": {
+          "Bạn": 6,
+          "Phần": 2,
+          "say": "Phần 2"
+        }
+      }
+    ]
   }
 });

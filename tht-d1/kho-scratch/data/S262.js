@@ -8,16 +8,29 @@ makeLesson("S262", {
       [
         "set",
         "A",
-        4
+        3
+      ],
+      [
+        "wear",
+        "Một"
+      ]
+    ],
+    [
+      1,
+      [
+        "click"
       ],
       [
         "set",
-        "Tổng",
-        0
-      ],
-      [
-        "say",
-        "Chạm số"
+        "A",
+        [
+          "-",
+          7,
+          [
+            "var",
+            "A"
+          ]
+        ]
       ]
     ],
     [
@@ -49,37 +62,24 @@ makeLesson("S262", {
         ],
         [
           [
-            "say",
-            "Mở"
+            "wear",
+            "Hai"
           ],
           [
-            "send",
+            "say",
             "Mở"
           ]
         ],
         [
           [
+            "wear",
+            "Một"
+          ],
+          [
             "say",
             "Lệch"
           ]
         ]
-      ]
-    ],
-    [
-      1,
-      [
-        "receive",
-        "Mở"
-      ],
-      [
-        "wear",
-        "Hai"
-      ]
-    ],
-    [
-      1,
-      [
-        "flag"
       ]
     ]
   ],
@@ -88,17 +88,22 @@ makeLesson("S262", {
     "Tổng"
   ],
   "lists": {},
+  "hiddenVars": [],
   "bugs": [
     {
       "path": [
-        0,
-        2
+        2,
+        3,
+        1
       ],
-      "kind": "variable",
+      "kind": "condition",
       "wrong": [
-        "set",
-        "A",
-        2
+        "=",
+        [
+          "var",
+          "Tổng"
+        ],
+        8
       ]
     }
   ],
@@ -106,11 +111,10 @@ makeLesson("S262", {
   "tests": {
     "A": 4,
     "Tổng": 9,
-    "say": "Mở",
-    "x": -10,
-    "startX": -10
+    "wear": 2,
+    "say": "Mở"
   },
-  "hint": "Hạ chữ số đầu:Đổi chữ số đầu từ 4 thành 2.",
+  "hint": "Sai mã:Đổi 9 thành 8.",
   "positions": [
     [
       -10,
@@ -131,11 +135,67 @@ makeLesson("S262", {
     1
   ],
   "round": {
-    "mode": "click",
+    "mode": "gesture",
     "target": 0,
-    "taps": 2,
-    "guide": "Bấm Ổ khóa. Cộng chữ số đã chọn với 5. Khóa mở khi tổng đúng mã 9.",
+    "taps": 1,
+    "guide": "Bấm Thẻ số để đổi chữ số 3 hoặc 4. Bấm Ổ khóa để cộng với 5. Mã là 9; nếu tổng bằng mã, khóa đổi dáng mở. Tổng 8 thì còn thiếu 1.",
     "call": "Khóa chỉ rõ tổng còn lệch",
-    "alt": 4
+    "alt": 4,
+    "gestures": [
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "A": 4,
+          "Tổng": 9,
+          "wear": 2,
+          "say": "Mở"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "A": 3,
+          "Tổng": 8,
+          "wear": 1,
+          "say": "Lệch"
+        }
+      },
+      {
+        "kind": "clicks",
+        "steps": [
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          },
+          {
+            "actor": 1
+          },
+          {
+            "actor": 0
+          }
+        ],
+        "expect": {
+          "A": 3,
+          "Tổng": 8,
+          "wear": 1,
+          "say": "Lệch"
+        }
+      }
+    ]
   }
 });
