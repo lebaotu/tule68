@@ -170,3 +170,18 @@ S037 phải giữ tâm cánh đúng cuống, không cắt sprite thành cánh h�
 | the-o-rieng | Thẻ ô | 88×60 | 44,30 | nhãn 40/50, không nhầm số 5, nút đặt ngoài đường kéo Mốc | S188 | Tạm, chờ M |
 
 S115 dùng Đèn + Bạn nhỏ (không dùng thẻ có chữ số 5 cố định để biểu thị hai trạng thái). S116 kim và mặt số tách riêng, giữ đúng tâm và hướng gốc; S146 không che lá số 3 bởi bảng, về cờ xanh Ếch trở lại bờ. S147 ba thẻ tách riêng, đường khung ở y=35 và đường tiến y=0, tránh bảng kết quả. S148 dữ liệu thời gian trực quan, không phụ thuộc loa; nút Xóa riêng. S179 đĩa T/P phải đặc tại tâm, Pen đổi màu xen kẽ. S180 xe 3D giữ hướng hình đứng; điểm tâm đi đúng đường cong Pen, hình top-down có thể thay sau nếu M duyệt. S188 mốc kéo ở x>=0, nút 40/50 ngoài vùng kéo, bút sáng. S189 phao đặt bên phải ở x=150 để không che ba mức đối xứng. Các hình bổ sung chỉ tạm, không thay bộ hình đã duyệt và không tạo âm thanh.
+
+## Đợt 4A — checkpoint 3, nhóm 5/6
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| canh-dem-rieng | Cánh đếm | 82×65 | 41,32.5 | 2 mặt hồng/xanh, cùng vùng đặc, ba bản sao tách bấm | S214 | Tạm, chờ M |
+| nhuy | Nhụy | 55×55 | 27.5,27.5 | đứng yên giữa, không che tâm cánh | S214 | Dùng tạm 4A |
+| vach-nuoc-rieng / binh-chua-rieng | Vạch nước / Bình chứa | 102×28 / 140×180 | 51,14 / 70,90 | vạch đặc bấm thật, mức 0/2/4/6 trùng y=-60/-20/20/60; thang số có nền trắng | S216 | Tạm, chờ M |
+| the-co-xe / ben-xep-rieng | Thẻ cỡ xe / Bến xếp | 114×63 / 106×80 | 57,31.5 / 53,40 | 6/8/10 chọn cỡ, biển bến không ghi phút cố định, không che bảng | S247 | Tạm, chờ M |
+| thuyen-huong-rieng / mui-ten-rieng | Thuyền hướng / Mũi tên | 126×92 / 70×40 | 63,46 / 35,20 | thuyền nhìn từ trên, mũi hướng phải ở 90°, mũi tên vàng chỉ phao thực | S272 | Tạm, chờ M |
+| bong-tron-rieng / vach-dat-rieng | Bóng / Vạch đất | 50×50 / 300×12 | 25,25 / 150,6 | bóng tròn bấm/kéo chính tâm, vạch đất y=-118,75 để mép bóng S273 gặp vạch khi tâm -100 | S273/S297 | Tạm, chờ M |
+| ca-theo-a / ca-theo-b | Cá theo A/B | 92×60 | 46,30 | cá A vàng, B xanh, size45; hai vai thật độc lập, khoảng cách tính theo tâm | S296 | Tạm, chờ M |
+| nut-xoa-rieng | Nút xóa | 88×60 | 44,30 | reset bóng và kết quả, không che sân | S297 | Dùng tạm 4A |
+
+S214 giữ ba tâm cánh ở (-48,0),(0,46),(48,0), hai dáng hồng/xanh đổi đúng từng bản sao. S216 mức nước dùng vạch chứ không giả lập ảnh đầy cố định. S239 giữ Vé A vùng bấm, bảng đọc đủ giờ và giá; S247 giữ thẻ chọn cỡ và biển bến tách khỏi bốn dòng sổ xe. S271 chọn tên trước bước chân và giữ tên lúc bắt đầu; hai điều khiển tách nhau, danh sách không che cổng. S272 mũi thuyền và mũi tên tới phao khác màu, mũi thật ở hướng 90; không xoay hình thuyền 3D nghiêng sai hướng. S273 vạch đất và số lần nảy/Cuối hiển thị đúng; S296 cá theo phải nhỏ hơn khoảng cách logic và không che đầu đàn; đầu đàn ở lớp trên để kéo lại khi tới phao. S297 các monitor trên sân, đường Pen biên x±150 y±90; bóng về x±120,y=-65, nhận lượt đúng người. Đồ họa tạm, không đổi bộ hình M đã duyệt, không tạo âm thanh.

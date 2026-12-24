@@ -49,3 +49,27 @@ Bổ sung generator `pen_changePenColorParamBy` native Scratch, menu màu tiến
 - **37 ca đúng/đối chứng +10 lỗi chủ đích** Scratch GUI Chromium: S115 3, S116 3, S146 4, S147 4, S148 6, S179 3, S180 4, S181 3, S188 4, S189 3. Ca final S115/S116 ở GUI2 (kim cách 0,66–0,70 s); S147 ở GUI4; S179 ở GUI6; S180/S181/S146/S148 ở GUI7; S188/S189 ở GUI8. Không tính các lần lỗi trung gian; đã sửa mốc kéo trống tâm, nhân vật/lời thoại che mục tiêu, vị trí cờ xanh, guard lượt, bộ đếm và phiếu. S146 lướt thực 2,493 s tuyến 3, 1,126 + 1,029 s tuyến 1–2; S148 đồng hồ Đang 0,9 s khi đang chờ, phân loại và max/TB đúng. S179 bốn tam giác đều, hai họ màu xen kẽ (sai biệt lượng tử hóa RGB cùng họ nhỏ); S180 từng bước xe trùng Pen; S181 3 vòng khép kín; S188 kích thước 6×4,4×3,3×2,5×3 thực; S189 phản chiếu đối xứng có ba nét ngắn/màu khác nhau. Kiểm ảnh GUI thực sau sửa.
 - **280 trang A4** nhóm 3/4 Chromium (16 PDF; 80 nền, 80 Đợt 2, 80 Đợt 3, 40 Đợt 4; HS/GV, sáng/tối), tất cả không undefined; kiểm mẫu phiếu thực cả 10 mã mới. 6 bài Pen mới lưu màu/độ dày từ Pen renderer vào frame; phiếu vẽ chính xác màu thật (nét in tối thiểu 3 px để đọc ở hình nhỏ), giữ frame và cách trình bày 310 bài cũ. Kiểm ZIP/bộ lọc theo đợt 4. Đọc lại phiếu màu cuối, không tràn/thiếu phần sửa lỗi và gợi ý.
 - Chưa thử WebKitGTK, máy phòng Tin/Windows thực hoặc in giấy thật; hình tạm vẫn chờ M duyệt. Không tạo âm thanh. 320/500 kỹ thuật, mốc chính thức vẫn 300; tiếp tục 30 bài 4A, chỉ phát hành 350 sau gate toàn lô đã thống nhất.
+
+## Checkpoint 3 — nhóm 5/6
+
+| Mã | Mức | Cơ chế và đối chứng |
+|---|---:|---|
+| S214 | 1 | Ba bản sao cánh có vị trí tách riêng quanh nhụy. Bấm cánh hồng một lần đổi xanh và tăng 1; bấm lại không tăng. Cờ xanh bỏ bản sao cũ và làm lại. |
+| S215 | 1 | Chọn đã mua 1–4 vé, tính 20 − 5×(Vé+1), Bạn nhỏ báo dư. Kiểm dương, 0 và âm; không quên một vé nữa. |
+| S216 | 1 | Bình sức chứa 6, vạch bấm chọn 0/2/4/6 và dời y thật -60/-20/20/60; Thiếu=6−Nước. Bấm tiếp đầy quay về 0. |
+| S239 | 4 | Chọn giờ 7–11, ưu đãi giá 7 nghìn nhận cả 8 và 10, ngoài khoảng giá 10. Vé thường/giảm đếm riêng, sổ từng giờ/giá, tổng, reset. |
+| S247 | 5 | Cỡ 6/8/10, thứ tự tổ 3,4,2,5,3. Next-fit: không tách tổ và chỉ mở xe mới khi tổ kế lớn hơn chỗ trống. Mỗi xe thực lướt rời bến, sổ tổ/chỗ trống 4/3/2 xe theo cỡ; thử vừa khít, xóa khi rảnh. |
+| S271 | 2 | Chọn một trong ba tên, giữ tên lúc bước vào cổng thật. Kiểm có trong danh sách ngày hiện tại; chỉ thêm lần đầu, gặp lại không tăng. Thử đổi tên lúc bước. |
+| S272 | 2 | Thuyền nhìn từ trên có mũi thật quay 90° các hướng; phao ở đông, mũi tên tới phao không đổi; trước/sau/trái/phải đúng theo hướng nhìn. |
+| S273 | 2 | Chọn 80/120, bóng thả xuống vạch đất, mỗi lượt nảy nửa độ cao trước; 40/20/10 hoặc 60/30/15 thật. Ngưỡng >=10; đếm Nảy và lưu Cuối, không hardcode số lượt. |
+| S296 | 5 | Kéo đầu đàn, mỗi lần thả 4 nhịp. Hai cá độc lập đo khoảng cách; cách nhau <30 tách 15, cách đầu đàn >55 đuổi 25, còn lại giữ. Khi đầu đàn cách phao <=30 đếm đầu và cá theo cách đầu <=55. Thử chưa tới, tới 1/2/3 cá, tách thật, hai mép 30/31. |
+| S297 | 5 | Sân do Pen kẻ x±150/y±90, chọn người chạm cuối; chuột thật kéo bóng, giữ biên đầu tiên (góc cùng lúc ưu tiên trái/phải), chạm vạch vẫn trong. Ra sân trao đối thủ và về điểm bên đó, không tính thêm trong lượt kéo. Xóa đúng trạng thái. |
+
+Bổ sung vị trí monitor tùy chọn riêng S297 (các biến đặt phía trên sân, mặc định cũ giữ nguyên); frame màu Pen thật chỉ S297, các frame đã duyệt giữ nguyên. Phiếu S296 lấy khung kết quả từ ca thực đạt đủ ba cá thay vì chỉ ca đầu chưa tới phao. Đồ họa bổ sung tạm xem manifest; không thêm nhạc/âm thanh.
+
+### Nghiệm thu checkpoint 3 — 25/12, 06:22 ICT
+
+- **10/10 bài mới, 190 điều kiện VM**; hồi quy **330/330 bài, 4594 điều kiện, 378 lỗi chủ đích lộ**. weak/repeated/quiet/failed rỗng, vat-the check đạt. Đối chiếu nguyên 320 dữ liệu/frames trước (byte/JSON); chỉ sửa Kho Scratch.
+- **46 ca đúng/đối chứng +10 lỗi chủ đích** Scratch GUI thật Chromium: S214 3, S215 4, S216 4, S239 4, S247 4, S271 4, S272 4, S273 4, S296 8, S297 7. Ca final S215 GUI đầu; S214/S216/S239/S247/S271/S272/S297 GUI2 (sau đó chỉ làm rõ chữ hướng ưu tiên góc trong guide S297, không đổi khối); S273 GUI-final; S296 GUI-boundary. S247 hook xác nhận 4/3/2 xe, hai glide thật/xe; S273 40/20/10 hoặc 60/30/15, Cuối 10/15; S296 hook xác nhận đuổi 25 bước giảm khoảng cách đúng 25, tách 15 tăng khoảng cách đúng 15, thử 11 đuổi/2 tách, 25 đuổi/6 tách và tới đủ 3, mép 30 nhận và 31 không nhận; S297 biên sân thật 4 đường Pen, thử phải/trái/trên/dưới, đúng vạch vẫn trong, góc ưu tiên trái/phải, reset. Kiểm ảnh kết quả sau sửa; không tính ca trung gian.
+- **280 trang A4** nhóm 5/6 Chromium, 16 PDF (80 nền, 80 đợt 2, 80 đợt 3, 40 đợt 4, HS/GV sáng/tối). Tất cả không undefined, xem đủ 10 phiếu HS/GV mới, kiểm phiếu S296/S297 cuối đủ khối, lỗi và gợi ý. ZIP/bộ lọc đúng phạm vi Đợt 4. Không bỏ/hạ gate.
+- Chưa thử WebKitGTK, máy phòng Tin/Windows thực hoặc in giấy thật; hình tạm vẫn chờ M duyệt. Không tạo âm thanh. 330/500 kỹ thuật, mốc chính thức vẫn 300; tiếp 20 bài 4A, chỉ phát hành 350 sau gate toàn lô đã thống nhất.

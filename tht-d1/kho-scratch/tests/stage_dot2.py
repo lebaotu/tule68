@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -840,8 +840,8 @@ def d2b_state(names,startx):
     return page.evaluate("""([names,startX])=>{
      const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
      const v=Object.values(r.getTargetForStage().variables);
-     let s={x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherDir:b?.direction,fourthY:ts[3]?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
-       thirdX:c?.x,thirdY:c?.y,size:a.size,otherSize:b?.size,thirdSize:c?.size,fourthWear:ts[3]?.currentCostume+1,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fourthDir:ts[3]?.direction,fourthSize:ts[3]?.size,fifthDir:ts[4]?.direction,fourthVisible:Number(ts[3]?.visible),fifthVisible:Number(ts[4]?.visible),cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,bookBrightness:ts[3]?.effects?.brightness,fifthBrightness:ts[4]?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible:Number(c?.visible),visible:Number(a.visible),thirdDir:c?.direction,wear:a.currentCostume+1,
+     let s={awayMoves:(window.fishMoves||[]).filter(e=>e.step===15).length,x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherDir:b?.direction,fourthY:ts[3]?.y,otherWear:b?.currentCostume+1,otherVisible:Number(b?.visible),
+       thirdX:c?.x,thirdY:c?.y,size:a.size,otherSize:b?.size,thirdSize:c?.size,fourthWear:ts[3]?.currentCostume+1,thirdWear:c?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fourthDir:ts[3]?.direction,fourthSize:ts[3]?.size,fifthDir:ts[4]?.direction,fourthVisible:Number(ts[3]?.visible),fifthVisible:Number(ts[4]?.visible),cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,bookBrightness:ts[3]?.effects?.brightness,fifthBrightness:ts[4]?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible:Number(c?.visible),visible:Number(a.visible),thirdDir:c?.direction,wear:a.currentCostume+1,
        startX,dir:a.direction,back:r.getTargetForStage().currentCostume+1,lines:window.penLines.length,penLength:window.penLines.reduce((n,l)=>n+Math.hypot(l[2]-l[0],l[3]-l[1]),0),minY:Math.min(...window.penLines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...window.penLines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...window.penLines.flatMap(l=>[l[0],l[2]])),notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.type==='list'&&o.name==='Dãy')?.value||[]).join(','),mauList:(v.find(o=>o.type==='list'&&o.name==='Mẫu')?.value||[]).join(','),tripList:(v.find(o=>o.type==='list'&&o.name==='Chuyến')?.value||[]).join(','),scoreList:(v.find(o=>o.type==='list'&&o.name==='ĐiểmL')?.value||[]).join(','),priorityList:(v.find(o=>o.type==='list'&&o.name==='Ưu')?.value||[]).join(','),normalList:(v.find(o=>o.type==='list'&&o.name==='Thường')?.value||[]).join(','),rankCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ thẻ hạng').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(',')};
      for(const o of v) if(o.type==='')s[o.name]=o.value;
      return s
@@ -881,6 +881,13 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         if(!go._dRoleHook){const wrapped=(args,util)=>{const who=util.target.getName();
          if(who==='Bạn nhỏ'||who==='Rô-bốt')window.roleMoves.push({who,x:Number(args.X),at:performance.now()});
          return go(args,util)};wrapped._dRoleHook=true;rt._primitives.motion_gotoxy=wrapped;}}''')
+    if code=='S296':
+        page.evaluate('''()=>{window.fishMoves=[];const rt=vm.runtime,f=rt._primitives.motion_movesteps;
+        if(!f._dFish){const w=(args,util)=>{const t=util.target,n=t.getName(),other=rt.targets.find(v=>v.getName()===(n==='Cá theo A'?'Cá theo B':'Cá theo A')),head=rt.targets.find(v=>v.getName()==='Cá'),step=Number(args.STEPS);
+          if(n==='Cá theo A'||n==='Cá theo B'){const p=step===15?other:head;const before=Math.hypot(t.x-p.x,t.y-p.y);const ret=f(args,util);window.fishMoves.push({n,step,before,after:Math.hypot(t.x-p.x,t.y-p.y),x:t.x,y:t.y});return ret}return f(args,util)};w._dFish=true;rt._primitives.motion_movesteps=w;}}''')
+    if code in {'S247','S273'}:
+        page.evaluate('''code=>{window.realGlides=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
+        if(!f._dCp3Glide){const w=(args,util)=>{const who=util.target.getName();if(!util.stackFrame.timer&&((code==='S247'&&who==='Xe nhỏ')||(code==='S273'&&who==='Bóng')))window.realGlides.push([Number(args.X),Number(args.Y),Number(args.SECS)]);return f(args,util)};w._dCp3Glide=true;rt._primitives.motion_glidesecstoxy=w;}}''',code)
     if code=='S116':
         page.evaluate('''()=>{window.clockTurns=[];const rt=vm.runtime,f=rt._primitives.motion_turnright;
         if(!f._dClock){const w=(args,util)=>{if(util.target.getName()==='Kim dài')window.clockTurns.push({angle:Number(args.DEGREES),at:performance.now()});return f(args,util)};w._dClock=true;rt._primitives.motion_turnright=w;}}''')
@@ -982,6 +989,25 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
+                if code=='S247' and gesture['expect'].get('Xe',0)>0:
+                    ev=page.evaluate('window.realGlides')
+                    assert len(ev)==2*gesture['expect']['Xe'] and all(v==([90,5,.45] if j%2==0 else [165,5,.25]) for j,v in enumerate(ev)),(code,ev)
+                    print(code,'actual departure glides',len(ev)//2,flush=True)
+                    page.wait_for_timeout(400)
+                if code=='S273' and gesture['expect'].get('Nảy')==3:
+                    ev=page.evaluate('window.realGlides'); h=gesture['expect']['Cao']
+                    want=[-100,-100+h/2,-100,-100+h/4,-100,-100+h/8,-100]
+                    assert len(ev)==7 and all(abs(v[1]-y)<.01 and v[0]==0 for v,y in zip(ev,want)),(code,ev,want)
+                    print(code,'actual bounce heights',[h/2,h/4,h/8],flush=True)
+                if code=='S296':
+                    ev=page.evaluate('window.fishMoves')
+                    for e in ev:
+                        assert (e['step']==15 and abs(e['after']-e['before']-15)<.11) or (e['step']==25 and abs(e['before']-e['after']-25)<.11),(code,e)
+                    print(code,'actual fish follow/separate counts',sum(e['step']==25 for e in ev),sum(e['step']==15 for e in ev),flush=True)
+                    if gesture['expect'].get('Đàn')==3: shot(code,'arrived-full')
+                if code=='S297':
+                    ls=page.evaluate('window.penLines')
+                    assert ls==[[-150,90,150,90],[150,90,150,-90],[150,-90,-150,-90],[-150,-90,-150,90]],(code,ls)
                 if code=='S116' and gesture['expect'].get('Còn')==0:
                     ev=page.evaluate('window.clockTurns')
                     assert len(ev)==4 and all(e['angle']==90 for e in ev),(code,ev)

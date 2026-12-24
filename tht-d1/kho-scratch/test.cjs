@@ -284,7 +284,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const lines = [],
     lineStyles = [],
     log = [];
-  const trueLineStyle = ['S147','S179','S180','S181','S188','S189'].includes(p.id);
+  const trueLineStyle = ['S147','S179','S180','S181','S188','S189','S297'].includes(p.id);
+  let awayMoves=0;
+  if(p.id==='S296'){const f=r._primitives.motion_movesteps;r._primitives.motion_movesteps=(args,util)=>{if(/^Cá theo /.test(util.target.getName())&&Number(args.STEPS)===15)awayMoves++;return f(args,util);};}
   r.on('SAY', (_, type, s) => {
     if (s) {
       last = String(s);
@@ -567,6 +569,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         const snap = (initial) => {
           const state = {
             ...initial,
+            awayMoves,
             maxList,
             notes,
             x: a.x,
@@ -575,7 +578,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherY: b?.y, size:a.size, otherSize:b?.size, thirdSize:c?.size, fourthWear:d?.currentCostume+1,
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
-            petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
+            petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
             thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthDir:e?.direction,fourthVisible:Number(d?.visible),fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,fifthBrightness:e?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
             other: b?.x, otherDir:b?.direction, fourthY:d?.y,
             wear: a.currentCostume + 1,
@@ -673,6 +676,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
           }
         };
         const runOne = async (g, shot) => {
+          awayMoves=0;
           const initial = { startX: a.x };
           for (const k of l.vars) initial['start' + k] = value(k);
           const beforeAction = JSON.stringify(frame());
@@ -696,7 +700,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
         vm.greenFlag();
         tick(5);
-        await act(l.round.gestures[0], false);
+        await act(p.id==='S296' ? l.round.gestures.at(-1) : l.round.gestures[0], false);
         return checks;
       }
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
