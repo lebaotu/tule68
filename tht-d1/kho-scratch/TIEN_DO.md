@@ -2,7 +2,7 @@
 
 ## Đợt 2A · 50/100 bài mới
 
-Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. Chưa mở PR. Chưa làm lô 2B.
+Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. PR vào main: https://github.com/lebaotu/tule68/pull/59 — chưa gộp. Chưa làm lô 2B.
 
 Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`. Mốc lô 3: `c52d90a6d03974c201ae6df01e41661788ed31dd`. Mốc lô 4: `c797e1e191b52194a2c7ec3cf040dde521c58f13`. Mốc lô 5: `4c9176497ec6e2e4e955b068e5ce45a52c4147d0`.
 
