@@ -18,8 +18,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S012 | Bóng đôi | 1 | 1 | Kéo Chim sẻ, Bướm giữ cùng độ cao ở phía đối diện. | Chim sẻ, Bướm | Mốc vàng (moc) | Đối xứng | Kéo Chim sẻ | Hai cánh khép tại trục giữa |
 | S013 | Hương đầu mùa | 1 | 1 | Chạm hoa, Ong hướng về hoa rồi mới bay. | Ong, Bướm | Hoa [dự kiến hoa] | Hướng | Chạm hoa | Ong đậu theo hướng vừa chọn |
 | S014 | Đỗ sát trạm | 1 | 1 | Giữ nút Chạy, xe tiến đều cho đến lúc thả. | Xe nhỏ, Rô-bốt | Trạm nghỉ (tram), Nút Chạy (chay) | Quãng đường | Giữ nút Chạy | Biển báo khoảng cách còn thiếu |
-| S015 | Đến phao | 1 | 1 | Kéo phao đến chỗ mới, thuyền đi ngang cho thẳng cột với phao rồi đi lên hoặc xuống để cập phao. | Thuyền buồm, Cá | Phao [dự kiến phao] | Đi ngang và dọc | Kéo phao đến chỗ mới | Cá chỉ chỗ thuyền cập bên phao |
-| S016 | Lá gần bờ | 1 | 1 | Chạm bờ, Ếch nhảy tới lá thấp nhất. | Ếch, Cá | Lá sen [dự kiến la] | So độ cao | Chạm bờ | Lá thấp chìm một chút |
+| S015 | Đến phao | 1 | 1 | Kéo phao đến chỗ mới, thuyền đi ngang cho thẳng cột với phao rồi đi lên hoặc xuống để cập phao. | Thuyền buồm, Cá | Phao [dự kiến phao] | Đi ngang và dọc | Kéo phao đến chỗ mới | Thuyền cập đúng hàng và cột với phao |
+| S016 | Lá gần bờ | 1 | 1 | Chạm bờ, Ếch nhảy tới lá thấp nhất. | Ếch, Cá | Lá sen [dự kiến la-cao], Lá nhỏ [dự kiến la-thap] | So độ cao | Chạm bờ | Ếch đứng trên lá thấp hơn |
 | S017 | Lăn về bạn | 1 | 2 | Vuốt bóng, độ dài vuốt quyết định đà lăn. | Bạn nhỏ, Bạn đồng hành | Bóng [dự kiến bong] | Đà lăn | Vuốt bóng | Bạn bắt hoặc báo bóng dừng non |
 | S018 | Tan học | 1 | 2 | Bấm cổng, hai bạn tỏa về hai mép khác nhau. | Bạn nhỏ, Bạn đồng hành | Trường học (truong) | Hai hướng | Bấm cổng | Cổng khép khi bạn cuối ra |
 | S019 | Rẽ ở đồi | 1 | 2 | Đặt mốc, Thỏ đến mốc mới rẽ vuông góc. | Thỏ, Rùa | Mốc vàng (moc) | Góc vuông | Đặt mốc | Vệt đường hiện đúng một góc |
@@ -39,7 +39,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S033 | Cú chuyền cao | 1 | 4 | Kéo đỉnh bóng, bóng đi lên rồi xuống qua đúng đỉnh đã đặt. | Bạn nhỏ, Bạn đồng hành, Thẻ số | Bóng [dự kiến bong] | Đỉnh cao | Kéo đỉnh bóng | Bạn đo độ cao lớn nhất |
 | S034 | Phố cấm | 1 | 4 | Chặn một phố, xe lùi về ngã rẽ gần nhất và đi vòng. | Xe nhỏ, Rô-bốt, Thẻ số | Mốc vàng (moc) | Quay lui | Chặn một phố | Đánh dấu đoạn đường tránh |
 | S035 | Tiếp sức | 1 | 4 | Chuyền cờ, bạn sau chỉ chạy khi hai tâm gặp nhau. | Thỏ, Rùa, Đồng hồ | Cờ đỉnh (co) | Chuyền lượt | Chuyền cờ | Cờ qua hai người tới đích |
-| S036 | Gương nghiêng | 1 | 4 | Nghiêng trục, đổi chỗ ngang và dọc của ảnh qua đường chéo. | Chim sẻ, Bướm | Mốc vàng (moc) | Đổi trục | Nghiêng trục | Hai cánh đối nhau qua đường nghiêng |
+| S036 | Gương nghiêng | 1 | 4 | Nghiêng trục, đổi chỗ ngang và dọc của ảnh qua đường chéo. | Chim sẻ, Bướm, Bút vẽ | Mốc vàng (moc) | Đổi trục | Nghiêng trục | Hai cánh đối nhau qua đường nghiêng |
 | S037 | Cánh hoa xoay | 1 | 4 | Bấm cánh, mỗi cánh quay quanh cuống chung một góc bằng nhau. | Ong, Bướm | Hoa [dự kiến hoa] | Chia góc | Bấm cánh | Cánh cuối khép thành vòng |
 | S038 | Thang tốc độ | 1 | 4 | Chạm ga, xe tăng tốc theo bậc rồi hạ từng bậc trước đích. | Xe nhỏ, Rô-bốt | Cầu thang (bac) | Tăng giảm tốc | Chạm ga | Hiện đoạn đi được ở từng tốc độ |
 | S039 | Bờ an toàn | 1 | 4 | Nối hai phao, thuyền chỉ đi trong dải nước giữa chúng. | Thuyền buồm, Cá | Phao [dự kiến phao] | Giới hạn | Nối hai phao | Cảnh báo bên bờ đã vượt |
@@ -89,9 +89,9 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S083 | Chuyện dưới đèn | 2 | 4 | Bật đèn, mỗi khoảng sáng cho đọc một dòng, tắt thì giữ chỗ. | Đèn, Cú, Bạn nhỏ | Sách [dự kiến sach] | Giữ chỗ | Bật đèn | Cú đọc tiếp đúng dòng dở |
 | S084 | Thư mời hội | 2 | 4 | Chọn khách, ghép tên khách và giờ vào thư rồi trao tận tay. | Bạn nhỏ, Bạn đồng hành, Thẻ số | Lá thư (thu) | Ghép lời | Chọn khách | Khách xác nhận lời mời riêng |
 | S085 | Vườn khát | 2 | 4 | Chia nước, mỗi luống héo thay đổi theo phần nhận được. | Mầm cây, Ong | Giọt nước [dự kiến nuoc], Hoa [dự kiến hoa] | Cảnh thay đổi | Chia nước | Vườn còn luống nào khát sẽ lên tiếng |
-| S086 | Bạn đọc chọn kết | 2 | 4 | Chọn ở hai ngã chuyện, quyết định trước giới hạn lựa chọn sau. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Kết nhiều nhánh | Chọn ở hai ngã chuyện | Trang cuối nhắc cả hai quyết định |
-| S087 | Vai diễn bí mật | 2 | 4 | Đổi người dẫn, mỗi vai chỉ được nói khi tên bí mật được gọi. | Thỏ, Cáo | Mặt nạ [dự kiến na] | Vai bí mật | Đổi người dẫn | Khán giả ghép vai với nhân vật |
-| S088 | Bí mật đáy biển | 2 | 4 | Chạm các lớp đá, mở lớp sau theo manh mối màu của lớp trước. | Cá, Rùa | Phao [dự kiến phao] | Lớp hình | Chạm các lớp đá | Hiện kỷ vật cùng lời giải |
+| S086 | Bạn đọc chọn kết | 2 | 4 | Chọn ở hai ngã chuyện, quyết định trước giới hạn lựa chọn sau. | Cú, Bạn nhỏ, Rô-bốt | Sách [dự kiến sach] | Kết nhiều nhánh | Chọn ở hai ngã chuyện | Trang cuối nhắc cả hai quyết định |
+| S087 | Vai diễn bí mật | 2 | 4 | Đổi người dẫn, mỗi vai chỉ được nói khi tên bí mật được gọi. | Thỏ, Cáo, Bạn nhỏ | Mặt nạ [dự kiến na] | Vai bí mật | Đổi người dẫn | Khán giả ghép vai với nhân vật |
+| S088 | Bí mật đáy biển | 2 | 4 | Chạm các lớp đá, mở lớp sau theo manh mối màu của lớp trước. | Cá, Rùa | Phao [dự kiến phao], Lớp đá [dự kiến lop-da], Ngọc quý [dự kiến ngoc-quy] | Lớp hình | Chạm các lớp đá | Hiện kỷ vật cùng lời giải |
 | S089 | Lỡ chuyến | 2 | 4 | Chọn chờ hay đi bộ, cảnh sau phụ thuộc số phút còn lại. | Bạn nhỏ, Đồng hồ | Trạm nghỉ (tram) | Thời gian | Chọn chờ hay đi bộ | Bạn kể mình tới ga bằng cách nào |
 | S090 | Lời kể hai phía | 2 | 4 | Đổi người kể, giữ sự việc và thay điều từng bạn nhìn thấy. | Bạn nhỏ, Bạn đồng hành | Lá thư (thu) | Góc nhìn | Đổi người kể | Đặt hai lời kể cạnh nhau tìm hiểu lầm |
 | S091 | Đêm mất điện | 2 | 4 | Bật từng phòng, giới hạn số đèn sáng cùng lúc để tìm lối. | Đèn, Cú | Cửa trăng (dem) | Giới hạn | Bật từng phòng | Gia đình đi ra theo dải sáng |
@@ -99,8 +99,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S093 | Nhật ký lớn lên | 2 | 5 | Ghi mỗi ngày, lưu chiều cao và dáng cây khi qua mốc mới. | Mầm cây, Bạn nhỏ, Đồng hồ, Thẻ số | Sách [dự kiến sach] | Nhật ký | Ghi mỗi ngày | Lật lại đúng ngày ra nụ đầu |
 | S094 | Tủ truyện | 2 | 5 | Gắn nhãn truyện, lọc theo nhân vật rồi theo kết vui hay buồn. | Cú, Bạn nhỏ, Đồng hồ, Thẻ số | Sách [dự kiến sach] | Lọc danh sách | Gắn nhãn truyện | Cú giới thiệu truyện hợp cả hai ý |
 | S095 | Đạo diễn nhí | 2 | 5 | Xếp cảnh, đặt thời lượng và tín hiệu vào vai cho từng bạn. | Bạn nhỏ, Rô-bốt, Thẻ số, Đồng hồ | Rèm [dự kiến rem] | Lịch diễn | Xếp cảnh | Chiếu vở diễn theo lịch vừa soạn |
-| S096 | Thủy cung mini | 2 | 5 | Vẽ tuyến tham quan, mỗi loài kể lần đầu và rút gọn lời khi quay lại. | Cá, Rùa | Phao [dự kiến phao] | Nhớ điểm ghé | Vẽ tuyến tham quan | Vé in các loài đã gặp |
-| S097 | Ga bốn mùa | 2 | 5 | Chọn tháng khởi hành, mỗi chặng đổi mùa và trang phục theo tháng đến. | Bạn nhỏ, Xe nhỏ | Trạm nghỉ (tram) | Mùa | Chọn tháng khởi hành | Album bốn mùa theo thứ tự hành trình |
+| S096 | Thủy cung mini | 2 | 5 | Vẽ tuyến tham quan, mỗi loài kể lần đầu và rút gọn lời khi quay lại. | Cá, Rùa, Ếch | Phao [dự kiến phao], Vé A (ve-a) | Nhớ điểm ghé | Vẽ tuyến tham quan | Vé in các loài đã gặp |
+| S097 | Ga bốn mùa | 2 | 5 | Chọn tháng khởi hành, mỗi chặng đổi mùa và trang phục theo tháng đến. | Bạn nhỏ, Xe nhỏ, Thẻ số, Rô-bốt | Trạm nghỉ (tram) | Mùa | Chọn tháng khởi hành | Album bốn mùa theo thứ tự hành trình |
 | S098 | Sân khấu chiều sâu | 2 | 5 | Di chuyển người xem, cảnh gần trượt nhanh hơn cảnh xa và đổi lớp khi vượt. | Chim sẻ, Bướm | Mốc vàng (moc) | Lớp trước sau | Di chuyển người xem | Cảnh dừng với thứ tự che khuất mới |
 | S099 | Rạp bóng | 2 | 5 | Kéo đèn sau rèm, khoảng cách tới đèn quyết định bóng lớn hay nhỏ. | Bạn nhỏ, Đèn | Rèm [dự kiến rem] | Tỉ lệ bóng | Kéo đèn sau rèm | Ghép bóng trùng đường mẫu để mở màn |
 | S100 | Hòm thư lớp | 2 | 5 | Gửi thư theo tên, mỗi người có hộp riêng và thư trả lời nối với thư gốc. | Bạn nhỏ, Bạn đồng hành | Lá thư (thu) | Chuỗi thư | Gửi thư theo tên | Hiện những lời nhắn còn chờ hồi âm |

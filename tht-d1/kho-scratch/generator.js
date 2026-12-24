@@ -6,6 +6,7 @@ const menus = {
   BACKDROP: 'looks_backdrops',
   DISTANCETOMENU: 'sensing_distancetomenu',
   TOUCHINGOBJECTMENU: 'sensing_touchingobjectmenu',
+  OBJECT: 'sensing_of_object_menu',
   KEY_OPTION: 'sensing_keyoptions',
 };
 const spec = {
@@ -17,6 +18,7 @@ const spec = {
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
   wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],
   back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
+  ofX: ['sensing_of', 'tọa độ x của %2', '#PROPERTY', 'OBJECT'],
   distance: ['sensing_distanceto', 'khoảng cách tới %1', 'DISTANCETOMENU'],
   touch: ['sensing_touchingobject', 'đang chạm %1?', 'TOUCHINGOBJECTMENU'],
   color: ['sensing_touchingcolor', 'đang chạm màu %1?', 'COLOR'],
@@ -46,6 +48,7 @@ const spec = {
   pos: ['motion_xposition', 'tọa độ x'],
   height: ['motion_yposition', 'tọa độ y'],
   heading: ['motion_direction', 'hướng'],
+  goMouse: ['motion_goto', 'đi tới %1', 'TO'],
   glideTo: ['motion_glideto', 'lướt trong %1 giây tới %2', 'SECS', 'TO'],
   toward: ['motion_pointtowards', 'hướng về phía %1', 'TOWARDS'],
   dir: ['motion_pointindirection', 'đặt hướng bằng %1', 'DIRECTION'],
@@ -136,7 +139,7 @@ function compile(scripts, actor, broken, messages) {
       const v = choose(args[i], broken);
       if (slot === 'label') return;
       if (menus[slot] && !Array.isArray(v)) {
-        const sub = create(menus[slot], id, true);
+        const sub = create(key === 'goMouse' ? 'motion_goto_menu' : menus[slot], id, true);
         blocks[sub].fields[slot] = [v];
         b.inputs[slot] = [1, sub];
       } else if (slot === 'COLOR') b.inputs.COLOR = [1, [9, v]];
@@ -374,7 +377,7 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
         direction: 90,
         visible: true,
         draggable: false,
-        rotationStyle: lesson.upright ? "don't rotate" : 'all around',
+        rotationStyle: lesson.rotationStyle || (lesson.upright ? "don't rotate" : 'all around'),
       });
       // Dùng cả vị trí mở đầu đã ghi trong chồng cờ của bài cũ.
       for (const [actor, hat, ...rows] of lesson.scripts) {

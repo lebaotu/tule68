@@ -67,3 +67,17 @@ S313 giữ Bóng trực tiếp, vòng không được che khu vực bấm. S345 
 | phao | Phao | giữ khung cũ | giữ tâm | nút đỉnh sóng bấm theo giờ; trạm đo | S483, S499 | Dùng tạm Đợt 2 |
 
 D giữ nguyên các hình M đã duyệt. Kim dài của S413 gắn trên mặt số và không xoay; kim giờ có tâm đồng nhất. Cột bóng không chen vào nét Pen dưới chân. Cành cây phải trụi khi bốn lá riêng đều ẩn; cây nhân vật ở góc là người dẫn, không phải cành được đo. Phao phải có vùng bấm rõ ở tâm tại đỉnh cao hoặc khi đang thấp.
+
+## Đợt 3B — checkpoint 1, nhóm 1/2
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| la-cao | Lá sen | 96×60 | 48,30 | lá lớn, có khía; tâm dùng chọn độ cao | S016 | Tạm, chờ M |
+| la-thap | Lá nhỏ | 90×58 | 45,29 | lá tròn, tâm y=-30 cố định | S016 | Tạm, chờ M |
+| na | Mặt nạ | 100×65 | 50,32.5 | xanh / vàng, phân biệt hai người dẫn; bấm phần đặc | S087 | Tạm, chờ M |
+| lop-da | Lớp đá | 96×72 | 48,36 | xanh / cam / tím; bấm độc lập ba tâm x=-125,0,125 | S088 | Tạm, chờ M |
+| ngoc-quy | Ngọc quý | 75×75 | 37.5,37.5 | ban đầu ẩn; khi đủ 3 lớp đá mới xuất hiện | S088 | Tạm, chờ M |
+| phao | Phao | giữ khung cũ | giữ tâm | để kéo thật và đặt đường tham quan | S015, S088, S096 | Dùng tạm Đợt 2 |
+| sach | Sách | giữ khung cũ | giữ tâm | hai trang, nút chọn Về ở ngã thứ hai | S086 | Dùng tạm Đợt 2 |
+
+S016 Ếch nằm ở lớp trên lá, tâm cao hơn mặt lá 16 bước để không che mặt. S020 hai bạn giữ hướng khi lùi, chỉ lật trái/phải (không lộn ngược nhân vật); cuối cách nhau 80 bước. S036 giữ Bút vẽ ở góc dưới trái và Mốc vàng ở dưới phải; đường chéo qua gốc. S088 cần giữ ba màu rõ, không lệ thuộc hình có chữ, Báo hiển thị tên màu tiếng Việt. S096 giữ vùng đường vẽ giữa các loài, danh sách bên phải không phủ mục tiêu. S097 phân biệt áo/màu từng mùa, có album văn bản. Không tạo âm thanh.

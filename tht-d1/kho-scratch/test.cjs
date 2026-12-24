@@ -608,6 +608,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             for (let i = 0; i < g.steps.length; i++) {
               const step = g.steps[i];
               if (step.drag) {
+                if(step.startActor!==undefined) { pointer(...step.drag[0],true);r.startHats('event_whenthisspriteclicked',null,sprites[step.startActor]);tick(1); }
                 for (const xy of step.drag) pointer(xy[0],xy[1],true);
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
               } else if(step.point) {

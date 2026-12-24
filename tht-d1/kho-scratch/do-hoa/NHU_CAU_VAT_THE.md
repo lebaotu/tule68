@@ -47,7 +47,11 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | giay | Giấy | Chưa có | S417, S433, S441, S449 |
 | hoa | Hoa | Chưa có | S013, S021, S029, S037, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S214, S222, S230, S234, S238, S246, S263, S295, S314, S322, S330, S338, S346, S364, S372, S380, S388, S389, S396, S443 |
 | hop | Hòm | Chưa có | S316, S418, S450 |
-| la | Lá sen | Chưa có | S016, S024, S032, S040, S048, S114, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
+| la-thap | Lá nhỏ | Chưa có | S016 |
+| lop-da | Lớp đá | Chưa có | S088 |
+| ngoc-quy | Ngọc quý | Chưa có | S088 |
+| la-cao | Lá sen | Chưa có | S016 |
+| la | Lá sen | Chưa có | S024, S032, S040, S048, S114, S130, S146, S165, S279, S311, S319, S327, S343, S363, S371, S427, S432, S440, S448 |
 | vong-bao | Vòng báo | Chưa có | S313 |
 | bong-nho | Bóng nhỏ | Chưa có | S345 |
 | thanh-chan | Thanh chắn | Chưa có | S345 |
@@ -75,7 +79,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S136, S144, S148 |
 | trung | Trứng | Chưa có | S416, S432, S440 |
 | truong | Trường học | Đã có | S018, S026, S042, S050, S111, S166, S177, S182, S190, S198, S229, S271, S436, S444, S465, S466, S473, S490, S497 |
-| ve-a | Vé A | Đã có | S065, S215, S223, S231, S239, S395, S461, S485 |
+| ve-a | Vé A | Đã có | S065, S096, S215, S223, S231, S239, S395, S461, S485 |
 | ve-b | Vé B | Đã có | S073, S469, S477 |
 
 
