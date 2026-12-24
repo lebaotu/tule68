@@ -1732,6 +1732,223 @@ const dotTwoLessons = [
     ],
     "color": false,
     "control": "Chọn giờ hẹn"
+  },
+  {
+    "id": "S312",
+    "index": 6,
+    "n": 11,
+    "batch": 2,
+    "title": "Quả đầu tiên",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Màu quả"
+    ],
+    "goal": "Kéo giỏ, đón quả chín đầu tiên và bỏ quả xanh.",
+    "actors": [
+      "Giỏ sao",
+      "Bạn nhỏ",
+      "Quả"
+    ],
+    "color": false,
+    "control": "Kéo giỏ"
+  },
+  {
+    "id": "S322",
+    "index": 6,
+    "n": 11,
+    "batch": 2,
+    "title": "Bông nào vừa nở",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Nhớ thay đổi"
+    ],
+    "goal": "Nhìn vườn, tìm bông mới nở giữa hai lần che cảnh.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Nhìn vườn"
+  },
+  {
+    "id": "S329",
+    "index": 6,
+    "n": 11,
+    "batch": 2,
+    "title": "Bóng về ô",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Bật thành"
+    ],
+    "goal": "Vuốt bóng, phải chạm đúng một thành trước khi về ô.",
+    "actors": [
+      "Bạn nhỏ",
+      "Thỏ",
+      "Bóng",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Vuốt bóng"
+  },
+  {
+    "id": "S338",
+    "index": 6,
+    "n": 11,
+    "batch": 2,
+    "title": "Đổi hoa đúng nhịp",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Nhịp và hướng"
+    ],
+    "goal": "Chạm theo tiếng, mỗi cao độ chỉ sang bông bên trái hoặc phải.",
+    "actors": [
+      "Ong",
+      "Nốt nhạc",
+      "Thẻ số",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chạm theo tiếng"
+  },
+  {
+    "id": "S344",
+    "index": 6,
+    "n": 11,
+    "batch": 2,
+    "title": "Giỏ chia ngăn",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Xoay ngăn"
+    ],
+    "goal": "Xoay giỏ, đưa đúng ngăn màu tới dưới quả rơi khi ngăn còn chỗ.",
+    "actors": [
+      "Giỏ sao",
+      "Bạn nhỏ",
+      "Thẻ số",
+      "Đồng hồ",
+      "Quả"
+    ],
+    "color": false,
+    "control": "Xoay giỏ"
+  },
+  {
+    "id": "S362",
+    "index": 7,
+    "n": 11,
+    "batch": 2,
+    "title": "Cửa chào",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Cửa theo cảnh"
+    ],
+    "goal": "Chạm cửa, mỗi tầng phải chọn đúng lời chào theo buổi.",
+    "actors": [
+      "Bạn nhỏ",
+      "Ổ khóa",
+      "Cửa mặt trời"
+    ],
+    "color": false,
+    "control": "Chạm cửa"
+  },
+  {
+    "id": "S372",
+    "index": 7,
+    "n": 11,
+    "batch": 2,
+    "title": "Cặp hoa mở",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Cùng lúc"
+    ],
+    "goal": "Chạm hoa đôi, hai bông phải nở cùng khoảng mới sinh hạt.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chạm hoa đôi"
+  },
+  {
+    "id": "S380",
+    "index": 7,
+    "n": 11,
+    "batch": 2,
+    "title": "Bông may mắn",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Thưởng tạm"
+    ],
+    "goal": "Chọn bông, thưởng ngẫu nhiên nhân đôi mật ở lượt kế rồi hết hiệu lực.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Chọn bông"
+  },
+  {
+    "id": "S388",
+    "index": 7,
+    "n": 11,
+    "batch": 2,
+    "title": "Vòng hoa liên tục",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Chuỗi điểm"
+    ],
+    "goal": "Nối bông, giữ chuỗi nếu khoảng nghỉ giữa hai bông đủ ngắn.",
+    "actors": [
+      "Ong",
+      "Bướm",
+      "Thẻ số",
+      "Hoa"
+    ],
+    "color": false,
+    "control": "Nối bông"
+  },
+  {
+    "id": "S394",
+    "index": 7,
+    "n": 11,
+    "batch": 2,
+    "title": "Cung đường về",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Ghi lỗi"
+    ],
+    "goal": "Đánh dấu đường đi, lượt về cờ chỉ xuất hiện ở các ngã đã rẽ sai.",
+    "actors": [
+      "Thỏ",
+      "Rùa",
+      "Thẻ số",
+      "Đồng hồ",
+      "Cờ đỉnh"
+    ],
+    "color": false,
+    "control": "Đánh dấu đường đi"
   }
 ];
 for (const lesson of dotTwoLessons) catalog.push(lesson);
@@ -2424,6 +2641,93 @@ Object.assign(pixarArt, {
       "@ngay"
     ],
     "nha-ga"
+  ],
+  "S312": [
+    [
+      "gio-sao",
+      "ban-nho",
+      "@qua"
+    ],
+    "san-choi"
+  ],
+  "S322": [
+    [
+      "ong",
+      "buom",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S329": [
+    [
+      "ban-nho",
+      "tho",
+      "@bong",
+      "@moc"
+    ],
+    "san-choi"
+  ],
+  "S338": [
+    [
+      "ong",
+      "not-nhac",
+      "the-so",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S344": [
+    [
+      "gio-sao",
+      "ban-nho",
+      "the-so",
+      "dong-ho",
+      "@qua"
+    ],
+    "san-choi"
+  ],
+  "S362": [
+    [
+      "ban-nho",
+      "o-khoa",
+      "@ngay"
+    ],
+    "lop-hoc"
+  ],
+  "S372": [
+    [
+      "ong",
+      "buom",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S380": [
+    [
+      "ong",
+      "buom",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S388": [
+    [
+      "ong",
+      "buom",
+      "the-so",
+      "@hoa"
+    ],
+    "khu-vuon"
+  ],
+  "S394": [
+    [
+      "tho",
+      "rua",
+      "the-so",
+      "dong-ho",
+      "@co"
+    ],
+    "san-truong"
   ]
 });
 Object.assign(criteria, {
@@ -2986,5 +3290,75 @@ Object.assign(criteria, {
     "Đồng hồ đếm số giờ tới lần mở",
     "Cửa có hẹn · dời giờ hẹn",
     "Đổi giờ hẹn từ 23 thành 1 để lần mở kế đổi."
+  ],
+  "S312": [
+    "Quả chín được giữ trong giỏ",
+    "Quả xanh bị bỏ ra ngoài",
+    "Giỏ chỉ nhận quả chín đầu tiên",
+    "Quả đầu tiên · đổi quả đầu",
+    "Đổi màu quả từ 1 thành 2 để giỏ bỏ quả xanh."
+  ],
+  "S322": [
+    "Bông đã nở từ trước không được chọn",
+    "Bông mới là bông đổi từ đóng sang nở",
+    "Ong đọc đúng số của bông mới",
+    "Bông nào vừa nở · bông chưa nở",
+    "Đổi bông sau từ nở thành đóng để không còn bông mới."
+  ],
+  "S329": [
+    "Bóng đếm số lần chạm thành",
+    "Về ô chỉ đúng khi chạm một thành",
+    "Thỏ đổi dáng khi bóng về đúng ô",
+    "Bóng về ô · bỏ lần chạm thành",
+    "Đổi lần chạm thành thành bước thường để bóng về sai."
+  ],
+  "S338": [
+    "Nốt cao hợp lệ được đếm sang phải",
+    "Nốt thấp được đếm sang trái",
+    "Ong đọc độ lệch khi còn trong vườn",
+    "Đổi hoa đúng nhịp · nâng ngưỡng nốt",
+    "Đổi ngưỡng nốt cao từ 60 thành 80 để Ong không sang phải."
+  ],
+  "S344": [
+    "Quả vào ngăn cùng màu khi còn chỗ",
+    "Quả thừa được ghi riêng",
+    "Số quả thừa khớp danh sách",
+    "Giỏ chia ngăn · bớt chỗ ngăn đỏ",
+    "Đổi chỗ ngăn đỏ từ 2 thành 1 để thêm một quả thừa."
+  ],
+  "S362": [
+    "Buổi sáng khớp tầng thì cửa chào",
+    "Buổi lệch tầng thì lời chào bị nhầm",
+    "Cửa đổi dáng khi lời chào đúng",
+    "Cửa chào · đổi buổi",
+    "Đổi buổi từ 1 thành 2 để lời chào bị nhầm."
+  ],
+  "S372": [
+    "Khoảng cách hai lúc nở được tính",
+    "Hạt chỉ sinh khi khoảng nhỏ hơn bề rộng",
+    "Hoa đổi dáng khi có hạt",
+    "Cặp hoa mở · đổi bông sau",
+    "Đổi lúc nở của bông sau từ 4 thành 6 để hai bông lệch khoảng."
+  ],
+  "S380": [
+    "Lượt thưởng được cộng mật hai lần",
+    "Các lượt khác chỉ cộng một lần",
+    "Thưởng không còn ở lượt sau",
+    "Bông may mắn · dời lượt thưởng",
+    "Đổi lượt thưởng từ 2 thành 1 để mật tổng đổi."
+  ],
+  "S388": [
+    "Khoảng nghỉ đủ ngắn nối dài chuỗi",
+    "Khoảng nghỉ dài làm chuỗi về một",
+    "Ong giữ chuỗi dài nhất",
+    "Vòng hoa liên tục · kéo dài một khoảng nghỉ",
+    "Đổi khoảng nghỉ 2 thành 4 để chuỗi dài nhất ngắn lại."
+  ],
+  "S394": [
+    "Ngã rẽ sai được ghi lại",
+    "Lượt về kiểm từng ngã đã ghi",
+    "Số cờ khớp số ngã sai",
+    "Cung đường về · sửa một ngã sai",
+    "Đổi một ngã sai thành ngã đúng để bớt một cờ."
   ]
 });
