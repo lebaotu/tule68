@@ -37,3 +37,18 @@ Mây phải có vùng hình kín, bấm được ở tâm, không che giọt nư
 | nuoc, binh | Giọt nước, Bình | Giữ khung Đợt 2 | Giữ tâm | Tay kéo mực và bình, vạch ngưỡng độc lập | S285 | Dùng tạm Đợt 2 |
 
 Mặt đồng hồ không xoay cùng kim; tâm đồng nhất. Kim mặc định hướng phải là 90°, 0° hướng lên. Hai vạch phải nằm đúng tọa độ Scratch ±50, không cản kéo. Mốc phải phân biệt rõ với mốc trái, giữ gốc mốc ở tâm kéo. Ba Hoa S295 phải có vùng bấm độc lập tại x=-110,0,110, y=65; không trùm monitor.
+
+## Checkpoint 4 — nhóm 7/8
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| vong-bao | Vòng báo | 100×100 | 50,50 | viền tròn tĩnh, nền trong, tâm trùng Bóng | S313 | Tạm, chờ M |
+| bong-nho | Bóng nhỏ | 48×48 | 24,24 | bóng vàng, một trạng thái, nhận biết bằng màu | S345 | Tạm, chờ M |
+| thanh-chan | Thanh chắn | 18×118 | 9,59 | thanh dọc xanh, đủ phủ hai hàng y±45 khi giữa | S345 | Tạm, chờ M |
+| bong | Bóng | giữ khung/tâm cũ | giữ tâm | vùng bấm thật, tăng cỡ từng nấc | S313, S345 | Dùng tạm Đợt 2 |
+| hoa | Hoa | 80×80 | 40,40 | hai màu rõ rệt; hoa héo/nở cần phân biệt | S330, S389 | Dùng tạm Đợt 2 |
+| la | Lá sen | giữ khung Đợt 2 | giữ tâm | đích cho Ếch | S363 | Dùng tạm Đợt 2 |
+| nuoc | Giọt nước | giữ khung Đợt 2 | giữ tâm | tín hiệu cân và dự trữ | S373, S389 | Dùng tạm Đợt 2 |
+| may | Mây | 120×70 | 60,35 | Mây lớn cỡ95, bản sao nhỏ cỡ52 | S381 | Dùng tạm Đợt 3 |
+
+S313 giữ Bóng trực tiếp, vòng không được che khu vực bấm. S345 thanh phải có phần đặc ở tâm, hai bóng dễ phân biệt ngay và giữ thể hiện va chạm theo hai hàng; không đổi điểm chạm / ngưỡng logic. S330 giữ hộp hoa độc lập, bấm 4 vị trí; S381 kích thước phân biệt rõ, clone nhỏ vẫn bấm được. Tạm chờ M; không thay tài nguyên đã duyệt.

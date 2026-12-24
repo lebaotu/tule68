@@ -30,6 +30,15 @@ assert(all.filter(id=>fs.existsSync('data/'+id+'.js')).every(id=>lessons.some(l=
 const bounds=[[],[8,15],[15,28],[25,45],[40,75],[60,120]],scale=[[],[4,18],[4,25],[5,35],[5,45],[5,60]];
 const dial='<svg xmlns="http://www.w3.org/2000/svg" width="146" height="146" viewBox="0 0 146 146"><circle cx="73" cy="73" r="70" fill="#fffbef" stroke="#244969" stroke-width="4"/>'+Array.from({length:12},(_,i)=>{let n=i+1,a=n*Math.PI/6;return '<text x="'+(73+57*Math.sin(a)).toFixed(2)+'" y="'+(73-57*Math.cos(a)+4).toFixed(2)+'" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="11" fill="#244969">'+n+'</text>'}).join('')+'</svg>';
 const newTemps={
+ '@vong-bao':{w:100,h:100,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#12415d" stroke-width="3" stroke-dasharray="14 4"/><circle cx="50" cy="50" r="44" fill="#fff5d9" fill-opacity=".35" stroke="#f9b968" stroke-width="2"/></svg>'
+ ]},
+ '@bong-nho':{w:48,h:48,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#f8b957" stroke="#9b5920" stroke-width="3"/><path d="M10 15Q21 6 30 12" stroke="#fff4cb" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+ ]},
+ '@thanh-chan':{w:18,h:118,dir:'dot-3',poses:[
+ '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="118" viewBox="0 0 18 118"><rect x="1" y="1" width="16" height="116" rx="7" fill="#7bcdd9" stroke="#20536d" stroke-width="2"/><circle cx="9" cy="59" r="5" fill="#fff6ce"/></svg>'
+ ]},
  '@hai-vach':{w:180,h:140,dir:'dot-3',poses:[
  '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140"><path d="M30 20H147" stroke="#943e26" stroke-width="4" stroke-dasharray="5 3"/><path d="M30 120H147" stroke="#244969" stroke-width="4" stroke-dasharray="5 3"/><rect x="146" y="6" width="33" height="22" rx="4" fill="#fff5d9"/><rect x="146" y="106" width="33" height="22" rx="4" fill="#e2f5fc"/><text x="162" y="21" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#943e26">50</text><text x="162" y="121" font-size="12" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#244969">-50</text></svg>'
  ]},

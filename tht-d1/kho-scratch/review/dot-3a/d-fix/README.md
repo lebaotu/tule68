@@ -94,3 +94,29 @@ Tài nguyên tạm mới kim-gio/mat-dong-ho/moc-phai/hai-vach, hình M hoàn th
 - Scratch GUI 5.3.0 Chromium: 34 ca đúng/đối chứng và 10 ca bản lỗi bằng chuột và thời gian thực, đã xem ảnh đầu/cuối. S213 bổ sung mặt số tĩnh; S226 tách monitor khỏi nút, đặt lại mốc và Bút; S235 hiện đủ 6 hoán vị, S245 hiện đủ 5 ngày rảnh và di chuyển nút không bị monitor che; S270 chuyển bảng đã dùng khỏi cửa; S285 vạch tĩnh đúng y±50; S295 bảng không che bông thứ ba, tránh chụp giữa hai lần bấm nhằm kiểm đúng cửa sổ 3 giây, ca bấm lại sau 3,5 giây. Tất cả ca sau sửa đều chạy lại.
 - Chromium `PRINT_GROUPS=4,5 EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":30}' python3 tests/print.py chromium`: exit 0, 200 trang A4 nhóm 5/6 (80 nền, 80 Đợt 2, 40 mới), HS/GV sáng/tối; kiểm 3 biến thể ZIP, lọc và tìm.
 - Chưa test WebKitGTK, máy phòng Tin, máy in thật; đồ họa M tạm. Còn 20 bài 3A. Sau đủ 50: hồi quy 250, kiểm 1000 A4, kiểm GUI toàn lô, dựng Blockly ba cảnh mẫu độc lập rồi phát hành PR đúng SHA vào main và kiểm Pages.
+
+# Checkpoint 4 · 40/50 (nhóm 7 và 8)
+
+Nền ứng viên: `44d9fccb48311488420019168b1eab5657d5fe25` (230 bài kiểm kỹ thuật). Main vẫn `82ad7570b952afbde9d9b1278ac468663e228c1d`, 200 chính thức. Chỉ phát hành khi hoàn thành đủ cả lô 50.
+
+| Mã | Khối | Cơ chế và kiểm đối chứng |
+|---|---:|---|
+| S313 | 15 | Giữ trực tiếp Bóng, từng nấc cách 0,25 giây, bóng lớn dần trong vòng báo. Thả nấc 1/3 giữ điểm, quá nấc 5 mất điểm, không nhấn hoặc kéo ngoài bóng không tăng; đo cỡ thật ở các nấc. |
+| S323 | 24 | Bấm hai nút chọn hai ô A/B; chỉ tổng 10 mới xóa cả hai giá trị và ghi cặp vào Dãy, 2+8 và 3+7; tổng 9 không dọn, bấm xác nhận lại khi ô trống không cộng. |
+| S330 | 40 | Bốn Hoa thật, hai bản màu ở hai hàng. Bấm điểm hoa trực tiếp; cùng loại, khác hàng mới ẩn hai bông. Bấm cùng bông/khác loại không thu mật. Thu hết bốn hoa được hai cặp. |
+| S339 | 54 | Chọn số 1..9, kéo thẻ từ khay vào vùng nhận rồi thả. Kiểm lớn hơn số cuối và còn đủ số sau: 7 đầu bị từ chối, 1→2 được, lặp 1 không được, kéo chưa lên vùng không ghi, hoàn thành 1,2,3,4 và thử thêm 5 không đổi dãy. |
+| S345 | 63 | Hai bóng chạy độc lập 0,8 và 2,5 giây qua hai hàng, thanh chắn dọc nhận kéo thật. Thanh giữa đón hai, lệch trên/dưới chỉ đón một. Thử bắt bóng nhanh rồi kéo thanh từ +90 xuống -90 sau khi bóng nhanh về để đón bóng chậm; cả hai mới cộng một lượt. |
+| S363 | 14 | Chọn ngọc 1..4; số lẻ 1,3 được ghi và Ếch tiến, số 2 không ghi/không tiến. Cờ xanh đưa Ếch về gốc. |
+| S373 | 24 | Mỗi lượt chuyển một giọt đổi đồng thời hai chỉ số, tổng 8 không âm. 4/4 mở chỉ báo cân; 5/3 lệch, 8/0 không cho rút thêm. |
+| S381 | 32 | Bấm Mây lớn sinh đúng hai clone nhỏ cỡ52 ở x±80, mây gốc ẩn. Dọn một còn một, hết cả hai mới báo trời nắng. Kích thước clone test bằng renderer geometry stub trong VM, GUI xác minh hình thật. |
+| S389 | 54 | Chia 6 giọt cho hai cây, mỗi ngày trừ một, thiếu nước héo không thể hồi sinh. Ba ngày chia lệch còn 1, cân cả hai còn 2, không tưới còn 0 và dự trữ nguyên. |
+| S395 | 70 | Kiếm tối đa 6 ngọc. Mua 2 lấy +5 giây thực, giữ 4 trả phí sang tầng. Kiểm người mua một lần rồi sang tầng có Kiếm6/Tiêu6/Còn0, mua hai lần không đủ phí, mua thiếu không trừ; hết qua tầng không kiếm/chi thêm, đồng hồ giảm 30→29 thật. Sổ bốn dòng đầy đủ. |
+
+Thêm 3 hình tạm vòng báo, bóng nhỏ, thanh chắn; giữ tài nguyên cũ. Bố cục và geometry theo [bảng vật thể tạm](../../../do-hoa/BANG_VAT_THE_TAM_DOT_3.md). Không thêm âm thanh.
+
+## Kiểm thử checkpoint 4
+
+- `node vat-the.cjs --check`; `node test.cjs` không ghi frame: exit 0, 240/240 bài; 3.078 điều kiện, 288 lỗi cài sẵn lộ; 10 mới 157 điều kiện và 10 lỗi. weak/repeated/quiet/failed rỗng. 230 data cũ không bị sửa, 230 frame JSON cũ khớp nguyên nội dung, thêm đúng 10.
+- Scratch GUI Chromium 5.3.0: 40 ca đúng/đối chứng + 10 ca bản lỗi, trên sân khấu bằng chuột thật và thời gian thật. Sửa và kiểm lại S313 vòng báo và tăng cỡ, S330 tránh lời nói che bông, S339 thêm ca đủ bốn ô, S345 dời nút khỏi monitor và đón hai bóng bằng thời điểm thật, S389 dời cây khỏi monitor, S395 dời sổ khỏi nút/lời báo. Đã xem ảnh kết quả và kiểm tác vụ.
+- Chromium `PRINT_GROUPS=6,7 EXPECTED_DOT_COUNT=100 EXPECTED_EXTRA_COUNTS='{"3":40}' python3 tests/print.py chromium`: 200 trang A4 nhóm 7/8 (80 nền, 80 Đợt 2, 40 mới; HS/GV sáng/tối); lọc và ba ZIP đúng phạm vi.
+- Chưa kiểm WebKitGTK, thiết bị phòng Tin và in thật, đồ họa M chưa nghiệm thu. Còn 10 bài nhóm 9/10. Sau đủ 50: toàn 250 VM/1.000 trang A4, 3 mẫu dựng Blockly thực, GUI và phát hành theo chỉ dẫn thầy 19:33.

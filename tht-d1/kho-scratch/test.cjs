@@ -290,8 +290,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     }
   });
   // Mô phỏng riêng kích thước trang phục, ghi nhận yêu cầu phát âm và nét vẽ.
-  if (['S051','S401','S069','S085'].includes(p.id))
-    for(const idx of p.id==='S085'?[1,3,4]:[p.id==='S401'?3:1])r.targets[idx].renderer = {
+  if (['S051','S401','S069','S085','S313'].includes(p.id))
+    for(const idx of p.id==='S085'?[1,3,4]:[['S401','S313'].includes(p.id)?3:1])r.targets[idx].renderer = {
       getCurrentSkinSize: () => [80, 80],
       getFencedPositionOfDrawable: (_,xy)=>xy,
       updateDrawablePosition() {},updateDrawableVisible() {},updateDrawableSkinId() {},destroyDrawable(){},
@@ -309,7 +309,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3 || lessons[p.id]?.pen)
+  if (p.index === 3 || lessons[p.id]?.pen || p.id==='S381')
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -336,6 +336,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       draw() {},
     };
 
+  if(p.id==='S381') for(const t of r.targets) t.renderer=r.renderer;
   // Đồng hồ ảo tăng 34 ms mỗi khung. Trong khung vẫn tăng nhẹ để bộ lập lịch có thể nhường lượt.
   const realNow = Date.now;
   Date.now = () => (time += 0.003);
@@ -568,7 +569,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
-            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1, fifthX:e?.x, fourthX:d?.x,fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,
             other: b?.x,
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
@@ -630,6 +631,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                 assert.equal(Number(value(h.var)),h.value,p.id+' random award');
               } else if(step.hold) {
                 const h=step.hold;pointer(h.x,h.y,true);
+                if(h.actor!==undefined)r.startHats('event_whenthisspriteclicked',null,sprites[h.actor]);
                 for(let k=0;k<500;k++){
                   if(Object.entries(h.until).every(([name,want])=>Number(value(name))===want))break;
                   tick(1);
