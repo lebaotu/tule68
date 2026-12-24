@@ -36,6 +36,12 @@ S111, S117, S124, S133, S143, S161, S168, S174, S183, S193.
 - Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai không cộng trùng, và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2-stage-20/`. Ráp từ cảnh mẫu của cả lô 2A vẫn là S011, S061, S067.
 - Thêm vật thể tạm trong-nhac cho S124. Chưa nghiệm thu đồ họa. Bảng ở `do-hoa/BANG_VAT_THE_TAM_DOT_2.md`. S183 dùng lớp phiếu dày vì mức 4 không có sẵn khoảng của mức 5.
 
+Mốc sửa tương tác: `9c50d3bab1b24053127d69e802f34cff3c758538`. S111 bấm đồng hồ tám lần rồi chuông, S124 chọn số phách, S133 kéo sách, S143 chọn độ nâng, S174 chọn số bậc, S183 kéo mốc, S193 kéo biên hoa. S117, S161, S168 giữ một lần bấm.
+
+- `node test.cjs` trên 150 bài sau sửa: mã 0, `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng, 198 lỗi cài sẵn đều lộ. Ngưỡng không hạ. Kho có 969 điều kiện. Năm mươi bài mới có 1992 khối không tính bóng và 611 điều kiện. S111 14 khối / 12 điều kiện, S124 43 / 26, S133 66 / 29, S143 62 / 26, S174 45 / 27, S183 74 / 33, S193 75 / 33.
+- Phiếu Chromium sáng và tối, nhóm 3 và nhóm 4, in lại sau sửa: 40 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{2,3}.pdf`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cả 10 bài, ảnh đầu / giữa / cuối của bài kéo hoặc chạm ở `/tmp/dot2-stage-lot2/`. Mỗi bài kéo hoặc chọn có hai thao tác ra hai kết quả và một phản hồi sai, cộng bản tìm lỗi. Chưa thử màn hình chạm vật lý, loa và máy in giấy. Chưa sửa 30 bài còn lại.
+
 ### Lô 3 · 10 bài
 
 S211, S218, S224, S233, S243, S261, S268, S274, S283, S293.
