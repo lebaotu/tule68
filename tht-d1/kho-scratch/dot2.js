@@ -1,5 +1,5 @@
 // Vật thể tạm Đợt 2. An/M thay hình sau. Chưa nghiệm thu đồ họa.
-const standIns = {"@banh":{"w":72,"h":56,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"56\" viewBox=\"0 0 72 56\"><defs><linearGradient id=\"banha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"54\" rx=\"8\" fill=\"url(#banha)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"28\" r=\"9\" fill=\"#253959\"/><text x=\"36\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bánh</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"56\" viewBox=\"0 0 72 56\"><defs><linearGradient id=\"banhb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f4a261\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"54\" rx=\"8\" fill=\"url(#banhb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"28\" r=\"9\" fill=\"#fff8e8\"/><text x=\"36\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bánh</text></svg>"]},"@binh":{"w":64,"h":90,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"90\" viewBox=\"0 0 64 90\"><defs><linearGradient id=\"binha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#4fc3f7\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"88\" rx=\"8\" fill=\"url(#binha)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"45\" r=\"11\" fill=\"#253959\"/><text x=\"32\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bình</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"90\" viewBox=\"0 0 64 90\"><defs><linearGradient id=\"binhb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#01579b\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"88\" rx=\"8\" fill=\"url(#binhb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"45\" r=\"11\" fill=\"#fff8e8\"/><text x=\"32\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bình</text></svg>"]},"@bong":{"w":72,"h":72,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><defs><linearGradient id=\"bonga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ff8a5b\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"70\" rx=\"8\" fill=\"url(#bonga)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"36\" r=\"12\" fill=\"#253959\"/><text x=\"36\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bóng</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><defs><linearGradient id=\"bongb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd23a\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"70\" rx=\"8\" fill=\"url(#bongb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"36\" r=\"12\" fill=\"#fff8e8\"/><text x=\"36\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bóng</text></svg>"]},"@cong":{"w":48,"h":72,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"72\" viewBox=\"0 0 48 72\"><defs><linearGradient id=\"conga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#90a4ae\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"70\" rx=\"8\" fill=\"url(#conga)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"36\" r=\"8\" fill=\"#253959\"/><text x=\"24\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Công tắc</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"72\" viewBox=\"0 0 48 72\"><defs><linearGradient id=\"congb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#fdd835\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"70\" rx=\"8\" fill=\"url(#congb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"36\" r=\"8\" fill=\"#fff8e8\"/><text x=\"24\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Công tắc</text></svg>"]},"@giay":{"w":70,"h":80,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"80\" viewBox=\"0 0 70 80\"><defs><linearGradient id=\"giaya\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#fffde7\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"78\" rx=\"8\" fill=\"url(#giaya)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"40\" r=\"12\" fill=\"#253959\"/><text x=\"35\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giấy</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"80\" viewBox=\"0 0 70 80\"><defs><linearGradient id=\"giayb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#90a4ae\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"78\" rx=\"8\" fill=\"url(#giayb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"40\" r=\"12\" fill=\"#fff8e8\"/><text x=\"35\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giấy</text></svg>"]},"@hoa":{"w":80,"h":80,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><defs><linearGradient id=\"hoaa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ff8fab\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"78\" height=\"78\" rx=\"8\" fill=\"url(#hoaa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#253959\"/><text x=\"40\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hoa</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><defs><linearGradient id=\"hoab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e53935\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"78\" height=\"78\" rx=\"8\" fill=\"url(#hoab)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#fff8e8\"/><text x=\"40\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hoa</text></svg>"]},"@hop":{"w":64,"h":72,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"72\" viewBox=\"0 0 64 72\"><defs><linearGradient id=\"hopa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#8d6e63\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"70\" rx=\"8\" fill=\"url(#hopa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"36\" r=\"11\" fill=\"#253959\"/><text x=\"32\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hòm</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"72\" viewBox=\"0 0 64 72\"><defs><linearGradient id=\"hopb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#5d4037\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"70\" rx=\"8\" fill=\"url(#hopb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"36\" r=\"11\" fill=\"#fff8e8\"/><text x=\"32\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hòm</text></svg>"]},"@la":{"w":96,"h":52,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"52\" viewBox=\"0 0 96 52\"><defs><linearGradient id=\"laa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#3cb371\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"94\" height=\"50\" rx=\"8\" fill=\"url(#laa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"26\" r=\"9\" fill=\"#253959\"/><text x=\"48\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Lá sen</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"52\" viewBox=\"0 0 96 52\"><defs><linearGradient id=\"lab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#1b7a4a\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"94\" height=\"50\" rx=\"8\" fill=\"url(#lab)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"26\" r=\"9\" fill=\"#fff8e8\"/><text x=\"48\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Lá sen</text></svg>"]},"@nuoc":{"w":48,"h":64,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"64\" viewBox=\"0 0 48 64\"><defs><linearGradient id=\"nuoca\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#4fc3f7\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"62\" rx=\"8\" fill=\"url(#nuoca)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"32\" r=\"8\" fill=\"#253959\"/><text x=\"24\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giọt nước</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"64\" viewBox=\"0 0 48 64\"><defs><linearGradient id=\"nuocb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#0277bd\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"62\" rx=\"8\" fill=\"url(#nuocb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"32\" r=\"8\" fill=\"#fff8e8\"/><text x=\"24\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giọt nước</text></svg>"]},"@phao":{"w":56,"h":88,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"88\" viewBox=\"0 0 56 88\"><defs><linearGradient id=\"phaoa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ff8a65\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"86\" rx=\"8\" fill=\"url(#phaoa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"44\" r=\"9\" fill=\"#253959\"/><text x=\"28\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Phao</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"88\" viewBox=\"0 0 56 88\"><defs><linearGradient id=\"phaob\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ef6c00\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"86\" rx=\"8\" fill=\"url(#phaob)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"44\" r=\"9\" fill=\"#fff8e8\"/><text x=\"28\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Phao</text></svg>"]},"@qua":{"w":56,"h":56,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"56\" viewBox=\"0 0 56 56\"><defs><linearGradient id=\"quaa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e53935\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"54\" rx=\"8\" fill=\"url(#quaa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"28\" r=\"9\" fill=\"#253959\"/><text x=\"28\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Quả</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"56\" viewBox=\"0 0 56 56\"><defs><linearGradient id=\"quab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"54\" rx=\"8\" fill=\"url(#quab)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"28\" r=\"9\" fill=\"#fff8e8\"/><text x=\"28\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Quả</text></svg>"]},"@sach":{"w":70,"h":90,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"90\" viewBox=\"0 0 70 90\"><defs><linearGradient id=\"sacha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#a1887f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"88\" rx=\"8\" fill=\"url(#sacha)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"45\" r=\"12\" fill=\"#253959\"/><text x=\"35\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Sách</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"90\" viewBox=\"0 0 70 90\"><defs><linearGradient id=\"sachb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#5d4037\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"88\" rx=\"8\" fill=\"url(#sachb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"45\" r=\"12\" fill=\"#fff8e8\"/><text x=\"35\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Sách</text></svg>"]},"@tem":{"w":56,"h":40,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"40\" viewBox=\"0 0 56 40\"><defs><linearGradient id=\"tema\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"38\" rx=\"8\" fill=\"url(#tema)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"20\" r=\"7\" fill=\"#253959\"/><text x=\"28\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Tem</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"40\" viewBox=\"0 0 56 40\"><defs><linearGradient id=\"temb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f57c00\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"38\" rx=\"8\" fill=\"url(#temb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"20\" r=\"7\" fill=\"#fff8e8\"/><text x=\"28\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Tem</text></svg>"]},"@trong-nhac":{"w":100,"h":70,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"70\" viewBox=\"0 0 100 70\"><defs><linearGradient id=\"trong-nhaca\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#c62828\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"98\" height=\"68\" rx=\"8\" fill=\"url(#trong-nhaca)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"35\" r=\"12\" fill=\"#253959\"/><text x=\"50\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Trống</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"70\" viewBox=\"0 0 100 70\"><defs><linearGradient id=\"trong-nhacb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"98\" height=\"68\" rx=\"8\" fill=\"url(#trong-nhacb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"35\" r=\"12\" fill=\"#fff8e8\"/><text x=\"50\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Trống</text></svg>"]}};
+const standIns = {"@ban":{"w":120,"h":64,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"64\" viewBox=\"0 0 120 64\"><defs><linearGradient id=\"bana\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#d7ccc8\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"118\" height=\"62\" rx=\"8\" fill=\"url(#bana)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"32\" r=\"11\" fill=\"#253959\"/><text x=\"60\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bàn</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"64\" viewBox=\"0 0 120 64\"><defs><linearGradient id=\"banb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#8d6e63\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"118\" height=\"62\" rx=\"8\" fill=\"url(#banb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"32\" r=\"11\" fill=\"#fff8e8\"/><text x=\"60\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bàn</text></svg>"]},"@banh":{"w":72,"h":56,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"56\" viewBox=\"0 0 72 56\"><defs><linearGradient id=\"banha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"54\" rx=\"8\" fill=\"url(#banha)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"28\" r=\"9\" fill=\"#253959\"/><text x=\"36\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bánh</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"56\" viewBox=\"0 0 72 56\"><defs><linearGradient id=\"banhb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f4a261\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"54\" rx=\"8\" fill=\"url(#banhb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"28\" r=\"9\" fill=\"#fff8e8\"/><text x=\"36\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bánh</text></svg>"]},"@binh":{"w":64,"h":90,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"90\" viewBox=\"0 0 64 90\"><defs><linearGradient id=\"binha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#4fc3f7\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"88\" rx=\"8\" fill=\"url(#binha)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"45\" r=\"11\" fill=\"#253959\"/><text x=\"32\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bình</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"90\" viewBox=\"0 0 64 90\"><defs><linearGradient id=\"binhb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#01579b\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"88\" rx=\"8\" fill=\"url(#binhb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"45\" r=\"11\" fill=\"#fff8e8\"/><text x=\"32\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bình</text></svg>"]},"@bong":{"w":72,"h":72,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><defs><linearGradient id=\"bonga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ff8a5b\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"70\" rx=\"8\" fill=\"url(#bonga)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"36\" r=\"12\" fill=\"#253959\"/><text x=\"36\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bóng</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\" viewBox=\"0 0 72 72\"><defs><linearGradient id=\"bongb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd23a\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"70\" height=\"70\" rx=\"8\" fill=\"url(#bongb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"36\" r=\"12\" fill=\"#fff8e8\"/><text x=\"36\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Bóng</text></svg>"]},"@cong":{"w":48,"h":72,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"72\" viewBox=\"0 0 48 72\"><defs><linearGradient id=\"conga\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#90a4ae\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"70\" rx=\"8\" fill=\"url(#conga)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"36\" r=\"8\" fill=\"#253959\"/><text x=\"24\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Công tắc</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"72\" viewBox=\"0 0 48 72\"><defs><linearGradient id=\"congb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#fdd835\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"70\" rx=\"8\" fill=\"url(#congb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"36\" r=\"8\" fill=\"#fff8e8\"/><text x=\"24\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Công tắc</text></svg>"]},"@giay":{"w":70,"h":80,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"80\" viewBox=\"0 0 70 80\"><defs><linearGradient id=\"giaya\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#fffde7\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"78\" rx=\"8\" fill=\"url(#giaya)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"40\" r=\"12\" fill=\"#253959\"/><text x=\"35\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giấy</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"80\" viewBox=\"0 0 70 80\"><defs><linearGradient id=\"giayb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#90a4ae\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"78\" rx=\"8\" fill=\"url(#giayb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"40\" r=\"12\" fill=\"#fff8e8\"/><text x=\"35\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giấy</text></svg>"]},"@hoa":{"w":80,"h":80,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><defs><linearGradient id=\"hoaa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ff8fab\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"78\" height=\"78\" rx=\"8\" fill=\"url(#hoaa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#253959\"/><text x=\"40\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hoa</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><defs><linearGradient id=\"hoab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e53935\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"78\" height=\"78\" rx=\"8\" fill=\"url(#hoab)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#fff8e8\"/><text x=\"40\" y=\"74\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hoa</text></svg>"]},"@hop":{"w":64,"h":72,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"72\" viewBox=\"0 0 64 72\"><defs><linearGradient id=\"hopa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#8d6e63\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"70\" rx=\"8\" fill=\"url(#hopa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"36\" r=\"11\" fill=\"#253959\"/><text x=\"32\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hòm</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"72\" viewBox=\"0 0 64 72\"><defs><linearGradient id=\"hopb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#5d4037\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"62\" height=\"70\" rx=\"8\" fill=\"url(#hopb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"36\" r=\"11\" fill=\"#fff8e8\"/><text x=\"32\" y=\"66\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Hòm</text></svg>"]},"@la":{"w":96,"h":52,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"52\" viewBox=\"0 0 96 52\"><defs><linearGradient id=\"laa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#3cb371\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"94\" height=\"50\" rx=\"8\" fill=\"url(#laa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"26\" r=\"9\" fill=\"#253959\"/><text x=\"48\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Lá sen</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"52\" viewBox=\"0 0 96 52\"><defs><linearGradient id=\"lab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#1b7a4a\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"94\" height=\"50\" rx=\"8\" fill=\"url(#lab)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"26\" r=\"9\" fill=\"#fff8e8\"/><text x=\"48\" y=\"46\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Lá sen</text></svg>"]},"@nuoc":{"w":48,"h":64,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"64\" viewBox=\"0 0 48 64\"><defs><linearGradient id=\"nuoca\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#4fc3f7\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"62\" rx=\"8\" fill=\"url(#nuoca)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"32\" r=\"8\" fill=\"#253959\"/><text x=\"24\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giọt nước</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"64\" viewBox=\"0 0 48 64\"><defs><linearGradient id=\"nuocb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#0277bd\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"46\" height=\"62\" rx=\"8\" fill=\"url(#nuocb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"32\" r=\"8\" fill=\"#fff8e8\"/><text x=\"24\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Giọt nước</text></svg>"]},"@phao":{"w":56,"h":88,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"88\" viewBox=\"0 0 56 88\"><defs><linearGradient id=\"phaoa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ff8a65\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"86\" rx=\"8\" fill=\"url(#phaoa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"44\" r=\"9\" fill=\"#253959\"/><text x=\"28\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Phao</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"88\" viewBox=\"0 0 56 88\"><defs><linearGradient id=\"phaob\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ef6c00\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"86\" rx=\"8\" fill=\"url(#phaob)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"44\" r=\"9\" fill=\"#fff8e8\"/><text x=\"28\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Phao</text></svg>"]},"@qua":{"w":56,"h":56,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"56\" viewBox=\"0 0 56 56\"><defs><linearGradient id=\"quaa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e53935\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"54\" rx=\"8\" fill=\"url(#quaa)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"28\" r=\"9\" fill=\"#253959\"/><text x=\"28\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Quả</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"56\" viewBox=\"0 0 56 56\"><defs><linearGradient id=\"quab\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"54\" rx=\"8\" fill=\"url(#quab)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"28\" r=\"9\" fill=\"#fff8e8\"/><text x=\"28\" y=\"50\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Quả</text></svg>"]},"@sach":{"w":70,"h":90,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"90\" viewBox=\"0 0 70 90\"><defs><linearGradient id=\"sacha\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#a1887f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"88\" rx=\"8\" fill=\"url(#sacha)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"45\" r=\"12\" fill=\"#253959\"/><text x=\"35\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Sách</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"70\" height=\"90\" viewBox=\"0 0 70 90\"><defs><linearGradient id=\"sachb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#5d4037\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"68\" height=\"88\" rx=\"8\" fill=\"url(#sachb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"35\" cy=\"45\" r=\"12\" fill=\"#fff8e8\"/><text x=\"35\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Sách</text></svg>"]},"@tem":{"w":56,"h":40,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"40\" viewBox=\"0 0 56 40\"><defs><linearGradient id=\"tema\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"38\" rx=\"8\" fill=\"url(#tema)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"20\" r=\"7\" fill=\"#253959\"/><text x=\"28\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Tem</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"40\" viewBox=\"0 0 56 40\"><defs><linearGradient id=\"temb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f57c00\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"54\" height=\"38\" rx=\"8\" fill=\"url(#temb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"28\" cy=\"20\" r=\"7\" fill=\"#fff8e8\"/><text x=\"28\" y=\"34\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Tem</text></svg>"]},"@thuoc":{"w":96,"h":28,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"28\" viewBox=\"0 0 96 28\"><defs><linearGradient id=\"thuoca\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffe082\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"94\" height=\"26\" rx=\"8\" fill=\"url(#thuoca)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"14\" r=\"6\" fill=\"#253959\"/><text x=\"48\" y=\"22\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Thước</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"28\" viewBox=\"0 0 96 28\"><defs><linearGradient id=\"thuocb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f9a825\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"94\" height=\"26\" rx=\"8\" fill=\"url(#thuocb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"14\" r=\"6\" fill=\"#fff8e8\"/><text x=\"48\" y=\"22\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Thước</text></svg>"]},"@trong-nhac":{"w":100,"h":70,"poses":["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"70\" viewBox=\"0 0 100 70\"><defs><linearGradient id=\"trong-nhaca\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#c62828\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"98\" height=\"68\" rx=\"8\" fill=\"url(#trong-nhaca)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"35\" r=\"12\" fill=\"#253959\"/><text x=\"50\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Trống</text></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"70\" viewBox=\"0 0 100 70\"><defs><linearGradient id=\"trong-nhacb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#ffd54f\"/></linearGradient></defs><rect x=\"1\" y=\"1\" width=\"98\" height=\"68\" rx=\"8\" fill=\"url(#trong-nhacb)\" stroke=\"#253959\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"35\" r=\"12\" fill=\"#fff8e8\"/><text x=\"50\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-family=\"sans-serif\" fill=\"#253959\">Trống</text></svg>"]}};
 for (const [code, obj] of Object.entries(standIns))
   obj.poses.forEach((art, i) => {
     pixarCache['do-hoa/pixar3d/dot-2/' + code.slice(1) + '-' + (i + 1) + '.svg'] = art;
@@ -1949,6 +1949,223 @@ const dotTwoLessons = [
     ],
     "color": false,
     "control": "Đánh dấu đường đi"
+  },
+  {
+    "id": "S412",
+    "index": 8,
+    "n": 11,
+    "batch": 2,
+    "title": "Một gang tay",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Đơn vị đo"
+    ],
+    "goal": "Đặt gang tay, lặp các gang liền nhau dọc cạnh bàn.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bạn đồng hành",
+      "Thước",
+      "Bàn"
+    ],
+    "color": false,
+    "control": "Đặt gang tay"
+  },
+  {
+    "id": "S419",
+    "index": 8,
+    "n": 11,
+    "batch": 2,
+    "title": "Ngày khô",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Bay hơi"
+    ],
+    "goal": "Chọn trời nắng, mỗi giờ lấy đi một giọt khỏi mặt lá.",
+    "actors": [
+      "Mặt Trời",
+      "Mầm cây",
+      "Giọt nước"
+    ],
+    "color": false,
+    "control": "Chọn trời nắng"
+  },
+  {
+    "id": "S426",
+    "index": 8,
+    "n": 11,
+    "batch": 2,
+    "title": "Bên nào nhiều",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Ghép đôi"
+    ],
+    "goal": "Chia quả sang hai bên, ghép từng đôi đối diện trước khi đếm lẻ.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bạn đồng hành",
+      "Quả"
+    ],
+    "color": false,
+    "control": "Chia quả sang hai bên"
+  },
+  {
+    "id": "S434",
+    "index": 8,
+    "n": 11,
+    "batch": 2,
+    "title": "Cột cao thấp",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Biểu đồ cột"
+    ],
+    "goal": "Kéo thẻ số, chọn một ô ứng với mấy bạn rồi dựng cột từ cùng vạch gốc.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bút vẽ",
+      "Thẻ số",
+      "Đồng hồ"
+    ],
+    "color": false,
+    "control": "Kéo thẻ số"
+  },
+  {
+    "id": "S444",
+    "index": 8,
+    "n": 11,
+    "batch": 2,
+    "title": "Bản đồ lớp",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Sơ đồ"
+    ],
+    "goal": "Kéo bàn, đổi kích thước theo ô và chừa một lối từ cửa tới từng dãy.",
+    "actors": [
+      "Bạn nhỏ",
+      "Rô-bốt",
+      "Trường học",
+      "Thước",
+      "Bàn"
+    ],
+    "color": false,
+    "control": "Kéo bàn"
+  },
+  {
+    "id": "S462",
+    "index": 9,
+    "n": 11,
+    "batch": 2,
+    "title": "Chạm đích",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Số bước"
+    ],
+    "goal": "Bấm cờ, Rùa đếm số bước cố định để Thỏ vượt vạch.",
+    "actors": [
+      "Thỏ",
+      "Rùa",
+      "Vạch đích"
+    ],
+    "color": false,
+    "control": "Bấm cờ"
+  },
+  {
+    "id": "S472",
+    "index": 9,
+    "n": 11,
+    "batch": 2,
+    "title": "Giỏ nhẹ hơn",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Chênh cân"
+    ],
+    "goal": "Chọn quả, chuyển một quả để chênh cân hai giỏ nhỏ đi.",
+    "actors": [
+      "Giỏ sao",
+      "Bạn nhỏ",
+      "Quả"
+    ],
+    "color": false,
+    "control": "Chọn quả"
+  },
+  {
+    "id": "S482",
+    "index": 9,
+    "n": 11,
+    "batch": 2,
+    "title": "Đường có chắn",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Đường thay thế"
+    ],
+    "goal": "Chọn đường, gặp chắn phải chờ tới giờ mở hoặc đi đường phụ.",
+    "actors": [
+      "Xe nhỏ",
+      "Rô-bốt",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Chọn đường"
+  },
+  {
+    "id": "S491",
+    "index": 9,
+    "n": 11,
+    "batch": 2,
+    "title": "Sóng êm",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Dãy liên tục"
+    ],
+    "goal": "Chọn giới hạn sóng, tìm dãy lần đo liên tiếp dao động trong khoảng cho phép.",
+    "actors": [
+      "Thuyền buồm",
+      "Cá",
+      "Đồng hồ",
+      "Phao"
+    ],
+    "color": false,
+    "control": "Chọn giới hạn sóng"
+  },
+  {
+    "id": "S498",
+    "index": 9,
+    "n": 11,
+    "batch": 2,
+    "title": "Xe đưa đón",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Ghép tuyến"
+    ],
+    "goal": "Chọn điểm đón, thử ghép các điểm gần nhau nhưng không để quá chỗ hay trễ giờ.",
+    "actors": [
+      "Bạn nhỏ",
+      "Xe nhỏ",
+      "Đồng hồ",
+      "Thẻ số",
+      "Trạm nghỉ"
+    ],
+    "color": false,
+    "control": "Chọn điểm đón"
   }
 ];
 for (const lesson of dotTwoLessons) catalog.push(lesson);
@@ -2728,6 +2945,93 @@ Object.assign(pixarArt, {
       "@co"
     ],
     "san-truong"
+  ],
+  "S412": [
+    [
+      "ban-nho",
+      "ban-dong-hanh",
+      "@thuoc",
+      "@ban"
+    ],
+    "lop-hoc"
+  ],
+  "S419": [
+    [
+      "mat-troi",
+      "mam-cay",
+      "@nuoc"
+    ],
+    "khu-vuon"
+  ],
+  "S426": [
+    [
+      "ban-nho",
+      "ban-dong-hanh",
+      "@qua"
+    ],
+    "san-choi"
+  ],
+  "S434": [
+    [
+      "ban-nho",
+      "but-ve",
+      "the-so",
+      "dong-ho"
+    ],
+    "bang-lop-hoc"
+  ],
+  "S444": [
+    [
+      "ban-nho",
+      "ro-bot-nho",
+      "@truong",
+      "@thuoc",
+      "@ban"
+    ],
+    "lop-hoc"
+  ],
+  "S462": [
+    [
+      "tho",
+      "rua",
+      "@dich"
+    ],
+    "san-truong"
+  ],
+  "S472": [
+    [
+      "gio-sao",
+      "ban-nho",
+      "@qua"
+    ],
+    "san-choi"
+  ],
+  "S482": [
+    [
+      "xe-nho",
+      "ro-bot-nho",
+      "@moc"
+    ],
+    "duong-pho"
+  ],
+  "S491": [
+    [
+      "thuyen-buom",
+      "ca",
+      "dong-ho",
+      "@phao"
+    ],
+    "ao-sen"
+  ],
+  "S498": [
+    [
+      "ban-nho",
+      "xe-nho",
+      "dong-ho",
+      "the-so",
+      "@tram"
+    ],
+    "nha-ga"
   ]
 });
 Object.assign(criteria, {
@@ -3360,5 +3664,75 @@ Object.assign(criteria, {
     "Số cờ khớp số ngã sai",
     "Cung đường về · sửa một ngã sai",
     "Đổi một ngã sai thành ngã đúng để bớt một cờ."
+  ],
+  "S412": [
+    "Ba gang trọn được đếm dọc cạnh bàn",
+    "Phần còn lại ngắn hơn một gang",
+    "Lời nói ghi đúng số gang trọn",
+    "Một gang tay · bớt một gang",
+    "Đổi số gang lặp từ 3 thành 2 để phần dư dài hơn."
+  ],
+  "S419": [
+    "Mỗi giờ lấy đi đúng một giọt",
+    "Lá khô hẳn khi không còn giọt",
+    "Giờ đọc được là lúc giọt cuối biến mất",
+    "Ngày khô · quên lấy giọt",
+    "Đổi giọt mỗi giờ từ âm 1 thành 0 để lá không khô."
+  ],
+  "S426": [
+    "Mỗi đôi lấy một quả mỗi bên",
+    "Bên nhiều hơn là bên còn quả lẻ",
+    "Hai bên bằng nhau thì không bên nào thừa",
+    "Bên nào nhiều · san đều hai bên",
+    "Đổi bên trái từ 5 thành 3 để hai bên hết quả lẻ."
+  ],
+  "S434": [
+    "Hai cột được dựng từ cùng một ô",
+    "Độ chênh là phần cột cao hơn cột thấp",
+    "Cộng chênh với cột thấp thì khớp cột cao",
+    "Cột cao thấp · hạ ô",
+    "Đổi số bạn mỗi ô từ 2 thành 1 để hai cột thấp đi."
+  ],
+  "S444": [
+    "Dãy bị chặn được ghi lại",
+    "Số ghế thiếu bằng số dãy chặn nhân số ghế mỗi dãy",
+    "Cửa bị chặn thì mọi ghế đều không có lối ra",
+    "Bản đồ lớp · đóng một lối",
+    "Đổi lối mở đầu từ 0 thành 1 để cửa bị chặn và thêm ghế kẹt."
+  ],
+  "S462": [
+    "Quãng đi bằng số bước nhân chiều dài mỗi bước",
+    "Đoạn vượt quá là phần qua mốc 100",
+    "Rùa đổi dáng khi Thỏ tới vạch",
+    "Chạm đích · dài thêm một bước",
+    "Đổi mỗi bước từ 30 thành 40 để đoạn vượt quá dài hơn."
+  ],
+  "S472": [
+    "Quả chuyển làm một giỏ nhẹ và giỏ kia nặng thêm",
+    "Độ lệch mới nhỏ hơn thì quả đó nên chuyển",
+    "Quả quá nặng làm hai giỏ lệch thêm",
+    "Giỏ nhẹ hơn · chuyển quả nặng hơn",
+    "Đổi quả chuyển từ 2 thành 6 để độ lệch mới lớn hơn."
+  ],
+  "S482": [
+    "Thời gian đi là tổng các đoạn",
+    "Thời gian chờ được cộng thêm vào đường đang chắn",
+    "Đường phụ ngắn hơn thì xe đi vòng",
+    "Đường có chắn · đường phụ dài hơn",
+    "Đổi đường phụ từ 11 thành 16 để chờ ngắn hơn đi vòng."
+  ],
+  "S491": [
+    "Lần đo trong giới hạn được nối vào đoạn êm",
+    "Lần đo vượt giới hạn làm đoạn đang nối về không",
+    "Đoạn dài nhất giữ lại lần đo đầu của nó",
+    "Sóng êm · siết sóng",
+    "Đổi giới hạn sóng từ 2 thành 1 để đoạn êm dài nhất ngắn lại."
+  ],
+  "S498": [
+    "Điểm kịp giờ và còn ghế thì khách lên xe",
+    "Điểm trễ giờ không được đón",
+    "Số ghế còn cộng số khách đã lên thì khớp số chỗ",
+    "Xe đưa đón · siết giờ đón",
+    "Đổi hạn từ 10 thành 5 để điểm giữa bị trễ."
   ]
 });
