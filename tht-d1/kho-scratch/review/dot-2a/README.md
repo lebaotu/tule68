@@ -11,9 +11,9 @@ Nhánh `grok/kho-scratch-dot-2a`. Mốc bài: lô 1 `f547f87`, lô 2 `0ff82c01f7
 | 1. Tệp và tài nguyên | VM nạp và chạy 150 bài sau khi gộp. Khung cảnh 0 của 150 bài khớp `frames.js`. Giữ 70 mã và 88 SVG đã duyệt. Mười hai vật tạm nằm ở bảng riêng, không đưa vào `objects`. |
 | 2. Cảnh mẫu | Cảnh mẫu của 50 bài để trống lệnh học sinh. Khối đáp án chỉ có ở bản hoàn chỉnh. Ba bài ráp lại từ cảnh mẫu bằng Scratch Blocks. |
 | 3. Dựng theo từng bước | Mỗi bài có 4–10 bước, mỗi tập lệnh một bước. Ráp độc lập S011, S061, S067 trong `tests/student_blocks.py`, không lấy khối từ tệp đáp án. Công thức S001, S051, S201 của Đợt 1b vẫn còn. |
-| 4. Kết quả và cờ xanh | 150 bài, 1125 điều kiện sau khi sửa tương tác lô 3, mỗi bài ít nhất 3. Năm mươi bài mới có 767 điều kiện và 2019 khối không tính bóng. Bản hoàn chỉnh chạy hai lượt trên cùng VM. GUI đặt lại khớp vị trí sau cờ. |
+| 4. Kết quả và cờ xanh | 150 bài, 1304 điều kiện sau khi sửa tương tác lô 4, mỗi bài ít nhất 3. Năm mươi bài mới có 946 điều kiện và 2047 khối không tính bóng. Bản hoàn chỉnh chạy hai lượt trên cùng VM. GUI đặt lại khớp vị trí sau cờ. |
 | 5. Phản hồi sau cờ | `quiet` rỗng. Cả 150 bài có lời nói, chuyển động hoặc biến đổi trong cửa sổ đầu của VM. |
-| 6. Chơi trên sân khấu | 30 bài lô 1–3 đã kiểm lại trên Scratch GUI 5.3.0 sau khi sửa tương tác. Bài kéo hoặc chọn có hai kết quả và một phản hồi sai. 20 bài lô 4–5 chưa rà thao tác. Ảnh kết thúc của đợt đầu nằm trong [san-khau.jpg](san-khau.jpg). |
+| 6. Chơi trên sân khấu | 40 bài lô 1–4 đã kiểm lại trên Scratch GUI 5.3.0 sau khi sửa tương tác. Bài kéo hoặc chọn có hai kết quả và một phản hồi sai. 10 bài lô 5 chưa rà thao tác. Ảnh kết thúc của đợt đầu nằm trong [san-khau.jpg](san-khau.jpg). |
 | 7. Tìm lỗi | 198 lỗi cài sẵn đều làm hỏng ít nhất một điều kiện khi tách riêng. Khôi phục khối thì tập lệnh và kết quả VM trở lại đúng. Năm mươi bài mới mỗi bài một lỗi. |
 | 8. Kích thước và vật thể | `weak` rỗng trên `node test.cjs` không có `--sample`. Ngưỡng khối và số vai giữ nguyên. Đối chiếu tên vai và mã `@` với kế hoạch. |
 | 9. Độ khác biệt | `repeated` rỗng trên cả 150 bài. Mỗi bài có hướng dẫn và hai thử thách. Bộ quét từ cấm và lỗi chính tả trên các tệp nguồn trả về sạch. |
@@ -36,6 +36,10 @@ Mốc `9c50d3bab1b24053127d69e802f34cff3c758538`. Bảy bài có thao tác thậ
 ## Sửa tương tác · lô 3
 
 Mốc `cc322a98e30f76c90bed4ce9e48fbdd1b2cc853c`. Bảy bài có thao tác thật: S218 kéo thẻ, S224 chọn số giây, S233 chọn số nhân, S261 kéo đèn, S274 dán tem, S283 chỉnh độ ẩm, S293 chọn chế độ. Mỗi bài thử hai thao tác ra hai kết quả và một phản hồi sai. S211, S243, S268 vẫn một lần bấm. `node test.cjs` 150 bài, 1125 điều kiện, `bugCount` 198. Năm mươi bài mới có 767 điều kiện và 2019 khối không tính bóng. Phiếu nhóm 5–6 in lại đủ 40 trang tại `/tmp/dot2-print-lot3/chromium-dot2-{light,dark}-{4,5}.pdf`. GUI 10 bài, ảnh đầu / giữa / cuối của bài kéo hoặc chạm tại `/tmp/dot2-stage-lot3/`. Ráp S011, S061, S067 từ lô 1, không ráp lại ở lô này. Thẻ số S283 chuyển từ (-150, 80) xuống (150, -70) vì bảng biến che vùng chạm; giữ mã, kích thước 36 và tâm. S218 bỏ bước vẽ ba hàng vì mức 2 hết 28 khối; thỏ vẫn đọc tổng. S261 bỏ đổi viền vì 15 khối dùng cho kéo và kiểm khoảng cách. S293 bỏ nhánh chết khi chế lớn hơn 1 để phiếu giáo viên vừa một A4; Trời, Người và Tay là danh sách sẵn. Chưa sửa 20 bài lô 4 và lô 5. Chưa kiểm WebKitGTK, màn hình chạm vật lý, loa và máy in giấy.
+
+## Sửa tương tác · lô 4
+
+Mốc `913d92ae6dabdd42f90fd2a10114617bbeb9af42`. Chín bài có thao tác thật: S311 chọn lá hoặc cá, S321 kéo bóng, S328 kéo giỏ, S337 chọn làn rồi thỏ, S343 chọn đồng hồ hoặc cá, S371 chọn màu ngọc, S379 chọn ngọc hoặc giọt, S387 chọn nhánh, S393 chọn đúng hoặc sai. Mỗi bài thử hai thao tác ra hai kết quả và một phản hồi sai. S361 vẫn một lần bấm. `node test.cjs` 150 bài, 1304 điều kiện, `bugCount` 198. Năm mươi bài mới có 946 điều kiện và 2047 khối không tính bóng. Phiếu nhóm 7–8 in lại đủ 40 trang tại `/tmp/dot2-print-lot4/chromium-dot2-{light,dark}-{6,7}.pdf`. GUI 10 bài, ảnh đầu / giữa / cuối của bài kéo hoặc chọn tại `/tmp/dot2-stage-lot4/`. Ráp S011, S061, S067 từ lô 1, không ráp lại ở lô này. S311 không có lời nhắc thứ ba vì mức 1 đúng 15 khối; bấm cá là phản hồi sai. S321 dùng kéo thả vì không thử được cú chạm giữa lúc bóng đang chạy; mỗi lượt một lần thả. S337 dùng phiếu dày `dense` để giáo viên vừa một A4, không hạ ngưỡng. S343 bỏ cờ rỗng của lá sen để phiếu vừa trang. S393 tách bước leo sang thông điệp riêng để phiếu vừa trang. Vật thể tạm giữ mã, kích thước, tâm và vùng chạm. Chưa sửa 10 bài lô 5. Chưa kiểm WebKitGTK, màn hình chạm vật lý, loa và máy in giấy.
 
 ## Năm mươi bài
 
@@ -73,16 +77,16 @@ Cột khối không tính khối bóng. Cột điều kiện là số khóa VM c
 | S274 | 44 | 33 |
 | S283 | 52 | 37 |
 | S293 | 67 | 38 |
-| S311 | 14 | 7 |
-| S321 | 28 | 8 |
-| S328 | 34 | 10 |
-| S337 | 45 | 12 |
-| S343 | 68 | 10 |
+| S311 | 15 | 14 |
+| S321 | 28 | 27 |
+| S328 | 43 | 36 |
+| S337 | 56 | 36 |
+| S343 | 76 | 30 |
 | S361 | 14 | 5 |
-| S371 | 28 | 7 |
-| S379 | 42 | 9 |
-| S387 | 43 | 11 |
-| S393 | 62 | 13 |
+| S371 | 27 | 24 |
+| S379 | 28 | 27 |
+| S387 | 51 | 33 |
+| S393 | 68 | 39 |
 | S411 | 15 | 5 |
 | S418 | 26 | 8 |
 | S425 | 28 | 8 |
