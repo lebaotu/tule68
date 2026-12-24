@@ -1085,6 +1085,222 @@ const dotTwoLessons = [
     ],
     "color": false,
     "control": "Chọn lớp và tiết"
+  },
+  {
+    "id": "S012",
+    "index": 0,
+    "n": 11,
+    "batch": 2,
+    "title": "Bóng đôi",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Đối xứng"
+    ],
+    "goal": "Kéo Chim sẻ, Bướm giữ cùng độ cao ở phía đối diện.",
+    "actors": [
+      "Chim sẻ",
+      "Bướm",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Kéo Chim sẻ"
+  },
+  {
+    "id": "S018",
+    "index": 0,
+    "n": 11,
+    "batch": 2,
+    "title": "Tan học",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Hai hướng"
+    ],
+    "goal": "Bấm cổng, hai bạn tỏa về hai mép khác nhau.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bạn đồng hành",
+      "Trường học"
+    ],
+    "color": false,
+    "control": "Bấm cổng"
+  },
+  {
+    "id": "S025",
+    "index": 0,
+    "n": 11,
+    "batch": 2,
+    "title": "Bóng bật",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Bật tường"
+    ],
+    "goal": "Chọn hướng bóng, chạm tường thì đổi riêng chiều ngang.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bóng",
+      "Bạn đồng hành"
+    ],
+    "color": false,
+    "control": "Chọn hướng bóng"
+  },
+  {
+    "id": "S034",
+    "index": 0,
+    "n": 11,
+    "batch": 2,
+    "title": "Phố cấm",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Quay lui"
+    ],
+    "goal": "Chặn một phố, xe lùi về ngã rẽ gần nhất và đi vòng.",
+    "actors": [
+      "Xe nhỏ",
+      "Rô-bốt",
+      "Thẻ số",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Chặn một phố"
+  },
+  {
+    "id": "S044",
+    "index": 0,
+    "n": 11,
+    "batch": 2,
+    "title": "Hình phản chiếu",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Đối xứng tâm"
+    ],
+    "goal": "Kéo ba đỉnh, mỗi đỉnh có ảnh đối diện qua cùng một tâm.",
+    "actors": [
+      "Chim sẻ",
+      "Bướm",
+      "Thẻ số",
+      "Đồng hồ",
+      "Mốc vàng"
+    ],
+    "color": false,
+    "control": "Kéo ba đỉnh"
+  },
+  {
+    "id": "S062",
+    "index": 1,
+    "n": 11,
+    "batch": 2,
+    "title": "Trang đầu",
+    "level": 1,
+    "grade": 4,
+    "time": 18,
+    "topics": [
+      "Hiện chữ"
+    ],
+    "goal": "Mở sách, chữ hiện theo thứ tự đọc từ trái qua phải.",
+    "actors": [
+      "Cú",
+      "Bạn nhỏ",
+      "Sách"
+    ],
+    "color": false,
+    "control": "Mở sách"
+  },
+  {
+    "id": "S068",
+    "index": 1,
+    "n": 11,
+    "batch": 2,
+    "title": "Lời xin lỗi",
+    "level": 2,
+    "grade": 4,
+    "time": 25,
+    "topics": [
+      "Lời thoại"
+    ],
+    "goal": "Chọn lời xin lỗi, bạn chỉ mỉm cười khi nghe lời nhận trách nhiệm.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bạn đồng hành",
+      "Lá thư"
+    ],
+    "color": false,
+    "control": "Chọn lời xin lỗi"
+  },
+  {
+    "id": "S075",
+    "index": 1,
+    "n": 11,
+    "batch": 2,
+    "title": "Đốm sáng",
+    "level": 3,
+    "grade": 5,
+    "time": 35,
+    "topics": [
+      "Vùng hiện"
+    ],
+    "goal": "Di đèn, chỉ phần tranh dưới ánh sáng mới hiện.",
+    "actors": [
+      "Đèn",
+      "Cú",
+      "Cửa trăng"
+    ],
+    "color": false,
+    "control": "Di đèn"
+  },
+  {
+    "id": "S084",
+    "index": 1,
+    "n": 11,
+    "batch": 2,
+    "title": "Thư mời hội",
+    "level": 4,
+    "grade": 5,
+    "time": 45,
+    "topics": [
+      "Ghép lời"
+    ],
+    "goal": "Chọn khách, ghép tên khách và giờ vào thư rồi trao tận tay.",
+    "actors": [
+      "Bạn nhỏ",
+      "Bạn đồng hành",
+      "Thẻ số",
+      "Lá thư"
+    ],
+    "color": false,
+    "control": "Chọn khách"
+  },
+  {
+    "id": "S094",
+    "index": 1,
+    "n": 11,
+    "batch": 2,
+    "title": "Tủ truyện",
+    "level": 5,
+    "grade": 5,
+    "time": 60,
+    "topics": [
+      "Lọc danh sách"
+    ],
+    "goal": "Gắn nhãn truyện, lọc theo nhân vật rồi theo kết vui hay buồn.",
+    "actors": [
+      "Cú",
+      "Bạn nhỏ",
+      "Đồng hồ",
+      "Thẻ số",
+      "Sách"
+    ],
+    "color": false,
+    "control": "Gắn nhãn truyện"
   }
 ];
 for (const lesson of dotTwoLessons) catalog.push(lesson);
@@ -1520,6 +1736,92 @@ Object.assign(pixarArt, {
       "@sach"
     ],
     "bang-lop-hoc"
+  ],
+  "S012": [
+    [
+      "chim-se",
+      "buom",
+      "@moc"
+    ],
+    "san-choi"
+  ],
+  "S018": [
+    [
+      "ban-nho",
+      "ban-dong-hanh",
+      "@truong"
+    ],
+    "san-truong"
+  ],
+  "S025": [
+    [
+      "ban-nho",
+      "@bong",
+      "ban-dong-hanh"
+    ],
+    "san-choi"
+  ],
+  "S034": [
+    [
+      "xe-nho",
+      "ro-bot-nho",
+      "the-so",
+      "@moc"
+    ],
+    "duong-pho"
+  ],
+  "S044": [
+    [
+      "chim-se",
+      "buom",
+      "the-so",
+      "dong-ho",
+      "@moc"
+    ],
+    "phong-thi-nghiem"
+  ],
+  "S062": [
+    [
+      "cu",
+      "ban-nho",
+      "@sach"
+    ],
+    "thu-vien"
+  ],
+  "S068": [
+    [
+      "ban-nho",
+      "ban-dong-hanh",
+      "@thu"
+    ],
+    "lop-hoc"
+  ],
+  "S075": [
+    [
+      "den",
+      "cu",
+      "@dem"
+    ],
+    "thanh-pho-dem"
+  ],
+  "S084": [
+    [
+      "ban-nho",
+      "ban-dong-hanh",
+      "the-so",
+      "@thu"
+    ],
+    "lop-hoc"
+  ],
+  "S094": [
+    [
+      "cu",
+      "ban-nho",
+      "dong-ho",
+      "the-so",
+      "@sach"
+    ],
+    "thu-vien"
   ]
 });
 Object.assign(criteria, {
@@ -1872,5 +2174,75 @@ Object.assign(criteria, {
     "Đơn không xếp được thì cần đổi tiết",
     "Xếp lịch phòng máy · phòng còn sáu",
     "Đổi số máy của phòng từ 10 thành 6 để đơn thứ hai không còn chỗ."
+  ],
+  "S012": [
+    "Hai cánh cùng một độ cao",
+    "Hai cánh nằm hai phía của trục",
+    "Hai cánh khép sát trục giữa",
+    "Bóng đôi · lệch độ cao",
+    "Đổi độ cao của Bướm để hai cánh không còn ngang hàng."
+  ],
+  "S018": [
+    "Hai bạn đi về hai mép khác nhau",
+    "Bạn thứ hai ra sau bạn thứ nhất",
+    "Cổng khép khi bạn cuối đã ra",
+    "Tan học · cổng khép sớm",
+    "Bỏ tín hiệu khép cổng để cổng chưa đóng."
+  ],
+  "S025": [
+    "Bóng đi theo hướng đã chọn",
+    "Chạm tường chỉ đổi chiều ngang",
+    "Bạn đón đúng chỗ sau một lần bật",
+    "Bóng bật · hướng quá ngắn",
+    "Đổi bước ngang từ 80 thành 20 để bóng chưa chạm tường."
+  ],
+  "S034": [
+    "Xe lùi về ngã rẽ gần nhất trước phố cấm",
+    "Phố bị chặn được đánh dấu",
+    "Các ngã sau phố cấm tính vào đường vòng",
+    "Phố cấm · chặn quá sớm",
+    "Đổi phố bị chặn từ 7 thành 1 để không còn ngã rẽ phía trước."
+  ],
+  "S044": [
+    "Mỗi đỉnh có ảnh qua cùng một tâm",
+    "Ảnh trùng phép xoay nửa vòng quanh tâm",
+    "Ba đỉnh đều khớp thì hai hình trùng",
+    "Hình phản chiếu · quên đối ngang",
+    "Đổi ảnh ngang thành chính hoành độ gốc để nửa vòng không còn trùng."
+  ],
+  "S062": [
+    "Chữ hiện lần lượt từ trái qua phải",
+    "Đủ số chữ thì mới đọc tựa",
+    "Sách mở khi đã đủ chữ",
+    "Trang đầu · thiếu một chữ",
+    "Đổi số chữ cần hiện từ 2 thành 1 để chưa đủ tựa."
+  ],
+  "S068": [
+    "Có một lời nhận trách nhiệm",
+    "Bạn chỉ đổi dáng khi nghe lời đó",
+    "Lời khác thì cả hai thử lại",
+    "Lời xin lỗi · chọn lời đổ lỗi",
+    "Đổi mã lời từ 2 thành 1 để bạn chưa nhận trách nhiệm."
+  ],
+  "S075": [
+    "Đèn soi tới một vị trí trên tranh",
+    "Chỉ mảng nằm trong bán kính được hiện",
+    "Cú đến đúng ô chữ đã hiện",
+    "Đốm sáng · đèn quá hẹp",
+    "Đổi bán kính đèn từ 24 thành 8 để không mảng nào hiện."
+  ],
+  "S084": [
+    "Tìm đúng khách đã chọn trong danh sách",
+    "Thư ghép mã khách với giờ",
+    "Khách xác nhận đúng lời mời khi nhận tận tay",
+    "Thư mời hội · khách không có tên",
+    "Đổi mã khách cần mời từ 2 thành 4 để không ghép được thư."
+  ],
+  "S094": [
+    "Mỗi truyện có nhãn nhân vật và kết",
+    "Lọc nhân vật xong mới xét kết",
+    "Cú chỉ giới thiệu truyện qua cả hai lần lọc",
+    "Tủ truyện · giữ nhầm kết buồn",
+    "Đổi kết cần giữ từ vui thành buồn để bộ lọc đổi nhóm truyện."
   ]
 });

@@ -18,7 +18,7 @@ env = os.environ.copy()
 env["DOT2"] = "1"
 env["IDS"] = env.get(
     "IDS",
-    "S011,S017,S024,S033,S043,S061,S067,S074,S083,S093,S111,S117,S124,S133,S143,S161,S168,S174,S183,S193,S211,S218,S224,S233,S243,S261,S268,S274,S283,S293,S311,S321,S328,S337,S343,S361,S371,S379,S387,S393,S411,S418,S425,S433,S443,S461,S471,S481,S490,S497",
+    "S011,S017,S024,S033,S043,S061,S067,S074,S083,S093,S111,S117,S124,S133,S143,S161,S168,S174,S183,S193,S211,S218,S224,S233,S243,S261,S268,S274,S283,S293,S311,S321,S328,S337,S343,S361,S371,S379,S387,S393,S411,S418,S425,S433,S443,S461,S471,S481,S490,S497,S012,S018,S025,S034,S044,S062,S068,S075,S084,S094",
 )
 subprocess.run(["node", "tests/stage_files.cjs", tmp.name], check=True, env=env)
 
@@ -98,6 +98,16 @@ CASES = {
     "S481": dict(who="Bạn nhỏ", ready="Tô lịch", say="Giờ 3", x=-40, start=-40, var=("Giờ", 3), bug=dict(x=-40, say="Không gặp", var=("Giờ", 0)), twice=1),
     "S490": dict(who="Xe nhỏ", ready="Đặt chốt", say="Về 2", x=0, start=-80, bug=dict(x=80, say="Về 4"), twice=1),
     "S497": dict(who="Bạn nhỏ", ready="Chọn lớp", say="Xếp 2", x=-40, start=-40, var=("Xếp", 2), bug=dict(x=-40, say="Xếp 1", var=("Xếp", 1)), twice=1),
+    "S012": dict(who="Chim sẻ", ready="Kéo cánh", say="Khép", x=-18, y=20, start=-80, bug=dict(x=-18, y=-20, say="Khép"), twice=1),
+    "S018": dict(who="Bạn nhỏ", ready="Tan học", say="Khép", x=-200, y=10, start=-30, bug=dict(x=-200, y=10, say="Còn trong"), twice=1),
+    "S025": dict(who="Bạn nhỏ", ready="Chọn hướng", say="Bật 1", x=-40, start=-40, var=("Chạm", 1), bug=dict(x=-40, say="Hụt", var=("Chạm", 0)), twice=1),
+    "S034": dict(who="Xe nhỏ", ready="Chặn phố", say="Lùi 5", x=20, start=-80, var=("Gần", 5), bug=dict(x=-80, say="Lùi 0", var=("Gần", 0)), twice=1),
+    "S044": dict(who="Chim sẻ", ready="Kéo đỉnh", say="Khớp 3", x=-40, y=-20, start=40, var=("Khớp", 3), bug=dict(x=40, y=20, say="Khớp 0", var=("Khớp", 0)), twice=1),
+    "S062": dict(who="Cú", ready="Mở sách", say="Tựa", x=-40, start=-40, var=("Chữ", 2), bug=dict(x=-40, say="Thiếu", var=("Chữ", 1)), twice=1),
+    "S068": dict(who="Bạn nhỏ", ready="Chọn lời", say="Làm hòa", x=-40, start=-40, var=("Nhận", 1), bug=dict(x=-40, say="Thử lại", var=("Nhận", 0)), twice=1),
+    "S075": dict(who="Đèn", ready="Di đèn", say="Hiện", x=30, y=-10, start=-80, var=("Thấy", 1), bug=dict(x=30, y=-10, say="Tối", var=("Thấy", 0)), twice=1),
+    "S084": dict(who="Bạn nhỏ", ready="Chọn khách", say="2 giờ 10", x=-40, start=-40, var=("Giờ", 10), bug=dict(x=-40, say="Thiếu", var=("Giờ", 0)), twice=1),
+    "S094": dict(who="Cú", ready="Gắn nhãn", say="Hợp 2", x=-40, start=-40, var=("Hợp", 2), bug=dict(x=-40, say="Hợp 1", var=("Hợp", 1)), twice=1),
 }
 
 pw = sync_playwright().start()

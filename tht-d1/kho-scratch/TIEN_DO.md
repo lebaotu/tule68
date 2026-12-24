@@ -2,7 +2,18 @@
 
 ## Đợt 2A · 50/100 bài mới
 
-Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. PR vào main: https://github.com/lebaotu/tule68/pull/59 — chưa gộp. Chưa làm lô 2B.
+Nhánh `grok/kho-scratch-dot-2a` đã tích hợp main `e2d7dc5`, gồm PR #58. Năm mươi mã mới bên dưới đã qua kiểm trước khi tích hợp. Hồi quy VM sau khi gộp đã đạt. PR vào main: https://github.com/lebaotu/tule68/pull/59 — chưa gộp.
+
+Nhánh `grok/kho-scratch-dot-2b` tách từ Đợt 2A. Đang làm lô 2B. PR của lô 2B sẽ vào nhánh 2A, chưa mở.
+
+### Lô 2B · Cụm 1 · 10 bài
+
+S012, S018, S025, S034, S044, S062, S068, S075, S084, S094.
+
+- `node test.cjs` trên 160 bài trả mã 0. `weak` rỗng, `repeated` rỗng, `quiet` rỗng, `failed` rỗng. 208 lỗi cài sẵn đều lộ. Ngưỡng giữ nguyên.
+- Phiếu Chromium sáng và tối, nhóm 1 và nhóm 2: 80 trang A4, mỗi bài 2 trang. PDF ở `/tmp/dot2-print/chromium-dot2-{light,dark}-{0,1}.pdf`. WebKitGTK không chạy được trên máy macOS này.
+- Scratch GUI 5.3.0: cờ xanh, đặt lại, kết thúc, bấm lần hai và bản tìm lỗi của cả 10 bài. Ảnh ở `/tmp/dot2b-stage-10/`.
+- Không thêm mã vật tạm mới. bong dùng thêm ở S025. sach dùng thêm ở S062 và S094. moc, truong, thu, dem là đồ đã có, không sửa SVG.
 
 Mốc lô 1: `f547f87`. Mốc lô 2: `0ff82c01f7ad9c7c4fdc1195e73c9ca6ff4bf595`. Mốc lô 3: `c52d90a6d03974c201ae6df01e41661788ed31dd`. Mốc lô 4: `c797e1e191b52194a2c7ec3cf040dde521c58f13`. Mốc lô 5: `4c9176497ec6e2e4e955b068e5ce45a52c4147d0`.
 
