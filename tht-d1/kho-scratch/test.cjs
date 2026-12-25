@@ -313,7 +313,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414','S121','S197','S299','S098','S099'].includes(p.id))
+  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414','S121','S197','S299','S098','S099','S137'].includes(p.id))
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -344,7 +344,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       draw() {},
     };
 
-  if(['S381','S238','S414','S121','S197','S299','S098','S099'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
+  if(['S381','S238','S414','S121','S197','S299','S098','S099','S137'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
   // Đồng hồ ảo tăng 34 ms mỗi khung. Trong khung vẫn tăng nhẹ để bộ lập lịch có thể nhường lượt.
   const realNow = Date.now;
   Date.now = () => (time += 0.003);
@@ -580,7 +580,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherWear: b?.currentCostume + 1,
             petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
             thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1,fifthWear:e?.currentCostume+1,otherBrightness:b?.effects?.brightness, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthSize:e?.size,sixthSize:f?.size,fifthY:e?.y,sixthY:f?.y,fifthDir:e?.direction,fourthVisible:Number(d?.visible),fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,fifthBrightness:e?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
-            ghost:a.effects?.ghost, otherGhost:b?.effects?.ghost, layerAhead:Number(r.executableTargets.indexOf(d)>r.executableTargets.indexOf(e)), other: b?.x, otherDir:b?.direction, fourthY:d?.y, seventhX:sprites[6]?.x,seventhVisible:Number(sprites[6]?.visible),
+            otherColor:b?.effects?.color, roadList:stage.variables[listId('Đường')]?.value?.join(','),missingList:stage.variables[listId('Còn')]?.value?.join(','),ghost:a.effects?.ghost, otherGhost:b?.effects?.ghost, layerAhead:Number(r.executableTargets.indexOf(d)>r.executableTargets.indexOf(e)), other: b?.x, otherDir:b?.direction, fourthY:d?.y, seventhX:sprites[6]?.x,seventhVisible:Number(sprites[6]?.visible),
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
             say: last,
@@ -628,6 +628,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                 if(['S165','S166'].includes(p.id)){
                   assert(targets[0]&&Math.abs(px-targets[0].x)<=46&&Math.abs(py-targets[0].y)<=35,p.id+' point target '+step.name);
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,targets[0]);tick(1);pointer(px,py,false);tick(12);
+                }else if(['S191','S198'].includes(p.id)){
+                  const t=targets[0];assert(t&&(p.id==='S191'?Math.abs(px-t.x)<75&&Math.abs(py-t.y)<75:Math.abs(px-t.x)<135&&Math.abs(py-t.y)<105),p.id+' point on panel');
+                  pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);
                 }else if(['S466','S480'].includes(p.id)){
                   const t=targets[0];assert(t&&Math.abs(px-t.x)<(p.id==='S466'?120:180)&&Math.abs(py-t.y)<(p.id==='S466'?120:46),p.id+' point in grid');
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);

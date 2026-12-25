@@ -20,3 +20,23 @@ Căn cứ bản 400 chính thức: `db07919a59f423a5b2a2fe6fbe6d77865eeac930`. C
 - **360 trang A4** (80 nền, 80 đợt 2, 80 đợt 3, 80 đợt 4, 40 đợt 5) nhóm 1/2; 20 PDF, 20 trang HS/GV mới trong mỗi giao diện sáng/tối, xem trực quan đủ 40 trang; filter/ZIP/vùng in đạt. Log `d5a-cp1-print-final`. Không âm thanh; 31 SVG tạm riêng theo manifest, chưa nghiệm thu đồ họa.
 - Giới hạn: chưa WebKitGTK, Windows phòng Tin, in giấy và rebuild độc lập cảnh mẫu của cả đợt 5A (thực hiện khi đủ 50 bài).
 - Mốc kế tiếp 5A nhóm 3/4: S122 S123 S137 S138 S139 S171 S190 S191 S192 S198; giữ nguyên 410 bài đã kiểm.
+
+## Checkpoint 2 — 25/12/2026, 20/50 (nhóm 3–4)
+
+| Mã | Cơ chế kiểm thực | Ca GUI đúng/đối chứng | Bản lỗi |
+|---|---|---:|---:|
+| S122 | Hai nguồn nhận mưa độc lập, giọt lướt tới đúng x, đếm và sáng riêng, khóa trong lúc rơi | 3 | 1 |
+| S123 | Bốn nấc 60 bước, tùy chọn đổi màu ở nhịp 3; hook kiểm thứ tự màu [0,0,80,80] hoặc [0,0,0,0] | 3 | 1 |
+| S137 | Kéo ngang, kẹp ±150, mức trái/phải tổng 100, kích cỡ sáng riêng, Nốt nhạc dịch đúng phía | 4 | 1 |
+| S138 | 2 giọt thưa, 2/4 giọt dày, 2 thưa; hook ghi nhịp rơi thật và khoảng chờ, lướt mỗi giọt, chạy lại | 3 | 1 |
+| S139 | Chọn hai chuỗi số độc lập, khớp biên thì nối 5 số không nhân đôi điểm nối, khác thì báo lỗi | 4 | 1 |
+| S171 | Đuôi cờ chữ V lõm 30/60; Pen 5 đoạn thật, chu vi 598,1665/640, thay nét trước | 3 | 1 |
+| S190 | 3 lô riêng cao 40/80/120; Pen đường chân trời và đường đất chung, tổng cao và độ dài đúng | 4 | 1 |
+| S191 | Bấm 3 điểm trái thật; không nhận trùng; lưu x/y, đọc ngược đổi dấu x, hook đối chiếu đủ 8 đoạn gương; xóa | 4 | 1 |
+| S192 | Hàng/cột 2–4 độc lập, tô bằng Pen đúng từng ô giao, kiểm tọa độ thật và 2 đường biên; 12/4/8 ô | 4 | 1 |
+| S198 | Lưới 3×3, mã ô từ tọa độ thật, kẹp biên; xây/nối không trùng, chỉ nối ô đã xây; Pen đường chung và hành lang; danh sách Còn cập nhật, xóa | 4 | 1 |
+
+- **36 ca GUI đúng/đối chứng + 10 lỗi**, lũy kế 5A 75 + 20 lỗi. GUI scratch-gui 5.3.0 Chromium với chuột/giữ và đọc thành quả thật, không gán biến kiểm giả. Log cuối: S123 `d5a-cp2-gui-0`; S122/S138/S139/S171 `d5a-cp2-gui-r1`; S137/S191 `d5a-cp2-gui-r2`; S190/S192 `d5a-cp2-gui-r3`; S198 `d5a-cp2-gui-r5`. S198 chia lại hai cột phiếu tại ranh giới câu lệnh, chuyển stack ngắn sang cột trái và kiểm GUI lại.
+- **420 VM hồi quy / 6.254 điều kiện / 468 lỗi cố ý lộ**, thêm 186 điều kiện, weak/repeated/quiet/failed rỗng; `d5a-cp2-full-exact`. `vat-the.cjs --check` đạt, 410 data cũ nguyên byte, 410 frame JSON cũ không đổi.
+- **360 trang A4** nhóm 3/4 (80 mỗi nền/đợt 2/3/4, 40 đợt 5), 20 PDF, đủ 40 trang HS/GV mới nhìn trực quan ở sáng/tối; không trang thừa/trắng, filter/ZIP/vùng in đạt. Log `d5a-cp2-print-exact`. Xem ảnh bắt đầu/kết quả 20 cảnh và sửa che nút, trùng bảng, kích cỡ, độ tương phản. 31 SVG tạm riêng, giữ nguyên hình cũ; không tạo âm thanh. Chưa nghiệm thu đồ họa, Windows, WebKitGTK, in thật.
+- Main giữ 400 chính thức. Tiếp 30 bài, kiểm toàn bộ 450 VM, 1.800 trang A4, 50 GUI và 3 cảnh Blockly độc lập trước phát hành.

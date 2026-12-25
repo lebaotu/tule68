@@ -229,6 +229,21 @@ bonPut('bong-nam',92,100,['<circle cx="46" cy="20" r="16" fill="#283752"/><path 
 bonPut('vien-nam',92,100,['<circle cx="46" cy="20" r="16" fill="none" stroke="#e8a83b" stroke-width="4"/><path d="M30 40H62L73 74H58L57 95H35L34 74H19Z" fill="none" stroke="#e8a83b" stroke-width="4"/>']);
 bonPut('mau-nam',110,70,[60,70,105].map(n=>bonCard(110,70,'Mẫu '+n,'#f0dfb9')));
 
+
+for(const [code,label,fill] of [['muc-trai-nam','TRÁI','#a6d9e9'],['muc-phai-nam','PHẢI','#f3d7a6']])bonPut(code,82,66,[bonCard(82,66,label,fill)]);
+bonPut('giot-mua-nam',48,64,['<path d="M24 3Q15 21 6 37Q-2 58 24 61Q50 58 42 37Z" fill="#79cae9" stroke="#276f95" stroke-width="3"/><path d="M13 36Q8 47 14 53" stroke="#f3fcff" stroke-width="4" fill="none" stroke-linecap="round"/>']);
+bonPut('may-mua-nam',108,72,[2,4].map(n=>bonCard(108,72,'Dày '+n,'#d9e1ec')));
+bonPut('doan-a-nam',118,64,['A: 1 2 3','A: 2 3 4'].map(n=>bonCard(118,64,n,'#cde6e0')));
+bonPut('doan-b-nam',118,64,['B: 3 4 2','B: 4 1 2'].map(n=>bonCard(118,64,n,'#f4ddb4')));
+for(const [code,letter] of [['lo-a-nam','A'],['lo-b-nam','B'],['lo-c-nam','C']])bonPut(code,82,56,[40,80,120].map(n=>bonCard(82,56,letter+' '+n,'#e6e9da')));
+bonPut('vung-canh-nam',150,150,['<rect x="1" y="1" width="148" height="148" rx="8" fill="#e4f4ed" fill-opacity=".12" stroke="#4e8c82" stroke-width="2" stroke-dasharray="6 4"/>'+bonText(75,18,'CÁNH TRÁI',14)]);
+bonPut('soi-canh-nam',110,56,[bonCard(110,56,'SOI','#eedda3')]);
+bonPut('luoi-nhan-nam',160,160,['<rect x="0" y="0" width="160" height="160" fill="#e9edf3" fill-opacity=".16" stroke="#8296a8" stroke-width="2"/>'+Array.from({length:3},(_,i)=>'<path d="M'+(i+1)*40+' 0V160M0 '+(i+1)*40+'H160" stroke="#8296a8" stroke-width="2"/>').join('')]);
+for(const [code,label] of [['the-hang-nam','Hàng'],['the-cot-nam','Cột']])bonPut(code,108,56,[2,3,4].map(n=>bonCard(108,56,label+' '+n,'#dedff1')));
+bonPut('luoi-khu-nam',270,210,['<rect x="1" y="1" width="268" height="208" fill="#dfebda" fill-opacity=".18" stroke="#688e75" stroke-width="3"/>'+Array.from({length:9},(_,i)=>'<rect x="'+(i%3*90+2)+'" y="'+(Math.floor(i/3)*70+2)+'" width="86" height="66" rx="4" fill="none" stroke="#7fa68b" stroke-width="2"/>'+bonText(i%3*90+12,Math.floor(i/3)*70+16,String(i+1),14)).join('')]);
+bonPut('che-do-nam',110,46,['XÂY','NỐI'].map(n=>bonCard(110,46,n,'#dfdeb8')));
+bonPut('xoa-khu-nam',92,54,[bonCard(92,54,'XÓA','#efcebd')]);
+
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

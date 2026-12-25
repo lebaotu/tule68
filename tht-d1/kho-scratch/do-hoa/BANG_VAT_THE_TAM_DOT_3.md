@@ -324,3 +324,21 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | mau-nam | 110×70 | 55,35 | Ba cỡ mẫu 60/70/105 | S099 |
 
 31 SVG tạm mới, không thay hình cũ; không tạo âm thanh. S031 dùng lại Phao, không đổi tài nguyên chung.
+
+## Đợt 5A — checkpoint 2 (nhóm 3/4)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| muc-trai-nam, muc-phai-nam | 82×66 | 41,33 | Hai bảng độc lập, kích cỡ/độ sáng đổi động | S137 |
+| giot-mua-nam | 48×64 | 24,32 | Giọt trong suốt, rơi thật không che mặt | S122, S138 |
+| may-mua-nam | 108×72 | 54,36 | Hai mức 2/4 giọt giai đoạn dày | S138 |
+| doan-a-nam, doan-b-nam | 118×64 | 59,32 | Hai chuỗi số mỗi thẻ, không có âm thanh | S139 |
+| lo-a-nam, lo-b-nam, lo-c-nam | 82×56 | 41,28 | 3 mặt độ cao 40/80/120, tên từng lô | S190 |
+| vung-canh-nam | 150×150 | 75,75 | Bảng chọn điểm trái bán trong suốt, không che nét Pen | S191 |
+| soi-canh-nam | 110×56 | 55,28 | Nút đối xứng, chỉ nhận khi đủ 3 điểm | S191 |
+| luoi-nhan-nam | 160×160 | 80,80 | Lưới 4×4 cạnh 40, nền trong cho nét Pen | S192 |
+| the-hang-nam, the-cot-nam | 108×56 | 54,28 | Ba mặt 2/3/4 cho hàng và cột | S192 |
+| luoi-khu-nam | 270×210 | 135,105 | 9 ô 90×70, mã theo hàng từ trên, nền trong, đường chung y=-120 | S198 |
+| che-do-nam, xoa-khu-nam | 110×46 / 92×54 | 55,23 / 46,27 | Xây/Nối và xóa riêng | S198 |
+
+31 SVG tạm mới; dùng lại Hoa/Cờ đỉnh không thay bản cũ. Nhóm 3 chỉ có số, vị trí, màu/độ sáng và khoảng thời gian thật, không sinh âm thanh.

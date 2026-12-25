@@ -148,7 +148,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378 |
-| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S224, S232, S267, S275, S283, S285, S291, S373, S379, S389, S419, S424, S443, S449 |
+| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S224, S232, S267, S275, S283, S285, S291, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
 | phao | Phao | Chưa có | S015, S023, S031, S039, S064, S072, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S325, S333, S341, S349, S392, S422, S430, S438, S446, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S488, S496 |
@@ -165,7 +165,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | tram | Trạm nghỉ | Đã có | S014, S097, S134, S367, S391, S399, S493, S498 |
 | trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S144 |
 | trung | Trứng | Chưa có | S416, S432 |
-| truong | Trường học | Đã có | S018, S026, S042, S050, S111, S177, S182, S190, S198, S229, S271, S436, S444, S465, S473, S490, S497 |
+| truong | Trường học | Đã có | S018, S026, S042, S050, S111, S177, S182, S229, S271, S436, S444, S465, S473, S490, S497 |
 | hoa-phai-bon | Hoa phải | Chưa có | S029 |
 | hoa-tren-bon | Hoa trên | Chưa có | S029 |
 | ve-hai-mat | Vé hai mặt | Chưa có | S065 |
@@ -263,6 +263,40 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 
 | ben-trai-nam | Bến trái | Chưa có | S031 |
 | ben-phai-nam | Bến phải | Chưa có | S031 |
+
+| muc-trai-nam | Mức trái | Chưa có | S137 |
+
+| muc-phai-nam | Mức phải | Chưa có | S137 |
+
+| may-mua-nam | Mây mưa | Chưa có | S138 |
+
+| doan-a-nam | Đoạn A | Chưa có | S139 |
+
+| doan-b-nam | Đoạn B | Chưa có | S139 |
+
+| lo-a-nam | Lô A | Chưa có | S190 |
+
+| lo-b-nam | Lô B | Chưa có | S190 |
+
+| lo-c-nam | Lô C | Chưa có | S190 |
+
+| vung-canh-nam | Vùng cánh | Chưa có | S191 |
+
+| soi-canh-nam | Soi cánh | Chưa có | S191 |
+
+| luoi-nhan-nam | Lưới nhân | Chưa có | S192 |
+
+| the-hang-nam | Thẻ hàng | Chưa có | S192 |
+
+| the-cot-nam | Thẻ cột | Chưa có | S192 |
+
+| luoi-khu-nam | Lưới khu | Chưa có | S198 |
+
+| che-do-nam | Thẻ chế độ | Chưa có | S198 |
+
+| xoa-khu-nam | Xóa khu | Chưa có | S198 |
+
+| giot-mua-nam | Giọt nước | Chưa có | S122, S138 |
 
 ## Nhân vật dùng lại
 
