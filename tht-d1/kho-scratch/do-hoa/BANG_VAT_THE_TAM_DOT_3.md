@@ -283,3 +283,24 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | xem-day-bon | 116×60 | 58,30 | Bắt đầu nhớ dãy; không mở lượt khi còn ô khuyết | S390 |
 
 41 SVG mới riêng, tạm chờ M nghiệm thu; không thay tài nguyên cũ. S347 giữ khung ba số và phép tính tương ứng, đánh dấu xóa theo hàng/cột trong Dãy có chỉ số. S366/384 các mặt sáng không thay vị trí bấm; S385 giữ chính xác các mốc y; S386 khe có hướng thật để người học quan sát trục quay. Không thêm âm thanh.
+
+## Đợt 4B — checkpoint 5 (nhóm 9/10)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| thuoc-do-bon | 120×62 | 60,31 | Nút bắt đầu đo 4 đoạn ngắn | S428 |
+| duong-cong-bon | 260×200 | 130,100 | Hai đường cao/thấp, 5 mốc x=-120,-60,0,60,120; tâm y=12 và đường tại y tương ứng | S428 |
+| gio-bon | 104×60 | 52,30 | Tăng 6 giờ, vòng 24 | S429 |
+| dong-ho-b-bon | 120×92 | 60,46 | Mặt B có tên thành phố và giờ do khối nói, độc lập A | S429 |
+| cong-dien-bon, vach-gia-bon | 112×68 / 112×64 | 56,34 / 56,32 | 5 mặt 0/4/8/12/16 kWh và 2 vạch 8/12 | S439 |
+| buom-doi-bon, ech-doi-bon | 126×100 | 63,50 | Bốn giai đoạn minh họa mỗi loài, chọn độc lập, cùng tên Trứng không ám chỉ hình giống nhau | S440 |
+| so-doi-bon | 104×60 | 52,30 | Nút kiểm ghép đúng giai đoạn | S440 |
+| giay-can-bon, nhua-can-bon | 104×72 | 52,36 | Hai vật liệu, ô Loại ghi lựa chọn | S441 |
+| can-ca-bon, can-bi-bon | 110×62 / 106×62 | 55,31 / 53,31 | Cân cả 5/8/2; bì 1/3, ghi chuyến sạch | S441 |
+| san-o-bon | 240×240 | 120,120 | 3×3 ô cạnh 80; tâm -80/0/80, hàng 1 ở dưới | S466 |
+| phao-dau-bon, vach-song-bon | 85×72 / 220×23 | 42.5,36 / 110,11.5 | Phao lên từ -60; vạch y=0 | S467 |
+| cham-co-bon, cham-bu-bon | 170×100 | 85,50 | Tấm có 3/6/8 chấm; 10 mặt bù 1–10, đúng số chấm thực thấy | S468 |
+| sach-muon-bon, ban-muon-bon | 126×74 | 63,37 | Nút sách 1/2/3 và người giữ 1=An/2=Bình | S479 |
+| qua-doi-bon | 360×92 | 180,46 | Bốn quả A–D tại x=-135,-45,45,135; cân 2/3/3/4, hai quả cùng cân khác mã | S480 |
+
+47 SVG mới tạm, riêng từng mã, chờ M nghiệm thu. Không đổi hình cũ; ưu tiên vùng bấm, tâm và số chấm/giá trị thật. Không thêm âm thanh.

@@ -564,3 +564,35 @@ recipes.update({
          choose(cond("equals", read("Đảo"), read("Gốc")), [setv("So", "Bằng")]), say(label_join("Số mới ", read("Đảo")))),
     ],
 })
+
+# Đợt 4B: dựng mới ba cảnh, dùng khối thật trên Blockly.
+def rounded(v):
+    return block("operator_round", val("NUM", v))
+
+def list_item(name, index):
+    return block("data_itemoflist", val("INDEX", index),
+                 field("LIST", name, f'id="l_{name}" variabletype="list"'))
+
+recipes.update({
+    "S466": [
+        ("Xe nhỏ", flag, go(-80, -80)),
+        ("Trường học", click, send("Đến", False)),
+        ("Xe nhỏ", receive("Đến"),
+         go(num("multiply", 80, rounded(num("divide", block("sensing_mousex"), 80))),
+            num("multiply", 80, rounded(num("divide", block("sensing_mousey"), 80))))),
+    ],
+    "S467": [
+        ("Cá", flag, setv("Bước", 20), setv("Chờ", 0)),
+        ("Cá", click, setv("Bước", num("subtract", 60, read("Bước")))),
+        ("Phao", click, go(0, -60), setv("Chờ", 0),
+         block("control_repeat_until", val("CONDITION", cond("gt", y, 0)),
+               sub(wait(.4), block("motion_changeyby", val("DY", read("Bước"))), add("Chờ", 1)))),
+    ],
+    "S468": [
+        ("Tấm có", flag, setv("Có", 3), wear("Một"), send("Hiện", False)),
+        ("Tấm có", click, block("looks_nextcostume"),
+         setv("Có", list_item("Số", block("looks_costumenumbername", field("NUMBER_NAME", "number")))),
+         send("Hiện", False)),
+        ("Tấm bù", receive("Hiện"), setv("Thiếu", num("subtract", 10, read("Có"))), wear(read("Thiếu"))),
+    ],
+})

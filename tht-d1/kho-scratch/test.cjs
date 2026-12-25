@@ -628,6 +628,9 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                 if(['S165','S166'].includes(p.id)){
                   assert(targets[0]&&Math.abs(px-targets[0].x)<=46&&Math.abs(py-targets[0].y)<=35,p.id+' point target '+step.name);
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,targets[0]);tick(1);pointer(px,py,false);tick(12);
+                }else if(['S466','S480'].includes(p.id)){
+                  const t=targets[0];assert(t&&Math.abs(px-t.x)<(p.id==='S466'?120:180)&&Math.abs(py-t.y)<(p.id==='S466'?120:46),p.id+' point in grid');
+                  pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);
                 }else if(['S366','S384'].includes(p.id)){
                   const t=targets[0], allowed=p.id==='S366'?[0,60,120,180]:[-100,0,100];
                   assert(t&&allowed.includes(px)&&Math.abs(py-t.y)<1,p.id+' point on numbered card');

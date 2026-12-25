@@ -89,3 +89,26 @@ Cơ sở: main 55e5140c9d14cfbd953118a96bc4c9138edbb80c (350 bài đã phát hà
 - 41 SVG tạm riêng theo manifest; giữ nguyên tài nguyên đã kiểm, không thêm âm thanh. Chưa nghiệm thu đồ họa M, WebKitGTK, Windows thực địa hoặc in giấy.
 - Log cuối: d4b-cp4-full-exact, d4b-cp4-print-exact; GUI S317/327/346 d4b-cp4-gui-a; S347/348 d4b-cp4-gui-e (không tính S386 cũ); S366/384/385/390 d4b-cp4-gui-f; S386 d4b-cp4-gui-g. Các ca trung gian thất bại đã chỉnh và chạy lại đúng mã.
 - Main vẫn 350 chính thức; còn 10 mã nhóm 9/10 để đủ lô 400, kiểm toàn lô và phát hành.
+
+## Checkpoint 5 — 25/12/2026, 50/50 (nhóm 9–10), ứng viên phát hành 400
+
+| Mã | Cơ chế | GUI đúng/đối chứng | Lỗi cố ý |
+|---|---|---:|---:|
+| S428 | Hai đường cong cao/thấp, 5 mốc thực; Bút nối 4 đoạn và cộng số đo, so dây 240; Pen 570 ở đường cao | 3 | 1 |
+| S429 | Ba thành phố giờ chuẩn, A/B chọn độc lập, bước 6 giờ; hiệu múi có dấu, đổi ngày -1/0/+1; hai giờ hiện tách | 4 | 1 |
+| S439 | Hai ngưỡng minh họa 8/12, năm mức 0–16, tách dưới/vượt; hóa đơn ba dòng, xóa hóa đơn khi đổi, đèn sáng theo điện | 5 | 1 |
+| S440 | Thẻ hình vòng đời ếch/bướm bốn giai đoạn thật, chọn độc lập, sai không tiến, nhận đúng tuần tự; 1 cùng tên, 3 khác | 4 | 1 |
+| S441 | Hai loại vật liệu, cân cả 5/8/2 và bì 1/3; cộng khối lượng sạch từng loại, từ chối cả < bì, xóa ngày; đầu vào và hình nhất quán | 4 | 1 |
+| S466 | Sân 3×3, bấm cả ngoài tâm ô, làm tròn tọa độ x/y theo 80, xe tới đúng tâm từng ô kể cả bất đối xứng | 4 | 1 |
+| S467 | Phao từ -60, 20/40 mỗi 0,4s; ghi nhịp đầu vượt 0, khi chỉ vừa chạm vẫn chờ | 3 | 1 |
+| S468 | Tấm có 3/6/8 chấm, tấm bù 7/4/2 chấm thật; tính 10 trừ số đang có và đổi đúng mặt | 3 | 1 |
+| S479 | Mỗi sách lưu 1=An/2=Bình độc lập, chỉ đúng người giữ trả được, không ghi đè bằng người khác | 4 | 1 |
+| S480 | Bốn quả 2/3/3/4 theo mã A–D, tổng 6 gồm A+D và B+C, không dùng lại đúng mã quả; thử hai quả khác tổng | 4 | 1 |
+
+- 38 ca tương tác đúng/đối chứng, 10 bản lỗi thật trong Scratch GUI 5.3.0 Chromium. Cả 4B 193 ca đúng/đối chứng + 50 lỗi. S466/S480 thao tác trực tiếp vị trí bấm, không gán đáp án; S428 hình học Pen và S467 vượt vạch có thời gian. Các sửa bố trí S429/S439/S440/S441/S479 và khởi tạo S428/S441 được kiểm lại.
+- Dựng ba cảnh mẫu trống S466/S467/S468 bằng các recipe Blockly độc lập (không nhập tệp lời giải), 10/10 ca đạt. Mỗi lần kiểm xác nhận sân khấu thật và đúng số chồng khối.
+- node vat-the.cjs --check && node test.cjs: 400/400 bài, 5.867 điều kiện, 448 lỗi cố ý phát hiện, 146 điều kiện mới; weak/repeated/quiet/failed rỗng. 390 data cũ giữ nguyên byte, 390 frame JSON cũ giống chính xác, mới 400 frame.
+- Toàn lô in Chromium 1.600 trang A4 (400 nền + 1.200 mở rộng), 80 PDF đủ HS/GV×sáng/tối. Rà đủ 40 trang của 10 mã mới; nhóm 9/10 kiểm lại 320 trang sau sửa vị trí, nhóm 9 kiểm lại 160 trang sau chỉnh khởi tạo/ẩn monitor; không tràn, undefined, kiểm bộ lọc và tải 3 biến thể.
+- 47 SVG tạm riêng theo do-hoa/BANG_VAT_THE_TAM_DOT_3.md, không sửa hình đã kiểm; không thêm âm thanh. Chưa WebKitGTK/máy Windows phòng Tin/máy in giấy và đồ họa M chưa nghiệm thu.
+- Log cuối full d4b-cp5-full-final, print toàn bộ d4b-cp5-print, exact nhóm 9/10 d4b-cp5-print-exact và nhóm 9 d4b-cp5-print-final. GUI S428/S441 d4b-cp5-gui-f, S429/S439 d4b-cp5-gui-c, S440 d4b-cp5-gui-e, S479/S480 d4b-cp5-gui-d, 3 cảnh mẫu và toàn bộ S466/S467/S468 d4b-cp5-rebuild. Không tính các ca trung gian đã sửa.
+- Đủ điều kiện kỹ thuật phát hành 400 theo mốc 50 đã được thầy Tú duyệt. Chỉ ghi đã phát hành sau khi kiểm PR/merge đúng cây và trang thật.
