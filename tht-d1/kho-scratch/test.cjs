@@ -284,7 +284,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const lines = [],
     lineStyles = [],
     log = [];
-  const trueLineStyle = ['S147','S179','S180','S181','S188','S189','S297'].includes(p.id);
+  const trueLineStyle = ['S147','S179','S180','S181','S188','S189','S297','S196','S242'].includes(p.id);
   let awayMoves=0;
   if(p.id==='S296'){const f=r._primitives.motion_movesteps;r._primitives.motion_movesteps=(args,util)=>{if(/^Cá theo /.test(util.target.getName())&&Number(args.STEPS)===15)awayMoves++;return f(args,util);};}
   r.on('SAY', (_, type, s) => {
@@ -313,7 +313,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414'].includes(p.id))
+  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414','S121','S197','S299'].includes(p.id))
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -344,7 +344,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       draw() {},
     };
 
-  if(['S381','S238','S414'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
+  if(['S381','S238','S414','S121','S197','S299'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
   // Đồng hồ ảo tăng 34 ms mỗi khung. Trong khung vẫn tăng nhẹ để bộ lập lịch có thể nhường lượt.
   const realNow = Date.now;
   Date.now = () => (time += 0.003);
@@ -579,8 +579,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherVisible: Number(b?.visible),
             otherWear: b?.currentCostume + 1,
             petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
-            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1,fifthWear:e?.currentCostume+1,otherBrightness:b?.effects?.brightness, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthDir:e?.direction,fourthVisible:Number(d?.visible),fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,fifthBrightness:e?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
-            other: b?.x, otherDir:b?.direction, fourthY:d?.y,
+            thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1,fifthWear:e?.currentCostume+1,otherBrightness:b?.effects?.brightness, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthSize:e?.size,sixthSize:f?.size,fifthY:e?.y,sixthY:f?.y,fifthDir:e?.direction,fourthVisible:Number(d?.visible),fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,fifthBrightness:e?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
+            other: b?.x, otherDir:b?.direction, fourthY:d?.y, seventhX:sprites[6]?.x,seventhVisible:Number(sprites[6]?.visible),
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
             say: last,
@@ -619,13 +619,23 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               const step = g.steps[i];
               if (step.drag) {
                 if(step.startActor!==undefined) { pointer(...step.drag[0],true);r.startHats('event_whenthisspriteclicked',null,sprites[step.startActor]);tick(1); }
-                for (const xy of step.drag) pointer(xy[0],xy[1],true);
+                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(p.id==='S167')tick(5); }
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
               } else if(step.point) {
                 const [px,py]=step.point;
                 const targets=r.targets.filter(t=>!t.isStage && t.visible && t.getName()===step.name);
                 targets.sort((a,b)=>Math.hypot(a.x-px,a.y-py)-Math.hypot(b.x-px,b.y-py));
-                if(p.id==='S315'){
+                if(['S165','S166'].includes(p.id)){
+                  assert(targets[0]&&Math.abs(px-targets[0].x)<=46&&Math.abs(py-targets[0].y)<=35,p.id+' point target '+step.name);
+                  pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,targets[0]);tick(1);pointer(px,py,false);tick(12);
+                }else if(['S466','S480'].includes(p.id)){
+                  const t=targets[0];assert(t&&Math.abs(px-t.x)<(p.id==='S466'?120:180)&&Math.abs(py-t.y)<(p.id==='S466'?120:46),p.id+' point in grid');
+                  pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);
+                }else if(['S366','S384'].includes(p.id)){
+                  const t=targets[0], allowed=p.id==='S366'?[0,60,120,180]:[-100,0,100];
+                  assert(t&&allowed.includes(px)&&Math.abs(py-t.y)<1,p.id+' point on numbered card');
+                  pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);
+                }else if(p.id==='S315'){
                   assert(targets[0]&&Math.abs(px)===75&&py===0&&targets[0].currentCostume!==2,'S315 đúng vùng thẻ');
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,targets[0]);tick(1);pointer(px,py,false);tick(12);
                 }else{
@@ -705,7 +715,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
         vm.greenFlag();
         tick(5);
-        await act(p.id==='S296' ? l.round.gestures.at(-1) : p.id==='S332' ? l.round.gestures[1] : l.round.gestures[0], false);
+        await act(p.id==='S296' ? l.round.gestures.at(-1) : ['S332','S092'].includes(p.id) ? l.round.gestures[1] : l.round.gestures[0], false);
         return checks;
       }
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
@@ -1052,8 +1062,9 @@ async function check(p) {
   load('data/' + p.id + '.js');
   const l = lessons[p.id];
   if (p.n) {
-    const [chars, bg] = pixarArt[p.id];
+    const [chars, bg, altBg] = pixarArt[p.id];
     load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
+    if(altBg) load('do-hoa/pixar3d/phong-nen/' + altBg + '.js');
     for (const name of chars)
       if (!objects[name] && !(typeof standIns !== 'undefined' && standIns[name]))
         load('do-hoa/pixar3d/nhan-vat/' + name + '.js');

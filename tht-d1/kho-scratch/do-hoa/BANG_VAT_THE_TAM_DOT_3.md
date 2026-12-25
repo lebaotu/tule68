@@ -210,3 +210,97 @@ S333 thu nhỏ thuyền và phao cho tương quan luồng 60–150, kéo bằng 
 | phieu-trang | Phiếu trắng | 112×70 | 56,35 | Nút phiếu trắng; không phải phiếu A/B | S450 | Tạm, chờ M |
 
 Giữ nguyên các hình cũ. Hai thanh S450 là Pen thật; không đổi vùng bấm của hòm, vị trí A/B, phiếu trắng hoặc nút đặt lại. S436 hình chữ nhật là Pen, Thước chỉ vẽ; S438 hai thuyền đi trong hai làn, gặp khi có chung x, phao ở phía trên đánh dấu. Không tạo âm thanh.
+
+## Đợt 4B — checkpoint 1 (nhóm 1/2)
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|---|
+| hoa-phai-bon, hoa-tren-bon | Hoa phải, Hoa trên | 80×80 | 40,40 | Mỗi hoa độc lập, dùng bản sao tạm hình hoa cũ, phần đặc ở tâm, không thay hoa cũ | S029 | Tạm, chờ M |
+| ve-hai-mat | Vé hai mặt | 105×70 | 52.5,35 | Vườn (xanh lá), Biển (vàng), tên đọc rõ, lật hai mặt thật | S065 | Tạm, chờ M |
+| cau-mai, cau-nam, cau-dai-tu | Ba thẻ câu | 126×58 | 63,29 | Mặt bấm đặc, chữ Mai mang sách / Nam mang bút / Bạn ấy giúp lớp | S092 | Tạm, chờ M |
+
+S021 hoa phải có vùng bấm quanh tâm; Ong giữ bán kính 80 ở mỗi nhịp. S022 giữ vạch đúng vùng, không che bạn nhỏ/xe. S029 giữ tâm 3 hoa, không gộp tên đối tượng: người học chọn thứ tự, Dài đo khoảng cách thật. S064 hai cảnh mặt biển/đáy biển, S065 cảnh vườn/biển (không chỉ đổi lớp phủ tối); vẫn dùng hình cũ đã duyệt. S079 mặt nạ cần vùng đặc bấm/kéo. Không thêm âm thanh, giữ tài nguyên cũ và minh họa tạm chờ M nghiệm thu.
+
+## Đợt 4B — checkpoint 2 (nhóm 3/4)
+
+| Mã | Tên | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| la-ech-bon, la-ca-bon | Lá Ếch, Lá Cá | 130×75 | 65,37.5 | Hai mặt Tắt/Bật có chữ, vùng đặc ở tâm; không phụ thuộc âm thanh | S130 | Tạm, chờ M |
+| nut-vong-bon | Nút Vòng | 108×60 | 54,30 | Gọi hai lượt tín hiệu thị giác | S130 | Tạm, chờ M |
+| nut-tong-bon | Nút Tổng phách | 116×60 | 58,30 | Nút hỏi tổng phách; tránh số mặc định của thẻ nhân vật | S131 | Tạm, chờ M |
+| the-nua-bon, the-nguyen-bon | Thẻ nửa / nguyên | 90×60 / 110×60 | 45,30 / 55,30 | Mặt ½ và 1 phách, đọc đúng giá trị; con trỏ và nét Pen theo độ dài 30/60 | S131 | Tạm, chờ M |
+| trong-tram-bon, trong-cao-bon | Trống trầm / cao | 120×105 | 60,52.5 | Hai mặt CHỜ/SÁNG; số chu kỳ 3/2, vùng nhìn không bị monitor che | S136 | Tạm, chờ M |
+| la-nhanh-bon | Lá nhánh | 180×110 | 90,55 | Màu nền bán trong suốt để thấy nét Pen, điểm bấm x±45, y=15 | S165 | Tạm, chờ M |
+| than-nha-bon | Thân nhà không mái | 116×106 | 58,53 | Chân mái x±60, y=-35; phần mái là nét Pen thật | S166 | Tạm, chờ M |
+| bang-dinh-bon | Bảng đỉnh | 120×100 | 60,50 | Hai chấm A=(-30,50), B=(30,90) ở stage; tâm bảng x=0,y=70, vùng bấm riêng | S166 | Tạm, chờ M |
+| do-rong-bon, tim-duong-bon | Nút Rộng / Tim đường | 114×60 / 120×75 | 57,30 / 60,37.5 | Rộng 20/40; tim có hai trang phục vuông/chéo; ngoài vùng Pen | S196 | Tạm, chờ M |
+| diem-a-bon, diem-b-bon | Điểm A/B | 48×48 | 24,24 | Tâm vòng tại (-70,-25),(70,-25), chạm độc lập | S197 | Tạm, chờ M |
+| gon-a-bon, gon-b-bon | Gợn A/B | 100×100 | 50,50 | Vòng viền tương phản, lòng trong suốt, kích thước 2× bán kính; giữ đúng tâm | S197 | Tạm, chờ M |
+| dau-gap-bon | Dấu gặp | 12×12 | 6,6 | Tâm đúng x=-70+R1, y=-25, chỉ hiện khi hai gợn tiếp xúc | S197 | Tạm, chờ M |
+
+Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng thái, phách đếm và chuyển động theo yêu cầu dạy offline; không tạo âm thanh. Không thay tài nguyên đã có. S165 lá tạm phải bán trong suốt vì Pen của Scratch vẽ dưới sprite. S166 thân nhà không mái để nét mới là mái duy nhất. S167 hai nét phải cùng cặp đầu/cuối lệch 40 bước, không chỉ hai sprite đi gần nhau. S196 tim tự cắt thì báo, không dựng mép sai; với tim vuông, hai mép khép kín và cách nhau đúng Rộng. S197 rút ngắn nhịp cuối để chạm đúng, kể cả khi bắt đầu lệch nhịp hoặc một vòng đã tới tâm còn lại.
+
+## Đợt 4B — checkpoint 3 (nhóm 5/6)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| binh-lon-bon | 140×184 | 70,92 | Thang 0–11, bước 14, thân bán trong, tâm x=0 | S240 |
+| binh-nho-bon | 108×100 | 54,50 | Ba mặt 2/3/4 đơn vị; vùng bấm rõ | S240 |
+| muc-dong-bon, muc-be-bon | 106×10 | 53,5 | Vạch nổi độc lập, đúng y=-90+14×Còn hoặc -85+12×Nước | S240, S248 |
+| the-trang-bon | 112×60 | 56,30 | Chọn trang cuối 9/10/99/100/123 | S241 |
+| the-canh-bon, xoa-luoi-bon | 104×60 / 100×60 | 52,30 / 50,30 | Cạnh 2–5 và xóa, không che lưới Pen cạnh 28 | S242 |
+| be-gioi-han-bon | 140×176 | 70,88 | Thang 0–12, bước 12, thân bán trong | S248 |
+| van-vao-bon, van-ra-bon | 100×68 | 50,34 | Hai mặt 1/5 mỗi phút; van độc lập | S248 |
+| doan-trang-bon, xoa-trang-bon | 112×60 / 85×60 | 56,30 / 42.5,30 | Chọn đoạn trang, xóa | S249 |
+| the-nhip-bon | 114×60 | 57,30 | Chọn 6/10 nhịp; không che thuyền | S288 |
+| bong-do-bon, the-buoc-bon | 50×50 / 115×60 | 25,25 / 57.5,30 | Bóng lấy mẫu chuyển động, thẻ bước 40/70 | S289 |
+| toc-thu-bon | 108×60 | 54,30 | Chọn 1/2 thư mỗi phút, không dừng hàng chờ | S290 |
+| tem-phi-bon, tuyen-thu-bon | 104×64 | 52,32 | Hai mặt phí 3/2 và tuyến A/B, bấm riêng | S298 |
+| khay-thu-bon | 360×70 | 180,35 | Bốn khay tâm x=-135,-45,45,135, y=-115; tâm ô nhận thư y=-106, nhãn riêng không bị thư che | S298 |
+| thu-moi-bon | 106×60 | 53,30 | Đặt lại thư về nguồn, không xóa thống kê | S298 |
+| giot-tuoi-bon | 70×90 | 35,45 | Ẩn khi mưa; cỡ 50/60/70 theo hao | S299 |
+| du-bao-bon, lich-deu-bon | 110×66 / 106×60 | 55,33 / 53,30 | A/B/C 2/0/3 ngày mưa, nút so sánh lịch đều | S299 |
+
+31 SVG riêng tạm, chờ M nghiệm thu. Không đổi khung/tâm hoặc vùng bấm đã kiểm của các đối tượng; không thay hình cũ. Vạch nước chuyển động thật, bể giới hạn không vượt 12. S242 các ô vuông thật, mỗi lớp đổi màu; S298 giữ lớp lá thư trên khay và vị trí kéo vào tâm Rô-bốt. Không thêm âm thanh.
+
+## Đợt 4B — checkpoint 4 (nhóm 7/8)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| phao-do-bon, phao-xanh-bon | 100×85 | 50,42.5 | Đỏ cứu, xanh trừ lượt; hai vòng có nhãn, bấm độc lập | S317 |
+| la-truot-bon | 135×75 | 67.5,37.5 | Hai mặt nghiêng ±15°, Ếch đổi bên ±30 so với tâm lá; lá trượt 50 mỗi nhịp | S327 |
+| hoa-do-bon, hoa-vang-bon, hoa-tim-bon | 84×90 | 42,45 | Ba màu và nhãn riêng, vùng bấm giữa hoa không che monitor | S346 |
+| xoa-bo-bon | 98×60 | 49,30 | Giữ công thức bó, xóa lượt lấy hoa | S346 |
+| hang-tren-bon, hang-duoi-bon | 240×47 | 120,23.5 | Ba mặt xoay vòng số 1,1,2 và 2,2,1; hàng x=-30, y=65/-38, kéo thực ngang ít nhất 40 | S347 |
+| bang-phep-bon | 240×205 | 120,102.5 | 2×3 phép cố định dưới hàng số, không gộp vai số/đích | S347 |
+| nang-bon | 118×62 | 59,31 | Hai mặt trọng lượng 1/3 | S348 |
+| tuyen-a-bon, tuyen-b-bon | 116×60 | 58,30 | A dốc, B phẳng, hai lựa chọn độc lập | S348 |
+| day-the-bon | 240×92 | 120,46 | 8 mặt: 2 sáng/tắt, 3 sáng/tắt, 4 sáng/tắt, hai mặt hoàn thành; ô tâm x=0/60/120/180; chỉ nhận sau tắt | S366 |
+| bo-den-bon | 300×96 | 150,48 | Ba mặt sáng A/B/C, một mặt tắt; tâm ba ô x=-100/0/100; bấm theo thứ tự sau chiếu | S384 |
+| cau-thang-bon | 300×286 | 150,143 | Hai làn, vạch y=-130,-50,30,110; nhân vật leo và bù thật, không vẽ sẵn người thắng | S385 |
+| cua-a-bon, cua-b-bon, cua-c-bon | 96×96 | 48,48 | Ba đĩa khe ngang ở hướng Scratch 90°, B xoay ngược A/C, nhãn/mũi tên cho thấy hướng | S386 |
+| the-chon-bon | 108×68 | 54,34 | Năm mặt chọn 1–5, đặt lại 1 khi cờ xanh | S390 |
+| xem-day-bon | 116×60 | 58,30 | Bắt đầu nhớ dãy; không mở lượt khi còn ô khuyết | S390 |
+
+41 SVG mới riêng, tạm chờ M nghiệm thu; không thay tài nguyên cũ. S347 giữ khung ba số và phép tính tương ứng, đánh dấu xóa theo hàng/cột trong Dãy có chỉ số. S366/384 các mặt sáng không thay vị trí bấm; S385 giữ chính xác các mốc y; S386 khe có hướng thật để người học quan sát trục quay. Không thêm âm thanh.
+
+## Đợt 4B — checkpoint 5 (nhóm 9/10)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| thuoc-do-bon | 120×62 | 60,31 | Nút bắt đầu đo 4 đoạn ngắn | S428 |
+| duong-cong-bon | 260×200 | 130,100 | Hai đường cao/thấp, 5 mốc x=-120,-60,0,60,120; tâm y=12 và đường tại y tương ứng | S428 |
+| gio-bon | 104×60 | 52,30 | Tăng 6 giờ, vòng 24 | S429 |
+| dong-ho-b-bon | 120×92 | 60,46 | Mặt B có tên thành phố và giờ do khối nói, độc lập A | S429 |
+| cong-dien-bon, vach-gia-bon | 112×68 / 112×64 | 56,34 / 56,32 | 5 mặt 0/4/8/12/16 kWh và 2 vạch 8/12 | S439 |
+| buom-doi-bon, ech-doi-bon | 126×100 | 63,50 | Bốn giai đoạn minh họa mỗi loài, chọn độc lập, cùng tên Trứng không ám chỉ hình giống nhau | S440 |
+| so-doi-bon | 104×60 | 52,30 | Nút kiểm ghép đúng giai đoạn | S440 |
+| giay-can-bon, nhua-can-bon | 104×72 | 52,36 | Hai vật liệu, ô Loại ghi lựa chọn | S441 |
+| can-ca-bon, can-bi-bon | 110×62 / 106×62 | 55,31 / 53,31 | Cân cả 5/8/2; bì 1/3, ghi chuyến sạch | S441 |
+| san-o-bon | 240×240 | 120,120 | 3×3 ô cạnh 80; tâm -80/0/80, hàng 1 ở dưới | S466 |
+| phao-dau-bon, vach-song-bon | 85×72 / 220×23 | 42.5,36 / 110,11.5 | Phao lên từ -60; vạch y=0 | S467 |
+| cham-co-bon, cham-bu-bon | 170×100 | 85,50 | Tấm có 3/6/8 chấm; 10 mặt bù 1–10, đúng số chấm thực thấy | S468 |
+| sach-muon-bon, ban-muon-bon | 126×74 | 63,37 | Nút sách 1/2/3 và người giữ 1=An/2=Bình | S479 |
+| qua-doi-bon | 360×92 | 180,46 | Bốn quả A–D tại x=-135,-45,45,135; cân 2/3/3/4, hai quả cùng cân khác mã | S480 |
+
+47 SVG mới tạm, riêng từng mã, chờ M nghiệm thu. Không đổi hình cũ; ưu tiên vùng bấm, tâm và số chấm/giá trị thật. Không thêm âm thanh.

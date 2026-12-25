@@ -23,6 +23,7 @@ const spec = {
   back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
   ofDir: ['sensing_of', 'hướng của %2', '#PROPERTY', 'OBJECT'],
   ofX: ['sensing_of', 'tọa độ x của %2', '#PROPERTY', 'OBJECT'],
+  ofY: ['sensing_of', 'tọa độ y của %2', '#PROPERTY', 'OBJECT'],
   distance: ['sensing_distanceto', 'khoảng cách tới %1', 'DISTANCETOMENU'],
   touch: ['sensing_touchingobject', 'đang chạm %1?', 'TOUCHINGOBJECTMENU'],
   color: ['sensing_touchingcolor', 'đang chạm màu %1?', 'COLOR'],

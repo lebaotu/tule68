@@ -415,6 +415,7 @@ function pixarPaths(p) {
   if (!row) return null;
   return {
     stage: 'do-hoa/pixar3d/phong-nen/' + row[1] + '.svg',
+    alternate: row[2] ? 'do-hoa/pixar3d/phong-nen/' + row[2] + '.svg' : null,
     actors: row[0].map((c) => {
       const made = objects[c];
       const temp = !made && standIn(c);
@@ -435,7 +436,7 @@ function pixarPaths(p) {
 }
 function pixarReady(p) {
   const paths = pixarPaths(p);
-  return !!paths && [paths.stage, ...paths.actors.flat()].every((f) => pixarCache[f]);
+  return !!paths && [paths.stage, ...(paths.alternate?[paths.alternate]:[]), ...paths.actors.flat()].every((f) => pixarCache[f]);
 }
 const pixarLoading = {};
 function loadPixarScript(src) {
@@ -456,6 +457,7 @@ function loadPixarArt(p) {
   // Nạp bằng thẻ script như dữ liệu bài học để mở offline file:// vẫn có hình.
   const srcs = [
     'do-hoa/pixar3d/phong-nen/' + row[1] + '.js',
+    ...(row[2]?['do-hoa/pixar3d/phong-nen/'+row[2]+'.js']:[]),
     ...row[0].filter((c) => !objects[c] && !standIn(c)).map((c) => 'do-hoa/pixar3d/nhan-vat/' + c + '.js'),
   ];
   return Promise.all(srcs.map(loadPixarScript)).then(() => {
@@ -463,13 +465,14 @@ function loadPixarArt(p) {
   });
 }
 function pixarStage(p, night) {
-  let art = pixarCache[pixarPaths(p).stage].trim();
+  const paths = pixarPaths(p);
+  let art = pixarCache[night && paths.alternate ? paths.alternate : paths.stage].trim();
   const extra =
     (p.n && typeof roundOne !== 'undefined' && roundOne[p.id]
       ? '<rect x="108" y="337" width="264" height="22" rx="10" fill="#123147"/><text x="240" y="353" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">Lượt mới: bấm cờ xanh</text>'
       : '') +
     (p.color ? '<rect x="290" y="105" width="95" height="95" fill="#ff3366"/>' : '') +
-    (night ? '<rect width="480" height="360" fill="#101a3a" opacity="0.55"/>' : '');
+    (night && !paths.alternate ? '<rect width="480" height="360" fill="#101a3a" opacity="0.55"/>' : '');
   return extra ? art.replace('</svg>', extra + '</svg>') : art;
 }
 function pixarCostume(p, actor, pose) {
