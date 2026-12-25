@@ -1,6 +1,7 @@
 // Mỗi hàng khai báo mã Scratch, nhãn hiển thị và các đầu vào theo thứ tự.
 const menus = {
   COSTUME: 'looks_costume',
+  COLOR_PARAM: 'pen_menu_colorParam',
   TOWARDS: 'motion_pointtowards_menu',
   TO: 'motion_glideto_menu',
   BACKDROP: 'looks_backdrops',
@@ -18,6 +19,7 @@ const spec = {
   sky: ['looks_backdropnumbername', 'phông nền %1', '#NUMBER_NAME'],
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
   wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],
+  nextCostume: ['looks_nextcostume', 'trang phục kế tiếp'],
   back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
   ofDir: ['sensing_of', 'hướng của %2', '#PROPERTY', 'OBJECT'],
   ofX: ['sensing_of', 'tọa độ x của %2', '#PROPERTY', 'OBJECT'],
@@ -44,6 +46,7 @@ const spec = {
   send: ['event_broadcastandwait', 'phát tin %1 và đợi', 'BROADCAST_INPUT'],
   go: ['motion_gotoxy', 'đi tới điểm x: %1 y: %2', 'X', 'Y'],
   glide: ['motion_glidesecstoxy', 'lướt trong %1 giây tới điểm x: %2 y: %3', 'SECS', 'X', 'Y'],
+  sety: ['motion_sety', 'đặt y bằng %1', 'Y'],
   x: ['motion_setx', 'đặt x bằng %1', 'X'],
   dx: ['motion_changexby', 'thay đổi x một lượng %1', 'DX'],
   dy: ['motion_changeyby', 'thay đổi y một lượng %1', 'DY'],
@@ -66,6 +69,7 @@ const spec = {
   clear: ['pen_clear', 'Xóa tất cả'],
   up: ['pen_penUp', 'nhấc bút'],
   down: ['pen_penDown', 'đặt bút'],
+  penHue: ['pen_changePenColorParamBy', 'thay đổi màu của bút một lượng %2', 'COLOR_PARAM', 'VALUE'],
   penColor: ['pen_setPenColorToColor', 'đặt màu bút %1', 'COLOR'],
   width: ['pen_setPenSizeTo', 'đặt kích thước bút vẽ bằng %1', 'SIZE'],
   ask: ['sensing_askandwait', 'hỏi %1 và đợi', 'QUESTION'],
@@ -89,6 +93,7 @@ const spec = {
   item: ['data_itemoflist', 'phần tử thứ %1 của %2', 'INDEX', '#LIST'],
   itemnum: ['data_itemnumoflist', 'vị trí đầu tiên của %1 trong %2', 'ITEM', '#LIST'],
   contains: ['data_listcontainsitem', '%2 chứa %1?', 'ITEM', '#LIST'],
+  insert: ['data_insertatlist', 'chèn %1 vào vị trí %2 của %3', 'ITEM', 'INDEX', '#LIST'],
   replace: ['data_replaceitemoflist', 'thay phần tử %1 bằng %2 trong %3', 'INDEX', 'ITEM', '#LIST'],
   length: ['data_lengthoflist', 'kích thước của %1', '#LIST'],
   define: ['procedures_definition', 'định nghĩa %1', 'custom_block'],
@@ -108,6 +113,7 @@ for (const [sign, name] of Object.entries({
   '<': 'lt',
   '=': 'equals',
   hoặc: 'or',
+  và: "and",
 })) {
   const prefix = ['+', '-', '×', '/'].includes(sign) ? 'NUM' : 'OPERAND';
   spec[sign] = ['operator_' + name, '%1 ' + sign + ' %2', prefix + '1', prefix + '2'];
@@ -361,8 +367,8 @@ function pack(p, mode = 1, lesson = lessons[p.id]) {
           value: 0,
           width: 0,
           height: 0,
-          x: 6,
-          y: 6 + 28 * monitors.length,
+          x: lesson.varPositions?.[v]?.[0] ?? 6,
+          y: lesson.varPositions?.[v]?.[1] ?? (6 + 28 * monitors.length),
           visible: !lesson.hiddenVars?.includes(v),
           sliderMin: 0,
           sliderMax: 100,
@@ -450,6 +456,7 @@ function describe(row) {
             _myself_: 'bản thân tôi',
             _mouse_: 'chuột',
             COLOR: 'màu',
+            sqrt: 'căn bậc hai',
           }[arg] ?? arg);
     })
     .replace('⚑', 'cờ xanh');

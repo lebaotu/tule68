@@ -140,3 +140,73 @@ Giữ chữ số dễ đọc, không đặt monitor lên tâm thẻ. S238 cần 
 | the-hang | Bộ thẻ hạng | 82×60 | 41,30 | 4 mặt A/B/C/D; điểm thực nằm trong danh sách ĐiểmL | S486 | Tạm, chờ M |
 
 S414 chiều dài mặt nước phải cắt đúng hai thành, không gắn chung trang phục để xoay cùng bình. S421 mặt số bất động, kim dài và ngắn tách rời, không đổi tâm; phút 30 là nửa vòng, kim ngắn 15°. S446 không che bảng chuyến và danh sách giờ an toàn, S447 phải đọc được lịch ngoài và pin. S448 giữ hai đường xanh/vàng cùng trục, không đổi dữ liệu/logic khi thay hình. S484/485/486 giữ nhãn vùng bấm, danh sách số và kết quả thật. Toàn bộ hình bổ sung là tài nguyên tạm chờ M, không thêm âm thanh.
+
+## Đợt 4A — checkpoint 1, nhóm 1/2
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| canh-hoa | Hoa | 132×132 | 66,66 | cánh hướng phải ở 90°, điểm bấm khoảng cách 46 từ tâm, quay mọi hướng, các bản sao chung tâm | S037 | Tạm, chờ M |
+| nhuy | Nhụy | 55×55 | 27.5,27.5 | nhụy tĩnh, lớp trên, đường kính nhỏ hơn vùng bấm của cánh | S037 | Tạm, chờ M |
+| tram-dau / tram-giua / tram-cuoi | Trạm 1/2/3 | 90×90 | 45,45 | ba biển trạm, số rõ, ở x=-55/55/165, đánh dấu sáng khi đến, không ghi thời gian cố định | S046 | Tạm, chờ M |
+| tram-cho | Trạm chờ | 106×90 | 53,45 | biển Chờ xe / 4 phút, vùng đặc, không nhầm với mốc thời gian 5 phút ở bài khác | S089 | Tạm, chờ M |
+| ga | Ga | 100×96 | 50,48 | 3 dáng Chờ/Kịp/Lỡ, thứ tự trang phục logic cố định | S089 | Tạm, chờ M |
+| den-phong-b / den-phong-c | Đèn phòng B/C | 105×105 | 52.5,52.5 | hai vật riêng, giữ nhãn B/C, độ sáng +25 / -35 | S091 | Tạm, chờ M |
+| hoa-nu | Hoa | 82×82 | 41,41 | dùng lại trang phục 2 hoa nở, ẩn tới khi có cả hai lời hứa | S077 | Dùng tạm 3B |
+| phao / phao-duoi | Phao trên/dưới | giữ khung cũ | giữ tâm | kéo thật theo y; hai đường Pen cùng y và chừa dải 20 tối thiểu | S039 | Dùng lại tạm |
+| co / bac / sach / thu / dem | Cờ / Cầu thang / Sách / Thư / Cửa | giữ khung cũ | giữ tâm | giữ vùng bấm cố định, không đổi logic và thứ tự trang phục | S027/S038/S078/S090/S091 | Dùng lại |
+
+S037 phải giữ tâm cánh đúng cuống, không cắt sprite thành cánh hướng tâm khác. S038 giữ 5 hàng bảng đoạn hiển thị trọn và cờ không che xe. S039 giữ tâm Phao trùng nét bờ; xét tâm thuyền, không thay hình làm lệch tâm. S046 ba trạm không ghi phút cố định, bảng là thời gian đến / độ lệch. S077 hoa nở hiện riêng trên Mầm cây. S078 phải đọc đủ danh sách năm trang. S091 cửa ở cuối hành lang, phải đọc được nhãn phòng và trạng thái sáng. Hình tạm; không thay các hình M đã duyệt, không thêm âm thanh.
+
+## Đợt 4A — checkpoint 2, nhóm 3/4
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| mat-dong-ho / kim-dai | Mặt đồng hồ / Kim dài | 146×146 | 73,73 | đồng tâm; kim chỉ 12/3/6/9 theo hướng thật, mặt đứng yên | S116 | Dùng tạm 3B |
+| la-dau-rieng / la-giua-rieng / la-cao-rieng | Lá 1/2/3 | 96×60 | 48,30 | ba lá số lớn, vùng bấm riêng, giữ tâm đúng tọa độ tuyến | S146 | Tạm, chờ M |
+| the-one / the-two / the-three | Thẻ 1/2/3 | 82×60 | 41,30 | ba thẻ bấm riêng; độ dài tương ứng 35/70/105 | S147 | Dùng tạm 3B |
+| nut-xoa-rieng | Nút xóa | 88×60 | 44,30 | nhãn Xóa, không nhầm nút Chạy | S148 | Tạm, chờ M |
+| moc-trai-rieng / moc-phai-rieng | Mốc trái/phải | 68×74 | 34,37 | chữ T/P trên đĩa đặc chính tâm; kéo thật theo x, giữ tâm trùng dây | S179 | Tạm, chờ M |
+| nuoc-dot-ba / phao | Giọt nước / Phao | như các lô trước | giữ tâm | S181 giọt là tâm vòng; phao cách tâm đúng 60. S189 phao tại x=150, kéo theo y, không che nét phản chiếu ở giữa | S181/S189 | Dùng lại tạm |
+| the-o-rieng | Thẻ ô | 88×60 | 44,30 | nhãn 40/50, không nhầm số 5, nút đặt ngoài đường kéo Mốc | S188 | Tạm, chờ M |
+
+S115 dùng Đèn + Bạn nhỏ (không dùng thẻ có chữ số 5 cố định để biểu thị hai trạng thái). S116 kim và mặt số tách riêng, giữ đúng tâm và hướng gốc; S146 không che lá số 3 bởi bảng, về cờ xanh Ếch trở lại bờ. S147 ba thẻ tách riêng, đường khung ở y=35 và đường tiến y=0, tránh bảng kết quả. S148 dữ liệu thời gian trực quan, không phụ thuộc loa; nút Xóa riêng. S179 đĩa T/P phải đặc tại tâm, Pen đổi màu xen kẽ. S180 xe 3D giữ hướng hình đứng; điểm tâm đi đúng đường cong Pen, hình top-down có thể thay sau nếu M duyệt. S188 mốc kéo ở x>=0, nút 40/50 ngoài vùng kéo, bút sáng. S189 phao đặt bên phải ở x=150 để không che ba mức đối xứng. Các hình bổ sung chỉ tạm, không thay bộ hình đã duyệt và không tạo âm thanh.
+
+## Đợt 4A — checkpoint 3, nhóm 5/6
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| canh-dem-rieng | Cánh đếm | 82×65 | 41,32.5 | 2 mặt hồng/xanh, cùng vùng đặc, ba bản sao tách bấm | S214 | Tạm, chờ M |
+| nhuy | Nhụy | 55×55 | 27.5,27.5 | đứng yên giữa, không che tâm cánh | S214 | Dùng tạm 4A |
+| vach-nuoc-rieng / binh-chua-rieng | Vạch nước / Bình chứa | 102×28 / 140×180 | 51,14 / 70,90 | vạch đặc bấm thật, mức 0/2/4/6 trùng y=-60/-20/20/60; thang số có nền trắng | S216 | Tạm, chờ M |
+| the-co-xe / ben-xep-rieng | Thẻ cỡ xe / Bến xếp | 114×63 / 106×80 | 57,31.5 / 53,40 | 6/8/10 chọn cỡ, biển bến không ghi phút cố định, không che bảng | S247 | Tạm, chờ M |
+| thuyen-huong-rieng / mui-ten-rieng | Thuyền hướng / Mũi tên | 126×92 / 70×40 | 63,46 / 35,20 | thuyền nhìn từ trên, mũi hướng phải ở 90°, mũi tên vàng chỉ phao thực | S272 | Tạm, chờ M |
+| bong-tron-rieng / vach-dat-rieng | Bóng / Vạch đất | 50×50 / 300×12 | 25,25 / 150,6 | bóng tròn bấm/kéo chính tâm, vạch đất y=-118,75 để mép bóng S273 gặp vạch khi tâm -100 | S273/S297 | Tạm, chờ M |
+| ca-theo-a / ca-theo-b | Cá theo A/B | 92×60 | 46,30 | cá A vàng, B xanh, size45; hai vai thật độc lập, khoảng cách tính theo tâm | S296 | Tạm, chờ M |
+| nut-xoa-rieng | Nút xóa | 88×60 | 44,30 | reset bóng và kết quả, không che sân | S297 | Dùng tạm 4A |
+
+S214 giữ ba tâm cánh ở (-48,0),(0,46),(48,0), hai dáng hồng/xanh đổi đúng từng bản sao. S216 mức nước dùng vạch chứ không giả lập ảnh đầy cố định. S239 giữ Vé A vùng bấm, bảng đọc đủ giờ và giá; S247 giữ thẻ chọn cỡ và biển bến tách khỏi bốn dòng sổ xe. S271 chọn tên trước bước chân và giữ tên lúc bắt đầu; hai điều khiển tách nhau, danh sách không che cổng. S272 mũi thuyền và mũi tên tới phao khác màu, mũi thật ở hướng 90; không xoay hình thuyền 3D nghiêng sai hướng. S273 vạch đất và số lần nảy/Cuối hiển thị đúng; S296 cá theo phải nhỏ hơn khoảng cách logic và không che đầu đàn; đầu đàn ở lớp trên để kéo lại khi tới phao. S297 các monitor trên sân, đường Pen biên x±150 y±90; bóng về x±120,y=-65, nhận lượt đúng người. Đồ họa tạm, không đổi bộ hình M đã duyệt, không tạo âm thanh.
+
+## Đợt 4A — checkpoint 4, nhóm 7/8
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| bo-the-be | Bộ thẻ | 230×82 | 115,41 | hai vùng số 2/7 ở x±75, hai trang phục đảo vị trí, ẩn hẳn khi nhầm | S315 | Tạm, chờ M |
+| hop-rieng | Hòm | 100×90 | 50,45 | tâm khe/mức tròn hướng dẫn radius25 tại size75, không đè hòm cũ | S316 | Tạm, chờ M |
+| the-bon-rieng / the-bay-rieng / the-muoi-rieng | Thẻ 4/7/10 | 84×70 | 42,35 | mỗi thẻ bấm độc lập, số và màu tương phản | S331 | Tạm, chờ M |
+| hom-hoa / hom-song / hom-hoa-b | Hòm Hoa/Sông/Hoa B | 98×82 | 49,41 | 12 Hoa / 12 Sông / 14 Hoa, tên phố và số nhà rõ | S332 | Tạm, chờ M |
+| o-a-mau / o-b-mau / o-c-mau | Ô A/B/C | 90×82 | 45,41 | hai mặt đỏ/xanh, chữ A/B/C giữ nguyên; A/C điều khiển, B đổi theo | S374 | Tạm, chờ M |
+| ben-chung / ve-chuyen | Bến chung / Vé chuyển | 102×80 / 106×70 | 51,40 / 53,35 | biển bến dịch khỏi xe, vé ghi tuyến 2, vùng bấm độc lập | S375/S383 | Tạm, chờ M |
+| cong-rieng | Công tắc | 100×66 | 50,33 | nút đổi phòng, riêng bài, không đè công tắc cũ | S376 | Tạm, chờ M |
+
+S333 thu nhỏ thuyền và phao cho tương quan luồng 60–150, kéo bằng tâm thực; S376 hai đèn thay sáng/tối bằng hiệu ứng thực, danh sách giữ phía trên, bố trí hai đèn tránh che. S382 mỗi bước đi 20/30 thật, monitor Còn/Tăng và nút Chạy tách nhau. S383 bến cuối chung x=30,y=-45; biển bến không che xe, đường vòng dài 300 gồm lên 50 + ngang 200 + xuống 50. Không thay ảnh M đã duyệt, không tạo âm thanh.
+
+## Checkpoint 5 — nhóm 9/10 Đợt 4A
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|---|
+| the-lich | Thẻ lịch | 112×70 | 56,35 | Biểu thị bốn tuần, sáng khi đã lập lịch | S437 | Tạm, chờ M |
+| thuyen-gap-b | Thuyền B | 126×80 | 63,40 | Thuyền mũi trái, khác màu A, giữ tâm để xác định điểm gặp theo x | S438 | Tạm, chờ M |
+| the-viec-chung | Thẻ việc chung | 112×70 | 56,35 | C, có hai mức sáng khi chọn/bỏ | S449 | Tạm, chờ M |
+| phieu-trang | Phiếu trắng | 112×70 | 56,35 | Nút phiếu trắng; không phải phiếu A/B | S450 | Tạm, chờ M |
+
+Giữ nguyên các hình cũ. Hai thanh S450 là Pen thật; không đổi vùng bấm của hòm, vị trí A/B, phiếu trắng hoặc nút đặt lại. S436 hình chữ nhật là Pen, Thước chỉ vẽ; S438 hai thuyền đi trong hai làn, gặp khi có chung x, phao ở phía trên đánh dấu. Không tạo âm thanh.
