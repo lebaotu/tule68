@@ -25,8 +25,9 @@ const picks = (process.env.IDS ? process.env.IDS.split(',').filter(Boolean) : Ar
 );
 for (const p of picks) {
   load('data/' + p.id + '.js');
-  const [chars, bg] = pixarArt[p.id];
+  const [chars, bg, altBg] = pixarArt[p.id];
   load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
+  if(altBg) load('do-hoa/pixar3d/phong-nen/' + altBg + '.js');
   for (const name of chars)
     if (!objects[name] && !(typeof standIns !== 'undefined' && standIns[name]))
       load('do-hoa/pixar3d/nhan-vat/' + name + '.js');

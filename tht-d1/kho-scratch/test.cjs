@@ -705,7 +705,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
         vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
         vm.greenFlag();
         tick(5);
-        await act(p.id==='S296' ? l.round.gestures.at(-1) : p.id==='S332' ? l.round.gestures[1] : l.round.gestures[0], false);
+        await act(p.id==='S296' ? l.round.gestures.at(-1) : ['S332','S092'].includes(p.id) ? l.round.gestures[1] : l.round.gestures[0], false);
         return checks;
       }
       // Cảm biến hình học mô phỏng ở điểm thử có giao nhau rõ ràng.
@@ -1052,8 +1052,9 @@ async function check(p) {
   load('data/' + p.id + '.js');
   const l = lessons[p.id];
   if (p.n) {
-    const [chars, bg] = pixarArt[p.id];
+    const [chars, bg, altBg] = pixarArt[p.id];
     load('do-hoa/pixar3d/phong-nen/' + bg + '.js');
+    if(altBg) load('do-hoa/pixar3d/phong-nen/' + altBg + '.js');
     for (const name of chars)
       if (!objects[name] && !(typeof standIns !== 'undefined' && standIns[name]))
         load('do-hoa/pixar3d/nhan-vat/' + name + '.js');

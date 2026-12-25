@@ -137,6 +137,9 @@ for(const c of ['a','b','c'])newTemps['@o-'+c+'-mau']={w:90,h:82,dir:'dot-3',pos
 const assigned=new Set();
 for(const [code,label,fill] of [['the-viec-chung','C: Cả hai','#d5e9b4'],['phieu-trang','Trắng','#fffef9'],['the-lich','4 tuần','#ece7f8'],['thuyen-gap-b','Thuyền B','#b5d6ea']])newTemps['@'+code]={w:112,h:70,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="112" height="70"><rect x="3" y="3" width="106" height="64" rx="9" fill="'+fill+'" stroke="#315875" stroke-width="3"/><text x="56" y="40" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="bold" fill="#24435d">'+label+'</text></svg>']};
 newTemps['@thuyen-gap-b']={w:126,h:80,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="126" height="80"><path d="M6 50H120L103 72H29Z" fill="#6a9fcd" stroke="#315875" stroke-width="3"/><path d="M65 7V51M63 7L26 45H63Z" fill="#caedf0" stroke="#315875" stroke-width="3"/><text x="74" y="65" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="bold" fill="#fff">B</text></svg>']};
+for(const [code,label,fill] of [['cau-mai','Mai mang sách','#d7eef3'],['cau-nam','Nam mang bút','#f5e3b0'],['cau-dai-tu','Bạn ấy giúp lớp','#dce9ba']])newTemps['@'+code]={w:126,h:58,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="126" height="58"><rect x="2" y="2" width="122" height="54" rx="9" fill="'+fill+'" stroke="#315875" stroke-width="3"/><text x="63" y="34" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="14" fill="#24435d">'+label+'</text></svg>']};
+newTemps['@ve-hai-mat']={w:105,h:70,dir:'dot-3',poses:[['Vườn','#a7dca3'],['Biển','#f2d379']].map(([label,fill])=>'<svg xmlns="http://www.w3.org/2000/svg" width="105" height="70"><rect x="3" y="3" width="99" height="64" rx="9" fill="'+fill+'" stroke="#315875" stroke-width="3"/><text x="52.5" y="43" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21" fill="#24435d">'+label+'</text></svg>')};
+for(const code of ['hoa-phai-bon','hoa-tren-bon'])newTemps['@'+code]={w:80,h:80,dir:'dot-3',poses:[fs.readFileSync('do-hoa/pixar3d/dot-2/hoa-1.svg','utf8')]};
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);
@@ -154,7 +157,7 @@ for(const lesson of lessons){
  assert(!/"(note|play|rest|volume|tempo)"/.test(JSON.stringify(lesson.scripts)),id+' không tạo âm thanh');
  const bug=lesson.bug(lesson.scripts);assert(bug.path,id);
  catalog.push({id,index:+row[2]-1,n:11,batch:+lot[0],lot,title:row[1],level,grade,time,topics:row[7].split(', '),goal:row[4],actors:expected,color:false,control:row[8]});
- criteria[id]=lesson.criteria;art[id]=[pixar,lesson.bg];
+ criteria[id]=lesson.criteria;art[id]=lesson.altBg?[pixar,lesson.bg,lesson.altBg]:[pixar,lesson.bg];
  const body={scripts:lesson.scripts,vars:lesson.vars||[],lists:lesson.lists||{},hiddenVars:lesson.hiddenVars||[],bugs:[bug],count:1,tests:lesson.gestures[0].expect,hint:lesson.hint,positions:lesson.positions,upright:lesson.upright??true,sizes:lesson.sizes,layers:lesson.layers,round:{mode:'gesture',target:lesson.dragActor||0,taps:1,guide:lesson.guide,call:row[9],alt:4,gestures:lesson.gestures}};
  for(const k of ['visibleLists','varPositions','printCompact','printSplit','pen','rotationStyle'])if(lesson[k])body[k]=lesson[k];
  fs.writeFileSync('data/'+id+'.js','makeLesson('+JSON.stringify(id)+', '+JSON.stringify(body,null,2)+');\n');

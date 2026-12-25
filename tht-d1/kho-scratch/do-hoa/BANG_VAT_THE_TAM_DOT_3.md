@@ -210,3 +210,13 @@ S333 thu nhỏ thuyền và phao cho tương quan luồng 60–150, kéo bằng 
 | phieu-trang | Phiếu trắng | 112×70 | 56,35 | Nút phiếu trắng; không phải phiếu A/B | S450 | Tạm, chờ M |
 
 Giữ nguyên các hình cũ. Hai thanh S450 là Pen thật; không đổi vùng bấm của hòm, vị trí A/B, phiếu trắng hoặc nút đặt lại. S436 hình chữ nhật là Pen, Thước chỉ vẽ; S438 hai thuyền đi trong hai làn, gặp khi có chung x, phao ở phía trên đánh dấu. Không tạo âm thanh.
+
+## Đợt 4B — checkpoint 1 (nhóm 1/2)
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|---|
+| hoa-phai-bon, hoa-tren-bon | Hoa phải, Hoa trên | 80×80 | 40,40 | Mỗi hoa độc lập, dùng bản sao tạm hình hoa cũ, phần đặc ở tâm, không thay hoa cũ | S029 | Tạm, chờ M |
+| ve-hai-mat | Vé hai mặt | 105×70 | 52.5,35 | Vườn (xanh lá), Biển (vàng), tên đọc rõ, lật hai mặt thật | S065 | Tạm, chờ M |
+| cau-mai, cau-nam, cau-dai-tu | Ba thẻ câu | 126×58 | 63,29 | Mặt bấm đặc, chữ Mai mang sách / Nam mang bút / Bạn ấy giúp lớp | S092 | Tạm, chờ M |
+
+S021 hoa phải có vùng bấm quanh tâm; Ong giữ bán kính 80 ở mỗi nhịp. S022 giữ vạch đúng vùng, không che bạn nhỏ/xe. S029 giữ tâm 3 hoa, không gộp tên đối tượng: người học chọn thứ tự, Dài đo khoảng cách thật. S064 hai cảnh mặt biển/đáy biển, S065 cảnh vườn/biển (không chỉ đổi lớp phủ tối); vẫn dùng hình cũ đã duyệt. S079 mặt nạ cần vùng đặc bấm/kéo. Không thêm âm thanh, giữ tài nguyên cũ và minh họa tạm chờ M nghiệm thu.

@@ -104,7 +104,13 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S136, S144 |
 | trung | Trứng | Chưa có | S416, S432, S440 |
 | truong | Trường học | Đã có | S018, S026, S042, S050, S111, S166, S177, S182, S190, S198, S229, S271, S436, S444, S465, S466, S473, S490, S497 |
-| ve-a | Vé A | Đã có | S065, S096, S215, S223, S231, S239, S395, S461, S485 |
+| hoa-phai-bon | Hoa phải | Chưa có | S029 |
+| hoa-tren-bon | Hoa trên | Chưa có | S029 |
+| ve-hai-mat | Vé hai mặt | Chưa có | S065 |
+| cau-mai | Thẻ Mai | Chưa có | S092 |
+| cau-nam | Thẻ Nam | Chưa có | S092 |
+| cau-dai-tu | Thẻ đại từ | Chưa có | S092 |
+| ve-a | Vé A | Đã có | S096, S215, S223, S231, S239, S395, S461, S485 |
 | ve-b | Vé B | Đã có | S073, S469, S477, S485 |
 | binh-nghieng | Bình | Chưa có | S414 |
 | mat-nuoc | Mặt nước | Chưa có | S414 |
