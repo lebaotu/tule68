@@ -397,3 +397,80 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | bang-ben-nam, mau-den-nam | 360×126 / 154×54 | 180,63 / 77,27 | Bốn bến, ba mẫu đến, vị trí xe vào mỗi bến rõ | S493 |
 
 33 SVG tạm mới, không thay tài nguyên M; không có âm thanh.
+
+## Đợt 5B — checkpoint 1 (nhóm 1/2)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| bong-chuyen-sau, nut-chuyen-sau | 60×60 / 126×54 | 30,30 / 63,27 | Bóng chuyển giữa hai người và nút chuyền | S041 |
+| moc-goc-sau | 58×58 | 29,29 | Mốc kéo góc phải trên, giới hạn x0..140 y20..100 | S042 |
+| bang-sen-sau, ben-sen-sau, xoa-sen-sau | 360×78 / 90×58 / 100×48 | 180,39 / 45,29 / 50,24 | Ba lá A/B/C trên nền trong cho Pen; bến và xóa | S048 |
+| bong-nay-sau | 52×52 | 26,26 | Bóng lướt thành 3 cung, dấu đất bằng Pen | S049 |
+| gio-mot-sau, gio-hai-sau, gio-ba-sau | 106×58 | 53,29 | Mỗi chặng có ba trạng thái 0,+2,−2 | S049 |
+| the-huong-sau, the-dai-sau, nut-moi-sau | 106×54 / 104×54 / 90×50 | 53,27 / 52,27 / 45,25 | Bốn hướng, hai cỡ 40/80, xóa lộ trình | S050 |
+| hoa-canh-sau | 76×76 | 38,38 | Hoa trang trí, không thay tài nguyên cũ | S066 |
+| mat-na-sau | 114×96 | 57,48 | Ba nét vui/buồn/ngạc nhiên, giữ tâm bấm | S071 |
+| phao-nuoc-sau | 116×58 | 58,29 | Mốc mặt nước y=50 trong hướng dẫn | S072 |
+| ve-ga-sau, khach-cu-sau, cua-ga-sau | 106×60 / 62×82 / 112×60 | 53,30 / 31,41 / 56,30 | Vé bấm, khách cũ di chuyển xuống, cửa mở/đóng | S073 |
+| gui-thu-sau, ma-thu-sau, tra-thu-sau | 104×48 | 52,24 | Gửi mới, chọn mã, hồi âm | S100 |
+
+35 SVG tạm mới, chưa nghiệm thu M. Không tạo âm thanh.
+
+## Đợt 5B — checkpoint 2 (nhóm 3/4)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| bang-nhip-sau | 116×54 | 58,27 | Nhãn thời lượng chạy, hiện số nhịp | S140 |
+| thu-sau, phim-hai-sau, nghi-sau | 106×54 / 88×56 / 88×56 | 53,27 / 44,28 / 44,28 | Nút THU hai trạng thái, phím giữ 2 và nghỉ 0 | S141 |
+| phao-hai-sau, tau-b-sau, tau-c-sau | 90×54 / 184×140 / 184×140 | 45,27 / 92,70 / 92,70 | Dấu 2, hai tàu hiện số 12/21 | S142 |
+| not-giua-sau, not-phai-sau | 150×150 | 75,75 | Ký hiệu II/III, vị trí số thay đổi cùng bộ | S149 |
+| do-dai-bien-sau, huong-bien-sau, phao-dich-sau | 104×54 / 104×54 / 76×66 | 52,27 / 52,27 / 38,33 | Hai nút giải mã và phao cuối | S150 |
+| phao-dinh-sau | 72×54 | 36,27 | Phao kéo độ cao y | S173 |
+| bang-net-sau, xoa-net-sau, tam-quay-sau | 206×150 / 92×48 / 100×48 | 103,75 / 46,24 / 50,24 | Vùng bảng tọa độ trong suốt nhận bấm, xóa, nhãn tâm quay | S199 |
+| luoi-pixel-sau, hoan-tac-sau | 210×140 / 116×50 | 105,70 / 58,25 | Lưới 2×3 nhận bấm từng ô, hoàn tác | S200 |
+
+19 SVG tạm mới (18 mã, THU 2 trạng thái), không thay hình M; không âm thanh.
+
+## Đợt 5B — checkpoint 3 (nhóm 5/6)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| sach-chan-sau | 136×96 | 68,48 | Hai trang lẻ/chẵn, dấu ✓ rõ | S217 |
+| hoa-luong-sau | 66×66 | 33,33 | Hoa đặt bút theo hàng | S230 |
+| binh-hai-sau, nuoc-hai-sau | 76×170 / 102×58 | 38,85 / 51,29 | Bình trong, nút chọn thời điểm vòi 2 | S232 |
+| nuoc-keo-sau | 40×54 | 20,27 | Giọt kéo nhận chạm cây | S267 |
+| coc-trai-sau, coc-phai-sau | 20×80 | 10,40 | Hai cọc rộng 20, kéo ngang | S280 |
+| dau-khan-sau, ban-kiem-sau | 108×54 / 120×50 | 54,27 / 60,25 | Thường/khẩn, bàn trả thư thiếu tên | S282 |
+
+11 SVG tạm mới (9 mã); chưa M nghiệm thu, không âm thanh.
+
+## Đợt 5B — checkpoint 4 (nhóm 7/8)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| sach-dau-sau, sach-b-sau, sach-c-sau | 70×90 | 35,45 | Ba sách giống bìa khi tráo, sách dấu có thêm sao | S334 |
+| khoanh-cut-sau, bang-mot-chieu-sau | 90×75 / 280×180 | 45,37.5 / 140,90 | Khoanh vàng ngõ cụt, bảng 4 ô và mũi tên | S335 |
+| qua-mot-sau, qua-hai-sau, qua-ba-sau | 66×70 | 33,35 | Ba quả có mã 1/2/3 | S336 |
+| phao-troi-sau, vong-neo-sau, chot-neo-sau | 42×36 / 120×120 / 38×38 | 21,18 / 60,60 / 19,19 | Phao, vòng bán kính60, chốt kéo; phao dùng lại S392 | S341, S392 |
+| sach-cap-sau, ke-cap-sau | 62×82 / 430×104 | 31,41 / 215,52 | Úp, Cây-Lan, Cây-Minh, Cá-Lan, kệ 6 cuốn | S342 |
+| bac-bien-sau | 62×20 | 31,10 | Bậc nhân bản, biến mất từng bậc | S377 |
+| tram-a-sau, tram-b-sau, tram-c-sau | 96×64 | 48,32 | Ba trạm +3 giờ | S391 |
+| dich-gio-sau | 62×28 | 31,14 | Vạch đích vùng gió | S392 |
+
+22 SVG tạm (18 mã), không tạo âm thanh; chưa M nghiệm thu.
+
+## Đợt 5B — checkpoint 5 (nhóm 9/10)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| bang-mach-sau, den-mach-sau | 250×100 / 90×110 | 125,50 / 45,55 | Ba trạng thái dây; đèn tắt/sáng | S415 |
+| trung-am-sau | 86×104 | 43,52 | Trứng nguyên, vỏ nứt và chim non | S416 |
+| giay-kho-sau, giay-uot-sau, giay-ban-sau | 108×100 | 54,50 | Ba tờ có nhãn, màu và dấu dễ phân biệt | S417 |
+| den-a-sau, den-b-sau, gio-den-sau | 60×68 / 128×50 | 30,34 / 64,25 | Hai đèn có nhãn A/B; nút tăng giờ | S431 |
+| trung-vong-sau, sau-vong-sau, nhong-vong-sau, buom-vong-sau | 90×76 | 45,38 | Bốn hình vòng đời | S432 |
+| diem-hai-sau, diem-bon-sau, diem-sau-sau | 106×60 | 53,30 | Thẻ điểm 2/4/6 | S494 |
+| muon-a-sau, muon-b-sau, muon-c-sau, tra-sach-sau | 106×60 / 120×50 | 53,30 / 60,25 | Thẻ độc giả A/B/C và trả | S495 |
+| kien-hai-sau, kien-bon-sau, kien-sau-sau, chot-xe-sau | 106×60 / 120×50 | 53,30 / 60,25 | Thẻ kiện 2/4/6 kg, nút chốt | S496 |
+| bang-so-sau, the-che-sau, kiem-so-sau, loi-so-sau | 240×180 / 76×56 / 108×50 | 120,90 / 38,28 / 54,25 | Lưới 3×3, thẻ che dấu hỏi, kiểm và tăng tổng cột | S500 |
+
+32 SVG tạm mới (28 mã), không âm thanh; chưa M nghiệm thu. Nút mới dùng lại S494/S500.

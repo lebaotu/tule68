@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S422','S423','S424','S430','S442','S469','S487','S488','S489','S493','S318','S319','S320','S349','S350','S367','S368','S369','S399','S400','S221','S222','S228','S229','S250','S264','S265','S291','S292','S300','S122','S123','S137','S138','S139','S171','S190','S191','S192','S198','S030','S031','S032','S040','S047','S080','S081','S082','S098','S099','S428','S429','S439','S440','S441','S466','S467','S468','S479','S480','S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S415','S416','S417','S431','S432','S470','S494','S495','S496','S500','S334','S335','S336','S341','S342','S370','S377','S378','S391','S392','S217','S223','S230','S231','S232','S266','S267','S280','S281','S282','S140','S141','S142','S149','S150','S172','S173','S182','S199','S200','S041','S042','S048','S049','S050','S066','S071','S072','S073','S100','S422','S423','S424','S430','S442','S469','S487','S488','S489','S493','S318','S319','S320','S349','S350','S367','S368','S369','S399','S400','S221','S222','S228','S229','S250','S264','S265','S291','S292','S300','S122','S123','S137','S138','S139','S171','S190','S191','S192','S198','S030','S031','S032','S040','S047','S080','S081','S082','S098','S099','S428','S429','S439','S440','S441','S466','S467','S468','S479','S480','S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -841,9 +841,10 @@ def d2b_state(names,startx):
      const r=vm.runtime, ts=names.map(n=>r.targets.find(t=>t.getName()===n)), [a,b,c]=ts;
      const v=Object.values(r.getTargetForStage().variables);
      let s={otherColor:b?.effects?.color,roadList:(v.find(o=>o.type==='list'&&o.name==='Đường')?.value||[]).join(','),missingList:(v.find(o=>o.type==='list'&&o.name==='Còn')?.value||[]).join(','),ghost:a.effects?.ghost,otherGhost:b?.effects?.ghost,layerAhead:Number(ts[3]?.getLayerOrder()>ts[4]?.getLayerOrder()),awayMoves:(window.fishMoves||[]).filter(e=>e.step===15).length,x:a.x,y:a.y,other:b?.x,otherY:b?.y,otherDir:b?.direction,fourthY:ts[3]?.y,otherWear:b?.currentCostume+1,otherBrightness:b?.effects?.brightness,otherVisible:Number(b?.visible),
-       thirdX:c?.x,thirdY:c?.y,seventhX:ts[6]?.x,seventhVisible:Number(ts[6]?.visible),size:a.size,otherSize:b?.size,thirdSize:c?.size,fourthWear:ts[3]?.currentCostume+1,thirdWear:c?.currentCostume+1,fifthWear:ts[4]?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fourthDir:ts[3]?.direction,fourthSize:ts[3]?.size,fifthSize:ts[4]?.size,sixthSize:ts[5]?.size,fifthY:ts[4]?.y,sixthY:ts[5]?.y,fifthDir:ts[4]?.direction,fourthVisible:Number(ts[3]?.visible),fifthVisible:Number(ts[4]?.visible),cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,bookBrightness:ts[3]?.effects?.brightness,fifthBrightness:ts[4]?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible:Number(c?.visible),visible:Number(a.visible),thirdDir:c?.direction,wear:a.currentCostume+1,
+       previousList:(v.find(o=>o.type==='list'&&o.name==='Trước')?.value||[]).join(','),bookCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Sách'&&t.visible).length,bookCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Sách'&&t.visible).sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),stepCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Bậc'&&t.visible).length,thirdX:c?.x,thirdY:c?.y,seventhX:ts[6]?.x,seventhY:ts[6]?.y,seventhVisible:Number(ts[6]?.visible),size:a.size,otherSize:b?.size,thirdSize:c?.size,fourthWear:ts[3]?.currentCostume+1,thirdWear:c?.currentCostume+1,fifthWear:ts[4]?.currentCostume+1,fifthX:ts[4]?.x,fourthX:ts[3]?.x,fourthDir:ts[3]?.direction,fourthSize:ts[3]?.size,fifthSize:ts[4]?.size,sixthSize:ts[5]?.size,fifthY:ts[4]?.y,sixthY:ts[5]?.y,fifthDir:ts[4]?.direction,fourthVisible:Number(ts[3]?.visible),fifthVisible:Number(ts[4]?.visible),cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost,brightness:a.effects?.brightness,bookBrightness:ts[3]?.effects?.brightness,fifthBrightness:ts[4]?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible:Number(c?.visible),visible:Number(a.visible),thirdDir:c?.direction,wear:a.currentCostume+1,
        startX,dir:a.direction,back:r.getTargetForStage().currentCostume+1,lines:window.penLines.length,penLength:window.penLines.reduce((n,l)=>n+Math.hypot(l[2]-l[0],l[3]-l[1]),0),minY:Math.min(...window.penLines.flatMap(l=>[l[1],l[3]])),maxY:Math.max(...window.penLines.flatMap(l=>[l[1],l[3]])),maxX:Math.max(...window.penLines.flatMap(l=>[l[0],l[2]])),notes:window.noteEvents.length,tempo:r.getTargetForStage().tempo,say:String(window.said.at(-1)||''),list:(v.find(o=>o.type==='list'&&o.name==='Dãy')?.value||[]).join(','),mauList:(v.find(o=>o.type==='list'&&o.name==='Mẫu')?.value||[]).join(','),tripList:(v.find(o=>o.type==='list'&&o.name==='Chuyến')?.value||[]).join(','),scoreList:(v.find(o=>o.type==='list'&&o.name==='ĐiểmL')?.value||[]).join(','),priorityList:(v.find(o=>o.type==='list'&&o.name==='Ưu')?.value||[]).join(','),normalList:(v.find(o=>o.type==='list'&&o.name==='Thường')?.value||[]).join(','),rankCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ thẻ hạng').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(',')};
      for(const o of v) if(o.type==='')s[o.name]=o.value;
+     if(names.includes('Đồng hồ')&&s['Cải thiện']!==undefined){s.timeSign=Math.sign(Number(s['Cải thiện']));s.firstRecorded=Number(Number(s.Trước)>.3);}
      return s
     }""",[names,startx])
 
@@ -925,6 +926,15 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         page.evaluate('''()=>{window.d5aCp5Glides=[];window.d5aCp5Dx=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy,d=rt._primitives.motion_changexby;
         if(!f._d5aCp5Glide){const w=(args,util)=>{if(!util.stackFrame.timer)window.d5aCp5Glides.push([util.target.getName(),Number(args.X),Number(args.Y),Number(args.SECS)]);return f(args,util)};w._d5aCp5Glide=true;rt._primitives.motion_glidesecstoxy=w;}
         if(!d._d5aCp5Dx){const w=(args,util)=>{const r=d(args,util);window.d5aCp5Dx.push([util.target.getName(),Number(args.DX),util.target.x]);return r};w._d5aCp5Dx=true;rt._primitives.motion_changexby=w;}}''')
+    if code in {'S041','S042','S048','S049','S050','S073','S100','S140','S150','S280','S282','S334','S336','S341','S391','S392','S432','S470'}:
+        page.evaluate('''()=>{window.d5bGlides=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
+        if(!f._d5bGlide){const w=(args,util)=>{if(!util.stackFrame.timer)window.d5bGlides.push([util.target.getName(),Number(args.X),Number(args.Y),Number(args.SECS),performance.now()]);return f(args,util)};w._d5bGlide=true;rt._primitives.motion_glidesecstoxy=w;}}''')
+    if code=='S342':
+        page.evaluate("""()=>{window.bookFlips=[];const rt=vm.runtime,f=rt._primitives.looks_switchcostumeto;
+        if(!f._dBookFlip){const w=(args,util)=>{const ret=f(args,util);if(util.target.getName()==='Sách')window.bookFlips.push([util.target.x,util.target.currentCostume+1]);return ret};w._dBookFlip=true;rt._primitives.looks_switchcostumeto=w;}}""")
+    if code=='S141':
+        page.evaluate('''()=>{window.recordWaits=[];const rt=vm.runtime,f=rt._primitives.control_wait;
+          if(!f._d5bPlayback){const w=(args,util)=>{const v=Object.values(rt.getTargetForStage().variables);const thu=v.find(x=>x.name==='Thu'),busy=v.find(x=>x.name==='Bận');if(thu&&busy&&Number(thu.value)===0&&Number(busy.value)===1&&!util.stackFrame.timer)window.recordWaits.push(Number(args.DURATION));return f(args,util)};w._d5bPlayback=true;rt._primitives.control_wait=w;}}''')
     if code=='S116':
         page.evaluate('''()=>{window.clockTurns=[];const rt=vm.runtime,f=rt._primitives.motion_turnright;
         if(!f._dClock){const w=(args,util)=>{if(util.target.getName()==='Kim dài')window.clockTurns.push({angle:Number(args.DEGREES),at:performance.now()});return f(args,util)};w._dClock=true;rt._primitives.motion_turnright=w;}}''')
@@ -934,6 +944,8 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
     if code=='S146':
         page.evaluate('''()=>{window.frogJumps=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
         if(!f._dFrog){const w=(args,util)=>{if(!util.stackFrame.timer&&util.target.getName()==='Ếch')window.frogJumps.push({x:Number(args.X),y:Number(args.Y),sec:Number(args.SECS),startX:util.target.x,startY:util.target.y});return f(args,util)};w._dFrog=true;rt._primitives.motion_glidesecstoxy=w;}}''')
+    if code=='S140': timed_points={0:hit_point(names[0])}
+    if code=='S470': timed_points={1:hit_point(names[1])}
     if code in {'S032','S040'}:
         timed_points={actor:hit_point(names[actor]) for actor in (0,1)}
     if code in {'S197','S290'}:
@@ -960,7 +972,10 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                 page.mouse.click(*stage_xy(*step['point']))
                 if code in {'S295','S483'}: page.wait_for_timeout(100)
                 else: page.wait_for_timeout(200);pump(8)
-            elif 'delay' in step: page.wait_for_timeout(int(step['delay']*1000))
+                if code=='S200': wait_value('Bận',0,timeout=5000)
+            elif 'delay' in step:
+                if not (code=='S073' and gesture['expect']['Cửa']==1): page.wait_for_timeout(int(step['delay']*1000))
+                if code in {'S100','S150'}: wait_value('Bận',0,timeout=5000)
             elif 'flagUntil' in step:
                 h=step['flagUntil']
                 for k in range(40):
@@ -1005,6 +1020,10 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     ang=page.evaluate("()=>vm.runtime.targets.find(t=>t.isOriginal&&t.getName()==='Hoa').direction")
                     page.mouse.click(*stage_xy(46*math.sin(math.radians(ang)),46*math.cos(math.radians(ang))))
                     page.wait_for_timeout(200);pump(8)
+                elif code=='S470':
+                    pt=timed_points[1] if actor==1 else hit_point(names[0]);page.mouse.click(*pt);page.wait_for_timeout(70)
+                elif code=='S140':
+                    page.mouse.click(*timed_points[0]);page.wait_for_timeout(60)
                 elif code in {'S032','S040'}:
                     page.mouse.click(*timed_points[actor]);page.wait_for_timeout(70)
                 elif (code=='S197' and actor in (2,3)) or (code=='S290' and actor in (0,1,3)):
@@ -1017,16 +1036,22 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     # These solid centered controls move/change pose in the timed round.
                     page.mouse.click(*stage_xy(*pos(names[actor])[:2]))
                     page.wait_for_timeout(75)
+                elif code=='S073' and gesture['expect']['Cửa']==1:
+                    hit_name(names[actor])
+                    page.wait_for_function('()=>window.d5bGlides.length>=1',timeout=5000)
                 elif code in {'S338','S344','S372','S388'}:
                     hit_name(names[actor]);page.wait_for_timeout(75)
                 else:
                     hit_name(names[actor])
                     page.wait_for_timeout(150)
                     pump(8)
-            if shot_mid and i==0 and code not in {'S338','S344','S372','S388','S295','S483','S128','S325','S340','S398','S116','S148','S032','S040'}: shot(code,'mid')
+                    if code=='S200': wait_value('Bận',0,timeout=5000)
+            if shot_mid and i==0 and code not in {'S140','S470','S141','S073','S338','S344','S372','S388','S295','S483','S128','S325','S340','S398','S116','S148','S032','S040'}: shot(code,'mid')
     # Allow actual timed animation/broadcasts to complete, not just click dispatch.
     if bug:
         page.wait_for_timeout(1800)
+        if code=='S073':
+            g=page.evaluate('window.d5bGlides');assert len(g)>=2 and g[1][4]-g[0][4]<570,(code,'fault not concurrent',g)
         assert d2b_matches(names,startx,gesture['expect']), (code,'bug matched good')
     else:
         import time
@@ -1123,6 +1148,167 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     logs=[['0>6','2>7','5>9','8>13'],['0>6','6>11','12>16','18>23'],['0>6','1>6','2>6','4>9']][ex['Mẫu']-1]
                     assert [int(x) for x in rr[0]]==ready and rr[1]==logs,(code,rr,ready,logs)
                     print(code,'actual bay arrivals and turnaround',len(g),flush=True)
+                if code=='S470':
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides');n=sum(step.get('actor')==0 for step in gesture['steps'])
+                    assert [r[:4] for r in g]==[[names[0],140,0,.3]]*n,(code,g)
+                    before=float(value('Trước'));delta=float(value('Cải thiện'))
+                    assert .3<before<3.5 and (n==1 and delta==0 or n==2 and abs(delta)>.15),(code,before,delta)
+                    print(code,'actual first and delta seconds',before,delta,flush=True)
+                if code=='S431':
+                    ex=gesture['expect'];lines=page.evaluate('window.penLines')
+                    expected=[[-135+30*i,35,-117+30*i,35] for i in range(ex['Điện A'])]+[[-135+30*i,-45,-117+30*i,-45] for i in range(ex['Điện B'])]
+                    assert len(lines)==len(expected) and all(all(abs(x-y)<.1 for x,y in zip(a,b)) for a,b in zip(lines,expected)),(code,lines,expected)
+                    print(code,'actual electricity strokes',len(lines),flush=True)
+                if code=='S500':
+                    ex=gesture['expect'];assert list(pos(names[6])[:2])==[ex['seventhX'],ex['seventhY']],(code,pos(names[6]))
+                    print(code,'actual cover coordinates',pos(names[6])[:2],flush=True)
+                if code=='S140' and gesture['expect']['Gõ']==2:
+                    ex=gesture['expect'];gl=page.evaluate('window.d5bGlides');assert [r[:4] for r in gl]==[[names[1],140,0,ex['Nhịp']]],(code,gl)
+                    interval=float(value('Khoảng'));err=float(value('Lệch'));assert ((interval<.9)==(ex['Nhịp']==.6)) and err<.5,(code,interval,err)
+                    print(code,'actual measured gap and glide',interval,ex['Nhịp'],err,flush=True)
+                if code=='S141':
+                    e=gesture['expect'];actual=page.evaluate('window.recordWaits');need=[.28*int(v.split(':')[1]) for v in e['list'].split(',') if v]
+                    assert len(actual)==len(need) and all(abs(a-b)<.01 for a,b in zip(actual,need)),(code,actual,need)
+                    print(code,'actual playback intervals',actual,flush=True)
+                if code=='S149':
+                    ex=gesture['expect'];source=page.evaluate("()=>Object.values(vm.runtime.getTargetForStage().variables).find(v=>v.name==='GốcL').value")
+                    assert [int(x) for x in source]==[ex['Gốc']+k*ex['Bước'] for k in range(3)],(code,source,ex)
+                    actual=[pos(names[i])[1] for i in (0,3,4)];assert actual==[-58+18*(ex['Gốc']+ex['Dịch']+i*ex['Bước']) for i in range(3)],(code,actual)
+                    print(code,'actual visual spacing',actual,flush=True)
+                if code=='S150':
+                    ex=gesture['expect'];gl=page.evaluate('window.d5bGlides');x,y=-145,-70;wanted=[]
+                    for a in ex['list'].split(',') if ex['list'] else []:
+                        h,d=map(int,a.split(':'));x+=40*d if h==1 else 0;y+=40*d if h==2 else 0;wanted.append([names[0],x,y,.3])
+                    assert [r[:4] for r in gl]==wanted,(code,gl,wanted)
+                    print(code,'actual decoded course',len(wanted),flush=True)
+                if code=='S172':
+                    ex=gesture['expect'];n=ex['Nét'];segments=page.evaluate('window.penLines')
+                    assert segments==[[-120+2*n*k,0,-120+2*n*k+n,0] for k in range(120//n)],(code,segments)
+                    print(code,'actual separated dashes',len(segments),flush=True)
+                if code=='S173':
+                    import math
+                    ex=gesture['expect'];lines=page.evaluate('window.penLines');expected=[(-160+20*k,ex['Cao']*math.sin(math.radians(45*k))) for k in range(17)]
+                    assert len(lines)==16 and all(all(abs(a-b)<.2 for a,b in zip(l,expected[k]+expected[k+1])) for k,l in enumerate(lines)),(code,lines)
+                    print(code,'actual wave points',len(expected),flush=True)
+                if code=='S182':
+                    ex=gesture['expect'];n=ex['Cỡ'];pts=[(-n/2,-60),(-n/2,n-60),(n/2,n-60),(n/2,-60),(-n/2,-60)]
+                    roof=[(-n/2,n-60),(0,1.5*n-60),(n/2,n-60)]
+                    want=[p+q for p,q in list(zip(pts,pts[1:]))+list(zip(roof,roof[1:]))];actual=page.evaluate('window.penLines')
+                    assert len(actual)==6 and all(all(abs(a-b)<.1 for a,b in zip(l,r)) for l,r in zip(actual,want)),(code,actual,want)
+                    print(code,'actual wall and roof joints',len(actual),flush=True)
+                if code=='S230':
+                    ex=gesture['expect'];lines=page.evaluate('window.penLines')
+                    want=[[-110+23*j,75-42*i,-107+23*j,75-42*i] for i in range(ex['Luống']) for j in range(2*(i+1))]
+                    assert lines==want,(code,lines,want)
+                    print(code,'actual rows and plant count',len(lines),flush=True)
+                if code=='S232':
+                    ex=gesture['expect'];lines=page.evaluate('window.penLines');y=-75+6*ex['Vòi 1']
+                    want=[[0,-75,0,y],[0,y,0,45]]
+                    assert len(lines)==2 and all(all(abs(a-b)<.1 for a,b in zip(l,r)) for l,r in zip(lines,want)),(code,lines,want)
+                    print(code,'actual measured volumes',ex['Vòi 1'],ex['Vòi 2'],flush=True)
+                if code=='S334':
+                    g=page.evaluate('window.d5bGlides');want={names[2]:[0,110],names[3]:[-110,0],names[4]:[0,-110]}
+                    for n,xx in want.items(): assert [r[1] for r in g if r[0]==n]==xx,(code,n,g)
+                    print(code,'actual three swaps',len(g),flush=True)
+                if code=='S336':
+                    g=page.evaluate('window.d5bGlides');want=[[names[st['actor']],[-130,0,130][st['actor']-2],-90,.3] for st in gesture['steps'] if 'actor' in st]
+                    assert [r[:4] for r in g]==want,(code,g,want)
+                    print(code,'actual falling fruits',len(g),flush=True)
+                if code=='S341':
+                    g=page.evaluate('window.d5bGlides');ax,ay=gesture['steps'][0]['drag'][-1];want=[[names[2],ax+dx,ay+dy,.25] for dx,dy in [(25,0),(-25,0),(0,25),(0,-25)]]
+                    assert [r[:4] for r in g]==want,(code,g,want)
+                    assert abs(d2b_state(names,startx)['penLength']-25)<.11,(code,'tether')
+                    print(code,'actual mooring and four currents',len(g),flush=True)
+                if code=='S342':
+                    flips=page.evaluate('window.bookFlips');m={-175:2,-105:3,-35:4,35:3,105:2,175:4}
+                    expected=[];first=None
+                    for st in gesture['steps']:
+                        if 'point' not in st:continue
+                        x=st['point'][0]
+                        if x==first:continue
+                        expected.append([x,m[x]])
+                        first=x if first is None else None
+                    assert [r for r in flips if r[1]>1]==expected,(code,flips,expected)
+                    print(code,'actual face flips',len(expected),flush=True)
+                if code=='S391':
+                    g=page.evaluate('window.d5bGlides');ex=gesture['expect'];n=len(ex['list'].split(',')) if ex['list'] else 0
+                    prev=len(ex.get('previousList','').split(',')) if ex.get('previousList') else 0
+                    want=[0,140,195][:prev]+[0,140,195][:n]
+                    assert [r[1] for r in g]==want,(code,g,want)
+                    print(code,'actual station route',want,flush=True)
+                if code=='S392':
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides');boat=-20;floatx=80;ys=-90;want=[];other=[]
+                    for row in ex['list'].split(','):
+                        w,b=map(int,row.split(':'));boat+=w+b;floatx+=w;ys+=45;want.append([names[0],boat,ys,.3]);other.append([names[2],floatx,ys,.3])
+                    assert [r[:4] for r in g if r[0]==names[0]]==want and [r[:4] for r in g if r[0]==names[2]]==other,(code,g)
+                    print(code,'actual boat and buoy routes',len(want),flush=True)
+                if code=='S280':
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides')
+                    assert len(g)==(1 if ex['Nới']==0 else 0),(code,g)
+                    if g: assert g[0][1:4]==[ex['x'],100,.5],(code,g)
+                    print(code,'actual gap gate',ex['Khe'],flush=True)
+                if code=='S282':
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides')
+                    assert len(g)==1 and g[0][1:4]==[ex['thirdX'],55 if ex['thirdX']==150 else 60,.3],(code,g)
+                    print(code,'actual delivery route',g[0][1:3],flush=True)
+                if code=='S199' and gesture['expect']['Điểm']>1:
+                    import math
+                    ex=gesture['expect'];raw=page.evaluate("()=>{const v=Object.values(vm.runtime.getTargetForStage().variables);return ['XX','YY'].map(n=>v.find(o=>o.name===n&&o.type==='list').value)}");pts=list(zip(*raw));n=ex['Phần'];want=[]
+                    for j in range(n):
+                        a=j*2*math.pi/n;rot=[(float(x)*math.cos(a)-float(y)*math.sin(a),float(x)*math.sin(a)+float(y)*math.cos(a)) for x,y in pts]
+                        want.extend(p+q for p,q in zip(rot,rot[1:]))
+                    lines=page.evaluate('window.penLines');assert len(lines)==len(want) and all(all(abs(a-b)<.1 for a,b in zip(l,r)) for l,r in zip(lines,want)),(code,lines,want)
+                    print(code,'actual rotated free points',len(lines),flush=True)
+                if code=='S200':
+                    ex=gesture['expect'];li=list(map(int,ex['list'].split(',')));lines=page.evaluate('window.penLines');colors=page.evaluate('window.penColors')
+                    want=[[-76+(i%3)*70,35-(i//3)*70,-64+(i%3)*70,35-(i//3)*70] for i,c in enumerate(li) if c]
+                    rgb=[(64,142,173) if c==1 else (227,161,90) for c in li if c];actual=[tuple(round(v*255) for v in c[:3]) for c in colors]
+                    assert lines==want and len(actual)==len(rgb) and all(all(abs(a-b)<=1 for a,b in zip(c,d)) for c,d in zip(actual,rgb)),(code,lines,want,actual,rgb)
+                    print(code,'actual reconstructed pixels and colors',len(lines),flush=True)
+                if code=='S041':
+                    ex=gesture['expect'];gl=page.evaluate('window.d5bGlides')
+                    ball=[r[:4] for r in gl if r[0]==names[2]]
+                    want=[[names[2],100,65,.35],[names[2],-100,65,.35]]*ex['Lượt']
+                    assert ball==want,(code,ball,want)
+                    for j in range(ex['Lượt']):
+                        who=names[j%2];steps=[r[:4] for r in gl if r[0]==who]
+                        assert [who,-100,-85,.2] in steps and [who,100,-85,.35] in steps,(code,steps)
+                    print(code,'actual ball passes and rear route',ex['Lượt'],flush=True)
+                if code=='S042':
+                    ex=gesture['expect'];gl=[r[:4] for r in page.evaluate('window.d5bGlides')]
+                    w,h=ex['Rộng'],ex['Cao'];gx=w-140;gy=h-60
+                    want=[[names[0],gx,-60,w/200],[names[0],gx,gy,h/200],[names[0],-140,gy,w/200],[names[0],-140,-60,h/200]]
+                    assert gl==want,(code,gl,want)
+                    print(code,'actual four edges and timed route',sum(r[3] for r in gl),flush=True)
+                if code=='S048':
+                    ids=[int(i) for i in gesture['expect']['list'].split(',') if i]
+                    gl=page.evaluate('window.d5bGlides')
+                    if len(ids)==3:assert [r[1:3] for r in gl]==[[[-120,0,120][i-1],10] for i in ids]+[[180,65]],(code,gl,ids)
+                    print(code,'actual leaf hops',len(gl),flush=True)
+                if code=='S049':
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides');ids=[int(x) for x in ex['list'].split(',') if x]
+                    assert len(g)==6 and [r[1] for r in g[1::2]]==ids and [r[2] for r in g]==[-10,-70,-30,-70,-50,-70],(code,g,ids)
+                    print(code,'actual bounce arcs and ground marks',len(ids),flush=True)
+                if code=='S050' and gesture['expect']['Đã về']==1:
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides');pts=[(-100,-70)]
+                    for d in ex['list'].split(','):
+                        k,n=map(int,d.split(':'));x,y=pts[-1];pts.append((x+[1,0,-1,0][k-1]*n,y+[0,1,0,-1][k-1]*n))
+                    assert [r[1:3] for r in g]==[list(p) for p in reversed(pts[:-1])],(code,g,pts)
+                    print(code,'actual inverse route',len(g),flush=True)
+                if code=='S073' and gesture['expect']['Cửa']==1:
+                    g=page.evaluate('window.d5bGlides');assert len(g)==1 and g[0][:4]==[names[3],-20,-55,.65],(code,g)
+                if code=='S073' and gesture['expect']['Cửa']==0:
+                    g=page.evaluate('window.d5bGlides')
+                    for a,b in zip(g[::2],g[1::2]):
+                        assert a[:4]==[names[3],-20,-55,.65] and b[:4]==[names[0],140,-65,.65] and b[4]-a[4]>=570,(code,g)
+                    print(code,'actual sequential boarding',len(g),flush=True)
+                if code=='S100':
+                    ex=gesture['expect'];v=page.evaluate("()=>{const v=Object.values(vm.runtime.getTargetForStage().variables);return ['A','B','Chờ'].map(n=>v.find(x=>x.name===n&&x.type==='list').value)}")
+                    log=ex['list'].split(',') if ex['list'] else []
+                    inboxA=[x for x in log if x.startswith('B>A ')];inboxB=[x for x in log if x.startswith('A>B ')]
+                    req={int(x.split('#')[1]) for x in log if 'Gửi' in x};reply={int(x.split('#')[1]) for x in log if 'Trả' in x}
+                    assert v[0]==inboxA and v[1]==inboxB and [int(i) for i in v[2]]==sorted(req-reply),(code,v,log)
+                    print(code,'actual inbox and outstanding threads',len(req-reply),flush=True)
                 if code=='S040':
                     waves=page.evaluate('window.waveEvents')
                     n=6 if len([x for x in gesture['steps'] if x.get('actor')==0])==2 else 3
@@ -1429,7 +1615,7 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
 
 def run_d2b(code):
     g,names=d2b_contract(code)
-    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S423','S469','S487','S466','S467','S468','S012','S062','S212','S413','S220','S276','S365','S326','S015','S464','S465','S476'}:
+    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S415','S378','S495','S423','S469','S487','S466','S467','S468','S012','S062','S212','S413','S220','S276','S365','S326','S015','S464','S465','S476'}:
         set_fullscreen(False)
         load(tmp.name+f'/{code}-1-canh-mau.sb3')
         shot(code,'starter')
