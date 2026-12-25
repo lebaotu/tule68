@@ -338,7 +338,7 @@ function worksheet(p, l, teacher) {
       .map((col) => '<div>' + col.join('') + '</div>')
       .join('');
     return (
-      (l.printCompact ? '<div class="teacher-compact">' : '') + header +
+      (l.printCompact ? '<div class="teacher-compact'+(p.id==='S300'?' lesson-s300':'')+'">' : '') + header +
       `<p>${supplied(p, l)}</p><h2>Đáp án khối lệnh</h2><div class="solution${(l.round && p.level === 5) || l.dense || (!p.n && p.level >= 4) ? ' long-solution' : ''}${l.printCompact ? ' compact-solution' : ''}">${code}</div>
       <h2>Sửa ${l.count || 1} lỗi</h2><p>${l.fix}</p><h2>Gợi ý thử thách</h2>
       ${l.extra.map(([q, h]) => `<p><b>${q}</b> · ${h}</p>`).join('')}` + (l.printCompact ? '</div>' : '')

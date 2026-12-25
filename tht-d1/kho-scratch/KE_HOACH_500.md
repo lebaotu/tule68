@@ -225,13 +225,13 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S219 | Cặp bằng nhau | 5 | 2 | Chọn hai thẻ, so giá trị sau khi cộng các chấm ở mỗi thẻ. | Thẻ số, Cáo | — | So tổng | Chọn hai thẻ | Cân ngang khi hai tổng bằng nhau |
 | S220 | Xếp giỏ đầy | 5 | 2 | Chọn số quả, cứ đủ một giỏ thì chuyển sang giỏ mới. | Giỏ sao, Bạn nhỏ | Quả [dự kiến qua] | Chia dư | Chọn số quả | Hiện giỏ đầy và quả rời |
 | S221 | Phút dư | 5 | 2 | Chọn thời lượng, tách số nhóm 60 phút trước khi đọc. | Đồng hồ, Rô-bốt | — | Đổi giờ | Chọn thời lượng | Đồng hồ báo đủ giờ và phút lẻ |
-| S222 | Mật mỗi ngày | 5 | 2 | Chọn ngày, cộng lượng mật bằng nhau cho mỗi ngày làm việc. | Ong, Bạn nhỏ | Hoa [dự kiến hoa] | Tổng theo ngày | Chọn ngày | Bảng mật tăng đều trừ ngày nghỉ |
+| S222 | Mật mỗi ngày | 5 | 2 | Chọn ngày, cộng lượng mật bằng nhau cho mỗi ngày làm việc. | Ong, Bạn nhỏ | Hoa lịch [dự kiến hoa-lich-nam] | Tổng theo ngày | Chọn ngày | Bảng mật tăng đều trừ ngày nghỉ |
 | S223 | Vé trẻ em | 5 | 2 | Chọn tuổi, áp dụng giá trẻ em dưới tuổi quy định. | Bạn nhỏ, Xe nhỏ | Vé A (ve-a) | Bảng giá | Chọn tuổi | Vé in mức giảm và giá phải trả |
 | S224 | Vòi nhỏ | 5 | 3 | Chọn số giây, mỗi giây rót thêm lượng cố định cho tới vạch. | Ếch, Cá | Bình [dự kiến binh], Giọt nước [dự kiến nuoc] | Đo thời gian | Chọn số giây | Báo giây đầu tiên chạm vạch |
 | S225 | Trang đối diện | 5 | 3 | Chọn trang, xét bên trái hay phải trước khi tìm trang đối diện. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Trang liền | Chọn trang | Mở đúng cặp trang kề nhau |
 | S226 | Cách đều | 5 | 3 | Kéo hai mốc, chia khoảng giữa thành số phần đã chọn. | Thẻ số, Bạn nhỏ, Bút vẽ | Mốc vàng (moc), Mốc phải [dự kiến moc-phai] | Chia khoảng | Kéo hai mốc | Cắm các thẻ cách đều hai đầu |
 | S227 | Thẻ giữa | 5 | 3 | Chạm ba số, gạch đi một số lớn nhất và một số nhỏ nhất. | Thẻ số, Cáo | Bộ số [dự kiến bo-so] | Số giữa | Chạm ba số | Giữ thẻ ở giữa kể cả khi bằng nhau |
-| S228 | Giỏ cuối | 5 | 3 | Chọn số quả, đóng gói phần còn lẻ bằng một giỏ nhỏ. | Giỏ sao, Bạn nhỏ | Quả [dự kiến qua] | Làm tròn lên | Chọn số quả | Tính số giỏ ít nhất phải mang |
+| S228 | Giỏ cuối | 5 | 3 | Chọn số quả, đóng gói phần còn lẻ bằng một giỏ nhỏ. | Giỏ sao, Bạn nhỏ | Thẻ quả [dự kiến the-qua-nam] | Làm tròn lên | Chọn số quả | Tính số giỏ ít nhất phải mang |
 | S229 | Kịp buổi học | 5 | 3 | Chọn giờ đi, cộng phút đi và thời gian thay đồ. | Đồng hồ, Bạn nhỏ | Trường học (truong) | Giờ đến | Chọn giờ đi | Chuông báo thừa hay thiếu mấy phút |
 | S230 | Luống tăng dần | 5 | 3 | Chọn số luống, mỗi luống sau thêm hai cây so với luống trước. | Mầm cây, Ong | Hoa [dự kiến hoa] | Tổng dãy | Chọn số luống | Hiện tổng cây và luống đông nhất |
 | S231 | Vé gia đình | 5 | 3 | Chọn số người lớn và trẻ em, so giá vé lẻ với vé nhóm. | Bạn nhỏ, Xe nhỏ | Vé A (ve-a) | So chi phí | Chọn số người lớn và trẻ em | In phương án ít tiền hơn và phần tiết kiệm |
@@ -253,7 +253,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S247 | Đi theo đoàn | 5 | 5 | Chọn cỡ xe, giữ mỗi tổ đi cùng nhau và xếp tổ kế nếu còn chỗ. | Xe nhỏ, Bạn nhỏ, Rô-bốt | Bến xếp [dự kiến ben-xep-rieng], Thẻ cỡ xe [dự kiến the-co-xe] | Giữ nhóm | Chọn cỡ xe | Bảng chỗ trống trên từng xe |
 | S248 | Bể có giới hạn | 5 | 5 | Mở van, tính riêng lượng vào và ra mỗi phút rồi chặn ở hai giới hạn. | Ếch, Cá | Bể giới hạn [dự kiến be-gioi-han-bon], Van vào [dự kiến van-vao-bon], Van ra [dự kiến van-ra-bon], Vạch mực [dự kiến muc-be-bon] | Giới hạn | Mở van | Ghi tổng nước tràn và số phút cạn |
 | S249 | Số trang đẹp | 5 | 5 | Chọn đoạn trang, đảo chữ số từng trang và so lại với số ban đầu. | Cú, Bạn nhỏ | Sách [dự kiến sach], Đoạn trang [dự kiến doan-trang-bon], Xóa [dự kiến xoa-trang-bon] | Đảo số | Chọn đoạn trang | Liệt kê trang đọc xuôi ngược như nhau |
-| S250 | Máy đoán quy luật | 5 | 5 | Đưa dãy mẫu, thử cộng đều hoặc nhân đều trên mọi cặp liên tiếp. | Rô-bốt, Thẻ số | — | Quy luật | Đưa dãy mẫu | Giải thích quy luật phù hợp hoặc xin thêm số |
+| S250 | Máy đoán quy luật | 5 | 5 | Đưa dãy mẫu, thử cộng đều hoặc nhân đều trên mọi cặp liên tiếp. | Rô-bốt, Thẻ số | Dãy A [dự kiến day-a-nam], Dãy B [dự kiến day-b-nam], Dãy C [dự kiến day-c-nam], Thẻ kiểm [dự kiến kiem-day-nam] | Quy luật | Đưa dãy mẫu | Giải thích quy luật phù hợp hoặc xin thêm số |
 | S251 | Đèn báo nhiệt | 6 | 2 | Kéo nhiệt kế qua 30 độ C rồi hạ xuống. Đèn chỉ báo nóng khi số đo lớn hơn 30. | Đèn | Nhiệt kế | Điều kiện, Cảm biến, Vòng lặp | Nhấn giữ và kéo lên xuống | Hạ về 30 độ thì đèn tắt báo nóng |
 | S252 | Dò mép sân | 6 | 1 | Bấm cho bạn đi tới mép phải. Cú đổi dáng khi bạn đến. | Bạn nhỏ, Cú | — | Cảm biến, Điều kiện | Bấm Bạn nhỏ | Bạn nói Tới cạnh |
 | S253 | Đèn đọc sách | 6 | 1 | Cú muốn đọc sách lúc trời tối. Bấm Đèn để thắp sáng phòng, bấm lại để Cú đi ngủ. | Đèn, Cú | — | Điều kiện, Cảm biến | Bấm Đèn | Bấm lại thì phòng tối và Cú chào em |
@@ -267,8 +267,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S261 | Vùng sáng | 6 | 1 | Kéo đèn, bạn chỉ hiện khi tâm ở trong hình tròn sáng. | Bạn nhỏ, Đèn | Mốc vàng (moc) | Khoảng cách | Kéo đèn | Viền sáng đổi khi bạn đi vào |
 | S262 | Chìa số | 6 | 1 | Chạm số, mở khóa nếu cộng hai chữ số đúng mã. | Ổ khóa, Thẻ số | — | Tổng chữ số | Chạm số | Khóa chỉ rõ tổng còn lệch |
 | S263 | Chạm cánh | 6 | 1 | Chạm cánh, chỉ đổi màu khi hai cánh đang chồng nhau. | Ong, Bướm | Hoa [dự kiến hoa] | Chạm nhau | Chạm cánh | Dấu màu nằm trên phần gặp nhau |
-| S264 | Mép hồ | 6 | 1 | Kéo Ếch, chạm mép hồ thì lùi đúng bước vừa đi. | Ếch, Cá | Phao [dự kiến phao] | Chạm biên | Kéo Ếch | Ếch đứng yên bên trong bờ |
-| S265 | Lăn chậm | 6 | 1 | Bấm bóng, giảm một phần tốc độ sau mỗi lần lăn. | Bạn nhỏ, Thỏ | Bóng [dự kiến bong] | Giảm dần | Bấm bóng | Bóng dừng khi bước còn dưới một |
+| S264 | Mép hồ | 6 | 1 | Kéo Ếch, vượt mép phải thì lùi đúng phần vượt về bờ. | Ếch, Cá | Mép hồ [dự kiến mep-ho-nam] | Chạm biên | Kéo Ếch | Ếch đứng yên bên trong bờ |
+| S265 | Lăn chậm | 6 | 1 | Bấm bóng, giảm một phần tốc độ sau mỗi lần lăn. | Bạn nhỏ, Thỏ | Bóng lăn [dự kiến bong-lan-nam] | Giảm dần | Bấm bóng | Bóng dừng khi bước còn dưới một |
 | S266 | Thư đúng tên | 6 | 1 | Chọn tên, chỉ người trùng tên ngoài bì thư được mở. | Bạn nhỏ, Bạn đồng hành | Lá thư (thu) | So tên | Chọn tên | Thư sai quay về tay người gửi |
 | S267 | Khô hay ướt | 6 | 1 | Kéo giọt, đánh dấu ướt nếu nó chạm rễ trước khi biến mất. | Mầm cây, Ếch | Giọt nước [dự kiến nuoc] | Điểm chạm | Kéo giọt | Lá báo tình trạng đất |
 | S268 | Đèn đỏ | 6 | 2 | Bật đỏ, xe đang trước vạch phải dừng còn xe đã qua đi tiếp. | Xe nhỏ, Đèn | Vạch đích (dich) | Đèn báo | Bật đỏ | Đếm xe dừng đúng bên |
@@ -294,8 +294,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S288 | Dòng đổi chiều | 6 | 4 | Chọn phía gió, đổi chiều dòng sau mỗi lần thuyền qua phao giữa. | Thuyền buồm, Cá | Phao [dự kiến phao], Thẻ nhịp [dự kiến the-nhip-bon] | Đảo chiều | Chọn phía gió | Ghi số lần thuyền bị đẩy ngược |
 | S289 | Chạy đón bóng | 6 | 4 | Kéo bạn đón, đo hai vị trí bóng để dự đoán nơi cắt đường chạy. | Bạn nhỏ, Thỏ | Bóng đo [dự kiến bong-do-bon], Thẻ bước [dự kiến the-buoc-bon] | Dự đoán | Kéo bạn đón | Đánh dấu sai lệch giữa dự đoán và điểm gặp |
 | S290 | Đếm thư chờ | 6 | 4 | Bấm nhận, mỗi lượt xử lý một thư và tiếp tục đếm thư đến. | Bạn nhỏ, Đồng hồ | Lá thư (thu), Thẻ tốc [dự kiến toc-thu-bon] | Hàng chờ | Bấm nhận | Báo lúc hàng chờ dài nhất |
-| S291 | Tưới từng luống | 6 | 4 | Chọn luống, chuyển vòi sang luống khô nhất sau mỗi lần tưới. | Mầm cây, Ong | Giọt nước [dự kiến nuoc] | Chọn mức thấp | Chọn luống | Đất các luống cùng đạt mức tối thiểu |
-| S292 | Nhường đường | 6 | 4 | Bấm xin qua, xe sắp tới giảm tốc và chỉ chạy lại khi đường trống. | Xe nhỏ, Bạn nhỏ | Vạch đích (dich) | Chờ qua đường | Bấm xin qua | Bạn cuối qua rồi xe mới tăng tốc |
+| S291 | Tưới từng luống | 6 | 4 | Chọn luống, chuyển vòi sang luống khô nhất sau mỗi lần tưới. | Mầm cây, Ong | Vòi nước [dự kiến voi-nuoc-nam], Luống A [dự kiến luong-a-nam], Luống B [dự kiến luong-b-nam], Luống C [dự kiến luong-c-nam] | Chọn mức thấp | Chọn luống | Đất các luống cùng đạt mức tối thiểu |
+| S292 | Nhường đường | 6 | 4 | Bấm xin qua, xe sắp tới giảm tốc và chỉ chạy lại khi đường trống. | Xe nhỏ, Bạn nhỏ | Vạch qua [dự kiến vach-qua-nam], Bạn 2 [dự kiến ban-hai-nam] | Chờ qua đường | Bấm xin qua | Bạn cuối qua rồi xe mới tăng tốc |
 | S293 | Mạch đèn thông minh | 6 | 5 | Chọn chế độ, kết hợp trời tối và có người rồi cho phép tắt tay. | Bạn nhỏ, Đèn, Đồng hồ, Thẻ số | Công tắc [dự kiến cong] | Kết hợp điều kiện | Chọn chế độ | Bảng giải thích lý do đèn đang sáng |
 | S294 | Cửa có hẹn | 6 | 5 | Chọn giờ hẹn, mở cửa trong khoảng cho phép kể cả khi qua nửa đêm. | Đồng hồ, Ổ khóa, Thẻ số, Bạn nhỏ | Cửa mặt trời (ngay) | Qua nửa đêm | Chọn giờ hẹn | Đồng hồ đếm tới lần mở kế |
 | S295 | Lịch ghé hoa | 6 | 5 | Chọn bông, lưu lúc ghé và buộc chờ bông tạo lại mật. | Ong, Bướm, Đồng hồ, Bạn nhỏ | Hoa [dự kiến hoa] | Thời gian chờ | Chọn bông | Bản đồ chỉ các hoa sẵn sàng |
@@ -303,7 +303,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S297 | Bóng ngoài sân | 6 | 5 | Chọn người chạm cuối, xét bóng vượt cạnh nào để giao lượt lại. | Bạn nhỏ, Thỏ, Bút vẽ | Bóng [dự kiến bong-tron-rieng], Nút xóa [dự kiến nut-xoa-rieng] | Biên sân | Chọn người chạm cuối | Đặt bóng về đúng điểm của người được chơi |
 | S298 | Quầy thư tự động | 6 | 5 | Thả thư, kiểm tên rồi phí rồi tuyến và trả lý do đầu tiên sai. | Bạn nhỏ, Rô-bốt | Lá thư (thu), Tem phí [dự kiến tem-phi-bon], Tuyến [dự kiến tuyen-thu-bon], Khay bốn [dự kiến khay-thu-bon], Thư mới [dự kiến thu-moi-bon] | Lọc lỗi | Thả thư | Thống kê lỗi theo từng khay |
 | S299 | Tưới theo nắng | 6 | 5 | Chọn giờ tưới, tính hao nước theo nắng và hoãn nếu sắp mưa. | Mầm cây, Mặt Trời | Giọt tưới [dự kiến giot-tuoi-bon], Dự báo [dự kiến du-bao-bon], Lịch đều [dự kiến lich-deu-bon] | Dự báo | Chọn giờ tưới | So lượng nước dùng với lịch tưới đều |
-| S300 | Phố đông | 6 | 5 | Đặt hai hàng xe, kéo dài đèn xanh cho hàng đông nhưng giới hạn thời gian chờ. | Xe nhỏ, Đèn | Vạch đích (dich) | Điều phối | Đặt hai hàng xe | Báo hàng đợi lâu nhất sau ba vòng |
+| S300 | Phố đông | 6 | 5 | Đặt hai hàng xe, kéo dài đèn xanh cho hàng đông nhưng giới hạn thời gian chờ. | Xe nhỏ, Đèn | Hàng A [dự kiến hang-a-nam], Hàng B [dự kiến hang-b-nam], Chạy [dự kiến chay-pho-nam] | Điều phối | Đặt hai hàng xe | Báo hàng đợi lâu nhất sau ba vòng |
 | S301 | Hứng sao rơi | 7 | 3 | Hứng ba sao rơi lần lượt. Mỗi sao chỉ tính một lần. Thử bỏ lỡ sao giữa. | Giỏ, Sao | Đèn kết quả | Điều kiện, Điểm, Cảm biến | Di chuột ngang hoặc kéo giỏ | Hết ba lượt, giỏ báo đúng số sao |
 | S302 | Chạm ô hồng | 7 | 2 | Bấm cờ rồi giữ giữa ô hồng trong hai giây để ghi điểm. | Bạn nhỏ | Ô hồng (hong) | Trò chơi, Điểm | Giữ giữa ô hồng | Lời báo trùng với điểm |
 | S303 | Gặp bạn | 7 | 2 | Bấm cờ rồi giữ trên Bạn đồng hành đến khi hai bạn gặp nhau. | Bạn nhỏ, Bạn đồng hành | — | Trò chơi, Điểm | Chạm và giữ trên Bạn đồng hành | Có lời báo Thắng |

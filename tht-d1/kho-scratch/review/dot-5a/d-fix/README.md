@@ -40,3 +40,23 @@ Căn cứ bản 400 chính thức: `db07919a59f423a5b2a2fe6fbe6d77865eeac930`. C
 - **420 VM hồi quy / 6.254 điều kiện / 468 lỗi cố ý lộ**, thêm 186 điều kiện, weak/repeated/quiet/failed rỗng; `d5a-cp2-full-exact`. `vat-the.cjs --check` đạt, 410 data cũ nguyên byte, 410 frame JSON cũ không đổi.
 - **360 trang A4** nhóm 3/4 (80 mỗi nền/đợt 2/3/4, 40 đợt 5), 20 PDF, đủ 40 trang HS/GV mới nhìn trực quan ở sáng/tối; không trang thừa/trắng, filter/ZIP/vùng in đạt. Log `d5a-cp2-print-exact`. Xem ảnh bắt đầu/kết quả 20 cảnh và sửa che nút, trùng bảng, kích cỡ, độ tương phản. 31 SVG tạm riêng, giữ nguyên hình cũ; không tạo âm thanh. Chưa nghiệm thu đồ họa, Windows, WebKitGTK, in thật.
 - Main giữ 400 chính thức. Tiếp 30 bài, kiểm toàn bộ 450 VM, 1.800 trang A4, 50 GUI và 3 cảnh Blockly độc lập trước phát hành.
+
+## Checkpoint 3 — 25/12/2026, 30/50 (nhóm 5–6)
+
+| Mã | Cơ chế kiểm thực | Ca GUI đúng/đối chứng | Bản lỗi |
+|---|---|---:|---:|
+| S221 | Chọn 65/130/195, chia nhóm 60, 1/2/3 giờ, dư 5/10/15, lời đọc và hướng đồng hồ thực | 3 | 1 |
+| S222 | 2/4/6 ngày, Ong lướt thật mỗi ngày làm, nghỉ ngày 3, nhật ký tổng 6/9/15 | 3 | 1 |
+| S228 | 8/10/13 quả, giỏ 5, phần dư 3/0/3, số giỏ 2/2/3, mẻ đầy và mẻ cuối | 3 | 1 |
+| S229 | Đi 7:00/10/20, 3 chặng lướt 85 bước và cộng 15 phút, thêm 5 phút chuẩn bị, dư 10/0 hoặc muộn 10; nhân vật nhìn được cạnh trường | 3 | 1 |
+| S250 | Ba dãy 4 số, kiểm đủ 3 cặp về hiệu và tỉ số, dự đoán 14/32 hoặc chưa rõ; không kết luận vội | 3 | 1 |
+| S264 | Kéo chuột thật, Ếch lùi phần vượt mép phải x=120; trái và trong bờ đi được | 3 | 1 |
+| S265 | Chọn bước đầu 64/32, mỗi lần đi rồi giảm nửa, dừng dưới 1, x=7/-57, chọn lại | 3 | 1 |
+| S291 | Chọn luống đầu, vòi di chuyển từng x, tìm min theo danh sách và tưới, đủ 4 mỗi luống; chặn vòng sai vô tận | 3 | 1 |
+| S292 | Hai người đăng ký riêng, chặn đăng ký trùng; xe chờ tại −70, bạn đi lần lượt, xe đi khi hết người; thử 2/1/0 người và giữa lượt | 4 | 1 |
+| S300 | Hai hàng 1/4/7, ba vòng phục vụ hàng đông, chờ 2 vòng được ưu tiên, mỗi xanh tối đa 3 xe; từng nhịp xe thật, không trừ âm, lưu hàng đợi lâu nhất | 3 | 1 |
+
+- **31 ca GUI đúng/đối chứng + 10 lỗi**, lũy kế 106 + 30 lỗi. Scratch GUI Chromium với chuột thực, đối chiếu biến/điểm cuối/trạng thái, không gán biến để kiểm giả. Log cuối: S222/S228 `d5a-cp3-gui-S221`; S221/S229 `d5a-cp3-gui-r-S221`; S264/S265 `d5a-cp3-gui-r-S250`; S250 `d5a-cp3-gui-final`; S291/S292 `d5a-cp3-gui-r-S291`; S300 `d5a-cp3-gui-exact`. Đã xem ảnh bắt đầu và kết quả 20 cảnh; chỉnh nhân vật không khuất trường, danh sách không che thẻ A, vạch đủ hai người.
+- **430 VM hồi quy / 6.390 điều kiện / 478 lỗi cố ý lộ**, thêm 136 điều kiện; weak/repeated/quiet/failed rỗng. Log `d5a-cp3-full-exact`; vat-the check; 420 data cũ nguyên byte, 420 khung JSON cũ không đổi.
+- **360 trang A4** nhóm 5/6 (80 mỗi nền/đợt 2/3/4 +40 đợt 5), 20 PDF, nhìn 40 trang HS/GV mới sáng/tối, lọc/ZIP/vùng in đạt. S300 tách xử lý vòng qua phát tin và đợi; phiếu chia ở ranh giới khối, cân hai cột và CSS in riêng 7,8pt, không sửa bố cục bài cũ. Log cuối `d5a-cp3-print-final2`. 25 SVG tạm, không thay hình cũ, không âm thanh; M chưa duyệt hình, chưa thử Windows/WebKitGTK/in thật.
+- Main giữ 400 chính thức. Còn 20 bài trước full gate 450.

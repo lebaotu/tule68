@@ -342,3 +342,21 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | che-do-nam, xoa-khu-nam | 110×46 / 92×54 | 55,23 / 46,27 | Xây/Nối và xóa riêng | S198 |
 
 31 SVG tạm mới; dùng lại Hoa/Cờ đỉnh không thay bản cũ. Nhóm 3 chỉ có số, vị trí, màu/độ sáng và khoảng thời gian thật, không sinh âm thanh.
+
+## Đợt 5A — checkpoint 3 (nhóm 5/6)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| hoa-lich-nam | 120×80 | 60,40 | Ba thẻ 2/4/6 ngày; ngày 3 nghỉ | S222 |
+| the-qua-nam | 116×70 | 58,35 | Số quả 8/10/13, giữ tâm bấm | S228 |
+| day-a-nam, day-b-nam, day-c-nam | 118×62 | 59,31 | Ba dãy 4 số, lựa chọn độc lập | S250 |
+| kiem-day-nam | 120×56 | 60,28 | Nhắc kiểm đủ cặp | S250 |
+| mep-ho-nam | 350×120 | 175,60 | Nền bán trong suốt, bờ phải x=120 | S264 |
+| bong-lan-nam | 76×76 | 38,38 | Bóng di chuyển theo bước giảm, không đổi tâm | S265 |
+| voi-nuoc-nam | 70×82 | 35,41 | Vòi trượt đến từng luống thật | S291 |
+| luong-a-nam, luong-b-nam, luong-c-nam | 114×76 | 57,38 | Luống riêng, tâm x=-125/0/125 | S291 |
+| vach-qua-nam, ban-hai-nam | 140×172 / 80×66 | 70,86 / 40,33 | Vạch rộng đủ 2 người qua, bạn 2 độc lập | S292 |
+| hang-a-nam, hang-b-nam | 106×60 | 53,30 | Ba lựa chọn 1/4/7 xe mỗi hàng | S300 |
+| chay-pho-nam | 110×60 | 55,30 | Nút chạy, khóa lựa chọn trong mỗi lượt | S300 |
+
+25 SVG tạm mới, chưa thay hình M; không có âm thanh.

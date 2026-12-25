@@ -619,7 +619,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               const step = g.steps[i];
               if (step.drag) {
                 if(step.startActor!==undefined) { pointer(...step.drag[0],true);r.startHats('event_whenthisspriteclicked',null,sprites[step.startActor]);tick(1); }
-                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(p.id==='S167')tick(5); }
+                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(['S167','S264'].includes(p.id))tick(5); }
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
               } else if(step.point) {
                 const [px,py]=step.point;
