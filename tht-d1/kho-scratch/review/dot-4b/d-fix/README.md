@@ -45,3 +45,25 @@ Cơ sở: main 55e5140c9d14cfbd953118a96bc4c9138edbb80c (350 bài đã phát hà
 - Tài nguyên tạm riêng 23 SVG, chi tiết mã/khung/vùng bấm trong do-hoa/BANG_VAT_THE_TAM_DOT_3.md. Nhóm 3 chỉ dùng tín hiệu thị giác, không thêm âm thanh. M chưa nghiệm thu đồ họa; chưa thử WebKitGTK, Windows thực địa, in giấy.
 - Log cuối: d4b-cp2-full-exact, d4b-cp2-print-exact; GUI S121 d4b-cp2-gui1, S130/S132/S136/S165/S166 d4b-cp2-gui-a, S131/S167 d4b-cp2-gui-d, S196/S197 d4b-cp2-gui-c. Không tính ca trung gian thất bại đã sửa.
 - Main giữ 350 bài chính thức. Chỉ phát hành đủ 50 bài đợt 4B sau gate toàn lô 400/400, 1.600 trang A4 và 3 cảnh mẫu dựng độc lập.
+
+## Checkpoint 3 — 25/12/2026, 30/50 (nhóm 5–6)
+
+| Mã | Cơ chế | GUI đúng/đối chứng | Lỗi cố ý |
+|---|---|---:|---:|
+| S240 | Bình 11 đơn vị, chọn cỡ 2/3/4; rót từng bình đầy, mực hạ thật, dừng đúng dư, đặt lại | 4 | 1 |
+| S241 | Mốc trang 9/10/99/100/123, đếm theo ba nhóm chữ số, tính tổng 9/11/189/192/261, sách mở | 5 | 1 |
+| S242 | Mỗi lớp thêm 2k−1 ô; Pen vẽ 4/9/25 ô cạnh 28, đo 16/36/100 cạnh kín, gốc ô khác nhau, màu từng lớp | 4 | 1 |
+| S248 | Van vào/ra độc lập 1/5; bể 0–12, bảo toàn 6+vào−ra−tràn=nước, kiểm phút cạn và đặt lại | 4 | 1 |
+| S249 | Tách chữ số và đảo thật từng trang trong 1–12/90–120/100–145; ghi các số đối xứng, mở/khép sách, xóa | 4 | 1 |
+| S288 | Gió ±35, 6/10 nhịp, thuyền bước 25+Dòng, chỉ đảo khi qua phía đối diện, x=0 chưa đảo | 4 | 1 |
+| S289 | Hai vị trí bóng lướt thật, suy ra bước 40/70; kéo bạn dự đoán, Thỏ và Bóng đi tiếp, tính lệch | 4 | 1 |
+| S290 | Sáu phút theo đồng hồ thật, tốc 1/2, người học nhận từng thư trong hoặc sau lượt; bảo toàn tới−nhận=chờ, giữ đỉnh | 5 | 1 |
+| S298 | Chọn tên/phí/tuyến riêng, kéo thư thật đến quầy, chỉ lỗi đầu tiên theo ưu tiên, snap bốn ô, chặn lặp, thư mới giữ thống kê | 6 | 1 |
+| S299 | Giờ 6/12/17 và ba dự báo mưa, tính lịch 5 ngày; giọt ẩn/hiện và đổi cỡ, mầm lớn, so lượng dùng với lịch đều | 4 | 1 |
+
+- 44 ca đúng/đối chứng GUI Chromium scratch-gui 5.3.0 và 10 bản lỗi cố ý; lũy kế đợt 4B 114 ca đúng/đối chứng + 30 lỗi. Test dùng nhấn/kéo thật, quan sát trạng thái, không điền đáp án. S242 đo hình học và màu Pen; S248, S290 kiểm bảo toàn.
+- 278 điều kiện VM mới; 380 bài hồi quy, 5.511 điều kiện, 428 lỗi cố ý lộ; weak/repeated/quiet/failed rỗng. Kiểm vật thể đạt. 370 data cũ không đổi; 370 frame JSON cũ khớp chính xác.
+- 320 trang A4 Chromium nhóm 5/6 (80 nền, 80 đợt 2, 80 đợt 3, 80 đợt 4), 16 PDF; bộ lọc, ZIP 3 biến thể đạt; xem đủ 20 phiếu HS/GV mới ở từng giao diện sáng/tối. S242 sửa tham số màu Pen để phiếu in không có undefined, tăng độ rộng nét; S248 chuyển Cá ra ngoài monitor, S249 chuyển Sách ra ngoài monitor và chờ list repaint, S298 giữ thư trong ô không che nhãn khay. Chạy lại đúng mã sửa.
+- 31 SVG tạm riêng theo manifest; không đổi hình cũ, không thêm âm thanh. Chưa nghiệm thu đồ họa M, WebKitGTK, Windows thực địa, in thật.
+- Log cuối d4b-cp3-full-exact4, d4b-cp3-print-exact4, GUI S240/241 d4b-cp3-gui-a; S288/289 d4b-cp3-gui-b; S242 d4b-cp3-gui-c; S290/299 d4b-cp3-gui-d; S248 d4b-cp3-gui-e; S298 d4b-cp3-gui-f; S249 d4b-cp3-gui-h. Không tính ca trung gian thất bại đã sửa.
+- Main vẫn 350 chính thức, còn 20 bài; chỉ phát hành mốc 400 sau khi kiểm toàn lô.

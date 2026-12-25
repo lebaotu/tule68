@@ -239,3 +239,26 @@ S021 hoa phải có vùng bấm quanh tâm; Ong giữ bán kính 80 ở mỗi nh
 | dau-gap-bon | Dấu gặp | 12×12 | 6,6 | Tâm đúng x=-70+R1, y=-25, chỉ hiện khi hai gợn tiếp xúc | S197 | Tạm, chờ M |
 
 Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng thái, phách đếm và chuyển động theo yêu cầu dạy offline; không tạo âm thanh. Không thay tài nguyên đã có. S165 lá tạm phải bán trong suốt vì Pen của Scratch vẽ dưới sprite. S166 thân nhà không mái để nét mới là mái duy nhất. S167 hai nét phải cùng cặp đầu/cuối lệch 40 bước, không chỉ hai sprite đi gần nhau. S196 tim tự cắt thì báo, không dựng mép sai; với tim vuông, hai mép khép kín và cách nhau đúng Rộng. S197 rút ngắn nhịp cuối để chạm đúng, kể cả khi bắt đầu lệch nhịp hoặc một vòng đã tới tâm còn lại.
+
+## Đợt 4B — checkpoint 3 (nhóm 5/6)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| binh-lon-bon | 140×184 | 70,92 | Thang 0–11, bước 14, thân bán trong, tâm x=0 | S240 |
+| binh-nho-bon | 108×100 | 54,50 | Ba mặt 2/3/4 đơn vị; vùng bấm rõ | S240 |
+| muc-dong-bon, muc-be-bon | 106×10 | 53,5 | Vạch nổi độc lập, đúng y=-90+14×Còn hoặc -85+12×Nước | S240, S248 |
+| the-trang-bon | 112×60 | 56,30 | Chọn trang cuối 9/10/99/100/123 | S241 |
+| the-canh-bon, xoa-luoi-bon | 104×60 / 100×60 | 52,30 / 50,30 | Cạnh 2–5 và xóa, không che lưới Pen cạnh 28 | S242 |
+| be-gioi-han-bon | 140×176 | 70,88 | Thang 0–12, bước 12, thân bán trong | S248 |
+| van-vao-bon, van-ra-bon | 100×68 | 50,34 | Hai mặt 1/5 mỗi phút; van độc lập | S248 |
+| doan-trang-bon, xoa-trang-bon | 112×60 / 85×60 | 56,30 / 42.5,30 | Chọn đoạn trang, xóa | S249 |
+| the-nhip-bon | 114×60 | 57,30 | Chọn 6/10 nhịp; không che thuyền | S288 |
+| bong-do-bon, the-buoc-bon | 50×50 / 115×60 | 25,25 / 57.5,30 | Bóng lấy mẫu chuyển động, thẻ bước 40/70 | S289 |
+| toc-thu-bon | 108×60 | 54,30 | Chọn 1/2 thư mỗi phút, không dừng hàng chờ | S290 |
+| tem-phi-bon, tuyen-thu-bon | 104×64 | 52,32 | Hai mặt phí 3/2 và tuyến A/B, bấm riêng | S298 |
+| khay-thu-bon | 360×70 | 180,35 | Bốn khay tâm x=-135,-45,45,135, y=-115; tâm ô nhận thư y=-106, nhãn riêng không bị thư che | S298 |
+| thu-moi-bon | 106×60 | 53,30 | Đặt lại thư về nguồn, không xóa thống kê | S298 |
+| giot-tuoi-bon | 70×90 | 35,45 | Ẩn khi mưa; cỡ 50/60/70 theo hao | S299 |
+| du-bao-bon, lich-deu-bon | 110×66 / 106×60 | 55,33 / 53,30 | A/B/C 2/0/3 ngày mưa, nút so sánh lịch đều | S299 |
+
+31 SVG riêng tạm, chờ M nghiệm thu. Không đổi khung/tâm hoặc vùng bấm đã kiểm của các đối tượng; không thay hình cũ. Vạch nước chuyển động thật, bể giới hạn không vượt 12. S242 các ô vuông thật, mỗi lớp đổi màu; S298 giữ lớp lá thư trên khay và vị trí kéo vào tâm Rô-bốt. Không thêm âm thanh.

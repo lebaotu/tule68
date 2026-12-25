@@ -155,6 +155,22 @@ bonPut('tim-duong-bon',120,75,['Vuông','Chéo'].map((v,i)=>'<rect x="2" y="2" w
 for(const [code,letter,col] of [['diem-a-bon','A','#3188b1'],['diem-b-bon','B','#d99c47']])bonPut(code,48,48,['<circle cx="24" cy="24" r="22" fill="'+col+'" stroke="#f9fff8" stroke-width="3"/>'+bonText(24,31,letter,21,'#fff')]);
 for(const [code,col] of [['gon-a-bon','#1e7ca8'],['gon-b-bon','#d08029']])bonPut(code,100,100,['<circle cx="50" cy="50" r="48" fill="none" stroke="#f5ffff" stroke-width="4"/><circle cx="50" cy="50" r="48" fill="none" stroke="'+col+'" stroke-width="2"/>']);
 bonPut('dau-gap-bon',12,12,['<circle cx="6" cy="6" r="5" fill="#ce3d32" stroke="#fff8df" stroke-width="2"/>']);
+
+// Đợt 4B checkpoint 3: chỉ asset vector tạm có nhãn/khung/tâm riêng.
+const vesselBon=(w,h,top,base,step,max)=>'<path d="M9 10V'+(h-8)+'H'+(w-27)+'V10" fill="#d8f5fd" fill-opacity=".23" stroke="#315c77" stroke-width="4" stroke-linejoin="round"/><rect x="'+(w-26)+'" y="3" width="24" height="'+(h-6)+'" fill="#f9fcff" fill-opacity=".92" rx="4"/>'+Array.from({length:max+1},(_,n)=>'<path d="M'+(w-34)+' '+(base-step*n)+'h10" stroke="#315c77" stroke-width="1.5"/>'+bonText(w-13,base-step*n+3,String(n),9)).join('');
+bonPut('binh-lon-bon',140,184,[vesselBon(140,184,8,162,14,11)]);
+bonPut('be-gioi-han-bon',140,176,[vesselBon(140,176,13,158,12,12)]);
+for(const [code,fill] of [['muc-dong-bon','#2aaed1'],['muc-be-bon','#2aaed1']])bonPut(code,106,10,['<rect x="1" y="2" width="104" height="6" rx="3" fill="'+fill+'" stroke="#f7ffff" stroke-width="1.5"/>']);
+bonPut('binh-nho-bon',108,100,[2,3,4].map(n=>'<path d="M13 12V85Q13 94 22 94H86Q95 94 95 85V12" fill="#cceaf6" stroke="#315c77" stroke-width="4"/><path d="M17 28H91" stroke="#167d9d" stroke-width="3" stroke-dasharray="5 3"/>'+bonText(54,51,'BÌNH NHỎ',13)+bonText(54,78,n+' đơn vị',18)));
+const bonCard=(w,h,label,fill='#f8e5aa')=>'<rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="10" fill="'+fill+'" stroke="#5c7181" stroke-width="3"/>'+bonText(w/2,h/2+5,label,Math.min(18,w/7));
+for(const [code,label,w] of [['the-trang-bon','Trang cuối',112],['the-canh-bon','Cạnh 2–5',104],['xoa-luoi-bon','Xóa lưới',100],['doan-trang-bon','Đoạn trang',112],['xoa-trang-bon','Xóa',85],['the-nhip-bon','6 / 10 nhịp',114],['the-buoc-bon','Bước 40/70',115],['toc-thu-bon','1 / 2 thư',108],['thu-moi-bon','Thư mới',106],['lich-deu-bon','Lịch đều',106]])bonPut(code,w,60,[bonCard(w,60,label)]);
+for(const [code,label,fill] of [['van-vao-bon','Vào','#b3e6f6'],['van-ra-bon','Ra','#f3d7a8']])bonPut(code,100,68,[1,5].map(n=>'<rect x="3" y="3" width="94" height="62" rx="10" fill="'+fill+'" stroke="#315675" stroke-width="3"/>'+bonText(50,28,'VAN '+label.toUpperCase(),14)+bonText(50,52,n+' / phút',18)));
+bonPut('bong-do-bon',50,50,['<circle cx="25" cy="25" r="23" fill="#f2b347" stroke="#855123" stroke-width="3"/><path d="M2 25H48M25 2Q8 25 25 48M25 2Q42 25 25 48" fill="none" stroke="#855123" stroke-width="2.5"/>']);
+bonPut('tem-phi-bon',104,64,[3,2].map(n=>bonCard(104,64,'Phí '+n,'#f8e5aa')));
+bonPut('tuyen-thu-bon',104,64,['A','B'].map(n=>bonCard(104,64,'Tuyến '+n,'#d8ecf6')));
+bonPut('khay-thu-bon',360,70,[['Sai tên','Sai phí','Sai tuyến','Đạt'].map((label,k)=>'<rect x="'+(k*90+3)+'" y="3" width="84" height="64" rx="8" fill="'+['#f2b6ae','#f5d7a2','#c6dbe9','#a7dca6'][k]+'" stroke="#315675" stroke-width="3"/><rect x="'+(k*90+21)+'" y="12" width="48" height="28" rx="4" fill="none" stroke="#496777" stroke-dasharray="3 3"/>'+bonText(k*90+45,59,label,13)).join('')]);
+bonPut('giot-tuoi-bon',70,90,['<path d="M35 3Q62 39 66 57A31 31 0 1 1 4 57Q9 39 35 3Z" fill="#71cde6" stroke="#235e79" stroke-width="3"/><path d="M19 50Q13 66 28 74" fill="none" stroke="#f5ffff" stroke-width="5" stroke-linecap="round"/>']);
+bonPut('du-bao-bon',110,66,[['A','2 mưa'],['B','0 mưa'],['C','3 mưa']].map(([a,b])=>'<rect x="2" y="2" width="106" height="62" rx="10" fill="#d4e9f3" stroke="#315c77" stroke-width="3"/>'+bonText(55,26,'DỰ BÁO '+a,14)+bonText(55,50,b,17)));
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

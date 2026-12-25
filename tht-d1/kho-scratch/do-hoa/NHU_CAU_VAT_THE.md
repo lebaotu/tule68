@@ -47,9 +47,32 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | the-three | Thẻ 3 | Chưa có | S147, S398 |
 | bo-so | Bộ số | Chưa có | S227 |
 | hoa-mat | Hoa | Chưa có | S238 |
-| binh | Bình | Chưa có | S224, S232, S240, S248, S275, S285, S425, S433, S441 |
+| binh | Bình | Chưa có | S224, S232, S275, S285, S425, S433, S441 |
+| binh-lon-bon | Bình lớn | Chưa có | S240 |
+| binh-nho-bon | Bình nhỏ | Chưa có | S240 |
+| muc-dong-bon | Vạch nước | Chưa có | S240 |
+| the-trang-bon | Thẻ trang | Chưa có | S241 |
+| the-canh-bon | Thẻ cạnh | Chưa có | S242 |
+| xoa-luoi-bon | Xóa | Chưa có | S242 |
+| be-gioi-han-bon | Bể giới hạn | Chưa có | S248 |
+| van-vao-bon | Van vào | Chưa có | S248 |
+| van-ra-bon | Van ra | Chưa có | S248 |
+| muc-be-bon | Vạch mực | Chưa có | S248 |
+| doan-trang-bon | Đoạn trang | Chưa có | S249 |
+| xoa-trang-bon | Xóa | Chưa có | S249 |
+| the-nhip-bon | Thẻ nhịp | Chưa có | S288 |
+| bong-do-bon | Bóng đo | Chưa có | S289 |
+| the-buoc-bon | Thẻ bước | Chưa có | S289 |
+| toc-thu-bon | Thẻ tốc | Chưa có | S290 |
+| tem-phi-bon | Tem phí | Chưa có | S298 |
+| tuyen-thu-bon | Tuyến | Chưa có | S298 |
+| khay-thu-bon | Khay bốn | Chưa có | S298 |
+| thu-moi-bon | Thư mới | Chưa có | S298 |
+| giot-tuoi-bon | Giọt tưới | Chưa có | S299 |
+| du-bao-bon | Dự báo | Chưa có | S299 |
+| lich-deu-bon | Lịch đều | Chưa có | S299 |
 | bong-tron-rieng | Bóng | Chưa có | S273, S297 |
-| bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S265, S289, S313, S321, S329, S345 |
+| bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S265, S313, S321, S329, S345 |
 | chay | Nút Chạy | Đã có | S014, S148, S286, S382 |
 | co | Cờ đỉnh | Đã có | S011, S020, S027, S035, S038, S043, S090, S163, S171, S187, S189, S195, S394, S435, S474 |
 | cong | Công tắc | Chưa có | S293, S400, S415, S423, S431, S439, S447 |
@@ -104,14 +127,14 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S429, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378, S386 |
-| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S224, S232, S248, S267, S275, S283, S285, S291, S299, S373, S379, S389, S419, S424, S443, S449 |
+| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S224, S232, S267, S275, S283, S285, S291, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
 | phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S317, S325, S333, S341, S349, S392, S422, S430, S438, S446, S467, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S480, S488, S496 |
 | rem | Rèm | Chưa có | S063, S095, S099, S170 |
 | sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S318, S326, S334, S342, S350, S437, S445, S463, S471, S479, S481, S487, S489, S495, S497 |
 | the-muc | Bộ thẻ mức | Chưa có | S127 |
-| tem | Tem | Chưa có | S274, S298 |
+| tem | Tem | Chưa có | S274 |
 | thu | Lá thư | Đã có | S068, S076, S084, S090, S092, S100, S266, S274, S282, S290, S298, S316, S332, S340, S348 |
 | the-viec-chung | Thẻ việc chung | Chưa có | S449 |
 | phieu-trang | Phiếu trắng | Chưa có | S450 |
