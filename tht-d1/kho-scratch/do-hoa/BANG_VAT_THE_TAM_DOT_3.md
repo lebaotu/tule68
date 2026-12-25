@@ -262,3 +262,24 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | du-bao-bon, lich-deu-bon | 110×66 / 106×60 | 55,33 / 53,30 | A/B/C 2/0/3 ngày mưa, nút so sánh lịch đều | S299 |
 
 31 SVG riêng tạm, chờ M nghiệm thu. Không đổi khung/tâm hoặc vùng bấm đã kiểm của các đối tượng; không thay hình cũ. Vạch nước chuyển động thật, bể giới hạn không vượt 12. S242 các ô vuông thật, mỗi lớp đổi màu; S298 giữ lớp lá thư trên khay và vị trí kéo vào tâm Rô-bốt. Không thêm âm thanh.
+
+## Đợt 4B — checkpoint 4 (nhóm 7/8)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| phao-do-bon, phao-xanh-bon | 100×85 | 50,42.5 | Đỏ cứu, xanh trừ lượt; hai vòng có nhãn, bấm độc lập | S317 |
+| la-truot-bon | 135×75 | 67.5,37.5 | Hai mặt nghiêng ±15°, Ếch đổi bên ±30 so với tâm lá; lá trượt 50 mỗi nhịp | S327 |
+| hoa-do-bon, hoa-vang-bon, hoa-tim-bon | 84×90 | 42,45 | Ba màu và nhãn riêng, vùng bấm giữa hoa không che monitor | S346 |
+| xoa-bo-bon | 98×60 | 49,30 | Giữ công thức bó, xóa lượt lấy hoa | S346 |
+| hang-tren-bon, hang-duoi-bon | 240×47 | 120,23.5 | Ba mặt xoay vòng số 1,1,2 và 2,2,1; hàng x=-30, y=65/-38, kéo thực ngang ít nhất 40 | S347 |
+| bang-phep-bon | 240×205 | 120,102.5 | 2×3 phép cố định dưới hàng số, không gộp vai số/đích | S347 |
+| nang-bon | 118×62 | 59,31 | Hai mặt trọng lượng 1/3 | S348 |
+| tuyen-a-bon, tuyen-b-bon | 116×60 | 58,30 | A dốc, B phẳng, hai lựa chọn độc lập | S348 |
+| day-the-bon | 240×92 | 120,46 | 8 mặt: 2 sáng/tắt, 3 sáng/tắt, 4 sáng/tắt, hai mặt hoàn thành; ô tâm x=0/60/120/180; chỉ nhận sau tắt | S366 |
+| bo-den-bon | 300×96 | 150,48 | Ba mặt sáng A/B/C, một mặt tắt; tâm ba ô x=-100/0/100; bấm theo thứ tự sau chiếu | S384 |
+| cau-thang-bon | 300×286 | 150,143 | Hai làn, vạch y=-130,-50,30,110; nhân vật leo và bù thật, không vẽ sẵn người thắng | S385 |
+| cua-a-bon, cua-b-bon, cua-c-bon | 96×96 | 48,48 | Ba đĩa khe ngang ở hướng Scratch 90°, B xoay ngược A/C, nhãn/mũi tên cho thấy hướng | S386 |
+| the-chon-bon | 108×68 | 54,34 | Năm mặt chọn 1–5, đặt lại 1 khi cờ xanh | S390 |
+| xem-day-bon | 116×60 | 58,30 | Bắt đầu nhớ dãy; không mở lượt khi còn ô khuyết | S390 |
+
+41 SVG mới riêng, tạm chờ M nghiệm thu; không thay tài nguyên cũ. S347 giữ khung ba số và phép tính tương ứng, đánh dấu xóa theo hàng/cột trong Dãy có chỉ số. S366/384 các mặt sáng không thay vị trí bấm; S385 giữ chính xác các mốc y; S386 khe có hướng thật để người học quan sát trục quay. Không thêm âm thanh.

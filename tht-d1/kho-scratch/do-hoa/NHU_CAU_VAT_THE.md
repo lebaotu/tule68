@@ -34,7 +34,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 
 | Mã | Vật thể | Tài nguyên | Bài dự kiến |
 |---|---|---|---|
-| bac | Cầu thang | Đã có | S038, S174, S361, S369, S377, S385, S393 |
+| bac | Cầu thang | Đã có | S038, S174, S361, S369, S377, S393 |
 | ban | Bàn | Chưa có | S412, S444 |
 | banh | Bánh | Chưa có | S212, S236 |
 | hoa-nu | Hoa | Chưa có | S077, S364 |
@@ -71,6 +71,27 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | giot-tuoi-bon | Giọt tưới | Chưa có | S299 |
 | du-bao-bon | Dự báo | Chưa có | S299 |
 | lich-deu-bon | Lịch đều | Chưa có | S299 |
+| phao-do-bon | Phao đỏ | Chưa có | S317 |
+| phao-xanh-bon | Phao xanh | Chưa có | S317 |
+| la-truot-bon | Lá sen | Chưa có | S327 |
+| hoa-do-bon | Hoa đỏ | Chưa có | S346 |
+| hoa-vang-bon | Hoa vàng | Chưa có | S346 |
+| hoa-tim-bon | Hoa tím | Chưa có | S346 |
+| xoa-bo-bon | Xóa bó | Chưa có | S346 |
+| hang-tren-bon | Hàng trên | Chưa có | S347 |
+| hang-duoi-bon | Hàng dưới | Chưa có | S347 |
+| bang-phep-bon | Bảng phép | Chưa có | S347 |
+| nang-bon | Nặng | Chưa có | S348 |
+| tuyen-a-bon | Tuyến A | Chưa có | S348 |
+| tuyen-b-bon | Tuyến B | Chưa có | S348 |
+| day-the-bon | Dãy thẻ | Chưa có | S366 |
+| bo-den-bon | Bộ đèn | Chưa có | S384 |
+| cau-thang-bon | Cầu thang | Chưa có | S385 |
+| cua-a-bon | Cửa A | Chưa có | S386 |
+| cua-b-bon | Cửa B | Chưa có | S386 |
+| cua-c-bon | Cửa C | Chưa có | S386 |
+| the-chon-bon | Thẻ chọn | Chưa có | S390 |
+| xem-day-bon | Xem dãy | Chưa có | S390 |
 | bong-tron-rieng | Bóng | Chưa có | S273, S297 |
 | bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S265, S313, S321, S329, S345 |
 | chay | Nút Chạy | Đã có | S014, S148, S286, S382 |
@@ -80,7 +101,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | dem | Cửa trăng | Đã có | S067, S070, S075, S091, S237, S287, S368, S378, S384 |
 | dich | Vạch đích | Đã có | S022, S140, S164, S172, S196, S268, S276, S292, S300, S337, S345, S462, S470, S478, S494 |
 | giay | Giấy | Chưa có | S417, S433, S441, S449 |
-| hoa | Hoa | Chưa có | S013, S021, S029, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S222, S230, S234, S246, S263, S295, S322, S330, S338, S346, S372, S380, S388, S389, S443 |
+| hoa | Hoa | Chưa có | S013, S021, S029, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S222, S230, S234, S246, S263, S295, S322, S330, S338, S372, S380, S388, S389, S443 |
 | hop | Hòm | Chưa có | S418, S450 |
 | hop-rieng | Hòm | Chưa có | S316 |
 | la-thap | Lá nhỏ | Chưa có | S016 |
@@ -90,7 +111,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | la-cao | Lá sen | Chưa có | S016, S114, S279, S448 |
 | la-dau-rieng | Lá sen | Chưa có | S146 |
 | la-cao-rieng | Lá cao | Chưa có | S146 |
-| la | Lá sen | Chưa có | S024, S032, S040, S048, S311, S319, S327, S343, S363, S371, S427, S432, S440 |
+| la | Lá sen | Chưa có | S024, S032, S040, S048, S311, S319, S343, S363, S371, S427, S432, S440 |
 | la-ech-bon | Lá Ếch | Chưa có | S130 |
 | la-ca-bon | Lá Cá | Chưa có | S130 |
 | nut-vong-bon | Nút vòng | Chưa có | S130 |
@@ -126,10 +147,10 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | mic | Nút thu | Chưa có | S141 |
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S429, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
-| ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378, S386 |
+| ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378 |
 | nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S224, S232, S267, S275, S283, S285, S291, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
-| phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S317, S325, S333, S341, S349, S392, S422, S430, S438, S446, S467, S483, S491, S499 |
+| phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S325, S333, S341, S349, S392, S422, S430, S438, S446, S467, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S480, S488, S496 |
 | rem | Rèm | Chưa có | S063, S095, S099, S170 |
 | sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S318, S326, S334, S342, S350, S437, S445, S463, S471, S479, S481, S487, S489, S495, S497 |

@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -870,6 +870,12 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
           if(code==='S120'&&who==='Bạn nhỏ'||code==='S128'&&(who==='Bạn nhỏ'||who==='Nốt nhạc'))
             window.timedVisualEvents.push({who,at:performance.now()});
           return old(args,util)};wrapped._dVisualTiming=true;rt._primitives[op]=wrapped;}}''',code)
+    if code in {'S348','S386'}:
+        page.evaluate('''()=>{window.cp4Glides=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
+        if(!f._dCp4Glide){const w=(args,util)=>{if(!util.stackFrame.timer&&util.target.getName()==='Bạn nhỏ')window.cp4Glides.push([Number(args.X),Number(args.Y),Number(args.SECS)]);return f(args,util)};w._dCp4Glide=true;rt._primitives.motion_glidesecstoxy=w;}}''')
+    if code=='S384':
+        page.evaluate('''()=>{window.cp4Flashes=[];const rt=vm.runtime,f=rt._primitives.looks_switchcostumeto;
+        if(!f._dCp4Flash){const w=(args,util)=>{const v=f(args,util);if(util.target.getName()==='Bộ đèn')window.cp4Flashes.push([util.target.currentCostume+1,performance.now()]);return v};w._dCp4Flash=true;rt._primitives.looks_switchcostumeto=w;}}''')
     if code in {'S130','S132','S136'}:
         page.evaluate('''code=>{window.signalEvents=[];const rt=vm.runtime;
         const phase=()=>Object.values(rt.getTargetForStage().variables).find(v=>v.name==='Phách')?.value;
@@ -1013,6 +1019,27 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         while True:
             bad=d2b_matches(names,startx,gesture['expect'])
             if not bad:
+                if code=='S347':
+                    page.wait_for_timeout(500)
+                    assert not d2b_matches(names,startx,gesture['expect']),(code,'refreshed list')
+                if code=='S348':
+                    glides=page.evaluate('window.cp4Glides')
+                    xya=[[-55,0,.25],[65,30,.25],[175,-77,.25]]
+                    xyb=[[-100,-65,.25],[-35,-30,.25],[35,-65,.25],[105,-30,.25],[175,-77,.25]]
+                    ex=gesture['expect']
+                    want=xya+xyb if ex.get('A còn')==5 and ex.get('B còn')==8 else xya[:2] if ex.get('Bước')==2 else xyb[:4] if ex.get('Bước')==4 else xya
+                    assert glides==want,(code,glides,want)
+                    print(code,'actual route steps',len(glides),flush=True)
+                if code=='S386':
+                    glides=page.evaluate('window.cp4Glides')
+                    want=[[-175,35,.3],[175,35,.8],[175,-112,.3]] if gesture['expect'].get('Qua')==1 else []
+                    assert glides==want,(code,glides,want)
+                if code=='S384':
+                    flashes=page.evaluate('window.cp4Flashes');want=[1,4,3,4]
+                    if gesture['expect'].get('Kỷ lục')==3:want += [1,4,3,4,2,4]
+                    assert [f[0] for f in flashes]==want,(code,flashes,want)
+                    assert all(.30<=(flashes[i+1][1]-flashes[i][1])/1000<=2.0 for i in range(0,len(flashes),2)),(code,flashes)
+                    print(code,'actual light sequence',want,flush=True)
                 if code=='S242':
                     import math
                     paths=page.evaluate('window.penLines');colors=page.evaluate('window.penColors')

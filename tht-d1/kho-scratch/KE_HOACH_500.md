@@ -320,7 +320,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S314 | Tìm bông vàng | 7 | 1 | Chọn hoa, chỉ màu vàng mới cho mật. | Ong, Bướm | Hoa [dự kiến hoa-vang] | Chọn màu | Chọn hoa | Bướm dẫn tới bông vàng còn sót |
 | S315 | Chọn số bé | 7 | 1 | Chọn số bé, máy đổi thứ tự hai thẻ sau mỗi lần đúng. | Thẻ số, Cáo | Bộ thẻ [dự kiến bo-the-be] | So số | Chọn số bé | Chuỗi đúng dừng ở lần nhầm đầu |
 | S316 | Tới hòm | 7 | 1 | Kéo thư, tránh để thư rơi ngoài khe hòm. | Bạn nhỏ, Chim sẻ | Lá thư (thu), Hòm [dự kiến hop-rieng] | Thả đúng chỗ | Kéo thư | Chim mang dấu xác nhận về |
-| S317 | Phao đỏ | 7 | 1 | Bấm phao đỏ, phao khác màu trừ một lượt. | Cá, Thuyền buồm | Phao [dự kiến phao] | Trừ lượt | Bấm phao đỏ | Phao đúng kéo Cá về thuyền |
+| S317 | Phao đỏ | 7 | 1 | Bấm phao đỏ, phao khác màu trừ một lượt. | Cá, Thuyền buồm | Phao đỏ [dự kiến phao-do-bon], Phao xanh [dự kiến phao-xanh-bon] | Trừ lượt | Bấm phao đỏ | Phao đúng kéo Cá về thuyền |
 | S318 | Bìa nào | 7 | 1 | Xem tựa sách, chọn bìa theo hình gợi ý. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Ghép gợi ý | Xem tựa sách | Trang đầu giải thích mối liên hệ |
 | S319 | Tránh lá úa | 7 | 1 | Chọn lối sang ao, lá úa làm mất đường quay lại. | Ếch, Cá | Lá sen [dự kiến la] | Đường an toàn | Chọn lối sang ao | Qua bờ với số lá xanh còn lại |
 | S320 | Giỏ vừa tay | 7 | 1 | Kéo miệng giỏ, chỉnh rộng vừa một quả và không lọt hai quả. | Giỏ sao, Bạn nhỏ | Quả [dự kiến qua] | Chỉnh cỡ | Kéo miệng giỏ | Hiện dấu vừa khít trên quai |
@@ -330,7 +330,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S324 | Né mây | 7 | 2 | Kéo Chim sẻ, luồn giữa mây trôi trái chiều. | Chim sẻ, Bướm | Mây [dự kiến may], Mây dưới [dự kiến may-duoi] | Né vật | Kéo Chim sẻ | Hiện thời gian bay không chạm mây |
 | S325 | Cổng nước | 7 | 2 | Chạm mở cổng, canh cho thuyền qua giữa hai phao trước lúc khép. | Thuyền buồm, Cá | Phao [dự kiến phao], Phao dưới [dự kiến phao-duoi] | Canh giờ | Chạm mở cổng | Cờ báo qua trọn hay mắc đuôi |
 | S326 | Dấu trang | 7 | 2 | Đặt dấu trang, lật nhanh rồi tìm lại trang đã đánh dấu. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Dấu trang | Đặt dấu trang | Báo số trang lệch khỏi dấu |
-| S327 | Lá trượt | 7 | 2 | Giữ thăng bằng, đổi bên đứng để chống lá nghiêng. | Ếch, Cá | Lá sen [dự kiến la] | Thăng bằng | Giữ thăng bằng | Ếch trụ đến khi lá chạm bờ |
+| S327 | Lá trượt | 7 | 2 | Giữ thăng bằng, đổi bên đứng để chống lá nghiêng. | Ếch, Cá | Lá sen [dự kiến la-truot-bon] | Thăng bằng | Giữ thăng bằng | Ếch trụ đến khi lá chạm bờ |
 | S328 | Quả theo gió | 7 | 3 | Chọn vị trí giỏ, nhìn mũi tên gió để đoán quả rơi. | Giỏ sao, Bạn nhỏ | Quả [dự kiến qua] | Gió | Chọn vị trí giỏ | Vẽ khoảng hụt từ giỏ tới quả |
 | S329 | Bóng về ô | 7 | 3 | Vuốt bóng, phải chạm đúng một thành trước khi về ô. | Bạn nhỏ, Thỏ | Bóng [dự kiến bong], Mốc vàng (moc) | Bật thành | Vuốt bóng | Ô ghi số lần bóng chạm thành |
 | S330 | Mật theo cặp | 7 | 3 | Ghép hoa cùng loại, hai bông phải ở hai hàng khác nhau. | Ong, Bướm | Hoa [dự kiến hoa] | Cặp khác hàng | Ghép hoa cùng loại | Ong mang về từng đôi mật hợp lệ |
@@ -349,9 +349,9 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S343 | Ao đổi chỗ | 7 | 5 | Chọn lá đích, mỗi bước làm hai lá khác hoán đổi theo mũi tên. | Ếch, Cá, Thẻ số, Đồng hồ | Lá sen [dự kiến la] | Hoán đổi | Chọn lá đích | Phục hồi đường đi bằng cách đảo các lượt |
 | S344 | Giỏ chia ngăn | 7 | 5 | Xoay giỏ, đưa đúng ngăn màu tới dưới quả rơi khi ngăn còn chỗ. | Giỏ sao, Bạn nhỏ, Thẻ số, Đồng hồ | Quả [dự kiến qua] | Xoay ngăn | Xoay giỏ | Hiện quả lẫn trong từng ngăn |
 | S345 | Hai bóng chung sân | 7 | 5 | Kéo thanh chắn, giữ cùng lúc hai bóng chạy khác tốc độ. | Bạn nhỏ, Thỏ | Bóng [dự kiến bong], Vạch đích (dich), Bóng nhỏ [dự kiến bong-nho], Thanh chắn [dự kiến thanh-chan] | Hai bóng | Kéo thanh chắn | Đếm những lượt cả hai bóng cùng trở về |
-| S346 | Đủ một bó | 7 | 5 | Chọn bó, lấy đủ số bông của từng màu mà không hái quá giới hạn. | Ong, Bướm | Hoa [dự kiến hoa] | Số lượng | Chọn bó | Bảng bó hoa hiện màu thiếu và thừa |
-| S347 | Ô phép tính | 7 | 5 | Trượt hàng thẻ, nối ô số với phép tính cho cùng kết quả. | Thẻ số, Rô-bốt | — | Chuỗi đúng | Trượt hàng thẻ | Xóa chuỗi dài nhất đúng cả hàng lẫn cột |
-| S348 | Chuyến thư tiết kiệm | 7 | 5 | Chọn đường giao, mỗi bước tốn năng lượng và thư nặng tốn thêm. | Bạn nhỏ, Chim sẻ | Lá thư (thu) | Chi phí | Chọn đường giao | So năng lượng còn lại của hai tuyến đã đi |
+| S346 | Đủ một bó | 7 | 5 | Chọn bó, lấy đủ số bông của từng màu mà không hái quá giới hạn. | Ong, Bướm | Hoa đỏ [dự kiến hoa-do-bon], Hoa vàng [dự kiến hoa-vang-bon], Hoa tím [dự kiến hoa-tim-bon], Xóa bó [dự kiến xoa-bo-bon] | Số lượng | Chọn bó | Bảng bó hoa hiện màu thiếu và thừa |
+| S347 | Ô phép tính | 7 | 5 | Trượt hàng thẻ, nối ô số với phép tính cho cùng kết quả. | Thẻ số, Rô-bốt | Hàng trên [dự kiến hang-tren-bon], Hàng dưới [dự kiến hang-duoi-bon], Bảng phép [dự kiến bang-phep-bon] | Chuỗi đúng | Trượt hàng thẻ | Xóa chuỗi dài nhất đúng cả hàng lẫn cột |
+| S348 | Chuyến thư tiết kiệm | 7 | 5 | Chọn đường giao, mỗi bước tốn năng lượng và thư nặng tốn thêm. | Bạn nhỏ, Chim sẻ | Lá thư (thu), Nặng [dự kiến nang-bon], Tuyến A [dự kiến tuyen-a-bon], Tuyến B [dự kiến tuyen-b-bon] | Chi phí | Chọn đường giao | So năng lượng còn lại của hai tuyến đã đi |
 | S349 | Gió ngang | 7 | 5 | Chọn góc lái, bù gió ngang thay đổi ở từng vùng và tránh xoáy. | Thuyền buồm, Cá | Phao [dự kiến phao] | Bù gió | Chọn góc lái | Cắm cờ nơi thuyền cập gần bến nhất |
 | S350 | Thủ thư nhanh | 7 | 5 | Nhận yêu cầu, tìm đúng sách và trả về kệ cũ trước hạn kế tiếp. | Cú, Bạn nhỏ | Sách [dự kiến sach] | Quản lý lượt | Nhận yêu cầu | Tính cả đơn hoàn tất và sách đặt sai |
 | S351 | Săn ngọc hai tầng | 8 | 4 | Trong 20 giây, nhặt ba viên ở tầng dưới rồi ba viên ở tầng trên. Quan sát cổng và đồng hồ. | Ngọc, Bạn máy | Đồng hồ, Cổng (cong-do) | Bản sao, Điểm, Thời gian, Vòng lặp | Chạm từng viên | Hết giờ thì khóa điểm và không chuyển tầng |
@@ -369,7 +369,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S363 | Ngọc lẻ | 8 | 1 | Chọn ngọc, chỉ viên mang số lẻ mở được lối sang tầng. | Ếch, Ngọc | Lá sen [dự kiến la] | Lọc số | Chọn ngọc | Bộ sưu tập giữ các số lẻ đã qua |
 | S364 | Vườn một phút | 8 | 1 | Tưới hoa, mỗi luống đủ nụ mở luống sau trong một phút. | Ong, Mầm cây | Hoa [dự kiến hoa-nu] | Đếm luống | Tưới hoa | Đếm luống nở trọn trước chuông |
 | S365 | Giọt đầu nguồn | 8 | 1 | Chọn nguồn, dẫn giọt qua các nhánh chỉ chảy xuống thấp. | Ếch, Cá | Giọt nước [dự kiến nuoc-dot-ba] | Độ cao | Chọn nguồn | Giọt đầu tới hồ mở nguồn tiếp theo |
-| S366 | Thẻ sáng | 8 | 1 | Nhìn thẻ sáng, tìm lại thẻ sau khi đèn tắt và số thẻ tăng. | Thẻ số, Bạn nhỏ | — | Nhớ ô | Nhìn thẻ sáng | Hiện màn đông thẻ nhất tìm đúng |
+| S366 | Thẻ sáng | 8 | 1 | Nhìn thẻ sáng, tìm lại thẻ sau khi đèn tắt và số thẻ tăng. | Thẻ số, Bạn nhỏ | Dãy thẻ [dự kiến day-the-bon] | Nhớ ô | Nhìn thẻ sáng | Hiện màn đông thẻ nhất tìm đúng |
 | S367 | Bến đón khách | 8 | 1 | Đón khách, chỉ đi tiếp khi đã lên đúng số người ghi trên bến. | Thuyền buồm, Xe nhỏ | Trạm nghỉ (tram) | Sức chứa | Đón khách | Hiện danh sách bến đã đón đủ |
 | S368 | Tìm ánh sáng | 8 | 1 | Dò phòng tối, mỗi công tắc đúng làm vòng sáng rộng thêm. | Bạn nhỏ, Đèn | Cửa trăng (dem) | Vùng sáng | Dò phòng tối | Hành lang cuối sáng toàn bộ |
 | S369 | Đổi lượt leo | 8 | 1 | Đổi người leo, mỗi bạn chỉ bước khi người kia đang đứng yên. | Thỏ, Rùa | Cầu thang (bac) | Luân phiên | Đổi người leo | Hai bạn gặp nhau ở bậc giữa |
@@ -387,13 +387,13 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S381 | Mây kéo tới | 8 | 3 | Chọn đám mây, tách mây lớn thành hai mây nhỏ trước khi dọn trời. | Chim sẻ, Bướm | Mây [dự kiến may] | Tách bản sao | Chọn đám mây | Đếm số lần tách để lộ nắng |
 | S382 | Thẻ tốc độ | 8 | 3 | Nhặt thẻ tốc độ, hiệu lực chỉ kéo dài vài bước rồi trở về bình thường. | Thẻ số, Thỏ | Nút Chạy (chay) | Giới hạn tác dụng | Nhặt thẻ tốc độ | Hiện quãng đường tăng thêm nhờ thẻ |
 | S383 | Đường vòng | 8 | 3 | Chọn đi vòng, đổi quãng đường dài hơn lấy thời gian chờ ngắn hơn. | Xe nhỏ, Rô-bốt | Bến chung [dự kiến ben-chung], Nút xóa [dự kiến nut-xoa-rieng] | So tuyến | Chọn đi vòng | So giờ đến qua từng ngã |
-| S384 | Dãy đom đóm | 8 | 3 | Nhớ thứ tự sáng, nhắc lại dãy đèn có thêm một đèn sau mỗi lượt. | Bạn nhỏ, Đèn | Cửa trăng (dem) | Nhớ dãy | Nhớ thứ tự sáng | Ghi độ dài dãy nhớ đúng |
-| S385 | Thi lên tầng | 8 | 3 | Nhấn leo, người về sau được xuất phát sớm ở tầng kế. | Thỏ, Rùa | Cầu thang (bac) | Bù thời gian | Nhấn leo | Thống kê số tầng dẫn trước của mỗi bạn |
-| S386 | Cửa quay | 8 | 3 | Xoay cửa, các cửa nối cùng trục quay theo chiều ngược nhau. | Bạn nhỏ, Ổ khóa | Cửa mặt trời (ngay) | Quay cửa | Xoay cửa | Hiện đường thông qua các tầng thẳng hàng |
+| S384 | Dãy đom đóm | 8 | 3 | Nhớ thứ tự sáng, nhắc lại dãy đèn có thêm một đèn sau mỗi lượt. | Bạn nhỏ, Đèn | Cửa trăng (dem), Bộ đèn [dự kiến bo-den-bon] | Nhớ dãy | Nhớ thứ tự sáng | Ghi độ dài dãy nhớ đúng |
+| S385 | Thi lên tầng | 8 | 3 | Nhấn leo, người về sau được xuất phát sớm ở tầng kế. | Thỏ, Rùa | Cầu thang [dự kiến cau-thang-bon] | Bù thời gian | Nhấn leo | Thống kê số tầng dẫn trước của mỗi bạn |
+| S386 | Cửa quay | 8 | 3 | Xoay cửa, các cửa nối cùng trục quay theo chiều ngược nhau. | Bạn nhỏ, Ổ khóa | Cửa A [dự kiến cua-a-bon], Cửa B [dự kiến cua-b-bon], Cửa C [dự kiến cua-c-bon] | Quay cửa | Xoay cửa | Hiện đường thông qua các tầng thẳng hàng |
 | S387 | Hang hai nhánh | 8 | 4 | Chọn nhánh hang, nhánh lấy ngọc sẽ đóng lối lấy thời gian. | Ếch, Ngọc, Thẻ số | Mốc vàng (moc) | Đổi phần thưởng | Chọn nhánh hang | Cuối hang quy đổi thời gian dư thành điểm |
 | S388 | Vòng hoa liên tục | 8 | 4 | Nối bông, giữ chuỗi nếu khoảng nghỉ giữa hai bông đủ ngắn. | Ong, Bướm, Thẻ số | Hoa [dự kiến hoa] | Chuỗi điểm | Nối bông | Hiện chuỗi liên tục dài nhất trong mùa |
 | S389 | Mùa khô | 8 | 4 | Chia nước dự trữ, giữ cây sống qua những ngày không có mưa. | Mầm cây, Mặt Trời | Giọt nước [dự kiến nuoc], Hoa [dự kiến hoa] | Dự trữ | Chia nước dự trữ | Đếm số cây sống hết mùa khô |
-| S390 | Dãy biến mất | 8 | 4 | Nhớ dãy số, khi một ô biến mất phải điền lại rồi mới xóa thêm. | Thẻ số, Bạn nhỏ | — | Khôi phục | Nhớ dãy số | Báo số ô khuyết phục hồi cùng lúc |
+| S390 | Dãy biến mất | 8 | 4 | Nhớ dãy số, khi một ô biến mất phải điền lại rồi mới xóa thêm. | Thẻ số, Bạn nhỏ | Thẻ chọn [dự kiến the-chon-bon], Xem dãy [dự kiến xem-day-bon] | Khôi phục | Nhớ dãy số | Báo số ô khuyết phục hồi cùng lúc |
 | S391 | Trạm tiếp sức | 8 | 4 | Chọn trạm tiếp sức, nhận thêm thời gian ở mỗi trạm đúng một lần. | Thỏ, Xe nhỏ | Trạm nghỉ (tram) | Trạm cộng giờ | Chọn trạm tiếp sức | So thời gian từng chặng với lượt trước |
 | S392 | Đêm đổi gió | 8 | 4 | Chọn buồm, mỗi khi đổi cảnh đêm gió đảo chiều và phao trôi theo. | Thuyền buồm, Cá | Phao [dự kiến phao] | Đổi gió | Chọn buồm | Dấu buồm lưu cách vượt từng vùng gió |
 | S393 | Tháp thử thách | 8 | 5 | Chọn thử thách tầng, sai trở lại mốc an toàn gần nhất thay vì về đầu. | Bạn nhỏ, Ổ khóa, Thẻ số, Đồng hồ | Cầu thang (bac) | Mốc lưu | Chọn thử thách tầng | Ghi số lần dùng từng mốc cứu |

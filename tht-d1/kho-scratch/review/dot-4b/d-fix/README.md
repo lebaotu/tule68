@@ -67,3 +67,25 @@ Cơ sở: main 55e5140c9d14cfbd953118a96bc4c9138edbb80c (350 bài đã phát hà
 - 31 SVG tạm riêng theo manifest; không đổi hình cũ, không thêm âm thanh. Chưa nghiệm thu đồ họa M, WebKitGTK, Windows thực địa, in thật.
 - Log cuối d4b-cp3-full-exact4, d4b-cp3-print-exact4, GUI S240/241 d4b-cp3-gui-a; S288/289 d4b-cp3-gui-b; S242 d4b-cp3-gui-c; S290/299 d4b-cp3-gui-d; S248 d4b-cp3-gui-e; S298 d4b-cp3-gui-f; S249 d4b-cp3-gui-h. Không tính ca trung gian thất bại đã sửa.
 - Main vẫn 350 chính thức, còn 20 bài; chỉ phát hành mốc 400 sau khi kiểm toàn lô.
+
+## Checkpoint 4 — 25/12/2026, 40/50 (nhóm 7–8)
+
+| Mã | Cơ chế | GUI đúng/đối chứng | Lỗi cố ý |
+|---|---|---:|---:|
+| S317 | Hai phao đỏ/xanh, sai trừ lượt, hết 3 lượt không cứu; Cá lướt thật về thuyền khi đúng | 4 | 1 |
+| S327 | Ếch đổi bên thật ±30 quanh lá, mỗi nhịp đúng trượt 50, đổi mặt nghiêng; đủ 4 tới bờ, sai rơi/Mốc5 | 4 | 1 |
+| S346 | Hai công thức bó, ba màu độc lập, không lấy quá mức; tổng thiếu/thừa và bảng từng màu, xóa giữ mẫu bó | 4 | 1 |
+| S347 | Kéo hai hàng số thật, xoay 3 mặt; so sáu phép tính, quét chuỗi đúng theo hàng/cột, ưu tiên hàng khi hòa và đánh dấu Xóa đúng chỉ số trong Dãy | 4 | 1 |
+| S348 | Trọng lượng 1/3, tuyến A/B có 3/5 bước, trả phí trước khi lướt; kiểm actual 8/2/4/3 bước, không âm năng lượng, thư đi cùng; chỉ so khi cùng trọng lượng | 4 | 1 |
+| S366 | Thẻ sáng/tắt thật, chọn đúng mới tăng 2→3→4 ô, sai/nhấn sớm không tăng, hoàn thành 3/3 | 4 | 1 |
+| S384 | Hàng đèn thật, thứ tự 1–3–2, từng mặt sáng/tắt đo được; đúng tăng dãy, sai giữ mức, chặn bấm lúc chiếu | 4 | 1 |
+| S385 | Nhấn hai bạn leo 40/30 bước thật, bù người sau đúng 20 ở tầng kế, thắng 3 tầng rồi dừng | 4 | 1 |
+| S386 | Hai hướng điều khiển A/B và C liên động, B ngược chiều, khe ngang mở khóa; đo 3 đoạn lướt thực qua cửa, chặn quay giữa lượt qua | 4 | 1 |
+| S390 | Dãy 5 số sáng rồi khuyết 1/2/2 ô, chọn số 1–5, kiểm đúng vị trí, sai không ghi, khôi phục hết mới mở màn mới, đủ 5 ô thì dừng | 5 | 1 |
+
+- 41 ca tương tác đúng/đối chứng trong scratch-gui 5.3.0 Chromium, 10 bản lỗi cố ý lộ. Lũy kế 4B 155 ca đúng/đối chứng + 40 lỗi. Không điền trực tiếp trạng thái. S348 hook actual glide x/y/sec, S384 hook 4/10 lượt đổi mặt kèm thời gian sáng, S386 hook ba đoạn lướt và thử bấm cửa trong lúc đang qua.
+- 210 điều kiện VM mới; 390 bài hồi quy, 5.721 điều kiện, 438 lỗi cố ý lộ; weak/repeated/quiet/failed rỗng. Kiểm vật thể đạt; 380 data cũ không đổi, 380 frame JSON cũ giống chính xác. Thêm reporter tọa độ y của sprite, hỗ trợ printBreak tách riêng hai phiếu GV dài (S347/348) ở ranh giới câu lệnh; không đổi dữ liệu/phiếu cũ.
+- 320 trang A4 Chromium nhóm 7/8 (80 nền, 80 đợt 2, 80 đợt 3, 80 đợt 4), 16 PDF, filter/ZIP 3 biến thể, no undefined, đủ 20 phiếu HS/GV mới x2 giao diện sáng/tối. Đã rà ảnh thật và sửa che nút S347/S390, vị trí chim S348, monitor S385; cân cột S347/S348, kiểm lại.
+- 41 SVG tạm riêng theo manifest; giữ nguyên tài nguyên đã kiểm, không thêm âm thanh. Chưa nghiệm thu đồ họa M, WebKitGTK, Windows thực địa hoặc in giấy.
+- Log cuối: d4b-cp4-full-exact, d4b-cp4-print-exact; GUI S317/327/346 d4b-cp4-gui-a; S347/348 d4b-cp4-gui-e (không tính S386 cũ); S366/384/385/390 d4b-cp4-gui-f; S386 d4b-cp4-gui-g. Các ca trung gian thất bại đã chỉnh và chạy lại đúng mã.
+- Main vẫn 350 chính thức; còn 10 mã nhóm 9/10 để đủ lô 400, kiểm toàn lô và phát hành.
