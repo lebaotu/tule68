@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S422','S423','S424','S430','S442','S469','S487','S488','S489','S493','S318','S319','S320','S349','S350','S367','S368','S369','S399','S400','S221','S222','S228','S229','S250','S264','S265','S291','S292','S300','S122','S123','S137','S138','S139','S171','S190','S191','S192','S198','S030','S031','S032','S040','S047','S080','S081','S082','S098','S099','S428','S429','S439','S440','S441','S466','S467','S468','S479','S480','S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S041','S042','S048','S049','S050','S066','S071','S072','S073','S100','S422','S423','S424','S430','S442','S469','S487','S488','S489','S493','S318','S319','S320','S349','S350','S367','S368','S369','S399','S400','S221','S222','S228','S229','S250','S264','S265','S291','S292','S300','S122','S123','S137','S138','S139','S171','S190','S191','S192','S198','S030','S031','S032','S040','S047','S080','S081','S082','S098','S099','S428','S429','S439','S440','S441','S466','S467','S468','S479','S480','S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -925,6 +925,9 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
         page.evaluate('''()=>{window.d5aCp5Glides=[];window.d5aCp5Dx=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy,d=rt._primitives.motion_changexby;
         if(!f._d5aCp5Glide){const w=(args,util)=>{if(!util.stackFrame.timer)window.d5aCp5Glides.push([util.target.getName(),Number(args.X),Number(args.Y),Number(args.SECS)]);return f(args,util)};w._d5aCp5Glide=true;rt._primitives.motion_glidesecstoxy=w;}
         if(!d._d5aCp5Dx){const w=(args,util)=>{const r=d(args,util);window.d5aCp5Dx.push([util.target.getName(),Number(args.DX),util.target.x]);return r};w._d5aCp5Dx=true;rt._primitives.motion_changexby=w;}}''')
+    if code in {'S041','S042','S048','S049','S050','S073','S100'}:
+        page.evaluate('''()=>{window.d5bGlides=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
+        if(!f._d5bGlide){const w=(args,util)=>{if(!util.stackFrame.timer)window.d5bGlides.push([util.target.getName(),Number(args.X),Number(args.Y),Number(args.SECS),performance.now()]);return f(args,util)};w._d5bGlide=true;rt._primitives.motion_glidesecstoxy=w;}}''')
     if code=='S116':
         page.evaluate('''()=>{window.clockTurns=[];const rt=vm.runtime,f=rt._primitives.motion_turnright;
         if(!f._dClock){const w=(args,util)=>{if(util.target.getName()==='Kim dài')window.clockTurns.push({angle:Number(args.DEGREES),at:performance.now()});return f(args,util)};w._dClock=true;rt._primitives.motion_turnright=w;}}''')
@@ -960,7 +963,9 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                 page.mouse.click(*stage_xy(*step['point']))
                 if code in {'S295','S483'}: page.wait_for_timeout(100)
                 else: page.wait_for_timeout(200);pump(8)
-            elif 'delay' in step: page.wait_for_timeout(int(step['delay']*1000))
+            elif 'delay' in step:
+                if not (code=='S073' and gesture['expect']['Cửa']==1): page.wait_for_timeout(int(step['delay']*1000))
+                if code=='S100': wait_value('Bận',0,timeout=5000)
             elif 'flagUntil' in step:
                 h=step['flagUntil']
                 for k in range(40):
@@ -1017,16 +1022,21 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     # These solid centered controls move/change pose in the timed round.
                     page.mouse.click(*stage_xy(*pos(names[actor])[:2]))
                     page.wait_for_timeout(75)
+                elif code=='S073' and gesture['expect']['Cửa']==1:
+                    hit_name(names[actor])
+                    page.wait_for_function('()=>window.d5bGlides.length>=1',timeout=5000)
                 elif code in {'S338','S344','S372','S388'}:
                     hit_name(names[actor]);page.wait_for_timeout(75)
                 else:
                     hit_name(names[actor])
                     page.wait_for_timeout(150)
                     pump(8)
-            if shot_mid and i==0 and code not in {'S338','S344','S372','S388','S295','S483','S128','S325','S340','S398','S116','S148','S032','S040'}: shot(code,'mid')
+            if shot_mid and i==0 and code not in {'S073','S338','S344','S372','S388','S295','S483','S128','S325','S340','S398','S116','S148','S032','S040'}: shot(code,'mid')
     # Allow actual timed animation/broadcasts to complete, not just click dispatch.
     if bug:
         page.wait_for_timeout(1800)
+        if code=='S073':
+            g=page.evaluate('window.d5bGlides');assert len(g)>=2 and g[1][4]-g[0][4]<570,(code,'fault not concurrent',g)
         assert d2b_matches(names,startx,gesture['expect']), (code,'bug matched good')
     else:
         import time
@@ -1123,6 +1133,50 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     logs=[['0>6','2>7','5>9','8>13'],['0>6','6>11','12>16','18>23'],['0>6','1>6','2>6','4>9']][ex['Mẫu']-1]
                     assert [int(x) for x in rr[0]]==ready and rr[1]==logs,(code,rr,ready,logs)
                     print(code,'actual bay arrivals and turnaround',len(g),flush=True)
+                if code=='S041':
+                    ex=gesture['expect'];gl=page.evaluate('window.d5bGlides')
+                    ball=[r[:4] for r in gl if r[0]==names[2]]
+                    want=[[names[2],100,65,.35],[names[2],-100,65,.35]]*ex['Lượt']
+                    assert ball==want,(code,ball,want)
+                    for j in range(ex['Lượt']):
+                        who=names[j%2];steps=[r[:4] for r in gl if r[0]==who]
+                        assert [who,-100,-85,.2] in steps and [who,100,-85,.35] in steps,(code,steps)
+                    print(code,'actual ball passes and rear route',ex['Lượt'],flush=True)
+                if code=='S042':
+                    ex=gesture['expect'];gl=[r[:4] for r in page.evaluate('window.d5bGlides')]
+                    w,h=ex['Rộng'],ex['Cao'];gx=w-140;gy=h-60
+                    want=[[names[0],gx,-60,w/200],[names[0],gx,gy,h/200],[names[0],-140,gy,w/200],[names[0],-140,-60,h/200]]
+                    assert gl==want,(code,gl,want)
+                    print(code,'actual four edges and timed route',sum(r[3] for r in gl),flush=True)
+                if code=='S048':
+                    ids=[int(i) for i in gesture['expect']['list'].split(',') if i]
+                    gl=page.evaluate('window.d5bGlides')
+                    if len(ids)==3:assert [r[1:3] for r in gl]==[[[-120,0,120][i-1],10] for i in ids]+[[180,65]],(code,gl,ids)
+                    print(code,'actual leaf hops',len(gl),flush=True)
+                if code=='S049':
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides');ids=[int(x) for x in ex['list'].split(',') if x]
+                    assert len(g)==6 and [r[1] for r in g[1::2]]==ids and [r[2] for r in g]==[-10,-70,-30,-70,-50,-70],(code,g,ids)
+                    print(code,'actual bounce arcs and ground marks',len(ids),flush=True)
+                if code=='S050' and gesture['expect']['Đã về']==1:
+                    ex=gesture['expect'];g=page.evaluate('window.d5bGlides');pts=[(-100,-70)]
+                    for d in ex['list'].split(','):
+                        k,n=map(int,d.split(':'));x,y=pts[-1];pts.append((x+[1,0,-1,0][k-1]*n,y+[0,1,0,-1][k-1]*n))
+                    assert [r[1:3] for r in g]==[list(p) for p in reversed(pts[:-1])],(code,g,pts)
+                    print(code,'actual inverse route',len(g),flush=True)
+                if code=='S073' and gesture['expect']['Cửa']==1:
+                    g=page.evaluate('window.d5bGlides');assert len(g)==1 and g[0][:4]==[names[3],-20,-55,.65],(code,g)
+                if code=='S073' and gesture['expect']['Cửa']==0:
+                    g=page.evaluate('window.d5bGlides')
+                    for a,b in zip(g[::2],g[1::2]):
+                        assert a[:4]==[names[3],-20,-55,.65] and b[:4]==[names[0],140,-65,.65] and b[4]-a[4]>=570,(code,g)
+                    print(code,'actual sequential boarding',len(g),flush=True)
+                if code=='S100':
+                    ex=gesture['expect'];v=page.evaluate("()=>{const v=Object.values(vm.runtime.getTargetForStage().variables);return ['A','B','Chờ'].map(n=>v.find(x=>x.name===n&&x.type==='list').value)}")
+                    log=ex['list'].split(',') if ex['list'] else []
+                    inboxA=[x for x in log if x.startswith('B>A ')];inboxB=[x for x in log if x.startswith('A>B ')]
+                    req={int(x.split('#')[1]) for x in log if 'Gửi' in x};reply={int(x.split('#')[1]) for x in log if 'Trả' in x}
+                    assert v[0]==inboxA and v[1]==inboxB and [int(i) for i in v[2]]==sorted(req-reply),(code,v,log)
+                    print(code,'actual inbox and outstanding threads',len(req-reply),flush=True)
                 if code=='S040':
                     waves=page.evaluate('window.waveEvents')
                     n=6 if len([x for x in gesture['steps'] if x.get('actor')==0])==2 else 3

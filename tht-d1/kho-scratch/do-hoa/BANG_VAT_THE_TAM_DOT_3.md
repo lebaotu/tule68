@@ -397,3 +397,21 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | bang-ben-nam, mau-den-nam | 360×126 / 154×54 | 180,63 / 77,27 | Bốn bến, ba mẫu đến, vị trí xe vào mỗi bến rõ | S493 |
 
 33 SVG tạm mới, không thay tài nguyên M; không có âm thanh.
+
+## Đợt 5B — checkpoint 1 (nhóm 1/2)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| bong-chuyen-sau, nut-chuyen-sau | 60×60 / 126×54 | 30,30 / 63,27 | Bóng chuyển giữa hai người và nút chuyền | S041 |
+| moc-goc-sau | 58×58 | 29,29 | Mốc kéo góc phải trên, giới hạn x0..140 y20..100 | S042 |
+| bang-sen-sau, ben-sen-sau, xoa-sen-sau | 360×78 / 90×58 / 100×48 | 180,39 / 45,29 / 50,24 | Ba lá A/B/C trên nền trong cho Pen; bến và xóa | S048 |
+| bong-nay-sau | 52×52 | 26,26 | Bóng lướt thành 3 cung, dấu đất bằng Pen | S049 |
+| gio-mot-sau, gio-hai-sau, gio-ba-sau | 106×58 | 53,29 | Mỗi chặng có ba trạng thái 0,+2,−2 | S049 |
+| the-huong-sau, the-dai-sau, nut-moi-sau | 106×54 / 104×54 / 90×50 | 53,27 / 52,27 / 45,25 | Bốn hướng, hai cỡ 40/80, xóa lộ trình | S050 |
+| hoa-canh-sau | 76×76 | 38,38 | Hoa trang trí, không thay tài nguyên cũ | S066 |
+| mat-na-sau | 114×96 | 57,48 | Ba nét vui/buồn/ngạc nhiên, giữ tâm bấm | S071 |
+| phao-nuoc-sau | 116×58 | 58,29 | Mốc mặt nước y=50 trong hướng dẫn | S072 |
+| ve-ga-sau, khach-cu-sau, cua-ga-sau | 106×60 / 62×82 / 112×60 | 53,30 / 31,41 / 56,30 | Vé bấm, khách cũ di chuyển xuống, cửa mở/đóng | S073 |
+| gui-thu-sau, ma-thu-sau, tra-thu-sau | 104×48 | 52,24 | Gửi mới, chọn mã, hồi âm | S100 |
+
+35 SVG tạm mới, chưa nghiệm thu M. Không tạo âm thanh.

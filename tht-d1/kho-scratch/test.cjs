@@ -313,7 +313,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
     };
   for (const t of r.targets)
     t.getBoundsForBubble = () => ({ left: t.x - 25, right: t.x + 25, top: t.y + 25, bottom: t.y - 25 });
-  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414','S121','S197','S299','S098','S099','S137','S320','S368','S424'].includes(p.id))
+  if (p.index === 3 || lessons[p.id]?.pen || ['S381','S238','S414','S121','S197','S299','S098','S099','S137','S320','S368','S424','S066'].includes(p.id))
     r.renderer = {
       pick: () => null,
       createTextSkin: () => 1,
@@ -344,7 +344,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       draw() {},
     };
 
-  if(['S381','S238','S414','S121','S197','S299','S098','S099','S137','S320','S368','S424'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
+  if(['S381','S238','S414','S121','S197','S299','S098','S099','S137','S320','S368','S424','S066'].includes(p.id)) for(const t of r.targets) t.renderer=r.renderer;
   // Đồng hồ ảo tăng 34 ms mỗi khung. Trong khung vẫn tăng nhẹ để bộ lập lịch có thể nhường lượt.
   const realNow = Date.now;
   Date.now = () => (time += 0.003);
@@ -619,7 +619,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               const step = g.steps[i];
               if (step.drag) {
                 if(step.startActor!==undefined) { pointer(...step.drag[0],true);r.startHats('event_whenthisspriteclicked',null,sprites[step.startActor]);tick(1); }
-                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(['S167','S264','S320','S488'].includes(p.id))tick(5); }
+                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(['S167','S264','S320','S488','S042','S072'].includes(p.id))tick(5); }
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
               } else if(step.point) {
                 const [px,py]=step.point;
@@ -628,8 +628,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                 if(['S165','S166'].includes(p.id)){
                   assert(targets[0]&&Math.abs(px-targets[0].x)<=46&&Math.abs(py-targets[0].y)<=35,p.id+' point target '+step.name);
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,targets[0]);tick(1);pointer(px,py,false);tick(12);
-                }else if(['S191','S198','S400'].includes(p.id)){
-                  const t=targets[0];assert(t&&(p.id==='S191'?Math.abs(px-t.x)<75&&Math.abs(py-t.y)<75:p.id==='S400'?Math.abs(px-t.x)<80&&Math.abs(py-t.y)<100:Math.abs(px-t.x)<135&&Math.abs(py-t.y)<105),p.id+' point on panel');
+                }else if(['S191','S198','S400','S048'].includes(p.id)){
+                  const t=targets[0];assert(t&&(p.id==='S191'?Math.abs(px-t.x)<75&&Math.abs(py-t.y)<75:p.id==='S400'?Math.abs(px-t.x)<80&&Math.abs(py-t.y)<100:p.id==='S048'?Math.abs(px-t.x)<180&&Math.abs(py-t.y)<39:Math.abs(px-t.x)<135&&Math.abs(py-t.y)<105),p.id+' point on panel');
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);
                 }else if(['S466','S480'].includes(p.id)){
                   const t=targets[0];assert(t&&Math.abs(px-t.x)<(p.id==='S466'?120:180)&&Math.abs(py-t.y)<(p.id==='S466'?120:46),p.id+' point in grid');
