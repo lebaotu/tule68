@@ -73,3 +73,27 @@ Bổ sung vị trí monitor tùy chọn riêng S297 (các biến đặt phía tr
 - **46 ca đúng/đối chứng +10 lỗi chủ đích** Scratch GUI thật Chromium: S214 3, S215 4, S216 4, S239 4, S247 4, S271 4, S272 4, S273 4, S296 8, S297 7. Ca final S215 GUI đầu; S214/S216/S239/S247/S271/S272/S297 GUI2 (sau đó chỉ làm rõ chữ hướng ưu tiên góc trong guide S297, không đổi khối); S273 GUI-final; S296 GUI-boundary. S247 hook xác nhận 4/3/2 xe, hai glide thật/xe; S273 40/20/10 hoặc 60/30/15, Cuối 10/15; S296 hook xác nhận đuổi 25 bước giảm khoảng cách đúng 25, tách 15 tăng khoảng cách đúng 15, thử 11 đuổi/2 tách, 25 đuổi/6 tách và tới đủ 3, mép 30 nhận và 31 không nhận; S297 biên sân thật 4 đường Pen, thử phải/trái/trên/dưới, đúng vạch vẫn trong, góc ưu tiên trái/phải, reset. Kiểm ảnh kết quả sau sửa; không tính ca trung gian.
 - **280 trang A4** nhóm 5/6 Chromium, 16 PDF (80 nền, 80 đợt 2, 80 đợt 3, 40 đợt 4, HS/GV sáng/tối). Tất cả không undefined, xem đủ 10 phiếu HS/GV mới, kiểm phiếu S296/S297 cuối đủ khối, lỗi và gợi ý. ZIP/bộ lọc đúng phạm vi Đợt 4. Không bỏ/hạ gate.
 - Chưa thử WebKitGTK, máy phòng Tin/Windows thực hoặc in giấy thật; hình tạm vẫn chờ M duyệt. Không tạo âm thanh. 330/500 kỹ thuật, mốc chính thức vẫn 300; tiếp 20 bài 4A, chỉ phát hành 350 sau gate toàn lô đã thống nhất.
+
+## Checkpoint 4 — nhóm 7/8
+
+| Mã | Mức | Cơ chế và đối chứng |
+|---|---:|---|
+| S315 | 1 | Hai vùng bấm 2/7 đảo trang phục sau lần đúng; chuỗi tăng một, nhầm ẩn bộ thẻ hẳn, không nhận bấm cũ, cờ xanh mở lại. |
+| S316 | 1 | Lá thư kéo thật, thả cách tâm khe <25 mới gửi: kiểm 22/24 nhận, 25/40 không; sai về nguồn, Chim sẻ xác nhận một giây. |
+| S331 | 3 | Chia 2/3/4, xác định dư của 4, chọn 7 hoặc 10; so phần dư, không phải giá trị gốc; sai không mất quyền ghép, chưa bấm 4 không ghép. |
+| S332 | 3 | Địa chỉ ghép toàn chuỗi gồm số và phố, kéo giữa ba hòm 12 Hoa/12 Sông/14 Hoa. Sai một khóa về nguồn; gửi đúng ẩn thư, không nhận biên nhận gấp đôi; đổi thư cho lượt tiếp. |
+| S333 | 3 | Bề rộng luồng 150/100/60 bằng hai phao dời y thật; kéo thuyền nhỏ, giữ tâm cách bờ 12, vướng không ghi lượt, lưu đoạn hẹp nhất đã qua. |
+| S374 | 2 | Ba ô A/B/C có hai trang phục đỏ/xanh. A đảo A+B, C đảo B+C; B chỉ hiển thị. Kiểm cả ba ô đồng màu, có thể phá đồng màu và đặt lại. |
+| S375 | 2 | Chọn tuyến 1/2 trước khi xe rời, xe lướt tới bến chung rồi dùng vé chuyển tuyến 2 mới được đi tiếp. Vé trước bến hoặc tuyến 1 không được; chỉ một lần nối. |
+| S376 | 2 | A/B luân phiên; Bạn nhỏ đi sang phòng tương ứng, đèn cũ tối (-35) và đèn mới sáng (25), sổ B,A,B; nút đổi phòng và danh sách tách biệt. |
+| S382 | 3 | Thẻ tăng 10 cho ba bước tiếp theo, không cộng dồn. Sáu bước 20 hoặc 30, tổng tăng 30, có thể nhặt giữa chuyến; reset khi hết chuyến. |
+| S383 | 3 | Hai tuyến đến cùng điểm: 200 bước chờ4/chạy2 nhịp; vòng 300 bước (50/200/50) chờ1/chạy3 nhịp. Tính Đến=Chờ+Dài/100, danh sách so 6/4. |
+
+Tách mã `hop-rieng` và `cong-rieng` khỏi tài nguyên cũ nhằm giữ nguyên các bài nền chưa đến lượt nâng cấp. Thêm native `looks_nextcostume` cho S315, dùng ẩn thực để dừng tương tác (không dùng trang phục trong suốt). Phiếu S332 lấy khung kết quả từ ca gửi đúng thay vì ca đối chứng sai phố. Các tài nguyên tạm chỉ cho bài mới; không chỉnh đồ họa M đã duyệt. Không thêm âm thanh.
+
+### Nghiệm thu checkpoint 4 — 25/12, 07:25 ICT
+
+- **10/10 bài mới, 155 điều kiện VM**, hồi quy **340/340 bài, 4749 điều kiện, 388 lỗi chủ đích**. weak/repeated/quiet/failed rỗng, vat-the check đạt; 330 dữ liệu cũ giữ nguyên byte, 330 frames cũ giữ nguyên JSON. Chỉ Kho Scratch.
+- **41 ca đúng/đối chứng +10 lỗi chủ đích** Scratch GUI thật: S315 4, S316 4, S331 5, S332 5, S333 4, S374 4, S375 4, S376 3, S382 4, S383 4. Bổ sung kiểm bấm vào hai vị trí cũ sau khi ẩn bộ thẻ S315 (hai ca dừng), kiểm thư đã ẩn và bấm lại không tăng biên nhận S332 (ba ca thành công). S382 ghi nhận đúng sáu bước [30,30,30,20,20,20], [20,20,20,20,20,20], [20,20,30,30,30,20]; S383 thực glides 200 bước/0,5 giây hoặc 50+200+50/0,125+0,5+0,125 giây, cùng đích. Log cuối nhóm 7 và 8 độc lập, không tính lần trước sửa.
+- **280 trang A4**, 16 PDF Chromium (80 nền, 80 đợt 2, 80 đợt 3, 40 đợt 4, HS/GV sáng/tối), nhóm 7/8. Xem phiếu GV đủ 10 bài, phiếu HS S332/S383 và các mẫu khác; không undefined, lỗi và gợi ý đủ; ZIP/bộ lọc đúng. Hình và mã gốc giữ nguyên, chỉ bổ sung vật thể tạm.
+- Chưa thử WebKitGTK/máy phòng Tin/Windows thật hoặc in giấy thật; hình tạm chưa M nghiệm thu. Không âm thanh mới. 340/500 kỹ thuật, 300 chính thức; còn 10 cuối 4A, kiểm toàn lô 350/1400 A4 và 3 bài dựng Blockly độc lập trước phát hành.

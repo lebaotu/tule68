@@ -185,3 +185,17 @@ S115 dùng Đèn + Bạn nhỏ (không dùng thẻ có chữ số 5 cố định
 | nut-xoa-rieng | Nút xóa | 88×60 | 44,30 | reset bóng và kết quả, không che sân | S297 | Dùng tạm 4A |
 
 S214 giữ ba tâm cánh ở (-48,0),(0,46),(48,0), hai dáng hồng/xanh đổi đúng từng bản sao. S216 mức nước dùng vạch chứ không giả lập ảnh đầy cố định. S239 giữ Vé A vùng bấm, bảng đọc đủ giờ và giá; S247 giữ thẻ chọn cỡ và biển bến tách khỏi bốn dòng sổ xe. S271 chọn tên trước bước chân và giữ tên lúc bắt đầu; hai điều khiển tách nhau, danh sách không che cổng. S272 mũi thuyền và mũi tên tới phao khác màu, mũi thật ở hướng 90; không xoay hình thuyền 3D nghiêng sai hướng. S273 vạch đất và số lần nảy/Cuối hiển thị đúng; S296 cá theo phải nhỏ hơn khoảng cách logic và không che đầu đàn; đầu đàn ở lớp trên để kéo lại khi tới phao. S297 các monitor trên sân, đường Pen biên x±150 y±90; bóng về x±120,y=-65, nhận lượt đúng người. Đồ họa tạm, không đổi bộ hình M đã duyệt, không tạo âm thanh.
+
+## Đợt 4A — checkpoint 4, nhóm 7/8
+
+| Mã | Tên | Khung | Tâm | Trạng thái / vùng bấm | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| bo-the-be | Bộ thẻ | 230×82 | 115,41 | hai vùng số 2/7 ở x±75, hai trang phục đảo vị trí, ẩn hẳn khi nhầm | S315 | Tạm, chờ M |
+| hop-rieng | Hòm | 100×90 | 50,45 | tâm khe/mức tròn hướng dẫn radius25 tại size75, không đè hòm cũ | S316 | Tạm, chờ M |
+| the-bon-rieng / the-bay-rieng / the-muoi-rieng | Thẻ 4/7/10 | 84×70 | 42,35 | mỗi thẻ bấm độc lập, số và màu tương phản | S331 | Tạm, chờ M |
+| hom-hoa / hom-song / hom-hoa-b | Hòm Hoa/Sông/Hoa B | 98×82 | 49,41 | 12 Hoa / 12 Sông / 14 Hoa, tên phố và số nhà rõ | S332 | Tạm, chờ M |
+| o-a-mau / o-b-mau / o-c-mau | Ô A/B/C | 90×82 | 45,41 | hai mặt đỏ/xanh, chữ A/B/C giữ nguyên; A/C điều khiển, B đổi theo | S374 | Tạm, chờ M |
+| ben-chung / ve-chuyen | Bến chung / Vé chuyển | 102×80 / 106×70 | 51,40 / 53,35 | biển bến dịch khỏi xe, vé ghi tuyến 2, vùng bấm độc lập | S375/S383 | Tạm, chờ M |
+| cong-rieng | Công tắc | 100×66 | 50,33 | nút đổi phòng, riêng bài, không đè công tắc cũ | S376 | Tạm, chờ M |
+
+S333 thu nhỏ thuyền và phao cho tương quan luồng 60–150, kéo bằng tâm thực; S376 hai đèn thay sáng/tối bằng hiệu ứng thực, danh sách giữ phía trên, bố trí hai đèn tránh che. S382 mỗi bước đi 20/30 thật, monitor Còn/Tăng và nút Chạy tách nhau. S383 bến cuối chung x=30,y=-45; biển bến không che xe, đường vòng dài 300 gồm lên 50 + ngang 200 + xuống 50. Không thay ảnh M đã duyệt, không tạo âm thanh.

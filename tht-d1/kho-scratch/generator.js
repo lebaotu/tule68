@@ -19,6 +19,7 @@ const spec = {
   sky: ['looks_backdropnumbername', 'phông nền %1', '#NUMBER_NAME'],
   together: ['event_broadcast', 'phát tin %1', 'BROADCAST_INPUT'],
   wear: ['looks_switchcostumeto', 'đổi trang phục thành %1', 'COSTUME'],
+  nextCostume: ['looks_nextcostume', 'trang phục kế tiếp'],
   back: ['looks_switchbackdropto', 'đổi phông nền thành %1', 'BACKDROP'],
   ofDir: ['sensing_of', 'hướng của %2', '#PROPERTY', 'OBJECT'],
   ofX: ['sensing_of', 'tọa độ x của %2', '#PROPERTY', 'OBJECT'],
