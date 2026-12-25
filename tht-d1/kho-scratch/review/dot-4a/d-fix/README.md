@@ -97,3 +97,26 @@ Tách mã `hop-rieng` và `cong-rieng` khỏi tài nguyên cũ nhằm giữ nguy
 - **41 ca đúng/đối chứng +10 lỗi chủ đích** Scratch GUI thật: S315 4, S316 4, S331 5, S332 5, S333 4, S374 4, S375 4, S376 3, S382 4, S383 4. Bổ sung kiểm bấm vào hai vị trí cũ sau khi ẩn bộ thẻ S315 (hai ca dừng), kiểm thư đã ẩn và bấm lại không tăng biên nhận S332 (ba ca thành công). S382 ghi nhận đúng sáu bước [30,30,30,20,20,20], [20,20,20,20,20,20], [20,20,30,30,30,20]; S383 thực glides 200 bước/0,5 giây hoặc 50+200+50/0,125+0,5+0,125 giây, cùng đích. Log cuối nhóm 7 và 8 độc lập, không tính lần trước sửa.
 - **280 trang A4**, 16 PDF Chromium (80 nền, 80 đợt 2, 80 đợt 3, 40 đợt 4, HS/GV sáng/tối), nhóm 7/8. Xem phiếu GV đủ 10 bài, phiếu HS S332/S383 và các mẫu khác; không undefined, lỗi và gợi ý đủ; ZIP/bộ lọc đúng. Hình và mã gốc giữ nguyên, chỉ bổ sung vật thể tạm.
 - Chưa thử WebKitGTK/máy phòng Tin/Windows thật hoặc in giấy thật; hình tạm chưa M nghiệm thu. Không âm thanh mới. 340/500 kỹ thuật, 300 chính thức; còn 10 cuối 4A, kiểm toàn lô 350/1400 A4 và 3 bài dựng Blockly độc lập trước phát hành.
+
+## Checkpoint 5 — nhóm 9/10 và nghiệm thu toàn 4A
+
+| Mã | Mức | Cơ chế và đối chứng |
+|---|---:|---|
+| S436 | 4 | Ba tỉ lệ 2/3/4 m mỗi ô; tính hai cạnh, vẽ hình Pen khép kín 600/400/300 bước, nhân ngược 24×36 m. |
+| S437 | 4 | Thứ 2/4/6 trong bốn tuần, ngày nghỉ 10/26 dời đúng một ngày; tuần sau vẫn theo ngày gốc, bảng 1,8,15,22 / 3,11,17,24 / 5,12,19,27. |
+| S438 | 4 | A và B đi 30/20 mỗi phút, B trễ 0/2 phút; gặp phút 6/7, phần đường cuối giới hạn đúng, chung x=30/60, phao đánh dấu. |
+| S449 | 5 | Ba việc bật/tắt, tính ba tổng theo lựa chọn; quỹ 6 giờ, 4 nước, 5 giấy. Đủ cả hai/tràn giờ/thiếu nước/bỏ chọn/reset, hình đổi sáng. |
+| S450 | 5 | 6 phiếu vô danh, trắng không tính mẫu số; khóa kết quả khi đủ, toàn trắng không chia 0; hai thanh Pen thật 120/40 hoặc 80/80. |
+| S464 | 1 | Quả 3 lạng, đến ít nhất 8 dừng: 3 quả/9 lạng/vượt 1; bấm tiếp không cộng. |
+| S465 | 1 | Ba mốc 420/450/480 phút, trừ tổng chuẩn bị và đi 40 phút; 380/410/440. |
+| S476 | 2 | 40–47, đảo số bằng hàng chục và đơn vị; 40→4, 41→14, 44→44, 47→74. So cả ba quan hệ. |
+| S477 | 2 | Vé quét một lần, 30 phút tính từ quét; quét lại không gia hạn, đúng hạn hết hiệu lực, chưa quét không đi. |
+| S478 | 2 | Hai cặp thời gian 4/6 và 7/5; chọn thời gian nhỏ hơn, giữ hai người thắng, lần thứ ba không sinh kết quả. |
+
+### Nghiệm thu cuối — 25/12, 08:08 ICT
+
+- **50/50 bài Đợt 4A**, 10 cuối **144 điều kiện VM**. Hồi quy **350/350 bài, 4.893 điều kiện, 398 lỗi chủ đích lộ**; weak/repeated/quiet/failed rỗng, kiểm vat-the đạt. 340 mã dữ liệu trước không thay đổi, toàn bộ 340 frames cũ bằng JSON chính xác. Đủ ba SB3 cho mỗi bài, không đổi các sản phẩm khác.
+- **36 ca tương tác/đối chứng +10 lỗi chủ đích** mới trên Scratch GUI thực: S436 3, S437 3, S438 3, S449 5, S450 5, S464 3, S465 3, S476 4, S477 4, S478 3. Dùng các lượt cuối (S436/S449 GUI2, S437/S438/S450 final-three, S464/S465/S476 rebuild, S477/S478 tail); không tính ca giữa chừng hoặc lỗi runner khi phiên trước sửa chưa tải bản mới. S450 kiểm chính xác thanh 120+40 và 80+80, không có thanh trước đủ lượt/toàn trắng/reset. Tổng 4A **197 ca GUI đúng/đối chứng +50 lỗi chủ đích**, theo năm checkpoint.
+- **3 cảnh mẫu trống dựng độc lập Scratch Blocks/Blockly thực** S464 (3), S465 (3), S476 (4): 10/10 ca, không nhập tệp lời giải. Học sinh có thể dựng theo các bước và biến ghi trên phiếu; recipe tách khỏi bộ sinh.
+- **1.400 trang A4**: 400 nền + 400 đợt 2 + 400 đợt 3 + 200 đợt 4; 80 PDF Chromium sáng/tối, HS/GV. Sau khi tinh chỉnh 437/438/450, kiểm lại toàn 280 trang nhóm 9/10 (16 PDF) với bản cuối; đọc toàn 10 phiếu HS/GV mới, không undefined, lỗi/gợi ý đầy đủ. ZIP, bộ lọc, không tràn trang. Ảnh sân khấu kiểm sau chỉnh; hình tạm mới chưa được M duyệt.
+- Log thực: /tmp/d4a-cp5-full-exact.log, /tmp/d4a-cp5-print-final.log, /tmp/d4a-cp5-print-exact.log, /tmp/d4a-cp5-gui2.log, /tmp/d4a-cp5-final-three.log, /tmp/d4a-cp5-rebuild.log, /tmp/d4a-cp5-tail.log. Chưa thử WebKitGTK, Windows phòng Tin/in thật. Không âm thanh mới. Đủ gate kỹ thuật để phát hành 350 theo quyền thầy; kiểm SHA chính xác, Pages sống trước báo phát hành.

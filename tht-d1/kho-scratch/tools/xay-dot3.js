@@ -135,6 +135,8 @@ newTemps['@bo-the-be']={w:230,h:82,dir:'dot-3',poses:[[2,7],[7,2]].map(nums=>'<s
 for(const c of ['a','b','c'])newTemps['@o-'+c+'-mau']={w:90,h:82,dir:'dot-3',poses:['#dc7774','#82c5a0'].map(fill=>'<svg xmlns="http://www.w3.org/2000/svg" width="90" height="82"><rect x="3" y="3" width="84" height="76" rx="10" fill="'+fill+'" stroke="#335d70" stroke-width="3"/><text x="45" y="52" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#18364e">'+c.toUpperCase()+'</text></svg>')};
 
 const assigned=new Set();
+for(const [code,label,fill] of [['the-viec-chung','C: Cả hai','#d5e9b4'],['phieu-trang','Trắng','#fffef9'],['the-lich','4 tuần','#ece7f8'],['thuyen-gap-b','Thuyền B','#b5d6ea']])newTemps['@'+code]={w:112,h:70,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="112" height="70"><rect x="3" y="3" width="106" height="64" rx="9" fill="'+fill+'" stroke="#315875" stroke-width="3"/><text x="56" y="40" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="bold" fill="#24435d">'+label+'</text></svg>']};
+newTemps['@thuyen-gap-b']={w:126,h:80,dir:'dot-3',poses:['<svg xmlns="http://www.w3.org/2000/svg" width="126" height="80"><path d="M6 50H120L103 72H29Z" fill="#6a9fcd" stroke="#315875" stroke-width="3"/><path d="M65 7V51M63 7L26 45H63Z" fill="#caedf0" stroke="#315875" stroke-width="3"/><text x="74" y="65" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="bold" fill="#fff">B</text></svg>']};
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

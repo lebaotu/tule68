@@ -199,3 +199,14 @@ S214 giữ ba tâm cánh ở (-48,0),(0,46),(48,0), hai dáng hồng/xanh đổi
 | cong-rieng | Công tắc | 100×66 | 50,33 | nút đổi phòng, riêng bài, không đè công tắc cũ | S376 | Tạm, chờ M |
 
 S333 thu nhỏ thuyền và phao cho tương quan luồng 60–150, kéo bằng tâm thực; S376 hai đèn thay sáng/tối bằng hiệu ứng thực, danh sách giữ phía trên, bố trí hai đèn tránh che. S382 mỗi bước đi 20/30 thật, monitor Còn/Tăng và nút Chạy tách nhau. S383 bến cuối chung x=30,y=-45; biển bến không che xe, đường vòng dài 300 gồm lên 50 + ngang 200 + xuống 50. Không thay ảnh M đã duyệt, không tạo âm thanh.
+
+## Checkpoint 5 — nhóm 9/10 Đợt 4A
+
+| Mã | Tên | Khung | Tâm | Trạng thái | Bài | Tình trạng |
+|---|---|---|---|---|---|---|---|
+| the-lich | Thẻ lịch | 112×70 | 56,35 | Biểu thị bốn tuần, sáng khi đã lập lịch | S437 | Tạm, chờ M |
+| thuyen-gap-b | Thuyền B | 126×80 | 63,40 | Thuyền mũi trái, khác màu A, giữ tâm để xác định điểm gặp theo x | S438 | Tạm, chờ M |
+| the-viec-chung | Thẻ việc chung | 112×70 | 56,35 | C, có hai mức sáng khi chọn/bỏ | S449 | Tạm, chờ M |
+| phieu-trang | Phiếu trắng | 112×70 | 56,35 | Nút phiếu trắng; không phải phiếu A/B | S450 | Tạm, chờ M |
+
+Giữ nguyên các hình cũ. Hai thanh S450 là Pen thật; không đổi vùng bấm của hòm, vị trí A/B, phiếu trắng hoặc nút đặt lại. S436 hình chữ nhật là Pen, Thước chỉ vẽ; S438 hai thuyền đi trong hai làn, gặp khi có chung x, phao ở phía trên đánh dấu. Không tạo âm thanh.

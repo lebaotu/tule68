@@ -95,6 +95,10 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | the-muc | Bộ thẻ mức | Chưa có | S127 |
 | tem | Tem | Chưa có | S274, S298 |
 | thu | Lá thư | Đã có | S068, S076, S084, S090, S092, S100, S266, S274, S282, S290, S298, S316, S332, S340, S348 |
+| the-viec-chung | Thẻ việc chung | Chưa có | S449 |
+| phieu-trang | Phiếu trắng | Chưa có | S450 |
+| thuyen-gap-b | Thuyền B | Chưa có | S438 |
+| the-lich | Thẻ lịch | Chưa có | S437 |
 | thuoc | Thước | Chưa có | S412, S420, S428, S436, S444 |
 | tram | Trạm nghỉ | Đã có | S014, S030, S081, S097, S134, S367, S391, S399, S493, S498 |
 | trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S136, S144 |

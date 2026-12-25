@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -1188,6 +1188,11 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     assert len(tail)==count and abs(sum(math.hypot(r['tx']-r['x'],r['ty']-r['y']) for r in tail)-gesture['expect']['Dài'])<.1,(code,paths)
                     assert abs(sum(r['sec'] for r in tail)-gesture['expect']['Dài']/400)<.001 and tail[-1]['tx']==30 and tail[-1]['ty']==-45,(code,paths)
                     print(code,'actual route glides',tail,flush=True)
+                if code=='S450':
+                    lengths=page.evaluate('window.penLines.map(l=>Math.hypot(l[2]-l[0],l[3]-l[1])).filter(n=>n>.01)')
+                    expected=[1.6*gesture['expect'].get(k,0) for k in ('% A','% B') if gesture['expect'].get(k,0)>0]
+                    assert len(lengths)==len(expected) and all(abs(a-b)<.11 for a,b in zip(lengths,expected)),(code,lengths,expected)
+                    print(code,'actual bar lengths',lengths,flush=True)
                 if code=='S062' and gesture['expect'].get('Chữ')==2:
                     log=said()
                     assert log.index('Tin') < log.index('Tin học'), (code,log)
@@ -1197,7 +1202,7 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
 
 def run_d2b(code):
     g,names=d2b_contract(code)
-    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S012','S062','S212','S413','S220','S276','S365','S326','S015'}:
+    if os.environ.get('REBUILD_STARTERS')=='1' and code in {'S012','S062','S212','S413','S220','S276','S365','S326','S015','S464','S465','S476'}:
         set_fullscreen(False)
         load(tmp.name+f'/{code}-1-canh-mau.sb3')
         shot(code,'starter')

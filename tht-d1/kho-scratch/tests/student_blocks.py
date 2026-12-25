@@ -539,3 +539,28 @@ recipes.update({
          block("motion_glideto", val("SECS", 0.4), val("TO", "Phao", "motion_glideto_menu", "TO"))),
     ],
 })
+
+# Đợt 4A: học sinh dựng lại từ cảnh trống, không lấy tệp hoàn chỉnh.
+recipes.update({
+    "S464": [
+        ("Giỏ sao", flag, setv("Cân", 0), setv("Quả", 0), setv("Vượt", 0)),
+        ("Quả", click, choose(cond("lt", read("Cân"), 8), [
+            add("Cân", 3), add("Quả", 1),
+            choose(no(cond("lt", read("Cân"), 8)), [setv("Vượt", num("subtract", read("Cân"), 8))])
+        ])),
+    ],
+    "S465": [
+        ("Đồng hồ", flag, setv("Giờ đến", 420), setv("Chuẩn bị", 40), setv("Thức", 380)),
+        ("Trường học", click, setv("Giờ đến", num("add", 420, num("mod", num("subtract", read("Giờ đến"), 390), 90)))),
+        ("Đồng hồ", click, setv("Thức", num("subtract", read("Giờ đến"), read("Chuẩn bị"))),
+            say(label_join("Thức phút ", read("Thức")))),
+    ],
+    "S476": [
+        ("Thẻ số", flag, setv("Chục", 4), setv("Đơn", 0), setv("Gốc", 40), setv("Đảo", 0), setv("So", "Chưa đảo")),
+        ("Thẻ số", click, setv("Đơn", num("mod", num("add", read("Đơn"), 1), 8)),
+            setv("Gốc", num("add", num("multiply", 10, read("Chục")), read("Đơn"))), setv("So", "Chưa đảo")),
+        ("Rô-bốt", click, setv("Đảo", num("add", num("multiply", 10, read("Đơn")), read("Chục"))),
+         choose(cond("gt", read("Đảo"), read("Gốc")), [setv("So", "Lớn")], [setv("So", "Nhỏ")]),
+         choose(cond("equals", read("Đảo"), read("Gốc")), [setv("So", "Bằng")]), say(label_join("Số mới ", read("Đảo")))),
+    ],
+})
