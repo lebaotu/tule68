@@ -124,7 +124,7 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S118 | Còi bến | 3 | 2 | Chọn còi, một tiếng cho rời bến và hai tiếng cho quay lại. | Thuyền buồm, Chuông | Phao [dự kiến phao] | Mã còi | Chọn còi | Thuyền đáp đúng hiệu lệnh |
 | S119 | Tiếng tí tách | 3 | 2 | Chạm mây, chỉ phát âm khi giọt chạm mặt ao. | Cá, Nốt nhạc | Giọt nước [dự kiến nuoc], Mây [dự kiến may] | Đúng thời điểm | Chạm mây | Gợn nước lan đúng lúc nghe tiếng |
 | S120 | Khoảng lặng | 3 | 2 | Chọn ô im, bỏ tiếng nhưng giữ nguyên thời lượng ô. | Nốt nhạc, Bạn nhỏ | — | Dấu nghỉ | Chọn ô im | Bạn gõ lại sau khoảng trống |
-| S121 | Lời thì thầm | 3 | 2 | Vuốt xuống, giảm âm lượng từng câu mà giữ cao độ. | Nốt nhạc, Cú | Sách [dự kiến sach] | Âm nhỏ dần | Vuốt xuống | Câu cuối chỉ còn tiếng nhỏ |
+| S121 | Lời thì thầm | 3 | 2 | Vuốt xuống, giảm mức tín hiệu nhìn mà giữ cao độ biểu diễn. | Nốt nhạc, Cú | Sách [dự kiến sach] | Âm nhỏ dần | Vuốt xuống | Tín hiệu nhỏ dần nhưng trở về vị trí cũ |
 | S122 | Hai tiếng mưa | 3 | 2 | Chọn mưa, tiếng mái hiên xen tiếng nước tùy giọt rơi vào đâu. | Chuông, Nốt nhạc | Giọt nước [dự kiến nuoc] | Nguồn âm | Chọn mưa | Đếm riêng hai nguồn âm |
 | S123 | Đổi nhạc công | 3 | 2 | Chạm người chơi, giữ giai điệu và đổi nhạc cụ ở giữa câu. | Bướm, Nốt nhạc | Hoa [dự kiến hoa] | Nhạc cụ | Chạm người chơi | Hai màu đánh dấu đoạn đổi tiếng |
 | S124 | Bước theo nhịp | 3 | 3 | Chọn nhịp, chân trái bước vào phách mạnh và chân phải vào phách nhẹ. | Bạn nhỏ, Thỏ | Trống [dự kiến trong-nhac] | Phách mạnh | Chọn nhịp | Hai bạn khép chân cuối ô nhịp |
@@ -133,13 +133,13 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S127 | Cặp nốt song sinh | 3 | 3 | Chạm hai thẻ, so độ cao dù hai tiếng dài khác nhau. | Nốt nhạc, Bạn nhỏ, Thẻ số | Bộ thẻ mức [dự kiến the-muc] | So nốt | Chạm hai thẻ | Ghép được cặp cùng cao độ |
 | S128 | Nhịp diễu hành | 3 | 3 | Bấm dẫn đầu, nhóm sau lặp tiết tấu trễ một ô nhịp. | Bạn nhỏ, Nốt nhạc | Trống [dự kiến trong-nhac] | Nhịp trễ | Bấm dẫn đầu | Hai hàng về đích cách nhau một ô |
 | S129 | Bầy ong | 3 | 3 | Kéo bầy ong, mỗi bạn vào vườn thêm một lớp âm. | Ong, Bướm | Hoa [dự kiến hoa] | Nhiều bè | Kéo bầy ong | Vườn yên khi bạn cuối rời |
-| S130 | Dàn nhạc ao | 3 | 3 | Bấm từng lá, bật tắt tiếng của từng bạn trên vòng nhịp. | Ếch, Cá | Lá sen [dự kiến la] | Vòng nhạc | Bấm từng lá | Nghe vòng nhạc chỉ gồm lá sáng |
-| S131 | Thẻ tiết tấu | 3 | 3 | Xếp thẻ, nửa phách ghép đôi mới đủ một phách. | Nốt nhạc, Bạn nhỏ, Thẻ số | — | Trường độ | Xếp thẻ | Vạch nhịp đứng đúng cuối thẻ |
+| S130 | Dàn nhạc ao | 3 | 3 | Bấm từng lá, bật tắt tín hiệu sáng của từng bạn trên vòng nhịp. | Ếch, Cá | Lá Ếch [dự kiến la-ech-bon], Lá Cá [dự kiến la-ca-bon], Nút vòng [dự kiến nut-vong-bon] | Vòng nhạc | Bấm từng lá | Vòng sáng chỉ gồm lá được bật |
+| S131 | Thẻ tiết tấu | 3 | 3 | Xếp thẻ, nửa phách ghép đôi mới đủ một phách. | Nốt nhạc, Bạn nhỏ | Nút tổng [dự kiến nut-tong-bon], Thẻ nửa [dự kiến the-nua-bon], Thẻ nguyên [dự kiến the-nguyen-bon] | Trường độ | Xếp thẻ | Vạch nhịp đứng đúng cuối thẻ |
 | S132 | Điệu nhảy đôi | 3 | 3 | Chọn điệu, Thỏ nhảy phách lẻ còn Rùa xoay phách chẵn. | Thỏ, Rùa | Trống [dự kiến trong-nhac] | Phách chẵn lẻ | Chọn điệu | Hai bạn chào chung ở phách cuối |
 | S133 | Mảnh nhạc ngược | 3 | 4 | Kéo lùi, đọc danh sách nốt từ cuối lên đầu. | Nốt nhạc, Chim sẻ, Thẻ số | Sách [dự kiến sach] | Đảo câu | Kéo lùi | Chim hót câu đảo ngược |
 | S134 | Đổi hướng theo còi | 3 | 4 | Chọn còi, tiếng cao rẽ phải và tiếng thấp rẽ trái. | Xe nhỏ, Chuông, Đồng hồ | Trạm nghỉ (tram) | Âm chỉ hướng | Chọn còi | Xe ghé trạm theo bản nhạc |
 | S135 | Tiếng ngân xa | 3 | 4 | Chọn khoảng xa, phát tiếng đáp trễ hơn và nhỏ hơn tiếng gốc. | Nốt nhạc, Cú, Thẻ số, Đồng hồ | Mốc vàng (moc) | Tiếng vọng | Chọn khoảng xa | Hiện độ trễ của tiếng vọng |
-| S136 | Trống hai bè | 3 | 4 | Chọn số phách, trống trầm lặp ba phách và trống cao lặp hai. | Bạn nhỏ, Nốt nhạc | Trống [dự kiến trong-nhac] | Chu kỳ | Chọn số phách | Hai trống sáng khi cùng vang |
+| S136 | Trống hai bè | 3 | 4 | Chọn số phách, trống trầm lặp ba phách và trống cao lặp hai. | Bạn nhỏ, Nốt nhạc | Trống trầm [dự kiến trong-tram-bon], Trống cao [dự kiến trong-cao-bon] | Chu kỳ | Chọn số phách | Hai trống sáng ở phách chung |
 | S137 | Bay ngang tai | 3 | 4 | Kéo Ong ngang tai, đổi tiếng giữa kênh trái và phải. | Ong, Nốt nhạc | Hoa [dự kiến hoa] | Kênh trái phải | Kéo Ong ngang tai | Tâm hoa cho hai bên cân bằng |
 | S138 | Điệu mưa rào | 3 | 4 | Tăng lượng mưa, rút ngắn quãng nghỉ rồi giãn ra khi mưa tạnh. | Cá, Nốt nhạc | Giọt nước [dự kiến nuoc] | Khoảng nghỉ | Tăng lượng mưa | Biểu diễn cơn mưa từ thưa tới dày |
 | S139 | Ghép giai điệu | 3 | 4 | Nối hai đoạn, chỉ ghép khi nốt đầu sau trùng nốt cuối trước. | Nốt nhạc, Bạn nhỏ, Thẻ số | — | Nối nốt | Nối hai đoạn | Nghe liền mạch không lặp nốt nối |
@@ -168,8 +168,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S162 | Cánh đầu tiên | 4 | 1 | Kéo đầu cánh, vẽ một cung đi và một cung về chung hai đầu. | Bút vẽ, Bướm | Hoa [dự kiến hoa] | Cung | Kéo đầu cánh | Khép được một cánh hoa |
 | S163 | Cột cờ | 4 | 1 | Chọn chân cột, kéo nét thẳng lên tới gốc lá cờ. | Bút vẽ, Bạn nhỏ | Cờ đỉnh (co) | Nét đứng | Chọn chân cột | Cờ đứng trên đường vừa vẽ |
 | S164 | Hai làn đường | 4 | 1 | Chạm xe, nhấc bút dịch ngang trước khi kẻ làn thứ hai. | Bút vẽ, Xe nhỏ | Vạch đích (dich) | Nhấc bút | Chạm xe | Giữa hai làn không có nét nối |
-| S165 | Lá non | 4 | 1 | Chọn lá, vẽ gân chính rồi lần theo một nhánh xiên. | Bút vẽ, Mầm cây | Lá sen [dự kiến la] | Nhánh | Chọn lá | Nét dừng ở mép lá |
-| S166 | Mái nhà | 4 | 1 | Chọn đỉnh, nối hai chân mái với cùng điểm cao. | Bút vẽ, Bạn nhỏ | Trường học (truong) | Nối điểm | Chọn đỉnh | Mái che kín cổng |
+| S165 | Lá non | 4 | 1 | Chọn mép lá, vẽ gân chính rồi lần theo một nhánh xiên. | Bút vẽ, Mầm cây | Lá nhánh [dự kiến la-nhanh-bon] | Nhánh | Chọn mép lá | Nét dừng ở mép lá |
+| S166 | Mái nhà | 4 | 1 | Chọn đỉnh, nối hai chân mái với cùng điểm cao. | Bút vẽ, Bạn nhỏ | Thân nhà [dự kiến than-nha-bon], Bảng đỉnh [dự kiến bang-dinh-bon] | Nối điểm | Chọn đỉnh | Mái che kín cổng |
 | S167 | Nét đôi | 4 | 1 | Kéo bút, bút phụ vẽ cùng đường lệch một khoảng. | Bút vẽ, Bạn đồng hành | Mốc vàng (moc) | Nét song song | Kéo bút | Hai nét song song cả khi đổi hướng |
 | S168 | Một ô | 4 | 2 | Bấm cạnh, lặp bốn cạnh bằng nhau và quay góc vuông. | Bút vẽ, Rô-bốt, Thẻ số | — | Góc vuông | Bấm cạnh | Bút khép ô tại chỗ bắt đầu |
 | S169 | Khung tam giác | 4 | 2 | Chọn độ dài, quay một phần ba vòng sau mỗi cạnh. | Bút vẽ, Cáo | Mốc vàng (moc) | Quay đều | Chọn độ dài | Khung ba cạnh bằng nhau |
@@ -199,8 +199,8 @@ Mỗi nhóm có 50 bài. Mười mã đầu nhóm đã có tệp, gồm một m�
 | S193 | Tổ ong | 4 | 5 | Kéo biên tổ, xếp hàng lục giác xen lệch và bỏ ô vượt biên. | Bút vẽ, Ong, Thẻ số, Đồng hồ | Hoa [dự kiến hoa] | Tổ ong | Kéo biên tổ | Đếm các ô kín nằm trọn trong tổ |
 | S194 | Vườn hoa nhiều lớp | 4 | 5 | Chọn tầng hoa, mỗi tầng giảm bán kính và xoay lệch nửa góc cánh. | Bút vẽ, Mầm cây, Thẻ số, Đồng hồ | Hoa [dự kiến hoa] | Nhiều tầng | Chọn tầng hoa | Không cánh nào che hết tầng trong |
 | S195 | Trang trí lễ hội | 4 | 5 | Tạo mẫu viền, lặp dọc bốn cạnh và xoay mẫu tại mỗi góc. | Bút vẽ, Bạn nhỏ, Thẻ số, Đồng hồ | Cờ đỉnh (co) | Viền | Tạo mẫu viền | Báo khoảng thừa ở cạnh cuối |
-| S196 | Bản vẽ đường đua | 4 | 5 | Vạch tim đường, tạo hai mép theo từng hướng và báo khi đường tự cắt. | Bút vẽ, Xe nhỏ | Vạch đích (dich) | Đường kín | Vạch tim đường | Đường đua khép với độ rộng đã chọn |
-| S197 | Gợn nước | 4 | 5 | Chạm hai điểm, tăng bán kính hai vòng theo thời điểm chạm. | Bút vẽ, Cá | Giọt nước [dự kiến nuoc] | Giao nhau | Chạm hai điểm | Tô dấu nơi hai gợn gặp lần đầu |
+| S196 | Bản vẽ đường đua | 4 | 5 | Vạch tim đường, tạo hai mép theo từng hướng và báo khi đường tự cắt. | Bút vẽ, Xe nhỏ | Vạch đích (dich), Độ rộng [dự kiến do-rong-bon], Tim đường [dự kiến tim-duong-bon] | Đường kín | Vạch tim đường | Đường đua khép với độ rộng đã chọn |
+| S197 | Gợn nước | 4 | 5 | Chạm hai điểm, tăng bán kính hai vòng theo thời điểm chạm. | Bút vẽ, Cá | Điểm A [dự kiến diem-a-bon], Điểm B [dự kiến diem-b-bon], Gợn A [dự kiến gon-a-bon], Gợn B [dự kiến gon-b-bon], Dấu gặp [dự kiến dau-gap-bon] | Giao nhau | Chạm hai điểm | Tô dấu nơi hai gợn gặp lần đầu |
 | S198 | Khu trường mới | 4 | 5 | Chọn ô xây, lưu các ô đã dùng rồi nối từng cổng vào lối chung. | Bút vẽ, Bạn nhỏ | Trường học (truong) | Bố trí | Chọn ô xây | Bản vẽ chỉ rõ khu còn thiếu đường |
 | S199 | Máy vẽ gương | 4 | 5 | Đặt nhiều trục, quay bản sao nét tay theo từng phần bằng nhau quanh tâm. | Bút vẽ, Bạn đồng hành | Mốc vàng (moc) | Quay hình | Đặt nhiều trục | Tranh tròn lặp đúng số phần đã chọn |
 | S200 | Tranh điểm ảnh | 4 | 5 | Tô từng ô, gom các ô cùng màu liền nhau và cho hoàn tác từng nét. | Bút vẽ, Rô-bốt, Thẻ số | — | Lưu ô màu | Tô từng ô | Phục dựng tranh từ dãy màu đã lưu |

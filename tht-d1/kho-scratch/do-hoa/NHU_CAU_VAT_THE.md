@@ -67,7 +67,25 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | la-cao | Lá sen | Chưa có | S016, S114, S279, S448 |
 | la-dau-rieng | Lá sen | Chưa có | S146 |
 | la-cao-rieng | Lá cao | Chưa có | S146 |
-| la | Lá sen | Chưa có | S024, S032, S040, S048, S130, S165, S311, S319, S327, S343, S363, S371, S427, S432, S440 |
+| la | Lá sen | Chưa có | S024, S032, S040, S048, S311, S319, S327, S343, S363, S371, S427, S432, S440 |
+| la-ech-bon | Lá Ếch | Chưa có | S130 |
+| la-ca-bon | Lá Cá | Chưa có | S130 |
+| nut-vong-bon | Nút vòng | Chưa có | S130 |
+| nut-tong-bon | Nút tổng | Chưa có | S131 |
+| the-nua-bon | Thẻ nửa | Chưa có | S131 |
+| the-nguyen-bon | Thẻ nguyên | Chưa có | S131 |
+| trong-tram-bon | Trống trầm | Chưa có | S136 |
+| trong-cao-bon | Trống cao | Chưa có | S136 |
+| la-nhanh-bon | Lá nhánh | Chưa có | S165 |
+| bang-dinh-bon | Bảng đỉnh | Chưa có | S166 |
+| than-nha-bon | Thân nhà | Chưa có | S166 |
+| do-rong-bon | Độ rộng | Chưa có | S196 |
+| tim-duong-bon | Tim đường | Chưa có | S196 |
+| diem-a-bon | Điểm A | Chưa có | S197 |
+| diem-b-bon | Điểm B | Chưa có | S197 |
+| gon-a-bon | Gợn A | Chưa có | S197 |
+| gon-b-bon | Gợn B | Chưa có | S197 |
+| dau-gap-bon | Dấu gặp | Chưa có | S197 |
 | vong-bao | Vòng báo | Chưa có | S313 |
 | bong-nho | Bóng nhỏ | Chưa có | S345 |
 | thanh-chan | Thanh chắn | Chưa có | S345 |
@@ -86,7 +104,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S429, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378, S386 |
-| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S197, S224, S232, S248, S267, S275, S283, S285, S291, S299, S373, S379, S389, S419, S424, S443, S449 |
+| nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S224, S232, S248, S267, S275, S283, S285, S291, S299, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
 | phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S317, S325, S333, S341, S349, S392, S422, S430, S438, S446, S467, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S480, S488, S496 |
@@ -101,9 +119,9 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | the-lich | Thẻ lịch | Chưa có | S437 |
 | thuoc | Thước | Chưa có | S412, S420, S428, S436, S444 |
 | tram | Trạm nghỉ | Đã có | S014, S030, S081, S097, S134, S367, S391, S399, S493, S498 |
-| trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S136, S144 |
+| trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S144 |
 | trung | Trứng | Chưa có | S416, S432, S440 |
-| truong | Trường học | Đã có | S018, S026, S042, S050, S111, S166, S177, S182, S190, S198, S229, S271, S436, S444, S465, S466, S473, S490, S497 |
+| truong | Trường học | Đã có | S018, S026, S042, S050, S111, S177, S182, S190, S198, S229, S271, S436, S444, S465, S466, S473, S490, S497 |
 | hoa-phai-bon | Hoa phải | Chưa có | S029 |
 | hoa-tren-bon | Hoa trên | Chưa có | S029 |
 | ve-hai-mat | Vé hai mặt | Chưa có | S065 |

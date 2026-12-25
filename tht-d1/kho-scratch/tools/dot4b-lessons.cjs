@@ -141,7 +141,149 @@ scripts:[
 ],
 gestures:[T([H(5),H(2)],{Người:'',Báo:'Thiếu hoặc mơ hồ',list:'',thirdWear:1,say:'Hãy sắp lại câu'}),T([H(3),H(5),H(2)],{Người:'Mai',Báo:'Bạn ấy = Mai',list:'Mai mang sách,Bạn ấy giúp lớp',thirdWear:2,say:'Đọc: Mai'}),T([H(4),H(5),H(2)],{Người:'Nam',Báo:'Bạn ấy = Nam',list:'Nam mang bút,Bạn ấy giúp lớp',thirdWear:2}),T([H(3),H(4),H(5),H(2)],{Người:'Mơ hồ',Báo:'Thiếu hoặc mơ hồ',list:'Mai mang sách,Nam mang bút',thirdWear:1})],
 bug:s=>bad(s,r=>r[0]==='hoặc'&&r[1]?.[2]==='Mai',or(E(V('Người'),''),E(V('Người'),'Nam')),'condition'),criteria:['Thẻ tên ghi danh sách theo thứ tự, không lặp','Đại từ chỉ hợp lệ khi đã nhắc đúng một người','Mở thư nếu lời nhắn rõ; xóa được để sửa','Đại từ vô chủ · nhận câu khi chưa có tên','Điều kiện nhận đại từ cho phép Người trống.'],hint:'Thêm câu:Viết câu mới có đại từ em, quy định người được nhắc trước.',printCompact:true
+},{
+id:'S121',bg:'san-khau-nhac',positions:[[0,65],[-155,-60],[155,-80]],sizes:[70,30,65],vars:['Mức'],
+guide:'Không cần loa. Kéo Nốt nhạc xuống ít nhất 30 bước rồi thả: tín hiệu nhỏ đi 20%, sau đó về đúng cao độ cũ (y=65). Mức thấp nhất 20%. Vuốt ngược không giảm. Bấm Sách để trở về 100%.',
+scripts:[
+[0,['flag'],S('Mức',100),['size',70],['go',0,65]],
+[0,['click'],['until',not(['pressed']),[['sety',['my']]]],['if',L(['height'],35),[S('Mức',M(V('Mức'),20)),['if',L(V('Mức'),20),[S('Mức',20)]]]],['go',0,65],['size',A(20,X(.5,V('Mức')))]],
+[2,['click'],S('Mức',100),['send','Mới']],
+[0,['receive','Mới'],['size',70],['go',0,65]]
+],
+gestures:[T([{drag:[[0,65],[0,25],[0,-30]],startActor:0}],{Mức:80,size:60,y:65}),T([{drag:[[0,65],[0,100],[0,130]],startActor:0}],{Mức:100,size:70,y:65}),T(Array.from({length:5},()=>({drag:[[0,65],[0,25],[0,-30]],startActor:0})),{Mức:20,size:30,y:65}),T([{drag:[[0,65],[0,25],[0,-30]],startActor:0},H(2)],{Mức:100,size:70,y:65})],
+bug:s=>bad(s,r=>r[0]==='-'&&r[2]===20,A(V('Mức'),20)),criteria:['Vuốt xuống đủ 30 bước mới giảm tín hiệu','Giảm 20% mỗi lần, giới hạn nhỏ nhất 20%','Hình nhỏ đi mà trở về y=65; Sách đặt lại','Thì thầm sai · mức tăng','Thay phép trừ 20 bằng cộng 20.'],hint:'Tín hiệu nhẹ:Đổi mức giảm thành 10%, vẫn giữ giới hạn.',printCompact:true
+},
+{
+id:'S130',bg:'ao-sen',positions:[[-110,45],[110,45],[-110,-75],[110,-75],[0,-130]],sizes:[31,31,75,75,80],vars:['Ếch bật','Cá bật','Lượt sáng','Bận'],hiddenVars:['Bận'],
+guide:'Bấm Lá Ếch hoặc Lá Cá đổi sáng/tắt. Bấm nút Vòng, chạy hai lượt tín hiệu nhìn thấy (không phát âm). Chỉ bạn có lá bật nháy sáng theo mỗi lượt; Lượt sáng đếm tổng số lần hai bạn phát tín hiệu. Bấm lại khi hết vòng để thử tổ hợp khác.',
+scripts:[
+[4,['flag'],S('Ếch bật',0),S('Cá bật',0),S('Lượt sáng',0),S('Bận',0)],
+[2,['flag'],['wear','Một']],
+[3,['flag'],['wear','Một']],
+[2,['click'],S('Ếch bật',M(1,V('Ếch bật'))),['nextCostume']],
+[3,['click'],S('Cá bật',M(1,V('Cá bật'))),['nextCostume']],
+[4,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Vòng']]]],
+[4,['receive','Vòng'],S('Lượt sáng',0),['repeat',2,[['send','Nháy'],['wait',.2]]],S('Bận',0)],
+[0,['receive','Nháy'],['if',E(V('Ếch bật'),1),[['effect','brightness',35],C('Lượt sáng',1),['wait',.3],['effect','brightness',0]]]],
+[1,['receive','Nháy'],['if',E(V('Cá bật'),1),[['effect','brightness',35],C('Lượt sáng',1),['wait',.3],['effect','brightness',0]]]]
+],
+gestures:[T([H(2),H(4),D(2)],{'Ếch bật':1,'Cá bật':0,'Lượt sáng':2,thirdWear:2,fourthWear:1,Bận:0}),T([H(2),H(3),H(4),D(2)],{'Lượt sáng':4,thirdWear:2,fourthWear:2}),T([H(2),H(2),H(3),H(4),D(2)],{'Lượt sáng':2,thirdWear:1,fourthWear:2}),T([H(4),D(2)],{'Lượt sáng':0})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[1]==='Ếch bật',E(V('Ếch bật'),0),'condition'),criteria:['Hai lá bật tắt độc lập, đổi mặt thật','Vòng hai lượt, chỉ bạn được bật sáng mới nháy','Đếm đúng tất cả lượt sáng, không phụ thuộc âm','Ao nhầm lá · Ếch sáng khi tắt','Đảo điều kiện Ếch bật bằng 1 thành bằng 0.'],hint:'Vòng dài:Thử ba lượt tín hiệu và dự đoán tổng.',printCompact:true
+},
+{
+id:'S131',bg:'san-khau-nhac',positions:[[-150,20],[175,-135],[-85,105],[-85,-85],[60,-85]],sizes:[30,24,100,80,80],vars:['Nửa','Thêm'],hiddenVars:['Thêm'],pen:true,lists:{Dãy:[]},visibleLists:{Dãy:[365,10,106,250]},
+guide:'Bấm thẻ ½ hay 1 để xếp vào dãy trái sang phải. Thẻ ½ chiếm 30 bước, 1 chiếm 60 bước. Nốt nhạc vạch đoạn thật và dừng ở cuối dãy; dãy chỉ có tối đa 4 phách (8 nửa). Nút Tổng phách cho biết tổng; Bạn nhỏ xóa và làm lại.',
+scripts:[
+[1,['flag'],['send','Xóa']],
+[1,['click'],['send','Xóa']],
+[0,['receive','Xóa'],['clear'],['up'],['go',-150,20],S('Nửa',0),['wipe','Dãy']],
+[3,['click'],S('Thêm',1),['send','Xếp']],
+[4,['click'],S('Thêm',2),['send','Xếp']],
+[0,['receive','Xếp'],['either',not(G(A(V('Nửa'),V('Thêm')),8)),[C('Nửa',V('Thêm')),['push',['/',V('Thêm'),2],'Dãy'],['width',4],['down'],['dx',X(30,V('Thêm'))],['up']],[['say','Vượt 4 phách']]]],
+[2,['click'],['say',J('Tổng phách = ',['/',V('Nửa'),2])]]
+],
+gestures:[T([H(3),H(3),H(4),H(2)],{Nửa:4,x:-30,penLength:120,list:'0.5,0.5,1',say:'Tổng phách = 2'}),T([H(4),H(3),H(2)],{Nửa:3,x:-60,penLength:90,list:'1,0.5',say:'Tổng phách = 1.5'}),T([H(4),H(4),H(4),H(3),H(4)],{Nửa:7,x:60,penLength:210,list:'1,1,1,0.5',say:'Vượt 4 phách'}),T([H(3),H(4),H(1)],{Nửa:0,x:-150,penLength:0,list:''})],
+bug:s=>bad(s,r=>r[0]==='dx'&&Array.isArray(r[1]),['dx',60]),criteria:['Ghép thẻ nửa và nguyên theo thứ tự chọn','Hai thẻ nửa bằng một phách, độ dài tương ứng','Không vượt 4 phách; vạch nhịp và dãy xóa được','Độ dài sai · mọi thẻ đều dài 60','Thay 30 nhân Thêm bằng 60.'],hint:'Ô nhịp khác:Giới hạn 3 phách, dự đoán các cách xếp.',printCompact:true
+},
+{
+id:'S132',bg:'san-khau-nhac',positions:[[-115,-40],[115,-40],[0,-125]],sizes:[33,33,75],upright:false,vars:['Số phách','Phách','Nhảy','Xoay','Bận'],hiddenVars:['Bận'],
+guide:'Bấm Thỏ chọn vòng 4 hoặc 6 phách. Bấm Trống chạy vòng tín hiệu thị giác. Thỏ nhảy lên xuống ở phách lẻ, Rùa xoay 90° ở phách chẵn. Hết vòng cả hai cùng chào. Không cần loa.',
+scripts:[
+[2,['flag'],S('Số phách',4),S('Bận',0),S('Phách',0),S('Nhảy',0),S('Xoay',0)],
+[0,['flag'],['sety',-40]],
+[1,['flag'],['dir',90]],
+[0,['click'],['if',E(V('Bận'),0),[S('Số phách',M(10,V('Số phách')))]]],
+[2,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Điệu']]]],
+[2,['receive','Điệu'],S('Phách',0),S('Nhảy',0),S('Xoay',0),['repeat',V('Số phách'),[C('Phách',1),['either',E(['mod',V('Phách'),2],1),[['send','Lẻ']],[['send','Chẵn']]]]],['send','Chào'],S('Bận',0)],
+[0,['receive','Lẻ'],C('Nhảy',1),['sety',-10],['wait',.35],['sety',-40]],
+[1,['receive','Chẵn'],C('Xoay',1),['turn',90]],
+[0,['receive','Chào'],['say','Chào!']],
+[1,['receive','Chào'],['say','Chào!']]
+],
+gestures:[T([H(2),D(3)],{'Số phách':4,Phách:4,Nhảy:2,Xoay:2,y:-40,otherDir:-90,Bận:0,say:'Chào!'}),T([H(0),H(2),D(4)],{'Số phách':6,Phách:6,Nhảy:3,Xoay:3,y:-40,otherDir:0,Bận:0}),T([H(2),D(.15),H(2),D(3)],{Phách:4,Nhảy:2,Xoay:2,Bận:0})],
+bug:s=>bad(s,r=>r[0]==='='&&r[1]?.[0]==='mod',E(['mod',V('Phách'),2],2),'condition'),criteria:['Chọn 4 hoặc 6 phách','Thỏ nhảy lẻ, Rùa xoay chẵn đúng lượt','Chào cùng lúc và không khởi động chồng','Điệu thiếu · không nhảy phách lẻ','Đổi điều kiện dư 1 thành dư 2.'],hint:'Điệu tám:Cài 8 phách và dự đoán góc Rùa.',printCompact:true
+},
+{
+id:'S136',bg:'san-khau-nhac',positions:[[-155,-110],[155,-110],[-80,-12],[80,-12]],sizes:[29,35,80,80],vars:['Số phách','Phách','Trầm','Cao','Cùng','Bận'],hiddenVars:['Bận'],lists:{Dãy:[]},visibleLists:{Dãy:[345,8,125,100]},
+guide:'Bạn nhỏ chọn 6, 8, 10, 12 phách. Bấm Nốt nhạc chạy mô phỏng tín hiệu; trống Trầm sáng ở bội 3, trống Cao sáng ở bội 2. Phách cả hai cùng sáng được ghi vào Dãy. Không phát âm. Quan sát khi chỉ một trống sáng.',
+scripts:[
+[0,['flag'],S('Số phách',6),S('Phách',0),S('Bận',0),S('Cùng',0),S('Trầm',0),S('Cao',0),['wipe','Dãy']],
+[0,['click'],['if',E(V('Bận'),0),[S('Số phách',A(6,['mod',M(A(V('Số phách'),2),6),8]))]]],
+[1,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Nhịp']]]],
+[1,['receive','Nhịp'],S('Phách',0),S('Trầm',0),S('Cao',0),S('Cùng',0),['wipe','Dãy'],['repeat',V('Số phách'),[C('Phách',1),['send','Đèn'],['if',and(E(['mod',V('Phách'),2],0),E(['mod',V('Phách'),3],0)),[C('Cùng',1),['push',V('Phách'),'Dãy']]],['wait',.23]]],S('Bận',0)],
+[2,['flag'],['wear','Một']],
+[3,['flag'],['wear','Một']],
+[2,['receive','Đèn'],['either',E(['mod',V('Phách'),3],0),[['wear','Hai'],C('Trầm',1)],[['wear','Một']]]],
+[3,['receive','Đèn'],['either',E(['mod',V('Phách'),2],0),[['wear','Hai'],C('Cao',1)],[['wear','Một']]]]
+],
+gestures:[T([H(1),D(3)],{'Số phách':6,Phách:6,Trầm:2,Cao:3,Cùng:1,list:'6',thirdWear:2,fourthWear:2}),T([H(0),H(1),D(4)],{'Số phách':8,Trầm:2,Cao:4,Cùng:1,thirdWear:1,fourthWear:2,list:'6'}),T([H(0),H(0),H(0),H(1),D(5)],{'Số phách':12,Phách:12,Trầm:4,Cao:6,Cùng:2,list:'6,12',thirdWear:2,fourthWear:2}),T([H(0),H(0),H(1),D(4)],{'Số phách':10,Trầm:3,Cao:5,Cùng:1,list:'6'})],
+bug:s=>bad(s,r=>r[0]==='mod'&&r[2]===3,['mod',V('Phách'),2]),criteria:['Lựa chọn số phách 6/8/10/12','Hai trống sáng theo hai chu kỳ độc lập 3 và 2','Ghi đúng phách cùng sáng (6,12), có bộ đếm','Trống lệch chu kỳ · ghi nhầm phách chung','Đổi một phép lấy dư 3 thành lấy dư 2.'],hint:'Chu kỳ mới:Đổi trống Trầm thành chu kỳ 4 và dự đoán lúc gặp.',printCompact:true
+},
+{
+id:'S165',bg:'khu-vuon',positions:[[0,-45],[-150,-100],[0,0]],sizes:[12,30,100],layers:[3,2,1],pen:true,guide:'Chọn chấm trái hoặc phải trên lá. Bút vẽ gân đứng từ y=-35 đến 35, quay về tâm rồi rẽ tới chấm đã chọn. Chọn lại thì xóa nét trước. Cờ xanh xóa.',
+scripts:[
+[0,['flag'],['clear']],
+[2,['click'],['send','Gân']],
+[0,['receive','Gân'],['clear'],['penColor','#244c3e'],['width',3],['go',0,-35],['down'],['go',0,35],['go',0,0],['go',['mx'],15],['up']]
+],
+gestures:[T([P(-45,15,'Lá nhánh')],{x:-45,y:15,lines:3,penLength:152.4341649}),T([P(45,15,'Lá nhánh')],{x:45,y:15,lines:3,penLength:152.4341649}),T([P(-45,15,'Lá nhánh'),P(45,15,'Lá nhánh')],{x:45,y:15,lines:3,penLength:152.4341649})],
+bug:s=>bad(s,r=>r[0]==='go'&&r[1]?.[0]==='mx',['go',0,15]),criteria:['Chọn chấm ở hai phía lá','Gân chính từ -35 tới 35, quay về tâm rồi rẽ','Nét dừng mép đúng chấm trái hoặc phải, vẽ lại','Gân lá thiếu · nhánh dọc','Đổi x chuột thành 0.'],hint:'Lá rộng:Thêm một chấm xa tâm hơn rồi thử.'
+},
+{
+id:'S166',bg:'san-truong',positions:[[-60,-35],[-160,-100],[0,-92],[0,70]],sizes:[12,27,105,100],layers:[4,1,2,3],pen:true,
+guide:'Chọn một trong hai chấm đỉnh trên bảng đỉnh. Bút nối chân trái (-60,-35) tới đúng đỉnh chạm rồi về chân phải (60,-35). Mái mới thay mái cũ; cờ xanh xóa.',
+scripts:[
+[0,['flag'],['clear']],
+[3,['click'],['send','Mái']],
+[0,['receive','Mái'],['clear'],['penColor','#28536f'],['width',3],['go',-60,-35],['down'],['go',['mx'],['my']],['go',60,-35],['up']]
+],
+gestures:[T([P(-30,50,'Bảng đỉnh')],{x:60,y:-35,lines:2,maxY:50,penLength:213.93296591799918}),T([P(30,90,'Bảng đỉnh')],{x:60,y:-35,lines:2,maxY:90,penLength:282.57881932931804}),T([P(-30,50,'Bảng đỉnh'),P(30,90,'Bảng đỉnh')],{x:60,y:-35,lines:2,maxY:90,penLength:282.57881932931804})],
+bug:s=>bad(s,r=>r[0]==='go'&&r[1]?.[0]==='mx',['go',['mx'],20]),criteria:['Chọn đúng điểm đỉnh trong hai lựa chọn','Nối hai chân về cùng điểm cao đã chọn','Hai nét chạm chân hai bên, xóa mái cũ trước khi vẽ','Mái thấp · đỉnh không theo chạm','Đổi y chuột thành 20.'],hint:'Mái lệch:Đặt thêm lựa chọn đỉnh lệch sang trái.'
+},
+{
+id:'S167',bg:'dong-co',positions:[[-120,-65],[-120,-25],[150,-100]],sizes:[14,15,45],pen:true,
+guide:'Giữ chuột và kéo từ Bút vẽ; Bút phụ đi cùng x nhưng cao hơn 40 bước tại mọi thời điểm. Vẽ thêm từ vị trí dừng bằng cách kéo tiếp. Cờ xanh xóa nét, giữ vị trí hai bút. Chọn đường gấp khúc và đường thẳng.',
+scripts:[
+[0,['flag'],['clear'],['down']],
+[0,['click'],['until',not(['pressed']),[['goMouse','_mouse_'],['send','Nét']]]],
+[1,['receive','Nét'],['down'],['go',['ofX','x position','Bút vẽ'],A(['ofX','y position','Bút vẽ'],40)]]
+],
+gestures:[T([{drag:[[-120,-65],[-80,-65],[-40,-65],[0,-65],[-120,-65]],startActor:0}],{x:-120,y:-65,other:-120,otherY:-25,penLength:480}),T([{drag:[[-120,-65],[-120,-35],[-120,-5],[-120,-65]],startActor:0}],{x:-120,y:-65,other:-120,otherY:-25,penLength:240}),T([{drag:[[-120,-65],[-80,-65],[-80,-45],[-20,-45],[-20,-65],[-120,-65]],startActor:0}],{x:-120,y:-65,other:-120,otherY:-25,penLength:480})],
+bug:s=>bad(s,r=>r[0]==='+'&&r[2]===40,A(['my'],20)),criteria:['Hai bút đi theo con trỏ khi giữ chuột','Bút phụ luôn cao hơn 40 trên cả đường đổi hướng','Hai nét song song cùng độ dài, nhả chuột thì dừng','Nét đôi sát · cách 20 thay vì 40','Đổi cộng 40 thành cộng 20.'],hint:'Cặp nét xa:Điều chỉnh độ lệch thành 60.'
+},
+{
+id:'S196',bg:'duong-pho',positions:[[-80,-65],[-170,-130],[165,-115],[155,100],[-155,-10]],sizes:[12,25,25,76,76],pen:true,vars:['Rộng','Chéo','Cạnh','ChéoN','Báo','Bận','i','X1','Y1','X2','Y2','Dài','Bên'],hiddenVars:['i','X1','Y1','X2','Y2','Dài','Bên','ChéoN','Bận'],lists:{X:[-80,80,80,-80,-80],Y:[-65,-65,95,95,-65]},
+guide:'Chọn độ rộng 20 hoặc 40. Chọn Tim vuông/chéo, bấm Xe để vẽ tim qua bốn góc. Nếu hai cạnh là đường chéo thì tim tự cắt, không được tạo mép. Nếu tim hợp lệ, vẽ hai hình vuông kín đồng tâm: cạnh trong 160 trừ Rộng, cạnh ngoài 160 cộng Rộng. Vạch đích báo kết quả.',
+scripts:[
+[0,['flag'],S('Rộng',20),S('Chéo',0),S('Cạnh',0),S('Bận',0),S('Báo','Chọn đường'),['clear']],
+[3,['click'],['if',E(V('Bận'),0),[S('Rộng',M(60,V('Rộng')))]]],
+[4,['flag'],['wear','Một']],
+[4,['click'],['if',E(V('Bận'),0),[S('Chéo',M(1,V('Chéo'))),['nextCostume']]]],
+[1,['click'],['if',E(V('Bận'),0),[S('Bận',1),['together','Vẽ']]]],
+[0,['receive','Vẽ'],['clear'],['up'],S('Cạnh',0),S('ChéoN',0),['replace',2,A(-65,X(160,V('Chéo'))),'Y'],['replace',3,M(95,X(160,V('Chéo'))),'Y'],S('i',1),['penColor','#e7ad35'],['width',4],['go',I(1,'X'),I(1,'Y')],['down'],['repeat',4,[S('X1',I(V('i'),'X')),S('Y1',I(V('i'),'Y')),C('i',1),S('X2',I(V('i'),'X')),S('Y2',I(V('i'),'Y')),['if',and(not(E(V('X1'),V('X2'))),not(E(V('Y1'),V('Y2')))),[C('ChéoN',1)]],['go',V('X2'),V('Y2')],C('Cạnh',1)]],['up'],['either',E(V('ChéoN'),2),[S('Báo','Tự cắt')],[S('Báo','Khép kín'),['penColor','#315a79'],S('Bên',-1),['repeat',2,[S('Dài',A(160,X(V('Bên'),V('Rộng')))),['go',['/',M(0,V('Dài')),2],M(15,['/',V('Dài'),2])],['dir',90],['down'],['repeat',4,[['move',V('Dài')],['turn',-90]]],['up'],S('Bên',1)]]]],['go',I(1,'X'),I(1,'Y')],['send','Báo'],S('Bận',0)],
+[2,['receive','Báo'],['say',V('Báo')]]
+],
+gestures:[T([H(1),D(3)],{Rộng:20,Chéo:0,Cạnh:4,ChéoN:0,Báo:'Khép kín',Bận:0,x:-80,y:-65,lines:12,penLength:1920,minY:-75,maxY:105,maxX:90}),T([H(3),H(1),D(3)],{Rộng:40,Chéo:0,Cạnh:4,Báo:'Khép kín',lines:12,penLength:1920,minY:-85,maxY:115,maxX:100}),T([H(4),H(1),D(3)],{Rộng:20,Chéo:1,Cạnh:4,ChéoN:2,Báo:'Tự cắt',lines:4,penLength:772.54833996}),T([H(4),H(4),H(1),D(3)],{Rộng:20,Chéo:0,Báo:'Khép kín',lines:12,penLength:1920})],
+bug:s=>bad(s,r=>r[0]==='set'&&r[1]==='Dài',S('Dài',160)),criteria:['Chọn hai kiểu tim đường và hai độ rộng','Đếm cạnh chéo, loại tim tự cắt trước khi vẽ mép','Hai mép kín đồng tâm, cạnh lệch đối xứng theo Rộng','Mép trùng tim · bỏ độ rộng','Đặt cạnh mép bằng 160 thay vì cộng/trừ Rộng.'],hint:'Đường rộng:Thử 30 bước và đo khoảng cách giữa hai mép.',printCompact:true
+},
+{
+id:'S197',bg:'ao-sen',positions:[[0,20],[170,-120],[-70,-25],[70,-25],[-70,-25],[70,-25],[0,-25]],sizes:[15,25,70,70,1,1,1],layers:[6,3,5,5,1,2,7],vars:['R1','R2','Gặp','X gặp','Chạm A','Chạm B','Bước'],hiddenVars:['Chạm A','Chạm B','Bước'],
+guide:'Chạm điểm A, chạm điểm B khi muốn. Hai gợn tròn lớn thêm tối đa 10 bước bán kính mỗi nhịp thị giác. Hai tâm cách 140; nhịp cuối cùng chia đều phần còn thiếu để tổng hai bán kính chạm đúng 140, kể cả khi chạm lệch nhịp. Bút đánh dấu điểm x=-70+R1 trên đường nối tâm. Bấm Cá xóa lượt. Chạm lặp không làm đặt lại vòng đang nở.',
+scripts:[
+[1,['flag'],['send','Xóa']],
+[1,['click'],['send','Xóa']],
+[0,['receive','Xóa'],S('R1',0),S('R2',0),S('Chạm A',0),S('Chạm B',0),S('Gặp',0),S('X gặp',0),['hide'],['send','Vòng']],
+[2,['click'],['if',E(V('Gặp'),0),[S('Chạm A',1)]]],
+[3,['click'],['if',E(V('Gặp'),0),[S('Chạm B',1)]]],
+[0,['flag'],['loop',[['wait',.42],['if',E(V('Gặp'),0),[S('Bước',10),['if',and(and(E(V('Chạm A'),1),E(V('Chạm B'),1)),G(A(V('R1'),V('R2')),120)),[S('Bước',['/',M(140,A(V('R1'),V('R2'))),2])]],['if',and(E(V('Chạm A'),1),L(V('R1'),140)),[C('R1',V('Bước'))]],['if',and(E(V('Chạm B'),1),L(V('R2'),140)),[C('R2',V('Bước'))]],['if',and(and(E(V('Chạm A'),1),E(V('Chạm B'),1)),not(L(A(V('R1'),V('R2')),140))),[S('Gặp',1),S('X gặp',A(-70,V('R1'))),['go',V('X gặp'),-25],['show'],['say','Gặp đầu tiên']]],['send','Vòng']]]]]],
+[4,['receive','Vòng'],['either',G(V('R1'),0),[['size',X(2,V('R1'))],['show']],[['hide']]]],
+[5,['receive','Vòng'],['either',G(V('R2'),0),[['size',X(2,V('R2'))],['show']],[['hide']]]],
+[6,['receive','Vòng'],['either',E(V('Gặp'),1),[['go',V('X gặp'),-25],['size',100],['show']],[['hide']]]]
+],
+gestures:[T([H(2),{waitVar:{R1:40}},H(3),D(5)],{R1:90,R2:50,Gặp:1,'X gặp':20,x:20,y:-25,visible:1,fifthVisible:1,fifthSize:180,sixthSize:100,seventhX:20,seventhVisible:1}),T([H(3),{waitVar:{R2:60}},H(2),D(5)],{R1:40,R2:100,Gặp:1,'X gặp':-30,x:-30,y:-25,visible:1,seventhX:-30,seventhVisible:1,fifthSize:80,sixthSize:200}),T([H(2),{waitVar:{R1:50}},H(3),D(5)],{R1:95,R2:45,Gặp:1,'X gặp':25,seventhX:25,seventhVisible:1,fifthSize:190,sixthSize:90}),T([H(2),{waitVar:{R1:140}},H(3),D(.9)],{R1:140,R2:0,Gặp:1,'X gặp':70,seventhX:70,seventhVisible:1,fifthSize:280}),T([H(2),D(.9),H(2),D(.9)],{R2:0,Gặp:0,visible:0}),T([H(2),H(3),D(5),H(1)],{R1:0,R2:0,Gặp:0,visible:0,fifthVisible:0,seventhVisible:0})],
+bug:s=>bad(s,r=>r[0]==='<'&&r[2]===140&&r[1]?.[0]==='+',L(A(V('R1'),V('R2')),120),'condition'),criteria:['Hai điểm chạm độc lập khởi động gợn tròn thật','Tăng tối đa 10, chia phần còn lại ở nhịp tiếp xúc','Tính giao lần đầu theo tổng bán kính và đặt dấu tại điểm tiếp xúc','Gặp sớm · tổng bán kính 120','Thay ngưỡng 140 bằng 120, dấu xuất hiện khi hai vòng còn cách nhau.'],hint:'Hai tâm gần:Đổi tâm thành ±60, sửa cả ngưỡng tăng và ngưỡng giao.',printCompact:true
 }
+
 ];
 
 }

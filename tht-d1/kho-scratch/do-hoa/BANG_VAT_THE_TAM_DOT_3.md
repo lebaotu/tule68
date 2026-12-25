@@ -220,3 +220,22 @@ Giữ nguyên các hình cũ. Hai thanh S450 là Pen thật; không đổi vùng
 | cau-mai, cau-nam, cau-dai-tu | Ba thẻ câu | 126×58 | 63,29 | Mặt bấm đặc, chữ Mai mang sách / Nam mang bút / Bạn ấy giúp lớp | S092 | Tạm, chờ M |
 
 S021 hoa phải có vùng bấm quanh tâm; Ong giữ bán kính 80 ở mỗi nhịp. S022 giữ vạch đúng vùng, không che bạn nhỏ/xe. S029 giữ tâm 3 hoa, không gộp tên đối tượng: người học chọn thứ tự, Dài đo khoảng cách thật. S064 hai cảnh mặt biển/đáy biển, S065 cảnh vườn/biển (không chỉ đổi lớp phủ tối); vẫn dùng hình cũ đã duyệt. S079 mặt nạ cần vùng đặc bấm/kéo. Không thêm âm thanh, giữ tài nguyên cũ và minh họa tạm chờ M nghiệm thu.
+
+## Đợt 4B — checkpoint 2 (nhóm 3/4)
+
+| Mã | Tên | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài | Tình trạng |
+|---|---|---|---|---|---|---|
+| la-ech-bon, la-ca-bon | Lá Ếch, Lá Cá | 130×75 | 65,37.5 | Hai mặt Tắt/Bật có chữ, vùng đặc ở tâm; không phụ thuộc âm thanh | S130 | Tạm, chờ M |
+| nut-vong-bon | Nút Vòng | 108×60 | 54,30 | Gọi hai lượt tín hiệu thị giác | S130 | Tạm, chờ M |
+| nut-tong-bon | Nút Tổng phách | 116×60 | 58,30 | Nút hỏi tổng phách; tránh số mặc định của thẻ nhân vật | S131 | Tạm, chờ M |
+| the-nua-bon, the-nguyen-bon | Thẻ nửa / nguyên | 90×60 / 110×60 | 45,30 / 55,30 | Mặt ½ và 1 phách, đọc đúng giá trị; con trỏ và nét Pen theo độ dài 30/60 | S131 | Tạm, chờ M |
+| trong-tram-bon, trong-cao-bon | Trống trầm / cao | 120×105 | 60,52.5 | Hai mặt CHỜ/SÁNG; số chu kỳ 3/2, vùng nhìn không bị monitor che | S136 | Tạm, chờ M |
+| la-nhanh-bon | Lá nhánh | 180×110 | 90,55 | Màu nền bán trong suốt để thấy nét Pen, điểm bấm x±45, y=15 | S165 | Tạm, chờ M |
+| than-nha-bon | Thân nhà không mái | 116×106 | 58,53 | Chân mái x±60, y=-35; phần mái là nét Pen thật | S166 | Tạm, chờ M |
+| bang-dinh-bon | Bảng đỉnh | 120×100 | 60,50 | Hai chấm A=(-30,50), B=(30,90) ở stage; tâm bảng x=0,y=70, vùng bấm riêng | S166 | Tạm, chờ M |
+| do-rong-bon, tim-duong-bon | Nút Rộng / Tim đường | 114×60 / 120×75 | 57,30 / 60,37.5 | Rộng 20/40; tim có hai trang phục vuông/chéo; ngoài vùng Pen | S196 | Tạm, chờ M |
+| diem-a-bon, diem-b-bon | Điểm A/B | 48×48 | 24,24 | Tâm vòng tại (-70,-25),(70,-25), chạm độc lập | S197 | Tạm, chờ M |
+| gon-a-bon, gon-b-bon | Gợn A/B | 100×100 | 50,50 | Vòng viền tương phản, lòng trong suốt, kích thước 2× bán kính; giữ đúng tâm | S197 | Tạm, chờ M |
+| dau-gap-bon | Dấu gặp | 12×12 | 6,6 | Tâm đúng x=-70+R1, y=-25, chỉ hiện khi hai gợn tiếp xúc | S197 | Tạm, chờ M |
+
+Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng thái, phách đếm và chuyển động theo yêu cầu dạy offline; không tạo âm thanh. Không thay tài nguyên đã có. S165 lá tạm phải bán trong suốt vì Pen của Scratch vẽ dưới sprite. S166 thân nhà không mái để nét mới là mái duy nhất. S167 hai nét phải cùng cặp đầu/cuối lệch 40 bước, không chỉ hai sprite đi gần nhau. S196 tim tự cắt thì báo, không dựng mép sai; với tim vuông, hai mép khép kín và cách nhau đúng Rộng. S197 rút ngắn nhịp cuối để chạm đúng, kể cả khi bắt đầu lệch nhịp hoặc một vòng đã tới tâm còn lại.
