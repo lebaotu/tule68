@@ -340,6 +340,22 @@ for(const k of ['coc-trai-sau','coc-phai-sau'])bonPut(k,20,80,['<rect x="1" y="1
 bonPut('dau-khan-sau',108,54,[bonCard(108,54,'THƯỜNG','#dce6e9'),bonCard(108,54,'KHẨN','#e9b1a1')]);
 bonPut('ban-kiem-sau',120,50,[bonCard(120,50,'BÀN KIỂM','#e5d1b1')]);
 
+const sachSau=(mark)=>'<rect x="2" y="2" width="66" height="86" rx="5" fill="#b6d4ec" stroke="#486a83" stroke-width="3"/><path d="M12 4V87" stroke="#486a83" stroke-width="3"/>'+ (mark?bonText(38,52,'★',34,'#b46a1b'):'');
+bonPut('sach-dau-sau',70,90,[sachSau(false),sachSau(true)]);
+for(const k of ['sach-b-sau','sach-c-sau'])bonPut(k,70,90,[sachSau(false)]);
+bonPut('khoanh-cut-sau',90,75,['<ellipse cx="45" cy="37.5" rx="42" ry="34" fill="none" stroke="#e8a545" stroke-width="5"/>']);
+bonPut('bang-mot-chieu-sau',280,180,['<rect x="2" y="2" width="276" height="176" rx="12" fill="#dce8ee" fill-opacity=".65" stroke="#496b81" stroke-width="3"/><path d="M92 140H188M60 114V65M220 114V65" stroke="#47738b" stroke-width="5" fill="none"/><path d="M177 131L188 140L177 149M51 76L60 65L69 76M211 76L220 65L229 76" stroke="#47738b" stroke-width="4" fill="none"/>'+[[60,140,'1'],[220,140,'2'],[60,40,'3'],[220,40,'4']].map(([x,y,n])=>'<circle cx="'+x+'" cy="'+y+'" r="30" fill="#f1deb0" stroke="#7c6b51" stroke-width="3"/>'+bonText(x,y+6,n,20)).join('')]);
+for(const [k,n,c] of [['qua-mot-sau',1,'#dc8e75'],['qua-hai-sau',2,'#e4bb6b'],['qua-ba-sau',3,'#98b77e']])bonPut(k,66,70,['<circle cx="33" cy="39" r="29" fill="'+c+'" stroke="#78644c" stroke-width="3"/><path d="M33 10Q36 1 51 6Q44 17 33 10" fill="#4b8b58"/>'+bonText(33,46,n,23,'#fff')]);
+bonPut('phao-troi-sau',42,36,['<ellipse cx="21" cy="24" rx="19" ry="10" fill="#e7af63" stroke="#9c753b" stroke-width="3"/><path d="M21 24V3H37L30 11H21" fill="#b9d7ed" stroke="#527891" stroke-width="2"/>']);
+bonPut('vong-neo-sau',120,120,['<circle cx="60" cy="60" r="58" fill="#b1ded5" fill-opacity=".2" stroke="#407d7e" stroke-width="3" stroke-dasharray="6 4"/>']);
+bonPut('chot-neo-sau',38,38,['<circle cx="19" cy="19" r="16" fill="#f0cb83" stroke="#8c6e41" stroke-width="3"/><path d="M7 19H31M19 7V31" stroke="#88704b" stroke-width="3"/>']);
+bonPut('sach-cap-sau',62,82,[sachSau(false).replace('width="66" height="86"','width="58" height="78"'),... [['CÂY','LAN','#cde3b2'],['CÂY','MINH','#cde3b2'],['CÁ','LAN','#c6e4ee']].map(([h,t,c])=>'<rect x="2" y="2" width="58" height="78" rx="5" fill="'+c+'" stroke="#597588" stroke-width="3"/>'+(h==='CÂY'?'<path d="M28 46V34H34V46Z" fill="#8d5c36"/><circle cx="31" cy="20" r="13" fill="#5b9a62"/><circle cx="21" cy="29" r="11" fill="#6daa6d"/><circle cx="41" cy="29" r="11" fill="#6daa6d"/>':'<ellipse cx="28" cy="28" rx="17" ry="11" fill="#4b92bc"/><path d="M42 28L54 16V40Z" fill="#4b92bc"/><circle cx="19" cy="26" r="2.5" fill="#fff"/>')+bonText(31,65,t,13))]);
+bonPut('bac-bien-sau',62,20,['<rect x="1" y="1" width="60" height="18" rx="4" fill="#dcb67d" stroke="#886641" stroke-width="2"/>']);
+for(const [k,l] of [['tram-a-sau','A +3'],['tram-b-sau','B +3'],['tram-c-sau','C +3']])bonPut(k,96,64,[bonCard(96,64,l,'#d4e4bd')]);
+
+bonPut('ke-cap-sau',430,104,['<rect x="2" y="2" width="426" height="100" rx="8" fill="#e2ccaa" fill-opacity=".6" stroke="#856a47" stroke-width="4"/><path d="M3 92H427" stroke="#977447" stroke-width="9"/>']);
+bonPut('dich-gio-sau',62,28,['<rect x="1" y="1" width="60" height="26" rx="5" fill="#c7e6b8" stroke="#477754" stroke-width="2"/>'+bonText(31,18,'ĐÍCH',12)]);
+
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

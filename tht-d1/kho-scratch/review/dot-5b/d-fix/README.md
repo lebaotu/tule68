@@ -58,3 +58,24 @@ Mục tiêu cuối: đủ 500 bài, chưa phải duyệt nội dung sư phạm t
 - **480 VM hồi quy / 7.200 điều kiện / 528 lỗi chủ đích**, tăng 141 điều kiện; weak/repeated/quiet/failed rỗng (`5b3-full-exact2`). `vat-the.cjs --check`, 470 data và frame JSON cũ giữ nguyên. 11 SVG tạm (9 mã); không tạo âm thanh.
 - **400 trang A4 / 20 PDF** nhóm 5/6, cả sáng/tối, filter/ZIP; rà trực quan 40 trang mới (`5b3-print-exact2`). Chưa kiểm Windows/WebKitGTK, giấy in thật, M chưa duyệt đồ họa. Rà soát sau 500: S217 và S266 có nhân vật trang trí/nhãn tên bằng monitor, S230 cây biểu diễn dấu Pen, S232 biểu diễn lượng bằng thanh chứ chưa mô phỏng dòng chảy theo thời gian, S267 chạm sprite Mầm cây thay vì mặt nạ rễ riêng, S281 chạy theo trục x, S280 khe âm nghĩa là cọc chồng. Không tuyên bố thầy đã duyệt sư phạm.
 - Chưa phát hành 480. Main vẫn 450; tiếp 20 mã cuối theo phân bổ.
+
+## Checkpoint 4 — 40/50 (25/12/2026)
+
+| Mã | Cơ chế và đối chứng | Ca đúng | Lỗi |
+|---|---|---:|---:|
+| S334 | Ba sách có dấu kín, 6 glide cho ba lần tráo, chọn đúng/sai và chiếu lộ trình | 3 | 1 |
+| S335 | Bấm 4 ô sơ đồ có hướng, cạnh 12/13/24, cấm ngược và khoanh ngõ cụt | 3 | 1 |
+| S336 | Ba quả rơi thật, giỏ chọn theo mẫu 1–3–1–2, đếm sai | 3 | 1 |
+| S341 | Kéo chốt neo, 4 vector dòng thực, dây Pen, đếm mẫu trong/ngoài vòng | 3 | 1 |
+| S342 | Sáu sách tạo bản sao; lật hình cây/cá và tác giả Lan/Minh, dọn 3 cặp, chặn lật cùng cuốn | 3 | 1 |
+| S370 | Cửa bí mật, đổi phòng sáng/tối, dấu lối đã biết giữ khi quay về | 3 | 1 |
+| S377 | Bốn bậc bản sao, chỉ chọn bậc kế, mất sau hai nhịp nhảy, còn 2 | 3 | 1 |
+| S378 | Ba tầng A–B–A, ghép mật, sai về 1, đủ 3 chốt tầng 4 | 4 | 1 |
+| S391 | Trạm cộng giờ 1 lần, đúng vị trí, chi phí từng chặng, thiếu dừng, so lượt trước | 3 | 1 |
+| S392 | Bốn vùng đổi gió ngày/đêm, chọn ±20 buồm, thuyền và phao glide theo gió, đo lệch | 3 | 1 |
+
+- **31 ca GUI đúng/đối chứng, 10 lỗi chủ đích**, lũy kế 5B 130+40. S334 kiểm 6 đích glide theo từng sách, S336 kiểm đường rơi theo quả bấm, S341 4 đích glide quanh chốt và độ dài dây cuối, S342 kiểm các mặt lật thật, S377 số bậc thấy được, S391 vị trí từng trạm qua cả lượt trước, S392 nhật ký gió:buồm và đường glide riêng. S342 thêm hình cây/cá cùng tên tác giả; S370/S392 dùng nền ban ngày phủ tối (không chuyển nhầm sang phố). Exact GUI: `5b4-gui-S334` (334/335), `5b4-gui-S336` (336/341), `5b4-gui-S342` (377), `5b4-gui-S378` (378/391), `5b4-gui-exact-S342` (342/370), `5b4-gui-exact-S392`. Kiểm ảnh đầu/kết quả.
+- S342/S377 khung Cảnh bắt đầu trước đó chỉ hiện 1 sprite gốc; chụp lại từ VM sau cờ xanh đủ 6 sách/4 bậc (không chỉnh trực tiếp ảnh). Test hai mã exact, 480 khung cũ nguyên.
+- Rà soát sau 500: S334 trình tự tráo cố định, S335 sơ đồ 4 ô, S336 quả chọn qua bấm chứ chưa điều khiển giỏ tự do, S341 đếm thời điểm lấy mẫu theo 4 nhịp mô phỏng thay vì thời gian liên tục; S370 chỉ một cửa, S377 hai nhịp được tính bằng lần nhảy, S378 mã gợi ý sẵn/tầng 4 là trạng thái mở chưa diễn hoạt riêng ba khóa, S391 giờ là đơn vị trò chơi. Chưa M nghiệm thu đồ họa, Windows/WebKitGTK/in giấy thật chưa kiểm.
+- **490 VM hồi quy / 7.342 điều kiện / 538 lỗi chủ đích**, +142 điều kiện mới, weak/repeated/quiet/failed rỗng (`5b4-full-exact3`), `vat-the.cjs --check`, 480 data/frame JSON cũ giữ nguyên. 22 SVG tạm (18 mã), không âm thanh.
+- **400 trang A4 / 20 PDF** nhóm 7/8, sáng/tối, filter/ZIP; rà 40 trang mới exact sau khi chụp lại sách/bậc (`5b4-print-exact3`), không tràn trang. Chưa phát hành 490; main vẫn 450. Còn 10 mã cuối, phải qua toàn bộ gate 500 và kiểm live.

@@ -443,3 +443,18 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | dau-khan-sau, ban-kiem-sau | 108×54 / 120×50 | 54,27 / 60,25 | Thường/khẩn, bàn trả thư thiếu tên | S282 |
 
 11 SVG tạm mới (9 mã); chưa M nghiệm thu, không âm thanh.
+
+## Đợt 5B — checkpoint 4 (nhóm 7/8)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| sach-dau-sau, sach-b-sau, sach-c-sau | 70×90 | 35,45 | Ba sách giống bìa khi tráo, sách dấu có thêm sao | S334 |
+| khoanh-cut-sau, bang-mot-chieu-sau | 90×75 / 280×180 | 45,37.5 / 140,90 | Khoanh vàng ngõ cụt, bảng 4 ô và mũi tên | S335 |
+| qua-mot-sau, qua-hai-sau, qua-ba-sau | 66×70 | 33,35 | Ba quả có mã 1/2/3 | S336 |
+| phao-troi-sau, vong-neo-sau, chot-neo-sau | 42×36 / 120×120 / 38×38 | 21,18 / 60,60 / 19,19 | Phao, vòng bán kính60, chốt kéo; phao dùng lại S392 | S341, S392 |
+| sach-cap-sau, ke-cap-sau | 62×82 / 430×104 | 31,41 / 215,52 | Úp, Cây-Lan, Cây-Minh, Cá-Lan, kệ 6 cuốn | S342 |
+| bac-bien-sau | 62×20 | 31,10 | Bậc nhân bản, biến mất từng bậc | S377 |
+| tram-a-sau, tram-b-sau, tram-c-sau | 96×64 | 48,32 | Ba trạm +3 giờ | S391 |
+| dich-gio-sau | 62×28 | 31,14 | Vạch đích vùng gió | S392 |
+
+22 SVG tạm (18 mã), không tạo âm thanh; chưa M nghiệm thu.
