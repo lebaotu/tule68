@@ -231,7 +231,7 @@ function block([key, ...args], expr = false) {
       const value = choose(args[n - 1], false);
       return Array.isArray(value)
         ? block(value, true)
-        : '<span class="arg">' + escapeText(translations[value] ?? value) + '</span>';
+        : '<span class="arg">' + escapeText(key==='front' ? (value==='front'?'trên cùng':'dưới cùng') : translations[value] ?? value) + '</span>';
     });
   const children = slots
     .map((s, i) =>

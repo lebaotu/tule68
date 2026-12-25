@@ -211,6 +211,24 @@ bonPut('sach-muon-bon',126,74,[bonCard(126,74,'Sách 1/2/3','#d9e7f3')]);
 bonPut('ban-muon-bon',126,74,[bonCard(126,74,'1 An / 2 Bình','#ecdcb2')]);
 bonPut('qua-doi-bon',360,92,['<rect x="1" y="1" width="358" height="90" rx="10" fill="#edf2dd" stroke="#5b815f" stroke-width="3"/>'+[2,3,3,4].map((n,i)=>'<circle cx="'+(45+i*90)+'" cy="35" r="29" fill="#eab455" stroke="#95713b" stroke-width="3"/>'+bonText(45+i*90,43,String(n),22)+bonText(45+i*90,82,'ABCD'[i],18)).join('')]);
 
+
+for(const [k,label] of [['ben-trai-nam','TRÁI'],['ben-phai-nam','PHẢI']])bonPut(k,80,94,['<rect x="2" y="2" width="76" height="90" rx="8" fill="#d5bc94" stroke="#75543d" stroke-width="4"/><path d="M6 22H74M6 44H74M6 66H74" stroke="#a17a54" stroke-width="3"/>'+bonText(40,85,label,15)]);
+bonPut('ben-nam',116,78,[1,2,3].map(n=>bonCard(116,78,'BẾN '+n)));
+const laNam=(w=100,h=64)=>'<ellipse cx="50" cy="32" rx="47" ry="28" fill="#87c68a" stroke="#326b57" stroke-width="3"/><path d="M50 32L95 13" stroke="#326b57" stroke-width="4"/>';
+bonPut('la-nam',100,64,[laNam()]);
+for(const [k,label] of [['la-a-nam','A'],['la-b-nam','B'],['la-c-nam','C']])bonPut(k,100,64,[laNam()+bonText(50,38,label,22)]);
+for(const [k,a,b] of [['phao-a-nam','A → B','A → C'],['phao-b-nam','B → C','B → A'],['phao-c-nam','C → Ra','C → B']])bonPut(k,104,70,[bonCard(104,70,a,'#d0e9eb'),bonCard(104,70,b,'#f2dbab')]);
+bonPut('bong-bong-nam',110,70,['Cá kể','Rùa kể'].map((n,i)=>'<ellipse cx="55" cy="35" rx="52" ry="30" fill="'+(i?'#eedba9':'#d6eaf5')+'" stroke="#426f85" stroke-width="3"/>'+bonText(55,41,n,18)));
+bonPut('hanh-ly-nam',126,78,['Nước','Bản đồ','Cả hai'].map(n=>bonCard(126,78,n,'#e2ead0')));
+bonPut('moc-suong-nam',126,62,[bonCard(126,62,'GIỮ TAY','#e7edfa')]);
+bonPut('moc-xem-nam',96,60,[bonCard(96,60,'KÉO','#deeddb')]);
+bonPut('da-nam',110,86,['<path d="M5 80L10 48L34 7L76 9L106 43L105 80Z" fill="#818d9b" stroke="#465c71" stroke-width="4"/>'+bonText(54,62,'A',24,'#fff')]);
+bonPut('bui-nam',110,86,['<path d="M5 80V52Q-2 23 24 28Q25 2 52 12Q73 0 85 28Q110 20 106 60L105 80Z" fill="#6bb58a" stroke="#35745c" stroke-width="4"/>'+bonText(54,62,'B',24,'#fff')]);
+bonPut('rem-nam',220,160,['<rect x="2" y="2" width="216" height="156" rx="12" fill="#dce8ee" stroke="#617687" stroke-width="4"/><path d="M12 12H208M12 148H208" stroke="#526f82" stroke-width="3"/>'+bonText(110,28,'RÈM BÓNG',16),'<rect x="2" y="2" width="216" height="156" rx="12" fill="#e2efd9" stroke="#4c8866" stroke-width="4"/>'+bonText(110,28,'MỞ MÀN',16)]);
+bonPut('bong-nam',92,100,['<circle cx="46" cy="20" r="16" fill="#283752"/><path d="M30 40H62L73 74H58L57 95H35L34 74H19Z" fill="#283752"/>']);
+bonPut('vien-nam',92,100,['<circle cx="46" cy="20" r="16" fill="none" stroke="#e8a83b" stroke-width="4"/><path d="M30 40H62L73 74H58L57 95H35L34 74H19Z" fill="none" stroke="#e8a83b" stroke-width="4"/>']);
+bonPut('mau-nam',110,70,[60,70,105].map(n=>bonCard(110,70,'Mẫu '+n,'#f0dfb9')));
+
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

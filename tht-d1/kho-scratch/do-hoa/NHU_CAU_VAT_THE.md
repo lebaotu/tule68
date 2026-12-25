@@ -111,7 +111,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | la-cao | Lá sen | Chưa có | S016, S114, S279, S448 |
 | la-dau-rieng | Lá sen | Chưa có | S146 |
 | la-cao-rieng | Lá cao | Chưa có | S146 |
-| la | Lá sen | Chưa có | S024, S032, S040, S048, S311, S319, S343, S363, S371, S427, S432 |
+| la | Lá sen | Chưa có | S024, S048, S311, S319, S343, S363, S371, S427, S432 |
 | la-ech-bon | Lá Ếch | Chưa có | S130 |
 | la-ca-bon | Lá Cá | Chưa có | S130 |
 | nut-vong-bon | Nút vòng | Chưa có | S130 |
@@ -145,14 +145,14 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | may | Mây | Chưa có | S119, S324, S381 |
 | may-duoi | Mây dưới | Chưa có | S324 |
 | mic | Nút thu | Chưa có | S141 |
-| moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S082, S098, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S466, S482, S490 |
+| moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S071, S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378 |
 | nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S122, S138, S224, S232, S267, S275, S283, S285, S291, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
-| phao | Phao | Chưa có | S015, S023, S031, S039, S047, S064, S072, S080, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S325, S333, S341, S349, S392, S422, S430, S438, S446, S483, S491, S499 |
+| phao | Phao | Chưa có | S015, S023, S031, S039, S064, S072, S088, S096, S118, S126, S142, S150, S173, S181, S189, S264, S272, S288, S296, S325, S333, S341, S349, S392, S422, S430, S438, S446, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S228, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S488, S496 |
-| rem | Rèm | Chưa có | S063, S095, S099, S170 |
+| rem | Rèm | Chưa có | S063, S095, S170 |
 | sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S318, S326, S334, S342, S350, S437, S445, S463, S471, S481, S487, S489, S495, S497 |
 | the-muc | Bộ thẻ mức | Chưa có | S127 |
 | tem | Tem | Chưa có | S274 |
@@ -162,7 +162,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | thuyen-gap-b | Thuyền B | Chưa có | S438 |
 | the-lich | Thẻ lịch | Chưa có | S437 |
 | thuoc | Thước | Chưa có | S412, S420, S436, S444 |
-| tram | Trạm nghỉ | Đã có | S014, S030, S081, S097, S134, S367, S391, S399, S493, S498 |
+| tram | Trạm nghỉ | Đã có | S014, S097, S134, S367, S391, S399, S493, S498 |
 | trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S144 |
 | trung | Trứng | Chưa có | S416, S432 |
 | truong | Trường học | Đã có | S018, S026, S042, S050, S111, S177, S182, S190, S198, S229, S271, S436, S444, S465, S473, S490, S497 |
@@ -240,6 +240,29 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | ban-muon-bon | Thẻ bạn | Chưa có | S479 |
 | qua-doi-bon | Quả | Chưa có | S480 |
 | cham-co-bon | Tấm có | Chưa có | S468 |
+
+| ben-nam | Biển bến | Chưa có | S030 |
+| la-nam | Lá sen | Chưa có | S032 |
+| la-a-nam | Lá A | Chưa có | S040 |
+| la-b-nam | Lá B | Chưa có | S040 |
+| la-c-nam | Lá C | Chưa có | S040 |
+| phao-a-nam | Phao A | Chưa có | S047 |
+| phao-b-nam | Phao B | Chưa có | S047 |
+| phao-c-nam | Phao C | Chưa có | S047 |
+| bong-bong-nam | Bong bóng | Chưa có | S080 |
+| hanh-ly-nam | Trạm hành lý | Chưa có | S081 |
+| moc-suong-nam | Mốc sương | Chưa có | S082 |
+| moc-xem-nam | Mốc xem | Chưa có | S098 |
+| da-nam | Đá A | Chưa có | S098 |
+| bui-nam | Bụi B | Chưa có | S098 |
+| rem-nam | Rèm | Chưa có | S099 |
+| bong-nam | Bóng | Chưa có | S099 |
+| mau-nam | Thẻ mẫu | Chưa có | S099 |
+
+| vien-nam | Viền mẫu | Chưa có | S099 |
+
+| ben-trai-nam | Bến trái | Chưa có | S031 |
+| ben-phai-nam | Bến phải | Chưa có | S031 |
 
 ## Nhân vật dùng lại
 

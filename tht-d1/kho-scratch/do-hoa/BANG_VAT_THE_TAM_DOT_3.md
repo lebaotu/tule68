@@ -304,3 +304,23 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | qua-doi-bon | 360×92 | 180,46 | Bốn quả A–D tại x=-135,-45,45,135; cân 2/3/3/4, hai quả cùng cân khác mã | S480 |
 
 47 SVG mới tạm, riêng từng mã, chờ M nghiệm thu. Không đổi hình cũ; ưu tiên vùng bấm, tâm và số chấm/giá trị thật. Không thêm âm thanh.
+
+## Đợt 5A — checkpoint 1 (nhóm 1/2)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| ben-nam | 116×78 | 58,39 | Biển chọn 1/2/3, giữ tâm bấm | S030 |
+| ben-trai-nam, ben-phai-nam | 80×94 | 40,47 | Hai bến cố định x±150, y=-30, dùng cảm biến khoảng cách thật | S031 |
+| la-nam | 100×64 | 50,32 | Lá nổi, vị trí thực đổi theo nhịp | S032 |
+| la-a-nam, la-b-nam, la-c-nam | 100×64 | 50,32 | Ba lá A/B/C độc lập, tâm nhô theo độ trễ | S040 |
+| phao-a-nam, phao-b-nam, phao-c-nam | 104×70 | 52,35 | Hai mũi tên mỗi phao, giữ mã và điểm đến riêng | S047 |
+| bong-bong-nam | 110×70 | 55,35 | Hai vai người kể Cá/Rùa | S080 |
+| hanh-ly-nam | 126×78 | 63,39 | Nước, Bản đồ, Cả hai | S081 |
+| moc-suong-nam | 126×62 | 63,31 | Nút giữ tay, không che nhân vật | S082 |
+| moc-xem-nam | 96×60 | 48,30 | Nút kéo người xem, kẹp biên | S098 |
+| da-nam, bui-nam | 110×86 | 55,43 | Hai lớp độc lập; vùng chồng cho thấy thứ tự thực | S098 |
+| rem-nam | 220×160 | 110,80 | Hai trạng thái rèm/mở, giữ tâm vùng bóng | S099 |
+| bong-nam, vien-nam | 92×100 | 46,50 | Cùng hình dáng, viền mẫu và bóng có cỡ động riêng | S099 |
+| mau-nam | 110×70 | 55,35 | Ba cỡ mẫu 60/70/105 | S099 |
+
+31 SVG tạm mới, không thay hình cũ; không tạo âm thanh. S031 dùng lại Phao, không đổi tài nguyên chung.

@@ -62,6 +62,7 @@ const spec = {
   turn: ['motion_turnright', 'xoay ↻ %1 độ', 'DEGREES'],
   say: ['looks_say', 'nói %1', 'MESSAGE'],
   show: ['looks_show', 'hiện'],
+  front: ['looks_gotofrontback', 'đi tới lớp %1', '#FRONT_BACK'],
   hide: ['looks_hide', 'ẩn'],
   size: ['looks_setsizeto', 'đặt kích thước thành %1 %', 'SIZE'],
   grow: ['looks_changesizeby', 'đổi kích thước một lượng %1', 'CHANGE'],
@@ -447,7 +448,7 @@ function describe(row) {
       const arg = choose(args[n - 1], false);
       return Array.isArray(arg)
         ? '(' + describe(arg) + ')'
-        : ({
+        : op==='front' ? (arg==='front'?'trên cùng':'dưới cùng') : ({
             space: 'trắng',
             'right arrow': 'mũi tên phải',
             number: 'số',
