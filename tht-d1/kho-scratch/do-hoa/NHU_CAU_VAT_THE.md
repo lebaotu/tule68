@@ -34,7 +34,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 
 | Mã | Vật thể | Tài nguyên | Bài dự kiến |
 |---|---|---|---|
-| bac | Cầu thang | Đã có | S038, S174, S361, S369, S377, S393 |
+| bac | Cầu thang | Đã có | S038, S174, S361, S377, S393 |
 | ban | Bàn | Chưa có | S412, S444 |
 | banh | Bánh | Chưa có | S212, S236 |
 | hoa-nu | Hoa | Chưa có | S077, S364 |
@@ -96,9 +96,9 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | bong | Bóng | Chưa có | S017, S025, S033, S041, S049, S313, S321, S329, S345 |
 | chay | Nút Chạy | Đã có | S014, S148, S286, S382 |
 | co | Cờ đỉnh | Đã có | S011, S020, S027, S035, S038, S043, S090, S163, S171, S187, S189, S195, S394, S435, S474 |
-| cong | Công tắc | Chưa có | S293, S400, S415, S423, S431, S447 |
+| cong | Công tắc | Chưa có | S293, S415, S423, S431, S447 |
 | cong-rieng | Công tắc | Chưa có | S376 |
-| dem | Cửa trăng | Đã có | S067, S070, S075, S091, S237, S287, S368, S378, S384 |
+| dem | Cửa trăng | Đã có | S067, S070, S075, S091, S237, S287, S378, S384 |
 | dich | Vạch đích | Đã có | S022, S140, S164, S172, S196, S268, S276, S337, S345, S462, S470, S478, S494 |
 | giay | Giấy | Chưa có | S417, S433, S449 |
 | hoa | Hoa | Chưa có | S013, S021, S029, S045, S061, S066, S069, S085, S113, S123, S129, S137, S162, S178, S185, S186, S191, S193, S194, S230, S234, S246, S263, S295, S322, S330, S338, S372, S380, S388, S389, S443 |
@@ -111,7 +111,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | la-cao | Lá sen | Chưa có | S016, S114, S279, S448 |
 | la-dau-rieng | Lá sen | Chưa có | S146 |
 | la-cao-rieng | Lá cao | Chưa có | S146 |
-| la | Lá sen | Chưa có | S024, S048, S311, S319, S343, S363, S371, S427, S432 |
+| la | Lá sen | Chưa có | S024, S048, S311, S343, S363, S371, S427, S432 |
 | la-ech-bon | Lá Ếch | Chưa có | S130 |
 | la-ca-bon | Lá Cá | Chưa có | S130 |
 | nut-vong-bon | Nút vòng | Chưa có | S130 |
@@ -150,10 +150,10 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378 |
 | nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S224, S232, S267, S275, S283, S285, S373, S379, S389, S419, S424, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
-| phao | Phao | Chưa có | S015, S023, S031, S039, S064, S072, S088, S096, S118, S126, S142, S150, S173, S181, S189, S272, S288, S296, S325, S333, S341, S349, S392, S422, S430, S438, S446, S483, S491, S499 |
-| qua | Quả | Chưa có | S220, S244, S312, S320, S328, S336, S344, S426, S433, S464, S472, S488, S496 |
+| phao | Phao | Chưa có | S015, S023, S031, S039, S064, S072, S088, S096, S118, S126, S142, S150, S173, S181, S189, S272, S288, S296, S325, S333, S341, S392, S422, S430, S438, S446, S483, S491, S499 |
+| qua | Quả | Chưa có | S220, S244, S312, S328, S336, S344, S426, S433, S464, S472, S488, S496 |
 | rem | Rèm | Chưa có | S063, S095, S170 |
-| sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S318, S326, S334, S342, S350, S437, S445, S463, S471, S481, S487, S489, S495, S497 |
+| sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S326, S334, S342, S437, S445, S463, S471, S481, S487, S489, S495, S497 |
 | the-muc | Bộ thẻ mức | Chưa có | S127 |
 | tem | Tem | Chưa có | S274 |
 | thu | Lá thư | Đã có | S068, S076, S084, S090, S092, S100, S266, S274, S282, S290, S298, S316, S332, S340, S348 |
@@ -162,7 +162,7 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | thuyen-gap-b | Thuyền B | Chưa có | S438 |
 | the-lich | Thẻ lịch | Chưa có | S437 |
 | thuoc | Thước | Chưa có | S412, S420, S436, S444 |
-| tram | Trạm nghỉ | Đã có | S014, S097, S134, S367, S391, S399, S493, S498 |
+| tram | Trạm nghỉ | Đã có | S014, S097, S134, S391, S493, S498 |
 | trong-nhac | Trống | Chưa có | S112, S124, S128, S132, S144 |
 | trung | Trứng | Chưa có | S416, S432 |
 | truong | Trường học | Đã có | S018, S026, S042, S050, S111, S177, S182, S229, S271, S436, S444, S465, S473, S490, S497 |
@@ -315,6 +315,31 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | hang-a-nam | Hàng A | Chưa có | S300 |
 | hang-b-nam | Hàng B | Chưa có | S300 |
 | chay-pho-nam | Chạy | Chưa có | S300 |
+
+| sach-bia-nam | Sách bìa | Chưa có | S318 |
+| la-loi-nam | Lá lối | Chưa có | S319 |
+| mieng-gio-nam | Miệng giỏ | Chưa có | S320 |
+| qua-mau-nam | Quả mẫu | Chưa có | S320 |
+| lai-trai-nam | Lái trái | Chưa có | S349 |
+| lai-thang-nam | Lái thẳng | Chưa có | S349 |
+| lai-phai-nam | Lái phải | Chưa có | S349 |
+| xoay-gio-nam | Xoáy | Chưa có | S349 |
+| ben-gio-nam | Bến | Chưa có | S349 |
+| ke-mot-nam | Kệ một | Chưa có | S350 |
+| ke-hai-nam | Kệ hai | Chưa có | S350 |
+| ke-ba-nam | Kệ ba | Chưa có | S350 |
+| ben-khach-nam | Bến khách | Chưa có | S367 |
+| cong-soi-nam | Công tắc soi | Chưa có | S368 |
+| vong-sang-nam | Vòng sáng | Chưa có | S368 |
+| bac-giua-nam | Bậc giữa | Chưa có | S369 |
+| tram-a-nam | Trạm A | Chưa có | S399 |
+| tram-b-nam | Trạm B | Chưa có | S399 |
+| tram-c-nam | Trạm C | Chưa có | S399 |
+| the-gio-nam | Thẻ giờ | Chưa có | S399 |
+| the-tuyen-nam | Thẻ tuyến | Chưa có | S399 |
+| luoi-den-nam | Lưới đèn | Chưa có | S400 |
+| chuyen-den-nam | Chuyển | Chưa có | S400 |
+| xoa-den-nam | Xóa | Chưa có | S400 |
 
 ## Nhân vật dùng lại
 

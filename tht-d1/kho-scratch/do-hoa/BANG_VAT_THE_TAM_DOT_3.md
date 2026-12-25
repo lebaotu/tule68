@@ -360,3 +360,23 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | chay-pho-nam | 110×60 | 55,30 | Nút chạy, khóa lựa chọn trong mỗi lượt | S300 |
 
 25 SVG tạm mới, chưa thay hình M; không có âm thanh.
+
+## Đợt 5A — checkpoint 4 (nhóm 7/8)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| sach-bia-nam | 110×140 | 55,70 | 3 bìa Cây/Cá/Sao, thứ ba gây nhiễu | S318 |
+| la-loi-nam | 150×90 | 75,45 | Hai mặt xanh/úa, giữ tâm bấm đường đi | S319 |
+| mieng-gio-nam, qua-mau-nam | 100×38 / 60×60 | 50,19 / 30,30 | Miệng kéo thay cỡ theo x; quả mẫu rộng đúng 60 | S320 |
+| lai-trai-nam, lai-thang-nam, lai-phai-nam | 100×52 | 50,26 | Ba thẻ −30/0/+30 đặt riêng | S349 |
+| xoay-gio-nam, ben-gio-nam | 72×72 / 72×66 | 36,36 / 36,33 | Xoáy cỡ 44%, vùng nguy hiểm x từ −65 tới −35; bến sáng khi cập gần | S349 |
+| ke-mot-nam, ke-hai-nam, ke-ba-nam | 105×98 | 52,49 | Kệ 1/2/3, nhãn sách, điểm lấy/trả riêng | S350 |
+| ben-khach-nam | 112×78 | 56,39 | Bến yêu cầu ba khách | S367 |
+| cong-soi-nam, vong-sang-nam | 94×65 / 250×250 | 47,32 / 125,125 | Công tắc 1/2, vòng sáng thực tăng kích thước | S368 |
+| bac-giua-nam | 170×280 | 85,140 | Hai phía cầu thang, 40 bước/bậc, giữa y=0; đặt dưới nhân vật | S369 |
+| tram-a-nam, tram-b-nam, tram-c-nam | 80×78 | 40,39 | Ba trạm theo thứ tự, điểm dừng thật | S399 |
+| the-gio-nam, the-tuyen-nam | 112×58 / 120×58 | 56,29 / 60,29 | Phút 0/3/7, tuyến A/B độc lập | S399 |
+| luoi-den-nam | 160×200 | 80,100 | 4×2 ô thật, chia 2 hàng mỗi đội, nền để Pen hiện | S400 |
+| chuyen-den-nam, xoa-den-nam | 100×48 / 94×48 | 50,24 / 47,24 | Nhường một lượt, nút xóa đặt lại | S400 |
+
+31 SVG tạm mới, chưa thay hình M; không có âm thanh.

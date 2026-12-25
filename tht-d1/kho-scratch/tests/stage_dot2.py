@@ -828,7 +828,7 @@ def good_d_input(code, bug=False):
 
 # D 2B data-driven real GUI interaction tests. Values come from the same published
 # lesson contract as VM, but all interaction is via real browser pointer.
-D_2B_CODES={'S221','S222','S228','S229','S250','S264','S265','S291','S292','S300','S122','S123','S137','S138','S139','S171','S190','S191','S192','S198','S030','S031','S032','S040','S047','S080','S081','S082','S098','S099','S428','S429','S439','S440','S441','S466','S467','S468','S479','S480','S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
+D_2B_CODES={'S318','S319','S320','S349','S350','S367','S368','S369','S399','S400','S221','S222','S228','S229','S250','S264','S265','S291','S292','S300','S122','S123','S137','S138','S139','S171','S190','S191','S192','S198','S030','S031','S032','S040','S047','S080','S081','S082','S098','S099','S428','S429','S439','S440','S441','S466','S467','S468','S479','S480','S317','S327','S346','S347','S348','S366','S384','S385','S386','S390','S240','S241','S242','S248','S249','S288','S289','S290','S298','S299','S121','S130','S131','S132','S136','S165','S166','S167','S196','S197','S021','S022','S023','S028','S029','S064','S065','S070','S079','S092','S436','S437','S438','S449','S450','S464','S465','S476','S477','S478','S315','S316','S331','S332','S333','S374','S375','S376','S382','S383','S214','S215','S216','S239','S247','S271','S272','S273','S296','S297','S115','S116','S146','S147','S148','S179','S180','S181','S188','S189','S027','S037','S038','S039','S046','S077','S078','S089','S090','S091','S414','S421','S446','S447','S448','S474','S475','S484','S485','S486','S314','S324','S325','S326','S340','S364','S365','S396','S397','S398','S227','S236','S237','S238','S246','S277','S278','S279','S286','S287','S114','S120','S127','S128','S129','S164','S177','S178','S186','S187','S014','S015','S016','S020','S036','S086','S087','S088','S096','S097','S413','S420','S427','S435','S445','S463','S473','S483','S492','S499','S313','S323','S330','S339','S345','S363','S373','S381','S389','S395','S213','S220','S226','S235','S245','S263','S270','S276','S285','S295','S113','S119','S126','S135','S145','S163','S170','S176','S185','S195','S013','S019','S026','S035','S045','S063','S069','S076','S085','S095','S012','S018','S025','S034','S044','S062','S068','S075','S084','S094','S112','S118','S125','S134','S144','S162','S169','S175','S184','S194','S212','S219','S225','S234','S244','S262','S269','S275','S284','S294','S312','S322','S329','S338','S344','S362','S372','S380','S388','S394','S412','S419','S426','S434','S444','S462','S472','S482','S491','S498'}
 def d2b_contract(code):
     src=Path(f'data/{code}.js').read_text()
     doc=json.loads(src[src.index(', {')+2:src.rfind(');')])
@@ -918,6 +918,9 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
     if code in {'S247','S273'}:
         page.evaluate('''code=>{window.realGlides=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
         if(!f._dCp3Glide){const w=(args,util)=>{const who=util.target.getName();if(!util.stackFrame.timer&&((code==='S247'&&who==='Xe nhỏ')||(code==='S273'&&who==='Bóng')))window.realGlides.push([Number(args.X),Number(args.Y),Number(args.SECS)]);return f(args,util)};w._dCp3Glide=true;rt._primitives.motion_glidesecstoxy=w;}}''',code)
+    if code in {'S349','S350','S399'}:
+        page.evaluate('''()=>{window.d5aCp4Glides=[];const rt=vm.runtime,f=rt._primitives.motion_glidesecstoxy;
+        if(!f._d5aCp4Glide){const w=(args,util)=>{if(!util.stackFrame.timer)window.d5aCp4Glides.push([util.target.getName(),Number(args.X),Number(args.Y),Number(args.SECS)]);return f(args,util)};w._d5aCp4Glide=true;rt._primitives.motion_glidesecstoxy=w;}}''')
     if code=='S116':
         page.evaluate('''()=>{window.clockTurns=[];const rt=vm.runtime,f=rt._primitives.motion_turnright;
         if(!f._dClock){const w=(args,util)=>{if(util.target.getName()==='Kim dài')window.clockTurns.push({angle:Number(args.DEGREES),at:performance.now()});return f(args,util)};w._dClock=true;rt._primitives.motion_turnright=w;}}''')
@@ -1055,6 +1058,39 @@ def d2b_trial(code,gesture,names,bug=False,shot_mid=False):
                     expected=[[-64+40*c,60-40*r,-56+40*c,60-40*r] for r in range(exp['Hàng']) for c in range(exp['Cột'])]
                     assert len(segs)==len(expected)+2 and all(all(abs(x-y)<.1 for x,y in zip(a,b)) for a,b in zip(segs[:len(expected)],expected)),(code,segs,expected)
                     print(code,'actual intersection cells',len(expected),flush=True)
+                if code=='S349':
+                    g=page.evaluate('window.d5aCp4Glides');ex=gesture['expect']
+                    wanted=[-30,-70,-10] if ex['Đích']=='Gần bến' else [-60,-100,-70] if ex['Đích']=='Xa bến' else [-30,-40] if ex['Đích']=='Xoáy' else [-30]
+                    want=[[names[0],x,-100+65*(i+1),.4] for i,x in enumerate(wanted)]
+                    assert g==want,(code,g,want)
+                    print(code,'actual three wind-zone glides',len(g),flush=True)
+                if code=='S350':
+                    g=page.evaluate('window.d5aCp4Glides');ex=gesture['expect']
+                    # Every pickup/return visits the requested shelf, then the desk.
+                    shelves=[] if ex['Sai']==3 else [0,0,-125,-125] if ex['Xong']==2 else [0,0]
+                    want=[]
+                    for x in shelves:want.extend([[names[1],x,-10,.3],[names[1],170,-115,.3]])
+                    assert g==want,(code,g,want)
+                    print(code,'actual library shelf visits',len(shelves),flush=True)
+                if code=='S399':
+                    g=page.evaluate('window.d5aCp4Glides')
+                    want=[]
+                    for x in [-75,40,155]:want.extend([[names[1],x,10,.35],[names[0],x,-45,.3]])
+                    assert g==want,(code,g,want)
+                    print(code,'actual linked stop arrivals',len(g),flush=True)
+                if code=='S400':
+                    ids=[int(i) for i in gesture['expect']['list'].split(',') if i]
+                    segs=page.evaluate('window.penLines');cs=page.evaluate('window.penColors')
+                    want=[]
+                    for i in ids:
+                        r=(i-1)//2+1;c=(i-1)%2+1;x=80*c-120;y=125-50*r
+                        want.append([x-12,y,x+12,y])
+                    assert len(segs)==len(want) and all(all(abs(x-y)<.1 for x,y in zip(a,b)) for a,b in zip(segs,want)),(code,segs,want)
+                    assert len(cs)==len(ids),(code,cs,ids)
+                    for c,i in zip(cs,ids):
+                        rgb=[75/255,214/255,219/255] if i<=4 else [1,211/255,90/255]
+                        assert len(c)>=3 and max(abs(a-b) for a,b in zip(c,rgb))<.12,(code,c,rgb)
+                    print(code,'actual cell locations and team colors',len(ids),flush=True)
                 if code=='S040':
                     waves=page.evaluate('window.waveEvents')
                     n=6 if len([x for x in gesture['steps'] if x.get('actor')==0])==2 else 3
