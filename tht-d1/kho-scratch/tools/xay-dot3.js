@@ -314,6 +314,23 @@ bonPut('tra-thu-sau',104,48,[bonCard(104,48,'TRẢ','#e6cbd9')]);
 
 bonPut('nut-chuyen-sau',126,54,[bonCard(126,54,'CHUYỀN','#f2daba')]);
 
+bonPut('bang-nhip-sau',116,54,[bonCard(116,54,'NHỊP','#dbcfe6')]);
+bonPut('thu-sau',106,54,[bonCard(106,54,'THU','#ead7c2'),bonCard(106,54,'ĐANG THU','#efad91')]);
+bonPut('phim-hai-sau',88,56,[bonCard(88,56,'PHÍM 2','#c1e2ec')]);
+bonPut('nghi-sau',88,56,[bonCard(88,56,'NGHỈ 0','#dfdfeb')]);
+bonPut('phao-hai-sau',90,54,[bonCard(90,54,'DẤU 2','#c2e3e3')]);
+for(const [k,n,c] of [['tau-b-sau','12','#b5d8a8'],['tau-c-sau','21','#dfb685']])bonPut(k,184,140,['<path d="M15 91H169L142 129H42Z" fill="#b8794f" stroke="#77523e" stroke-width="5"/><path d="M87 7V93H15Z" fill="'+c+'" stroke="#526d7d" stroke-width="4"/><path d="M98 23V93H162Z" fill="#f2dcaf" stroke="#526d7d" stroke-width="4"/>'+bonText(92,115,n,22,'#fff')]);
+for(const [k,l,c] of [['not-giua-sau','II','#e7bf74'],['not-phai-sau','III','#a3c3e6']])bonPut(k,150,150,['<circle cx="75" cy="75" r="65" fill="'+c+'" stroke="#58708a" stroke-width="6"/>'+bonText(75,85,l,45)]);
+bonPut('do-dai-bien-sau',104,54,[bonCard(104,54,'Dài 1/2','#e4d9b9')]);
+bonPut('huong-bien-sau',104,54,[bonCard(104,54,'Hướng 1/2','#cde1ee')]);
+bonPut('phao-dich-sau',76,66,['<ellipse cx="38" cy="53" rx="32" ry="9" fill="#417c99"/><path d="M24 53V16H52V53Z" fill="#e29a4e" stroke="#956c45" stroke-width="4"/>'+bonText(38,39,'ĐÍCH',11)]);
+bonPut('phao-dinh-sau',72,54,['<ellipse cx="36" cy="37" rx="33" ry="14" fill="#eebc63" stroke="#865e43" stroke-width="3"/><path d="M36 37V4M36 4H57L48 15H36" stroke="#3a5d78" fill="#d2e5ee" stroke-width="4"/>']);
+bonPut('bang-net-sau',206,150,['<rect x="2" y="2" width="202" height="146" rx="9" fill="#f6e8bf" fill-opacity=".28" stroke="#718291" stroke-width="3"/><path d="M103 5V145M5 75H201" stroke="#718291" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="103" cy="75" r="3" fill="#5b7486"/>']);
+bonPut('xoa-net-sau',92,48,[bonCard(92,48,'XÓA','#e8d0c7')]);
+bonPut('tam-quay-sau',100,48,[bonCard(100,48,'TÂM (0,0)','#e5e7cf')]);
+bonPut('luoi-pixel-sau',210,140,['<rect x="1" y="1" width="208" height="138" fill="#ede7cf" fill-opacity=".38" stroke="#627c93" stroke-width="3"/><path d="M70 0V140M140 0V140M0 70H210" stroke="#627c93" stroke-width="2"/>']);
+bonPut('hoan-tac-sau',116,50,[bonCard(116,50,'HOÀN TÁC','#e8d9c6')]);
+
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

@@ -415,3 +415,18 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | gui-thu-sau, ma-thu-sau, tra-thu-sau | 104×48 | 52,24 | Gửi mới, chọn mã, hồi âm | S100 |
 
 35 SVG tạm mới, chưa nghiệm thu M. Không tạo âm thanh.
+
+## Đợt 5B — checkpoint 2 (nhóm 3/4)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| bang-nhip-sau | 116×54 | 58,27 | Nhãn thời lượng chạy, hiện số nhịp | S140 |
+| thu-sau, phim-hai-sau, nghi-sau | 106×54 / 88×56 / 88×56 | 53,27 / 44,28 / 44,28 | Nút THU hai trạng thái, phím giữ 2 và nghỉ 0 | S141 |
+| phao-hai-sau, tau-b-sau, tau-c-sau | 90×54 / 184×140 / 184×140 | 45,27 / 92,70 / 92,70 | Dấu 2, hai tàu hiện số 12/21 | S142 |
+| not-giua-sau, not-phai-sau | 150×150 | 75,75 | Ký hiệu II/III, vị trí số thay đổi cùng bộ | S149 |
+| do-dai-bien-sau, huong-bien-sau, phao-dich-sau | 104×54 / 104×54 / 76×66 | 52,27 / 52,27 / 38,33 | Hai nút giải mã và phao cuối | S150 |
+| phao-dinh-sau | 72×54 | 36,27 | Phao kéo độ cao y | S173 |
+| bang-net-sau, xoa-net-sau, tam-quay-sau | 206×150 / 92×48 / 100×48 | 103,75 / 46,24 / 50,24 | Vùng bảng tọa độ trong suốt nhận bấm, xóa, nhãn tâm quay | S199 |
+| luoi-pixel-sau, hoan-tac-sau | 210×140 / 116×50 | 105,70 / 58,25 | Lưới 2×3 nhận bấm từng ô, hoàn tác | S200 |
+
+19 SVG tạm mới (18 mã, THU 2 trạng thái), không thay hình M; không âm thanh.

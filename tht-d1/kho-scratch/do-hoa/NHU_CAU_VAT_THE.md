@@ -144,13 +144,12 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | moc-phai-rieng | Mốc phải | Chưa có | S179 |
 | may | Mây | Chưa có | S119, S324, S381 |
 | may-duoi | Mây dưới | Chưa có | S324 |
-| mic | Nút thu | Chưa có | S141 |
 | moc | Mốc vàng | Đã có | S012, S019, S028, S034, S036, S044, S074, S135, S161, S167, S169, S175, S180, S183, S187, S188, S199, S226, S261, S269, S277, S280, S281, S329, S335, S387, S396, S397, S411, S466, S482, S490 |
 | na | Mặt nạ | Chưa có | S079, S087 |
 | ngay | Cửa mặt trời | Đã có | S270, S278, S294, S362, S370, S378 |
 | nuoc | Giọt nước | Chưa có | S061, S077, S085, S119, S224, S232, S267, S275, S283, S285, S373, S379, S389, S419, S443, S449 |
 | phao-duoi | Phao dưới | Chưa có | S039, S325, S333 |
-| phao | Phao | Chưa có | S015, S023, S031, S039, S064, S088, S096, S118, S126, S142, S150, S173, S181, S189, S272, S288, S296, S325, S333, S341, S392, S438, S446, S483, S491, S499 |
+| phao | Phao | Chưa có | S015, S023, S031, S039, S064, S088, S096, S118, S126, S181, S189, S272, S288, S296, S325, S333, S341, S392, S438, S446, S483, S491, S499 |
 | qua | Quả | Chưa có | S220, S244, S312, S328, S336, S344, S426, S433, S464, S472, S496 |
 | rem | Rèm | Chưa có | S063, S095, S170 |
 | sach | Sách | Chưa có | S062, S070, S078, S083, S086, S093, S094, S121, S133, S217, S225, S241, S245, S249, S277, S326, S334, S342, S437, S445, S463, S471, S481, S495, S497 |
@@ -382,6 +381,24 @@ Bảng này dùng để rà kế hoạch. Các dòng “Chưa có” chỉ là n
 | tra-thu-sau | Trả | Chưa có | S100 |
 
 | nut-chuyen-sau | Nút chuyền | Chưa có | S041 |
+| bang-nhip-sau | Bảng nhịp | Chưa có | S140 |
+| thu-sau | Nút thu | Chưa có | S141 |
+| phim-hai-sau | Phím 2 | Chưa có | S141 |
+| nghi-sau | Nghỉ | Chưa có | S141 |
+| phao-hai-sau | Phao | Chưa có | S142 |
+| tau-b-sau | Tàu 12 | Chưa có | S142 |
+| tau-c-sau | Tàu 21 | Chưa có | S142 |
+| not-giua-sau | Nốt giữa | Chưa có | S149 |
+| not-phai-sau | Nốt phải | Chưa có | S149 |
+| do-dai-bien-sau | Độ dài | Chưa có | S150 |
+| huong-bien-sau | Hướng | Chưa có | S150 |
+| phao-dich-sau | Phao | Chưa có | S150 |
+| phao-dinh-sau | Phao | Chưa có | S173 |
+| bang-net-sau | Bảng nét | Chưa có | S199 |
+| xoa-net-sau | Xóa nét | Chưa có | S199 |
+| tam-quay-sau | Tâm quay | Chưa có | S199 |
+| luoi-pixel-sau | Lưới điểm ảnh | Chưa có | S200 |
+| hoan-tac-sau | Hoàn tác | Chưa có | S200 |
 
 ## Nhân vật dùng lại
 

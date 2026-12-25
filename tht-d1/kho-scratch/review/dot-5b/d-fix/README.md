@@ -19,3 +19,22 @@ Mục tiêu cuối: đủ 500 bài, chưa phải duyệt nội dung sư phạm t
 - 460 VM hồi quy / 6.883 điều kiện / 508 lỗi chủ đích, weak/repeated/quiet/failed rỗng; `5b1-full-exact`. 450 data cũ không đổi; 450 frame JSON cũ nguyên; 35 SVG tạm mới, không nhạc/âm thanh.
 - 400 trang A4 / 20 PDF kiểm sáng/tối, lọc, ZIP, không thừa trang; xem 40 trang mới. Chưa thử WebKitGTK/Windows, giấy in thật, họa sĩ M chưa nghiệm thu. S073 hướng dẫn chờ lượt kết thúc; rà soát tổng thể sau 500 nên thêm kiểm cờ xanh giữa lượt và chặn bấm vé liên tục.
 - Chưa phát hành 460. Mốc 500 cần toàn bộ 500 VM, 2000 A4, 50 GUI và 3 cảnh mẫu độc lập rồi kiểm trang công khai.
+
+## Checkpoint 2 — 20/50 (25/12/2026)
+| Mã | Cơ chế kiểm thật | Ca đúng | Lỗi |
+|---|---|---:|---:|
+| S140 | Hai cú bấm đo khoảng thực, nhanh/chậm 0,6/1,2 giây, tốc độ 467/233, glide đến vạch và lệch | 3 | 1 |
+| S141 | Giữ phím 1/2/nghỉ 0, ghi mã:nhịp, phát trực quan bằng wait 0,56/0,84, thu lại xóa cũ | 3 | 1 |
+| S142 | Ba tàu gán sẵn 11/12/21, gõ hai dấu, mã sai 22 và mã trùng không rời, log thứ tự | 3 | 1 |
+| S149 | Chọn gốc và bước, ba số gốc/đã dịch 2 đơn vị, vị trí y thật giữ khoảng cách | 3 | 1 |
+| S150 | Giải mã hai trường hướng + dài, đường đi thật ba chặng, lưu chặng sai đầu, 160 bước | 3 | 1 |
+| S172 | Hai cỡ nét 20/40, lần lượt đặt/nhấc, 6/3 đoạn có khoảng hở, tổng mực 120 | 3 | 1 |
+| S173 | Kéo phao chọn biên độ, 17 điểm sin thực, hai cung lên/xuống lặp, về y=0 | 3 | 1 |
+| S182 | Cỡ 60/90/120, gọi khối Tường, 4 cạnh vuông + 2 cạnh mái nối đúng 2 góc | 3 | 1 |
+| S199 | Điểm bấm thật 2–3 đỉnh, phép quay từng điểm bằng sin/cos theo 2/3/4 phần, xóa | 4 | 1 |
+| S200 | Bấm ô 2×3, lịch sử mã/màu cũ, hoàn tác, gom dải màu theo hàng, phục dựng Pen đúng màu | 4 | 1 |
+
+- **32 ca GUI đúng/đối chứng + 10 bản lỗi**, lũy kế 5B 65+20. S140 dùng hai lần bấm thật riêng khi không tranh tài nguyên: khoảng đo 0,3 và 1,1 giây, glide 0,6/1,2, lệch 0. S141 giữ chuột thật, hook wait lúc phát đúng độ dài ghi (gồm nghỉ). S142/S149/S150 sửa monitor che và lời báo sai còn sót. S200 sửa Bút sau khi tô về chỗ chờ ngoài lưới để bấm lại cùng ô được; kiểm hoàn tác đúng màu cũ, tô lại ô đã tô không tạo lịch sử giả, RGB cho phép sai lệch 1 đơn vị do Scratch. Log `5b2-gui-S140-exact`, `5b2-gui-S141`, `5b2-gui-exact-S142` (142/149/150), `5b2-gui-S172` (172/173/182), `5b2-gui-S199` (199), `5b2-gui-exact2-S200`.
+- **470 VM hồi quy / 7.059 điều kiện / 518 lỗi chủ đích**, 176 điều kiện mới, weak/repeated/quiet/failed rỗng; `5b2-full-exact2`. 460 data và 460 frame JSON cũ không đổi; `vat-the.cjs --check`. 19 SVG tạm (18 mã), không tạo nhạc/âm thanh; nhóm 3 dùng số, hình, khoảng thời gian.
+- **400 trang A4 / 20 PDF** nhóm3/4, sáng/tối, filter/ZIP; 40 trang mới nhìn trực tiếp; in lại exact sau sửa S200 (`5b2-print-exact2`). Chưa thử Windows/WebKitGTK và in giấy thật; đồ họa M chưa nghiệm thu. S142 dùng mã gán sẵn; S199 nét đa đoạn 2–3 đỉnh bấm (không phải bút vẽ tự do liên tục); S200 gom dải ngang mỗi hàng, điểm màu dạng ô tròn góc; các điểm cần tinh chỉnh sư phạm/đồ họa gom vào rà soát sau 500.
+- Chưa phát hành 470. Main vẫn 450; tiếp 30 mã cuối theo bảng phân bổ.
