@@ -458,3 +458,19 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | dich-gio-sau | 62×28 | 31,14 | Vạch đích vùng gió | S392 |
 
 22 SVG tạm (18 mã), không tạo âm thanh; chưa M nghiệm thu.
+
+## Đợt 5B — checkpoint 5 (nhóm 9/10)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| bang-mach-sau, den-mach-sau | 250×100 / 90×110 | 125,50 / 45,55 | Ba trạng thái dây; đèn tắt/sáng | S415 |
+| trung-am-sau | 86×104 | 43,52 | Trứng nguyên, vỏ nứt và chim non | S416 |
+| giay-kho-sau, giay-uot-sau, giay-ban-sau | 108×100 | 54,50 | Ba tờ có nhãn, màu và dấu dễ phân biệt | S417 |
+| den-a-sau, den-b-sau, gio-den-sau | 60×68 / 128×50 | 30,34 / 64,25 | Hai đèn có nhãn A/B; nút tăng giờ | S431 |
+| trung-vong-sau, sau-vong-sau, nhong-vong-sau, buom-vong-sau | 90×76 | 45,38 | Bốn hình vòng đời | S432 |
+| diem-hai-sau, diem-bon-sau, diem-sau-sau | 106×60 | 53,30 | Thẻ điểm 2/4/6 | S494 |
+| muon-a-sau, muon-b-sau, muon-c-sau, tra-sach-sau | 106×60 / 120×50 | 53,30 / 60,25 | Thẻ độc giả A/B/C và trả | S495 |
+| kien-hai-sau, kien-bon-sau, kien-sau-sau, chot-xe-sau | 106×60 / 120×50 | 53,30 / 60,25 | Thẻ kiện 2/4/6 kg, nút chốt | S496 |
+| bang-so-sau, the-che-sau, kiem-so-sau, loi-so-sau | 240×180 / 76×56 / 108×50 | 120,90 / 38,28 / 54,25 | Lưới 3×3, thẻ che dấu hỏi, kiểm và tăng tổng cột | S500 |
+
+32 SVG tạm mới (28 mã), không âm thanh; chưa M nghiệm thu. Nút mới dùng lại S494/S500.

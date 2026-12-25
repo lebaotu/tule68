@@ -653,3 +653,59 @@ recipes.update({
          say(block("operator_join", txt("STRING1", "Ngày "), txt("STRING2", read("Ngày")))), wait(.15)),
     ],
 })
+
+# 5B: dựng từ phiếu bằng Scratch Blocks, không đọc script tệp hoàn chỉnh.
+def length_list(n):
+    return block("data_lengthoflist", field("LIST", n, f'id="l_{n}" variabletype="list"'))
+
+def has_list(n, item):
+    return block("data_listcontainsitem", txt("ITEM", item), field("LIST", n, f'id="l_{n}" variabletype="list"'))
+
+def delete_item(n, i):
+    return block("data_deleteoflist", val("INDEX", i), field("LIST", n, f'id="l_{n}" variabletype="list"'))
+
+def any_of(a,b):
+    return block("operator_or", val("OPERAND1", a), val("OPERAND2", b))
+
+recipes.update({
+    "S415": [
+        ("Bảng dây", flag, wear("Một"), send("Kiểm")),
+        ("Bảng dây", click, block("looks_nextcostume"), send("Kiểm")),
+        ("Đèn", receive("Kiểm"),
+          choose(cond("equals", other_costume("Bảng dây"), 3),
+                 [wear("Hai"), say("SÁNG ✓")], [wear("Một"), say("TẮT")])),
+    ],
+    "S378": [
+        ("Bạn nhỏ", flag, setv("Tầng", 1), setv("Mật", "")),
+        ("Cửa mặt trời", click, setv("Chữ", "A"), send("Kiểm")),
+        ("Cửa trăng", click, setv("Chữ", "B"), send("Kiểm")),
+        ("Ổ khóa", receive("Kiểm"),
+          choose(cond("lt", read("Tầng"), 4),
+                 [choose(cond("equals", read("Chữ"), list_item("Mẫu", read("Tầng"))),
+                         [setv("Mật", label_join(read("Mật"), read("Chữ"))), add("Tầng", 1)],
+                         [setv("Mật", ""), setv("Tầng", 1)])])),
+    ],
+    "S495": [
+        ("Cú", flag, setv("Giữ", ""), setv("Kế", ""), setv("Lời", "Trống"), clear_list("Dãy"), clear_list("Nhật")),
+        ("Bạn A", click, setv("Xin", "A"), send("Xin")),
+        ("Bạn B", click, setv("Xin", "B"), send("Xin")),
+        ("Bạn C", click, setv("Xin", "C"), send("Xin")),
+        ("Cú", receive("Xin"),
+          choose(equals("Giữ", ""),
+                 [setv("Giữ", read("Xin")), append_list("Nhật", label_join("Giao ", read("Giữ"))), setv("Lời", "Đã giao")],
+                 [choose(any_of(equals("Xin", read("Giữ")), has_list("Dãy", read("Xin"))),
+                         [setv("Lời", "Đã đăng ký")],
+                         [append_list("Dãy", read("Xin")), setv("Lời", "Chờ")])]),
+          send("Cập nhật")),
+        ("Trả", click,
+          choose(no(equals("Giữ", "")),
+                 [append_list("Nhật", label_join("Trả ",read("Giữ"))),
+                  choose(cond("gt", length_list("Dãy"), 0),
+                         [setv("Giữ", list_item("Dãy", 1)), delete_item("Dãy", 1),
+                          append_list("Nhật", label_join("Giao ",read("Giữ"))), setv("Lời", "Đã giao")],
+                         [setv("Giữ", ""), setv("Lời", "Trống")]),
+                  send("Cập nhật")])),
+        ("Cú", receive("Cập nhật"), choose(cond("gt", length_list("Dãy"), 0),
+                  [setv("Kế", list_item("Dãy", 1))], [setv("Kế", "")])),
+    ],
+})

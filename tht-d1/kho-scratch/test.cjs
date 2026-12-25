@@ -418,7 +418,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
       vm.postIOData('mouse', { isDown: false, canvasWidth: 480, canvasHeight: 360, x: 240, y: 180 });
     vm.greenFlag();
     tick(5);
-    if (capture && ['S342','S377'].includes(p.id)) { tick(20); saveFrame(0); }
+    if (capture && ['S342','S377','S500'].includes(p.id)) { tick(20); saveFrame(0); }
     saveFrame(1);
     if (capture && !log.length && !sounds && JSON.stringify(before) === JSON.stringify(frame())) {
       tick(20);
@@ -582,7 +582,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             otherWear: b?.currentCostume + 1,
             petalCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible).length,markedPetals:r.targets.filter(t=>!t.isStage&&t.getName()==='Cánh đếm'&&t.visible&&t.currentCostume===1).length,petals:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,petalDirs:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).map(t=>t.direction).sort((a,b)=>a-b).join(','),thirdVisible: Number(c?.visible), visible:Number(a.visible), thirdDir:c?.direction,
             previousList:stage.variables[listId('Trước')]?.value?.join(','),bookCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Sách'&&t.visible).length,bookCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Sách'&&t.visible).sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),stepCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Bậc'&&t.visible).length, thirdX: c?.x, thirdY: c?.y, thirdWear:c?.currentCostume+1,fifthWear:e?.currentCostume+1,otherBrightness:b?.effects?.brightness, fifthX:e?.x, fourthX:d?.x,fourthDir:d?.direction,fourthSize:d?.size,fifthSize:e?.size,sixthSize:f?.size,fifthY:e?.y,sixthY:f?.y,fifthDir:e?.direction,fourthVisible:Number(d?.visible),fifthVisible:Number(e?.visible), cloudCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible).length,cloudSmall:r.targets.filter(t=>!t.isStage&&t.getName()==='Mây'&&t.visible&&Math.abs(t.size-52)<.1).length,leafCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Lá sen'&&t.visible).length,flowerCount:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.visible).length,oldGhost:r.targets.find(t=>!t.isOriginal&&t.getName()==='Hoa')?.effects?.ghost, brightness:a.effects?.brightness,bookBrightness:d?.effects?.brightness,fifthBrightness:e?.effects?.brightness,bloomedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.brightness===35).map(t=>t.x).sort((a,b)=>a-b).join(','),markedFlowers:r.targets.filter(t=>!t.isStage&&t.getName()==='Hoa'&&t.effects?.color===75&&Math.abs(t.size-100)<.1).map(t=>t.x).sort((a,b)=>a-b).join(','),cards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ số').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
-            otherColor:b?.effects?.color, roadList:stage.variables[listId('Đường')]?.value?.join(','),missingList:stage.variables[listId('Còn')]?.value?.join(','),ghost:a.effects?.ghost, otherGhost:b?.effects?.ghost, layerAhead:Number(r.executableTargets.indexOf(d)>r.executableTargets.indexOf(e)), other: b?.x, otherDir:b?.direction, fourthY:d?.y, seventhX:sprites[6]?.x,seventhVisible:Number(sprites[6]?.visible),
+            otherColor:b?.effects?.color, roadList:stage.variables[listId('Đường')]?.value?.join(','),missingList:stage.variables[listId('Còn')]?.value?.join(','),ghost:a.effects?.ghost, otherGhost:b?.effects?.ghost, layerAhead:Number(r.executableTargets.indexOf(d)>r.executableTargets.indexOf(e)), other: b?.x, otherDir:b?.direction, fourthY:d?.y, seventhX:sprites[6]?.x,seventhY:sprites[6]?.y,seventhVisible:Number(sprites[6]?.visible),
             wear: a.currentCostume + 1,
             back: stage.currentCostume + 1,
             say: last,
@@ -594,6 +594,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
             list: stage.variables[listId('Dãy')]?.value?.join(','),mauList:stage.variables[listId('Mẫu')]?.value?.join(','),tripList:stage.variables[listId('Chuyến')]?.value?.join(','),scoreList:stage.variables[listId('ĐiểmL')]?.value?.join(','),priorityList:stage.variables[listId('Ưu')]?.value?.join(','),normalList:stage.variables[listId('Thường')]?.value?.join(','),rankCards:r.targets.filter(t=>!t.isStage&&t.getName()==='Bộ thẻ hạng').sort((a,b)=>a.x-b.x).map(t=>t.x+':'+(t.currentCostume+1)).join(','),
           };
           for (const v of l.vars) state[v] = value(v);
+          if(p.id==='S470'){state.timeSign=Math.sign(Number(state['Cải thiện']));state.firstRecorded=Number(Number(state.Trước)>.3);}
           return state;
         };
         const pointer = (x, y, down) => {
@@ -630,8 +631,8 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
                 if(['S165','S166'].includes(p.id)){
                   assert(targets[0]&&Math.abs(px-targets[0].x)<=46&&Math.abs(py-targets[0].y)<=35,p.id+' point target '+step.name);
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,targets[0]);tick(1);pointer(px,py,false);tick(12);
-                }else if(['S191','S198','S400','S048','S199','S200','S335'].includes(p.id)){
-                  const t=targets[0];assert(t&&(p.id==='S191'?Math.abs(px-t.x)<75&&Math.abs(py-t.y)<75:p.id==='S400'?Math.abs(px-t.x)<80&&Math.abs(py-t.y)<100:p.id==='S048'?Math.abs(px-t.x)<180&&Math.abs(py-t.y)<39:p.id==='S199'?Math.abs(px-t.x)<103&&Math.abs(py-t.y)<75:p.id==='S200'?Math.abs(px-t.x)<105&&Math.abs(py-t.y)<70:p.id==='S335'?Math.abs(px-t.x)<140&&Math.abs(py-t.y)<90:Math.abs(px-t.x)<135&&Math.abs(py-t.y)<105),p.id+' point on panel');
+                }else if(['S191','S198','S400','S048','S199','S200','S335','S500'].includes(p.id)){
+                  const t=targets[0];assert(t&&(p.id==='S191'?Math.abs(px-t.x)<75&&Math.abs(py-t.y)<75:p.id==='S400'?Math.abs(px-t.x)<80&&Math.abs(py-t.y)<100:p.id==='S048'?Math.abs(px-t.x)<180&&Math.abs(py-t.y)<39:p.id==='S199'?Math.abs(px-t.x)<103&&Math.abs(py-t.y)<75:p.id==='S200'?Math.abs(px-t.x)<105&&Math.abs(py-t.y)<70:p.id==='S335'?Math.abs(px-t.x)<140&&Math.abs(py-t.y)<90:p.id==='S500'?Math.abs(px-t.x)<120&&Math.abs(py-t.y)<90:Math.abs(px-t.x)<135&&Math.abs(py-t.y)<105),p.id+' point on panel');
                   pointer(px,py,true);r.startHats('event_whenthisspriteclicked',null,t);tick(1);pointer(px,py,false);tick(12);
                 }else if(['S466','S480'].includes(p.id)){
                   const t=targets[0];assert(t&&Math.abs(px-t.x)<(p.id==='S466'?120:180)&&Math.abs(py-t.y)<(p.id==='S466'?120:46),p.id+' point in grid');

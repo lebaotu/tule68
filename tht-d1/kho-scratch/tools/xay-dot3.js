@@ -356,6 +356,27 @@ for(const [k,l] of [['tram-a-sau','A +3'],['tram-b-sau','B +3'],['tram-c-sau','C
 bonPut('ke-cap-sau',430,104,['<rect x="2" y="2" width="426" height="100" rx="8" fill="#e2ccaa" fill-opacity=".6" stroke="#856a47" stroke-width="4"/><path d="M3 92H427" stroke="#977447" stroke-width="9"/>']);
 bonPut('dich-gio-sau',62,28,['<rect x="1" y="1" width="60" height="26" rx="5" fill="#c7e6b8" stroke="#477754" stroke-width="2"/>'+bonText(31,18,'ĐÍCH',12)]);
 
+bonPut('bang-mach-sau',250,100,[0,1,2].map(n=>'<rect x="2" y="2" width="246" height="96" rx="12" fill="#e9e6d6" stroke="#6d8492" stroke-width="3"/><path d="M10 60H55M95 60H155M195 60H240" stroke="#4b8f9f" stroke-width="7"/><path d="M55 60L95 '+(n>0?60:30)+'M155 60L195 '+(n===2?60:30)+'" stroke="#b67c4c" stroke-width="7"/>'+bonText(125,87,['HAI CHỖ HỞ','CÒN MỘT CHỖ HỞ','KÍN ✓'][n],14)));
+for(const [k,n] of [['den-a-sau','A'],['den-b-sau','B']])bonPut(k,60,68,['<circle cx="30" cy="25" r="22" fill="#f3d57a" stroke="#99763f" stroke-width="3"/><rect x="20" y="45" width="20" height="16" rx="3" fill="#70838c"/>'+bonText(30,33,n,18)]);
+
+bonPut('den-mach-sau',90,110,[0,1].map(n=>'<circle cx="45" cy="40" r="34" fill="'+(n?'#ffda61':'#bec4c6')+'" stroke="#697b80" stroke-width="4"/><rect x="32" y="70" width="26" height="24" rx="5" fill="#596e79"/>'+bonText(45,48,n?'SÁNG':'TẮT',14)));
+bonPut('the-che-sau',76,56,[bonCard(76,56,'?','#8ab4d5')]);
+bonPut('trung-am-sau',86,104,['<ellipse cx="43" cy="53" rx="37" ry="48" fill="#fff0cf" stroke="#aa8b68" stroke-width="3"/>','<path d="M6 53L18 42L30 60L45 45L57 59L74 43L80 55Q80 100 43 100Q6 100 6 53Z" fill="#fff0cf" stroke="#aa8b68" stroke-width="3"/><circle cx="45" cy="27" r="22" fill="#efd36b" stroke="#b99a49" stroke-width="2"/><circle cx="38" cy="22" r="3" fill="#424744"/><path d="M44 30L65 34L44 38Z" fill="#db9842"/>']);
+for(const [k,l,c] of [['giay-kho-sau','SẠCH KHÔ','#f4eed7'],['giay-uot-sau','SẠCH ƯỚT','#bfe2ed'],['giay-ban-sau','BẨN','#c6b294']])bonPut(k,108,100,['<rect x="4" y="4" width="100" height="92" rx="6" fill="'+c+'" stroke="#81775e" stroke-width="3"/><path d="M15 20H91M15 30H91M15 40H91" stroke="#8b9ca3" stroke-width="2"/>'+(k.includes('ban')?'<circle cx="36" cy="52" r="9" fill="#886c4f"/><circle cx="72" cy="56" r="11" fill="#886c4f"/>':k.includes('uot')?'<path d="M60 34Q40 57 60 65Q80 57 60 34" fill="#5299c3"/>':'')+bonText(54,85,l,13)]);
+bonPut('gio-den-sau',128,50,[bonCard(128,50,'GIỜ +1','#e8d9b4')]);
+const vongArt=[
+['trung-vong-sau','TRỨNG','<ellipse cx="45" cy="26" rx="22" ry="20" fill="#f6e5b6" stroke="#b79461" stroke-width="2"/>'],
+['sau-vong-sau','SÂU',[18,32,46,60,74].map((x,i)=>'<circle cx="'+x+'" cy="'+(30-3*(i%2))+'" r="11" fill="#83b35d" stroke="#536e39"/>').join('')],
+['nhong-vong-sau','NHỘNG','<ellipse cx="45" cy="28" rx="17" ry="25" fill="#d7bc6d" stroke="#9a784a" stroke-width="3"/>'],
+['buom-vong-sau','BƯỚM','<ellipse cx="30" cy="25" rx="20" ry="18" fill="#deb5d4"/><ellipse cx="60" cy="25" rx="20" ry="18" fill="#d6a8cb"/><rect x="42" y="15" width="6" height="34" rx="3" fill="#6e5776"/>']];
+for(const [k,l,svg] of vongArt)bonPut(k,90,76,['<rect x="2" y="2" width="86" height="72" rx="8" fill="#edf0d8" stroke="#668c78" stroke-width="2"/>'+svg+bonText(45,68,l,14)]);
+for(const [k,l,c] of [['diem-hai-sau','2','#d8e5c1'],['diem-bon-sau','4','#e7d8af'],['diem-sau-sau','6','#d7e1ee'],['muon-a-sau','A','#d8e5c1'],['muon-b-sau','B','#e7d8af'],['muon-c-sau','C','#d7e1ee'],['kien-hai-sau','2 kg','#d8e5c1'],['kien-bon-sau','4 kg','#e7d8af'],['kien-sau-sau','6 kg','#d7e1ee']])bonPut(k,106,60,[bonCard(106,60,l,c)]);
+bonPut('tra-sach-sau',120,50,[bonCard(120,50,'TRẢ','#edcebf')]);
+bonPut('chot-xe-sau',120,50,[bonCard(120,50,'XONG','#dbe7bc')]);
+bonPut('kiem-so-sau',108,50,[bonCard(108,50,'KIỂM','#d4e5c7')]);
+bonPut('loi-so-sau',108,50,[bonCard(108,50,'LỖI CỘT','#efc5b9')]);
+bonPut('bang-so-sau',240,180,['<rect x="1" y="1" width="238" height="178" rx="5" fill="#f5e7c8" stroke="#677e90" stroke-width="3"/><path d="M80 0V180M160 0V180M0 60H240M0 120H240" stroke="#677e90" stroke-width="2"/>'+[2,5,3,4,1,6,7,8,9].map((n,i)=>bonText(40+(i%3)*80,35+Math.floor(i/3)*60,n,26)).join('')]);
+
 for(const lesson of lessons){
  const id=lesson.id,row=rows.get(id),lot=Object.keys(allocation).find(k=>allocation[k].includes(id));
  assert(row&&lot,id); assert(!assigned.has(id),id);assigned.add(id);

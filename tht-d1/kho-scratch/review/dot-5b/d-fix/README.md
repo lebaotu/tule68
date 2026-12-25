@@ -79,3 +79,24 @@ Mục tiêu cuối: đủ 500 bài, chưa phải duyệt nội dung sư phạm t
 - Rà soát sau 500: S334 trình tự tráo cố định, S335 sơ đồ 4 ô, S336 quả chọn qua bấm chứ chưa điều khiển giỏ tự do, S341 đếm thời điểm lấy mẫu theo 4 nhịp mô phỏng thay vì thời gian liên tục; S370 chỉ một cửa, S377 hai nhịp được tính bằng lần nhảy, S378 mã gợi ý sẵn/tầng 4 là trạng thái mở chưa diễn hoạt riêng ba khóa, S391 giờ là đơn vị trò chơi. Chưa M nghiệm thu đồ họa, Windows/WebKitGTK/in giấy thật chưa kiểm.
 - **490 VM hồi quy / 7.342 điều kiện / 538 lỗi chủ đích**, +142 điều kiện mới, weak/repeated/quiet/failed rỗng (`5b4-full-exact3`), `vat-the.cjs --check`, 480 data/frame JSON cũ giữ nguyên. 22 SVG tạm (18 mã), không âm thanh.
 - **400 trang A4 / 20 PDF** nhóm 7/8, sáng/tối, filter/ZIP; rà 40 trang mới exact sau khi chụp lại sách/bậc (`5b4-print-exact3`), không tràn trang. Chưa phát hành 490; main vẫn 450. Còn 10 mã cuối, phải qua toàn bộ gate 500 và kiểm live.
+
+## Checkpoint 5 — đủ 50/50, phiên bản kỹ thuật 500 bài (25/12/2026)
+
+| Mã | Cơ chế kiểm bằng Scratch GUI | Ca đúng | Lỗi |
+|---|---|---:|---:|
+| S415 | Bảng dây 3 trạng thái, đèn đổi sáng/tắt thực theo cả hai đoạn | 3 | 1 |
+| S416 | Giữ chuột trên trứng, tích lũy 1/3 nhịp, thả rồi giữ tiếp; vỏ và chim non đổi hình | 3 | 1 |
+| S417 | Chọn giấy sạch khô/ướt/bẩn, tờ hợp lệ biến mất, lý do loại | 3 | 1 |
+| S431 | Giờ 2/3/4, Pen vẽ hai hàng 4+2/6+3/8+4 dấu, có khe riêng; so chênh | 3 | 1 |
+| S432 | Chọn hình trứng–sâu–nhộng–bướm, chặn sai, bướm quay về đầu và vòng mới | 3 | 1 |
+| S470 | Đồng hồ đo thật; Thỏ glide 0,3s đến đích hai lần, mốc đầu giữ nguyên, hiệu có dấu | 3 | 1 |
+| S494 | Sáu điểm theo hai tổ, bỏ thấp nhất; tách hòa lượt cuối, hòa thật | 3 | 1 |
+| S495 | Mượn một bản, chống đăng ký trùng, FIFO và trả-giao, nhật ký | 3 | 1 |
+| S496 | Kiện 2/4/6 kg, giới hạn 10kg/3 kiện, chốt thứ tự đầu–cuối và cân dư | 3 | 1 |
+| S500 | Chọn ô thực 3×3, thẻ che đè lên số đúng tọa độ, tính độc lập hàng/cột, phát hiện mâu thuẫn và reset | 3 | 1 |
+
+- **30 ca GUI đúng/đối chứng + 10 lỗi**; lũy kế 5B **160 + 50** trên 50 bài. S416 lần đầu thử đồng thời nhiều trình duyệt bị timeout đợi nhịp 1; chạy lại GUI exact cả ba ca và bản lỗi đều đạt. S431 tách các nét Pen bằng độ rộng 8 (trước đó nét nối liền), S496 xóa thông báo xe cũ khi chốt, cả hai chạy lại đúng + lỗi. S470 kiểm riêng: mốc đầu 1,567s, cải thiện +0,792s; mốc đầu 0,646s, cải thiện −0,927s; lượt đầu 0,888s hiệu 0. S500 ba tọa độ thẻ che (0,15), (−80,75), (80,−45).
+- **3 cảnh mẫu dựng khối độc lập** bằng Scratch Blocks (S415, S378, S495), 10/10 thử tái dựng đúng (3+4+3), không lấy script bản hoàn chỉnh.
+- **500/500 VM hồi quy, 7.477 điều kiện, 548 lỗi chủ đích**, +135 điều kiện; weak/repeated/quiet/failed rỗng. Chạy full exact lần cuối sau sửa S431/S496 (`5b5-full-exact2`), `vat-the.cjs --check`, chỉ thêm 10 data; 490 frame JSON cũ giữ nguyên. 32 SVG tạm mới (28 mã); không âm thanh.
+- **2.000 trang A4 (100 PDF)** toàn kho, sáng/tối, lọc/gói tải kiểm qua trình duyệt (`5b5-print-all`: 400+1600); sau sửa 2 mã in lại chính xác nhóm9/10 400 trang/20 PDF (`5b5-print-exact`: 80+320); xem trực quan 40 trang mới và 8 trang sửa. Không tràn trang theo kiểm tự động. Cảnh đầu S500 chụp sau cờ xanh để thẻ che chưa xuất hiện.
+- Giới hạn: kiểm bằng VM/Chromium trên máy thử; chưa thử Windows phòng Tin, WebKitGTK, máy in giấy, hoặc M duyệt từng SVG. Đây là **bản đủ số lượng và đạt gate kỹ thuật, chưa phải bản thầy Tú nghiệm thu nội dung sư phạm**. Rà soát tiếp theo theo từng nhóm, giữ bản 500: S415 mô hình dây tượng trưng đóng tuần tự; S416 nhịp được tính từ lúc giữ bắt đầu, tích lũy; S417 minh họa ba mẫu tĩnh; S432 dùng bốn thẻ hình, list có thể che phần trên phải thẻ Bướm; S470 thời gian gồm khoảng chờ chọn chạy và glide, chỉ so hai lượt; S494–S496 là biểu diễn dữ liệu/thẻ, chưa đồ họa diễn hoạt đầy đủ; S500 tổng cột cố ý có nút tăng, kết quả được ghi nhãn thay vì viết đè ô. Không nhân rộng sửa thẩm mỹ/sư phạm trước khi thống nhất ví dụ với thầy.
