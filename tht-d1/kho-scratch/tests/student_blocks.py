@@ -596,3 +596,60 @@ recipes.update({
         ("Tấm bù", receive("Hiện"), setv("Thiếu", num("subtract", 10, read("Có"))), wear(read("Thiếu"))),
     ],
 })
+
+# Đợt 5A: ba cảnh mẫu dựng từ phiếu, dùng khối Blockly độc lập.
+# Hai công tắc: tổng số đường kín phải lớn hơn ngưỡng 2 - kiểu.
+def bright(n):
+    return block("looks_seteffectto", field("EFFECT", "brightness"), val("VALUE", n))
+
+def costume_number():
+    return block("looks_costumenumbername", field("NUMBER_NAME", "number"))
+
+def other_costume(name):
+    return block("sensing_of", field("PROPERTY", "costume #"),
+                 val("OBJECT", name, "sensing_of_object_menu", "OBJECT"))
+
+def clear_list(name):
+    return block("data_deletealloflist", field("LIST", name, f'id="l_{name}" variabletype="list"'))
+
+def append_list(name, item):
+    return block("data_addtolist", txt("ITEM", item),
+                 field("LIST", name, f'id="l_{name}" variabletype="list"'))
+
+recipes.update({
+    "S423": [
+        ("Bạn nhỏ", flag, setv("A", 0), setv("B", 0), setv("Kiểu", 1)),
+        ("Bạn nhỏ", click, setv("Kiểu", num("subtract", 3, read("Kiểu")))),
+        ("Công tắc A", flag, wear("Một")),
+        ("Công tắc B", flag, wear("Một")),
+        ("Công tắc A", click, setv("A", num("subtract", 1, read("A"))), block("looks_nextcostume")),
+        ("Công tắc B", click, setv("B", num("subtract", 1, read("B"))), block("looks_nextcostume")),
+        ("Đèn", click,
+         choose(cond("gt", num("add", read("A"), read("B")), num("subtract", 2, read("Kiểu"))),
+                [bright(55)], [bright(-40)])),
+    ],
+    "S469": [
+        ("Vé tuyến", flag, wear("Một")),
+        ("Vé tuyến", click, block("looks_nextcostume")),
+        ("Xe nhỏ", click,
+         choose(cond("equals", other_costume("Vé tuyến"), 2), [send("Mở")],
+                [send("Đóng"), say("Tìm tuyến B")])),
+        ("Cửa xe", receive("Mở"), wear("Hai")),
+        ("Cửa xe", receive("Đóng"), wear("Một")),
+    ],
+    "S487": [
+        ("Sách ngày", flag, setv("Mượn", 1), wear("Một")),
+        ("Sách ngày", click, block("looks_nextcostume"),
+         choose(cond("equals", costume_number(), 1), [setv("Mượn", 1)],
+                [choose(cond("equals", costume_number(), 2), [setv("Mượn", 4)], [setv("Mượn", 5)])])),
+        ("Cú", click, setv("Ngày", read("Mượn")), setv("Đếm", 0), clear_list("Dãy"),
+         block("control_repeat_until", val("CONDITION", equals("Đếm", 3)),
+               sub(add("Ngày", 1),
+                   choose(cond("lt", num("mod", num("subtract", read("Ngày"), 1), 7), 5),
+                          [add("Đếm", 1)], [append_list("Dãy", read("Ngày"))]),
+                   send("Lật"))),
+         say(block("operator_join", txt("STRING1", "Trả ngày "), txt("STRING2", read("Ngày"))))),
+        ("Đồng hồ", receive("Lật"),
+         say(block("operator_join", txt("STRING1", "Ngày "), txt("STRING2", read("Ngày")))), wait(.15)),
+    ],
+})

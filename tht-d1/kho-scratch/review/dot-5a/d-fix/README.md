@@ -80,3 +80,24 @@ Căn cứ bản 400 chính thức: `db07919a59f423a5b2a2fe6fbe6d77865eeac930`. C
 - **440 VM hồi quy / 6.538 điều kiện / 488 lỗi cố ý lộ**, thêm 148 điều kiện; weak/repeated/quiet/failed rỗng. Log `d5a-cp4-full-exact2`; vat-the check; 430 data cũ nguyên byte, 430 khung JSON cũ không đổi.
 - **360 trang A4** nhóm 7/8 (80 mỗi nền/đợt 2/3/4 +40 đợt 5), 20 PDF, nhìn đủ 40 trang HS/GV mới sáng/tối; lọc/ZIP/vùng in đạt, không thừa trang. Log `d5a-cp4-print-exact`. 31 SVG tạm riêng, không đổi hình cũ; không âm thanh. Chưa nghiệm thu M, Windows/WebKitGTK và in thật.
 - Main giữ 400 chính thức. Còn 10 bài CP5; sau đó full gate 450, 1.800 A4 và 3 cảnh mẫu Blockly độc lập, kiểm live rồi phát hành.
+
+## Checkpoint 5 — 25/12/2026, 50/50 (nhóm 9–10) — ứng viên phát hành 450
+
+| Mã | Cơ chế kiểm thực | Ca GUI đúng/đối chứng | Bản lỗi |
+|---|---|---:|---:|
+| S422 | Hai chặng chèo 40 và nhịp dòng 10; hook x từng nhịp nghỉ 1/2/3, đo trôi 10/20/30, tổng 90/100/110 | 3 | 1 |
+| S423 | Hai công tắc độc lập, chọn nối tiếp/song song; thực độ sáng +55/−40 theo bảng chân trị | 4 | 1 |
+| S424 | Nắng và nước cấp riêng, cây tăng cỡ 30→45→60 chỉ khi đủ cả hai, dùng hết phần cấp | 4 | 1 |
+| S430 | Chèo 20/40/60 trừ dòng40, hook 3 chặng x thật; trôi lùi, đứng yên hoặc tới bến | 3 | 1 |
+| S442 | Dạng kết quả đồng hạng A/B/C, danh sách điểm khác nhau, hạng dày, ba bạn xếp theo cột; số huy hiệu 2/1/0, 1/2/0, 1/1/1 | 3 | 1 |
+| S469 | Vé A/B/C; so mã costume thực, cửa MỞ/ĐÓNG thực; đổi từ vé đúng sang vé sai đóng lại | 4 | 1 |
+| S487 | Mượn ngày 1/4/5, tăng từng ngày, bỏ 6/7, đủ 3 ngày mở trả 4/9/10; nhật ký ngày đóng | 3 | 1 |
+| S488 | Sáu quả kéo thật, trọng lượng 1/2 xen kẽ, giỏ 3/3/3; ngoài giỏ không tính, chưa đủ không công nhận | 3 | 1 |
+| S489 | Chọn hai hẹn độc lập, gộp ô trùng, quét đoạn trống dài nhất sớm nhất; hook tám đoạn Pen và màu đúng bận/trống; giờ đầu/cuối | 4 | 1 |
+| S493 | Giờ đến ba mẫu, rảnh sau phục vụ + dọn 2, mở bến mới khi cần; hook 4 bến thực cùng lịch, rảnh và 3/1/4 bến tối thiểu | 3 | 1 |
+
+- **34 ca GUI đúng/đối chứng + 10 lỗi**, lũy kế 5A **174 ca + 50 lỗi**. Scratch GUI Chromium với chuột thật, không gán biến để kiểm giả. Log cuối: S422/S424/S430 `d5a-cp5-gui-S422`; S423/S469/S487 `d5a-cp5-gui-S423`; S488 `d5a-cp5-gui-S442`; S442 `d5a-cp5-gui-r-S442`; S489 `d5a-cp5-gui-r-S489`; S493 `d5a-cp5-gui-r-S493`. Xem đầu/kết quả 20 ảnh, sửa cỡ/vị trí để không che nút, lịch và nhãn bến.
+- **3 cảnh mẫu dựng độc lập bằng Blockly** S469 mức 1 (4 ca), S423 mức 2 (4 ca), S487 mức 3 (3 ca); 11/11 ca. `tests/student_blocks.py` kiểm cảnh trống không có script, lắp các khối từ công thức viết riêng, chạy thao tác thật; không sao chép đoạn lệnh hoàn chỉnh hoặc gán biến. Ảnh starter/blocks/assembled và log S423.
+- **450 VM hồi quy / 6.709 điều kiện / 498 lỗi cố ý lộ**, thêm 171 điều kiện, weak/repeated/quiet/failed rỗng; `d5a-cp5-full-exact`. `vat-the.cjs --check`, 440 data cũ nguyên byte, 440 frame JSON cũ không đổi; main 400 chưa thay đổi.
+- **1.800 trang A4**, 100 PDF toàn 450, kiểm lọc, ZIP, trang/khung giấy, sáng/tối (log `d5a-cp5-print-all`). Sau chỉnh vị trí nhóm 9/10, chạy lại chính xác **360 A4**, 20 PDF (`d5a-cp5-print-exact`), nhìn đủ 40 trang HS/GV mới, không thừa trang/trắng/cắt lệnh. 33 SVG tạm mới; không đổi hình cũ, không âm thanh. Chưa nghiệm thu họa sĩ M, WebKitGTK/Windows/in giấy thật.
+- Toàn bộ 5A 50 bài đã nghiệm thu kỹ thuật; phát hành 450 chỉ sau khi cây GitHub khớp và Pages thật hiện 450/450, 18 gói 25 bài, Đợt 5 có 50 bài.

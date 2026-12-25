@@ -380,3 +380,20 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | chuyen-den-nam, xoa-den-nam | 100×48 / 94×48 | 50,24 / 47,24 | Nhường một lượt, nút xóa đặt lại | S400 |
 
 31 SVG tạm mới, chưa thay hình M; không có âm thanh.
+
+## Đợt 5A — checkpoint 5 (nhóm 9/10)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| phao-nghi-nam | 125×55 | 62,27 | Ba mức nghỉ 1/2/3 nhịp | S422 |
+| cong-a-nam, cong-b-nam | 116×78 | 58,39 | Hai công tắc độc lập, mỗi cái có BẬT/TẮT | S423 |
+| giot-tuoi-nam | 64×84 | 32,42 | Nước cấp riêng với nắng, tâm bấm ổn định | S424 |
+| luc-cheo-nam, ben-nguoc-nam | 122×54 / 94×76 | 61,27 / 47,38 | Ba lực 20/40/60, bến x=0 | S430 |
+| mau-diem-nam, xep-hang-nam | 128×54 / 108×54 | 64,27 / 54,27 | Ba mẫu điểm A/B/C, nút xếp hạng | S442 |
+| ve-tuyen-nam, cua-xe-nam | 104×70 / 104×64 | 52,35 / 52,32 | Ba mã A/B/C, hai trạng thái cửa ĐÓNG/MỞ | S469 |
+| sach-ngay-nam | 126×66 | 63,33 | Ba ngày mượn 1/4/5 | S487 |
+| gio-giua-nam, gio-phai-nam, qua-can-nam | 100×76 / 58×62 | 50,38 / 29,31 | Giỏ B/C, quả cỡ cố định hai trọng lượng 1/2, giữ được tâm kéo | S488 |
+| hen-b-nam | 116×62 | 58,31 | Nút hẹn B độc lập với A, Pen vẽ tám ô | S489 |
+| bang-ben-nam, mau-den-nam | 360×126 / 154×54 | 180,63 / 77,27 | Bốn bến, ba mẫu đến, vị trí xe vào mỗi bến rõ | S493 |
+
+33 SVG tạm mới, không thay tài nguyên M; không có âm thanh.
