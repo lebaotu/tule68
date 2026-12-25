@@ -366,6 +366,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const sprites = r.targets.slice(1);
   const [, , c, d, e, f] = sprites;
   // Geometry-only stub for VM without renderer. Real costume hitbox is tested in Scratch GUI.
+  if(p.id==='S267') c.isTouchingObject = name => name==='Mầm cây' && Math.hypot(c.x-a.x,c.y-a.y)<35;
   if(p.id==='S312') c.isTouchingObject = name => name==='Giỏ sao' && Math.hypot(c.x-a.x,c.y-a.y)<35;
   const click = (t = a, n = 4) => {
     r.startHats('event_whenthisspriteclicked', null, t);
@@ -619,7 +620,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
               const step = g.steps[i];
               if (step.drag) {
                 if(step.startActor!==undefined) { pointer(...step.drag[0],true);r.startHats('event_whenthisspriteclicked',null,sprites[step.startActor]);tick(1); }
-                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(['S167','S264','S320','S488','S042','S072','S173'].includes(p.id))tick(5); }
+                for (const xy of step.drag) { pointer(xy[0],xy[1],true);if(['S167','S264','S320','S488','S042','S072','S173','S267','S280','S281'].includes(p.id))tick(5); }
                 const lastPoint=step.drag.at(-1); pointer(lastPoint[0],lastPoint[1],false); tick(5);
               } else if(step.point) {
                 const [px,py]=step.point;

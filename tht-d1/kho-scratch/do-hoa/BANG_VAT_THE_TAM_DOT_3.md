@@ -430,3 +430,16 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | luoi-pixel-sau, hoan-tac-sau | 210×140 / 116×50 | 105,70 / 58,25 | Lưới 2×3 nhận bấm từng ô, hoàn tác | S200 |
 
 19 SVG tạm mới (18 mã, THU 2 trạng thái), không thay hình M; không âm thanh.
+
+## Đợt 5B — checkpoint 3 (nhóm 5/6)
+
+| Mã | Khung | Tâm | Trạng thái / vùng chạm | Bài |
+|---|---|---|---|---|
+| sach-chan-sau | 136×96 | 68,48 | Hai trang lẻ/chẵn, dấu ✓ rõ | S217 |
+| hoa-luong-sau | 66×66 | 33,33 | Hoa đặt bút theo hàng | S230 |
+| binh-hai-sau, nuoc-hai-sau | 76×170 / 102×58 | 38,85 / 51,29 | Bình trong, nút chọn thời điểm vòi 2 | S232 |
+| nuoc-keo-sau | 40×54 | 20,27 | Giọt kéo nhận chạm cây | S267 |
+| coc-trai-sau, coc-phai-sau | 20×80 | 10,40 | Hai cọc rộng 20, kéo ngang | S280 |
+| dau-khan-sau, ban-kiem-sau | 108×54 / 120×50 | 54,27 / 60,25 | Thường/khẩn, bàn trả thư thiếu tên | S282 |
+
+11 SVG tạm mới (9 mã); chưa M nghiệm thu, không âm thanh.

@@ -38,3 +38,23 @@ Mục tiêu cuối: đủ 500 bài, chưa phải duyệt nội dung sư phạm t
 - **470 VM hồi quy / 7.059 điều kiện / 518 lỗi chủ đích**, 176 điều kiện mới, weak/repeated/quiet/failed rỗng; `5b2-full-exact2`. 460 data và 460 frame JSON cũ không đổi; `vat-the.cjs --check`. 19 SVG tạm (18 mã), không tạo nhạc/âm thanh; nhóm 3 dùng số, hình, khoảng thời gian.
 - **400 trang A4 / 20 PDF** nhóm3/4, sáng/tối, filter/ZIP; 40 trang mới nhìn trực tiếp; in lại exact sau sửa S200 (`5b2-print-exact2`). Chưa thử Windows/WebKitGTK và in giấy thật; đồ họa M chưa nghiệm thu. S142 dùng mã gán sẵn; S199 nét đa đoạn 2–3 đỉnh bấm (không phải bút vẽ tự do liên tục); S200 gom dải ngang mỗi hàng, điểm màu dạng ô tròn góc; các điểm cần tinh chỉnh sư phạm/đồ họa gom vào rà soát sau 500.
 - Chưa phát hành 470. Main vẫn 450; tiếp 30 mã cuối theo bảng phân bổ.
+
+## Checkpoint 3 — 30/50 (25/12/2026)
+
+| Mã | Cơ chế kiểm thật | Ca đúng | Lỗi |
+|---|---|---:|---:|
+| S217 | Lật trang, phần dư chia 2, hai trang phục lẻ/chẵn có dấu | 3 | 1 |
+| S223 | Tuổi 10–13, ngưỡng dưới 12, giá và giảm đúng | 4 | 1 |
+| S230 | Chọn 1–4 luống, dãy 2/4/6/8, tổng và đúng 20 dấu Pen theo tọa độ | 3 | 1 |
+| S231 | Giá lẻ, giá gói hợp lệ 2 lớn 2 trẻ và phần dư, 4 tổ hợp | 4 | 1 |
+| S232 | 0/2/4 phút mở vòi 2, lượng riêng, Pen hai đoạn tổng 120 bước = 20 lít | 3 | 1 |
+| S266 | Tên An/Bình, thư đi đúng đích hoặc về người gửi, reset cờ xanh | 3 | 1 |
+| S267 | Kéo giọt thật, chạm sprite mầm cây lúc thả, biến mất; VM stub hình học chỉ dùng headless | 3 | 1 |
+| S280 | Kéo hai cọc, đọc x thực, khe 20/45/60/80, Rùa/ô Nới báo đúng, glide qua khi hợp lệ | 4 | 1 |
+| S281 | Thả xe, giảm bước 20 xuống 5, dừng trong 5 bước và đủ 3 nhịp, dãy bước | 3 | 1 |
+| S282 | Dấu khẩn, tên thiếu, chờ 1 giây nếu thường, glide và đích kiểm đúng | 4 | 1 |
+
+- **34 ca GUI đúng/đối chứng và 10 lỗi chủ đích**, lũy kế 5B 99+30. S230 kiểm tọa độ từng dấu theo luống, S232 đối chiếu hai đoạn Pen theo lượng riêng, S280 kiểm số glide, điểm đến, mốc đúng 45 bị chặn, S282 kiểm đường thư. S266 sửa lỗi chủ đích vào đúng nhánh kiểm thư (không phải nút chọn tên); S280 sửa reset vị trí cọc/Thỏ khi bấm cờ và tính khe từ tọa độ thật. Exact GUI `5b3-gui-S217` (217/223/230), `5b3-gui-S231` (231/232), `5b3-gui-S267` (267), `5b3-gui-S281` (281/282), `5b3-gui-exact-S266` (266/280). Kiểm ảnh kết quả trực tiếp.
+- **480 VM hồi quy / 7.200 điều kiện / 528 lỗi chủ đích**, tăng 141 điều kiện; weak/repeated/quiet/failed rỗng (`5b3-full-exact2`). `vat-the.cjs --check`, 470 data và frame JSON cũ giữ nguyên. 11 SVG tạm (9 mã); không tạo âm thanh.
+- **400 trang A4 / 20 PDF** nhóm 5/6, cả sáng/tối, filter/ZIP; rà trực quan 40 trang mới (`5b3-print-exact2`). Chưa kiểm Windows/WebKitGTK, giấy in thật, M chưa duyệt đồ họa. Rà soát sau 500: S217 và S266 có nhân vật trang trí/nhãn tên bằng monitor, S230 cây biểu diễn dấu Pen, S232 biểu diễn lượng bằng thanh chứ chưa mô phỏng dòng chảy theo thời gian, S267 chạm sprite Mầm cây thay vì mặt nạ rễ riêng, S281 chạy theo trục x, S280 khe âm nghĩa là cọc chồng. Không tuyên bố thầy đã duyệt sư phạm.
+- Chưa phát hành 480. Main vẫn 450; tiếp 20 mã cuối theo phân bổ.
