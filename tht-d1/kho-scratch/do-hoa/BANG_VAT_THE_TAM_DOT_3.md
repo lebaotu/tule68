@@ -304,3 +304,96 @@ Tất cả tín hiệu âm thanh trong nhóm 3 chuyển thành hình, trạng th
 | qua-doi-bon | 360×92 | 180,46 | Bốn quả A–D tại x=-135,-45,45,135; cân 2/3/3/4, hai quả cùng cân khác mã | S480 |
 
 47 SVG mới tạm, riêng từng mã, chờ M nghiệm thu. Không đổi hình cũ; ưu tiên vùng bấm, tâm và số chấm/giá trị thật. Không thêm âm thanh.
+
+## Đợt 5A — checkpoint 1 (nhóm 1/2)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| ben-nam | 116×78 | 58,39 | Biển chọn 1/2/3, giữ tâm bấm | S030 |
+| ben-trai-nam, ben-phai-nam | 80×94 | 40,47 | Hai bến cố định x±150, y=-30, dùng cảm biến khoảng cách thật | S031 |
+| la-nam | 100×64 | 50,32 | Lá nổi, vị trí thực đổi theo nhịp | S032 |
+| la-a-nam, la-b-nam, la-c-nam | 100×64 | 50,32 | Ba lá A/B/C độc lập, tâm nhô theo độ trễ | S040 |
+| phao-a-nam, phao-b-nam, phao-c-nam | 104×70 | 52,35 | Hai mũi tên mỗi phao, giữ mã và điểm đến riêng | S047 |
+| bong-bong-nam | 110×70 | 55,35 | Hai vai người kể Cá/Rùa | S080 |
+| hanh-ly-nam | 126×78 | 63,39 | Nước, Bản đồ, Cả hai | S081 |
+| moc-suong-nam | 126×62 | 63,31 | Nút giữ tay, không che nhân vật | S082 |
+| moc-xem-nam | 96×60 | 48,30 | Nút kéo người xem, kẹp biên | S098 |
+| da-nam, bui-nam | 110×86 | 55,43 | Hai lớp độc lập; vùng chồng cho thấy thứ tự thực | S098 |
+| rem-nam | 220×160 | 110,80 | Hai trạng thái rèm/mở, giữ tâm vùng bóng | S099 |
+| bong-nam, vien-nam | 92×100 | 46,50 | Cùng hình dáng, viền mẫu và bóng có cỡ động riêng | S099 |
+| mau-nam | 110×70 | 55,35 | Ba cỡ mẫu 60/70/105 | S099 |
+
+31 SVG tạm mới, không thay hình cũ; không tạo âm thanh. S031 dùng lại Phao, không đổi tài nguyên chung.
+
+## Đợt 5A — checkpoint 2 (nhóm 3/4)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| muc-trai-nam, muc-phai-nam | 82×66 | 41,33 | Hai bảng độc lập, kích cỡ/độ sáng đổi động | S137 |
+| giot-mua-nam | 48×64 | 24,32 | Giọt trong suốt, rơi thật không che mặt | S122, S138 |
+| may-mua-nam | 108×72 | 54,36 | Hai mức 2/4 giọt giai đoạn dày | S138 |
+| doan-a-nam, doan-b-nam | 118×64 | 59,32 | Hai chuỗi số mỗi thẻ, không có âm thanh | S139 |
+| lo-a-nam, lo-b-nam, lo-c-nam | 82×56 | 41,28 | 3 mặt độ cao 40/80/120, tên từng lô | S190 |
+| vung-canh-nam | 150×150 | 75,75 | Bảng chọn điểm trái bán trong suốt, không che nét Pen | S191 |
+| soi-canh-nam | 110×56 | 55,28 | Nút đối xứng, chỉ nhận khi đủ 3 điểm | S191 |
+| luoi-nhan-nam | 160×160 | 80,80 | Lưới 4×4 cạnh 40, nền trong cho nét Pen | S192 |
+| the-hang-nam, the-cot-nam | 108×56 | 54,28 | Ba mặt 2/3/4 cho hàng và cột | S192 |
+| luoi-khu-nam | 270×210 | 135,105 | 9 ô 90×70, mã theo hàng từ trên, nền trong, đường chung y=-120 | S198 |
+| che-do-nam, xoa-khu-nam | 110×46 / 92×54 | 55,23 / 46,27 | Xây/Nối và xóa riêng | S198 |
+
+31 SVG tạm mới; dùng lại Hoa/Cờ đỉnh không thay bản cũ. Nhóm 3 chỉ có số, vị trí, màu/độ sáng và khoảng thời gian thật, không sinh âm thanh.
+
+## Đợt 5A — checkpoint 3 (nhóm 5/6)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| hoa-lich-nam | 120×80 | 60,40 | Ba thẻ 2/4/6 ngày; ngày 3 nghỉ | S222 |
+| the-qua-nam | 116×70 | 58,35 | Số quả 8/10/13, giữ tâm bấm | S228 |
+| day-a-nam, day-b-nam, day-c-nam | 118×62 | 59,31 | Ba dãy 4 số, lựa chọn độc lập | S250 |
+| kiem-day-nam | 120×56 | 60,28 | Nhắc kiểm đủ cặp | S250 |
+| mep-ho-nam | 350×120 | 175,60 | Nền bán trong suốt, bờ phải x=120 | S264 |
+| bong-lan-nam | 76×76 | 38,38 | Bóng di chuyển theo bước giảm, không đổi tâm | S265 |
+| voi-nuoc-nam | 70×82 | 35,41 | Vòi trượt đến từng luống thật | S291 |
+| luong-a-nam, luong-b-nam, luong-c-nam | 114×76 | 57,38 | Luống riêng, tâm x=-125/0/125 | S291 |
+| vach-qua-nam, ban-hai-nam | 140×172 / 80×66 | 70,86 / 40,33 | Vạch rộng đủ 2 người qua, bạn 2 độc lập | S292 |
+| hang-a-nam, hang-b-nam | 106×60 | 53,30 | Ba lựa chọn 1/4/7 xe mỗi hàng | S300 |
+| chay-pho-nam | 110×60 | 55,30 | Nút chạy, khóa lựa chọn trong mỗi lượt | S300 |
+
+25 SVG tạm mới, chưa thay hình M; không có âm thanh.
+
+## Đợt 5A — checkpoint 4 (nhóm 7/8)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| sach-bia-nam | 110×140 | 55,70 | 3 bìa Cây/Cá/Sao, thứ ba gây nhiễu | S318 |
+| la-loi-nam | 150×90 | 75,45 | Hai mặt xanh/úa, giữ tâm bấm đường đi | S319 |
+| mieng-gio-nam, qua-mau-nam | 100×38 / 60×60 | 50,19 / 30,30 | Miệng kéo thay cỡ theo x; quả mẫu rộng đúng 60 | S320 |
+| lai-trai-nam, lai-thang-nam, lai-phai-nam | 100×52 | 50,26 | Ba thẻ −30/0/+30 đặt riêng | S349 |
+| xoay-gio-nam, ben-gio-nam | 72×72 / 72×66 | 36,36 / 36,33 | Xoáy cỡ 44%, vùng nguy hiểm x từ −65 tới −35; bến sáng khi cập gần | S349 |
+| ke-mot-nam, ke-hai-nam, ke-ba-nam | 105×98 | 52,49 | Kệ 1/2/3, nhãn sách, điểm lấy/trả riêng | S350 |
+| ben-khach-nam | 112×78 | 56,39 | Bến yêu cầu ba khách | S367 |
+| cong-soi-nam, vong-sang-nam | 94×65 / 250×250 | 47,32 / 125,125 | Công tắc 1/2, vòng sáng thực tăng kích thước | S368 |
+| bac-giua-nam | 170×280 | 85,140 | Hai phía cầu thang, 40 bước/bậc, giữa y=0; đặt dưới nhân vật | S369 |
+| tram-a-nam, tram-b-nam, tram-c-nam | 80×78 | 40,39 | Ba trạm theo thứ tự, điểm dừng thật | S399 |
+| the-gio-nam, the-tuyen-nam | 112×58 / 120×58 | 56,29 / 60,29 | Phút 0/3/7, tuyến A/B độc lập | S399 |
+| luoi-den-nam | 160×200 | 80,100 | 4×2 ô thật, chia 2 hàng mỗi đội, nền để Pen hiện | S400 |
+| chuyen-den-nam, xoa-den-nam | 100×48 / 94×48 | 50,24 / 47,24 | Nhường một lượt, nút xóa đặt lại | S400 |
+
+31 SVG tạm mới, chưa thay hình M; không có âm thanh.
+
+## Đợt 5A — checkpoint 5 (nhóm 9/10)
+
+| Mã | Khung | Tâm | Trạng thái / yêu cầu tương tác | Bài |
+|---|---|---|---|---|
+| phao-nghi-nam | 125×55 | 62,27 | Ba mức nghỉ 1/2/3 nhịp | S422 |
+| cong-a-nam, cong-b-nam | 116×78 | 58,39 | Hai công tắc độc lập, mỗi cái có BẬT/TẮT | S423 |
+| giot-tuoi-nam | 64×84 | 32,42 | Nước cấp riêng với nắng, tâm bấm ổn định | S424 |
+| luc-cheo-nam, ben-nguoc-nam | 122×54 / 94×76 | 61,27 / 47,38 | Ba lực 20/40/60, bến x=0 | S430 |
+| mau-diem-nam, xep-hang-nam | 128×54 / 108×54 | 64,27 / 54,27 | Ba mẫu điểm A/B/C, nút xếp hạng | S442 |
+| ve-tuyen-nam, cua-xe-nam | 104×70 / 104×64 | 52,35 / 52,32 | Ba mã A/B/C, hai trạng thái cửa ĐÓNG/MỞ | S469 |
+| sach-ngay-nam | 126×66 | 63,33 | Ba ngày mượn 1/4/5 | S487 |
+| gio-giua-nam, gio-phai-nam, qua-can-nam | 100×76 / 58×62 | 50,38 / 29,31 | Giỏ B/C, quả cỡ cố định hai trọng lượng 1/2, giữ được tâm kéo | S488 |
+| hen-b-nam | 116×62 | 58,31 | Nút hẹn B độc lập với A, Pen vẽ tám ô | S489 |
+| bang-ben-nam, mau-den-nam | 360×126 / 154×54 | 180,63 / 77,27 | Bốn bến, ba mẫu đến, vị trí xe vào mỗi bến rõ | S493 |
+
+33 SVG tạm mới, không thay tài nguyên M; không có âm thanh.
