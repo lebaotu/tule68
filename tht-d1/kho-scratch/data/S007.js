@@ -1,17 +1,17 @@
 makeLesson('S007', {
   scripts: [
-    [0, ['flag'], ['go', -100, 60], ['say', 'Bấm Bạn nhỏ']],
+    [0, ['flag'], ['go', -100, -90], ['say', 'Bấm Bạn nhỏ']],
     [
       0,
       ['click'],
       ['together', 'Đi'],
       ['wait', 0.2],
-      ['glide', 1, 100, 60],
+      ['glide', 1, 100, -90],
       ['say', 'Đã đổi chỗ!'],
       ['send', 'Đích'],
     ],
-    [1, ['receive', 'Đi'], ['glide', 1, -100, 60]],
-    [1, ['flag'], ['go', 100, 60]],
+    [1, ['receive', 'Đi'], ['glide', 1, -100, -90]],
+    [1, ['flag'], ['go', 100, -90]],
     [1, ['receive', 'Đích'], ['wear', 'Hai']],
     [1, ['flag'], ['wear', 'Một']],
   ],
@@ -24,8 +24,8 @@ makeLesson('S007', {
   tests: { other: '-100', x: '100' },
   hint: 'Đi cùng lúc:Phát tin không đợi để hai bạn cùng đi.',
   positions: [
-    [-110, 0],
-    [115, 35],
+    [-100, -90],
+    [100, -90],
   ],
   sizes: [27, 27],
   layers: [2, 1],

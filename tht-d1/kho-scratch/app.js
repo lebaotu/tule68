@@ -87,7 +87,12 @@ function picture(p, n) {
         w = obj?.w || (p.n ? 320 : 80),
         h = obj?.h || w;
       const data = p.n ? pixarCostume(p, i, pose) : sprite(p.index, i, pose);
-      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${angle}) scale(${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${obj ? inlineProp(data) : data}</g>`;
+      // Scratch left-right means horizontal reflection, not rotation upside down.
+      const mode = l?.rotationStyle || (l?.upright ? "don't rotate" : "all around");
+      const direction = ((angle + 90 + 180) % 360 + 360) % 360 - 180;
+      const turn = mode === "all around" ? angle : 0;
+      const sx = mode === "left-right" && direction < 0 ? -size / 100 : size / 100;
+      return `<g transform="translate(${240 + x} ${180 - y}) rotate(${turn}) scale(${sx} ${size / 100}) translate(${-w / 2} ${-h / 2})" style="filter:hue-rotate(${color * 1.8}deg)">${obj ? inlineProp(data) : data}</g>`;
     })
     .join('');
   const label = frame.note || frame.vars.join(' · ');

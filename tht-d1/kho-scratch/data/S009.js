@@ -45,10 +45,10 @@ makeLesson('S009', {
   positions: [
     [0, -10],
     [-32, -118],
-    [0, -116],
+    [0, -100],
   ],
-  sizes: [27, 25, 100],
-  layers: [3, 1, 2],
+  sizes: [27, 25, 95],
+  layers: [3, 2, 1],
   round: {
     mode: 'click',
     target: 0,
