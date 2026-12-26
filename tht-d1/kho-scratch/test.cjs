@@ -284,7 +284,7 @@ async function run(p, bytes, capture = false, twice = false, starter = false) {
   const lines = [],
     lineStyles = [],
     log = [];
-  const trueLineStyle = ['S027','S050','S147','S179','S180','S181','S188','S189','S297','S196','S242'].includes(p.id);
+  const trueLineStyle = (Number(p.id.slice(1)) >= 151 && Number(p.id.slice(1)) <= 200) || ['S027','S050','S147','S179','S180','S181','S188','S189','S297','S196','S242'].includes(p.id);
   let awayMoves=0;
   if(p.id==='S296'){const f=r._primitives.motion_movesteps;r._primitives.motion_movesteps=(args,util)=>{if(/^Cá theo /.test(util.target.getName())&&Number(args.STEPS)===15)awayMoves++;return f(args,util);};}
   r.on('SAY', (_, type, s) => {

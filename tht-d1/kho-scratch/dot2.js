@@ -2306,7 +2306,7 @@ Object.assign(pixarArt, {
       "ban-nho",
       "@moc"
     ],
-    "bang-lop-hoc"
+    "chuan-giay-ve-trang"
   ],
   "S168": [
     [
@@ -2314,7 +2314,7 @@ Object.assign(pixarArt, {
       "ro-bot-nho",
       "the-so"
     ],
-    "phong-thi-nghiem"
+    "chuan-giay-ve-trang"
   ],
   "S174": [
     [
@@ -2322,7 +2322,7 @@ Object.assign(pixarArt, {
       "ech",
       "@bac"
     ],
-    "duong-den-truong"
+    "chuan-giay-ve-trang"
   ],
   "S183": [
     [
@@ -2331,7 +2331,7 @@ Object.assign(pixarArt, {
       "@moc",
       "the-so"
     ],
-    "dong-co"
+    "chuan-giay-ve-trang"
   ],
   "S193": [
     [
@@ -2341,7 +2341,7 @@ Object.assign(pixarArt, {
       "the-so",
       "dong-ho"
     ],
-    "khu-vuon"
+    "chuan-giay-ve-cham"
   ],
   "S211": [
     [
@@ -2737,7 +2737,7 @@ Object.assign(pixarArt, {
       "buom",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-giay-ve-thien-nhien"
   ],
   "S169": [
     [
@@ -2745,7 +2745,7 @@ Object.assign(pixarArt, {
       "cao",
       "@moc"
     ],
-    "bang-lop-hoc"
+    "chuan-giay-ve-trang"
   ],
   "S175": [
     [
@@ -2753,7 +2753,7 @@ Object.assign(pixarArt, {
       "buom",
       "@moc"
     ],
-    "phong-thi-nghiem"
+    "chuan-giay-ve-trang"
   ],
   "S184": [
     [
@@ -2762,7 +2762,7 @@ Object.assign(pixarArt, {
       "the-so",
       "dong-ho"
     ],
-    "phong-thi-nghiem"
+    "chuan-giay-ve-trang"
   ],
   "S194": [
     [
@@ -2772,7 +2772,7 @@ Object.assign(pixarArt, {
       "the-so",
       "dong-ho"
     ],
-    "khu-vuon"
+    "chuan-giay-ve-cham"
   ],
   "S212": [
     [
