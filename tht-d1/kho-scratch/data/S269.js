@@ -169,7 +169,7 @@ makeLesson("S269", {
   "positions": [
     [
       -40,
-      -60
+      -120
     ],
     [
       100,
@@ -182,7 +182,7 @@ makeLesson("S269", {
   ],
   "upright": true,
   "sizes": [
-    36,
+    30,
     36,
     50
   ],

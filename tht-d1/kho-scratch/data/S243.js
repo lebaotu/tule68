@@ -452,16 +452,16 @@ makeLesson("S243", {
       40
     ],
     [
-      -160,
-      90
+      -25,
+      -100
     ],
     [
-      40,
-      -60
+      85,
+      -120
     ],
     [
-      150,
-      -40
+      172,
+      -58
     ]
   ],
   "upright": true,
@@ -486,6 +486,48 @@ makeLesson("S243", {
     "guide": "Bấm Thẻ số để mở hai gợi ý. Trước hết loại số không lớn hơn 13. Trong số còn lại chỉ giữ số chia 5 dư 4. Còn một số thì đó là thẻ bí mật.",
     "call": "Hiện số bí mật hoặc gợi ý còn thiếu",
     "alt": 4
+  },
+  "varPositions": {
+    "Sàn": [
+      6,
+      6
+    ],
+    "Chia": [
+      6,
+      34
+    ],
+    "Dư": [
+      6,
+      62
+    ],
+    "Giữ": [
+      6,
+      90
+    ],
+    "Bỏ": [
+      6,
+      118
+    ],
+    "Trúng": [
+      6,
+      146
+    ],
+    "Loại": [
+      6,
+      174
+    ],
+    "Số": [
+      6,
+      202
+    ],
+    "Giờ": [
+      6,
+      230
+    ],
+    "Thẻ": [
+      6,
+      258
+    ]
   },
   "printBreak": {
     "2": 4
