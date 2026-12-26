@@ -358,10 +358,10 @@ makeLesson("S432", {
   },
   "visibleLists": {
     "Dãy": [
-      360,
-      6,
-      115,
-      90
+      340,
+      188,
+      135,
+      145
     ]
   },
   "printCompact": true
