@@ -375,7 +375,7 @@ makeLesson("S337", {
     ],
     [
       150,
-      80
+      96
     ],
     [
       150,
@@ -386,7 +386,7 @@ makeLesson("S337", {
   "sizes": [
     36,
     36,
-    36,
+    28,
     28
   ],
   "layers": [
@@ -486,5 +486,23 @@ makeLesson("S337", {
   "printBreak": {
     "2": 2
   },
-  "dense": true
+  "dense": true,
+  "varPositions": {
+    "Làn": [
+      6,
+      6
+    ],
+    "Chặn": [
+      120,
+      6
+    ],
+    "Đổi": [
+      6,
+      34
+    ],
+    "Ngang": [
+      120,
+      34
+    ]
+  }
 });

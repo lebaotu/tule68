@@ -347,19 +347,19 @@ makeLesson("S339", {
     ],
     [
       -5,
-      125
+      95
     ],
     [
       155,
-      125
+      95
     ]
   ],
   "upright": true,
   "sizes": [
     32,
     30,
-    28,
-    26
+    24,
+    24
   ],
   "round": {
     "mode": "gesture",
