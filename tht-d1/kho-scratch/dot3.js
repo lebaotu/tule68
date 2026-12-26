@@ -7017,7 +7017,7 @@ Object.assign(pixarArt,{
       "not-nhac",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-ong-bay-cao"
   ],
   "S119": [
     [
@@ -7026,7 +7026,7 @@ Object.assign(pixarArt,{
       "@nuoc",
       "@may"
     ],
-    "ao-sen"
+    "chuan-ao-giot-roi"
   ],
   "S126": [
     [
@@ -7034,7 +7034,7 @@ Object.assign(pixarArt,{
       "chuong",
       "@phao"
     ],
-    "ao-sen"
+    "chuan-ao-tin-hieu"
   ],
   "S135": [
     [
@@ -7044,7 +7044,7 @@ Object.assign(pixarArt,{
       "dong-ho",
       "@moc"
     ],
-    "nui-rung"
+    "chuan-khoang-ngan"
   ],
   "S145": [
     [
@@ -7054,7 +7054,7 @@ Object.assign(pixarArt,{
       "ban-nho",
       "dong-ho"
     ],
-    "san-khau-nhac"
+    "chuan-phong-nhip-2d"
   ],
   "S163": [
     [
@@ -7464,14 +7464,14 @@ Object.assign(pixarArt,{
       "not-nhac",
       "@la-cao"
     ],
-    "ao-sen"
+    "chuan-ao-not-la"
   ],
   "S120": [
     [
       "not-nhac",
       "ban-nho"
     ],
-    "phong-nhac"
+    "chuan-phong-nhip-2d"
   ],
   "S127": [
     [
@@ -7480,7 +7480,7 @@ Object.assign(pixarArt,{
       "the-so",
       "@the-muc"
     ],
-    "lop-hoc"
+    "chuan-phong-nhip-2d"
   ],
   "S128": [
     [
@@ -7488,7 +7488,7 @@ Object.assign(pixarArt,{
       "not-nhac",
       "@trong-nhac"
     ],
-    "san-truong"
+    "chuan-san-dieu-hanh"
   ],
   "S129": [
     [
@@ -7496,7 +7496,7 @@ Object.assign(pixarArt,{
       "buom",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-vuon-vao"
   ],
   "S164": [
     [
@@ -7906,7 +7906,7 @@ Object.assign(pixarArt,{
       "den",
       "ban-nho"
     ],
-    "lop-hoc"
+    "chuan-phong-nhip-2d"
   ],
   "S116": [
     [
@@ -7914,7 +7914,7 @@ Object.assign(pixarArt,{
       "@mat-dong-ho",
       "@kim-dai"
     ],
-    "lop-hoc"
+    "chuan-dong-ho-so-do"
   ],
   "S146": [
     [
@@ -7924,7 +7924,7 @@ Object.assign(pixarArt,{
       "@la-giua-rieng",
       "@la-cao-rieng"
     ],
-    "ao-sen"
+    "chuan-ao-do-khoang"
   ],
   "S147": [
     [
@@ -7934,7 +7934,7 @@ Object.assign(pixarArt,{
       "@the-two",
       "@the-three"
     ],
-    "bang-lop-hoc"
+    "chuan-khung-thoi-gian"
   ],
   "S148": [
     [
@@ -7944,7 +7944,7 @@ Object.assign(pixarArt,{
       "@chay",
       "@nut-xoa-rieng"
     ],
-    "lop-hoc"
+    "chuan-phong-nhip-2d"
   ],
   "S179": [
     [
@@ -8349,7 +8349,7 @@ Object.assign(pixarArt,{
       "cu",
       "@sach"
     ],
-    "san-khau-nhac"
+    "chuan-muc-tin-hieu"
   ],
   "S130": [
     [
@@ -8359,7 +8359,7 @@ Object.assign(pixarArt,{
       "@la-ca-bon",
       "@nut-vong-bon"
     ],
-    "ao-sen"
+    "chuan-ao-tin-hieu-sang"
   ],
   "S131": [
     [
@@ -8369,7 +8369,7 @@ Object.assign(pixarArt,{
       "@the-nua-bon",
       "@the-nguyen-bon"
     ],
-    "san-khau-nhac"
+    "chuan-phong-nhip-2d"
   ],
   "S132": [
     [
@@ -8377,7 +8377,7 @@ Object.assign(pixarArt,{
       "rua",
       "@trong-nhac"
     ],
-    "san-khau-nhac"
+    "chuan-san-nhay-nhip"
   ],
   "S136": [
     [
@@ -8386,7 +8386,7 @@ Object.assign(pixarArt,{
       "@trong-tram-bon",
       "@trong-cao-bon"
     ],
-    "san-khau-nhac"
+    "chuan-phong-nhip-2d"
   ],
   "S165": [
     [
@@ -8815,7 +8815,7 @@ Object.assign(pixarArt,{
       "not-nhac",
       "@giot-mua-nam"
     ],
-    "ao-sen"
+    "chuan-mai-va-ao"
   ],
   "S123": [
     [
@@ -8823,7 +8823,7 @@ Object.assign(pixarArt,{
       "not-nhac",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-vuon-doi-vai"
   ],
   "S137": [
     [
@@ -8833,7 +8833,7 @@ Object.assign(pixarArt,{
       "@muc-trai-nam",
       "@muc-phai-nam"
     ],
-    "dong-co"
+    "chuan-trai-phai"
   ],
   "S138": [
     [
@@ -8842,7 +8842,7 @@ Object.assign(pixarArt,{
       "@giot-mua-nam",
       "@may-mua-nam"
     ],
-    "ao-sen"
+    "chuan-ao-giot-roi"
   ],
   "S139": [
     [
@@ -8852,7 +8852,7 @@ Object.assign(pixarArt,{
       "@doan-a-nam",
       "@doan-b-nam"
     ],
-    "lop-hoc"
+    "chuan-phong-nhip-2d"
   ],
   "S171": [
     [
@@ -9276,7 +9276,7 @@ Object.assign(pixarArt,{
       "@dich",
       "@bang-nhip-sau"
     ],
-    "dong-co"
+    "chuan-duong-tho-nhip"
   ],
   "S141": [
     [
@@ -9286,7 +9286,7 @@ Object.assign(pixarArt,{
       "@phim-hai-sau",
       "@nghi-sau"
     ],
-    "lop-hoc"
+    "chuan-phong-nhip-2d"
   ],
   "S142": [
     [
@@ -9296,7 +9296,7 @@ Object.assign(pixarArt,{
       "@tau-b-sau",
       "@tau-c-sau"
     ],
-    "bien-dao"
+    "chuan-cang-ba-lan"
   ],
   "S149": [
     [
@@ -9306,7 +9306,7 @@ Object.assign(pixarArt,{
       "@not-giua-sau",
       "@not-phai-sau"
     ],
-    "lop-hoc"
+    "chuan-so-do-cao-do"
   ],
   "S150": [
     [
@@ -9316,7 +9316,7 @@ Object.assign(pixarArt,{
       "@huong-bien-sau",
       "@phao-dich-sau"
     ],
-    "bien-dao"
+    "chuan-hai-trinh-dem"
   ],
   "S172": [
     [
