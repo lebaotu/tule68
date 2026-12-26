@@ -373,11 +373,11 @@ makeLesson("S389", {
     ],
     [
       145,
-      115
+      75
     ],
     [
       0,
-      110
+      75
     ],
     [
       95,
@@ -387,7 +387,7 @@ makeLesson("S389", {
   "upright": true,
   "sizes": [
     34,
-    28,
+    25,
     70,
     65
   ],
@@ -502,5 +502,27 @@ makeLesson("S389", {
       }
     ]
   },
-  "printCompact": true
+  "printCompact": true,
+  "varPositions": {
+    "Ngày": [
+      6,
+      6
+    ],
+    "Kho": [
+      115,
+      6
+    ],
+    "Nước A": [
+      225,
+      6
+    ],
+    "Nước B": [
+      6,
+      34
+    ],
+    "Còn sống": [
+      135,
+      34
+    ]
+  }
 });

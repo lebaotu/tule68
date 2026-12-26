@@ -694,5 +694,27 @@ makeLesson("S397", {
       125
     ]
   },
-  "printCompact": true
+  "printCompact": true,
+  "varPositions": {
+    "Nước": [
+      6,
+      6
+    ],
+    "Lượt": [
+      115,
+      6
+    ],
+    "Hao": [
+      225,
+      6
+    ],
+    "Hứng": [
+      6,
+      34
+    ],
+    "Tràn": [
+      115,
+      34
+    ]
+  }
 });
