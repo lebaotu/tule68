@@ -1,0 +1,105 @@
+# Rà phối cảnh 500 bài — nhóm 1 / checkpoint S001–S020 (26/12)
+Thầy Tú đã duyệt giữ nguyên nhân vật chibi; nền 2D đúng hoạt động, không cần đẹp cầu kỳ. Bản 500 gốc trên main edae7195 giữ nguyên. Đây là nhánh thử, chưa phát hành.
+
+## Kết quả rà hình và dữ liệu
+- S001: giữ nguyên nền mặt nước 2D và đường đi.
+- S002: sân trường 2D với bậc thang thật, giữ tọa độ và chuông.
+- S003: đồng cỏ, nhà đặt cạnh Thỏ, cùng mặt đất; đường ngang 130 và về đúng x=0.
+- S004: nền sơ đồ bờ/nước, trục y=0 rõ; vị trí đầu ở bờ, giữ phép đối xứng.
+- S005: hai nhân vật cùng hàng ngang, Thỏ đứng sát điểm đến thay vì bị đè.
+- S006: nền sân có một dốc thật (sprite), không chồng vào hình cầu trượt ảnh.
+- S007: lớp học có sàn phẳng; hai bạn đổi chỗ cùng hàng.
+- S008: sơ đồ quỹ đạo r=100 đúng tâm, bỏ nền thiên thể cạnh tranh.
+- S009: khe nước và hai bờ thật, cá hiển thị trước suối và nằm trong nước, không chắn dòng chân.
+- S010: vùng bay mở phía trên vườn.
+- S011: sân phẳng, hai chân và cờ cùng mặt đất, giữ bước 50.
+- S012: đường ngang y=40, trục đối xứng x=0, hai nhân vật đúng tầng bay.
+- S013: vườn nhìn phẳng, vật thể Hoa có hình hoa thật (variant riêng, không thay asset dùng chung).
+- S014: vỉa hè, đường ngang, trạm/robot trên vỉa hè; giữ x, quãng đi và nút Chạy.
+- S015: mặt nước kín vùng kéo, phao tròn riêng, thuyền hiển thị trước phao.
+- S016: ao 2D có bờ tại đúng chỗ Ếch xuất phát, cá bơi trong nước và lá đặt trên nước.
+- S017: sân nhìn từ trên, bóng tròn đúng nghĩa, vùng lăn không bị cảnh nền che; hai bạn giữ hình gốc.
+- S018: sân trường 2D, hai bạn tỏa ở cùng sàn.
+- S019: bản đồ đồi phẳng có lưới và đường đồng mức nhẹ, giữ nét gấp góc tọa độ.
+- S020: vùng bay mở, hình minh họa dùng phản chiếu ngang cho kiểu xoay left-right của Scratch, không lộn ngược Chim; không đổi direction/logic.
+Ghi chú: lớp hiển thị vật thể có thể thay đổi chỉ khi che sai nhân vật; bộ ảnh chibi gốc và kế hoạch nội dung giữ nguyên. 1 bài giữ, 19 bài chỉnh nền; không tuyên bố đã nghiệm thu đủ 50.
+
+## Tiếp theo S021–S050
+S021 vườn/hoa quỹ đạo; S022 đường có làn xe & vạch qua đường đúng tọa độ; S023 nước phẳng; S024 ao/lá; S025 sân bóng có tường/bounds; S026 ngã tư theo đúng điểm rẽ; S027 bản đồ phẳng hai đường; S028 vùng bay; S029 tam giác hoa nhìn từ trên; S030 bến tuyến đường; S031 sơ đồ mặt nước/bến; S032 ao lá trôi; S033 cung bóng/đỉnh và mặt đất; S034 bản đồ phố cấm; S035 đường tiếp sức; S036 trục tọa độ nghiêng; S037 hoa/cánh quanh tâm; S038 xe làn ngang; S039 dải nước hai bờ; S040 sóng và lá trên mặt nước; S041 sân chuyền; S042 sân trường top-down hình chữ nhật; S043 lưới tìm đường; S044 trục đối xứng; S045 vườn dạng bản đồ; S046 tuyến xe + trạm; S047 sơ đồ luồng nước; S048 ao/bến; S049 sân bóng gió và đường đất; S050 bản đồ đường đi. Đọc kịch bản và vùng thao tác của từng bài trước đổi; đây là đề xuất phân loại, không phải nghiệm thu.
+
+## Gate S001–S020 (10:34 ICT)
+- VM 20/20 đạt (S001–010, S011/014/015 và S012/013/016–020), 23 lỗi chủ đích lộ đúng.
+- GUI 20/20 có tương tác thực: S001 PASS; S002 dựng độc lập Blockly, chạm đích (100,58); S003–S010 8 ca click/sensor + đối chứng; S011 dựng Blockly, thử hai lần và lỗi; S012–016, S018–020 25 ca gesture + 8 lỗi GUI; S017 2 ca vuốt đối chứng, thử hai lần, lỗi GUI. Harness round_stage không phù hợp gesture S014/S015, đã kiểm đúng bằng stage_dot2 và tất cả đạt.
+- 80 trang A4 (40 sáng + 40 tối, đúng 20×2 phiếu mỗi chế độ) kiểm sau sửa renderer left-right; không thiếu mã, không vượt trang. Chưa in giấy thật/Windows.
+- Đã xem khung đầu/cuối 20/20; tất cả sprite nhân vật nguồn giữ nguyên (git diff không có đường dẫn nhan-vat).
+- Tiếp nhóm 1 S021–030, rồi 31–40 và 41–50. Chưa phát hành. Khi đủ 50, full regression 500, kiểm 200 A4 của nhóm 1, so diff và minh chứng, draft PR.
+
+## Rà hình S021–S050 (26/12)
+- S021: vườn phẳng, bông hoa có tâm và quỹ đạo bán kính 80 đúng tọa độ.
+- S022: đường ngang, vạch sang đường thật; nút Qua đường riêng ngoài làn xe để lần bấm thứ hai không bị xe che. Xe đi hết mới bước, giữ vị trí đích.
+- S023: toàn vùng nước, phao tròn chỉ cột x, cá điều chỉnh dòng trong nước.
+- S024: ao, các lá dọc hàng nhảy, lá đang thao tác có tạo hình sen riêng. Ếch ở trên lá, cá trong nước.
+- S025: sân phẳng hai tường tại x=±100. Sửa thứ tự sprite/names vốn gắn nhầm bóng và bạn đồng hành: người chọn hướng, bóng thật chạy và bật; bạn đón. Giữ phép đảo bước ngang, lỗi chủ đích và các kết quả tọa độ.
+- S026: ngã tư nhìn từ trên, cổng trường trên hai nhánh, xe đỗ đúng cổng và không chồng vào cả ngôi nhà.
+- S027: bản đồ phẳng, hai lối thật. Màu nét lấy từ VM (không vẽ minh họa khác kết quả).
+- S028: bầu trời và trục giao điểm (0,0), không có mặt đất bị bay vào.
+- S029: vườn phẳng, ba hoa là ba tâm thực, nét tam giác nối đúng.
+- S030: đường ngang, ba bến đúng x=-65,35,135; biển chọn bến riêng khỏi đường.
+- S031: vùng nước đủ khoảng kéo phao, hai bến thật và phao tròn.
+- S032: ao với bờ xuất phát bên trái, lá trôi qua nước.
+- S033: sơ đồ chiều cao và vạch độ cao, bóng tròn, hai bạn quan sát cùng sàn.
+- S034: đường phố dạng bản đồ, các ngã vào tuyến đường vòng đúng tọa độ, dời nút rô-bốt khỏi tuyến xe.
+- S035: đường tiếp sức và vùng chờ/chuyền tại x=0, cờ đi theo nhân vật thật.
+- S036: lưới tọa độ, đường chéo được vẽ bởi bút thật, không phải ảnh nền tĩnh.
+- S037: vườn phẳng, cánh/nhụy xoay thực; giữ tài nguyên cánh.
+- S038: xe trên đường, cờ đích gần làn; rô-bốt và bậc tốc độ tách vùng điều khiển.
+- S039: mặt nước và hai giới hạn động do Cá vẽ, không có bờ tĩnh sai khi kéo phao.
+- S040: lá trên ao, Ếch ở bờ, hai đường nhịp mảnh không che lá.
+- S041: sân chuyền có lối đổi chỗ, hai nền ngày/đêm đều cùng tọa độ.
+- S042: lưới sân trường, vùng kéo góc đúng x=0..140 y=20..100; nhà nằm trong cả sân nhỏ nhất.
+- S043: lưới bước 10 (phù hợp 20/30), dời/thu Đồng hồ để khỏi đè cờ.
+- S044: lưới đối xứng tâm, thu các đỉnh để dễ quan sát nét; giữ điều khiển kéo.
+- S045: vườn lưới đúng vùng bay; 3 bông có đúng 1/2/3 cánh, màu nhạt lên/đỏ sang phải. Thu và dời bộ hiển thị khỏi ong.
+- S046: tuyến xe ngang, ba trạm đúng x và Đồng hồ ngoài làn.
+- S047: sơ đồ mặt nước, giữ bảng mũi tên A/B/C là vật thể điều khiển thực.
+- S048: hai bờ đúng nơi Ếch bắt đầu/kết thúc, bảng lá bán trong suốt để thấy dấu chìm.
+- S049: đường mặt đất ngay dưới bóng, thẻ gió ở vùng trên và hai bạn ở cạnh sân.
+- S050: bản đồ lưới, giới hạn x±180/y±100, trường ở trên cổng, đường đi/về có màu nét VM thật.
+S001 giữ nguyên, S002–050 chỉnh nền. Không sửa ảnh nhân vật chibi. Không thay ngân hàng D1/A/M1, không đổi giao diện; main và bản 500 vẫn nguyên.
+
+## Gate nhóm 1, FINAL 50/500 — 11:35 ICT
+- 50/50 bài được kiểm cảnh đầu/kết quả, 1 giữ nền, 49 chỉnh. Mọi ảnh nguồn nhân vật chibi giữ nguyên. Scope chỉ kho Scratch.
+- 50/50 thực GUI Scratch: 20 từ checkpoint trước; S021–050 thực tế 30/30, 96 lượt gesture theo harness D2B + các ca tương tác tốt/đối chứng riêng S024/S033/S043, 30/30 lỗi cài sẵn bị phát hiện. S022 ban đầu thất bại ca bấm lại do vạch bị xe che; đã tách nút và test lại 3/3 + lỗi chủ đích. S025 đã sửa đúng vai trò sprite; S045 đã kiểm 3 loại hoa. Không hạ tiêu chí test.
+- Hồi quy bản cuối 500/500 VM, 7.477 điều kiện và 548 lỗi chủ đích; weak/repeated/quiet/failed rỗng, đối chiếu frame mở đầu 500/500, exit 0. Lần chạy trước cập nhật frame S043 giữa chừng bị lệch, bản cuối chạy lại toàn bộ đã qua.
+- 200/200 trang A4 ở nhóm 1 (100 sáng, 100 tối; phiếu HS/GV), mã và phần cuối/khung chữ không thiếu, không ra lề. Đã dựng 100 cảnh đầu/cuối từ dữ liệu VM. Chưa in giấy thật/Windows.
+- Checkpoint code f0e75f01dc2290154fc9263fdfaec966232d7244; tree f68ab92c39a80eccfca45825e2c459c6c69fcba6 (chỉ bổ sung báo cáo sau đó). Tiếp S051–S100; chưa phát hành.
+
+## Rà S051–S100, nhóm 2 — 26/12
+- S051: giữ nền 2D; Mầm lớn trên đồng cỏ và hai biểu tượng nắng/nước đúng vai.
+- S052: cảnh ngày/đêm riêng, Cú và Đèn đứng cùng gờ.
+- S053: sàn diễn phẳng, rèm lướt ngang; S054: đường đến trường dạng mặt bằng, giữ hai vị trí và lối đi.
+- S055: vườn phẳng để hai nhân vật đổi sắc và hướng; S056: sàn diễn vùng Cáo/bạn sau rèm.
+- S057: bản đồ hai ngả nối hai đích núi/biển; S058: cột nấc đếm ngược tại x=-145 và sàn diễn rô-bốt.
+- S059: bầu trời phía trên, bãi cỏ phía dưới cho Mai nhận thư, đường Chim bay giữ nguyên; S060: vùng bốn mùa trên mặt bằng, không đè ảnh nền.
+- S061: luống phẳng, hoa là vật thể nhỏ đúng nghĩa; S062: sàn đọc sách, sách được dời khỏi Cú để bấm dễ; S063: sân khấu chỉ có rèm thật che nhân vật.
+- S064: mặt biển/đáy biển 2D riêng, phao tròn ở mặt nước, cá luôn trong vùng nước; S065: nền vườn và dải cát ven biển, hai nhân vật trên đất.
+- S066: vùng vườn phẳng; S067: phòng đêm với ánh sáng thay đổi thật; S068: vùng sàn để hai bạn trò chuyện; S069: vùng đất nhìn từ trên, tay chạy trong mọi hướng, hoa khép/mở có hai hình tương ứng.
+- S070: đồng cỏ với bầu trời mở, giữ chuyển ngày/đêm thực; S071: lớp học giản lược, mặt nạ lớn rõ; S072: giữ nền dưới biển vì toàn bộ chuyển động nằm trong nước.
+- S073: ga dạng sơ đồ gồm làn xe và sân chờ, khách xuống rồi lên; S074: vùng đo độ cao/kích thước phẳng, không giả chân trời tĩnh; S075: phòng tối giản để tương tác đèn/cú.
+- S076: lớp học mặt bằng; S077: luống vườn; S078: sàn đọc sách; S079: sàn hóa trang; S080: giữ nền dưới biển vì Cá và Rùa đều ở trong nước.
+- S081: đường/làn xe y=-30, vùng người và hành lý phía dưới; S082: vùng bay/đồng cỏ đơn giản; S083: thư viện phẳng, bố trí vật đọc; S084: vùng lớp học để trao thư.
+- S085: luống tưới nước phẳng, hoa có hai dáng; S086: vùng đọc truyện; S087: vùng đạo diễn riêng và sàn hai diễn viên; S088: giữ đáy biển vì khung hoạt động phù hợp.
+- S089: sơ đồ ga với đường chờ/đích; S090: mặt bằng sân trường; S091: ba phòng có hành lang đúng đường đi Cú; S092: lớp học phẳng dành cho thẻ câu.
+- S093: vùng đất và lối đi, sổ ghi chuyển xuống dưới khỏi Mầm; S094: tủ truyện giản lược, ba đối tượng lựa chọn và sách không đè nhau.
+- S095: sân khấu và hai vùng điều khiển thời lượng/đồng hồ đã dời vào giữa, tránh cả bảng biến bên trái và danh sách Scratch bên phải. Không sửa logic vào vai; kiểm thời lượng thực.
+- S096: giữ nền dưới biển/thủy cung phù hợp; S097: ga với làn xe y=-110, khu chờ ở trên; S098: hai lớp gần/xa trên nền phẳng; S099: rạp bóng với vùng màn phía trên, điều khiển dưới; S100: lớp học mặt bằng, nút gửi/mã/trả tách khỏi nhân vật.
+Nhóm 2: 45 nền đã chỉnh; giữ 5 (S051, S072, S080, S088, S096). Cộng nhóm 1: 94 chỉnh/6 giữ trong 100 đã rà, không đổi bất kỳ ảnh nguồn chibi; các cơ chế, mã, mục tiêu, lỗi chủ đích giữ nguyên. Kho luôn có 500 bài. Chỉ sửa thư mục kho Scratch; A/M1/D1 và giao diện ngoài giữ nguyên.
+
+### Nghiệm thu mốc 100
+- Toàn nhóm S051–S100: 50/50 đã kiểm cảnh mở/kết quả thực, giữ 5 nền, sửa 45. Đã xem 100 khung qua trình dựng VM. Chỉ thay phong nền và các đối tượng/chỗ đứng cần để tương tác rõ ràng. S059/S070 có cảnh đêm trăng thật, không để mặt trời tối màu trong cảnh kể đêm.
+- 50/50 thực GUI Scratch, 10 kiểm S051–060 và 40 bài S061–100; 117 lượt gesture harness (có 1 lượt S070 ban đầu) + ca độc lập và rerun. Tất cả 50 bản lỗi cài sẵn được phân biệt với bản đúng bằng tương tác thật. S059 dựng khối Blockly và thử thư đi, lời hồi âm, cờ xanh.
+- S070 harness mặc định bỏ lỡ trạng thái ngắn khi bơm nhiều bước. Chạy GUI độc lập không bơm bước VM: bấm Cửa trăng, đọc [back=2,sách=1,Bận=1], bấm lần nữa trong lúc bận vẫn chỉ một lần kể; đến bình minh [1,2,0], mở lượt mới/flag; bản lỗi [2,2,0] không sáng. Pass lại sau khi đổi cảnh trăng riêng. Không thay thuật toán/hạ tiêu chí.
+- S095 phát hiện đồng hồ bị danh sách Scratch che trên sân khấu thật, chuyển vào vùng giữa và thu nhỏ, tránh bảng biến/danh sách. Cả 4 gesture đạt, thứ tự vai và thời lượng thật (1.01/2/2.02s; 1.02/1.02/1.03s; 3.01/3.0/1.02s), bản lỗi bị phát hiện; rerun lần hai cũng đạt. Các trường hợp có chỉnh tĩnh S061/062/064/066/069/077/085/087/093/094/095 đã kiểm lại.
+- 400/400 trang A4 (100 bài × HS/GV × sáng/tối), nhóm 1 và nhóm 2 mỗi chế độ 100 trang; mã bài/phần cuối phiếu/kích thước A4/vùng chữ kiểm bằng PDF thực. Không kiểm máy in giấy thật/Windows.
+- Bản kỹ thuật chuẩn bị phát hành: code d0a1435e86f036616ea5a70a5ccaca9b9b7549bd tree dd52a3747a6728a51d30d76df11476180c730f33. Chỉ bổ sung báo cáo sau code. Giữ toàn bộ bản đã phát hành, không giảm 500 bài.
+- Hồi quy final sau sửa đêm và S095: 500/500 VM, 7.477 điều kiện, 548 lỗi chủ đích, weak/repeated/quiet/failed đều rỗng, kiểm frame mở đầu đầy đủ, exit 0. Gate kỹ thuật 100/100 đạt.

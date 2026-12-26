@@ -1,6 +1,6 @@
 makeLesson('S005', {
   scripts: [
-    [0, ['flag'], ['set', 'Bước', 0], ['go', -100, 0], ['say', 'Bấm Rùa']],
+    [0, ['flag'], ['set', 'Bước', 0], ['go', -100, -75], ['say', 'Bấm Rùa']],
     [
       0,
       ['click'],
@@ -28,8 +28,8 @@ makeLesson('S005', {
   tests: { Bước: '50', x: '50' },
   hint: 'Giảm tốc:Bắt đầu từ 50 rồi trừ dần.',
   positions: [
-    [0, -10],
-    [50, -74],
+    [-100, -75],
+    [110, -75],
   ],
   sizes: [27, 25],
   layers: [2, 1],

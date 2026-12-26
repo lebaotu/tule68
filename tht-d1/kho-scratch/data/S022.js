@@ -182,7 +182,7 @@ makeLesson("S022", {
     ],
     [
       0,
-      -90
+      35
     ]
   ],
   "upright": true,

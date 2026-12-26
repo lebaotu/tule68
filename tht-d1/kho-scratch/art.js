@@ -314,24 +314,24 @@ function illustrate(p, i, v) {
 // Bộ đồ họa Pixar 3D chibi ghép theo bảng 90 bài (do-hoa/BANG_DO_HOA_90_BAI.md).
 // Mười bài mẫu S001...S451 không có trong bảng nên giữ nguyên hình gốc.
 const pixarArt = {
-  S002: [['ban-nho', '@bac', '@co'], 'san-truong'],
-  S003: [['tho', '@nha'], 'dong-co'],
-  S004: [['ban-dong-hanh', '@moc'], 'bo-song'],
-  S005: [['rua', 'tho'], 'duong-pho'],
-  S006: [['ban-nho', '@doc'], 'san-choi'],
-  S007: [['ban-nho', 'ban-dong-hanh'], 'lop-hoc'],
-  S008: [['chim-se', 'mat-troi', '@dau'], 'vu-tru'],
-  S009: [['ech', 'ca', '@suoi'], 'nui-rung'],
-  S010: [['ong', 'buom', '@moc'], 'khu-vuon'],
-  S052: [['cu', 'den'], 'thanh-pho-dem'],
-  S053: [['ban-dong-hanh', '@rem-do'], 'san-khau-nhac'],
-  S054: [['ban-nho', 'ban-dong-hanh'], 'duong-den-truong'],
-  S055: [['buom', 'ong'], 'khu-vuon'],
-  S056: [['cao', 'ban-dong-hanh', '@rem-do'], 'san-khau-nhac'],
-  S057: [['ban-nho', '@chon2', '@chon6', '@nui', '@bien'], 'nui-rung'],
-  S058: [['ro-bot-nho', 'chuong', '@dau'], 'san-khau-nhac'],
-  S059: [['chim-se', 'ban-dong-hanh', '@thu'], 'dong-co'],
-  S060: [['ban-nho', 'ban-dong-hanh', '@mua'], 'khu-vuon'],
+  S002: [['ban-nho', '@bac', '@co'], 'chuan-san-truong'],
+  S003: [['tho', '@nha'], 'chuan-dong-co'],
+  S004: [['ban-dong-hanh', '@moc'], 'chuan-guong-ngang'],
+  S005: [['rua', 'tho'], 'chuan-via-he'],
+  S006: [['ban-nho', '@doc'], 'chuan-san-truot'],
+  S007: [['ban-nho', 'ban-dong-hanh'], 'chuan-lop-hoc'],
+  S008: [['chim-se', 'mat-troi', '@dau'], 'chuan-quy-dao'],
+  S009: [['ech', 'ca', '@suoi'], 'chuan-suoi'],
+  S010: [['ong', 'buom', '@moc'], 'chuan-vuon-bay'],
+  S052: [['cu', 'den'], "chuan-cu-ngay", "chuan-cu-dem"],
+  S053: [['ban-dong-hanh', '@rem-do'], "chuan-san-dien"],
+  S054: [['ban-nho', 'ban-dong-hanh'], "chuan-loi-moi"],
+  S055: [['buom', 'ong'], "chuan-vuon-phang"],
+  S056: [['cao', 'ban-dong-hanh', '@rem-do'], "chuan-san-bi-mat"],
+  S057: [['ban-nho', '@chon2', '@chon6', '@nui', '@bien'], "chuan-nga-chuyen"],
+  S058: [['ro-bot-nho', 'chuong', '@dau'], "chuan-dem-nguoc"],
+  S059: [['chim-se', 'ban-dong-hanh', '@thu'], "chuan-thu-dong-co", "chuan-thu-dong-co-dem"],
+  S060: [['ban-nho', 'ban-dong-hanh', '@mua'], "chuan-bon-mua"],
   S102: [['chuong', 'not-nhac'], 'san-khau-nhac'],
   S103: [['ban-dong-hanh', 'not-nhac'], 'san-khau-nhac'],
   S104: [['ro-bot-nho', 'not-nhac'], 'lop-hoc'],
@@ -410,13 +410,17 @@ const pixarPoses = ['1-dung-vay', '2-buoc', '3-nhay-vui'];
 function standIn(c) {
   return typeof standIns !== 'undefined' ? standIns[c] : undefined;
 }
+// Project-specific visual variants retain the planned semantic object and do not change shared assets.
+const sceneObjectVariants = {S061: {"@hoa":"@hoa-no-khop"}, S069: {"@hoa":"@hoa-no-khop"}, S085: {"@hoa":"@hoa-no-khop"}, S064: {"@phao":"@phao-tron-khop"}, S015: {"@phao":"@phao-tron-khop"}, S013: {"@hoa":"@hoa-tron-khop"}, S017: {"@bong":"@bong-tron-khop"}, S021: {"@hoa":"@hoa-tron-khop"}, S022: {"@dich":"@vach-qua-pho-khop"}, S026: {"@truong":"@cong-truong-khop"}, S023: {"@phao":"@phao-tron-khop"}, S024: {"@la":"@la-sen-khop"}, S025: {"@bong":"@bong-tron-khop"}, S029: {"@hoa":"@hoa-tron-khop","@hoa-phai-bon":"@hoa-tron-khop","@hoa-tren-bon":"@hoa-tron-khop"}, S031: {"@phao":"@phao-tron-khop"}, S033: {"@bong":"@bong-tron-khop"}, S039: {"@phao":"@phao-tron-khop","@phao-duoi":"@phao-tron-khop"}, S045: {"@hoa":"@hoa-ma-canh-khop"}};
+function sceneObjectCode(p,c) { return sceneObjectVariants[p.id]?.[c] || c; }
 function pixarPaths(p) {
   const row = pixarArt[p.id];
   if (!row) return null;
   return {
     stage: 'do-hoa/pixar3d/phong-nen/' + row[1] + '.svg',
     alternate: row[2] ? 'do-hoa/pixar3d/phong-nen/' + row[2] + '.svg' : null,
-    actors: row[0].map((c) => {
+    actors: row[0].map((original) => {
+      const c = sceneObjectCode(p,original);
       const made = objects[c];
       const temp = !made && standIn(c);
       const obj = made || temp;
@@ -488,7 +492,8 @@ function pixarCostume(p, actor, pose) {
 }
 function prop(p, i) {
   const code = p.n ? pixarArt[p.id]?.[0][i] : arts[p.index][i];
-  return objects[code] || standIn(code);
+  const visual = sceneObjectCode(p,code);
+  return objects[visual] || standIn(visual);
 }
 for (const [code, obj] of Object.entries(objects)) {
   obj.poses.forEach((art, i) => {

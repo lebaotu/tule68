@@ -211,7 +211,7 @@ makeLesson("S025", {
       ],
       [
         "go",
-        -60,
+        65,
         30
       ]
     ]
@@ -267,7 +267,7 @@ makeLesson("S025", {
       0
     ],
     [
-      -60,
+      65,
       30
     ],
     [
@@ -278,13 +278,13 @@ makeLesson("S025", {
   "upright": true,
   "sizes": [
     36,
-    48,
-    36
+    28,
+    48
   ],
   "layers": [
     2,
-    3,
-    1
+    1,
+    3
   ],
   "round": {
     "mode": "gesture",

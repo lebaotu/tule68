@@ -3,7 +3,7 @@ makeLesson('S004', {
     [
       0,
       ['flag'],
-      ['go', 0, 0],
+      ['go', -100, 60],
       ['say', 'Chạm và giữ mốc vàng'],
       ['wait', 2],
       ['say', ''],
@@ -27,7 +27,7 @@ makeLesson('S004', {
   tests: { x: '100', y: '-60' },
   hint: 'Soi dọc:Đảo dấu x.',
   positions: [
-    [0, -10],
+    [-100, 60],
     [100, 60],
   ],
   sizes: [27, 140],

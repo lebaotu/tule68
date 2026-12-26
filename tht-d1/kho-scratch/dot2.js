@@ -1143,8 +1143,8 @@ const dotTwoLessons = [
     "goal": "Chọn hướng bóng, chạm tường thì đổi riêng chiều ngang.",
     "actors": [
       "Bạn nhỏ",
-      "Bóng",
-      "Bạn đồng hành"
+      "Bạn đồng hành",
+      "Bóng"
     ],
     "color": false,
     "control": "Chọn hướng bóng"
@@ -2177,7 +2177,7 @@ Object.assign(pixarArt, {
       "rua",
       "@co"
     ],
-    "san-truong"
+    "chuan-san-truong"
   ],
   "S017": [
     [
@@ -2185,7 +2185,7 @@ Object.assign(pixarArt, {
       "ban-nho",
       "ban-dong-hanh"
     ],
-    "san-choi"
+    "chuan-san-phang"
   ],
   "S024": [
     [
@@ -2193,7 +2193,7 @@ Object.assign(pixarArt, {
       "ca",
       "@la"
     ],
-    "ao-sen"
+    "chuan-ao-buoc"
   ],
   "S033": [
     [
@@ -2202,7 +2202,7 @@ Object.assign(pixarArt, {
       "ban-dong-hanh",
       "the-so"
     ],
-    "san-choi"
+    "chuan-do-cao"
   ],
   "S043": [
     [
@@ -2212,7 +2212,7 @@ Object.assign(pixarArt, {
       "dong-ho",
       "@co"
     ],
-    "san-truong"
+    "chuan-luoi-tim-duong"
   ],
   "S061": [
     [
@@ -2221,7 +2221,7 @@ Object.assign(pixarArt, {
       "@nuoc",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-vuon-uom"
   ],
   "S067": [
     [
@@ -2229,7 +2229,7 @@ Object.assign(pixarArt, {
       "cu",
       "@dem"
     ],
-    "thanh-pho-dem"
+    "chuan-den-dem"
   ],
   "S074": [
     [
@@ -2237,7 +2237,7 @@ Object.assign(pixarArt, {
       "buom",
       "@moc"
     ],
-    "dong-co"
+    "chuan-chan-troi"
   ],
   "S083": [
     [
@@ -2246,7 +2246,7 @@ Object.assign(pixarArt, {
       "ban-nho",
       "@sach"
     ],
-    "thu-vien"
+    "chuan-thu-vien-phang"
   ],
   "S093": [
     [
@@ -2256,7 +2256,7 @@ Object.assign(pixarArt, {
       "the-so",
       "@sach"
     ],
-    "trang-trai"
+    "chuan-vuon-nhat-ky"
   ],
   "S111": [
     [
@@ -2608,7 +2608,7 @@ Object.assign(pixarArt, {
       "buom",
       "@moc"
     ],
-    "san-choi"
+    "chuan-guong-doc-bay"
   ],
   "S018": [
     [
@@ -2616,15 +2616,15 @@ Object.assign(pixarArt, {
       "ban-dong-hanh",
       "@truong"
     ],
-    "san-truong"
+    "chuan-san-truong"
   ],
   "S025": [
     [
       "ban-nho",
-      "@bong",
-      "ban-dong-hanh"
+      "ban-dong-hanh",
+      "@bong"
     ],
-    "san-choi"
+    "chuan-tuong-bong"
   ],
   "S034": [
     [
@@ -2633,7 +2633,7 @@ Object.assign(pixarArt, {
       "the-so",
       "@moc"
     ],
-    "duong-pho"
+    "chuan-pho-vong"
   ],
   "S044": [
     [
@@ -2643,7 +2643,7 @@ Object.assign(pixarArt, {
       "dong-ho",
       "@moc"
     ],
-    "phong-thi-nghiem"
+    "chuan-guong-luoi"
   ],
   "S062": [
     [
@@ -2651,7 +2651,7 @@ Object.assign(pixarArt, {
       "ban-nho",
       "@sach"
     ],
-    "thu-vien"
+    "chuan-thu-vien-phang"
   ],
   "S068": [
     [
@@ -2659,7 +2659,7 @@ Object.assign(pixarArt, {
       "ban-dong-hanh",
       "@thu"
     ],
-    "lop-hoc"
+    "chuan-lop-phang-cao"
   ],
   "S075": [
     [
@@ -2667,7 +2667,7 @@ Object.assign(pixarArt, {
       "cu",
       "@dem"
     ],
-    "thanh-pho-dem"
+    "chuan-den-dem"
   ],
   "S084": [
     [
@@ -2676,7 +2676,7 @@ Object.assign(pixarArt, {
       "the-so",
       "@thu"
     ],
-    "lop-hoc"
+    "chuan-lop-phang-cao"
   ],
   "S094": [
     [
@@ -2686,7 +2686,7 @@ Object.assign(pixarArt, {
       "the-so",
       "@sach"
     ],
-    "thu-vien"
+    "chuan-thu-vien-phang"
   ],
   "S112": [
     [
