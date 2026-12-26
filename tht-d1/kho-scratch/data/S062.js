@@ -103,14 +103,14 @@ makeLesson("S062", {
     ],
     [
       0,
-      -30
+      -105
     ]
   ],
   "upright": true,
   "sizes": [
     36,
     36,
-    45
+    65
   ],
   "layers": [
     3,

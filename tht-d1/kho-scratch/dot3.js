@@ -6,6 +6,7 @@ newStandIns["@la-sen-khop"] = {"w": 96, "h": 52, "dir": "dot-3", "poses": ["<svg
 newStandIns["@vach-qua-pho-khop"] = {"w": 180, "h": 96, "dir": "dot-3", "poses": ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"96\" viewBox=\"0 0 180 96\"><rect x=\"3\" y=\"3\" width=\"174\" height=\"90\" rx=\"12\" fill=\"#e7f3ce\" stroke=\"#4f745e\" stroke-width=\"5\"/><circle cx=\"25\" cy=\"48\" r=\"12\" fill=\"#55a46e\"/><text x=\"100\" y=\"54\" font-family=\"sans-serif\" font-size=\"21\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#315446\">QUA ĐƯỜNG</text></svg>"]};
 newStandIns["@cong-truong-khop"] = {"w": 132, "h": 116, "dir": "dot-3", "poses": ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"132\" height=\"116\" viewBox=\"0 0 132 116\"><rect x=\"4\" y=\"4\" width=\"124\" height=\"29\" rx=\"4\" fill=\"#ead2a2\" stroke=\"#797960\" stroke-width=\"3\"/><path d=\"M7 33V108H21V33M111 33V108H125V33\" fill=\"#e6c18c\" stroke=\"#797960\" stroke-width=\"3\"/><text x=\"66\" y=\"24\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#36495b\">TRƯỜNG</text><path d=\"M25 101H107\" stroke=\"#f9eee0\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/></svg>"]};
 newStandIns["@hoa-ma-canh-khop"] = {"w": 80, "h": 80, "dir": "dot-3", "poses": ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><ellipse cx=\"40\" cy=\"18\" rx=\"13\" ry=\"19\" transform=\"rotate(0.0 40 40)\" fill=\"#ffe4a0\" stroke=\"#965f4b\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#edc969\" stroke=\"#965f4b\" stroke-width=\"2\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><ellipse cx=\"40\" cy=\"18\" rx=\"13\" ry=\"19\" transform=\"rotate(0.0 40 40)\" fill=\"#e66d76\" stroke=\"#965f4b\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"18\" rx=\"13\" ry=\"19\" transform=\"rotate(180.0 40 40)\" fill=\"#e66d76\" stroke=\"#965f4b\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#edc969\" stroke=\"#965f4b\" stroke-width=\"2\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><ellipse cx=\"40\" cy=\"18\" rx=\"13\" ry=\"19\" transform=\"rotate(0.0 40 40)\" fill=\"#ffe4a0\" stroke=\"#965f4b\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"18\" rx=\"13\" ry=\"19\" transform=\"rotate(120.0 40 40)\" fill=\"#ffe4a0\" stroke=\"#965f4b\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"18\" rx=\"13\" ry=\"19\" transform=\"rotate(240.0 40 40)\" fill=\"#ffe4a0\" stroke=\"#965f4b\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"#edc969\" stroke=\"#965f4b\" stroke-width=\"2\"/></svg>"]};
+newStandIns["@hoa-no-khop"] = {"w": 80, "h": 80, "dir": "dot-3", "poses": ["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><path d=\"M40 41V75M40 61Q57 49 62 61Q50 69 40 66M40 63Q24 53 18 65Q30 73 40 69\" stroke=\"#4b8355\" stroke-width=\"4\" fill=\"#86b66a\"/><path d=\"M40 43Q18 33 29 13Q40 18 44 7Q59 16 54 34Q49 42 40 43Z\" fill=\"#e68ca4\" stroke=\"#b77787\" stroke-width=\"2\"/></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"80\" height=\"80\" viewBox=\"0 0 80 80\"><path d=\"M40 41V75M40 61Q57 49 62 61Q50 69 40 66M40 63Q24 53 18 65Q30 73 40 69\" stroke=\"#4b8355\" stroke-width=\"4\" fill=\"#86b66a\"/><ellipse cx=\"40\" cy=\"19\" rx=\"10\" ry=\"15\" transform=\"rotate(0 40 32)\" fill=\"#f7a6bb\" stroke=\"#b77787\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"19\" rx=\"10\" ry=\"15\" transform=\"rotate(60 40 32)\" fill=\"#f7a6bb\" stroke=\"#b77787\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"19\" rx=\"10\" ry=\"15\" transform=\"rotate(120 40 32)\" fill=\"#f7a6bb\" stroke=\"#b77787\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"19\" rx=\"10\" ry=\"15\" transform=\"rotate(180 40 32)\" fill=\"#f7a6bb\" stroke=\"#b77787\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"19\" rx=\"10\" ry=\"15\" transform=\"rotate(240 40 32)\" fill=\"#f7a6bb\" stroke=\"#b77787\" stroke-width=\"2\"/><ellipse cx=\"40\" cy=\"19\" rx=\"10\" ry=\"15\" transform=\"rotate(300 40 32)\" fill=\"#f7a6bb\" stroke=\"#b77787\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"32\" r=\"11\" fill=\"#f9d778\" stroke=\"#b67a52\" stroke-width=\"2\"/></svg>"]};
 Object.assign(standIns,newStandIns);
 for(const [code,obj] of Object.entries(newStandIns))obj.poses.forEach((svg,i)=>{pixarCache["do-hoa/pixar3d/"+obj.dir+"/"+code.slice(1)+"-"+(i+1)+".svg"]=svg;});
 const expansionLessons=[
@@ -6973,7 +6974,7 @@ Object.assign(pixarArt,{
       "cao",
       "@rem"
     ],
-    "san-khau-nhac"
+    "chuan-san-dien"
   ],
   "S069": [
     [
@@ -6981,7 +6982,7 @@ Object.assign(pixarArt,{
       "ban-nho",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-vuon-uom"
   ],
   "S076": [
     [
@@ -6989,7 +6990,7 @@ Object.assign(pixarArt,{
       "ban-dong-hanh",
       "@thu"
     ],
-    "lop-hoc"
+    "chuan-lop-phang-cao"
   ],
   "S085": [
     [
@@ -6998,7 +6999,7 @@ Object.assign(pixarArt,{
       "@nuoc",
       "@hoa"
     ],
-    "khu-vuon"
+    "chuan-vuon-uom"
   ],
   "S095": [
     [
@@ -7008,7 +7009,7 @@ Object.assign(pixarArt,{
       "dong-ho",
       "@rem"
     ],
-    "san-khau-nhac"
+    "chuan-san-dien"
   ],
   "S113": [
     [
@@ -7416,7 +7417,7 @@ Object.assign(pixarArt,{
       "ro-bot-nho",
       "@sach"
     ],
-    "lop-hoc"
+    "chuan-thu-vien-phang"
   ],
   "S087": [
     [
@@ -7425,7 +7426,7 @@ Object.assign(pixarArt,{
       "ban-nho",
       "@na"
     ],
-    "san-khau-nhac"
+    "chuan-vai-dien"
   ],
   "S088": [
     [
@@ -7455,7 +7456,7 @@ Object.assign(pixarArt,{
       "ro-bot-nho",
       "@tram"
     ],
-    "nha-ga"
+    "chuan-ga-mua"
   ],
   "S114": [
     [
@@ -7862,7 +7863,7 @@ Object.assign(pixarArt,{
       "@nuoc",
       "@hoa-nu"
     ],
-    "dong-co"
+    "chuan-vuon-uom"
   ],
   "S078": [
     [
@@ -7870,7 +7871,7 @@ Object.assign(pixarArt,{
       "ban-nho",
       "@sach"
     ],
-    "lop-hoc"
+    "chuan-thu-vien-phang"
   ],
   "S089": [
     [
@@ -7879,7 +7880,7 @@ Object.assign(pixarArt,{
       "@tram-cho",
       "@ga"
     ],
-    "nha-ga"
+    "chuan-ga-cho"
   ],
   "S090": [
     [
@@ -7888,7 +7889,7 @@ Object.assign(pixarArt,{
       "@thu",
       "@co"
     ],
-    "san-truong"
+    "chuan-san-ke-chuyen"
   ],
   "S091": [
     [
@@ -7898,7 +7899,7 @@ Object.assign(pixarArt,{
       "@den-phong-b",
       "@den-phong-c"
     ],
-    "lop-hoc"
+    "chuan-ba-phong"
   ],
   "S115": [
     [
@@ -8304,8 +8305,7 @@ Object.assign(pixarArt,{
       "rua",
       "@phao"
     ],
-    "bien-dao",
-    "duoi-bien"
+    "chuan-mat-bien", "chuan-day-bien"
   ],
   "S065": [
     [
@@ -8313,8 +8313,7 @@ Object.assign(pixarArt,{
       "ro-bot-nho",
       "@ve-hai-mat"
     ],
-    "nui-rung",
-    "bien-dao"
+    "chuan-ve-vuon", "chuan-ve-bien"
   ],
   "S070": [
     [
@@ -8323,7 +8322,7 @@ Object.assign(pixarArt,{
       "@sach",
       "@dem"
     ],
-    "dong-co"
+    "chuan-chuyen-dem"
   ],
   "S079": [
     [
@@ -8331,7 +8330,7 @@ Object.assign(pixarArt,{
       "cao",
       "@na"
     ],
-    "san-khau-nhac"
+    "chuan-san-dien"
   ],
   "S092": [
     [
@@ -8342,7 +8341,7 @@ Object.assign(pixarArt,{
       "@cau-nam",
       "@cau-dai-tu"
     ],
-    "lop-hoc"
+    "chuan-lop-phang-cao"
   ],
   "S121": [
     [
@@ -8779,7 +8778,7 @@ Object.assign(pixarArt,{
       "xe-nho",
       "@hanh-ly-nam"
     ],
-    "duong-pho"
+    "chuan-hanh-ly"
   ],
   "S082": [
     [
@@ -8787,7 +8786,7 @@ Object.assign(pixarArt,{
       "buom",
       "@moc-suong-nam"
     ],
-    "dong-co"
+    "chuan-suong"
   ],
   "S098": [
     [
@@ -8797,7 +8796,7 @@ Object.assign(pixarArt,{
       "@da-nam",
       "@bui-nam"
     ],
-    "dong-co"
+    "chuan-chieu-sau"
   ],
   "S099": [
     [
@@ -8808,7 +8807,7 @@ Object.assign(pixarArt,{
       "@mau-nam",
       "@vien-nam"
     ],
-    "lop-hoc"
+    "chuan-rap-bong"
   ],
   "S122": [
     [
@@ -9231,7 +9230,7 @@ Object.assign(pixarArt,{
       "chim-se",
       "@hoa-canh-sau"
     ],
-    "khu-vuon"
+    "chuan-vuon-uom"
   ],
   "S071": [
     [
@@ -9239,7 +9238,7 @@ Object.assign(pixarArt,{
       "ban-dong-hanh",
       "@mat-na-sau"
     ],
-    "lop-hoc"
+    "chuan-lop-phang-cao"
   ],
   "S072": [
     [
@@ -9257,7 +9256,7 @@ Object.assign(pixarArt,{
       "@khach-cu-sau",
       "@cua-ga-sau"
     ],
-    "duong-pho"
+    "chuan-ga-cua"
   ],
   "S100": [
     [
@@ -9268,7 +9267,7 @@ Object.assign(pixarArt,{
       "@ma-thu-sau",
       "@tra-thu-sau"
     ],
-    "lop-hoc"
+    "chuan-lop-phang-cao"
   ],
   "S140": [
     [
