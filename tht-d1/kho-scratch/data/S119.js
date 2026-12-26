@@ -189,7 +189,7 @@ makeLesson("S119", {
     ],
     [
       0,
-      140
+      110
     ]
   ],
   "upright": true,

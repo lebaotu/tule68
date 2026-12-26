@@ -740,9 +740,9 @@ th,
   #paper .compact-solution .stack { margin-bottom:.6mm; }
   #paper .compact-solution .block { padding:.08mm .6mm; line-height:1.04; }
   #paper .compact-solution .inner { margin:.3mm 0 0 1.5mm; }
-  /* S300 riêng: giữ hai cột và đủ gợi ý trên đúng 1 trang GV. */
-  #paper .lesson-s300 .compact-solution { font-size:7.8pt; }
-  #paper .lesson-s300 .compact-solution .stack { margin-bottom:.35mm; }
-  #paper .lesson-s300 .compact-solution .block { padding:.04mm .55mm; line-height:1.01; }
-  #paper .lesson-s300 .compact-solution .inner { margin:.2mm 0 0 1.4mm; }
+  /* S196, S300: giữ hai cột và đủ gợi ý trên đúng 1 trang GV. */
+  #paper .lesson-s196 .compact-solution, #paper .lesson-s300 .compact-solution { font-size:7.8pt; }
+  #paper .lesson-s196 .compact-solution, #paper .lesson-s300 .compact-solution .stack { margin-bottom:.35mm; }
+  #paper .lesson-s196 .compact-solution, #paper .lesson-s300 .compact-solution .block { padding:.04mm .55mm; line-height:1.01; }
+  #paper .lesson-s196 .compact-solution, #paper .lesson-s300 .compact-solution .inner { margin:.2mm 0 0 1.4mm; }
 }

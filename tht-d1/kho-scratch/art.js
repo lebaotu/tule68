@@ -332,24 +332,24 @@ const pixarArt = {
   S058: [['ro-bot-nho', 'chuong', '@dau'], "chuan-dem-nguoc"],
   S059: [['chim-se', 'ban-dong-hanh', '@thu'], "chuan-thu-dong-co", "chuan-thu-dong-co-dem"],
   S060: [['ban-nho', 'ban-dong-hanh', '@mua'], "chuan-bon-mua"],
-  S102: [['chuong', 'not-nhac'], 'san-khau-nhac'],
-  S103: [['ban-dong-hanh', 'not-nhac'], 'san-khau-nhac'],
-  S104: [['ro-bot-nho', 'not-nhac'], 'lop-hoc'],
-  S105: [['chim-se', 'not-nhac'], 'san-khau-nhac'],
-  S106: [['ban-nho', '@moc'], 'phong-nhac'],
-  S107: [['ban-nho', 'ban-dong-hanh'], 'san-khau-nhac'],
-  S108: [['ong', 'not-nhac', '@dau'], 'khu-vuon'],
-  S109: [['buom', 'not-nhac', '@moc'], 'dong-co'],
-  S110: [['cu', 'not-nhac', '@dau'], 'thu-vien'],
-  S152: [['but-ve', '@moc', 'vien-ngoc'], 'bang-lop-hoc'],
-  S153: [['xe-nho', 'ban-nho'], 'duong-pho'],
-  S154: [['but-ve', '@dau'], 'bang-lop-hoc'],
-  S155: [['gio-sao', 'vien-ngoc'], 'vu-tru'],
-  S156: [['rua', 'cu'], 'bai-bien'],
-  S157: [['ban-nho', 'cu'], 'duong-pho'],
-  S158: [['ong', 'cu', '@dau'], 'khu-vuon'],
-  S159: [['tho', 'cu', '@dau'], 'nui-rung'],
-  S160: [['ro-bot-nho', 'cu', '@dau'], 'phong-thi-nghiem'],
+  S102: [['chuong', 'not-nhac'], "chuan-chuong-goi"],
+  S103: [['ban-dong-hanh', 'not-nhac'], "chuan-cot-cao-do"],
+  S104: [['ro-bot-nho', 'not-nhac'], "chuan-phong-nhip-2d"],
+  S105: [['chim-se', 'not-nhac'], "chuan-cot-cao-do"],
+  S106: [['ban-nho', '@moc'], "chuan-phong-nhip-2d"],
+  S107: [['ban-nho', 'ban-dong-hanh'], "chuan-doi-dap-2d"],
+  S108: [['ong', 'not-nhac', '@dau'], "chuan-vuon-nhip-cao"],
+  S109: [['buom', 'not-nhac', '@moc'], "chuan-moc-cao-do"],
+  S110: [['cu', 'not-nhac', '@dau'], "chuan-doc-nhip"],
+  S152: [['but-ve', '@moc', 'vien-ngoc'], "chuan-giay-ve-trang"],
+  S153: [['xe-nho', 'ban-nho'], "chuan-duong-ve-doc"],
+  S154: [['but-ve', '@dau'], "chuan-giay-ve-trang"],
+  S155: [['gio-sao', 'vien-ngoc'], "chuan-giay-ve-sao"],
+  S156: [['rua', 'cu'], "chuan-giay-ve-cham"],
+  S157: [['ban-nho', 'cu'], "chuan-giay-ve-trang"],
+  S158: [['ong', 'cu', '@dau'], "chuan-giay-ve-thien-nhien"],
+  S159: [['tho', 'cu', '@dau'], "chuan-giay-ve-cham"],
+  S160: [['ro-bot-nho', 'cu', '@dau'], "chuan-giay-ve-toa-do"],
   S202: [['@keo-do', '@chon10', '@chon6', 'ban-nho', 'ban-dong-hanh'], 'cho-que'],
   S203: [['dong-ho', '@chon2', '@chon6'], 'lop-hoc'],
   S204: [['@to-bon', '@chon9', '@chon6', 'tho'], 'trang-trai'],
@@ -411,7 +411,7 @@ function standIn(c) {
   return typeof standIns !== 'undefined' ? standIns[c] : undefined;
 }
 // Project-specific visual variants retain the planned semantic object and do not change shared assets.
-const sceneObjectVariants = {S061: {"@hoa":"@hoa-no-khop"}, S069: {"@hoa":"@hoa-no-khop"}, S085: {"@hoa":"@hoa-no-khop"}, S064: {"@phao":"@phao-tron-khop"}, S015: {"@phao":"@phao-tron-khop"}, S013: {"@hoa":"@hoa-tron-khop"}, S017: {"@bong":"@bong-tron-khop"}, S021: {"@hoa":"@hoa-tron-khop"}, S022: {"@dich":"@vach-qua-pho-khop"}, S026: {"@truong":"@cong-truong-khop"}, S023: {"@phao":"@phao-tron-khop"}, S024: {"@la":"@la-sen-khop"}, S025: {"@bong":"@bong-tron-khop"}, S029: {"@hoa":"@hoa-tron-khop","@hoa-phai-bon":"@hoa-tron-khop","@hoa-tren-bon":"@hoa-tron-khop"}, S031: {"@phao":"@phao-tron-khop"}, S033: {"@bong":"@bong-tron-khop"}, S039: {"@phao":"@phao-tron-khop","@phao-duoi":"@phao-tron-khop"}, S045: {"@hoa":"@hoa-ma-canh-khop"}};
+const sceneObjectVariants = {S118: {"@phao":"@phao-tron-khop"}, S061: {"@hoa":"@hoa-no-khop"}, S069: {"@hoa":"@hoa-no-khop"}, S085: {"@hoa":"@hoa-no-khop"}, S064: {"@phao":"@phao-tron-khop"}, S015: {"@phao":"@phao-tron-khop"}, S013: {"@hoa":"@hoa-tron-khop"}, S017: {"@bong":"@bong-tron-khop"}, S021: {"@hoa":"@hoa-tron-khop"}, S022: {"@dich":"@vach-qua-pho-khop"}, S026: {"@truong":"@cong-truong-khop"}, S023: {"@phao":"@phao-tron-khop"}, S024: {"@la":"@la-sen-khop"}, S025: {"@bong":"@bong-tron-khop"}, S029: {"@hoa":"@hoa-tron-khop","@hoa-phai-bon":"@hoa-tron-khop","@hoa-tren-bon":"@hoa-tron-khop"}, S031: {"@phao":"@phao-tron-khop"}, S033: {"@bong":"@bong-tron-khop"}, S039: {"@phao":"@phao-tron-khop","@phao-duoi":"@phao-tron-khop"}, S045: {"@hoa":"@hoa-ma-canh-khop"}};
 function sceneObjectCode(p,c) { return sceneObjectVariants[p.id]?.[c] || c; }
 function pixarPaths(p) {
   const row = pixarArt[p.id];
