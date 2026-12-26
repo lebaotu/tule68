@@ -696,5 +696,27 @@ makeLesson("S396", {
       125
     ]
   },
-  "printCompact": true
+  "printCompact": true,
+  "varPositions": {
+    "Mùa": [
+      6,
+      6
+    ],
+    "Đã trồng": [
+      140,
+      6
+    ],
+    "Nở": [
+      6,
+      34
+    ],
+    "Kỷ lục": [
+      140,
+      34
+    ],
+    "Báo": [
+      6,
+      62
+    ]
+  }
 });

@@ -724,5 +724,31 @@ makeLesson("S398", {
       100
     ]
   },
-  "printCompact": true
+  "printCompact": true,
+  "varPositions": {
+    "Dài": [
+      6,
+      6
+    ],
+    "Vị trí": [
+      140,
+      6
+    ],
+    "Kỷ lục": [
+      6,
+      34
+    ],
+    "Ôn": [
+      140,
+      34
+    ],
+    "Trạng thái": [
+      6,
+      62
+    ],
+    "Báo": [
+      140,
+      62
+    ]
+  }
 });
