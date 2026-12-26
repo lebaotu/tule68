@@ -73,3 +73,33 @@ S001 giữ nguyên, S002–050 chỉnh nền. Không sửa ảnh nhân vật chi
 - Hồi quy bản cuối 500/500 VM, 7.477 điều kiện và 548 lỗi chủ đích; weak/repeated/quiet/failed rỗng, đối chiếu frame mở đầu 500/500, exit 0. Lần chạy trước cập nhật frame S043 giữa chừng bị lệch, bản cuối chạy lại toàn bộ đã qua.
 - 200/200 trang A4 ở nhóm 1 (100 sáng, 100 tối; phiếu HS/GV), mã và phần cuối/khung chữ không thiếu, không ra lề. Đã dựng 100 cảnh đầu/cuối từ dữ liệu VM. Chưa in giấy thật/Windows.
 - Checkpoint code f0e75f01dc2290154fc9263fdfaec966232d7244; tree f68ab92c39a80eccfca45825e2c459c6c69fcba6 (chỉ bổ sung báo cáo sau đó). Tiếp S051–S100; chưa phát hành.
+
+## Rà S051–S100, nhóm 2 — 26/12
+- S051: giữ nền 2D; Mầm lớn trên đồng cỏ và hai biểu tượng nắng/nước đúng vai.
+- S052: cảnh ngày/đêm riêng, Cú và Đèn đứng cùng gờ.
+- S053: sàn diễn phẳng, rèm lướt ngang; S054: đường đến trường dạng mặt bằng, giữ hai vị trí và lối đi.
+- S055: vườn phẳng để hai nhân vật đổi sắc và hướng; S056: sàn diễn vùng Cáo/bạn sau rèm.
+- S057: bản đồ hai ngả nối hai đích núi/biển; S058: cột nấc đếm ngược tại x=-145 và sàn diễn rô-bốt.
+- S059: bầu trời phía trên, bãi cỏ phía dưới cho Mai nhận thư, đường Chim bay giữ nguyên; S060: vùng bốn mùa trên mặt bằng, không đè ảnh nền.
+- S061: luống phẳng, hoa là vật thể nhỏ đúng nghĩa; S062: sàn đọc sách, sách được dời khỏi Cú để bấm dễ; S063: sân khấu chỉ có rèm thật che nhân vật.
+- S064: mặt biển/đáy biển 2D riêng, phao tròn ở mặt nước, cá luôn trong vùng nước; S065: nền vườn và dải cát ven biển, hai nhân vật trên đất.
+- S066: vùng vườn phẳng; S067: phòng đêm với ánh sáng thay đổi thật; S068: vùng sàn để hai bạn trò chuyện; S069: vùng đất nhìn từ trên, tay chạy trong mọi hướng, hoa khép/mở có hai hình tương ứng.
+- S070: đồng cỏ với bầu trời mở, giữ chuyển ngày/đêm thực; S071: lớp học giản lược, mặt nạ lớn rõ; S072: giữ nền dưới biển vì toàn bộ chuyển động nằm trong nước.
+- S073: ga dạng sơ đồ gồm làn xe và sân chờ, khách xuống rồi lên; S074: vùng đo độ cao/kích thước phẳng, không giả chân trời tĩnh; S075: phòng tối giản để tương tác đèn/cú.
+- S076: lớp học mặt bằng; S077: luống vườn; S078: sàn đọc sách; S079: sàn hóa trang; S080: giữ nền dưới biển vì Cá và Rùa đều ở trong nước.
+- S081: đường/làn xe y=-30, vùng người và hành lý phía dưới; S082: vùng bay/đồng cỏ đơn giản; S083: thư viện phẳng, bố trí vật đọc; S084: vùng lớp học để trao thư.
+- S085: luống tưới nước phẳng, hoa có hai dáng; S086: vùng đọc truyện; S087: vùng đạo diễn riêng và sàn hai diễn viên; S088: giữ đáy biển vì khung hoạt động phù hợp.
+- S089: sơ đồ ga với đường chờ/đích; S090: mặt bằng sân trường; S091: ba phòng có hành lang đúng đường đi Cú; S092: lớp học phẳng dành cho thẻ câu.
+- S093: vùng đất và lối đi, sổ ghi chuyển xuống dưới khỏi Mầm; S094: tủ truyện giản lược, ba đối tượng lựa chọn và sách không đè nhau.
+- S095: sân khấu và hai vùng điều khiển thời lượng/đồng hồ đã dời vào giữa, tránh cả bảng biến bên trái và danh sách Scratch bên phải. Không sửa logic vào vai; kiểm thời lượng thực.
+- S096: giữ nền dưới biển/thủy cung phù hợp; S097: ga với làn xe y=-110, khu chờ ở trên; S098: hai lớp gần/xa trên nền phẳng; S099: rạp bóng với vùng màn phía trên, điều khiển dưới; S100: lớp học mặt bằng, nút gửi/mã/trả tách khỏi nhân vật.
+Nhóm 2: 45 nền đã chỉnh; giữ 5 (S051, S072, S080, S088, S096). Cộng nhóm 1: 94 chỉnh/6 giữ trong 100 đã rà, không đổi bất kỳ ảnh nguồn chibi; các cơ chế, mã, mục tiêu, lỗi chủ đích giữ nguyên. Kho luôn có 500 bài. Chỉ sửa thư mục kho Scratch; A/M1/D1 và giao diện ngoài giữ nguyên.
+
+### Nghiệm thu mốc 100
+- Toàn nhóm S051–S100: 50/50 đã kiểm cảnh mở/kết quả thực, giữ 5 nền, sửa 45. Đã xem 100 khung qua trình dựng VM. Chỉ thay phong nền và các đối tượng/chỗ đứng cần để tương tác rõ ràng. S059/S070 có cảnh đêm trăng thật, không để mặt trời tối màu trong cảnh kể đêm.
+- 50/50 thực GUI Scratch, 10 kiểm S051–060 và 40 bài S061–100; 117 lượt gesture harness (có 1 lượt S070 ban đầu) + ca độc lập và rerun. Tất cả 50 bản lỗi cài sẵn được phân biệt với bản đúng bằng tương tác thật. S059 dựng khối Blockly và thử thư đi, lời hồi âm, cờ xanh.
+- S070 harness mặc định bỏ lỡ trạng thái ngắn khi bơm nhiều bước. Chạy GUI độc lập không bơm bước VM: bấm Cửa trăng, đọc [back=2,sách=1,Bận=1], bấm lần nữa trong lúc bận vẫn chỉ một lần kể; đến bình minh [1,2,0], mở lượt mới/flag; bản lỗi [2,2,0] không sáng. Pass lại sau khi đổi cảnh trăng riêng. Không thay thuật toán/hạ tiêu chí.
+- S095 phát hiện đồng hồ bị danh sách Scratch che trên sân khấu thật, chuyển vào vùng giữa và thu nhỏ, tránh bảng biến/danh sách. Cả 4 gesture đạt, thứ tự vai và thời lượng thật (1.01/2/2.02s; 1.02/1.02/1.03s; 3.01/3.0/1.02s), bản lỗi bị phát hiện; rerun lần hai cũng đạt. Các trường hợp có chỉnh tĩnh S061/062/064/066/069/077/085/087/093/094/095 đã kiểm lại.
+- 400/400 trang A4 (100 bài × HS/GV × sáng/tối), nhóm 1 và nhóm 2 mỗi chế độ 100 trang; mã bài/phần cuối phiếu/kích thước A4/vùng chữ kiểm bằng PDF thực. Không kiểm máy in giấy thật/Windows.
+- Bản kỹ thuật chuẩn bị phát hành: code d0a1435e86f036616ea5a70a5ccaca9b9b7549bd tree dd52a3747a6728a51d30d76df11476180c730f33. Chỉ bổ sung báo cáo sau code. Giữ toàn bộ bản đã phát hành, không giảm 500 bài.
+- Hồi quy final sau sửa đêm và S095: 500/500 VM, 7.477 điều kiện, 548 lỗi chủ đích, weak/repeated/quiet/failed đều rỗng, kiểm frame mở đầu đầy đủ, exit 0. Gate kỹ thuật 100/100 đạt.

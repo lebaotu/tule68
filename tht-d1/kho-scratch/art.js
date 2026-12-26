@@ -330,7 +330,7 @@ const pixarArt = {
   S056: [['cao', 'ban-dong-hanh', '@rem-do'], "chuan-san-bi-mat"],
   S057: [['ban-nho', '@chon2', '@chon6', '@nui', '@bien'], "chuan-nga-chuyen"],
   S058: [['ro-bot-nho', 'chuong', '@dau'], "chuan-dem-nguoc"],
-  S059: [['chim-se', 'ban-dong-hanh', '@thu'], "chuan-thu-dong-co"],
+  S059: [['chim-se', 'ban-dong-hanh', '@thu'], "chuan-thu-dong-co", "chuan-thu-dong-co-dem"],
   S060: [['ban-nho', 'ban-dong-hanh', '@mua'], "chuan-bon-mua"],
   S102: [['chuong', 'not-nhac'], 'san-khau-nhac'],
   S103: [['ban-dong-hanh', 'not-nhac'], 'san-khau-nhac'],
