@@ -16,7 +16,17 @@ window.MotionUI3Config={
     ".exam-unit",
     ".sync-compact",
     ".app-foot-item",
-    ".set-row"
+    ".set-row",
+    ".w-author-item",
+    ".w-quick-btn",
+    ".card-hero",
+    ".pill",
+    ".sum-badge",
+    ".tag",
+    ".chip",
+    ".badge",
+    ".data-table tbody tr",
+    ".bank-table tbody tr"
   ],
   "navSelectors": [
     ".nav-tabs button",
