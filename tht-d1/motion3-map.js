@@ -12,7 +12,21 @@ window.MotionUI3Config={
     ".rubric-editor-row",
     ".credit-box",
     ".notice-box",
-    ".d120-note"
+    ".d120-note",
+    ".w-author-item",
+    ".w-pill",
+    ".w-badge",
+    ".w-quick-btn",
+    ".card-hero",
+    ".set-row",
+    ".pill",
+    ".sum-badge",
+    ".tag",
+    ".chip",
+    ".badge",
+    ".data-table tbody tr",
+    ".bank-table tbody tr",
+    ".card"
   ],
   "navSelectors": [
     "#navTabs button",
