@@ -26,7 +26,14 @@ window.MotionUI3Config={
     ".a-example-badge",
     ".st-badge",
     ".tag",
-    ".w-badge"
+    ".w-badge",
+    ".card-hero",
+    ".set-row",
+    ".pill",
+    ".sum-badge",
+    ".chip",
+    ".badge",
+    ".bank-table tbody tr"
   ],
   "navSelectors": [
     ".nav-tabs .tab-btn",
