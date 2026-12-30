@@ -48,3 +48,19 @@ html[data-m3-motion="reduce"] .m3-topline>span{transition:none}
 @media(hover:hover) and (pointer:fine){[data-m3-role~="card"]:hover:not(tr){rotate:y var(--m3-pointer-tilt,0deg)}}
 [data-m3-motion="reduce"] .m3-settings .m3-switch{animation:none;transition:none}
 @media print{.m3-settings{display:none!important}}
+
+/* Filter/departure and source-return silhouettes never clone content. */
+.m3-depart{background:var(--m3-soft);border:1px solid var(--m3-accent);box-sizing:border-box;transform-origin:top left}
+[data-m3-role~="action"]:disabled{translate:none;scale:none}
+.m3-switch:disabled{cursor:default;opacity:.7}
+@media(hover:hover) and (pointer:fine){[data-m3-role~="nav"]:hover svg{rotate:-6deg;transition:rotate var(--m3-response) var(--m3-spring)}}
+@media(prefers-reduced-motion:reduce){[data-m3-role~="nav"] svg,[data-m3-role~="theme"] svg{rotate:none!important;transition:none!important}}
+html[data-m3-motion="reduce"] [data-m3-role~="nav"] svg,html[data-m3-motion="reduce"] [data-m3-role~="theme"] svg{rotate:none!important;transition:none!important}
+
+[data-m3-pressed="true"]{scale:.976!important;translate:0 1px!important;transition-duration:100ms!important}
+html[data-m3-motion="reduce"] [data-m3-pressed="true"]{scale:none!important;translate:none!important}
+@media print{[data-m3-pressed="true"]{scale:none!important;translate:none!important}}
+/* Manual reduced motion also quiets native decorative keyframes and pseudo-elements.
+   Keep native animation end states and events available to the product. */
+html[data-m3-motion="reduce"] *,html[data-m3-motion="reduce"] *::before,html[data-m3-motion="reduce"] *::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+html[data-m3-motion="reduce"] .aurora,html[data-m3-motion="reduce"] .scene,html[data-m3-motion="reduce"] .w-title .gt,html[data-m3-motion="reduce"] .primary::after{animation:none!important}
