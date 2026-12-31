@@ -3,7 +3,7 @@ let syncMessage='',syncWarning=false,syncSession=new AbortController(),syncing=f
 // Thu gọn khung Đồng bộ: chỉ lưu một giá trị đúng/sai, không lưu địa chỉ hay mã.
 // '1' thu gọn, '0' người dùng đã mở Cài đặt (giữ mở qua lần tải lại), chưa có giá trị: tự thu gọn khi thành công.
 let syncCollapsed=pref('syncCollapsed')==='1',syncSettingsOpen=pref('syncCollapsed')==='0',syncEditing=false,syncOk=false,syncFailed=false;
-const syncConfigured=()=>validSyncUrl(pref('syncUrl'))&&!!pref('syncKey');
+const syncConfigured=()=>!globalThis.THTPreview?.guest&&validSyncUrl(pref('syncUrl'))&&!!pref('syncKey');
 function renderSync(){
  const visible=$('syncKey').type==='text';
  labelButton($('syncEye'),t(visible?'Ẩn mã kết nối':'Hiện mã kết nối'));
@@ -45,6 +45,7 @@ function syncStatus(message='',warning=false){
  renderSync();
 }
 function initSync(){
+ if(globalThis.THTPreview?.guest){globalThis.THTPreview.hideSync();return;}
  syncSession.abort();syncSession=new AbortController();
  syncing=repeatSync=false;
  $('syncUrl').value=pref('syncUrl')||'';
@@ -58,6 +59,7 @@ function checkSettings(){
  syncStatus('Nhập địa chỉ ứng dụng Google Apps Script kết thúc bằng /exec và mã kết nối.',true);
  return false;
 }
+if(!globalThis.THTPreview?.guest){
 $('syncEye').onclick=()=>{
  $('syncKey').type=$('syncKey').type==='text'?'password':'text';
  renderSync();
@@ -99,8 +101,10 @@ window.addEventListener('storage',e=>{
 });
 window.addEventListener('offline',()=>{if(syncConfigured()){syncFailed=true;syncStatus('Mất mạng')}});
 window.addEventListener('online',()=>{if(!$('app').hidden)runSync()});
+}
 
 async function runSync(action='list',key){
+ if(globalThis.THTPreview?.guest)return false;
  const ping=action==='ping',lookup=action==='get';
  if(!ping&&!syncConfigured())return;
  if(!navigator.onLine){syncFailed=true;syncStatus('Mất mạng');return}

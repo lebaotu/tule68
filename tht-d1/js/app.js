@@ -180,7 +180,7 @@
 
   function updateLockUI() {
     const unlocked = isUnlocked();
-    const tip = global.D1I18n ? global.D1I18n.t(unlocked ? 'lockUnlocked' : 'lockLocked') : '';
+    const tip = global.THTPreview?.guest ? (unlocked?'Về màn chào':'Vào bản xem thử') : (global.D1I18n ? global.D1I18n.t(unlocked ? 'lockUnlocked' : 'lockLocked') : '');
     document.querySelectorAll('.btn-lock').forEach(function (btn) {
       btn.classList.toggle('unlocked', unlocked);
       btn.setAttribute('title', tip);
@@ -189,6 +189,11 @@
   }
 
   function requirePin(onSuccess, freshUnitPin) {
+    if (global.THTPreview?.guest) {
+      global.D1Pin.setUnlocked(true);
+      onSuccess();
+      return;
+    }
     if (isUnlocked() && !freshUnitPin) {
       onSuccess();
       return;
@@ -890,11 +895,11 @@
               window.history.replaceState(null, '', '#welcome');
             }
           } catch (_) {}
-          showToast(T('toastLocked'));
+          showToast(global.THTPreview?.guest?'Đã về màn chào.':T('toastLocked'));
         } else {
           requirePin(function () {
             updateLockUI();
-            showToast(T('toastUnlocked'));
+            showToast(global.THTPreview?.guest?'Bản xem thử không mã.':T('toastUnlocked'));
           });
         }
       });
@@ -1038,6 +1043,7 @@
     if ($('pinForm')) {
       $('pinForm').addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (global.THTPreview?.guest) return;
         const inp = $('pinInput');
         const notice = $('pinNotice');
         const act = state.pendingPinAction;
