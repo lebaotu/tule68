@@ -97,11 +97,12 @@ function countdown(){
  if(n){$('notice').textContent=t('Tạm khóa. Thử lại sau {0} giây.',n);setTimeout(countdown,1000)}
  else $('notice').textContent='';
 }
-countdown();
+if(!globalThis.THTPreview?.guest)countdown();
 $('pin').oninput=()=>{$('pin').value=val('pin').replace(/\D/g,'').slice(0,8)};
 let pendingPin=null, pinBusy=false, unitPermit=false;
-function openM1Pin(request){
+async function openM1Pin(request){
  if($('pinDialog').open||pinBusy)return;
+ if(globalThis.THTPreview?.guest){await completeM1Request(request);return;}
  pendingPin=request;
  $('pinSub').textContent=t(request.kind==='unit'
   ? 'Nhập lại mã PIN của M1 để đổi hoặc ẩn tên đơn vị.'
@@ -110,6 +111,7 @@ function openM1Pin(request){
 }
 $('access').onsubmit=async e=>{
  e.preventDefault();
+ if(globalThis.THTPreview?.guest)return;
  const request=pendingPin;
  if(!request||pinBusy||getPinLockRemainingSec())return;
  let digest;
@@ -129,6 +131,9 @@ $('access').onsubmit=async e=>{
  }
  setPinFails(0);setPinLockUntil(0);
  pendingPin=null;$('pinDialog').close();
+ await completeM1Request(request);
+};
+async function completeM1Request(request){
  if(request.kind==='unit'){
   if(!isPinUnlocked()||$('app').hidden||$('compose').hidden)return;
   unitPermit=true;
@@ -138,7 +143,7 @@ $('access').onsubmit=async e=>{
  }
  setPinUnlocked(true);
  await start();applyGo(request.go);
-};
+}
 function finishM1Unit(value){
  if(!unitPermit||!$('unitDialog').open||!isPinUnlocked()||$('app').hidden||$('compose').hidden)return;
  unitPermit=false;draftUnit=value;showDraftUnit();$('unitDialog').close();$('changeUnit').focus();
@@ -199,7 +204,7 @@ $('pinDialog').addEventListener('close',()=>{
 });
 function openStore(){
  return new Promise((ok,no)=>{
-  const req=indexedDB.open('tht-m1',2);
+  const req=indexedDB.open(globalThis.THTPreview?.key('tht-m1')||'tht-m1',2);
   req.onupgradeneeded=()=>{
    const schema=req.result;
    if(!schema.objectStoreNames.contains('kho'))schema.createObjectStore('kho');

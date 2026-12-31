@@ -112,7 +112,7 @@
 
   function setPinUnlocked(flag) {
     pinMemUnlocked = !!flag;
-    try { sessionStorage.removeItem(SS_PIN_UNLOCKED); } catch (_) {}
+    if (!global.THTPreview?.guest) try { sessionStorage.removeItem(SS_PIN_UNLOCKED); } catch (_) {}
   }
 
   function getPinFails() {
