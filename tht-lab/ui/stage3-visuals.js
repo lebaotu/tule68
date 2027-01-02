@@ -155,7 +155,7 @@ function stage8Graphic(c,input,st={}){
 }
 // Giai đoạn 9: bàn chơi, hoàn tác, phiếu kiểm thử và mẫu hình.
 function stage9Graphic(c,input,st={}){
- if(Number(c.id.slice(2))<351)return null;
+ if(Number(c.id.slice(2))<351||Number(c.id.slice(2))>400)return null;
  const m=c.vizConfig.motif,arr=Array.isArray(input)?input:[input],known=k=>Object.hasOwn(st,k);
  if(m==='game'||m==='dice'){
   const key=['ô','o'].find(known),val=key?Number(st[key]):NaN;
@@ -188,13 +188,51 @@ function stage9Graphic(c,input,st={}){
  }
  return null;
 }
+// Giai đoạn 10: sơ đồ đường, ngưỡng điều khiển, bản ghi và bài toán chọn lọc.
+function stage10Graphic(c,input,st={}){
+ if(Number(c.id.slice(2))<401)return null;
+ const m=c.vizConfig.motif,arr=Array.isArray(input)?input:[input],known=k=>Object.hasOwn(st,k);
+ const vals=(n=3)=>{const k=c.vizConfig.watch.filter(known).slice(0,n);return k.length?k.map(x=>[x,st[x]]):arr.slice(0,n).map((x,i)=>['D'+(i+1),x]);};
+ if(m==='graph'){
+  if(c.id==='SC409'){return path('M12 48Q50 4 88 48',col.blue,2)+path('M12 48Q50 92 88 48',arr[2]?col.mint:col.line,2)+circle(12,48,5,col.pale)+circle(88,48,5,col.pale)+txt(50,22,'A: '+(Number(arr[0])+2),10,'middle')+txt(50,77,'B: '+arr[1],10,'middle')+txt(50,92,arr[2]?'B mở':'B khóa',9,'middle',col.amber)}
+  if(c.id==='SC401'){return path('M14 47H86M14 47L50 15 86 47',col.blue,2)+circle(14,47,6,col.mint)+circle(86,47,6,col.mint)+circle(50,15,5,col.amber)+txt(50,43,arr[0],10,'middle')+txt(30,24,arr[1],8,'middle')+txt(70,24,arr[2],8,'middle')+txt(50,84,'HAI ĐƯỜNG',10,'middle',col.pale);
+  }
+  if(typeof input==='string'){
+   const chars=Array.from(input).slice(0,10),i=Number(st.i??-1);
+   return chars.map((v,j)=>{const x=9+j%5*20,y=25+Math.floor(j/5)*35;return (j%5?path('M'+(x-13)+' '+y+'H'+(x-6),col.line,2):'')+circle(x,y,8,j===i?col.amber:'#31515b',col.blue)+txt(x,y+4,v,10,'middle',j===i?col.ink:col.pale);}).join('')+txt(50,93,input.length>10?'10 trạm đầu':'TUYẾN',9,'middle');
+  }
+  const a=vals(3);
+  return path('M20 18L80 18 50 70Z',col.blue,2)+a.map(([k,v],i)=>{const [x,y]=[[20,18],[80,18],[50,70]][i];return circle(x,y,13,i===1?col.amber:col.mint,col.line)+txt(x,y+4,short(v,4),9,'middle',col.ink)+txt(x,y+24,short(k,6),8,'middle')}).join('');
+ }
+ if(m==='control'){
+  const id=c.id,key=['nhiệt','mức','x','that'].find(known),v=key?Number(st[key]):Number(arr[0]);
+  const limits={SC411:[28,28,40],SC413:[20,30,40],SC415:[3,7,10],SC417:[6,6,10],SC418:[8,8,8],SC419:[3,6,10],SC420:[0,10,10],PY412:[20,30,40],PY416:[3,7,10],PY417:[3,7,10],PY419:[4,7,10],PY420:[8,8,10]};
+  const lim=limits[id];if(lim&&Number.isFinite(v)){
+   const [a,b,max]=lim,X=x=>12+76*Math.max(0,Math.min(1,x/max)),mark=X(v),state=['quạt','bơm','bom','bat','ngu','khoa'].find(known);
+   return rect(12,28,76,18,'#31515b',4,col.line)+rect(12,28,X(a)-12,18,col.blue,3)+rect(X(b),28,88-X(b),18,col.amber,3)+path('M'+mark+' 20v33',col.mint,3)+txt(mark,16,short(v,6),10,'middle',col.pale)+txt(12,61,'0',8,'middle')+txt(88,61,max,8,'middle')+txt(50,78,a===b?'NGƯỠNG '+a:a+' / '+b,10,'middle')+txt(50,94,state?short(state,6)+': '+st[state]:'ĐIỀU KHIỂN',9,'middle',col.mint);
+  }
+ }
+ if(m==='record'){
+  let a=vals(3);
+  if(!c.vizConfig.watch.some(known)&&typeof input==='string')a=String(input).split(/[:| ,]/).filter(Boolean).slice(0,3).map((v,i)=>['P'+(i+1),v]);
+  if(a.length===0)a=[['D1','—']];
+  const w=Math.floor(84/a.length);
+  return a.map(([k,v],i)=>rect(8+i*w,27,w-2,38,i%2?col.amber:col.mint,4)+txt(8+i*w+(w-2)/2,41,short(k,5),8,'middle',col.ink)+txt(8+i*w+(w-2)/2,56,short(v,4),10,'middle',col.ink)).join('')+txt(50,88,'BẢN GHI',10,'middle');
+ }
+ if(m==='math'||m==='puzzle'||m==='control'){
+  if(c.kind==='Python'&&Array.isArray(input)&&input.length>3)return arrayGraphic(input,st);
+  const a=vals(3),w=Math.floor(84/a.length);
+  return a.map(([k,v],i)=>rect(8+i*w,25,w-2,45,i%2?col.amber:col.mint,6)+txt(8+i*w+(w-2)/2,41,short(k,5),8,'middle',col.ink)+txt(8+i*w+(w-2)/2,56,short(v,4),10,'middle',col.ink)).join('')+txt(50,89,m==='math'?'QUY LUẬT':m==='control'?'TRẠNG THÁI':'LỰA CHỌN',10,'middle');
+ }
+ return null;
+}
 function graphic(which){return (motifs[which]||motifs.signal)();}
 const scenes={};
-for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[]),...(T.Stage7Cases||[]),...(T.Stage8Cases||[]),...(T.Stage9Cases||[])]){
+for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[]),...(T.Stage7Cases||[]),...(T.Stage8Cases||[]),...(T.Stage9Cases||[]),...(T.Stage10Cases||[])]){
  const cfg=c.vizConfig,first=c.tests[0],w=cfg.watch||[],m=cfg.motif;
  scenes[c.id]=()=>`<rect x="8" y="8" width="304" height="140" rx="14" fill="#152e39" stroke="#42737e"/>
  <path d="M120 16v124M127 102h177" stroke="#355960" stroke-dasharray="3 5"/>
- <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):(stage9Graphic(c,first[0])??stage8Graphic(c,first[0])??stage7Graphic(c,first[0])??graphic(m))}</g>
+ <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):(stage10Graphic(c,first[0])??stage9Graphic(c,first[0])??stage8Graphic(c,first[0])??stage7Graphic(c,first[0])??graphic(m))}</g>
  ${txt(132,30,c.kind==='Scratch'?'KHỐI LỆNH':'PYTHON',11,'start',col.mint)}
  ${txt(132,54,'Dữ liệu: '+short(Array.isArray(first[0])?first[0].join(' · '):first[0],18),13,'start')}
  ${txt(132,76,'Mong đợi: '+short(first[1],16),13,'start',col.amber)}
@@ -213,7 +251,7 @@ function render(el,c,frame,r){
  el.dataset.vizId=c.id+'-signal';
  el.innerHTML=`<svg viewBox="0 0 360 176" role="img" aria-label="Sa bàn ${esc(c.title)}; biến thực tại bước ${frame.line+1}">
  <rect x="9" y="8" width="342" height="160" rx="14" fill="#132a34" stroke="#426a73"/>
- <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(stage9Graphic(c,r.input,st)??stage8Graphic(c,r.input,st)??stage7Graphic(c,r.input,st)??(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif)))}</g>
+ <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(stage10Graphic(c,r.input,st)??stage9Graphic(c,r.input,st)??stage8Graphic(c,r.input,st)??stage7Graphic(c,r.input,st)??(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif)))}</g>
  ${txt(58,112,'DỮ LIỆU',10,'middle',col.mint)}
  ${txt(58,130,short(fmtInput(r.input),13),12,'middle',col.pale)}
  ${condition?txt(58,151,'Nhánh: '+condition,11,'middle',condition==='Đúng'?col.mint:col.amber):''}
