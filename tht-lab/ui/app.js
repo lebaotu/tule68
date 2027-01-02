@@ -9,15 +9,38 @@
   const $ = (s) => document.querySelector(s);
   const all = (s) => [...document.querySelectorAll(s)];
   const root = document.documentElement;
+  const VALID_IDS = new Set(Cases.map((c) => c.id));
 
+  /* Đọc/ghi localStorage có tương thích ngược với M0.2 (debuglab-v1:*) trên cùng origin, không tạo dữ liệu giả */
   const store = {
-    get(k, fallback) {
+    getRaw(prefix, k) {
       try {
-        const raw = localStorage.getItem('thtlab-v1:' + k);
-        return raw === null ? fallback : JSON.parse(raw);
+        const raw = localStorage.getItem(prefix + k);
+        return raw === null ? undefined : JSON.parse(raw);
       } catch {
-        return fallback;
+        return undefined;
       }
+    },
+    get(k, fallback) {
+      const v1 = this.getRaw('thtlab-v1:', k);
+      if (v1 !== undefined) return v1;
+      const legacy = this.getRaw('debuglab-v1:', k);
+      return legacy !== undefined ? legacy : fallback;
+    },
+    loadSolved() {
+      const merged = {};
+      const legacy = this.getRaw('debuglab-v1:', 'solved');
+      const current = this.getRaw('thtlab-v1:', 'solved');
+      [legacy, current].forEach((src) => {
+        if (src && typeof src === 'object' && !Array.isArray(src)) {
+          Object.keys(src).forEach((id) => {
+            if (VALID_IDS.has(id) && src[id] === true) {
+              merged[id] = true;
+            }
+          });
+        }
+      });
+      return merged;
     },
     set(k, v) {
       try {
@@ -31,10 +54,15 @@
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (v) => (Array.isArray(v) ? v.join(' · ') : String(v));
+  const fmtOut = (r) => {
+    if (!r || !r.ok) return 'Lỗi';
+    if (r.extraLines && Array.isArray(r.stdout)) return `${r.stdout.join(' | ')} (thừa dòng)`;
+    return String(r.out);
+  };
   const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
   /* Trạng thái ứng dụng */
-  let progress = store.get('solved', {});
+  let progress = store.loadSolved();
   let notes = store.get('notes', {});
   let theme = store.get('theme', 'petrol');
   let mode = store.get('mode', 'auto');
@@ -47,14 +75,15 @@
 
   let caseId = 'SC01';
   let currentProgram = null; // string (Python) hoặc blocks AST (Scratch)
-  let selectedBlockId = null; // khối Scratch đang được chọn làm đích thay thế
-  let suspectPickedLine = -1; // dòng/khối HS chọn nghi sai
+  let selectedBlockId = null; // khối Scratch người học tự chọn (KHÔNG fallback về đáp án)
+  let suspectPickedLine = -1;
   let predictedDone = false;
   let locatedDone = false;
   let editedDone = false;
 
   let fixture = 0;
   let customRunActive = false;
+  let lastCustomRaw = '';
   let runResult = null;
   let stepIdx = 0;
   let timer = null;
@@ -62,7 +91,6 @@
   let hintTier = 0;
   let verifySummary = null;
   let previousVars = {};
-  let draggingPaletteIdx = -1;
 
   const mediaReduce = matchMedia('(prefers-reduced-motion: reduce)');
   const mediaDark = matchMedia('(prefers-color-scheme: dark)');
@@ -202,6 +230,17 @@
     $('#doneBar').style.transform = `scaleX(${Cases.length ? solvedCount / Cases.length : 0})`;
   }
 
+  function renderSavedBadge() {
+    const badge = $('#savedBadge');
+    if (progress[caseId] === true) {
+      badge.hidden = false;
+      badge.innerHTML = `${icon('check')}<span>Đã đạt trước đây</span>`;
+    } else {
+      badge.hidden = true;
+      badge.innerHTML = '';
+    }
+  }
+
   /* =====================================================================
      MÀN 2: KHO BÀI — 10 bài/trang (4-4-2 kho riêng; 5+5 = 2-2-1 mục Tất cả)
      ===================================================================== */
@@ -209,6 +248,23 @@
   const LEVEL_KEYS = ['easy', 'medium', 'hard'];
   const LEVEL_SUBS = ['Khởi động quan sát', 'Tìm quy luật lỗi', 'Thử thách kỹ sư'];
   const GROUPS = ['all', 'Scratch', 'Python'];
+
+  function syncLanguageIndicator() {
+    const rail = $('#kindFilter');
+    const ind = $('#languageIndicator');
+    if (!rail || !ind) return;
+    const idx = Math.max(0, GROUPS.indexOf(kind));
+    rail.style.setProperty('--index', idx);
+    const activeBtn = rail.querySelector(`[data-kind="${kind}"]`);
+    if (activeBtn && rail.offsetWidth > 0 && activeBtn.offsetWidth > 0) {
+      const padLeft = parseFloat(getComputedStyle(rail).paddingLeft) || 6;
+      ind.style.width = activeBtn.offsetWidth + 'px';
+      ind.style.transform = `translateX(${activeBtn.offsetLeft - padLeft}px)`;
+    }
+  }
+  window.addEventListener('resize', () => {
+    if (!$('#catalogView').hidden) syncLanguageIndicator();
+  });
 
   function buildPages(selectedKind) {
     const quota = selectedKind === 'all' ? [2, 2, 1] : [4, 4, 2];
@@ -249,9 +305,8 @@
       el.textContent = countOf(el.dataset.lcount) + ' hồ sơ';
     });
 
-    const rail = $('#kindFilter');
-    rail.style.setProperty('--index', GROUPS.indexOf(kind));
     all('[data-kind]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.kind === kind)));
+    syncLanguageIndicator();
 
     const scCount = items.filter((c) => c.kind === 'Scratch').length;
     const pyCount = items.filter((c) => c.kind === 'Python').length;
@@ -361,6 +416,7 @@
     $('#lab').hidden = true;
     $('#catalogView').hidden = false;
     renderCatalog(1);
+    requestAnimationFrame(syncLanguageIndicator);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -396,6 +452,7 @@
     $('#catalogView').hidden = false;
     renderCatalog(0);
     requestAnimationFrame(() => {
+      syncLanguageIndicator();
       window.scrollTo({ top: catalogY, behavior: 'instant' });
       const card = $(`[data-case="${lastCard}"]`);
       if (card) card.focus({ preventScroll: true });
@@ -418,16 +475,18 @@
     }
   });
 
+  /* Phân biệt tiến độ cũ (renderSavedBadge) với trạng thái mã đang chạy (labSteps bước 4) */
   function updateStepBadges() {
     const steps = {
       predict: predictedDone,
       locate: locatedDone,
       edit: editedDone,
-      verify: progress[caseId] === true
+      verify: Boolean(verifySummary && verifySummary.allPass)
     };
     all('#labSteps li').forEach((li) => {
       li.classList.toggle('done', Boolean(steps[li.dataset.step]));
     });
+    renderSavedBadge();
   }
 
   function loadCase(nextId) {
@@ -442,6 +501,7 @@
     editedDone = false;
     fixture = 0;
     customRunActive = false;
+    lastCustomRaw = '';
     verifySummary = null;
     hintTier = 0;
 
@@ -455,42 +515,39 @@
     $('#langTag').textContent = c.kind === 'Scratch' ? 'MÔ PHỎNG KHỐI SCRATCH' : 'PYTHON TIỂU HỌC';
     $('#editorNote').textContent =
       c.kind === 'Scratch'
-        ? 'Bước 2: Chạm chọn khối nghi sai rồi kéo thả hoặc bấm linh kiện từ khay để thay thế.'
+        ? 'Bước 2: Chọn một khối cụ thể nghi sai rồi bấm hoặc kéo thả linh kiện từ khay để thay thế.'
         : 'Bước 2: Bấm dòng nghi sai ở khung trên, sau đó sửa trực tiếp mã Python nhiều dòng bên dưới.';
 
-    // Reset suspect banner
     $('#suspectBanner').className = 'suspect-banner';
     $('#suspectText').textContent = 'Bấm vào dòng hoặc khối em nghi đang gây lỗi để đánh dấu.';
 
-    // Render Prediction panel
     renderPrediction(c);
 
-    // Toggle Python vs Scratch workspaces
     $('#pythonWorkspace').hidden = c.kind !== 'Python';
     $('#scratchWorkspace').hidden = c.kind !== 'Scratch';
 
     if (c.kind === 'Python') {
       $('#pyTextarea').value = currentProgram;
       $('#pyError').hidden = true;
+      $('#pyDirtyHint').hidden = true;
       renderPythonGuidedOptions(c);
     } else {
+      $('#scratchNotice').hidden = true;
+      $('#scratchStack').classList.remove('need-pick');
       renderScratchPalette(c);
     }
 
-    // Hints
     $('#hintList').hidden = true;
     $('#hintList').innerHTML = '';
     $('#hintBtn').disabled = false;
     $('#hintBtnLabel').textContent = `Mở gợi ý (Tầng 1/${c.hints.length})`;
 
-    // Custom input box
     $('#customHint').textContent = c.inputSpec.hint;
     $('#customLabel').textContent = c.inputSpec.label;
     $('#customInput').placeholder = c.inputSpec.placeholder;
     $('#customInput').value = '';
     $('#customFeedback').hidden = true;
 
-    // Reason & Explain box
     $('#explainText').textContent = c.why;
     $('#reasonBox').hidden = true;
     $('#counterexampleBox').hidden = true;
@@ -547,7 +604,11 @@
   function pickSuspect(lineIdx, blockId = null) {
     const c = currentCase();
     suspectPickedLine = lineIdx;
-    if (blockId) selectedBlockId = blockId;
+    if (blockId) {
+      selectedBlockId = blockId;
+      $('#scratchNotice').hidden = true;
+      $('#scratchStack').classList.remove('need-pick');
+    }
 
     const isRightLine = c.kind === 'Python' ? lineIdx === c.suspectLine : blockId === c.suspectBlockId;
     if (isRightLine) {
@@ -556,21 +617,35 @@
       $('#suspectBanner').className = 'suspect-banner found';
       $('#suspectText').textContent =
         c.kind === 'Scratch'
-          ? `Chính xác! Khối #${lineIdx + 1} chính là chỗ cần kiểm tra. ${c.lineNote}`
-          : `Chính xác! Dòng ${lineIdx + 1} chính là chỗ cần kiểm tra. ${c.lineNote}`;
+          ? `Đã chọn khối #${lineIdx + 1} — đúng vùng cần kiểm tra! ${c.lineNote}`
+          : `Đã đánh dấu dòng ${lineIdx + 1} — đúng vùng cần kiểm tra! ${c.lineNote}`;
     } else {
       $('#suspectBanner').className = 'suspect-banner';
       $('#suspectText').textContent =
         c.kind === 'Scratch'
-          ? `Đang chọn khối #${lineIdx + 1}. Khối này trông khá ổn — em hãy chạy thử rồi quan sát kỹ hơn khối làm lệch kết quả nhé!`
-          : `Đang đánh dấu dòng ${lineIdx + 1}. Dòng này có vẻ bình thường — em hãy chạy từng bước và để ý dòng thay đổi kết quả nhé!`;
+          ? `Đang chọn khối #${lineIdx + 1}. Em có thể chạy thử để kiểm tra xem khối này hay khối khác đang làm lệch kết quả.`
+          : `Đang đánh dấu dòng ${lineIdx + 1}. Em hãy chạy từng bước và để ý dòng thay đổi kết quả nhé!`;
     }
 
     if (c.kind === 'Python') renderPythonTraceCode();
     else renderScratchStack();
   }
 
-  /* ======================== KHU PYTHON ======================== */
+  /* ======================== KHU PYTHON (ĐỒNG BỘ MÃ + KHÔNG BẪY TAB) ======================== */
+  function syncPythonFromEditor() {
+    const c = currentCase();
+    if (c.kind !== 'Python') return false;
+    const raw = $('#pyTextarea').value;
+    const changed = raw !== currentProgram;
+    if (changed) {
+      currentProgram = raw;
+      editedDone = true;
+      updateStepBadges();
+    }
+    $('#pyDirtyHint').hidden = true;
+    return changed;
+  }
+
   function renderPythonTraceCode() {
     const lines = String(currentProgram || '').split('\n');
     const activeLine = runResult && runResult.trace[stepIdx] ? runResult.trace[stepIdx].line : -1;
@@ -607,6 +682,7 @@
         const optIdx = Number(btn.dataset.pyGuided);
         currentProgram = Verifier.getGuidedProgram(c, optIdx);
         $('#pyTextarea').value = currentProgram;
+        $('#pyDirtyHint').hidden = true;
         editedDone = true;
         updateStepBadges();
         executeCurrent(true);
@@ -615,25 +691,96 @@
     });
   }
 
-  $('#pyTextarea').addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      const ta = e.target;
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      if (e.shiftKey) {
-        const before = ta.value.slice(0, start);
-        if (before.endsWith('    ')) {
-          ta.value = before.slice(0, -4) + ta.value.slice(end);
-          ta.selectionStart = ta.selectionEnd = start - 4;
-        }
-      } else {
-        ta.value = ta.value.slice(0, start) + '    ' + ta.value.slice(end);
-        ta.selectionStart = ta.selectionEnd = start + 4;
+  /* Chỉnh thụt lề dòng hiện tại/vùng chọn mà không bẫy Tab/Shift+Tab */
+  function adjustIndent(deltaSpaces) {
+    const ta = $('#pyTextarea');
+    const val = ta.value;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const lineStart = val.lastIndexOf('\n', start - 1) + 1;
+    const blockEndIdx = val.indexOf('\n', end);
+    const lineEnd = blockEndIdx === -1 ? val.length : blockEndIdx;
+    const selectedBlock = val.slice(lineStart, lineEnd);
+    const lines = selectedBlock.split('\n');
+
+    let firstDelta = 0;
+    let totalDelta = 0;
+    const updated = lines.map((ln, idx) => {
+      if (deltaSpaces > 0) {
+        const pad = ' '.repeat(deltaSpaces);
+        if (idx === 0) firstDelta = deltaSpaces;
+        totalDelta += deltaSpaces;
+        return pad + ln;
       }
-    } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      const match = ln.match(/^ {1,4}/);
+      const cut = match ? Math.min(match[0].length, Math.abs(deltaSpaces)) : 0;
+      if (idx === 0) firstDelta = -cut;
+      totalDelta -= cut;
+      return ln.slice(cut);
+    });
+
+    ta.value = val.slice(0, lineStart) + updated.join('\n') + val.slice(lineEnd);
+    ta.selectionStart = Math.max(lineStart, start + firstDelta);
+    ta.selectionEnd = Math.max(ta.selectionStart, end + totalDelta);
+    ta.focus();
+    ta.dispatchEvent(new Event('input'));
+  }
+
+  $('#indentBtn').addEventListener('click', () => adjustIndent(4));
+  $('#outdentBtn').addEventListener('click', () => adjustIndent(-4));
+
+  $('#pyTextarea').addEventListener('input', () => {
+    const c = currentCase();
+    if (c.kind !== 'Python') return;
+    const dirty = $('#pyTextarea').value !== currentProgram;
+    $('#pyDirtyHint').hidden = !dirty;
+    if (dirty) {
+      // Không giữ kết quả kiểm thử cũ của phiên bản mã trước
+      verifySummary = null;
+      $('#verdict').textContent = '';
+      $('#verdict').className = 'verdict';
+      $('#counterexampleBox').hidden = true;
+      $('#reasonBox').hidden = true;
+      $('#customFeedback').hidden = true;
+      renderTests();
+      updateStepBadges();
+      setStatus('ready', 'Mã vừa chỉnh sửa', 'Bấm Nạp mã hoặc Kiểm thử tất cả');
+    }
+  });
+
+  /* WCAG 2.1.2: Tab và Shift+Tab thoát textarea bình thường; Enter tự thụt lề; Ctrl+]/Ctrl+[ chỉnh lề */
+  $('#pyTextarea').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       $('#applyPy').click();
+      return;
+    }
+    if (e.key === ']' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      adjustIndent(4);
+      return;
+    }
+    if (e.key === '[' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      adjustIndent(-4);
+      return;
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
+      const ta = e.target;
+      const pos = ta.selectionStart;
+      if (pos === ta.selectionEnd) {
+        const lineStart = ta.value.lastIndexOf('\n', pos - 1) + 1;
+        const curLine = ta.value.slice(lineStart, pos);
+        const curIndent = (curLine.match(/^ */) || [''])[0];
+        const extra = curLine.trimEnd().endsWith(':') ? '    ' : '';
+        if (curIndent || extra) {
+          e.preventDefault();
+          const insert = '\n' + curIndent + extra;
+          ta.value = ta.value.slice(0, pos) + insert + ta.value.slice(pos);
+          ta.selectionStart = ta.selectionEnd = pos + insert.length;
+          ta.dispatchEvent(new Event('input'));
+        }
+      }
     }
   });
 
@@ -641,6 +788,7 @@
     const c = currentCase();
     if (c.kind !== 'Python') return;
     currentProgram = $('#pyTextarea').value;
+    $('#pyDirtyHint').hidden = true;
     editedDone = true;
     updateStepBadges();
     executeCurrent(true);
@@ -654,31 +802,57 @@
     if (c.kind !== 'Python') return;
     currentProgram = Verifier.getStarterProgram(c);
     $('#pyTextarea').value = currentProgram;
+    $('#pyDirtyHint').hidden = true;
     executeCurrent(true);
     setStatus('ready', 'Đã khôi phục mã gốc', 'Mời em dò lỗi lại');
   });
 
-  /* ======================== KHU SCRATCH (Kéo-thả lò xo + Chạm + Bàn phím) ======================== */
+  /* ======================== KHU SCRATCH (BẮT BUỘC CHỌN HOẶC KÉO THẢ VÀO KHỐI CỤ THỂ) ======================== */
+  function showScratchNotice(msg) {
+    const box = $('#scratchNotice');
+    box.textContent = msg;
+    box.hidden = false;
+    $('#scratchStack').classList.add('need-pick');
+  }
+
   function applyScratchReplacement(targetBlockId, paletteIdx) {
     const c = currentCase();
     const item = c.palette[paletteIdx];
     if (!item) return;
 
-    const realTarget = targetBlockId || selectedBlockId || c.suspectBlockId;
-    const res = ScratchVM.replaceBlockById(currentProgram, realTarget, item.block);
+    // BỎ fallback tự nhắm vào khối đáp án: bắt buộc phải có khối đích cụ thể!
+    if (!targetBlockId) {
+      showScratchNotice('Hãy bấm chọn một khối cụ thể ở chồng khối phía trên trước, hoặc kéo thả linh kiện trực tiếp vào khối em muốn thay.');
+      return;
+    }
+
+    const rows = ScratchVM.flattenBlocks(currentProgram);
+    const targetRow = rows.find((r) => r.id === targetBlockId);
+    if (!targetRow) {
+      showScratchNotice('Không tìm thấy khối đang chọn. Em hãy chọn lại một khối lệnh trong chồng khối.');
+      return;
+    }
+    if (targetRow.block.type === 'hat') {
+      showScratchNotice('Khối mũ sự kiện là điểm bắt đầu chương trình — hãy chọn một khối lệnh bên dưới để thay thế.');
+      return;
+    }
+
+    const res = ScratchVM.replaceBlockById(currentProgram, targetBlockId, item.block);
     if (!res.replaced) return;
 
+    $('#scratchNotice').hidden = true;
+    $('#scratchStack').classList.remove('need-pick');
+
     currentProgram = res.blocks;
-    selectedBlockId = realTarget;
+    selectedBlockId = targetBlockId;
     editedDone = true;
-    if (realTarget === c.suspectBlockId) locatedDone = true;
+    if (targetBlockId === c.suspectBlockId) locatedDone = true;
     updateStepBadges();
 
     executeCurrent(true);
     setStatus('ready', 'Đã lắp khối mới', 'Bấm Chạy hoặc Kiểm thử tất cả');
 
-    // Spring snap feedback on replaced block
-    const el = $(`[data-sc-block="${realTarget}"]`);
+    const el = $(`[data-sc-block="${targetBlockId}"]`);
     if (el && root.dataset.reduce !== 'yes') {
       el.classList.remove('just-snapped');
       void el.offsetWidth;
@@ -703,7 +877,7 @@
         if (r.isElseHeader) {
           return `<div class="${cls.join(' ')}" data-cat="control" style="--depth:${r.depth}" aria-hidden="true"><span>${esc(label)}</span></div>`;
         }
-        return `<button type="button" role="listitem" class="${cls.join(' ')}" data-sc-block="${r.id}" data-sc-line="${r.line}" data-cat="${r.category}" style="--depth:${r.depth}" ${isActive ? 'aria-current="step"' : ''}>
+        return `<button type="button" role="listitem" class="${cls.join(' ')}" data-sc-block="${r.id}" data-sc-line="${r.line}" data-cat="${r.category}" style="--depth:${r.depth}" aria-pressed="${isSelected}" ${isActive ? 'aria-current="step"' : ''}>
           <span>${esc(label)}</span>
           ${isSelected ? '<span class="sc-block-badge">Đang chọn</span>' : ''}
         </button>`;
@@ -715,7 +889,6 @@
       const bLine = Number(btn.dataset.scLine);
       btn.addEventListener('click', () => pickSuspect(bLine, bId));
 
-      // HTML5 Drop target for spring drag-and-drop
       btn.addEventListener('dragover', (e) => {
         e.preventDefault();
         btn.classList.add('drop-over');
@@ -735,7 +908,7 @@
   function renderScratchPalette(c) {
     $('#scratchPalette').innerHTML = c.palette
       .map(
-        (item, idx) => `<button type="button" class="palette-item" draggable="true" data-palette-idx="${idx}" aria-label="Thay khối bằng: ${esc(item.label)}">
+        (item, idx) => `<button type="button" class="palette-item" draggable="true" data-palette-idx="${idx}" aria-label="Linh kiện: ${esc(item.label)}">
           ${icon('grip')}
           <span>${esc(item.label)}</span>
           <span class="p-tag">${esc(item.tag)}</span>
@@ -746,21 +919,18 @@
     all('[data-palette-idx]').forEach((btn) => {
       const idx = Number(btn.dataset.paletteIdx);
 
-      // Click / Tap / Enter / Space fallback (100% accessible on touch & keyboard)
+      // Click / Tap / Enter / Space: chỉ thay khối đang được chọn (KHÔNG tự fallback sang khối đáp án)
       btn.addEventListener('click', () => {
-        applyScratchReplacement(selectedBlockId || c.suspectBlockId, idx);
+        applyScratchReplacement(selectedBlockId, idx);
       });
 
-      // Desktop Drag
       btn.addEventListener('dragstart', (e) => {
-        draggingPaletteIdx = idx;
         btn.classList.add('dragging');
         e.dataTransfer.effectAllowed = 'copy';
         e.dataTransfer.setData('text/plain', String(idx));
       });
 
       btn.addEventListener('dragend', () => {
-        draggingPaletteIdx = -1;
         btn.classList.remove('dragging');
         all('.drop-over').forEach((el) => el.classList.remove('drop-over'));
       });
@@ -772,15 +942,16 @@
     if (c.kind !== 'Scratch') return;
     currentProgram = Verifier.getStarterProgram(c);
     selectedBlockId = null;
+    $('#scratchNotice').hidden = true;
+    $('#scratchStack').classList.remove('need-pick');
     executeCurrent(true);
     setStatus('ready', 'Đã khôi phục khối gốc', 'Mời em dò lỗi lại');
   });
 
   /* ======================== CHẠY & SA BÀN ======================== */
-  function executeCurrent(clearVerify, customInputOverride = null) {
+  function executeCurrent(clearVerify, customInputOverride = null, jumpToEnd = false) {
     stopPlayback();
     const c = currentCase();
-    stepIdx = 0;
     previousVars = {};
     $('#viz').dataset.vizId = '';
 
@@ -790,6 +961,8 @@
       $('#verdict').className = 'verdict';
       $('#counterexampleBox').hidden = true;
       $('#reasonBox').hidden = true;
+      $('#customFeedback').hidden = true;
+      updateStepBadges();
     }
 
     if (customInputOverride !== null) {
@@ -799,6 +972,8 @@
       customRunActive = false;
       runResult = Verifier.runFixture(c, currentProgram, fixture);
     }
+
+    stepIdx = jumpToEnd && runResult.ok && runResult.trace.length ? runResult.trace.length - 1 : 0;
 
     if (c.kind === 'Python') {
       if (!runResult.ok) {
@@ -826,7 +1001,9 @@
       return;
     }
 
-    setStatus('ready', 'Sẵn sàng', 'Bấm Chạy hoặc Tiếp để dò từng bước');
+    if (!jumpToEnd) {
+      setStatus('ready', 'Sẵn sàng', 'Bấm Chạy hoặc Tiếp để dò từng bước');
+    }
     renderFrame();
   }
 
@@ -841,15 +1018,16 @@
           <div class="test-top"><span>CA ${i + 1}</span><span class="test-tag">${esc(t[2] || '')}</span></div>
           <b>${esc(fmt(t[0]))}</b>
           <span class="test-exp">Mong đợi: ${esc(t[1])}</span>
-          <span class="test-result">${res ? (res.pass ? '✓ Đạt' : '✕ Lệch') + ' · ra ' + esc(res.ok ? res.out : 'Lỗi') : 'Chưa kiểm'}</span>
+          <span class="test-result">${res ? (res.pass ? '✓ Đạt' : '✕ Lệch') + ' · ra ' + esc(fmtOut(res)) : 'Chưa kiểm'}</span>
         </button>`;
       })
       .join('');
 
     all('[data-fixture]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        const changed = syncPythonFromEditor();
         fixture = Number(btn.dataset.fixture);
-        executeCurrent(false);
+        executeCurrent(changed);
       });
     });
   }
@@ -896,7 +1074,9 @@
 
     const endSuffix =
       stepIdx === lastIdx
-        ? ` · Chương trình ra: ${runResult.out} · Mong đợi: ${runResult.expected}`
+        ? runResult.extraLines
+          ? ` · ${runResult.mismatchReason}`
+          : ` · Chương trình ra: ${runResult.out} · Mong đợi: ${runResult.expected}`
         : '';
     $('#traceNote').textContent = frame.note + endSuffix;
 
@@ -908,8 +1088,8 @@
       stopPlayback();
       setStatus(
         runResult.pass ? 'match' : 'fail',
-        runResult.pass ? 'Khớp ca này' : 'Phát hiện lệch',
-        runResult.pass ? 'Hãy bấm Kiểm thử tất cả' : `${runResult.out} ≠ ${runResult.expected}`
+        runResult.pass ? 'Khớp ca này' : runResult.extraLines ? 'Thừa dòng in' : 'Phát hiện lệch',
+        runResult.pass ? 'Hãy bấm Kiểm thử tất cả' : `${fmtOut(runResult)} ≠ ${runResult.expected}`
       );
     } else if (!playing) {
       setStatus('ready', stepIdx ? `Đang dừng ở bước ${stepIdx}` : 'Sẵn sàng', stepIdx ? 'Có thể Lùi hoặc Tiếp' : 'Mời em chạy thử');
@@ -934,6 +1114,9 @@
   }
 
   function startPlayback() {
+    if (syncPythonFromEditor()) {
+      executeCurrent(true);
+    }
     if (!runResult || !runResult.ok || stepIdx >= runResult.trace.length - 1) return;
     playing = true;
     setStatus('running', 'Đang chạy', 'Quan sát dòng tín hiệu và biến');
@@ -951,6 +1134,10 @@
   });
   $('#next').addEventListener('click', () => {
     stopPlayback();
+    if (syncPythonFromEditor()) {
+      executeCurrent(true);
+      if (!runResult || !runResult.ok) return;
+    }
     stepForward();
   });
   $('#prev').addEventListener('click', () => {
@@ -960,6 +1147,10 @@
   });
   $('#reset').addEventListener('click', () => {
     stopPlayback();
+    if (syncPythonFromEditor()) {
+      executeCurrent(true);
+      return;
+    }
     stepIdx = 0;
     previousVars = {};
     renderFrame();
@@ -995,19 +1186,54 @@
     }
   });
 
-  /* ======================== KIỂM THỬ TẤT CẢ & PHẢN VÍ DỤ ======================== */
+  /* ======================== KIỂM THỬ TẤT CẢ & ĐỒNG BỘ SA BÀN ======================== */
+  function refreshCustomFeedbackIfNeeded() {
+    const c = currentCase();
+    if (!customRunActive || !lastCustomRaw) return;
+    const res = Verifier.runCustom(c, currentProgram, lastCustomRaw);
+    const fb = $('#customFeedback');
+    if (!res.valid) {
+      fb.hidden = true;
+      return;
+    }
+    fb.hidden = false;
+    if (!res.result.ok) {
+      fb.className = 'custom-feedback err';
+      fb.textContent = `Dữ liệu "${res.formattedInput}": gặp lỗi — ${res.result.error}`;
+    } else if (res.result.pass) {
+      fb.className = 'custom-feedback ok';
+      fb.textContent = `✓ Với "${res.formattedInput}": ra ${res.result.out} (khớp mong đợi ${res.result.expected}).`;
+    } else {
+      fb.className = 'custom-feedback err';
+      fb.textContent = res.result.extraLines
+        ? `✕ Với "${res.formattedInput}": ${res.result.mismatchReason}`
+        : `✕ Với "${res.formattedInput}": chương trình ra ${res.result.out}, nhưng mong đợi là ${res.result.expected}.`;
+    }
+  }
+
   $('#verify').addEventListener('click', () => {
     stopPlayback();
     const c = currentCase();
-    if (c.kind === 'Python') {
-      currentProgram = $('#pyTextarea').value;
-    }
+    syncPythonFromEditor();
 
     verifySummary = Verifier.verifyAll(c, currentProgram);
-    renderTests();
+
+    // Luôn chạy lại sa bàn từ CHÍNH mã mới nhất trong trình soạn và hiển thị ngay kết quả cuối!
+    if (customRunActive && lastCustomRaw) {
+      const parsed = c.inputSpec.parse(lastCustomRaw);
+      if (parsed.ok) {
+        executeCurrent(false, parsed.value, true);
+        refreshCustomFeedbackIfNeeded();
+      } else {
+        executeCurrent(false, null, true);
+      }
+    } else {
+      executeCurrent(false, null, true);
+    }
 
     const ok = verifySummary.passedCount;
     const total = verifySummary.totalCount;
+    const hadSolvedBefore = progress[c.id] === true;
 
     if (verifySummary.allPass) {
       progress[c.id] = true;
@@ -1021,20 +1247,26 @@
       $('#reasonBox').hidden = false;
       setStatus('pass', 'Đã kiểm chứng', `${ok}/${total} ca đạt`);
     } else {
+      updateStepBadges();
       $('#verdict').className = 'verdict fail';
-      $('#verdict').textContent = `Mới đạt ${ok}/${total} ca. Chưa ghi hoàn thành — hãy xem phản ví dụ bên dưới!`;
+      const firstCe = verifySummary.counterexample;
+      const extraNote = firstCe && firstCe.extraLines ? ' Chương trình đang in thừa dòng!' : '';
+      const savedNote = hadSolvedBefore ? ' (Thành tích đã đạt trước đây vẫn được giữ ở kho bài.)' : '';
+      $('#verdict').textContent = `Mã hiện tại đạt ${ok}/${total} ca.${extraNote} Chưa đạt ở lần chạy này — hãy xem phản ví dụ bên dưới.${savedNote}`;
       $('#reasonBox').hidden = true;
-      setStatus('fail', 'Còn lỗi', `${ok}/${total} ca đạt`);
+      setStatus('fail', firstCe && firstCe.extraLines ? 'Thừa dòng in' : 'Còn lỗi', `${ok}/${total} ca đạt`);
 
-      const ce = verifySummary.counterexample;
-      if (ce) {
+      if (firstCe) {
         $('#counterexampleBox').hidden = false;
-        $('#counterexampleText').textContent = ce.ok
-          ? `Ca ${ce.fixtureIndex + 1} (dữ liệu: ${fmt(ce.input)}): Chương trình ra ${ce.out}, nhưng mong đợi là ${ce.expected}.`
-          : `Ca ${ce.fixtureIndex + 1} (dữ liệu: ${fmt(ce.input)}): Chương trình gặp lỗi — ${ce.error}`;
+        $('#counterexampleText').textContent = !firstCe.ok
+          ? `Ca ${firstCe.fixtureIndex + 1} (dữ liệu: ${fmt(firstCe.input)}): Chương trình gặp lỗi — ${firstCe.error}`
+          : firstCe.extraLines
+          ? `Ca ${firstCe.fixtureIndex + 1} (dữ liệu: ${fmt(firstCe.input)}): ${firstCe.mismatchReason}`
+          : `Ca ${firstCe.fixtureIndex + 1} (dữ liệu: ${fmt(firstCe.input)}): Chương trình ra ${firstCe.out}, nhưng mong đợi là ${firstCe.expected}.`;
         $('#openCounterexample').onclick = () => {
-          fixture = ce.fixtureIndex;
-          executeCurrent(false);
+          const changed = syncPythonFromEditor();
+          fixture = firstCe.fixtureIndex;
+          executeCurrent(changed, null, false);
         };
       }
     }
@@ -1043,8 +1275,9 @@
   /* ======================== DỮ LIỆU TỰ NHẬP ======================== */
   $('#runCustomBtn').addEventListener('click', () => {
     const c = currentCase();
-    if (c.kind === 'Python') currentProgram = $('#pyTextarea').value;
-    const res = Verifier.runCustom(c, currentProgram, $('#customInput').value);
+    const changed = syncPythonFromEditor();
+    const rawVal = $('#customInput').value;
+    const res = Verifier.runCustom(c, currentProgram, rawVal);
     const fb = $('#customFeedback');
     fb.hidden = false;
 
@@ -1054,7 +1287,9 @@
       return;
     }
 
-    executeCurrent(false, res.input);
+    lastCustomRaw = rawVal;
+    executeCurrent(changed, res.input, true);
+    fb.hidden = false;
     if (!res.result.ok) {
       fb.className = 'custom-feedback err';
       fb.textContent = `Dữ liệu "${res.formattedInput}": gặp lỗi — ${res.result.error}`;
@@ -1063,7 +1298,9 @@
       fb.textContent = `✓ Với "${res.formattedInput}": ra ${res.result.out} (khớp mong đợi ${res.result.expected}). Đã nạp lên sa bàn!`;
     } else {
       fb.className = 'custom-feedback err';
-      fb.textContent = `✕ Với "${res.formattedInput}": chương trình ra ${res.result.out}, nhưng mong đợi là ${res.result.expected}. Bấm Chạy trên sa bàn để soi!`;
+      fb.textContent = res.result.extraLines
+        ? `✕ Với "${res.formattedInput}": ${res.result.mismatchReason}`
+        : `✕ Với "${res.formattedInput}": chương trình ra ${res.result.out}, nhưng mong đợi là ${res.result.expected}. Bấm Đầu/Tiếp trên sa bàn để soi!`;
     }
   });
 
@@ -1094,7 +1331,7 @@
     store.set('notes', notes);
   });
 
-  /* Khởi chạy lần đầu: tính bộ đếm thật cho màn chào & kho bài */
+  /* Khởi chạy lần đầu */
   renderCatalog(0);
   onScroll();
 })();

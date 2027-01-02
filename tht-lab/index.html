@@ -299,6 +299,7 @@
               <span id="caseId" class="case-id"></span>
               <span id="caseKindTag" class="kind-pill"></span>
               <span id="level" class="level"></span>
+              <span id="savedBadge" class="saved-pill" hidden></span>
             </div>
             <h2 id="caseTitle"></h2>
             <p id="caseDesc"></p>
@@ -363,9 +364,14 @@
               <div class="py-editor-box">
                 <div class="py-editor-head">
                   <label for="pyTextarea">Trình sửa lệnh Python nhiều dòng</label>
-                  <span class="py-limit-note">Chỉ dùng input(), int(), split(), print(), if/for/while</span>
+                  <span class="py-limit-note">Chỉ dùng input(), int(), split(), print(), if/for/while · Tab chuyển điều khiển</span>
                 </div>
-                <textarea id="pyTextarea" class="py-textarea" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Nhập hoặc sửa mã Python"></textarea>
+                <div class="py-toolbar" role="group" aria-label="Hỗ trợ thụt lề Python">
+                  <button id="indentBtn" class="mini-btn" type="button" title="Thụt vào 4 dấu cách (Ctrl+])">Thụt vào (+4)</button>
+                  <button id="outdentBtn" class="mini-btn" type="button" title="Lùi lề 4 dấu cách (Ctrl+[)">Lùi lề (−4)</button>
+                  <span id="pyDirtyHint" class="py-dirty-hint" aria-live="polite" hidden>Mã vừa sửa — bấm Nạp mã hoặc Kiểm thử</span>
+                </div>
+                <textarea id="pyTextarea" class="py-textarea" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Nhập hoặc sửa mã Python (nhấn Tab hoặc Shift+Tab để chuyển sang nút khác)"></textarea>
                 <div id="pyError" class="code-error" role="alert" hidden></div>
                 <div class="editor-actions">
                   <button id="applyPy" class="primary small-primary" type="button">
@@ -396,7 +402,8 @@
                     <span>Khối gốc</span>
                   </button>
                 </div>
-                <p class="micro" id="scratchHelp">Kéo thả khối vào vị trí đã chọn, hoặc bấm chọn khối trên rồi bấm một linh kiện bên dưới (dùng được bằng chuột, chạm và bàn phím).</p>
+                <p class="micro" id="scratchHelp">Trước tiên hãy chọn một khối cụ thể ở chồng khối trên rồi bấm linh kiện bên dưới, hoặc kéo thả linh kiện trực tiếp vào khối muốn thay.</p>
+                <div id="scratchNotice" class="scratch-notice" role="status" aria-live="polite" hidden></div>
                 <div id="scratchPalette" class="scratch-palette" role="group" aria-label="Khay khối Scratch thay thế"></div>
               </div>
             </div>

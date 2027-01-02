@@ -1272,6 +1272,25 @@ html[data-mode='dark'] .page-numbers [aria-current='page'] {
   border: 1px solid var(--line);
 }
 
+.saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.15;
+  background: var(--pass-bg);
+  color: var(--pass);
+  border: 1px solid var(--pass);
+}
+
+.saved-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
 .mission h2 {
   font-size: clamp(24px, 2.8vw, 34px);
   line-height: 1.12;
@@ -1647,6 +1666,21 @@ html[data-mode='dark'] .lab-steps li.done span {
   color: var(--muted);
 }
 
+.py-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.py-dirty-hint {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-left: auto;
+}
+
 .py-textarea {
   width: 100%;
   min-height: 132px;
@@ -1735,6 +1769,24 @@ html[data-mode='dark'] .lab-steps li.done span {
   border-radius: 14px;
   background: var(--code);
   border: 1px solid #456570;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.scratch-stack.need-pick {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+.scratch-notice {
+  margin: 0 0 9px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--fail-bg);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .sc-block {

@@ -1,7 +1,8 @@
 /*
  * Xưởng Gỡ Lỗi — Bộ kiểm thử & Oracle tách biệt khỏi giao diện.
  * Hỗ trợ chạy cả mã Python nhiều dòng (qua PythonVM) và cây khối Scratch (qua ScratchVM),
- * kiểm thử 4 ca gốc, tìm phản ví dụ làm lộ lỗi, và kiểm thử dữ liệu tự nhập trong miền hợp lệ.
+ * so sánh toàn bộ đầu ra stdout (phát hiện thừa dòng in), kiểm thử 4 ca gốc,
+ * tìm phản ví dụ làm lộ lỗi và kiểm thử dữ liệu tự nhập trong miền hợp lệ.
  */
 (function (global) {
   'use strict';
@@ -53,6 +54,7 @@
   function runSingle(caseDef, program, input, expectedOverride) {
     const { PythonVM, ScratchVM } = getDeps();
     const expected = expectedOverride !== undefined ? expectedOverride : caseDef.oracle(input);
+    const expectedStr = String(expected);
 
     if (caseDef.kind === 'Python') {
       const inputStr = Array.isArray(input) ? input.join(' ') : String(input);
@@ -64,34 +66,54 @@
           errorLine: res.errorLine,
           errorType: res.errorType,
           trace: res.trace,
+          stdout: res.stdout || [],
+          stdoutText: res.stdoutText || '',
+          extraLines: false,
           out: null,
           expected,
           pass: false,
           input
         };
       }
-      if (res.out === null) {
+      if (!res.stdout || res.stdout.length === 0) {
         return {
           ok: false,
           error: 'Chương trình chưa gọi lệnh print(...) để in kết quả.',
-          errorLine: Math.max(0, program.split('\n').length - 1),
+          errorLine: Math.max(0, String(program).split('\n').length - 1),
           errorType: 'OutputError',
           trace: res.trace,
+          stdout: [],
+          stdoutText: '',
+          extraLines: false,
           out: null,
           expected,
           pass: false,
           input
         };
       }
+
+      // So sánh toàn bộ đầu ra stdout (tất cả các dòng in), không chỉ dòng cuối!
+      const extraLines = res.stdout.length > 1;
+      const fullMatch = res.stdout.length === 1 && res.stdout[0] === expectedStr;
+      const mismatchReason = extraLines
+        ? `Thừa dòng đầu ra: chương trình in ${res.stdout.length} dòng (${res.stdout.join(' | ')}), nhưng chỉ cần in đúng 1 dòng (${expectedStr}).`
+        : !fullMatch
+        ? `Đầu ra "${res.stdoutText}" không khớp mong đợi "${expectedStr}".`
+        : null;
+
       return {
         ok: true,
         error: null,
         errorLine: -1,
         errorType: null,
         trace: res.trace,
+        stdout: res.stdout,
+        stdoutText: res.stdoutText,
+        extraLines,
+        mismatchReason,
         out: res.out,
         expected,
-        pass: res.out === expected,
+        pass: fullMatch,
         input
       };
     }
@@ -106,6 +128,9 @@
         errorLine: res.errorLine,
         errorType: 'ScratchError',
         trace: res.trace,
+        stdout: [],
+        stdoutText: '',
+        extraLines: false,
         out: null,
         expected,
         pass: false,
@@ -118,6 +143,10 @@
       errorLine: -1,
       errorType: null,
       trace: res.trace,
+      stdout: [String(res.out)],
+      stdoutText: String(res.out),
+      extraLines: false,
+      mismatchReason: res.out === expected ? null : `Kết quả ${res.out} không khớp mong đợi ${expected}.`,
       out: res.out,
       expected,
       pass: res.out === expected,

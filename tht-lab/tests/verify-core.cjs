@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /*
- * Bộ kiểm thử lõi độc lập — Xưởng Gỡ Lỗi Giai đoạn 1.
+ * Bộ kiểm thử lõi & hồi quy độc lập — Xưởng Gỡ Lỗi Giai đoạn 1.
  * Kiểm tra:
  * 1. Đủ 20 mã (10 Scratch + 10 Python), mỗi kho đúng 4 Dễ · 4 Trung bình · 2 Nâng cao.
  * 2. Đối chiếu 100% 240 tổ hợp (20 bài × 3 phương án M0.2 × 4 ca) với oracle độc lập.
  * 3. Đối chiếu 120 lần chạy CPython thật (python3) + các biến thể học sinh tự gõ nhiều dòng.
- * 4. Kiểm tra giới hạn an toàn (cấm import/sys/stdin/eval, chống vòng lặp vô hạn, chia cho 0, custom input).
+ * 4. Hồi quy Lỗi 1: So sánh toàn bộ stdout (bắt thừa dòng như print(999)), EOFError, float vs int,
+ *    1 == True / 0 == False / True + True, TypeError khi so sánh khác kiểu, lỗi cú pháp & tập con.
+ * 5. Kiểm tra giới hạn an toàn & dữ liệu tự nhập.
  */
 'use strict';
 
 const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const PythonVM = require('../core/python-vm.js');
 const ScratchVM = require('../core/scratch-vm.js');
 const Cases = require('../data/cases.js');
@@ -35,19 +37,29 @@ for (const kind of ['Scratch', 'Python']) {
   ck(list.filter((c) => c.level === 'Nâng cao').length === 2, `${kind} phải có 2 bài Nâng cao`);
 }
 
-// 2. Verify all 20 cases x 3 guided options x 4 fixtures = 240 runs
-let totalRuns = 0;
-let cpythonRuns = 0;
-
-function runCPython(code, input) {
-  const inputStr = Array.isArray(input) ? input.join(' ') + '\n' : String(input) + '\n';
-  const out = execFileSync('python3', ['-c', code], {
+function runCPythonRaw(code, input) {
+  const inputStr = Array.isArray(input) ? input.join(' ') + '\n' : String(input ?? '') + (input === '' ? '' : '\n');
+  const res = spawnSync('python3', ['-c', code], {
     input: inputStr,
     encoding: 'utf8',
     timeout: 2000
-  }).trim();
-  return /^-?\d+$/.test(out) ? parseInt(out, 10) : out;
+  });
+  return {
+    ok: res.status === 0,
+    stdout: (res.stdout || '').replace(/\r\n/g, '\n').replace(/\n$/, ''),
+    stderr: res.stderr || ''
+  };
 }
+
+function runCPython(code, input) {
+  const r = runCPythonRaw(code, input);
+  if (!r.ok) throw new Error(`CPython failed: ${r.stderr}`);
+  return /^-?\d+$/.test(r.stdout) ? parseInt(r.stdout, 10) : r.stdout;
+}
+
+// 2. Verify all 20 cases x 3 guided options x 4 fixtures = 240 runs
+let totalRuns = 0;
+let cpythonRuns = 0;
 
 for (const c of Cases) {
   ck(c.tests.length === 4, `${c.id} phải có đủ 4 ca kiểm gốc`);
@@ -67,18 +79,16 @@ for (const c of Cases) {
       ck(r.ok, `${c.id} opt=${opt} test=${j} phải chạy không lỗi: ${r.error}`);
       ck(exp === c.oracle(inp), `${c.id} test=${j} khớp oracle`);
       ck(r.expected === exp, `${c.id} expected`);
-      ck(r.pass === (r.out === exp), `${c.id} pass flag`);
+      ck(r.pass === (r.out === exp && !r.extraLines), `${c.id} pass flag`);
       ck(r.trace.length >= 2 && r.trace[0].line === -1, `${c.id} trace khởi đầu hợp lệ`);
       const maxLine = c.kind === 'Python'
         ? prog.split('\n').length
         : ScratchVM.flattenBlocks(prog).length;
       ck(r.trace.every((f) => f.line >= -1 && f.line < maxLine), `${c.id} line bounds`);
-      // Deterministic check
       const r2 = Verifier.runFixture(c, prog, j);
       ck(JSON.stringify(r2) === JSON.stringify(r), `${c.id} deterministic`);
       totalRuns++;
 
-      // CPython oracle comparison for all 10 Python cases x 3 opts x 4 tests = 120 runs
       if (c.kind === 'Python') {
         const pyOut = runCPython(prog, inp);
         ck(r.out === pyOut, `${c.id} opt=${opt} test=${j}: PythonVM (${r.out}) !== CPython (${pyOut})`);
@@ -124,22 +134,87 @@ for (const alt of altStudentTests) {
   }
 }
 
-// 4. Security, syntax & loop safety limits
-const blockedSamples = [
+// 4. REGRESSION 1a: Full stdout comparison (extra print lines MUST FAIL)
+const py01 = Verifier.getCaseById('PY01');
+const extraPrintBefore = 'a, b = map(int, input().split())\nprint(999)\nprint(a + b)';
+const vExtra1 = Verifier.verifyAll(py01, extraPrintBefore);
+ck(!vExtra1.allPass && vExtra1.passedCount === 0, 'PY01 + print(999) trước đáp án PHẢI trượt cả 4 ca');
+ck(vExtra1.results.every((r) => r.extraLines === true && r.stdout.length === 2), 'Phải gắn cờ extraLines=true');
+
+const dupPrint = 'a, b = map(int, input().split())\nprint(a + b)\nprint(a + b)';
+const vExtra2 = Verifier.verifyAll(py01, dupPrint);
+ck(!vExtra2.allPass && vExtra2.results[0].extraLines === true, 'In lặp 2 lần đáp án PHẢI trượt');
+
+// 5. REGRESSION 1b: CPython semantics parity (EOF, float, 1 == True, negative // %, TypeError, syntax)
+const semanticsParityCases = [
+  { code: 'print(4 / 2)', inp: '' },
+  { code: 'print(1.5 + 2.5)', inp: '' },
+  { code: 'print(int(3.9), int(-3.9))', inp: '' },
+  { code: 'print(1 == True, 0 == False, 2 == True, 1 == 1.0, True + True, 1 == "1")', inp: '' },
+  { code: 'print(True < 2, False >= 0, True * 5)', inp: '' },
+  { code: 'print((-7) // 2, (-7) % 2, 7 // (-2), 7 % (-2))', inp: '' },
+  { code: 'print(2 ** -1, 3.0 // 2)', inp: '' },
+  { code: 'a = (1, 2)\nprint(a)', inp: '' }
+];
+
+let semanticCpythonRuns = 0;
+for (const sc of semanticsParityCases) {
+  const vmRes = PythonVM.run(sc.code, sc.inp);
+  const pyRes = runCPythonRaw(sc.code, sc.inp);
+  ck(vmRes.ok && pyRes.ok, `Semantic case must succeed: ${sc.code} -> ${vmRes.error || pyRes.stderr}`);
+  ck(vmRes.stdoutText === pyRes.stdout, `Parity mismatch for "${sc.code}": VM="${vmRes.stdoutText}" vs CPython="${pyRes.stdout}"`);
+  semanticCpythonRuns++;
+}
+
+// Float output "8.0" must NOT pass integer expected "8" on PY01
+const py01FloatCode = 'a, b = map(int, input().split())\nprint((a + b) / 1)';
+const vFloat = Verifier.verifyAll(py01, py01FloatCode);
+ck(!vFloat.allPass && vFloat.results[0].stdoutText === '8.0', 'Float "8.0" không được tính đạt cho kết quả nguyên 8');
+
+// Boolean output "True" must NOT pass integer expected "1" on PY02 test n=1
+const py02 = Verifier.getCaseById('PY02');
+const rBool = Verifier.runSingle(py02, 'n = int(input())\nprint(True)', 1, 1);
+ck(!rBool.pass && rBool.stdoutText === 'True', 'In "True" không được tính đạt cho kết quả 1');
+
+// EOFError when calling input() past available lines
+const eofCode = 'a = input()\nb = input()\nprint(a)';
+const vmEof = PythonVM.run(eofCode, '3');
+const pyEof = runCPythonRaw(eofCode, '3');
+ck(!vmEof.ok && vmEof.errorType === 'EOFError' && !pyEof.ok, 'Gọi input() hết dòng phải báo EOFError như CPython');
+
+// TypeError when comparing mismatched types ('5' < 3)
+const cmpTypeErr = 'print("5" < 3)';
+const vmCmp = PythonVM.run(cmpTypeErr, '');
+const pyCmp = runCPythonRaw(cmpTypeErr, '');
+ck(!vmCmp.ok && vmCmp.errorType === 'TypeError' && !pyCmp.ok, 'So sánh "5" < 3 phải báo TypeError như CPython');
+
+// 6. Syntax errors & explicit rejection of unsupported subset constructs
+const blockedOrErrorSamples = [
   'import sys\nprint(1)',
   'from os import path\nprint(1)',
   'x = sys.stdin.readline()',
   'eval("1+1")',
   'while True:\n    x = 1\nprint(1)',
   'for i in range(1, 5000):\n    x = i\nprint(x)',
-  'a = 5 // 0\nprint(a)'
+  'a = 5 // 0\nprint(a)',
+  'x = 07\nprint(x)',
+  'if 1 = 1:\n    print(1)',
+  'if :\n    print(1)',
+  'break',
+  'a = 1; b = 2; print(a)',
+  'a = 3\nprint(f"{a}")',
+  'print(1, end="")',
+  'x = None\nprint(x)',
+  'a = b = 1\nprint(a)',
+  'True = 1\nprint(True)',
+  'if True:\n    x = 1\n  x = 2\nprint(x)'
 ];
-for (const bad of blockedSamples) {
+for (const bad of blockedOrErrorSamples) {
   const res = PythonVM.run(bad, '1');
-  ck(!res.ok && typeof res.error === 'string' && res.error.length > 0, `Phải chặn an toàn: ${bad}`);
+  ck(!res.ok && typeof res.error === 'string' && res.error.length > 0, `Phải báo lỗi / từ chối an toàn: ${bad}`);
 }
 
-// 5. Custom input validation & oracle
+// 7. Custom input validation & oracle
 const sc01 = Verifier.getCaseById('SC01');
 const sc01Fix = Verifier.getGuidedProgram(sc01, 1);
 const customOk = Verifier.runCustom(sc01, sc01Fix, '9');
@@ -159,6 +234,7 @@ console.log(JSON.stringify({
   totalGuidedRuns: totalRuns,
   cpythonOracleRuns: cpythonRuns,
   altMultiLineCpythonRuns: altCpythonRuns,
-  securityChecks: blockedSamples.length,
+  semanticCpythonRuns,
+  blockedOrErrorChecks: blockedOrErrorSamples.length,
   totalAssertions: checks
 }, null, 2));
