@@ -120,3 +120,6 @@ Mở rộng sa bàn Signal với các thẻ so sánh theo biến có thật, ch�
 
 ### Giai đoạn 9 · Bàn chơi, phản ví dụ và mẫu
 Bàn cờ đánh số ô và vị trí đang có thật, mặt xúc xắc theo số chấm đúng, thẻ số liệu hoàn tác/kiểm thử, lưới mẫu theo kích thước thật và phiếu dữ liệu. Giới hạn minh họa xâu dài 12 ký tự có ghi nhãn. Giữ Signal, motion theo dữ liệu, reduced-motion và nội dung 700 bài trước.
+
+### Giai đoạn 10 · Tuyến, ngưỡng, bản ghi và tổ hợp
+Sơ đồ tuyến có đường lựa chọn và cổng theo dữ kiện, ngưỡng thiết bị theo đúng luật đề, bản ghi tách thành thẻ dữ liệu, giá trị toán/tổ hợp lấy từ biến đang tồn tại. Giữ Signal, reduced-motion, shell và nội dung 800 bài cũ; không thêm hiệu ứng che chữ.

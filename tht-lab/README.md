@@ -45,3 +45,6 @@ SC301–350/PY301–350, 350 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `n
 
 ### Giai đoạn 9 (800 hồ sơ)
 SC351–400/PY351–400, 400 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage9-custom.cjs`, `node tests/verify-stage9-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Bàn chơi, hoàn tác, phản ví dụ, kiểm thử, mẫu hình, mã và chia nhóm. Xem CHECKPOINT.md.
+
+### Giai đoạn 10 (900 hồ sơ)
+SC401–450/PY401–450, 450 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage10-custom.cjs`, `node tests/verify-stage10-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Mạng điểm, ngưỡng điều khiển, ước/bội, bản ghi, tổ hợp. Xem CHECKPOINT.md.

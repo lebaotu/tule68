@@ -25,7 +25,7 @@ const ck = (cond, msg) => {
 };
 
 // 1. Structural, ID uniqueness & per-batch 4-4-2 checks
-const expectedCount=Number(process.env.EXPECTED_CASES||800), perKind=expectedCount/2, batches=perKind/10;
+const expectedCount=Number(process.env.EXPECTED_CASES||900), perKind=expectedCount/2, batches=perKind/10;
 ck(Cases.length === expectedCount, `Phải có đúng ${expectedCount} hồ sơ, hiện có ${Cases.length}`);
 const ids = new Set(Cases.map((c) => c.id));
 ck(ids.size === expectedCount, 'Mã ID phải không trùng');
