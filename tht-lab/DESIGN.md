@@ -1,0 +1,94 @@
+# DESIGN.md — XƯỞNG GỠ LỖI (Giai đoạn 1)
+
+> Hồ sơ thiết kế & kiến trúc nội bộ sản phẩm `tht-lab/` trong repo `lebaotu/tule68`. Không đưa nhãn kỹ thuật (`Visual+`, `Motion UI 12.2`, `M1`) vào giao diện học sinh.
+
+---
+
+## 1. Mục tiêu và phạm vi
+- **Người học**: Học sinh tiểu học khối 3–5 Trường Tiểu học Huỳnh Ngọc Huệ (Đà Nẵng); Scratch dành cho khối 3–5, Python dành cho bồi dưỡng Tin học trẻ Bảng A.
+- **Thiết bị & môi trường**: Điện thoại (~390px), máy tính bảng/iPad (~820px), máy tính/MacBook (~1280px+) và máy phòng Tin học có thể không có Internet. Hoạt động 100% ngoại tuyến kể cả khi mở trực tiếp `index.html` qua `file://` sau khi giải nén ZIP.
+- **Kịch bản giáo dục cốt lõi**: Học sinh đọc nhiệm vụ → **Dự đoán** kết quả chương trình đang lỗi → **Tự chọn dòng/khối nghi sai** → **Sửa trực tiếp** (soạn thảo Python nhiều dòng hoặc kéo-thả/chạm/bàn phím khối Scratch) → **Chạy từng bước / tua tiến-lùi** trên sa bàn chuyên biệt → **Kiểm thử 4 ca gốc + Phản ví dụ + Tự nhập dữ liệu trong miền hợp lệ** → **Nêu lý do sai**. Chỉ ghi nhận *Đã kiểm chứng* khi đạt đủ 4/4 ca kiểm gốc.
+- **Baseline HEAD & Phạm vi Git**:
+  - Repo: `https://github.com/lebaotu/tule68`
+  - Baseline `main`: `3e70ce2`
+  - Nhánh phát triển riêng: `tht-lab/giai-doan-1`
+  - Đường dẫn dự kiến sau khi duyệt & merge: `https://lebaotu.github.io/tule68/tht-lab/`
+  - Không sửa `main`, không merge/port `baotule`, không chạm vào 11 sản phẩm hiện có.
+- **Ngoại lệ hiện hành**: Cổng mã băm 8 số tạm mở theo quyết định 31/12/2026 để phục vụ kiểm thử sâu; không tự lưu/hiển thị/đoán PIN gốc.
+
+---
+
+## 2. Kiến trúc tách lớp & Minh bạch thực thi
+Kiến trúc tách rời hoàn toàn thành 5 lớp thuần HTML/CSS/JS/SVG (không CDN, không React/framework, không `eval`/`new Function`):
+1. **Lõi thực thi (`core/python-vm.js`, `core/scratch-vm.js`)**:
+   - `python-vm.js`: Trình phân tích từ vựng + cây cú pháp (AST) + trình thông dịch từng bước có giới hạn cho tập con Python tiểu học (`input()`, `int()`, `split()`, `map()`, `print()`, `if/elif/else`, `for ... in range(...)`, `for c in s`, `while`, `len/abs/max/min`, phép toán `+ - * // % **` chuẩn ngữ nghĩa CPython). Chặn an toàn `import`, `from`, `sys`, `stdin`, `stdout`, `open`, `eval`, `exec`, `__...__`, giới hạn 30 dòng, 2.000 ký tự, 240 bước, 180 lượt lặp và 120ms chống treo vòng lặp vô hạn.
+   - `scratch-vm.js`: Trình mô phỏng cây khối Scratch có cấu trúc (`hat`, `set`, `set_pose`, `change`, `turn`, `move`, `repeat`, `if`, `if_else`, `say`), hỗ trợ thay thế khối theo ID và sinh trace snapshot từng khối (giới hạn 240 bước).
+   - **Tuyên bố minh bạch**: Đây là *mô hình thực thi có giới hạn cho tập con Python tiểu học và khối Scratch*, **không phải** CPython hay Scratch VM đầy đủ.
+2. **Dữ liệu 20 hồ sơ (`data/cases.js`)**:
+   - Bảo toàn 100% 20 mã ID (`SC01`–`SC10`, `PY01`–`PY10`), 10 Scratch (4 Dễ · 4 Trung bình · 2 Nâng cao) + 10 Python (4 Dễ · 4 Trung bình · 2 Nâng cao) và toàn bộ 4 ca kiểm gốc của M0.2.
+   - Bổ sung: miền đầu vào hợp lệ (`inputSpec`), hàm `oracle(input)` độc lập, câu hỏi dự đoán, chỉ mục dòng/khối nghi sai, gợi ý 3 tầng, khay khối Scratch thay thế, và 3 lựa chọn lý do nguyên nhân lỗi.
+3. **Bộ kiểm thử (`core/verifier.js`)**:
+   - Tách độc lập khỏi UI, chạy kiểm chứng 4 ca gốc, tự động tìm phản ví dụ đầu tiên (`counterexample`), và xác thực + chấm điểm dữ liệu tự nhập (`runCustom`). Chạy được trực tiếp trong Node.js (`tests/verify-core.cjs`).
+4. **Đồ họa ngữ nghĩa (`ui/covers.js`, `ui/visualizers.js`)**:
+   - 20 bìa SVG riêng theo từng mã đề (không lặp ảnh, không giãn méo).
+   - 17 chế độ sa bàn SVG động cho cả 20 bài (đường ray robot, la bàn tọa độ, trụ đèn tín hiệu, bảng sao, băng chuyền túi kẹo, đồng hồ kim, cửa trượt mở, hộp hạt nhân đôi, lưới n×4, dải số vòng lặp, băng ký tự xâu, chia kẹo lấy dư, hình chữ nhật chu vi, cột so sánh, chuyển đổi phút-giây, tách chữ số hàng chục/đơn vị, biểu đồ thanh nhất quán thang đo).
+5. **Giao diện điều phối (`ui/app.js`, `index.html`, `style.css`)**:
+   - 3 màn độc lập: **Màn chào → Kho bài → Phòng gỡ lỗi**.
+   - Kho `Tất cả`: 10 bài/trang (5 Scratch + 5 Python, mỗi kho 2 Dễ · 2 Trung bình · 1 Nâng cao, xen kẽ Scratch/Python). Kho `Scratch` và `Python`: 10 bài/trang (4 Dễ · 4 Trung bình · 2 Nâng cao). Bộ đếm sinh động từ danh mục thật, không hardcode.
+
+---
+
+## 3. Nhận diện Visual+ Signal
+- **3 chủ đề riêng × Sáng/Tối/Tự động**:
+  1. **Lam Petrol · Hổ phách** (mặc định): Sáng `#12646b / #9d4b12` trên giấy kỹ thuật `#e1efec`; Tối `#7ad9cc / #ffd08a` trên nền sâu `#0f1c22`.
+  2. **Măng non · Lam khói**: Sáng `#3d6822 / #3d6572` trên `#ebf2d7`; Tối `#bce58a / #a0d2e2` trên `#182319`.
+  3. **Đồng đỏ · Tím mận**: Sáng `#944637 / #623e66` trên `#f3e2d9`; Tối `#ffad9c / #e2ace5` trên `#231a27`.
+- **Bảng màu cấp độ rõ trên cả Sáng/Tối**:
+  - Dễ: **Xanh ngọc** (`#147455` sáng / `#8ee0bc` tối)
+  - Trung bình: **Hổ phách** (`#975c10` sáng / `#f9cc82` tối)
+  - Nâng cao: **Tím thạch anh** (`#713e99` sáng / `#dfb8fc` tối) — 2 thẻ rộng đều 2 cột trên tablet/PC và cao ngang thẻ trên.
+- **Typography**: `Baloo 2` offline (`baloo2.woff`, giấy phép `Baloo2-OFL.txt`) đủ dấu tiếng Việt thoáng không chạm dấu; `ui-monospace` cho khung mã Python giữ thụt lề chuẩn.
+- **Header & Footer chuẩn nhà Lê Bảo Tú**:
+  - Thanh trên tràn ngang mờ kính, logo `logo-truong.png` nguyên byte (`SHA-256: 74965d6f778d4b73a4cc95b589871dc0b47b7d2d52c55062ca526fff46d70193`) sát trái + đúng 2 dòng `TRƯỜNG TIỂU HỌC` / `HUỲNH NGỌC HUỆ`.
+  - Góc phải đúng 2 nút tròn `46×46px` chứa SVG `22×22px` (`viewBox="0 0 24 24"`, `stroke-width: 1.9`).
+  - Nút chính màn chào gọn căn giữa (`min(340px, 86vw)`), bo góc `22px 22px 22px 7px`, vệt sáng nhịp `2.8s` và ripple từ điểm chạm.
+  - Chân trang: thẻ tác giả tối đa `430px` căn giữa, viền đứng trái, đúng 2 dòng SVG người (`Tác giả: Lê Bảo Tú`) & SVG cặp (`Chức vụ: Giáo viên Tin học`). Không lặp trên màn chào.
+
+---
+
+## 4. Motion UI 12.2 (Kế thừa nền Motion UI 12.1)
+- **Ledger trước**: Motion UI 12 / 12.1 (M0.1–M0.2) có luồng tín hiệu màn chào, viên chỉ báo trượt tab, grid xuất hiện theo hướng, phản hồi bấm thẻ và tua snapshot.
+- **Nâng cấp có chủ đích trong Motion UI 12.2**:
+  1. **Hạt trạng thái biến hình (Status Particle Orb)**: Sóng hạt nhịp khi đang chạy, co tụ và tự vẽ dấu tích (`stroke-dashoffset`) **chỉ khi kiểm chứng đạt 4/4 ca thật**, hoặc dấu cảnh báo khi lệch/lỗi.
+  2. **Tín hiệu bám dòng lệnh (Signal Tracer Pulse)**: Thanh dẫn hướng phát xung dọc theo đúng dòng Python hoặc khối Scratch đang thực thi, khớp 1-1 với snapshot tua tiến/lùi/kéo thanh thời gian.
+  3. **Dữ liệu chuyển động đồng bộ (Synchronized Data & Visualizers)**: Thẻ biến nảy lò xo kèm nhãn `• đổi` mỗi khi biến thay đổi; robot/cửa/đèn/thanh biểu đồ dịch chuyển bằng `transform` theo đúng 1 thang đo cố định.
+  4. **Kéo-thả lò xo cho khối Scratch (Spring Drag & Snap)**: Khối nổi nhẹ khi nhấc, rãnh đích viền nét đứt khi rê qua, nảy lò xo (`springSnap`) khi khớp vị trí; hỗ trợ đầy đủ chạm và bàn phím.
+  5. **Phản hồi phủ toàn bộ thẻ & Chuyển cảnh có hướng**: Header trượt vào nhẹ, nút chính vệt sáng 2,8s + ripple điểm chạm, thanh tiến độ cuộn `scaleX`, chuyển tab/trang trượt đúng chiều, bảo toàn `scrollY` + focus khi quay về kho, không tự cuộn khi bấm `Tiếp`/`Lùi`.
+- **Hiệu năng & Giảm chuyển động**: Chỉ animate `transform`, `opacity`, `stroke-dashoffset` (không animate `width`/`height`/`top`/`left` hay filter diện rộng). Tôn trọng `prefers-reduced-motion: reduce` của OS và công tắc `Giảm chuyển động` lưu `localStorage`.
+
+---
+
+## 5. Nguồn tham khảo chọn lọc (chỉ học nguyên tắc, tự viết thuần 100%)
+- **affectUI** (trạng thái hạt biến hình & tôn trọng reduced-motion) → áp dụng cho Status Particle Orb.
+- **Emil Design Engineering & Motion** (đường cong spring `cubic-bezier(0.22, 0.86, 0.3, 1.12)`, phản hồi nhấn lún, chuyển hướng không khóa thao tác) → áp dụng cho mọi nút/thẻ/tab.
+- **dnd-kit** (phản hồi kéo-thả có phương án bàn phím/chạm tương đương) → áp dụng cho khay linh kiện khối Scratch.
+- **EvilCharts & Chroma.js** (biểu đồ dữ liệu thật 1 thang đo cố định, phối màu phân cấp sáng/tối đủ tương phản) → áp dụng cho bộ 3 chủ đề & sa bàn dữ liệu.
+- **modern-web-guidance & a11y-debugging** (focus rõ, vùng chạm ≥ 46px, không dựa màu đơn lẻ, tương phản chuẩn).
+- Không cài bất kỳ gói npm/thư viện/MCP ngoài nào; không đụng Gemini API, Google Cloud, thanh toán hay dữ liệu riêng.
+
+---
+
+## 6. Nghiệm thu & giới hạn đã biết
+- **Cập nhật khắc phục sau kiểm định độc lập PR #86 (vòng 2)**:
+  1. **So sánh toàn bộ đầu ra `stdout` & ngữ nghĩa CPython**: phát hiện và báo lỗi thừa dòng in (ví dụ `print(999)` trước kết quả); chuẩn hóa `EOFError` khi hết dòng `input()`, phân biệt `float` (`2.0`) và `int` (`2`), `1 == True` / `0 == False` / `True + True == 2`, `TypeError` khi so sánh khác kiểu, và công khai từ chối các cú pháp ngoài tập con tiểu học (số 0 đứng đầu `07`, `;`, `f-string`, tham số từ khóa `end=...`, `None`, gán nối `a = b = 1`).
+  2. **Đồng bộ sa bàn tức thì**: bấm *Kiểm thử tất cả*, *Mở phản ví dụ*, *Chạy thử dữ liệu tự nhập*, chọn ca kiểm hoặc bấm *Chạy/Tiếp* đều đồng bộ trực tiếp mã mới nhất từ `#pyTextarea`, cập nhật dòng theo vết, biến, sa bàn và kết quả cùng lúc.
+  3. **Scratch bắt buộc chọn hoặc kéo-thả vào khối cụ thể**: bỏ hoàn toàn fallback tự nhắm vào khối đáp án; hiển thị hướng dẫn chọn khối rõ ràng và cho phép thử sửa tự do các khối thân chương trình.
+  4. **Tiếp cận bàn phím & tách bạch tiến độ**: `Tab`/`Shift+Tab` thoát `#pyTextarea` tự nhiên (không bẫy focus, kèm nút `Thụt vào +4` / `Lùi lề −4`, `Ctrl+]`/`Ctrl+[` và `Enter` tự thụt lề); tách huy hiệu *Đã đạt trước đây* khỏi trạng thái Orb/bước 4 của mã đang chạy; giữ tương thích nâng cấp tiến độ `debuglab-v1:*` từ M0.2 trên cùng origin (chỉ nhận ID hợp lệ `=== true`, không tạo dữ liệu giả).
+  5. **Chỉ báo chọn kho**: căn theo vị trí nút thực tế (`offsetLeft`/`offsetWidth`) chống lệch khi chuyển kho nhanh trên 390/820/1280px.
+- **Đã kiểm chứng tự động**:
+  - `node --check` trên toàn bộ tệp JS.
+  - `tests/verify-core.cjs`: **1.995 assertions PASS**, 20 mã, 240 biến thể hướng dẫn, **120 lần đối chiếu CPython (`python3`) thật** + **16 lời giải nhiều dòng thay thế** + **8 ca ngữ nghĩa đặc biệt** (`float`, `1 == True`, chia nguyên âm) + **18 ca chặn cú pháp/an toàn**.
+  - Trình duyệt Chromium (Playwright) mở ngoại tuyến bằng `file://` trên đủ **18 cấu hình** (`390/820/1280 × 3 chủ đề × sáng/tối`) ở cả 3 màn hình + hồi quy đủ 5 hạng mục kiểm định: 0 lỗi console, 0 tràn ngang, logo đúng byte SHA-256, nút 46×46 & SVG 22×22, chỉ báo chọn kho khớp pixel khi đổi nhanh, điều khiển tua đầy đủ và reduced-motion.
+- **Chưa kiểm trên phần cứng vật lý (báo rõ)**:
+  - Trình duyệt **Safari thật** (macOS / iOS WebKit).
+  - Thiết bị vật lý **iPhone, iPad, MacBook thật** và **máy Windows phòng Tin học** (bao gồm đo 60 FPS thực địa).
