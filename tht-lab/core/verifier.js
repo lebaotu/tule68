@@ -21,6 +21,7 @@
         require('../data/cases-stage6.js');
         require('../data/cases-stage7.js');
         require('../data/cases-stage8.js');
+        require('../data/cases-stage9.js');
         cachedNodeCases = global.ThtLab.Cases;
       }
       return {
