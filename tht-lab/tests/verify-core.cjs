@@ -25,7 +25,7 @@ const ck = (cond, msg) => {
 };
 
 // 1. Structural, ID uniqueness & per-batch 4-4-2 checks
-const expectedCount=Number(process.env.EXPECTED_CASES||200), perKind=expectedCount/2, batches=perKind/10;
+const expectedCount=Number(process.env.EXPECTED_CASES||300), perKind=expectedCount/2, batches=perKind/10;
 ck(Cases.length === expectedCount, `Phải có đúng ${expectedCount} hồ sơ, hiện có ${Cases.length}`);
 const ids = new Set(Cases.map((c) => c.id));
 ck(ids.size === expectedCount, 'Mã ID phải không trùng');
@@ -166,7 +166,7 @@ for (const c of Cases) {
         ck(r.ok, `${c.id} [${st.label}] test=${j} phải chạy không lỗi: ${r.error}`);
         ck(exp === c.oracle(inp), `${c.id} test=${j} khớp oracle`);
         ck(r.expected === exp, `${c.id} expected`);
-        ck(r.pass === (r.out === exp && !r.extraLines), `${c.id} pass flag`);
+        ck(r.pass === (c.kind === "Python" ? r.stdout.length === 1 && r.stdout[0] === String(exp) : r.out === exp), `${c.id} pass flag`);
         ck(r.trace.length >= 2 && r.trace[0].line === -1, `${c.id} trace hợp lệ`);
         const maxLine = c.kind === 'Python'
           ? st.prog.split('\n').length
@@ -207,7 +207,7 @@ for (const c of Cases) {
         ck(r.ok, `${c.id} opt=${opt} test=${j} phải chạy không lỗi: ${r.error}`);
         ck(exp === c.oracle(inp), `${c.id} test=${j} khớp oracle (exp=${exp}, oracle=${c.oracle(inp)})`);
         ck(r.expected === exp, `${c.id} expected`);
-        ck(r.pass === (r.out === exp && !r.extraLines), `${c.id} pass flag`);
+        ck(r.pass === (c.kind === "Python" ? r.stdout.length === 1 && r.stdout[0] === String(exp) : r.out === exp), `${c.id} pass flag`);
         ck(r.trace.length >= 2 && r.trace[0].line === -1, `${c.id} trace khởi đầu hợp lệ`);
         const maxLine = c.kind === 'Python'
           ? prog.split('\n').length

@@ -51,7 +51,7 @@ const motifs={
 };
 function graphic(which){return (motifs[which]||motifs.signal)();}
 const scenes={};
-for(const c of T.Stage3Cases||[]){
+for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[])]){
  const cfg=c.vizConfig,first=c.tests[0],w=cfg.watch||[],m=cfg.motif;
  scenes[c.id]=()=>`<rect x="8" y="8" width="304" height="140" rx="14" fill="#152e39" stroke="#42737e"/>
  <path d="M120 16v124M127 102h177" stroke="#355960" stroke-dasharray="3 5"/>
@@ -67,7 +67,7 @@ function render(el,c,frame,r){
  const cfg=c.vizConfig||{},st=frame.state||{},changed=new Set(frame.changed||[]);
  const w=cfg.watch||[],values=w.slice(0,5).map(k=>({k,val:Object.prototype.hasOwnProperty.call(st,k)?st[k]:null}));
  const condition=st['điều kiện']||(/điều kiện/i.test(frame.note||'')?((frame.note||'').match(/Đúng|Sai/)||[])[0]:null);
- const out=frame.out;const isDone=out!==null&&out!==undefined;
+ const out=c.kind==='Python'&&frame.stdout?.length===1?frame.stdout[0]:frame.out;const isDone=out!==null&&out!==undefined;
  const ok=isDone&&String(out)===String(r.expected)&&(!Array.isArray(frame.stdout)||frame.stdout.length<=1);
  const state=isDone?(ok?'ĐÚNG':'LỆCH'):'ĐANG DÒ';
  let output=isDone?String(out):'chưa in';

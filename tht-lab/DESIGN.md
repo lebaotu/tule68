@@ -102,3 +102,6 @@ Kiến trúc tách rời hoàn toàn thành 5 lớp thuần HTML/CSS/JS/SVG (kh�
 
 ## Giai đoạn 3 · Motion UI 12.4 (200 hồ sơ)
 Giữ Visual+ Signal Petrol/Hổ phách, Măng non/Lam khói, Đồng đỏ/Tím mận, 100 bìa cũ, shell, logo, 4/4/2 trang và tiến độ riêng từng máy. 100 bìa mới được đăng ký theo ID, 31 họ vật thể sát bài toán (thước, giờ, phiếu, kho, tuyến, lưới, máy, xâu…). Sa bàn Signal 12.4 đọc duy nhất giá trị biến, trường changed và đầu ra của snapshot hiện tại; chưa có giá trị hiển thị dấu “—”, chỉ khi in thật mới hiện đúng/lệch. Animation biến thay đổi dùng transform+opacity, tắt khi giảm chuyển động. Dự đoán boss ban đầu trung lập, gợi ý chi tiết chỉ mở theo yêu cầu; không đổi lõi Scratch/Python.
+
+### Giai đoạn 4: khả năng mở rộng 1.000
+Giữ Visual+ Signal, ba theme, bìa ngữ nghĩa và Motion UI có hướng. Trang được lập một lần theo kho, chỉ render 10 thẻ; dữ liệu dự đoán/ca bắt từng lỗi có cache tạo từ VM nhằm tránh timeout khi mở màn chào. Khi sửa/chạy/tua/kiểm chứng, bộ chạy vẫn đọc chương trình thực và trạng thái thực. Đầu ra chuỗi số giữ nguyên định dạng, kể cả số 0 đầu.

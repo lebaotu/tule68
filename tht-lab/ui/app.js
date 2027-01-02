@@ -269,7 +269,9 @@
     if (!$('#catalogView').hidden) syncLanguageIndicator();
   });
 
+  const pageCache = new Map();
   function buildPages(selectedKind) {
+    if (pageCache.has(selectedKind)) return pageCache.get(selectedKind);
     const quota = selectedKind === 'all' ? [2, 2, 1] : [4, 4, 2];
     const langs = selectedKind === 'all' ? ['Scratch', 'Python'] : [selectedKind];
     const pageCount = Math.max(
@@ -278,7 +280,7 @@
         LEVELS.map((lv, j) => Math.ceil(Cases.filter((c) => c.kind === lang && c.level === lv).length / quota[j]))
       )
     );
-    return Array.from({ length: pageCount }, (_, p) =>
+    const result = Array.from({ length: pageCount }, (_, p) =>
       LEVELS.map((lv, j) => {
         const lists = langs.map((lang) =>
           Cases.filter((c) => c.kind === lang && c.level === lv).slice(p * quota[j], (p + 1) * quota[j])
@@ -292,6 +294,8 @@
         return out;
       })
     );
+    pageCache.set(selectedKind, result);
+    return result;
   }
 
   function renderCatalog(direction = 0) {
