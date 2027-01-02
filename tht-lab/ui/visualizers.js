@@ -12,6 +12,7 @@
   function render(container, caseDef, frame, runResult) {
     const state = (frame && frame.state) || {};
     const type = caseDef.vizType || 'bars';
+    if (type === 'lab3_signal' && global.ThtLab.Stage3Visuals) return global.ThtLab.Stage3Visuals.render(container,caseDef,frame,runResult);
 
     if (type === 'robot_ray') return renderRobotRay(container, caseDef, state, runResult);
     if (type === 'robot_compass') return renderRobotCompass(container, caseDef, state, runResult);

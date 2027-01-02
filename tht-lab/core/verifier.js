@@ -15,6 +15,7 @@
         require('../data/cases.js');
         require('../data/cases-scratch-extra.js');
         require('../data/cases-python-extra.js');
+        require('../data/cases-stage3.js');
         cachedNodeCases = global.ThtLab.Cases;
       }
       return {

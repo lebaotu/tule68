@@ -21,3 +21,9 @@ Phòng thí nghiệm gỡ lỗi Scratch và Python tiểu học (khối 3–5) h
 ```bash
 node tests/verify-core.cjs
 ```
+
+## Giai đoạn 3 — 200 hồ sơ (SC01–SC100, PY01–PY100)
+- D giữ nguyên 100 hồ sơ đã nghiệm thu và bổ sung `data/cases-stage3.js`: 100 hồ sơ mới, mỗi lô 20, đúng 4 Dễ · 4 Trung bình · 2 Nâng cao mỗi kho. 20 boss mới có 2 lỗi độc lập tại 2 vị trí, 4 trạng thái kiểm.
+- `ui/stage3-visuals.js`: 100 bìa SVG mới dựa trên vật thể ngữ nghĩa của bài, 31 kiểu vật thể và sa bàn chỉ hiển thị biến đang có trong snapshot; Motion UI 12.4 nhấn biến vừa thay đổi, giữ nguyên cảnh ở 100 bài cũ.
+- `node tests/verify-core.cjs`: hồi quy toàn 200, 36 boss đa lỗi (16 cũ + 20 mới). `node tests/verify-stage3-alternatives.cjs`: 20 lời giải thay thế boss, đối chiếu Scratch mô hình/Python thật. Ghi kết quả nghiệm thu ở CHECKPOINT.md.
+- Mở `index.html` từ thư mục giải nén. Hoạt động local/offline, không dùng mạng hay thư viện mới. Mô hình Scratch và tập con Python có giới hạn không phải VM đầy đủ. Gói và máy thật cần kiểm riêng.

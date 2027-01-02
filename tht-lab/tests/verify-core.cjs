@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
- * Bộ kiểm thử lõi & hồi quy độc lập — Xưởng Gỡ Lỗi Giai đoạn 2 (100 hồ sơ: SC01–SC50, PY01–PY50).
+ * Bộ kiểm thử lõi & hồi quy độc lập — Xưởng Gỡ Lỗi Giai đoạn 3 (200 hồ sơ: SC01–SC100, PY01–PY100).
  * Kiểm tra:
- * 1. Đủ 100 mã không trùng (50 Scratch + 50 Python), mỗi kho 20 Dễ · 20 Trung bình · 10 Nâng cao.
- * 2. Đủ 5 lô × 20 bài (01–10, 11–20, 21–30, 31–40, 41–50), mỗi lô 10 Scratch + 10 Python đúng 4-4-2.
+ * 1. Đủ 200 mã không trùng (100 Scratch + 100 Python), mỗi kho 40 Dễ · 40 Trung bình · 20 Nâng cao.
+ * 2. Đủ 10 lô × 20 bài, mỗi lô 10 Scratch + 10 Python đúng 4-4-2.
  * 3. 100 bài × 3 phương án × 4 ca = 1.200 tổ hợp deterministic, đúng 1 lời giải duy nhất, mã gốc luôn trượt.
  * 4. Đối chiếu 100% CPython thật (python3) trên toàn bộ 600 ca Python + lời giải thay thế + 8 ca ngữ nghĩa.
  * 5. Kiểm dữ liệu tự nhập hợp lệ + ngoài miền trên cả 100 bài và 18 ca chặn cú pháp/an toàn.
@@ -25,11 +25,12 @@ const ck = (cond, msg) => {
 };
 
 // 1. Structural, ID uniqueness & per-batch 4-4-2 checks
-ck(Cases.length === 100, `Phải có đúng 100 hồ sơ, hiện có ${Cases.length}`);
+const expectedCount=Number(process.env.EXPECTED_CASES||200), perKind=expectedCount/2, batches=perKind/10;
+ck(Cases.length === expectedCount, `Phải có đúng ${expectedCount} hồ sơ, hiện có ${Cases.length}`);
 const ids = new Set(Cases.map((c) => c.id));
-ck(ids.size === 100, '100 mã ID phải không trùng');
+ck(ids.size === expectedCount, 'Mã ID phải không trùng');
 
-for (let i = 1; i <= 50; i++) {
+for (let i = 1; i <= perKind; i++) {
   const num = String(i).padStart(2, '0');
   ck(ids.has('SC' + num), `Thiếu mã SC${num}`);
   ck(ids.has('PY' + num), `Thiếu mã PY${num}`);
@@ -37,13 +38,13 @@ for (let i = 1; i <= 50; i++) {
 
 for (const kind of ['Scratch', 'Python']) {
   const list = Cases.filter((c) => c.kind === kind);
-  ck(list.length === 50, `${kind} phải có 50 bài`);
-  ck(list.filter((c) => c.level === 'Dễ').length === 20, `${kind} phải có 20 bài Dễ`);
-  ck(list.filter((c) => c.level === 'Trung bình').length === 20, `${kind} phải có 20 bài Trung bình`);
-  ck(list.filter((c) => c.level === 'Nâng cao').length === 10, `${kind} phải có 10 bài Nâng cao`);
+  ck(list.length === perKind, `${kind} phải có ${perKind} bài`);
+  ck(list.filter((c) => c.level === 'Dễ').length === perKind*.4, `${kind} phải có ${perKind*.4} bài Dễ`);
+  ck(list.filter((c) => c.level === 'Trung bình').length === perKind*.4, `${kind} phải có ${perKind*.4} bài Trung bình`);
+  ck(list.filter((c) => c.level === 'Nâng cao').length === perKind*.2, `${kind} phải có ${perKind*.2} bài Nâng cao`);
 
   // Check every 10-case batch (01-10, 11-20, 21-30, 31-40, 41-50) has exact 4-4-2
-  for (let b = 0; b < 5; b++) {
+  for (let b = 0; b < batches; b++) {
     const start = b * 10 + 1;
     const end = (b + 1) * 10;
     const prefix = kind === 'Scratch' ? 'SC' : 'PY';
@@ -104,6 +105,7 @@ const EXPECTED_MULTI_BOSSES = new Set([
   'SC19', 'SC20', 'SC29', 'SC30', 'SC39', 'SC40', 'SC49', 'SC50',
   'PY19', 'PY20', 'PY29', 'PY30', 'PY39', 'PY40', 'PY49', 'PY50'
 ]);
+for(let i=59;i<=perKind;i+=10){for(let j=i;j<=i+1;j++)for(const prefix of ['SC','PY'])EXPECTED_MULTI_BOSSES.add(prefix+j);}
 
 let totalRuns = 0;
 let customRuns = 0;
@@ -234,7 +236,7 @@ for (const c of Cases) {
   customRuns++;
 }
 
-ck(multiBossCount === 16, `Phải có đúng 16 bài Boss đa lỗi mới, hiện có ${multiBossCount}`);
+ck(multiBossCount === EXPECTED_MULTI_BOSSES.size, `Phải có đúng ${EXPECTED_MULTI_BOSSES.size} bài Boss đa lỗi, hiện có ${multiBossCount}`);
 
 // Run all Python case variants (single-bug + all 4 states of 8 multi-bug Python bosses) through real CPython 3
 const pyBatchResults = runCPythonBatch(cpythonJobs);
