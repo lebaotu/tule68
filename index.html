@@ -8,7 +8,7 @@
 if(/\.pages\.dev$/i.test(location.hostname)&&/^\/tule68(\/|$)/.test(location.pathname))location.replace('/'+location.search+location.hash);</script>
 <title>Tin học trẻ – Trường Tiểu học Huỳnh Ngọc Huệ</title>
 <meta name="author" content="Lê Bảo Tú">
-<meta name="description" content="Cổng soạn đề và bồi dưỡng Hội thi Tin học trẻ bậc Tiểu học: Bảng A Python, Bảng D1 Scratch sáng tạo, Bảng M1 toán – logic. Trường Tiểu học Huỳnh Ngọc Huệ.">
+<meta name="description" content="Cổng soạn đề và bồi dưỡng Hội thi Tin học trẻ bậc Tiểu học: Bảng A Python, Bảng D1 Scratch sáng tạo, Bảng M1 toán – logic, cùng Giải mã đề thi Bảng A và Bảng M1. Trường Tiểu học Huỳnh Ngọc Huệ.">
 <link rel="icon" href="assets/logo-truong.png">
 <script>
 (function(){var t='auto';try{t=localStorage.getItem('tht-a1-theme')||'auto'}catch(e){}
@@ -238,6 +238,110 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
   .blk,.dot,.star{animation:none}
   .card,.card:before,.open,.tbtn{transition:none}
   html{scroll-behavior:auto}
+}
+
+/* ===== Giải mã v3 — Motion UI: spring, morph, stagger có hướng, magnetic tilt.
+   CẤM trôi lên-xuống: mọi chuyển động đều kể chuyện (quét, vẽ, sáng lan, biến hình). */
+.decode-wrap{margin-top:34px}
+.decode-head{text-align:center;margin:0 auto 18px;max-width:760px}
+.decode-head h2{margin:0;font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.decode-head p{color:var(--mut);margin:8px 0 0;line-height:1.55}
+.decode-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:860px;margin:0 auto;perspective:1300px}
+body,.card.decode,.card.decode .art{transition:background-color .55s ease,color .55s ease,border-color .55s ease}
+.card.decode{position:relative;transform-style:preserve-3d;will-change:transform;opacity:0}
+.decode-cards.inview .card.decode:first-child{animation:decode-in-left .95s cubic-bezier(.22,1.38,.36,1) both}
+.decode-cards.inview .card.decode:last-child{animation:decode-in-right .95s cubic-bezier(.22,1.38,.36,1) .18s both}
+@keyframes decode-in-left{from{opacity:0;transform:translateX(-64px) rotateY(13deg) scale(.955)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes decode-in-right{from{opacity:0;transform:translateX(64px) rotateY(-13deg) scale(.955)}60%{opacity:1}to{opacity:1;transform:none}}
+.card.decode.tilting{animation:none;opacity:1}
+/* vệt sáng theo điểm chạm/con trỏ */
+.card.decode::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s ease;
+ background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.5),rgba(255,255,255,.12) 42%,transparent 68%)}
+.card.decode:hover::before,.card.decode:focus-visible::before{opacity:1}
+.card.decode::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
+ background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 50%,transparent 68%);transform:translateX(-135%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.card.decode:hover::after,.card.decode:focus-visible::after{transform:translateX(135%)}
+.card.decode:focus-visible{outline:3px solid #f5b921;outline-offset:4px}
+.card.decode .badge-new{position:absolute;top:14px;right:14px;z-index:5;background:#f5b921;color:#4a3205;font-weight:900;font-size:.78rem;padding:5px 12px;border-radius:999px;box-shadow:0 8px 18px rgba(180,120,10,.35);transform:translateZ(46px);transition:transform .45s cubic-bezier(.22,1.5,.36,1),letter-spacing .45s ease}
+.card.decode:hover .badge-new{transform:translateZ(58px) rotate(-4deg) scale(1.1);letter-spacing:.14em}
+.card.decode .chip{transition:transform .5s cubic-bezier(.22,1.4,.36,1),background-color .4s ease;transform:translateZ(38px)}
+.card.decode:hover .chip{transform:translateZ(52px) translateX(6px) scale(1.06)}
+.card.decode .open svg{transition:transform .45s cubic-bezier(.22,1.5,.36,1)}
+.card.decode:hover .open svg{transform:translateX(7px) scale(1.18)}
+.card.decode .stat b{display:inline-block;min-width:1.1em}
+.decode-scene{width:100%;height:100%}
+.decode-scene [data-depth]{will-change:transform}
+
+/* --- Thẻ A: kính lúp quét ngang, đồ thị vẽ, nút sáng lan truyền, mã chạy (vòng 7s) --- */
+.code-line{transform-box:fill-box;transform-origin:left center;animation:code-type 7s cubic-bezier(.22,1,.36,1) infinite}
+.code-line.l2{animation-delay:.45s}.code-line.l3{animation-delay:.9s}
+@keyframes code-type{0%{transform:scaleX(0);opacity:0}4%{opacity:1}16%,88%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+.code-text{animation:code-fade 7s ease infinite}
+.code-text.t2{animation-delay:.45s}
+@keyframes code-fade{0%,3%{opacity:0}10%,88%{opacity:1}96%,100%{opacity:0}}
+.caret-blink{animation:caret 1s steps(1) infinite}@keyframes caret{50%{opacity:0}}
+.graph-draw{stroke-dasharray:430;stroke-dashoffset:430;animation:graph-draw 7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes graph-draw{0%,14%{stroke-dashoffset:430}72%,90%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:0;opacity:0}}
+.node-core{transform-box:fill-box;transform-origin:center;animation:node-ignite 7s cubic-bezier(.22,1.6,.36,1) infinite}
+.node-halo{transform-box:fill-box;transform-origin:center;opacity:0;animation:node-halo 7s ease-out infinite}
+.n1{animation-delay:1.05s}.n2{animation-delay:2.15s}.n3{animation-delay:3.25s}.n4{animation-delay:4.35s}
+@keyframes node-ignite{0%,2%{transform:scale(.35);opacity:.35}9%{transform:scale(1.45);opacity:1}15%,90%{transform:scale(1);opacity:1}97%,100%{transform:scale(.35);opacity:0}}
+@keyframes node-halo{0%,3%{transform:scale(.4);opacity:0}8%{opacity:.85}20%,100%{transform:scale(2.6);opacity:0}}
+.scan-beam{animation:beam-sweep 7s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes beam-sweep{0%,10%{transform:translateX(0);opacity:0}16%{opacity:.55}72%{transform:translateX(272px);opacity:.55}80%,100%{transform:translateX(300px);opacity:0}}
+.scan-lens{animation:lens-sweep 7s cubic-bezier(.45,0,.25,1) infinite;will-change:transform}
+@keyframes lens-sweep{
+ 0%,8%{transform:translate(-58px,26px) rotate(-9deg);opacity:0}
+ 15%{transform:translate(0,0) rotate(-4deg);opacity:1}
+ 30%{transform:translate(80px,-40px) rotate(2deg);opacity:1}
+ 45%{transform:translate(160px,-18px) rotate(-2deg);opacity:1}
+ 60%{transform:translate(240px,-76px) rotate(4deg);opacity:1}
+ 72%{transform:translate(262px,-88px) rotate(7deg) scale(1.06);opacity:1}
+ 84%,100%{transform:translate(330px,-120px) rotate(12deg);opacity:0}}
+.check-pop{transform-box:fill-box;transform-origin:center;animation:check-pop 7s cubic-bezier(.22,1.7,.36,1) infinite}
+@keyframes check-pop{0%,70%{transform:scale(0) rotate(-30deg);opacity:0}79%{transform:scale(1.18) rotate(4deg);opacity:1}85%,92%{transform:scale(1) rotate(0);opacity:1}98%,100%{transform:scale(.4);opacity:0}}
+.check-draw{stroke-dasharray:60;stroke-dashoffset:60;animation:check-draw 7s ease infinite}
+@keyframes check-draw{0%,76%{stroke-dashoffset:60}86%,100%{stroke-dashoffset:0}}
+
+/* --- Thẻ M1: quy luật số biến hình, cung nối vẽ, +3 nảy lò xo, ? morph thành 12 (vòng 7s) --- */
+.arc-draw{stroke-dasharray:170;stroke-dashoffset:170;animation:arc-draw 7s cubic-bezier(.4,0,.2,1) infinite}
+.arc-draw.a2{animation-delay:1.5s}.arc-draw.a3{animation-delay:3s}
+@keyframes arc-draw{0%,6%{stroke-dashoffset:170;opacity:1}26%,90%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+.token{transform-box:fill-box;transform-origin:center;animation:token-in 7s cubic-bezier(.22,1.55,.36,1) infinite}
+.token.k2{animation-delay:1.5s}.token.k3{animation-delay:3s}.token.k4{animation-delay:4.5s}
+@keyframes token-in{0%,4%{transform:scale(.2) rotate(-24deg);opacity:0}13%{transform:scale(1.14) rotate(4deg);opacity:1}19%,90%{transform:scale(1) rotate(0);opacity:1}97%,100%{transform:scale(.6);opacity:0}}
+.plus-chip{transform-box:fill-box;transform-origin:center;animation:plus-pop 7s cubic-bezier(.22,1.7,.36,1) infinite}
+.plus-chip.p2{animation-delay:1.5s}.plus-chip.p3{animation-delay:3s}
+@keyframes plus-pop{0%,16%{transform:scale(0) rotate(-20deg);opacity:0}25%{transform:scale(1.22) rotate(5deg);opacity:1}31%,90%{transform:scale(1) rotate(0);opacity:1}97%,100%{transform:scale(.4);opacity:0}}
+.q-mark{transform-box:fill-box;transform-origin:center;animation:q-out 7s ease infinite}
+@keyframes q-out{0%,72%{transform:rotateY(0) scale(1);opacity:1}80%,100%{transform:rotateY(90deg) scale(.6);opacity:0}}
+.num-12{transform-box:fill-box;transform-origin:center;animation:num12-in 7s cubic-bezier(.22,1.6,.36,1) infinite}
+@keyframes num12-in{0%,78%{transform:rotateY(-90deg) scale(.6);opacity:0}87%{transform:rotateY(0) scale(1.16);opacity:1}92%,100%{transform:rotateY(0) scale(1);opacity:1}}
+.token4-bg{animation:token4-bg 7s ease infinite}@keyframes token4-bg{0%,74%{opacity:.16}86%,100%{opacity:.96}}
+.q-ring{transform-box:fill-box;transform-origin:center;animation:q-ring 7s ease infinite}
+@keyframes q-ring{0%,70%{transform:scale(1);opacity:1}82%,100%{transform:scale(1.22);opacity:0}}
+.pill-morph{transform-box:fill-box;transform-origin:center;animation:pill-morph 7s cubic-bezier(.22,1.3,.36,1) infinite}
+@keyframes pill-morph{0%,74%{transform:scaleX(.86)}84%{transform:scaleX(1.05)}90%,100%{transform:scaleX(1)}}
+.pill-q{animation:pill-q 7s ease infinite}@keyframes pill-q{0%,76%{opacity:1}84%,100%{opacity:0}}
+.pill-a{animation:pill-a 7s ease infinite}@keyframes pill-a{0%,80%{opacity:0}88%,100%{opacity:1}}
+.orbit-spin{transform-box:fill-box;transform-origin:center;animation:orbit-spin 26s linear infinite}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+.spark-pop{transform-box:fill-box;transform-origin:center;animation:spark-pop 7s ease-out infinite}
+.spark-pop.s2{animation-delay:.5s}.spark-pop.s3{animation-delay:1s}
+@keyframes spark-pop{0%,80%{transform:scale(0) rotate(0);opacity:0}88%{transform:scale(1.25) rotate(40deg);opacity:1}96%,100%{transform:scale(.3) rotate(80deg);opacity:0}}
+
+@media(max-width:820px){.decode-cards{grid-template-columns:1fr;max-width:540px}}
+@media(prefers-reduced-motion:reduce){
+ .card.decode,.decode-cards.inview .card.decode,.card.decode .badge-new,.card.decode .chip,
+ .code-line,.code-text,.caret-blink,.graph-draw,.node-core,.node-halo,.scan-beam,.scan-lens,
+ .check-pop,.check-draw,.arc-draw,.token,.plus-chip,.q-mark,.num-12,.q-ring,.pill-morph,
+ .pill-q,.pill-a,.orbit-spin,.spark-pop{animation:none!important}
+ .card.decode{opacity:1}
+ .graph-draw,.arc-draw,.check-draw{stroke-dashoffset:0}
+ .node-core,.token,.plus-chip{opacity:1;transform:none}
+ .scan-lens,.scan-beam,.q-mark,.pill-q{opacity:0}
+ .num-12,.pill-a,.check-pop{opacity:1;transform:none}
+ .card.decode::after{display:none}
 }
 </style>
 <link rel="stylesheet" href="assets/landing-bang-a.css?v=loop1">
@@ -509,6 +613,123 @@ html[data-theme="dark"] .anim-d .win-tx{fill:#a9b8d0}
       <span class="open">Mở Bảng M1 <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>
     </a>
   </main>
+
+  <section class="decode-wrap" aria-label="Giải mã đề thi">
+    <div class="decode-head">
+      <h2>Giải mã đề thi</h2>
+      <p>Đọc đề, nhìn cách giải vận hành, tự thử rồi kiểm chứng từng bước — hiểu vì sao đáp án đúng, không chỉ biết đáp án.</p>
+    </div>
+    <div class="decode-cards">
+    <a class="card a decode" href="tht-a-giaima/" aria-label="Mở Giải mã đề thi Bảng A">
+      <span class="badge-new">MỚI</span>
+      <span class="art"><span class="chip">Giải mã · Python</span>
+      <svg class="decode-scene" viewBox="14 18 452 332" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="gmWin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e3efff"/></linearGradient>
+          <linearGradient id="gmBeam" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7cc4ff" stop-opacity="0"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity=".65"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></linearGradient>
+          <clipPath id="gmClip"><rect x="62" y="44" width="322" height="252" rx="24"/></clipPath>
+        </defs>
+        <g data-depth="4">
+          <rect x="62" y="44" width="322" height="252" rx="24" fill="url(#gmWin)" opacity=".96"/>
+          <path d="M62 68q0-24 24-24h274q24 0 24 24v22H62Z" fill="#1d4aa8"/>
+          <circle cx="94" cy="67" r="8" fill="#f5b921"/><circle cx="124" cy="67" r="8" fill="#71c9b4"/><circle cx="154" cy="67" r="8" fill="#ff8a7a"/>
+          <text x="178" y="73" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700" fill="#dbeafe">giai_ma.py</text>
+        </g>
+        <g clip-path="url(#gmClip)">
+          <rect class="scan-beam" x="66" y="44" width="72" height="252" fill="url(#gmBeam)"/>
+          <g data-depth="9" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="700">
+            <rect class="code-line" x="92" y="106" width="196" height="24" rx="8" fill="#dbeafe"/>
+            <text class="code-text" x="102" y="124" fill="#1d4aa8">for i in range(9):</text>
+            <rect class="code-line l2" x="118" y="140" width="158" height="24" rx="8" fill="#d1fae5"/>
+            <text class="code-text t2" x="128" y="158" fill="#0b7a5c">    print(i * 3)</text>
+            <rect class="caret-blink" x="292" y="142" width="9" height="22" rx="3" fill="#f5b921"/>
+          </g>
+          <g data-depth="14">
+            <path d="M120 258 L200 218 L280 240 L360 182" fill="none" stroke="#b9cfee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+            <path class="graph-draw" d="M120 258 L200 218 L280 240 L360 182" fill="none" stroke="#2f6ad9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="node-halo n1" cx="120" cy="258" r="16" fill="none" stroke="#f5b921" stroke-width="4"/>
+            <circle class="node-halo n2" cx="200" cy="218" r="16" fill="none" stroke="#12a37c" stroke-width="4"/>
+            <circle class="node-halo n3" cx="280" cy="240" r="16" fill="none" stroke="#f5b921" stroke-width="4"/>
+            <circle class="node-halo n4" cx="360" cy="182" r="16" fill="none" stroke="#12a37c" stroke-width="4"/>
+            <circle class="node-core n1" cx="120" cy="258" r="11" fill="#f5b921" stroke="#fff" stroke-width="3"/>
+            <circle class="node-core n2" cx="200" cy="218" r="11" fill="#12a37c" stroke="#fff" stroke-width="3"/>
+            <circle class="node-core n3" cx="280" cy="240" r="11" fill="#f5b921" stroke="#fff" stroke-width="3"/>
+            <circle class="node-core n4" cx="360" cy="182" r="11" fill="#12a37c" stroke="#fff" stroke-width="3"/>
+          </g>
+        </g>
+        <g data-depth="22">
+          <g class="scan-lens">
+            <circle cx="120" cy="258" r="47" fill="rgba(190,225,255,.32)" stroke="#17233b" stroke-width="11"/>
+            <path d="M92 232a38 38 0 0 1 26-17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+            <path d="M154 292 L196 334" stroke="#17233b" stroke-width="17" stroke-linecap="round"/>
+          </g>
+          <g class="check-pop">
+            <circle cx="408" cy="96" r="30" fill="#12a37c" stroke="#fff" stroke-width="5"/>
+            <path class="check-draw" d="M392 97l11 11 21-24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path class="spark-pop" d="M44 84l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#f4bf58"/>
+          <path class="spark-pop s2" d="M434 238l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#71c9b4"/>
+        </g>
+      </svg></span>
+      <h2>Giải mã Bảng A</h2>
+      <div class="stat"><b data-count="9">0</b><span>chặng giải mã từng bước</span></div>
+      <p>Từng dòng lệnh, một bước khám phá: đọc đề, nhìn thuật toán vận hành, tự thử và kiểm chứng. Không yêu cầu mã truy cập.</p>
+      <span class="open">Vào giải mã <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="card m decode" href="tht-m1-giaima/" aria-label="Mở Giải mã đề thi Bảng M1">
+      <span class="badge-new">MỚI</span>
+      <span class="art"><span class="chip">Giải mã · Toán – logic</span>
+      <svg class="decode-scene" viewBox="8 34 464 302" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="gmGlow" cx=".5" cy=".45" r=".65"><stop stop-color="#a7f3d0" stop-opacity=".55"/><stop offset="1" stop-color="#a7f3d0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g data-depth="4">
+          <ellipse cx="240" cy="180" rx="215" ry="140" fill="url(#gmGlow)"/>
+          <g class="orbit-spin" opacity=".5">
+            <ellipse cx="240" cy="180" rx="205" ry="118" fill="none" stroke="#12a37c" stroke-width="2.5" stroke-dasharray="3 11" stroke-linecap="round"/>
+            <circle cx="445" cy="180" r="6" fill="#f5b921"/><circle cx="35" cy="180" r="5" fill="#2f6ad9"/>
+          </g>
+        </g>
+        <g data-depth="10" fill="none" stroke="#12a37c" stroke-width="6" stroke-linecap="round">
+          <path class="arc-draw" d="M104 158 Q142 104 180 158"/>
+          <path class="arc-draw a2" d="M204 158 Q242 104 280 158"/>
+          <path class="arc-draw a3" d="M304 158 Q342 104 380 158"/>
+        </g>
+        <g data-depth="16" font-family="'Baloo 2',sans-serif" font-weight="800" text-anchor="middle">
+          <g class="plus-chip"><rect x="118" y="96" width="48" height="32" rx="16" fill="#0b7a5c"/><text x="142" y="119" font-size="19" fill="#fff">+3</text></g>
+          <g class="plus-chip p2"><rect x="218" y="96" width="48" height="32" rx="16" fill="#0b7a5c"/><text x="242" y="119" font-size="19" fill="#fff">+3</text></g>
+          <g class="plus-chip p3"><rect x="318" y="96" width="48" height="32" rx="16" fill="#0b7a5c"/><text x="342" y="119" font-size="19" fill="#fff">+3</text></g>
+        </g>
+        <g data-depth="20" font-family="'Baloo 2',sans-serif" font-weight="800" text-anchor="middle">
+          <g class="token"><circle cx="92" cy="196" r="44" fill="#0b7a5c"/><circle cx="78" cy="180" r="12" fill="#fff" opacity=".28"/><text x="92" y="212" font-size="42" fill="#fff">3</text></g>
+          <g class="token k2"><rect x="148" y="152" width="88" height="88" rx="24" fill="#f5b921"/><rect x="160" y="162" width="30" height="18" rx="9" fill="#fff" opacity=".4"/><text x="192" y="212" font-size="42" fill="#4a3205">6</text></g>
+          <g class="token k3"><path d="M292 146 L340 238 L244 238 Z" fill="#2f6ad9" stroke-linejoin="round"/><text x="292" y="222" font-size="40" fill="#fff">9</text></g>
+          <g class="token k4">
+            <circle class="q-ring" cx="392" cy="196" r="44" fill="rgba(255,255,255,.85)" stroke="#12a37c" stroke-width="5" stroke-dasharray="9 8"/>
+            <circle class="token4-bg" cx="392" cy="196" r="44" fill="#ecfdf5"/>
+            <text class="q-mark" x="392" y="214" font-size="46" fill="#0b7a5c">?</text>
+            <text class="num-12" x="392" y="212" font-size="38" fill="#0b7a5c">12</text>
+          </g>
+        </g>
+        <g data-depth="12" font-family="'Baloo 2',sans-serif" font-weight="800" text-anchor="middle">
+          <g class="pill-morph">
+            <rect x="108" y="272" width="264" height="50" rx="25" fill="#ffffff" opacity=".94"/>
+            <text class="pill-q" x="240" y="305" font-size="24" fill="#0b7a5c">Quy luật là gì?</text>
+            <text class="pill-a" x="240" y="305" font-size="22" fill="#0b7a5c">Mỗi bước thêm 3 ✓</text>
+          </g>
+          <path class="spark-pop" d="M58 66l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#71c9b4"/>
+          <path class="spark-pop s2" d="M424 62l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#f4bf58"/>
+          <path class="spark-pop s3" d="M440 282l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#2f6ad9"/>
+        </g>
+      </svg></span>
+      <h2>Giải mã Bảng M1</h2>
+      <div class="stat"><b data-count="3">0</b><span>chặng kiểm chứng mỗi bài</span></div>
+      <p>Mỗi bài toán, một cách tư duy: đọc đề, nhìn hình, tự tìm quy luật rồi kiểm chứng từng bước.</p>
+      <span class="open">Vào giải mã <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    </div>
+  </section>
+
 
   <section class="panel" aria-label="Ba bảng Tin học trẻ">
     <h2>Ba bảng — <span class="g">một sân chơi Tin học trẻ</span></h2>
@@ -850,6 +1071,75 @@ applyTheme();
   }, {threshold: [.4]});
   observer.observe(scene);
 }());
+</script>
+<script>
+/* Giải mã v3 — magnetic tilt lò xo (response ~0.35, damping ~0.80), parallax lớp sâu,
+   vệt sáng theo điểm chạm, đếm số, vào khung lệch pha có hướng. Chỉ transform/opacity. */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card.decode'));
+  var wrap=document.querySelector('.decode-cards');
+  if(!cards.length||!wrap)return;
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el){
+    var end=parseInt(el.getAttribute('data-count'),10);if(!end)return;
+    if(reduced){el.textContent=end;return}
+    var t0=null,dur=900;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);
+      var e=1-Math.pow(1-p,4);el.textContent=Math.round(end*e);
+      if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  function reveal(){wrap.classList.add('inview');
+    cards.forEach(function(c){var b=c.querySelector('.stat b');if(b)countUp(b)});
+    setTimeout(function(){cards.forEach(function(c){c.classList.add('tilting')})},1250);}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){reveal();io.disconnect()}})},{threshold:.25});
+    io.observe(wrap);
+  }else reveal();
+  if(reduced)return;
+  cards.forEach(function(card){
+    var layers=[].slice.call(card.querySelectorAll('[data-depth]'));
+    var cur={rx:0,ry:0,x:0,y:0,s:1},vel={rx:0,ry:0,x:0,y:0,s:0},
+        tgt={rx:0,ry:0,x:0,y:0,s:1},raf=null,last=0;
+    /* lò xo: stiffness/damping suy từ response 0.35s, damping ratio 0.80 */
+    var K=320,C=28.6;
+    function tick(t){
+      var dt=Math.min(.032,(t-last)/1000||.016);last=t;var moving=false;
+      for(var k in cur){var f=K*(tgt[k]-cur[k])-C*vel[k];
+        vel[k]+=f*dt;cur[k]+=vel[k]*dt;
+        if(Math.abs(tgt[k]-cur[k])>.001||Math.abs(vel[k])>.001)moving=true;}
+      card.style.transform='translate3d('+cur.x.toFixed(2)+'px,'+cur.y.toFixed(2)+'px,0) rotateX('+cur.rx.toFixed(2)+'deg) rotateY('+cur.ry.toFixed(2)+'deg) scale('+cur.s.toFixed(4)+')';
+      layers.forEach(function(l){var d=+l.getAttribute('data-depth')||0;
+        l.style.transform='translate3d('+(cur.ry*d*.55).toFixed(2)+'px,'+(-cur.rx*d*.55).toFixed(2)+'px,0)'});
+      if(moving){raf=requestAnimationFrame(tick)}else{raf=null;
+        if(tgt.s===1&&!tgt.rx&&!tgt.ry){card.style.transform='';
+          layers.forEach(function(l){l.style.transform=''})}}
+    }
+    function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(px*100)+'%');
+      card.style.setProperty('--my',(py*100)+'%');
+      if(e.pointerType==='touch')return;
+      tgt.ry=(px-.5)*11;tgt.rx=(.5-py)*9;
+      tgt.x=(px-.5)*10;tgt.y=(py-.5)*8;tgt.s=1.018;kick();
+    });
+    card.addEventListener('pointerdown',function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+      tgt.s=.982;kick();
+    });
+    ['pointerup','pointercancel'].forEach(function(ev){
+      card.addEventListener(ev,function(){tgt.s=1.018;kick()})});
+    card.addEventListener('pointerleave',function(){
+      tgt.rx=tgt.ry=tgt.x=tgt.y=0;tgt.s=1;kick()});
+    card.addEventListener('focus',function(){tgt.s=1.014;tgt.y=-4;kick()});
+    card.addEventListener('blur',function(){tgt.s=1;tgt.y=0;kick()});
+  });
+})();
 </script>
 </body>
 </html>
