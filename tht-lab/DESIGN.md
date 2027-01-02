@@ -114,3 +114,6 @@ Các bài mã đèn có bit 0/1 hiển thị trên ô sáng/tắt, hai hàng mã
 
 ### Giai đoạn 7 · Sa bàn tài nguyên, lịch và lưới
 Các bài mới hiển thị mức tài nguyên/bể, mốc thời gian và vùng giao, lưới theo số hàng/cột và tọa độ đang duyệt. Biến và đầu ra vẫn lấy từ snapshot chạy thật; bìa dùng dữ kiện fixture, không giả kết quả khi code sai. Mở rộng ngữ nghĩa Signal, giữ Motion UI 12.4, ba chủ đề, 4/4/2 và reduced-motion; không thay nội dung 500 bài cũ.
+
+### Giai đoạn 8 · Thẻ giá trị, so sánh và hàng đợi
+Mở rộng sa bàn Signal với các thẻ so sánh theo biến có thật, chỉ hiển thị số hàng chờ sau khi biến tồn tại, giới hạn hình minh họa 10 ô và ghi số thực. Sơ đồ ngưỡng nhiệt theo luật bài; không thay thế trạng thái bằng kết quả đúng. Giữ Motion UI 12.4, reduced-motion và shell đã duyệt.
