@@ -1,0 +1,90 @@
+/* Visual+ Signal · Motion 12.4: mô hình theo dõi dữ kiện và biến thật.
+ * Mỗi hồ sơ khai báo vật thể/cơ chế riêng. Không giả lập giá trị đúng trong trạng thái lỗi. */
+(function(global){
+'use strict';
+const T=global.ThtLab,C=T.Covers;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col={mint:'#8cebd5',amber:'#ffd293',blue:'#8cc6ed',ink:'#132732',violet:'#dcbcf3',line:'#4d7880',pale:'#eafaf4'};
+const rect=(x,y,w,h,f,rx=5,st='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${st}"/>`;
+const circle=(x,y,r,f,st='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${st}"/>`;
+const path=(d,stroke=col.mint,w=3,fill='none')=>`<path d="${d}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" fill="${fill}"/>`;
+const txt=(x,y,v,size=11,anchor='start',f=col.pale)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${anchor}" fill="${f}">${esc(v)}</text>`;
+const short=(v,n=15)=>{const s=String(v??'');return s.length>n?s.slice(0,n-1)+'…':s;};
+const dots=(n,x=17,y=30,spacing=15)=>Array.from({length:n},(_,i)=>circle(x+(i%4)*spacing,y+Math.floor(i/4)*spacing,5,i%2?col.amber:col.mint)).join('');
+// 32 vật thể ngữ nghĩa: dấu hiệu trực quan của từng dạng tư duy, không phải trang trí ngẫu nhiên.
+const motifs={
+ tray:()=>rect(9,57,83,27,'#28515d',8,col.blue)+rect(12,61,77,20,col.ink,3)+dots(7,20,35,18),
+ clock:()=>circle(50,48,35,col.ink,col.blue)+Array.from({length:12},(_,i)=>{let a=i*Math.PI/6;return path(`M${50+27*Math.sin(a)} ${48-27*Math.cos(a)}l${4*Math.sin(a)} ${-4*Math.cos(a)}`,col.pale,1.4)}).join('')+path('M50 48V27M50 48L69 55',col.amber,4)+circle(50,48,4,col.mint),
+ ruler:()=>rect(8,33,84,29,col.amber,3)+[0,1,2,3,4,5,6,7,8].map(i=>path(`M${15+i*9} 33v${i%2?9:16}`,col.ink,1.3)).join('')+path('M18 73H81M18 70v6M81 70v6',col.mint,2),
+ grid:()=>Array.from({length:16},(_,i)=>rect(12+i%4*18,12+Math.floor(i/4)*18,16,16,i<4||i>=12||i%4===0||i%4===3?col.mint:'#31515b',2,col.line)).join(''),
+ stock:()=>[0,1,2].map(i=>rect(12+i*27,37,23,38,i===1?col.amber:col.mint,3)+path(`M${12+i*27} 49h23`,col.ink,2)).join(''),
+ ticket:()=>rect(13,23,74,50,col.amber,8)+circle(13,48,6,col.ink)+circle(87,48,6,col.ink)+path('M63 27v40',col.ink,1.4)+txt(35,52,'VÉ',16,'middle',col.ink),
+ exchange:()=>dots(3,18,34,15)+path('M18 59H72m-9 -7 9 7-9 7',col.blue,3)+circle(77,33,12,col.amber)+txt(77,37,'1',13,'middle',col.ink),
+ switch:()=>rect(12,31,76,37,'#315461',18,col.blue)+circle(70,49,15,col.mint)+path('M26 43v13',col.pale,3)+circle(70,49,6,col.ink),
+ water:()=>rect(28,12,44,73,'#284954',9,col.blue)+rect(32,39,36,42,col.blue,4)+path('M38 28h25M38 46h25M38 64h25',col.pale,1.2),
+ relay:()=>[0,1,2].map(i=>circle(15+i*35,40,10,i===2?col.amber:col.mint)).join('')+path('M25 40h15M60 40h15M15 62h70',col.blue,3)+path('M75 62l-7 -5m7 5-7 5',col.amber,3),
+ receipt:()=>rect(23,13,53,75,col.pale,3)+path('M32 27h35M32 37h28M32 47h35M32 63h22',col.ink,2)+rect(54,60,14,13,col.amber,3),
+ row:()=>[0,1,2].map(i=>rect(10+i*28,30,22,24,col.mint,4)+path(`M${13+i*28} 54v13m16 -13v13`,col.blue,3)).join('')+path('M12 78h77',col.amber,2),
+ tape:()=>Array.from({length:5},(_,i)=>rect(7+i*18,31,16,29,i%2?col.amber:col.mint,3)+txt(15+i*18,49,'ABABC'[i],12,'middle',col.ink)).join('')+path('M14 70l15 7 17-7 17 7 16-7',col.blue,2),
+ truck:()=>rect(8,35,52,32,col.mint,4)+rect(60,44,27,23,col.amber,4)+circle(24,68,9,col.ink,col.blue)+circle(72,68,9,col.ink,col.blue)+path('M18 45h30M18 54h30',col.ink,2),
+ calendar:()=>rect(15,13,70,71,col.pale,6)+rect(15,13,70,17,col.amber,5)+Array.from({length:12},(_,i)=>rect(21+i%4*15,36+Math.floor(i/4)*14,12,11,i===9?col.mint:'#93a8aa',2)).join(''),
+ dial:()=>circle(50,48,35,col.ink,col.mint)+path('M22 55a28 28 0 1 1 56 0',col.blue,3)+path('M50 55l15-22',col.amber,4)+circle(50,55,5,col.pale),
+ flag:()=>path('M23 80V17',col.blue,4)+path('M24 18h58l-15 18 15 18H24z',col.mint,2,col.mint),
+ scale:()=>path('M50 15v57M20 27h60M17 27L7 53h25L22 27M78 27L67 53h26L82 27M34 76h32',col.blue,3)+rect(9,54,21,9,col.amber,4)+rect(69,54,21,9,col.mint,4),
+ coins:()=>Array.from({length:4},(_,i)=>rect(15+i*7,50-i*8,45,11,i%2?col.amber:col.blue,5)).join('')+circle(74,28,12,col.amber)+txt(74,32,'$',14,'middle',col.ink),
+ route:()=>path('M17 74V20h36v28h30V15',col.line,7)+path('M17 74V20h36v28h30V15',col.mint,2)+circle(17,74,7,col.amber)+circle(83,15,7,col.blue),
+ lock:()=>rect(24,42,53,38,col.amber,7)+path('M35 42V27a15 15 0 1 1 30 0v15',col.mint,5)+circle(50,56,5,col.ink)+path('M50 56v10',col.ink,3),
+ tree:()=>path('M50 13v18M50 31L25 55M50 31l25 24',col.blue,3)+circle(50,14,8,col.mint)+rect(13,55,25,24,col.amber,5)+rect(63,55,25,24,col.violet,5),
+ histogram:()=>[27,43,17,57].map((h,i)=>rect(12+i*20,78-h,15,h,[col.blue,col.amber,col.mint,col.violet][i],3)).join('')+path('M8 80h86',col.line,2),
+ puzzle:()=>rect(12,14,35,35,col.blue,5)+circle(31,14,7,col.ink)+rect(49,48,35,35,col.mint,5)+circle(49,66,7,col.ink)+path('M43 35l15 12',col.amber,4),
+ ladder:()=>Array.from({length:4},(_,i)=>rect(12+19*i,62-14*i,18,22+14*i,i%2?col.amber:col.mint,3)).join(''),
+ book:()=>path('M10 19l39 8v54l-39-8z',col.mint,2,col.ink)+path('M49 27l41-8v54l-41 8z',col.blue,2,col.ink)+path('M18 33l22 5M18 43l22 5M57 38l23-5M57 48l23-5',col.pale,2),
+ train:()=>rect(10,34,48,29,col.mint,4)+rect(60,45,29,18,col.amber,3)+[23,45,73].map(x=>circle(x,66,7,col.ink,col.blue)).join('')+path('M7 76h88',col.line,2),
+ maze:()=>rect(10,12,80,80,col.ink,5,col.line)+path('M10 32h22v22h22V12M32 92V73h44V48h14',col.blue,4)+circle(19,20,5,col.amber)+circle(80,80,6,col.mint),
+ meter:()=>rect(14,24,69,48,col.ink,5,col.blue)+rect(21,33,45,29,col.mint,4)+rect(85,39,6,18,col.amber,2),
+ basket:()=>path('M9 42H91L78 79H22z',col.amber,2,'#644c35')+path('M28 42a22 22 0 0 1 44 0',col.mint,4)+dots(5,24,32,16),
+ steps:()=>path('M12 76h20V60h20V44h20V28h18',col.mint,5)+circle(80,20,7,col.amber),
+ windows:()=>[0,1,2,3].map(i=>rect(21+i%2*30,14+Math.floor(i/2)*34,26,27,i===1?col.amber:col.blue,3)+path(`M${34+i%2*30} ${14+Math.floor(i/2)*34}v27`,col.ink,1)).join(''),
+ factory:()=>rect(13,24,74,53,'#315461',6,col.blue)+path('M13 36h74M27 24V12M43 24V9M60 24V14',col.mint,3)+rect(22,47,16,20,col.amber,3)+rect(44,47,16,20,col.mint,3)+rect(66,47,12,20,col.blue,3)+path('M12 83h76',col.line,3),
+ network:()=>[ [15,20],[85,20],[50,45],[15,80],[85,80] ].map(([x,y],i)=>circle(x,y,6,i===2?col.amber:col.mint)).join('')+path('M15 20L85 20 85 80 15 80zM15 20L50 45 85 20M15 80L50 45 85 80',col.blue,1.6),
+ signal:()=>path('M10 51h17l10-18 14 35 12-28 13 11h16',col.mint,4)+circle(10,51,5,col.amber)+circle(92,51,5,col.blue)
+};
+function graphic(which){return (motifs[which]||motifs.signal)();}
+const scenes={};
+for(const c of T.Stage3Cases||[]){
+ const cfg=c.vizConfig,first=c.tests[0],w=cfg.watch||[],m=cfg.motif;
+ scenes[c.id]=()=>`<rect x="8" y="8" width="304" height="140" rx="14" fill="#152e39" stroke="#42737e"/>
+ <path d="M120 16v124M127 102h177" stroke="#355960" stroke-dasharray="3 5"/>
+ <g transform="translate(11 22) scale(1.02)">${graphic(m)}</g>
+ ${txt(132,30,c.kind==='Scratch'?'KHỐI LỆNH':'PYTHON',11,'start',col.mint)}
+ ${txt(132,54,'Dữ liệu: '+short(Array.isArray(first[0])?first[0].join(' · '):first[0],18),13,'start')}
+ ${txt(132,76,'Mong đợi: '+short(first[1],16),13,'start',col.amber)}
+ ${w.slice(0,3).map((v,i)=>rect(132+i*58,111,54,23,i===0?'#22454d':'#273b48',5,col.line)+txt(159+i*58,126,short(v,7),10,'middle',col.pale)).join('')}
+ ${txt(60,137,c.multiBug?'2 LỖI':'DÒ LỖI',10,'middle',col.amber)}`;
+}
+C.register(scenes);
+function render(el,c,frame,r){
+ const cfg=c.vizConfig||{},st=frame.state||{},changed=new Set(frame.changed||[]);
+ const w=cfg.watch||[],values=w.slice(0,5).map(k=>({k,val:Object.prototype.hasOwnProperty.call(st,k)?st[k]:null}));
+ const condition=st['điều kiện']||(/điều kiện/i.test(frame.note||'')?((frame.note||'').match(/Đúng|Sai/)||[])[0]:null);
+ const out=frame.out;const isDone=out!==null&&out!==undefined;
+ const ok=isDone&&String(out)===String(r.expected)&&(!Array.isArray(frame.stdout)||frame.stdout.length<=1);
+ const state=isDone?(ok?'ĐÚNG':'LỆCH'):'ĐANG DÒ';
+ let output=isDone?String(out):'chưa in';
+ el.dataset.vizId=c.id+'-signal';
+ el.innerHTML=`<svg viewBox="0 0 360 176" role="img" aria-label="Sa bàn ${esc(c.title)}; biến thực tại bước ${frame.line+1}">
+ <rect x="9" y="8" width="342" height="160" rx="14" fill="#132a34" stroke="#426a73"/>
+ <g transform="translate(18 16) scale(.86)">${graphic(cfg.motif)}</g>
+ ${txt(58,112,'DỮ LIỆU',10,'middle',col.mint)}
+ ${txt(58,130,short(fmtInput(r.input),13),12,'middle',col.pale)}
+ ${condition?txt(58,151,'Nhánh: '+condition,11,'middle',condition==='Đúng'?col.mint:col.amber):''}
+ <path d="M108 18v140M112 132h230" stroke="#47636a" stroke-dasharray="4 4"/>
+ ${values.map(({k,val},i)=>{let y=13+i*23,active=changed.has(k),tone=active?col.mint:'#9ac8cc';return `<g class="${active?'lab3-data-change':''}">${rect(117,y,226,20,active?'#28564e':'#233f49',5,active?col.mint:'#355a63')}${txt(124,y+14,short(k,14),10,'start',tone)}${txt(334,y+14,val===null?'—':short(val,16),12,'end',active?col.amber:col.pale)}</g>`;}).join('')}
+ ${rect(118,136,224,28,isDone?(ok?'#225b4d':'#5b3638'):'#293e4c',6)}
+ ${txt(125,147,state,9,'start',isDone?(ok?col.mint:'#ffc1b5'):col.blue)}
+ ${txt(335,157,short(output,15),12,'end',col.amber)}
+ </svg>`;
+}
+function fmtInput(x){return Array.isArray(x)?x.join(' · '):String(x??'');}
+T.Stage3Visuals={render,scenes};
+})(typeof window!=='undefined'?window:globalThis);
