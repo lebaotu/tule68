@@ -11,9 +11,10 @@ Phòng thí nghiệm gỡ lỗi Scratch và Python tiểu học (khối 3–5) h
 - `core/python-vm.js`: Trình thông dịch tập con Python tiểu học có giới hạn (không dùng `eval`, chặn `import`/`sys`/`stdin`/`stdout`, giới hạn dòng/bước/thời gian).
 - `core/scratch-vm.js`: Trình mô phỏng cây khối Scratch có cấu trúc có giới hạn.
 - `core/verifier.js`: Bộ kiểm thử 4 ca gốc, tìm phản ví dụ và kiểm thử dữ liệu tự nhập đối chiếu oracle độc lập.
-- `data/cases.js`: 20 hồ sơ chuẩn (10 Scratch `SC01–SC10` + 10 Python `PY01–PY10`), mỗi kho 4 Dễ · 4 Trung bình · 2 Nâng cao.
-- `ui/covers.js`, `ui/visualizers.js`, `ui/app.js`: 20 bìa SVG riêng, sa bàn động chuyên biệt cho cả 20 bài và bộ điều phối tương tác.
-- `tests/verify-core.cjs`: Bộ kiểm thử Node + đối chiếu CPython (`python3`) thật.
+- `data/cases.js`: 20 hồ sơ gốc (10 Scratch `SC01–SC10` + 10 Python `PY01–PY10`, giữ nguyên bản).
+- `data/cases-scratch-extra.js`, `data/cases-python-extra.js`: 80 hồ sơ mở rộng Giai đoạn 2 (`SC11–SC50`, `PY11–PY50`), nâng tổng lên **100 hồ sơ** (50 Scratch + 50 Python, mỗi kho 20 Dễ · 20 Trung bình · 10 Nâng cao).
+- `ui/covers.js`, `ui/covers-extra.js`, `ui/visualizers.js`, `ui/app.js`: 100 bìa SVG riêng, sa bàn động chuyên biệt và bộ điều phối tương tác.
+- `tests/verify-core.cjs`: Bộ kiểm thử Node + đối chiếu CPython (`python3`) thật cho toàn bộ 100 bài.
 - `DESIGN.md`: Hồ sơ thiết kế Visual+ Signal và Motion UI 12.2.
 
 ## Chạy bộ kiểm lõi (yêu cầu Node.js ≥ 18 và Python 3)

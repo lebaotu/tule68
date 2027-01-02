@@ -85,10 +85,15 @@ Kiến trúc tách rời hoàn toàn thành 5 lớp thuần HTML/CSS/JS/SVG (kh�
   3. **Scratch bắt buộc chọn hoặc kéo-thả vào khối cụ thể**: bỏ hoàn toàn fallback tự nhắm vào khối đáp án; hiển thị hướng dẫn chọn khối rõ ràng và cho phép thử sửa tự do các khối thân chương trình.
   4. **Tiếp cận bàn phím & tách bạch tiến độ**: `Tab`/`Shift+Tab` thoát `#pyTextarea` tự nhiên (không bẫy focus, kèm nút `Thụt vào +4` / `Lùi lề −4`, `Ctrl+]`/`Ctrl+[` và `Enter` tự thụt lề); tách huy hiệu *Đã đạt trước đây* khỏi trạng thái Orb/bước 4 của mã đang chạy; giữ tương thích nâng cấp tiến độ `debuglab-v1:*` từ M0.2 trên cùng origin (chỉ nhận ID hợp lệ `=== true`, không tạo dữ liệu giả).
   5. **Chỉ báo chọn kho**: căn theo vị trí nút thực tế (`offsetLeft`/`offsetWidth`) chống lệch khi chuyển kho nhanh trên 390/820/1280px.
-- **Đã kiểm chứng tự động**:
+  - **Mở rộng Giai đoạn 2 (từ 20 lên 100 hồ sơ, nhánh `tht-lab/giai-doan-2` từ head `3fdbe12`)**:
+    - Giữ nguyên vẹn 0 dòng sửa tệp `data/cases.js` (20 bài gốc `SC01–SC10`, `PY01–PY10` nguyên dữ kiện, lời giải, 4 ca kiểm, mô phỏng và tiến độ).
+    - Bổ sung 80 hồ sơ mới tách gọn thành `data/cases-scratch-extra.js` (`SC11–SC50`, 40 bài) và `data/cases-python-extra.js` (`PY11–PY50`, 40 bài), cộng 80 bìa SVG riêng trong `ui/covers-extra.js` và sa bàn tổng quát qua `vizConfig` trong `ui/visualizers.js`.
+    - Cơ cấu chính xác: **50 Scratch (20 Dễ · 20 Trung bình · 10 Nâng cao)** + **50 Python (20 Dễ · 20 Trung bình · 10 Nâng cao)** = **100 hồ sơ** chia thành 5 lô × 20 bài (mỗi ngôn ngữ 4-4-2/lô). Mục *Tất cả*: 10 trang × 10 bài (5+5); *Scratch*: 5 trang × 10 bài; *Python*: 5 trang × 10 bài.
+    - Giữ nguyên nhận diện Visual+ Signal & Motion UI 12.2 đã duyệt (không đổi theme hay tự tăng số Motion UI).
+- **Đã kiểm chứng tự động (Giai đoạn 2 · 100 bài)**:
   - `node --check` trên toàn bộ tệp JS.
-  - `tests/verify-core.cjs`: **1.995 assertions PASS**, 20 mã, 240 biến thể hướng dẫn, **120 lần đối chiếu CPython (`python3`) thật** + **16 lời giải nhiều dòng thay thế** + **8 ca ngữ nghĩa đặc biệt** (`float`, `1 == True`, chia nguyên âm) + **18 ca chặn cú pháp/an toàn**.
-  - Trình duyệt Chromium (Playwright) mở ngoại tuyến bằng `file://` trên đủ **18 cấu hình** (`390/820/1280 × 3 chủ đề × sáng/tối`) ở cả 3 màn hình + hồi quy đủ 5 hạng mục kiểm định: 0 lỗi console, 0 tràn ngang, logo đúng byte SHA-256, nút 46×46 & SVG 22×22, chỉ báo chọn kho khớp pixel khi đổi nhanh, điều khiển tua đầy đủ và reduced-motion.
+  - `tests/verify-core.cjs`: **10.665 assertions PASS**, đủ **100 mã** (`SC01–SC50`, `PY01–PY50`), 5 lô × 4-4-2 mỗi ngôn ngữ, **1.200 tổ hợp hướng dẫn** deterministic, **600 + 24 + 8 = 632 lần đối chiếu CPython (`python3`) thật** khớp 100%, **100/100 ca dữ liệu tự nhập** khớp oracle, **18 ca chặn cú pháp/an toàn**.
+  - Trình duyệt Chromium (Playwright) mở ngoại tuyến bằng `file://`: kiểm đủ **100/100 bìa SVG riêng**, phân trang 10 trang *Tất cả* (100 ID không trùng) + 5 trang *Scratch* (50 ID) + 5 trang *Python* (50 ID), **18 cấu hình** (`390/820/1280 × 3 chủ đề × sáng/tối`), chỉ báo chọn kho đổi nhanh ≤ 3px, đủ 5 hồi quy PR #86, 0 lỗi console, 0 tràn ngang, logo đúng byte SHA-256.
 - **Chưa kiểm trên phần cứng vật lý (báo rõ)**:
   - Trình duyệt **Safari thật** (macOS / iOS WebKit).
   - Thiết bị vật lý **iPhone, iPad, MacBook thật** và **máy Windows phòng Tin học** (bao gồm đo 60 FPS thực địa).

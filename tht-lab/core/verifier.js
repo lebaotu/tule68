@@ -7,12 +7,20 @@
 (function (global) {
   'use strict';
 
+  let cachedNodeCases = null;
+
   function getDeps() {
-    if (typeof module !== 'undefined' && module.exports && !global.ThtLab) {
+    if (typeof module !== 'undefined' && module.exports && (!global.ThtLab || !global.ThtLab.Cases)) {
+      if (!cachedNodeCases) {
+        require('../data/cases.js');
+        require('../data/cases-scratch-extra.js');
+        require('../data/cases-python-extra.js');
+        cachedNodeCases = global.ThtLab.Cases;
+      }
       return {
-        PythonVM: require('./python-vm.js'),
-        ScratchVM: require('./scratch-vm.js'),
-        Cases: require('../data/cases.js')
+        PythonVM: (global.ThtLab && global.ThtLab.PythonVM) || require('./python-vm.js'),
+        ScratchVM: (global.ThtLab && global.ThtLab.ScratchVM) || require('./scratch-vm.js'),
+        Cases: cachedNodeCases
       };
     }
     return {
@@ -20,6 +28,10 @@
       ScratchVM: global.ThtLab.ScratchVM,
       Cases: global.ThtLab.Cases
     };
+  }
+
+  function getAllCases() {
+    return getDeps().Cases;
   }
 
   function getCaseById(id) {
@@ -193,6 +205,7 @@
   }
 
   const api = {
+    getAllCases,
     getCaseById,
     getStarterProgram,
     getGuidedProgram,

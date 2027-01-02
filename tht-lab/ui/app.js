@@ -381,6 +381,11 @@
     $('#pageFollowing').disabled = page === pages.length - 1;
 
     all('[data-page]').forEach((btn) => btn.addEventListener('click', () => goPage(Number(btn.dataset.page))));
+    const activePageBtn = $('#pageNumbers [aria-current="page"]');
+    if (activePageBtn && $('#pageNumbers').scrollWidth > $('#pageNumbers').clientWidth) {
+      const box = $('#pageNumbers');
+      box.scrollLeft = Math.max(0, activePageBtn.offsetLeft - box.clientWidth / 2 + activePageBtn.clientWidth / 2);
+    }
     updateProgressChip();
   }
 

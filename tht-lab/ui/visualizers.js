@@ -1,5 +1,6 @@
 /*
- * Xưởng Gỡ Lỗi — Sa bàn tương tác ngữ nghĩa riêng cho cả 20 hồ sơ.
+ * Xưởng Gỡ Lỗi — Sa bàn tương tác ngữ nghĩa riêng cho cả 100 hồ sơ (SC01–SC50, PY01–PY50).
+ * Hỗ trợ vizConfig tùy chọn cho các bài mở rộng mà vẫn bảo toàn 100% hiển thị cho 20 bài gốc.
  * Cập nhật đồng bộ theo từng snapshot của trace, ưu tiên transform/opacity để mượt 60 FPS.
  */
 (function (global) {
@@ -14,28 +15,28 @@
 
     if (type === 'robot_ray') return renderRobotRay(container, caseDef, state, runResult);
     if (type === 'robot_compass') return renderRobotCompass(container, state);
-    if (type === 'lamp') return renderLamp(container, state, runResult);
-    if (type === 'stars') return renderStars(container, state, runResult);
-    if (type === 'candies') return renderCandies(container, state, runResult);
-    if (type === 'clock') return renderClock(container, state, runResult);
-    if (type === 'door') return renderDoor(container, state, runResult);
-    if (type === 'seeds') return renderSeeds(container, state, runResult);
-    if (type === 'grid') return renderGrid(container, state, runResult);
+    if (type === 'lamp') return renderLamp(container, caseDef, state, runResult);
+    if (type === 'stars') return renderStars(container, caseDef, state, runResult);
+    if (type === 'candies') return renderCandies(container, caseDef, state, runResult);
+    if (type === 'clock') return renderClock(container, caseDef, state, runResult);
+    if (type === 'door') return renderDoor(container, caseDef, state, runResult);
+    if (type === 'seeds') return renderSeeds(container, caseDef, state, runResult);
+    if (type === 'grid') return renderGrid(container, caseDef, state, runResult);
     if (type === 'number_strip') return renderNumberStrip(container, caseDef, state, runResult);
-    if (type === 'string_tape') return renderStringTape(container, state, runResult);
-    if (type === 'candy_mod') return renderCandyMod(container, state, runResult);
-    if (type === 'rect_perimeter') return renderRectPerimeter(container, state, runResult);
-    if (type === 'compare_bars') return renderCompareBars(container, state, runResult);
-    if (type === 'clock_convert') return renderClockConvert(container, state, runResult);
-    if (type === 'digits_split') return renderDigitsSplit(container, state, runResult);
+    if (type === 'string_tape') return renderStringTape(container, caseDef, state, runResult);
+    if (type === 'candy_mod') return renderCandyMod(container, caseDef, state, runResult);
+    if (type === 'rect_perimeter') return renderRectPerimeter(container, caseDef, state, runResult);
+    if (type === 'compare_bars') return renderCompareBars(container, caseDef, state, runResult);
+    if (type === 'clock_convert') return renderClockConvert(container, caseDef, state, runResult);
+    if (type === 'digits_split') return renderDigitsSplit(container, caseDef, state, runResult);
     return renderBars(container, state, runResult);
   }
 
   function renderRobotRay(el, caseDef, state, runResult) {
     const x = Number(state.x ?? 0);
     const goalX = Number(runResult.expected ?? 0);
-    const minVal = -4;
-    const maxVal = 12;
+    const minVal = Math.min(-4, goalX - 2);
+    const maxVal = Math.max(12, goalX + 2);
     const clamped = Math.max(minVal, Math.min(maxVal, x));
     const toPx = (v) => 28 + ((v - minVal) / (maxVal - minVal)) * 304;
     const rx = toPx(clamped);
@@ -43,8 +44,9 @@
 
     if (el.dataset.vizId !== caseDef.id + ':ray:' + goalX) {
       el.dataset.vizId = caseDef.id + ':ray:' + goalX;
+      const step = maxVal - minVal > 18 ? 4 : 2;
       const ticks = [];
-      for (let v = minVal; v <= maxVal; v += 2) {
+      for (let v = minVal; v <= maxVal; v += step) {
         const px = toPx(v);
         ticks.push(`<line x1="${px}" y1="106" x2="${px}" y2="118" stroke="#6aa5a5" stroke-width="${v === 0 ? 2.5 : 1.2}"/>`);
         ticks.push(`<text x="${px}" y="135" text-anchor="middle" font-size="11" fill="#b4dcd7">${v}</text>`);
@@ -108,29 +110,43 @@
     el.querySelector('.viz-readout').textContent = `x = ${x} · y = ${y} · hướng = ${dir}°`;
   }
 
-  function renderLamp(el, state, runResult) {
-    const score = Number(state['điểm'] ?? runResult.input ?? 0);
-    const lamp = state['đèn'];
+  function renderLamp(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const varName = cfg.varName || 'điểm';
+    const lampVar = cfg.lampVar || 'đèn';
+    const threshold = cfg.threshold !== undefined ? cfg.threshold : 5;
+    const maxVal = cfg.max || 10;
+    const label = cfg.label || 'Điểm kiểm tra';
+    const onText = cfg.onText || 'Đèn XANH (1) — Đạt mốc';
+    const offText = cfg.offText || 'Đèn ĐỎ (0) — Chưa đạt';
+
+    const val = Number(state[varName] ?? runResult.input ?? 0);
+    const lamp = state[lampVar];
     const hasLamp = typeof lamp === 'number';
-    const isGreen = lamp === 1;
-    const pct = Math.max(0, Math.min(1, score / 10));
-    el.dataset.vizId = 'lamp';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Đèn báo điểm số">
+    const isOn = lamp === 1;
+    const pct = Math.max(0, Math.min(1, maxVal ? val / maxVal : 0));
+    const thrX = Math.round(152 + 180 * Math.max(0, Math.min(1, maxVal ? threshold / maxVal : 0)));
+
+    el.dataset.vizId = 'lamp:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Đèn báo trạng thái">
       <rect x="42" y="16" width="84" height="144" rx="22" fill="#0d1e27" stroke="#537f88" stroke-width="2"/>
-      <circle cx="84" cy="58" r="25" fill="${hasLamp && !isGreen ? '#ff8b74' : '#3d2828'}" stroke="${hasLamp && !isGreen ? '#ffd3c7' : '#533b3b'}" stroke-width="2"/>
-      <circle cx="84" cy="118" r="25" fill="${hasLamp && isGreen ? '#7df0b8' : '#1d3c36'}" stroke="${hasLamp && isGreen ? '#d9ffea' : '#2d564f'}" stroke-width="2"/>
-      <text x="152" y="48" font-size="13" fill="#b4dcd7" font-weight="700">Điểm kiểm tra</text>
-      <text x="152" y="84" font-size="34" fill="#f7c57c" font-weight="800">${esc(score)}</text>
+      <circle cx="84" cy="58" r="25" fill="${hasLamp && !isOn ? '#ff8b74' : '#3d2828'}" stroke="${hasLamp && !isOn ? '#ffd3c7' : '#533b3b'}" stroke-width="2"/>
+      <circle cx="84" cy="118" r="25" fill="${hasLamp && isOn ? '#7df0b8' : '#1d3c36'}" stroke="${hasLamp && isOn ? '#d9ffea' : '#2d564f'}" stroke-width="2"/>
+      <text x="152" y="48" font-size="13" fill="#b4dcd7" font-weight="700">${esc(label)}</text>
+      <text x="152" y="84" font-size="34" fill="#f7c57c" font-weight="800">${esc(val)}</text>
       <rect x="152" y="98" width="180" height="16" rx="8" fill="#1e3c46"/>
-      <rect x="152" y="98" width="${Math.round(180 * pct)}" height="16" rx="8" fill="${score >= 5 ? '#7df0b8' : '#ff9c80'}"/>
-      <line x1="242" y1="90" x2="242" y2="122" stroke="#f7c57c" stroke-width="2.5"/>
-      <text x="242" y="138" text-anchor="middle" font-size="11" fill="#f7c57c" font-weight="800">Mốc 5</text>
-      <text x="152" y="156" font-size="12" fill="#e6faf4">${hasLamp ? (isGreen ? 'Đèn XANH (1) — Đạt mốc' : 'Đèn ĐỎ (0) — Chưa đạt') : 'Đang xét điều kiện...'}</text>
+      <rect x="152" y="98" width="${Math.round(180 * pct)}" height="16" rx="8" fill="${isOn ? '#7df0b8' : '#ff9c80'}"/>
+      <line x1="${thrX}" y1="90" x2="${thrX}" y2="122" stroke="#f7c57c" stroke-width="2.5"/>
+      <text x="${Math.max(170, Math.min(315, thrX))}" y="138" text-anchor="middle" font-size="11" fill="#f7c57c" font-weight="800">Mốc ${threshold}</text>
+      <text x="152" y="156" font-size="12" fill="#e6faf4">${hasLamp ? (isOn ? esc(onText) : esc(offText)) : 'Đang xét điều kiện...'}</text>
     </svg>`;
   }
 
-  function renderStars(el, state, runResult) {
-    const count = Number(state['sao'] ?? 0);
+  function renderStars(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const varName = cfg.varName || 'sao';
+    const unit = cfg.unit || 'sao';
+    const count = Number(state[varName] ?? 0);
     const target = Number(runResult.expected ?? 0);
     const show = Math.min(Math.max(0, count), 12);
     const stars = [];
@@ -142,17 +158,24 @@
       const extra = i >= target;
       stars.push(`<path d="M${cx} ${cy - 16}l5 10 11 1.5-8 8 2 11-10-5.5-10 5.5 2-11-8-8 11-1.5Z" fill="${extra ? '#ff9d80' : '#f7c57c'}"/>`);
     }
-    el.dataset.vizId = 'stars';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Bảng đếm ngôi sao">
+    el.dataset.vizId = 'stars:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Bảng đếm ${esc(unit)}">
       <rect x="12" y="14" width="336" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
-      ${stars.join('') || '<text x="180" y="92" text-anchor="middle" font-size="14" fill="#9bc5c2">Chưa có ngôi sao nào (0)</text>'}
-      <text x="24" y="150" font-size="13" font-weight="800" fill="#e6faf4">Đã đếm: ${count} sao · Mục tiêu: ${target} sao${count > target ? ' (thừa sao!)' : ''}</text>
+      ${stars.join('') || `<text x="180" y="92" text-anchor="middle" font-size="14" fill="#9bc5c2">Hiện tại: 0 ${esc(unit)}</text>`}
+      <text x="24" y="150" font-size="13" font-weight="800" fill="#e6faf4">${esc(varName)} = ${count} · Mong đợi: ${target}${count > target ? ' (vượt mục tiêu!)' : ''}</text>
     </svg>`;
   }
 
-  function renderCandies(el, state, runResult) {
-    const total = Number(state['tổng'] ?? 0);
-    const bag = Number(state['túi'] ?? 0);
+  function renderCandies(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const varName = cfg.varName || 'tổng';
+    const iterVar = cfg.iterVar || 'túi';
+    const perItem = cfg.perItem || 3;
+    const itemLabel = cfg.itemLabel || 'túi kẹo (mỗi túi 3 viên)';
+    const unit = cfg.unit || 'viên';
+
+    const total = Number(state[varName] ?? 0);
+    const bag = Number(state[iterVar] ?? 0);
     const nBags = Number(runResult.input ?? 0);
     const showBags = Math.min(nBags, 6);
     const bagSvg = [];
@@ -161,25 +184,28 @@
       const active = i + 1 === bag;
       const done = i + 1 < bag;
       bagSvg.push(`<rect x="${x}" y="54" width="28" height="36" rx="7" fill="${active ? '#f7c57c' : done ? '#66c7ad' : '#264954'}" stroke="#89bdbb"/>`);
-      bagSvg.push(`<text x="${x + 14}" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="${active || done ? '#142f36' : '#d2ece8'}">+3</text>`);
+      bagSvg.push(`<text x="${x + 14}" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="${active || done ? '#142f36' : '#d2ece8'}">+${perItem}</text>`);
     }
-    el.dataset.vizId = 'candies';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Kho kẹo và các túi kẹo">
+    el.dataset.vizId = 'candies:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Tích lũy ${esc(unit)}">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
-      <text x="24" y="38" font-size="12" font-weight="800" fill="#b4dcd7">Các túi kẹo (${nBags} túi, mỗi túi 3 viên)</text>
-      ${bagSvg.join('') || '<text x="24" y="76" font-size="13" fill="#9bc5c2">Không có túi nào (n = 0)</text>'}
+      <text x="24" y="38" font-size="12" font-weight="800" fill="#b4dcd7">${nBags} ${esc(itemLabel)}</text>
+      ${bagSvg.join('') || '<text x="24" y="76" font-size="13" fill="#9bc5c2">Không có lượt nào (n = 0)</text>'}
       <rect x="252" y="36" width="84" height="84" rx="14" fill="#183d47" stroke="#8ce8d0" stroke-width="2"/>
-      <text x="294" y="58" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">TRONG KHO</text>
-      <text x="294" y="96" text-anchor="middle" font-size="32" fill="#8ce8d0" font-weight="800">${total}</text>
-      <text x="24" y="146" font-size="12" fill="#e6faf4">Mục tiêu: ${runResult.expected} viên</text>
+      <text x="294" y="58" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">TỔNG CỘNG</text>
+      <text x="294" y="96" text-anchor="middle" font-size="30" fill="#8ce8d0" font-weight="800">${total}</text>
+      <text x="24" y="146" font-size="12" fill="#e6faf4">Mục tiêu: ${runResult.expected} ${esc(unit)}</text>
     </svg>`;
   }
 
-  function renderClock(el, state, runResult) {
-    const sec = Number(state['giây'] ?? runResult.input ?? 0);
-    const angle = (sec % 60) * 6;
-    el.dataset.vizId = 'clock';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Đồng hồ bấm giây">
+  function renderClock(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const varName = cfg.varName || 'giây';
+    const unit = cfg.unit || 'giây';
+    const val = Number(state[varName] ?? runResult.input ?? 0);
+    const angle = (val % 60) * 6;
+    el.dataset.vizId = 'clock:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Bộ đếm ${esc(unit)}">
       <circle cx="104" cy="88" r="56" fill="#effaf4" stroke="#6aa5a5" stroke-width="3"/>
       <circle cx="104" cy="88" r="47" fill="#112832"/>
       <g transform="translate(104 88) rotate(${angle})">
@@ -187,85 +213,106 @@
       </g>
       <circle cx="104" cy="88" r="5" fill="#f7c57c"/>
       <rect x="184" y="38" width="150" height="72" rx="14" fill="#16353f" stroke="#53868d"/>
-      <text x="259" y="62" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">THỜI GIAN HIỆN TẠI</text>
-      <text x="259" y="96" text-anchor="middle" font-size="30" fill="#f7c57c" font-weight="800">${sec} giây</text>
-      <text x="184" y="138" font-size="12" fill="#e6faf4">Ban đầu: ${runResult.input}s · Mong đợi: ${runResult.expected}s</text>
+      <text x="259" y="62" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">GIÁ TRỊ HIỆN TẠI</text>
+      <text x="259" y="96" text-anchor="middle" font-size="26" fill="#f7c57c" font-weight="800">${val} ${esc(unit)}</text>
+      <text x="184" y="138" font-size="12" fill="#e6faf4">Ban đầu: ${runResult.input} · Mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderDoor(el, state, runResult) {
-    const open = Number(state['cửa'] ?? 0) === 1;
-    const score = Number(state['điểm'] ?? runResult.input ?? 0);
-    el.dataset.vizId = 'door';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Cửa tự động theo điểm">
+  function renderDoor(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const varName = cfg.varName || 'điểm';
+    const doorVar = cfg.doorVar || 'cửa';
+    const label = cfg.label || 'ĐIỂM HIỆN CÓ';
+    const ruleText = cfg.ruleText || 'Ngưỡng mở cửa: từ 10 trở lên';
+    const open = Number(state[doorVar] ?? 0) === 1;
+    const score = Number(state[varName] ?? runResult.input ?? 0);
+    el.dataset.vizId = 'door:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Cổng điều kiện">
       <rect x="34" y="20" width="124" height="136" rx="14" fill="#0d222b" stroke="${open ? '#7df0b8' : '#658c94'}" stroke-width="2.5"/>
       <rect x="44" y="30" width="104" height="116" rx="8" fill="${open ? '#1f5b52' : '#10242d'}"/>
-      <text x="96" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#d9ffea">${open ? 'MỞ' : ''}</text>
+      <text x="96" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#d9ffea">${open ? 'MỞ (1)' : ''}</text>
       <rect x="${open ? 24 : 44}" y="30" width="50" height="116" rx="6" fill="#355e6a" stroke="#8ec4c2" opacity="${open ? 0.5 : 1}"/>
       <rect x="${open ? 118 : 98}" y="30" width="50" height="116" rx="6" fill="#355e6a" stroke="#8ec4c2" opacity="${open ? 0.5 : 1}"/>
-      <text x="184" y="54" font-size="12" fill="#b4dcd7" font-weight="800">ĐIỂM HIỆN CÓ</text>
-      <text x="184" y="94" font-size="38" fill="#f7c57c" font-weight="800">${score}</text>
-      <text x="184" y="124" font-size="13" fill="${score >= 10 ? '#8ce8d0' : '#ffad92'}" font-weight="700">Ngưỡng mở cửa: từ 10 trở lên</text>
-      <text x="184" y="148" font-size="12" fill="#e6faf4">Trạng thái cửa: ${open ? 'Mở (1)' : 'Đóng (0)'}</text>
+      <text x="176" y="52" font-size="11" fill="#b4dcd7" font-weight="800">${esc(label)}</text>
+      <text x="176" y="92" font-size="36" fill="#f7c57c" font-weight="800">${score}</text>
+      <text x="176" y="122" font-size="11" fill="#8ce8d0" font-weight="700">${esc(ruleText)}</text>
+      <text x="176" y="148" font-size="12" fill="#e6faf4">Kết quả (${esc(doorVar)}): ${open ? '1 (Đạt)' : '0 (Chưa)'}</text>
     </svg>`;
   }
 
-  function renderSeeds(el, state, runResult) {
-    const seeds = Number(state['hạt'] ?? 1);
+  function renderSeeds(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const varName = cfg.varName || 'hạt';
+    const unit = cfg.unit || 'hạt';
+    const seeds = Number(state[varName] ?? 1);
     const drawCount = Math.min(Math.max(0, seeds), 32);
     const dots = [];
     for (let i = 0; i < drawCount; i++) {
       const col = i % 8;
       const row = Math.floor(i / 8);
-      dots.push(`<circle cx="${44 + col * 34}" cy="${48 + row * 26}" r="8" fill="${i === 0 ? '#f7c57c' : '#8ce8d0'}"/>`);
+      dots.push(`<circle cx="${44 + col * 34}" cy="${46 + row * 25}" r="7.5" fill="${i === 0 ? '#f7c57c' : '#8ce8d0'}"/>`);
     }
-    el.dataset.vizId = 'seeds';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Hộp hạt nhân đôi">
+    el.dataset.vizId = 'seeds:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Hộp nhân ${esc(unit)}">
       <rect x="14" y="14" width="332" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
       ${dots.join('')}
-      <text x="26" y="150" font-size="13" font-weight="800" fill="#e6faf4">Số hạt: ${seeds}${seeds > 32 ? ' (hiển thị 32 hạt đại diện)' : ''} · Mong đợi: ${runResult.expected}</text>
+      <text x="26" y="150" font-size="12" font-weight="800" fill="#e6faf4">Số ${esc(unit)}: ${seeds}${seeds > 32 ? ' (hiện 32 đại diện)' : ''} · Mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderGrid(el, state, runResult) {
+  function renderGrid(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const targetCols = cfg.targetCols || 4;
+    const countVar = cfg.countVar || 'đếm';
+    const unit = cfg.unit || 'ô';
+
     const rows = Math.max(1, Math.min(5, Number(runResult.input ?? 2)));
     const curR = Number(state['hàng'] ?? 0);
     const curC = Number(state['cột'] ?? 0);
-    const counted = Number(state['đếm'] ?? 0);
-    const cols = Math.max(4, curC);
-    const cells = [];
-    const cw = 42;
+    const counted = Number(state[countVar] ?? 0);
+    const cols = Math.max(targetCols, curC);
+    const cw = cols > 5 ? 36 : 42;
     const ch = 22;
-    const startX = 28;
+    const startX = 24;
     const startY = 24;
+    const cells = [];
     for (let r = 1; r <= rows; r++) {
       for (let c = 1; c <= cols; c++) {
         const isNow = r === curR && c === curC;
         const isBefore = r < curR || (r === curR && c <= curC && curC > 0);
-        const isMissingCol = c === 4 && !isBefore && !isNow;
-        const fill = isNow ? '#f7c57c' : isBefore ? '#66d1b6' : isMissingCol ? '#2b3944' : '#1b3842';
-        cells.push(`<rect x="${startX + (c - 1) * (cw + 6)}" y="${startY + (r - 1) * (ch + 6)}" width="${cw}" height="${ch}" rx="5" fill="${fill}" stroke="${c === 4 ? '#f7c57c' : '#53828a'}" stroke-dasharray="${c === 4 ? '3 2' : ''}"/>`);
+        const isEdgeCol = c === targetCols;
+        const fill = isNow ? '#f7c57c' : isBefore ? '#66d1b6' : isEdgeCol ? '#2b3944' : '#1b3842';
+        cells.push(`<rect x="${startX + (c - 1) * (cw + 5)}" y="${startY + (r - 1) * (ch + 5)}" width="${cw}" height="${ch}" rx="5" fill="${fill}" stroke="${isEdgeCol ? '#f7c57c' : '#53828a'}" stroke-dasharray="${isEdgeCol ? '3 2' : ''}"/>`);
       }
     }
-    el.dataset.vizId = 'grid';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Lưới ô vuông n hàng 4 cột">
+    el.dataset.vizId = 'grid:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Lưới ô vuông">
       <rect x="10" y="12" width="340" height="152" rx="14" fill="#10252e" stroke="#36626c"/>
-      ${Number(runResult.input) === 0 ? '<text x="180" y="88" text-anchor="middle" font-size="14" fill="#9bc5c2">Lưới 0 hàng (0 ô)</text>' : cells.join('')}
-      <text x="24" y="152" font-size="12" font-weight="800" fill="#e6faf4">Đã đếm: ${counted} ô · Cần: ${runResult.expected} ô (${runResult.input} hàng × 4 cột)</text>
+      ${Number(runResult.input) === 0 ? '<text x="180" y="88" text-anchor="middle" font-size="14" fill="#9bc5c2">Lưới 0 hàng (0)</text>' : cells.join('')}
+      <text x="24" y="152" font-size="12" font-weight="800" fill="#e6faf4">Đã đếm: ${counted} ${esc(unit)} · Cần: ${runResult.expected} (${runResult.input} hàng × ${targetCols} cột)</text>
     </svg>`;
   }
 
   function renderNumberStrip(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
     const n = Number(state.n ?? runResult.input ?? 0);
     const curI = typeof state.i === 'number' ? state.i : -1;
-    const total = state.tong ?? state.dem ?? 0;
+    const resVar = cfg.resultVar || (caseDef.id === 'PY02' ? 'tong' : 'dem');
+    const total = state[resVar] ?? state.tong ?? state.dem ?? state.gt ?? 0;
     const show = Math.min(Math.max(n, curI), 10);
     const boxes = [];
     for (let k = 1; k <= show; k++) {
       const x = 18 + (k - 1) * 32;
       const isCur = k === curI;
       let match = false;
-      if (caseDef.id === 'PY02') match = k <= curI;
+      if (cfg.rule === 'odd') match = k % 2 === 1;
+      else if (cfg.rule === 'even') match = k % 2 === 0;
+      else if (cfg.rule === 'mod3') match = k % 3 === 0;
+      else if (cfg.rule === 'mod6') match = k % 6 === 0;
+      else if (cfg.rule === 'divisor') match = n > 0 && n % k === 0;
+      else if (cfg.rule === 'mod2or5not10') match = (k % 2 === 0 || k % 5 === 0) && k % 10 !== 0;
+      else if (cfg.rule === 'all' || caseDef.id === 'PY02') match = k <= curI;
       else if (caseDef.id === 'PY03') match = k % 2 === 0;
       else if (caseDef.id === 'PY10') match = k >= 5;
       const fill = isCur ? '#f7c57c' : match ? '#265c59' : '#18343f';
@@ -277,24 +324,26 @@
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
       <text x="20" y="38" font-size="12" font-weight="800" fill="#b4dcd7">Dải số 1..${n}${n > 10 ? ' (hiển thị 10 số đầu)' : ''}</text>
       ${boxes.join('') || '<text x="180" y="76" text-anchor="middle" font-size="13" fill="#9bc5c2">n = 0 (không có số nào)</text>'}
-      <text x="20" y="122" font-size="14" font-weight="800" fill="#8ce8d0">${caseDef.id === 'PY02' ? 'tong' : 'dem'} = ${total}</text>
+      <text x="20" y="122" font-size="14" font-weight="800" fill="#8ce8d0">${esc(resVar)} = ${total}</text>
       <text x="20" y="146" font-size="12" fill="#e6faf4">Con trỏ i = ${curI >= 0 ? curI : '—'} · Mong đợi cuối: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderStringTape(el, state, runResult) {
+  function renderStringTape(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const matchChars = cfg.matchChars || 'aA';
     const s = String(state.s ?? runResult.input ?? '');
     const curChar = state.c;
     const dem = Number(state.dem ?? 0);
     const chars = [...s].slice(0, 11);
     const cells = chars.map((ch, idx) => {
       const x = 18 + idx * 30;
-      const isA = ch === 'a' || ch === 'A';
-      const fill = isA ? '#533a75' : '#1b3842';
-      return `<rect x="${x}" y="52" width="26" height="38" rx="6" fill="${fill}" stroke="${isA ? '#e0b8ff' : '#4a7079'}"/>` +
+      const isHit = matchChars === 'nonspace' ? ch !== ' ' : matchChars.includes(ch);
+      const fill = isHit ? '#533a75' : '#1b3842';
+      return `<rect x="${x}" y="52" width="26" height="38" rx="6" fill="${fill}" stroke="${isHit ? '#e0b8ff' : '#4a7079'}"/>` +
         `<text x="${x + 13}" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#f5f8fa">${esc(ch === ' ' ? '␣' : ch)}</text>`;
     });
-    el.dataset.vizId = 'tape';
+    el.dataset.vizId = 'tape:' + caseDef.id;
     el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Băng ký tự xâu s">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
       <text x="20" y="38" font-size="12" font-weight="800" fill="#b4dcd7">Băng ký tự s = "${esc(s)}"</text>
@@ -304,97 +353,127 @@
     </svg>`;
   }
 
-  function renderCandyMod(el, state, runResult) {
+  function renderCandyMod(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const targetVar = cfg.targetVar || 'du';
     const a = Number(state.a ?? (Array.isArray(runResult.input) ? runResult.input[0] : 0));
     const b = Math.max(1, Number(state.b ?? (Array.isArray(runResult.input) ? runResult.input[1] : 1)));
-    const du = state.du;
+    const curVal = state[targetVar];
     const q = Math.floor(a / b);
     const rem = a % b;
-    el.dataset.vizId = 'candymod';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Chia kẹo lấy dư">
+    el.dataset.vizId = 'candymod:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Chia kẹo theo nhóm">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
-      <text x="22" y="40" font-size="13" font-weight="800" fill="#b4dcd7">Chia đều ${a} viên kẹo cho ${b} bạn:</text>
+      <text x="22" y="40" font-size="13" font-weight="800" fill="#b4dcd7">Chia ${a} viên theo nhóm ${b}:</text>
       <rect x="22" y="56" width="150" height="58" rx="10" fill="#193d47" stroke="#6aaea9"/>
-      <text x="97" y="76" text-anchor="middle" font-size="11" fill="#b4dcd7">MỖI BẠN ĐƯỢC (//)</text>
-      <text x="97" y="103" text-anchor="middle" font-size="24" font-weight="800" fill="#8ce8d0">${q} viên</text>
+      <text x="97" y="76" text-anchor="middle" font-size="11" fill="#b4dcd7">THƯƠNG NGUYÊN (//)</text>
+      <text x="97" y="103" text-anchor="middle" font-size="24" font-weight="800" fill="#8ce8d0">${q}</text>
       <rect x="188" y="56" width="150" height="58" rx="10" fill="#3a2c1e" stroke="#f7c57c"/>
-      <text x="263" y="76" text-anchor="middle" font-size="11" fill="#ffe1b0">CÒN DƯ (%)</text>
-      <text x="263" y="103" text-anchor="middle" font-size="24" font-weight="800" fill="#f7c57c">${rem} viên</text>
-      <text x="22" y="144" font-size="13" font-weight="800" fill="#e6faf4">Biến du hiện tính = ${du !== undefined ? du : '—'} · Mong đợi: ${runResult.expected}</text>
+      <text x="263" y="76" text-anchor="middle" font-size="11" fill="#ffe1b0">PHẦN DƯ (%)</text>
+      <text x="263" y="103" text-anchor="middle" font-size="24" font-weight="800" fill="#f7c57c">${rem}</text>
+      <text x="22" y="144" font-size="13" font-weight="800" fill="#e6faf4">Biến ${esc(targetVar)} = ${curVal !== undefined ? curVal : '—'} · Mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderRectPerimeter(el, state, runResult) {
-    const a = Number(state.a ?? (Array.isArray(runResult.input) ? runResult.input[0] : 3));
-    const b = Number(state.b ?? (Array.isArray(runResult.input) ? runResult.input[1] : 5));
-    const cv = state.cv;
+  function renderRectPerimeter(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const metricVar = cfg.metricVar || 'cv';
+    const metricLabel = cfg.metricLabel || 'CHU VI (cv)';
+    const a = Number(state.a ?? (Array.isArray(runResult.input) ? runResult.input[0] : runResult.input ?? 3));
+    const b = cfg.square ? a : Number(state.b ?? (Array.isArray(runResult.input) ? runResult.input[1] : 5));
+    const val = state[metricVar];
     const ratio = a / Math.max(1, b);
-    const rw = Math.round(Math.max(74, Math.min(168, 110 * Math.sqrt(ratio))));
-    const rh = Math.round(Math.max(52, Math.min(92, 110 / Math.sqrt(ratio))));
-    const rx = 110 - rw / 2;
+    const rw = Math.round(Math.max(74, Math.min(160, 106 * Math.sqrt(ratio))));
+    const rh = Math.round(Math.max(52, Math.min(90, 106 / Math.sqrt(ratio))));
+    const rx = 108 - rw / 2;
     const ry = 88 - rh / 2;
-    el.dataset.vizId = 'rect';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Hình chữ nhật tính chu vi">
+    el.dataset.vizId = 'rect:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Hình chữ nhật hoặc hình vuông">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
       <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="6" fill="#234e62" stroke="#f7c57c" stroke-width="3"/>
       <text x="${rx + rw / 2}" y="${ry - 6}" text-anchor="middle" font-size="13" font-weight="800" fill="#f7c57c">a = ${a}</text>
-      <text x="${rx + rw + 18}" y="${ry + rh / 2 + 5}" font-size="13" font-weight="800" fill="#8ce8d0">b = ${b}</text>
-      <text x="230" y="72" font-size="12" fill="#b4dcd7" font-weight="800">CHU VI (cv)</text>
-      <text x="230" y="106" font-size="30" fill="#8ce8d0" font-weight="800">${cv !== undefined ? cv : '—'}</text>
-      <text x="230" y="134" font-size="12" fill="#e6faf4">Mong đợi: ${runResult.expected}</text>
+      ${cfg.square ? '' : `<text x="${rx + rw + 16}" y="${ry + rh / 2 + 5}" font-size="13" font-weight="800" fill="#8ce8d0">b = ${b}</text>`}
+      <text x="226" y="72" font-size="12" fill="#b4dcd7" font-weight="800">${esc(metricLabel)}</text>
+      <text x="226" y="106" font-size="30" fill="#8ce8d0" font-weight="800">${val !== undefined ? val : '—'}</text>
+      <text x="226" y="134" font-size="12" fill="#e6faf4">Mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderCompareBars(el, state, runResult) {
-    const a = Number(state.a ?? (Array.isArray(runResult.input) ? runResult.input[0] : 0));
-    const b = Number(state.b ?? (Array.isArray(runResult.input) ? runResult.input[1] : 0));
+  function renderCompareBars(el, caseDef, state, runResult) {
+    if (!Array.isArray(runResult.input)) return renderBars(el, state, runResult);
+    const cfg = caseDef.vizConfig || {};
+    const a = Number(state.a ?? runResult.input[0] ?? 0);
+    const b = Number(state.b ?? runResult.input[1] ?? 0);
     const maxA = Math.max(1, Math.abs(a), Math.abs(b));
     const ha = Math.max(18, Math.round((Math.abs(a) / maxA) * 72));
     const hb = Math.max(18, Math.round((Math.abs(b) / maxA) * 72));
-    el.dataset.vizId = 'compare';
+    const hlA = cfg.pick === 'min' ? a <= b : a >= b;
+    const hlB = cfg.pick === 'min' ? b <= a : b >= a;
+    el.dataset.vizId = 'compare:' + caseDef.id;
     el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="So sánh hai số a và b">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
-      <rect x="74" y="${124 - ha}" width="64" height="${ha}" rx="8" fill="${a >= b ? '#8ce8d0' : '#4a7a88'}"/>
+      <rect x="74" y="${124 - ha}" width="64" height="${ha}" rx="8" fill="${hlA ? '#8ce8d0' : '#4a7a88'}"/>
       <text x="106" y="${116 - ha}" text-anchor="middle" font-size="16" font-weight="800" fill="#e6faf4">a = ${a}</text>
-      <rect x="218" y="${124 - hb}" width="64" height="${hb}" rx="8" fill="${b >= a ? '#8ce8d0' : '#4a7a88'}"/>
+      <rect x="218" y="${124 - hb}" width="64" height="${hb}" rx="8" fill="${hlB ? '#8ce8d0' : '#4a7a88'}"/>
       <text x="250" y="${116 - hb}" text-anchor="middle" font-size="16" font-weight="800" fill="#e6faf4">b = ${b}</text>
-      <text x="180" y="150" text-anchor="middle" font-size="12" font-weight="800" fill="#f7c57c">Số lớn hơn cần in: ${runResult.expected}</text>
+      <text x="180" y="150" text-anchor="middle" font-size="12" font-weight="800" fill="#f7c57c">Kết quả mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderClockConvert(el, state, runResult) {
-    const n = Number(state.n ?? runResult.input ?? 0);
-    const giay = state.giay;
-    el.dataset.vizId = 'clockconv';
-    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Đổi phút sang giây">
+  function renderClockConvert(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const inVar = cfg.inVar || 'n';
+    const inLabel = cfg.inLabel || 'SỐ PHÚT (n)';
+    const outVar = cfg.outVar || 'giay';
+    const outLabel = cfg.outLabel || 'SỐ GIÂY';
+    const factor = cfg.factor || '×60';
+    const inp = state[inVar] ?? (Array.isArray(runResult.input) ? runResult.input[0] : runResult.input ?? 0);
+    const outVal = state[outVar];
+    el.dataset.vizId = 'clockconv:' + caseDef.id;
+    el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Chuyển đổi đơn vị thời gian">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
-      <rect x="26" y="44" width="114" height="72" rx="12" fill="#1a414c" stroke="#7ab3b3"/>
-      <text x="83" y="68" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">SỐ PHÚT (n)</text>
-      <text x="83" y="102" text-anchor="middle" font-size="28" font-weight="800" fill="#f7c57c">${n}</text>
-      <text x="180" y="86" text-anchor="middle" font-size="18" font-weight="800" fill="#8ce8d0">→ ×60 →</text>
-      <rect x="220" y="44" width="114" height="72" rx="12" fill="#1a414c" stroke="#8ce8d0"/>
-      <text x="277" y="68" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">SỐ GIÂY</text>
-      <text x="277" y="102" text-anchor="middle" font-size="26" font-weight="800" fill="#8ce8d0">${giay !== undefined ? giay : '—'}</text>
-      <text x="180" y="146" text-anchor="middle" font-size="12" fill="#e6faf4">Mong đợi: ${runResult.expected} giây</text>
+      <rect x="24" y="44" width="114" height="72" rx="12" fill="#1a414c" stroke="#7ab3b3"/>
+      <text x="81" y="68" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">${esc(inLabel)}</text>
+      <text x="81" y="102" text-anchor="middle" font-size="26" font-weight="800" fill="#f7c57c">${esc(inp)}</text>
+      <text x="180" y="86" text-anchor="middle" font-size="15" font-weight="800" fill="#8ce8d0">→ ${esc(factor)} →</text>
+      <rect x="222" y="44" width="114" height="72" rx="12" fill="#1a414c" stroke="#8ce8d0"/>
+      <text x="279" y="68" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">${esc(outLabel)}</text>
+      <text x="279" y="102" text-anchor="middle" font-size="26" font-weight="800" fill="#8ce8d0">${outVal !== undefined ? esc(outVal) : '—'}</text>
+      <text x="180" y="146" text-anchor="middle" font-size="12" fill="#e6faf4">Mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
-  function renderDigitsSplit(el, state, runResult) {
+  function renderDigitsSplit(el, caseDef, state, runResult) {
+    const cfg = caseDef.vizConfig || {};
+    const opLabel = cfg.opLabel || '+';
     const n = Number(state.n ?? runResult.input ?? 0);
+    if (state.tram !== undefined || n >= 100) {
+      const tram = state.tram;
+      el.dataset.vizId = 'digits3:' + caseDef.id;
+      el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Tách chữ số hàng trăm">
+        <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
+        <text x="180" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#f7c57c">Số có ba chữ số: n = ${n}</text>
+        <rect x="104" y="56" width="152" height="64" rx="12" fill="#1d4452" stroke="#8ce8d0" stroke-width="2"/>
+        <text x="180" y="76" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">BIẾN TRAM</text>
+        <text x="180" y="108" text-anchor="middle" font-size="28" font-weight="800" fill="#e6faf4">${tram !== undefined ? tram : '?'}</text>
+        <text x="180" y="148" text-anchor="middle" font-size="12" fill="#e6faf4">Mong đợi: ${runResult.expected}</text>
+      </svg>`;
+      return;
+    }
     const chuc = state.chuc;
     const donvi = state.donvi;
-    el.dataset.vizId = 'digits';
+    el.dataset.vizId = 'digits:' + caseDef.id;
     el.innerHTML = `<svg viewBox="0 0 360 176" role="img" aria-label="Tách chữ số hàng chục và đơn vị">
       <rect x="10" y="14" width="340" height="148" rx="14" fill="#10252e" stroke="#36626c"/>
       <text x="180" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#f7c57c">Số hai chữ số: n = ${n}</text>
       <rect x="44" y="54" width="104" height="68" rx="12" fill="#1d4452" stroke="#8ec4ed" stroke-width="2"/>
       <text x="96" y="75" text-anchor="middle" font-size="11" fill="#b8d9f4" font-weight="800">HÀNG CHỤC</text>
       <text x="96" y="108" text-anchor="middle" font-size="28" font-weight="800" fill="#e6faf4">${chuc !== undefined ? chuc : '?'}</text>
-      <text x="180" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#f7c57c">+</text>
+      <text x="180" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#f7c57c">${esc(opLabel)}</text>
       <rect x="212" y="54" width="104" height="68" rx="12" fill="#1d4452" stroke="#8ce8d0" stroke-width="2"/>
       <text x="264" y="75" text-anchor="middle" font-size="11" fill="#b4dcd7" font-weight="800">HÀNG ĐƠN VỊ</text>
       <text x="264" y="108" text-anchor="middle" font-size="28" font-weight="800" fill="#e6faf4">${donvi !== undefined ? donvi : '?'}</text>
-      <text x="180" y="148" text-anchor="middle" font-size="12" fill="#e6faf4">Tổng mong đợi: ${runResult.expected}</text>
+      <text x="180" y="148" text-anchor="middle" font-size="12" fill="#e6faf4">Kết quả mong đợi: ${runResult.expected}</text>
     </svg>`;
   }
 
