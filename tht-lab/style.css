@@ -2580,6 +2580,293 @@ footer {
 }
 
 /* =====================================================================
+   Motion UI 12.3 — Đa lỗi (Multi-Bug Partial Progress) & Đổi thứ tự khối
+   ===================================================================== */
+.multi-bug-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--hard);
+  background: var(--hard-bg);
+  border: 1px solid currentColor;
+}
+
+.tile-multi {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--hard);
+  background: var(--hard-bg);
+  border: 1px solid var(--line);
+  margin-left: 5px;
+}
+
+.orb-partial {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 84;
+  stroke-dashoffset: 84;
+  opacity: 0;
+}
+
+.status[data-state='partial'] {
+  color: var(--medium);
+}
+
+.status[data-state='partial'] .orb circle {
+  animation: orbPartialBreathe 1.4s ease-in-out infinite;
+  animation-delay: var(--j);
+}
+
+.status[data-state='partial'] .orb-partial {
+  stroke-dashoffset: 0;
+  opacity: 0.92;
+  transition: stroke-dashoffset 0.48s ease, opacity 0.2s ease;
+}
+
+.multi-bug-panel {
+  border-left: 4px solid var(--hard);
+}
+
+.multi-bug-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.multi-bug-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.multi-bug-title svg {
+  width: 20px;
+  height: 20px;
+  color: var(--hard);
+}
+
+.multi-bug-title h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.bug-progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-bottom: 11px;
+}
+
+.bug-progress-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--medium), var(--pass));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.45s var(--spring);
+}
+
+.multi-bug-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bug-card {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform 0.3s var(--spring), border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.bug-card.fixed {
+  border-color: var(--pass);
+  background: var(--pass-bg);
+}
+
+.bug-card.just-fixed {
+  animation: bugUnlockPop 0.42s var(--spring);
+}
+
+.bug-card.pending {
+  border-color: var(--medium);
+}
+
+.bug-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bug-card-name {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.bug-chip-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.bug-card.fixed .bug-chip-state {
+  color: var(--pass);
+  background: var(--paper);
+}
+
+.bug-card.pending .bug-chip-state {
+  color: var(--medium);
+  background: var(--medium-bg);
+}
+
+.bug-tick {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bug-card.just-fixed .bug-tick path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: bugTickDraw 0.38s ease forwards;
+}
+
+.bug-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bug-card-hint {
+  margin: 2px 0 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.verdict.partial {
+  color: var(--medium);
+  background: var(--medium-bg);
+  border: 1px solid var(--medium);
+  border-radius: 10px;
+  padding: 8px 11px;
+}
+
+.scratch-move-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--glow);
+  border: 1px solid var(--line);
+}
+
+.scratch-move-bar.order-focus {
+  border-color: var(--medium);
+  background: var(--medium-bg);
+}
+
+.scratch-move-bar .move-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-right: auto;
+}
+
+.sc-block.just-swapped {
+  animation: blockSwapSpring 0.36s var(--spring);
+}
+
+@keyframes orbPartialBreathe {
+  0%,
+  100% {
+    transform: scale(0.76);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes bugUnlockPop {
+  0% {
+    transform: scale(0.95);
+  }
+  55% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bugTickDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes blockSwapSpring {
+  0% {
+    transform: translateY(var(--swap-dir, -10px)) scale(0.97);
+    opacity: 0.72;
+  }
+  65% {
+    transform: translateY(0) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .multi-bug-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================================
    Responsive: iPad (~820px) & iPhone (~390px) — tuyệt đối không tràn ngang
    ===================================================================== */
 @media (max-width: 960px) {

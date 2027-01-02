@@ -96,17 +96,30 @@ json.dump(out, sys.stdout)
   return JSON.parse(res.stdout);
 }
 
-// 2. Verify all 100 cases x 3 guided options x 4 fixtures = 1,200 runs
+// 2. Verify all 100 cases:
+//    - 84 single-bug cases: 3 guided options x 4 fixtures (exact 1 winning option, opt 0 fails)
+//    - 16 new multi-bug boss cases (SC19/20/29/30/39/40/49/50, PY19/20/29/30/39/40/49/50):
+//      4 states (raw 0/2, only-A 1/2, only-B 1/2, full A+B 2/2) x 4 fixtures + partial bugStatus proof!
+const EXPECTED_MULTI_BOSSES = new Set([
+  'SC19', 'SC20', 'SC29', 'SC30', 'SC39', 'SC40', 'SC49', 'SC50',
+  'PY19', 'PY20', 'PY29', 'PY30', 'PY39', 'PY40', 'PY49', 'PY50'
+]);
+
 let totalRuns = 0;
 let customRuns = 0;
+let multiBossCount = 0;
 const cpythonJobs = [];
 const cpythonMeta = [];
+const multiBossEvidence = [];
 
 for (const c of Cases) {
   ck(c.tests.length === 4, `${c.id} phải có đủ 4 ca kiểm gốc`);
   ck(c.hints.length === 3, `${c.id} phải có 3 tầng gợi ý`);
   ck(c.reasons.length === 3 && c.reasons.filter((r) => r.correct).length === 1, `${c.id} phải có đúng 1 lý do đúng`);
   ck(c.prediction && c.prediction.choices.length === 3, `${c.id} phải có bước dự đoán`);
+
+  const shouldBeMulti = EXPECTED_MULTI_BOSSES.has(c.id);
+  ck(Boolean(c.multiBug) === shouldBeMulti, `${c.id} multiBug flag phải là ${shouldBeMulti}`);
 
   if (c.kind === 'Python') {
     ck(!/\b(import|sys|stdin|stdout)\b/.test(c.starterCode), `${c.id} starterCode không được dùng import/sys`);
@@ -115,40 +128,104 @@ for (const c of Cases) {
     ck(c.palette.every((p) => !/lỗi/i.test(p.tag || '')), `${c.id} khay linh kiện không được lộ nhãn lỗi`);
   }
 
-  const optPassFlags = [];
   let winningProg = null;
-  for (let opt = 0; opt < 3; opt++) {
-    const prog = Verifier.getGuidedProgram(c, opt);
-    const v = Verifier.verifyAll(c, prog);
-    optPassFlags.push(v.allPass);
-    if (v.allPass) winningProg = prog;
 
-    for (let j = 0; j < c.tests.length; j++) {
-      const [inp, exp] = c.tests[j];
-      const r = v.results[j];
-      ck(r.ok, `${c.id} opt=${opt} test=${j} phải chạy không lỗi: ${r.error}`);
-      ck(exp === c.oracle(inp), `${c.id} test=${j} khớp oracle (exp=${exp}, oracle=${c.oracle(inp)})`);
-      ck(r.expected === exp, `${c.id} expected`);
-      ck(r.pass === (r.out === exp && !r.extraLines), `${c.id} pass flag`);
-      ck(r.trace.length >= 2 && r.trace[0].line === -1, `${c.id} trace khởi đầu hợp lệ`);
-      const maxLine = c.kind === 'Python'
-        ? prog.split('\n').length
-        : ScratchVM.flattenBlocks(prog).length;
-      ck(r.trace.every((f) => f.line >= -1 && f.line < maxLine), `${c.id} line bounds`);
-      const r2 = Verifier.runFixture(c, prog, j);
-      ck(JSON.stringify(r2) === JSON.stringify(r), `${c.id} deterministic`);
-      totalRuns++;
+  if (c.multiBug) {
+    multiBossCount++;
+    ck(Array.isArray(c.bugs) && c.bugs.length === 2, `${c.id} phải có đúng 2 lỗi độc lập`);
+    const targets = Verifier.getSuspectTargets(c);
+    ck(targets.length === 2 && targets[0] !== targets[1], `${c.id} hai lỗi phải nằm tại 2 dòng/khối khác nhau`);
+    for (const b of c.bugs) {
+      ck(typeof b.hint === 'string' && b.hint.length > 10, `${c.id} lỗi ${b.id} phải có gợi ý riêng`);
+      ck(Array.isArray(b.catchTests) && b.catchTests.length >= 1, `${c.id} lỗi ${b.id} phải có ca kiểm bắt lỗi riêng`);
+    }
 
-      if (c.kind === 'Python') {
-        const inputStr = Array.isArray(inp) ? inp.join(' ') + '\n' : String(inp) + '\n';
-        cpythonJobs.push({ code: prog, input: inputStr });
-        cpythonMeta.push({ label: `${c.id} opt=${opt} test=${j}`, vmStdout: r.stdoutText });
+    const states = [
+      { label: 'raw', prog: Verifier.getPartialFixProgram(c, []), expPass: false, expFixed: 0 },
+      { label: 'onlyA', prog: Verifier.getPartialFixProgram(c, [c.bugs[0].id]), expPass: false, expFixed: 1 },
+      { label: 'onlyB', prog: Verifier.getPartialFixProgram(c, [c.bugs[1].id]), expPass: false, expFixed: 1 },
+      { label: 'both', prog: Verifier.getPartialFixProgram(c, c.bugs.map((b) => b.id)), expPass: true, expFixed: 2 }
+    ];
+
+    const ev = { id: c.id };
+    for (const st of states) {
+      const v = Verifier.verifyAll(c, st.prog);
+      ck(v.allPass === st.expPass, `${c.id} [${st.label}] allPass phải là ${st.expPass} (nhận ${v.passedCount}/4)`);
+      ck(v.bugStatus.isMultiBug && v.bugStatus.fixedCount === st.expFixed, `${c.id} [${st.label}] fixedCount phải là ${st.expFixed} (nhận ${v.bugStatus.fixedCount})`);
+      if (st.label === 'onlyA' || st.label === 'onlyB') {
+        ck(v.bugStatus.partial === true, `${c.id} [${st.label}] phải báo trạng thái partial=true`);
+      }
+      if (st.expPass) winningProg = st.prog;
+      ev[st.label] = `${v.passedCount}/4`;
+
+      for (let j = 0; j < c.tests.length; j++) {
+        const [inp, exp] = c.tests[j];
+        const r = v.results[j];
+        ck(r.ok, `${c.id} [${st.label}] test=${j} phải chạy không lỗi: ${r.error}`);
+        ck(exp === c.oracle(inp), `${c.id} test=${j} khớp oracle`);
+        ck(r.expected === exp, `${c.id} expected`);
+        ck(r.pass === (r.out === exp && !r.extraLines), `${c.id} pass flag`);
+        ck(r.trace.length >= 2 && r.trace[0].line === -1, `${c.id} trace hợp lệ`);
+        const maxLine = c.kind === 'Python'
+          ? st.prog.split('\n').length
+          : ScratchVM.flattenBlocks(st.prog).length;
+        ck(r.trace.every((f) => f.line >= -1 && f.line < maxLine), `${c.id} line bounds`);
+        const r2 = Verifier.runFixture(c, st.prog, j);
+        ck(JSON.stringify(r2) === JSON.stringify(r), `${c.id} deterministic`);
+        totalRuns++;
+
+        if (c.kind === 'Python') {
+          const inputStr = Array.isArray(inp) ? inp.join(' ') + '\n' : String(inp) + '\n';
+          cpythonJobs.push({ code: st.prog, input: inputStr });
+          cpythonMeta.push({ label: `${c.id} [${st.label}] test=${j}`, vmStdout: r.stdoutText });
+        }
       }
     }
-  }
+    const [bA, bB] = c.bugs;
+    const onlyAProg = Verifier.getPartialFixProgram(c, [bA.id]);
+    const onlyBProg = Verifier.getPartialFixProgram(c, [bB.id]);
+    for (const tIdx of bA.catchTests) {
+      ck(!Verifier.runFixture(c, onlyBProg, tIdx).pass, `${c.id} catchTest #${tIdx} của lỗi A phải bắt trượt khi chỉ sửa lỗi B`);
+    }
+    for (const tIdx of bB.catchTests) {
+      ck(!Verifier.runFixture(c, onlyAProg, tIdx).pass, `${c.id} catchTest #${tIdx} của lỗi B phải bắt trượt khi chỉ sửa lỗi A`);
+    }
+    multiBossEvidence.push(ev);
+  } else {
+    const optPassFlags = [];
+    for (let opt = 0; opt < 3; opt++) {
+      const prog = Verifier.getGuidedProgram(c, opt);
+      const v = Verifier.verifyAll(c, prog);
+      optPassFlags.push(v.allPass);
+      if (v.allPass) winningProg = prog;
 
-  ck(optPassFlags.filter(Boolean).length === 1, `${c.id} phải có đúng 1 phương án đúng (got ${optPassFlags})`);
-  ck(!optPassFlags[0], `${c.id} mã lỗi gốc (opt 0) không được đạt đủ 4/4 ca`);
+      for (let j = 0; j < c.tests.length; j++) {
+        const [inp, exp] = c.tests[j];
+        const r = v.results[j];
+        ck(r.ok, `${c.id} opt=${opt} test=${j} phải chạy không lỗi: ${r.error}`);
+        ck(exp === c.oracle(inp), `${c.id} test=${j} khớp oracle (exp=${exp}, oracle=${c.oracle(inp)})`);
+        ck(r.expected === exp, `${c.id} expected`);
+        ck(r.pass === (r.out === exp && !r.extraLines), `${c.id} pass flag`);
+        ck(r.trace.length >= 2 && r.trace[0].line === -1, `${c.id} trace khởi đầu hợp lệ`);
+        const maxLine = c.kind === 'Python'
+          ? prog.split('\n').length
+          : ScratchVM.flattenBlocks(prog).length;
+        ck(r.trace.every((f) => f.line >= -1 && f.line < maxLine), `${c.id} line bounds`);
+        const r2 = Verifier.runFixture(c, prog, j);
+        ck(JSON.stringify(r2) === JSON.stringify(r), `${c.id} deterministic`);
+        totalRuns++;
+
+        if (c.kind === 'Python') {
+          const inputStr = Array.isArray(inp) ? inp.join(' ') + '\n' : String(inp) + '\n';
+          cpythonJobs.push({ code: prog, input: inputStr });
+          cpythonMeta.push({ label: `${c.id} opt=${opt} test=${j}`, vmStdout: r.stdoutText });
+        }
+      }
+    }
+
+    ck(optPassFlags.filter(Boolean).length === 1, `${c.id} phải có đúng 1 phương án đúng (got ${optPassFlags})`);
+    ck(!optPassFlags[0], `${c.id} mã lỗi gốc (opt 0) không được đạt đủ 4/4 ca`);
+  }
 
   // Verify custom input parser & oracle on winning program for all 100 cases
   const formattedSample = c.inputSpec.format(c.tests[0][0]);
@@ -157,7 +234,9 @@ for (const c of Cases) {
   customRuns++;
 }
 
-// Run all 600 Python case variants through real CPython 3
+ck(multiBossCount === 16, `Phải có đúng 16 bài Boss đa lỗi mới, hiện có ${multiBossCount}`);
+
+// Run all Python case variants (single-bug + all 4 states of 8 multi-bug Python bosses) through real CPython 3
 const pyBatchResults = runCPythonBatch(cpythonJobs);
 for (let i = 0; i < pyBatchResults.length; i++) {
   const py = pyBatchResults[i];
@@ -167,14 +246,16 @@ for (let i = 0; i < pyBatchResults.length; i++) {
 }
 const cpythonRuns = pyBatchResults.length;
 
-// 3. Test alternative multi-line student Python edits against real CPython
+// 3. Test alternative multi-line student Python edits against real CPython (including multi-bug bosses!)
 const altStudentTests = [
   { id: 'PY02', code: 'n = int(input())\ntong = 0\ni = 1\nwhile i <= n:\n    tong += i\n    i += 1\nprint(tong)' },
   { id: 'PY04', code: "s = input()\ndem = 0\nfor c in s:\n    if c == 'A':\n        dem += 1\n    elif c == 'a':\n        dem += 1\nprint(dem)" },
   { id: 'PY06', code: 'a, b = map(int, input().split())\ncv = a + b + a + b\nprint(cv)' },
   { id: 'PY07', code: 'a, b = map(int, input().split())\nif a < b:\n    print(b)\nelse:\n    print(a)' },
+  { id: 'PY20', code: "s = input()\ndem = 0\nfor c in s:\n    if c in 'aeiouAEIOU':\n        dem += 1\nprint(dem)" },
   { id: 'PY36', code: 'a, b = map(int, input().split())\nhop = a // b\nif a % b > 0:\n    hop += 1\nprint(hop)' },
-  { id: 'PY42', code: 'a, b = map(int, input().split())\nif a >= b:\n    print(a - b)\nelse:\n    print(b - a)' }
+  { id: 'PY42', code: 'a, b = map(int, input().split())\nif a >= b:\n    print(a - b)\nelse:\n    print(b - a)' },
+  { id: 'PY50', code: 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:\n        tong += i\nprint(tong)' }
 ];
 
 const altJobs = [];
@@ -183,6 +264,9 @@ for (const alt of altStudentTests) {
   const c = Verifier.getCaseById(alt.id);
   const v = Verifier.verifyAll(c, alt.code);
   ck(v.allPass, `Alternative solution for ${alt.id} should pass all 4 tests`);
+  if (c.multiBug) {
+    ck(v.bugStatus.fixedCount === 2 && v.bugStatus.allFixed, `Alternative solution for multi-bug ${alt.id} must report 2/2 fixed`);
+  }
   for (const [inp] of c.tests) {
     const vmRes = Verifier.runSingle(c, alt.code, inp);
     altJobs.push({ code: alt.code, input: (Array.isArray(inp) ? inp.join(' ') : String(inp)) + '\n' });
@@ -202,6 +286,10 @@ ck(vExtra1.results.every((r) => r.extraLines === true && r.stdout.length === 2),
 
 const vExtra2 = Verifier.verifyAll(py01, 'a, b = map(int, input().split())\nprint(a + b)\nprint(a + b)');
 ck(!vExtra2.allPass && vExtra2.results[0].extraLines === true, 'In lặp 2 lần đáp án PHẢI trượt');
+
+const py50 = Verifier.getCaseById('PY50');
+const vExtra50 = Verifier.verifyAll(py50, 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:\n        tong = tong + i\nprint(999)\nprint(tong)');
+ck(!vExtra50.allPass && vExtra50.results[0].extraLines === true && !vExtra50.bugStatus.partial, 'PY50 sửa đủ 2 lỗi nhưng in thừa print(999) PHẢI trượt với extraLines=true và partial=false');
 
 // 5. REGRESSION 1b: CPython semantics parity
 const semanticsParityCases = [
@@ -270,14 +358,31 @@ ck(!Verifier.runCustom(py46, py46.solutionCode, '10 5').valid, 'PY46 chặn a > 
 const py41 = Verifier.getCaseById('PY41');
 ck(!Verifier.runCustom(py41, py41.solutionCode, '3 4').valid, 'PY41 chặn tổng lẻ');
 
+// 8. REGRESSION: Order-swap Scratch cases (SC28, SC36) fixed via moveBlockInList
+const sc28 = Verifier.getCaseById('SC28');
+const sc28Moved = ScratchVM.moveBlockInList(sc28.starterBlocks, 'b3', 1);
+ck(sc28Moved.moved, 'SC28 phải đổi vị trí khối b3 xuống dưới b4 được');
+const sc28Ver = Verifier.verifyAll(sc28, sc28Moved.blocks);
+ck(sc28Ver.allPass, 'SC28 sau khi hoán đổi thứ tự b3/b4 phải đạt 4/4');
+const sc28HatGuard = ScratchVM.moveBlockInList(sc28.starterBlocks, 'b2', -1);
+ck(!sc28HatGuard.moved, 'Không được đẩy khối vượt lên trên khối mũ (hat)');
+
+const sc36 = Verifier.getCaseById('SC36');
+const sc36Moved = ScratchVM.moveBlockInList(sc36.starterBlocks, 'b5', 1);
+ck(sc36Moved.moved, 'SC36 phải đổi vị trí khối b5 xuống dưới b6 trong vòng lặp');
+const sc36Ver = Verifier.verifyAll(sc36, sc36Moved.blocks);
+ck(sc36Ver.allPass, 'SC36 sau khi hoán đổi thứ tự b5/b6 phải đạt 4/4');
+
 console.log(JSON.stringify({
   status: 'PASS',
   cases: Cases.length,
+  multiBosses: multiBossCount,
   totalGuidedRuns: totalRuns,
   cpythonOracleRuns: cpythonRuns,
   altMultiLineCpythonRuns: altPyRes.length,
   semanticCpythonRuns: semanticsParityCases.length,
   customInputSampleRuns: customRuns,
   blockedOrErrorChecks: blockedOrErrorSamples.length,
-  totalAssertions: checks
+  totalAssertions: checks,
+  multiBossEvidence
 }, null, 2));

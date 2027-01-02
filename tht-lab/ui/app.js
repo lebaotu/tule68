@@ -1,5 +1,5 @@
 /*
- * Xưởng Gỡ Lỗi — Điều phối giao diện Giai đoạn 1 (Visual+ Signal · Motion UI 12.2).
+ * Xưởng Gỡ Lỗi — Điều phối giao diện Giai đoạn 2 (Visual+ Signal · Motion UI 12.3).
  * Tách biệt hoàn toàn khỏi lõi thực thi (PythonVM, ScratchVM), dữ liệu (Cases) và bộ kiểm (Verifier).
  */
 (function () {
@@ -77,6 +77,9 @@
   let currentProgram = null; // string (Python) hoặc blocks AST (Scratch)
   let selectedBlockId = null; // khối Scratch người học tự chọn (KHÔNG fallback về đáp án)
   let suspectPickedLine = -1;
+  let foundSuspects = new Set(); // hỗ trợ đánh dấu nhiều vị trí nghi sai cho bài Boss 2 lỗi
+  let openedBugHints = new Set();
+  let prevBugFixedMap = {};
   let predictedDone = false;
   let locatedDone = false;
   let editedDone = false;
@@ -341,7 +344,7 @@
                   <div class="tile-content">
                     <h3>${esc(c.title)}</h3>
                     <div class="tile-bottom">
-                      <span>${c.level}</span>
+                      <span>${c.level}${c.multiBug ? '<em class="tile-multi">2 lỗi</em>' : ''}</span>
                       <b class="tile-status ${isDone ? 'done' : ''}">${isDone ? icon('check') + 'Đã kiểm chứng' : 'Tìm lỗi'}</b>
                     </div>
                   </div>
@@ -501,6 +504,9 @@
     currentProgram = Verifier.getStarterProgram(c);
     selectedBlockId = null;
     suspectPickedLine = -1;
+    foundSuspects = new Set();
+    openedBugHints = new Set();
+    prevBugFixedMap = {};
     predictedDone = false;
     locatedDone = false;
     editedDone = false;
@@ -510,21 +516,30 @@
     verifySummary = null;
     hintTier = 0;
 
-    $('#benchName').textContent = `${c.id} · ${c.kind} · ${c.level}`;
+    $('#benchName').textContent = `${c.id} · ${c.kind} · ${c.level}${c.multiBug ? ' · 2 lỗi' : ''}`;
     $('#caseId').textContent = c.id;
     $('#caseKindTag').innerHTML = `${icon(c.kind === 'Scratch' ? 'blocks' : 'code')}<span>${c.kind}</span>`;
     $('#level').textContent = c.level;
+    $('#multiBugTag').hidden = !c.multiBug;
     $('#caseTitle').textContent = c.title;
     $('#caseDesc').textContent = c.desc;
     $('#goal').textContent = c.goal;
     $('#langTag').textContent = c.kind === 'Scratch' ? 'MÔ PHỎNG KHỐI SCRATCH' : 'PYTHON TIỂU HỌC';
     $('#editorNote').textContent =
       c.kind === 'Scratch'
-        ? 'Bước 2: Chọn một khối cụ thể nghi sai rồi bấm hoặc kéo thả linh kiện từ khay để thay thế.'
+        ? c.orderBug
+          ? 'Bước 2: Chọn một khối nghi sai rồi dùng nút Đưa lên ↑ / Đưa xuống ↓ (hoặc thay linh kiện) để sửa trình tự.'
+          : c.multiBug
+          ? 'Bước 2 (Bài 2 lỗi): Chọn lần lượt từng khối nghi sai rồi lắp linh kiện thay thế cho cả hai vị trí lỗi.'
+          : 'Bước 2: Chọn một khối cụ thể nghi sai rồi bấm hoặc kéo thả linh kiện từ khay để thay thế.'
+        : c.multiBug
+        ? 'Bước 2 (Bài 2 lỗi): Đánh dấu cả 2 dòng nghi sai ở khung trên, sau đó sửa đủ cả hai lỗi trong khung Python bên dưới.'
         : 'Bước 2: Bấm dòng nghi sai ở khung trên, sau đó sửa trực tiếp mã Python nhiều dòng bên dưới.';
 
     $('#suspectBanner').className = 'suspect-banner';
-    $('#suspectText').textContent = 'Bấm vào dòng hoặc khối em nghi đang gây lỗi để đánh dấu.';
+    $('#suspectText').textContent = c.multiBug
+      ? 'Bài có 2 lỗi độc lập — bấm vào từng dòng/khối em nghi sai để đánh dấu (0/2).'
+      : 'Bấm vào dòng hoặc khối em nghi đang gây lỗi để đánh dấu.';
 
     renderPrediction(c);
 
@@ -539,6 +554,7 @@
     } else {
       $('#scratchNotice').hidden = true;
       $('#scratchStack').classList.remove('need-pick');
+      $('#scratchMoveBar').classList.toggle('order-focus', Boolean(c.orderBug));
       renderScratchPalette(c);
     }
 
@@ -561,11 +577,75 @@
 
     updateStepBadges();
     executeCurrent(true);
+    renderMultiBugPanel(c, null);
 
     const bench = $('.bench');
     bench.classList.remove('arrive');
     void bench.offsetWidth;
     bench.classList.add('arrive');
+  }
+
+  /* Bảng trạng thái đa lỗi (Motion UI 12.3) — chỉ hiện với 16 bài Boss 2 lỗi */
+  function renderMultiBugPanel(c, bugStatus) {
+    const panel = $('#multiBugPanel');
+    if (!c.multiBug || !Array.isArray(c.bugs)) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+
+    const status = bugStatus || Verifier.inspectBugs(c, currentProgram, verifySummary);
+    const fixedCount = status.fixedCount || 0;
+    const total = status.total || c.bugs.length;
+
+    $('#multiBugBadge').textContent = `${fixedCount}/${total} lỗi đã sửa`;
+    $('#multiBugBar').style.transform = `scaleX(${total ? fixedCount / total : 0})`;
+
+    const newFixedMap = {};
+    $('#multiBugList').innerHTML = status.items
+      .map((it) => {
+        newFixedMap[it.id] = it.fixed;
+        const justFixed = it.fixed && prevBugFixedMap[it.id] === false;
+        const hintOpen = openedBugHints.has(it.id);
+        const firstTestIdx = Array.isArray(it.catchTests) && it.catchTests.length ? it.catchTests[0] : 0;
+        const cls = ['bug-card', it.fixed ? 'fixed' : 'pending'];
+        if (justFixed) cls.push('just-fixed');
+        return `<div class="${cls.join(' ')}" data-bug-card="${esc(it.id)}">
+          <div class="bug-card-top">
+            <span class="bug-card-name">${esc(it.label)}</span>
+            <span class="bug-chip-state">${
+              it.fixed
+                ? '<svg class="bug-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6"/></svg>Đã sửa'
+                : 'Cần sửa'
+            }</span>
+          </div>
+          <div class="bug-card-actions">
+            <button type="button" class="mini-btn" data-bug-test="${firstTestIdx}">Mở Ca ${firstTestIdx + 1} bắt lỗi</button>
+            <button type="button" class="mini-btn" data-bug-hint="${esc(it.id)}" aria-expanded="${hintOpen}">${hintOpen ? 'Ẩn gợi ý' : 'Gợi ý lỗi ' + esc(it.id)}</button>
+          </div>
+          <p class="bug-card-hint" ${hintOpen ? '' : 'hidden'}>${esc(it.hint)}</p>
+        </div>`;
+      })
+      .join('');
+
+    prevBugFixedMap = newFixedMap;
+
+    all('[data-bug-test]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const changed = syncPythonFromEditor();
+        fixture = Number(btn.dataset.bugTest);
+        executeCurrent(changed, null, false);
+      });
+    });
+
+    all('[data-bug-hint]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bid = btn.dataset.bugHint;
+        if (openedBugHints.has(bid)) openedBugHints.delete(bid);
+        else openedBugHints.add(bid);
+        renderMultiBugPanel(c, verifySummary ? verifySummary.bugStatus : null);
+      });
+    });
   }
 
   /* Bước 1: Dự đoán trước khi chạy */
@@ -605,7 +685,7 @@
     $('#togglePredict').textContent = willHide ? 'Mở dự đoán' : 'Thu gọn';
   });
 
-  /* Bước 2: Đánh dấu dòng/khối nghi sai */
+  /* Bước 2: Đánh dấu dòng/khối nghi sai (hỗ trợ cả đơn lỗi 20 bài cũ và 2 lỗi Boss) */
   function pickSuspect(lineIdx, blockId = null) {
     const c = currentCase();
     suspectPickedLine = lineIdx;
@@ -615,15 +695,25 @@
       $('#scratchStack').classList.remove('need-pick');
     }
 
-    const isRightLine = c.kind === 'Python' ? lineIdx === c.suspectLine : blockId === c.suspectBlockId;
-    if (isRightLine) {
-      locatedDone = true;
-      updateStepBadges();
-      $('#suspectBanner').className = 'suspect-banner found';
-      $('#suspectText').textContent =
-        c.kind === 'Scratch'
+    const targets = Verifier.getSuspectTargets(c);
+    const key = c.kind === 'Python' ? lineIdx : blockId;
+    const isRightTarget = targets.includes(key);
+
+    if (isRightTarget) {
+      foundSuspects.add(key);
+      if (foundSuspects.size >= targets.length) {
+        locatedDone = true;
+        updateStepBadges();
+        $('#suspectBanner').className = 'suspect-banner found';
+        $('#suspectText').textContent = c.multiBug
+          ? `Đã phát hiện đủ ${targets.length}/${targets.length} vị trí nghi sai! ${c.lineNote}`
+          : c.kind === 'Scratch'
           ? `Đã chọn khối #${lineIdx + 1} — đúng vùng cần kiểm tra! ${c.lineNote}`
           : `Đã đánh dấu dòng ${lineIdx + 1} — đúng vùng cần kiểm tra! ${c.lineNote}`;
+      } else {
+        $('#suspectBanner').className = 'suspect-banner found';
+        $('#suspectText').textContent = `Đúng vị trí thứ ${foundSuspects.size}/${targets.length}! Còn ${targets.length - foundSuspects.size} vị trí lỗi nữa cần tìm.`;
+      }
     } else {
       $('#suspectBanner').className = 'suspect-banner';
       $('#suspectText').textContent =
@@ -659,10 +749,11 @@
     $('#codeTrace').innerHTML = lines
       .map((lineText, idx) => {
         const cls = ['code-line'];
-        if (idx === suspectPickedLine) cls.push('suspect');
+        const isPicked = idx === suspectPickedLine || foundSuspects.has(idx);
+        if (isPicked) cls.push('suspect');
         if (idx === activeLine) cls.push('active');
         if (idx === errLine) cls.push('error-highlight');
-        const flag = idx === suspectPickedLine ? '<span class="line-flag">Nghi sai</span>' : '';
+        const flag = isPicked ? '<span class="line-flag">Nghi sai</span>' : '';
         return `<button type="button" role="listitem" class="${cls.join(' ')}" data-py-line="${idx}" ${idx === activeLine ? 'aria-current="step"' : ''}>
           <span class="lineno">${idx + 1}</span>
           <code>${esc(lineText || ' ')}</code>
@@ -678,8 +769,14 @@
 
   function renderPythonGuidedOptions(c) {
     $('#pyGuidedBox').open = false;
+    const sum = $('#pyGuidedSummary');
+    if (sum) {
+      sum.textContent = c.multiBug
+        ? 'Trợ giúp so sánh (thử mã gốc, sửa thiếu 1 lỗi, sửa đủ 2 lỗi)'
+        : `Trợ giúp sửa nhanh (thử ${c.guidedOpts.length} phương án mẫu)`;
+    }
     $('#pyGuidedOptions').innerHTML = c.guidedOpts
-      .map((opt, idx) => `<button type="button" data-py-guided="${idx}">Mẫu ${idx + 1}: ${esc(opt)}</button>`)
+      .map((opt, idx) => `<button type="button" data-py-guided="${idx}">${c.multiBug ? esc(opt) : `Mẫu ${idx + 1}: ${esc(opt)}`}</button>`)
       .join('');
 
     all('[data-py-guided]').forEach((btn) => {
@@ -691,6 +788,7 @@
         editedDone = true;
         updateStepBadges();
         executeCurrent(true);
+        renderMultiBugPanel(c, null);
         setStatus('ready', 'Đã nạp mã mẫu', 'Bấm Chạy hoặc Kiểm thử tất cả');
       });
     });
@@ -797,6 +895,7 @@
     editedDone = true;
     updateStepBadges();
     executeCurrent(true);
+    renderMultiBugPanel(c, null);
     if (runResult && runResult.ok) {
       setStatus('ready', 'Đã nạp mã mới', 'Bấm Chạy hoặc Kiểm thử tất cả');
     }
@@ -809,6 +908,7 @@
     $('#pyTextarea').value = currentProgram;
     $('#pyDirtyHint').hidden = true;
     executeCurrent(true);
+    renderMultiBugPanel(c, null);
     setStatus('ready', 'Đã khôi phục mã gốc', 'Mời em dò lỗi lại');
   });
 
@@ -819,6 +919,61 @@
     box.hidden = false;
     $('#scratchStack').classList.add('need-pick');
   }
+
+  function updateScratchMoveButtons() {
+    const upBtn = $('#moveBlockUp');
+    const downBtn = $('#moveBlockDown');
+    if (!upBtn || !downBtn) return;
+    if (!selectedBlockId || !Array.isArray(currentProgram)) {
+      upBtn.disabled = true;
+      downBtn.disabled = true;
+      return;
+    }
+    const rows = ScratchVM.flattenBlocks(currentProgram);
+    const row = rows.find((r) => r.id === selectedBlockId);
+    if (!row || row.block.type === 'hat' || row.isElseHeader) {
+      upBtn.disabled = true;
+      downBtn.disabled = true;
+      return;
+    }
+    const canUp = row.siblingIndex > 0 && !(row.depth === 0 && row.siblingIndex === 1 && rows[0] && rows[0].block.type === 'hat');
+    const canDown = row.siblingIndex >= 0 && row.siblingIndex < row.siblingCount - 1;
+    upBtn.disabled = !canUp;
+    downBtn.disabled = !canDown;
+  }
+
+  function moveSelectedScratchBlock(delta) {
+    const c = currentCase();
+    if (c.kind !== 'Scratch') return;
+    if (!selectedBlockId) {
+      showScratchNotice('Hãy bấm chọn một khối ở chồng khối phía trên trước khi đổi thứ tự.');
+      return;
+    }
+    const res = ScratchVM.moveBlockInList(currentProgram, selectedBlockId, delta);
+    if (!res.moved) return;
+    currentProgram = res.blocks;
+    editedDone = true;
+    const targets = Verifier.getSuspectTargets(c);
+    if (targets.includes(selectedBlockId)) {
+      foundSuspects.add(selectedBlockId);
+      if (foundSuspects.size >= targets.length) locatedDone = true;
+    }
+    updateStepBadges();
+    executeCurrent(true);
+    renderMultiBugPanel(c, null);
+    setStatus('ready', 'Đã đổi thứ tự khối', 'Bấm Chạy hoặc Kiểm thử tất cả');
+
+    const el = $(`[data-sc-block="${selectedBlockId}"]`);
+    if (el && root.dataset.reduce !== 'yes') {
+      el.style.setProperty('--swap-dir', delta < 0 ? '12px' : '-12px');
+      el.classList.remove('just-swapped');
+      void el.offsetWidth;
+      el.classList.add('just-swapped');
+    }
+  }
+
+  $('#moveBlockUp').addEventListener('click', () => moveSelectedScratchBlock(-1));
+  $('#moveBlockDown').addEventListener('click', () => moveSelectedScratchBlock(1));
 
   function applyScratchReplacement(targetBlockId, paletteIdx) {
     const c = currentCase();
@@ -851,10 +1006,15 @@
     currentProgram = res.blocks;
     selectedBlockId = targetBlockId;
     editedDone = true;
-    if (targetBlockId === c.suspectBlockId) locatedDone = true;
+    const targets = Verifier.getSuspectTargets(c);
+    if (targets.includes(targetBlockId)) {
+      foundSuspects.add(targetBlockId);
+      if (foundSuspects.size >= targets.length) locatedDone = true;
+    }
     updateStepBadges();
 
     executeCurrent(true);
+    renderMultiBugPanel(c, null);
     setStatus('ready', 'Đã lắp khối mới', 'Bấm Chạy hoặc Kiểm thử tất cả');
 
     const el = $(`[data-sc-block="${targetBlockId}"]`);
@@ -908,6 +1068,8 @@
         }
       });
     });
+
+    updateScratchMoveButtons();
   }
 
   function renderScratchPalette(c) {
@@ -950,6 +1112,7 @@
     $('#scratchNotice').hidden = true;
     $('#scratchStack').classList.remove('need-pick');
     executeCurrent(true);
+    renderMultiBugPanel(c, null);
     setStatus('ready', 'Đã khôi phục khối gốc', 'Mời em dò lỗi lại');
   });
 
@@ -1239,6 +1402,9 @@
     const ok = verifySummary.passedCount;
     const total = verifySummary.totalCount;
     const hadSolvedBefore = progress[c.id] === true;
+    const bugStatus = verifySummary.bugStatus;
+
+    renderMultiBugPanel(c, bugStatus);
 
     if (verifySummary.allPass) {
       progress[c.id] = true;
@@ -1247,19 +1413,31 @@
       updateStepBadges();
 
       $('#verdict').className = 'verdict pass';
-      $('#verdict').textContent = `${ok}/${total} ca đạt! Chương trình đã vượt qua toàn bộ bộ kiểm.`;
+      $('#verdict').textContent = c.multiBug
+        ? `Đủ 2/2 lỗi đã khắc phục · ${ok}/${total} ca đạt! Chương trình đã vượt qua toàn bộ bộ kiểm.`
+        : `${ok}/${total} ca đạt! Chương trình đã vượt qua toàn bộ bộ kiểm.`;
       $('#counterexampleBox').hidden = true;
       $('#reasonBox').hidden = false;
-      setStatus('pass', 'Đã kiểm chứng', `${ok}/${total} ca đạt`);
+      setStatus('pass', 'Đã kiểm chứng', c.multiBug ? `2/2 lỗi · ${ok}/${total} ca` : `${ok}/${total} ca đạt`);
     } else {
       updateStepBadges();
-      $('#verdict').className = 'verdict fail';
       const firstCe = verifySummary.counterexample;
-      const extraNote = firstCe && firstCe.extraLines ? ' Chương trình đang in thừa dòng!' : '';
+      const hasExtraLines = Boolean(firstCe && firstCe.extraLines);
+      const isPartial = Boolean(bugStatus && bugStatus.isMultiBug && bugStatus.partial && !hasExtraLines);
+      const extraNote = hasExtraLines ? ' Chương trình đang in thừa dòng!' : '';
       const savedNote = hadSolvedBefore ? ' (Thành tích đã đạt trước đây vẫn được giữ ở kho bài.)' : '';
-      $('#verdict').textContent = `Mã hiện tại đạt ${ok}/${total} ca.${extraNote} Chưa đạt ở lần chạy này — hãy xem phản ví dụ bên dưới.${savedNote}`;
+
+      $('#verdict').className = isPartial ? 'verdict partial' : 'verdict fail';
+      $('#verdict').textContent = isPartial
+        ? `Mới khắc phục ${bugStatus.fixedCount}/${bugStatus.total} lỗi (${ok}/${total} ca đạt). Còn ${bugStatus.total - bugStatus.fixedCount} lỗi nữa — hãy xem thẻ lỗi còn lại và phản ví dụ bên dưới!${savedNote}`
+        : `Mã hiện tại đạt ${ok}/${total} ca.${extraNote} Chưa đạt ở lần chạy này — hãy xem phản ví dụ bên dưới.${savedNote}`;
       $('#reasonBox').hidden = true;
-      setStatus('fail', firstCe && firstCe.extraLines ? 'Thừa dòng in' : 'Còn lỗi', `${ok}/${total} ca đạt`);
+
+      if (isPartial) {
+        setStatus('partial', `Sửa ${bugStatus.fixedCount}/${bugStatus.total} lỗi`, `Còn ${bugStatus.total - bugStatus.fixedCount} lỗi (${ok}/${total} ca)`);
+      } else {
+        setStatus('fail', hasExtraLines ? 'Thừa dòng in' : 'Còn lỗi', `${ok}/${total} ca đạt`);
+      }
 
       if (firstCe) {
         $('#counterexampleBox').hidden = false;

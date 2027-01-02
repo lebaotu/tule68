@@ -7,7 +7,7 @@
   'use strict';
 
   const LIMITS = {
-    MAX_STEPS: 240,
+    MAX_STEPS: 320,
     MAX_LOOP_ITERS: 120
   };
 
@@ -21,9 +21,19 @@
     if (expr.input) return String(inputVal ?? 'n');
     if (expr.var) return expr.var;
     if (expr.op) {
-      return `${formatExpr(expr.left, inputVal)} ${expr.op} ${formatExpr(expr.right, inputVal)}`;
+      const opDisp = expr.op === '%' || expr.op === 'mod' ? 'chia dư' : expr.op;
+      return `${formatExpr(expr.left, inputVal)} ${opDisp} ${formatExpr(expr.right, inputVal)}`;
     }
     return '';
+  }
+
+  function formatCond(block, inputVal) {
+    if (block.logic && block.condA && block.condB) {
+      const a = `${formatExpr(block.condA.left, inputVal)} ${block.condA.op} ${formatExpr(block.condA.right, inputVal)}`;
+      const b = `${formatExpr(block.condB.left, inputVal)} ${block.condB.op} ${formatExpr(block.condB.right, inputVal)}`;
+      return `${a} ${block.logic} ${b}`;
+    }
+    return `${formatExpr(block.left, inputVal)} ${block.op} ${formatExpr(block.right, inputVal)}`;
   }
 
   function formatBlockText(block, inputVal) {
@@ -33,7 +43,9 @@
       case 'set':
         return `Đặt ${block.var} thành ${formatExpr(block.expr, inputVal)}`;
       case 'set_pose':
-        return `Đặt x thành ${block.x}, hướng ${block.dir}°`;
+        return block.y !== undefined && block.y !== 0
+          ? `Đặt (${block.x}, ${block.y}), hướng ${block.dir}°`
+          : `Đặt x thành ${block.x}, hướng ${block.dir}°`;
       case 'change':
         return `Thay đổi ${block.var} một lượng ${formatExpr(block.delta, inputVal)}`;
       case 'move':
@@ -43,9 +55,9 @@
       case 'repeat':
         return `Lặp lại ${formatExpr(block.times, inputVal)} lần`;
       case 'if':
-        return `Nếu ${formatExpr(block.left, inputVal)} ${block.op} ${formatExpr(block.right, inputVal)}`;
+        return `Nếu ${formatCond(block, inputVal)}`;
       case 'if_else':
-        return `Nếu ${formatExpr(block.left, inputVal)} ${block.op} ${formatExpr(block.right, inputVal)}`;
+        return `Nếu ${formatCond(block, inputVal)}`;
       case 'else_marker':
         return 'Nếu không thì';
       case 'say':
@@ -77,7 +89,9 @@
           block: b,
           path,
           category: blockCategory(b.type),
-          isElseHeader: false
+          isElseHeader: false,
+          siblingIndex: idx,
+          siblingCount: list.length
         });
         if (Array.isArray(b.body)) {
           walk(b.body, depth + 1, path.concat('body'));
@@ -91,7 +105,9 @@
             block: { id: b.id + ':else', type: 'else_marker', parentId: b.id },
             path: path.concat('elseHeader'),
             category: 'control',
-            isElseHeader: true
+            isElseHeader: true,
+            siblingIndex: -1,
+            siblingCount: 0
           });
           walk(b.elseBody, depth + 1, path.concat('elseBody'));
         }
@@ -99,6 +115,22 @@
     }
     walk(blocks, 0, []);
     return rows;
+  }
+
+  /* Find a block by id anywhere inside the AST */
+  function findBlockById(blocks, targetId) {
+    for (const cur of blocks) {
+      if (cur.id === targetId) return cur;
+      if (Array.isArray(cur.body)) {
+        const found = findBlockById(cur.body, targetId);
+        if (found) return found;
+      }
+      if (Array.isArray(cur.elseBody)) {
+        const found = findBlockById(cur.elseBody, targetId);
+        if (found) return found;
+      }
+    }
+    return null;
   }
 
   /* Replace a block by its id anywhere inside the AST (returns new cloned AST) */
@@ -129,6 +161,41 @@
     }
     walk(cloned);
     return { blocks: cloned, replaced };
+  }
+
+  /* Replace multiple blocks by map { [blockId]: replacementBlock } */
+  function replaceBlocksByMap(blocks, map) {
+    let cur = cloneBlocks(blocks);
+    for (const [id, repl] of Object.entries(map || {})) {
+      const res = replaceBlockById(cur, id, repl);
+      cur = res.blocks;
+    }
+    return cur;
+  }
+
+  /* Swap a block with its adjacent sibling (delta = -1 for up, +1 for down); never crosses hat block */
+  function moveBlockInList(blocks, targetId, delta) {
+    const cloned = cloneBlocks(blocks);
+    let moved = false;
+    function walk(list) {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].id === targetId) {
+          const j = i + delta;
+          if (list[i].type === 'hat') return true;
+          if (j < 0 || j >= list.length || list[j].type === 'hat') return true;
+          const tmp = list[i];
+          list[i] = list[j];
+          list[j] = tmp;
+          moved = true;
+          return true;
+        }
+        if (Array.isArray(list[i].body) && walk(list[i].body)) return true;
+        if (Array.isArray(list[i].elseBody) && walk(list[i].elseBody)) return true;
+      }
+      return false;
+    }
+    walk(cloned);
+    return { blocks: cloned, moved };
   }
 
   /* Update a single field on a block by id */
@@ -163,6 +230,7 @@
       if (expr.op === '-') return l - r;
       if (expr.op === '×' || expr.op === '*') return l * r;
       if (expr.op === '/') return r === 0 ? 0 : Math.floor(l / r);
+      if (expr.op === '%' || expr.op === 'mod') return r === 0 ? 0 : ((l % r) + Math.abs(r)) % Math.abs(r);
     }
     return 0;
   }
@@ -177,6 +245,15 @@
     if (op === '=' || op === '==') return l === r;
     if (op === '≠' || op === '!=') return l !== r;
     return false;
+  }
+
+  function evalBlockCond(b, env, inputVal) {
+    if (b.logic && b.condA && b.condB) {
+      const a = evalCond(b.condA.left, b.condA.op, b.condA.right, env, inputVal);
+      const c = evalCond(b.condB.left, b.condB.op, b.condB.right, env, inputVal);
+      return b.logic === 'và' ? a && c : a || c;
+    }
+    return evalCond(b.left, b.op, b.right, env, inputVal);
   }
 
   function run(blocks, inputVal, initialEnv = {}) {
@@ -286,7 +363,7 @@
 
           case 'if':
           case 'if_else': {
-            const cond = evalCond(b.left, b.op, b.right, env, inputVal);
+            const cond = evalBlockCond(b, env, inputVal);
             env['điều kiện'] = cond ? 'Đúng' : 'Sai';
             addStep(b.id, `Kiểm tra điều kiện → ${cond ? 'Đúng' : 'Sai'}`, prev);
             if (cond) {
@@ -346,7 +423,10 @@
     formatBlockText,
     blockCategory,
     flattenBlocks,
+    findBlockById,
     replaceBlockById,
+    replaceBlocksByMap,
+    moveBlockInList,
     updateBlockField,
     run
   };

@@ -246,53 +246,68 @@
     },
 
     {
-      id: 'SC16', kind: 'Scratch', level: 'Trung bình', vizType: 'candies',
-      vizConfig: { varName: 'xu', iterVar: 'đồng', perItem: 5, itemLabel: 'đồng xu (mỗi đồng 5 điểm)', unit: 'điểm' },
-      title: 'Hũ điểm xu bị ghi đè',
-      goal: 'Tính tổng điểm của n đồng xu, mỗi đồng 5 điểm',
-      desc: 'Bỏ lần lượt n đồng xu vào hũ. Mỗi đồng xu cộng thêm 5 điểm, nhưng hũ đang bị xóa điểm cũ!',
-      tests: [[4, 20, 'Ca lộ lỗi'], [1, 5, 'Ca trùng hợp (1)'], [0, 0, 'Ca biên (0)'], [6, 30, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 10, 'Nhập số đồng xu n (0–10)'),
-      oracle: (n) => n * 5,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'So sánh khối "Đặt xu thành 5" (ghi đè) và "Thay đổi xu một lượng 5" (cộng dồn).',
+      id: 'SC16', kind: 'Scratch', level: 'Trung bình', vizType: 'lamp',
+      vizConfig: { varName: 'nhiệt', lampVar: 'đèn', rangeLow: 18, rangeHigh: 26, max: 40, label: 'Nhiệt độ nhà kính (°C)', onText: 'Đèn XANH (1) — Dễ chịu 18–26°C', offText: 'Đèn ĐỎ (0) — Ngoài vùng chuẩn' },
+      title: 'Nhà kính sai phép nối điều kiện',
+      goal: 'Bật đèn xanh (1) chỉ khi nhiệt độ từ 18°C đến 26°C (18 ≤ nhiệt ≤ 26)',
+      desc: 'Cảm biến nhà kính phải kiểm tra đồng thời hai đầu: không thấp hơn 18°C VÀ không cao hơn 26°C.',
+      tests: [[10, 0, 'Quá lạnh (lộ lỗi)'], [22, 1, 'Trong vùng chuẩn'], [35, 0, 'Quá nóng (lộ lỗi)'], [18, 1, 'Biên dưới (18)']],
+      inputSpec: parseSingleInt(0, 40, 'Nhập nhiệt độ n (0–40°C)'),
+      oracle: (n) => (n >= 18 && n <= 26 ? 1 : 0),
+      suspectBlockId: 'b3', suspectLine: 2,
+      lineNote: 'So sánh phép nối "và" (cần cả hai vế đúng) với "hoặc" (chỉ cần một vế đúng).',
       prediction: {
         testIndex: 0,
-        question: 'Với 4 đồng xu (mỗi đồng 5 điểm), khối "Đặt xu thành 5" cho kết quả cuối là bao nhiêu?',
-        choices: ['20 điểm', '5 điểm (bị ghi đè mỗi lượt!)', '4 điểm'],
+        question: 'Khi nhiệt độ chỉ có 10°C, điều kiện đang dùng "hoặc" (`nhiệt ≥ 18 hoặc nhiệt ≤ 26`) cho ra mấy?',
+        choices: ['0 (ngoài vùng chuẩn)', '1 (vẫn bật xanh vì 10 ≤ 26 đúng!)', '18'],
         correctChoice: 1,
-        explain: 'Mỗi lượt đều đặt lại xu = 5 nên dù bỏ 4 đồng xu, hũ vẫn chỉ có 5 điểm.'
+        explain: 'Với phép "hoặc", chỉ cần 10 ≤ 26 đúng là cả điều kiện đã Đúng, khiến mọi nhiệt độ đều bật đèn xanh!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'xu', expr: 0, note: 'Hũ ban đầu 0 điểm' },
+        { id: 'b2', type: 'set', var: 'nhiệt', expr: { input: 'n' }, note: 'Đọc nhiệt độ nhà kính' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'đồng',
-          body: [{ id: 'b4', type: 'set', var: 'xu', expr: 5, note: 'Cập nhật hũ xu' }]
+          id: 'b3', type: 'if_else', logic: 'hoặc',
+          condA: { left: { var: 'nhiệt' }, op: '≥', right: 18 },
+          condB: { left: { var: 'nhiệt' }, op: '≤', right: 26 },
+          body: [{ id: 'b4', type: 'set', var: 'đèn', expr: 1, note: 'Bật đèn xanh (1)' }],
+          elseBody: [{ id: 'b5', type: 'set', var: 'đèn', expr: 0, note: 'Bật đèn đỏ (0)' }]
         },
-        { id: 'b5', type: 'say', var: 'xu' }
+        { id: 'b6', type: 'say', var: 'đèn' }
       ],
       palette: [
-        { label: 'Đặt xu thành 5', block: { type: 'set', var: 'xu', expr: 5 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi xu một lượng 5', block: { type: 'change', var: 'xu', delta: 5 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi xu một lượng 1', block: { type: 'change', var: 'xu', delta: 1 }, tag: 'Linh kiện' }
+        {
+          label: 'Nếu nhiệt ≥ 18 hoặc nhiệt ≤ 26',
+          block: { type: 'if_else', logic: 'hoặc', condA: { left: { var: 'nhiệt' }, op: '≥', right: 18 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 26 } },
+          tag: 'Khối ban đầu'
+        },
+        {
+          label: 'Nếu nhiệt ≥ 18 và nhiệt ≤ 26',
+          block: { type: 'if_else', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '≥', right: 18 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 26 } },
+          tag: 'Linh kiện'
+        },
+        {
+          label: 'Nếu nhiệt > 18 và nhiệt < 26',
+          block: { type: 'if_else', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '>', right: 18 }, condB: { left: { var: 'nhiệt' }, op: '<', right: 26 } },
+          tag: 'Linh kiện'
+        }
       ],
       guidedBlocks: [
-        { type: 'set', var: 'xu', expr: 5 },
-        { type: 'change', var: 'xu', delta: 5 },
-        { type: 'change', var: 'xu', delta: 1 }
+        { type: 'if_else', logic: 'hoặc', condA: { left: { var: 'nhiệt' }, op: '≥', right: 18 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 26 } },
+        { type: 'if_else', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '≥', right: 18 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 26 } },
+        { type: 'if_else', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '>', right: 18 }, condB: { left: { var: 'nhiệt' }, op: '<', right: 26 } }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 (n = 4) từng bước — biến xu ở đồng thứ 2, 3, 4 vẫn kẹt ở 5.',
-        'Tầng 2 (Khoanh vùng): Khối "Đặt" thay thế toàn bộ giá trị cũ thay vì cộng thêm.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi xu một lượng 5".'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (10°C) và Ca 3 (35°C) — cả hai đều báo đèn xanh (1)!',
+        'Tầng 2 (Khoanh vùng): Muốn nằm trong đoạn [18, 26], nhiệt độ phải thỏa ĐỒNG THỜI cả hai vế (phép "và").',
+        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Nếu nhiệt ≥ 18 và nhiệt ≤ 26".'
       ],
       reasons: [
-        { text: 'Cần dùng khối "Thay đổi xu một lượng 5" để cộng dồn; khối "Đặt" xóa mất điểm cũ.', correct: true },
-        { text: 'Cần khởi tạo xu bằng 5 ngay từ đầu.', correct: false },
-        { text: 'Cần thay đổi xu một lượng 1.', correct: false }
+        { text: 'Nằm trong đoạn [18, 26] phải thỏa đồng thời hai vế bằng phép "và", không phải "hoặc".', correct: true },
+        { text: 'Dùng ">" và "<" mới đúng cho đoạn từ 18 đến 26.', correct: false },
+        { text: 'Cần hoán đổi nhánh đèn = 1 và đèn = 0.', correct: false }
       ],
-      why: 'Để cộng dồn trong vòng lặp, phải dùng khối Thay đổi (+5) thay vì khối Đặt.'
+      why: 'Phép "và" yêu cầu nhiệt độ đồng thời ≥ 18 và ≤ 26; phép "hoặc" khiến mọi số thực đều đúng ít nhất một vế.'
     },
 
     {
@@ -391,102 +406,151 @@
     },
 
     {
-      id: 'SC19', kind: 'Scratch', level: 'Nâng cao', vizType: 'seeds',
-      vizConfig: { varName: 'tia', unit: 'tia sáng' },
-      title: 'Đèn nhân ba công suất sai',
-      goal: 'Ban đầu 1 tia sáng; sau n lượt, mỗi lượt gấp 3 lần (3^n)',
-      desc: 'Đèn phòng lab có 1 tia sáng gốc. Qua mỗi lăng kính (lặp n lượt), số tia tăng gấp ba lần.',
-      tests: [[3, 27, 'Ca lộ lỗi'], [0, 1, 'Ca biên (0)'], [1, 3, '1 lượt'], [4, 81, 'Tăng nhanh']],
-      inputSpec: parseSingleInt(0, 5, 'Nhập số lăng kính n (0–5)'),
-      oracle: (n) => 3 ** n,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Gấp 3 lần nghĩa là lấy giá trị hiện tại nhân 3, không phải cộng thêm 3.',
+      id: 'SC19', kind: 'Scratch', level: 'Nâng cao', vizType: 'lamp',
+      multiBug: true,
+      vizConfig: { varName: 'nhiệt', lampVar: 'mức', rangeLow: 20, rangeHigh: 30, max: 40, threeLevel: true, label: 'Phân loại 3 mức (°C)', onText: 'Mức 1 (20–30°C) · Chuẩn', offText: 'Mức 0 (<20°C) / Mức 2 (>30°C)' },
+      title: 'Cảm biến 3 mức lệch cả hai biên',
+      goal: 'Phân loại nhiệt độ: < 20°C → mức 0; từ 20°C đến 30°C → mức 1; > 30°C → mức 2',
+      desc: 'Trạm thời tiết chia nhiệt độ thành 3 mức không chồng lấn. Chương trình đang vướng HAI lỗi ở hai khối điều kiện khác nhau!',
+      tests: [[20, 1, 'Bắt Lỗi 1 (biên 20)'], [30, 1, 'Bắt Lỗi 2 (biên 30)'], [15, 0, 'Vùng lạnh'], [35, 2, 'Vùng nóng']],
+      inputSpec: parseSingleInt(0, 45, 'Nhập nhiệt độ n (0–45°C)'),
+      oracle: (n) => (n < 20 ? 0 : n <= 30 ? 1 : 2),
+      suspectBlockId: 'b4', suspectBlockIds: ['b4', 'b6'], suspectLine: 3,
+      lineNote: 'Kiểm tra cả hai khối điều kiện: ranh giới 20 ở khối #4 và ranh giới 30 ở khối #6.',
       prediction: {
-        testIndex: 0,
-        question: 'Sau 3 lượt (n = 3), khối đang cộng thêm 3 sẽ cho ra mấy tia sáng?',
-        choices: ['27 tia (1→3→9→27)', '10 tia (1→4→7→10 — sai!)', '9 tia'],
-        correctChoice: 1,
-        explain: 'Cộng 3 mỗi lượt tạo dãy 1 → 4 → 7 → 10, khác xa phép nhân ba 1 → 3 → 9 → 27.'
+        testIndex: 1,
+        question: 'Với nhiệt độ đúng 30°C, chương trình ĐANG LỖI sẽ ra mức mấy (dù 30°C phải là mức 1)?',
+        choices: ['Mức 0', 'Mức 1 (đúng)', 'Mức 2 (khối thứ hai ghi đè nhầm biên 30!)'],
+        correctChoice: 2,
+        explain: 'Ở 30°C, khối #4 đặt mức = 1 nhưng khối #6 lại kiểm tra ≥ 30 nên ghi đè mất thành mức 2!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'tia', expr: 1, note: 'Khởi đầu 1 tia sáng' },
+        { id: 'b2', type: 'set', var: 'nhiệt', expr: { input: 'n' }, note: 'Đọc nhiệt độ' },
+        { id: 'b3', type: 'set', var: 'mức', expr: 0, note: 'Mặc định mức 0 (< 20°C)' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
-          body: [{ id: 'b4', type: 'change', var: 'tia', delta: 3, note: 'Cập nhật số tia' }]
+          id: 'b4', type: 'if', logic: 'và',
+          condA: { left: { var: 'nhiệt' }, op: '>', right: 20 },
+          condB: { left: { var: 'nhiệt' }, op: '≤', right: 30 },
+          body: [{ id: 'b5', type: 'set', var: 'mức', expr: 1, note: 'Đặt mức chuẩn (1)' }]
         },
-        { id: 'b5', type: 'say', var: 'tia' }
+        {
+          id: 'b6', type: 'if', left: { var: 'nhiệt' }, op: '≥', right: 30,
+          body: [{ id: 'b7', type: 'set', var: 'mức', expr: 2, note: 'Đặt mức nóng (2)' }]
+        },
+        { id: 'b8', type: 'say', var: 'mức' }
       ],
       palette: [
-        { label: 'Thay đổi tia một lượng 3', block: { type: 'change', var: 'tia', delta: 3 }, tag: 'Khối ban đầu' },
-        { label: 'Đặt tia thành tia × 3', block: { type: 'set', var: 'tia', expr: { op: '×', left: { var: 'tia' }, right: 3 } }, tag: 'Linh kiện' },
-        { label: 'Đặt tia thành 3', block: { type: 'set', var: 'tia', expr: 3 }, tag: 'Linh kiện' }
+        {
+          label: 'Nếu nhiệt > 20 và nhiệt ≤ 30',
+          block: { type: 'if', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '>', right: 20 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 30 } },
+          tag: 'Khối ban đầu'
+        },
+        {
+          label: 'Nếu nhiệt ≥ 20 và nhiệt ≤ 30',
+          block: { type: 'if', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '≥', right: 20 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 30 } },
+          tag: 'Linh kiện'
+        },
+        { label: 'Nếu nhiệt ≥ 30', block: { type: 'if', left: { var: 'nhiệt' }, op: '≥', right: 30 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu nhiệt > 30', block: { type: 'if', left: { var: 'nhiệt' }, op: '>', right: 30 }, tag: 'Linh kiện' }
       ],
-      guidedBlocks: [
-        { type: 'change', var: 'tia', delta: 3 },
-        { type: 'set', var: 'tia', expr: { op: '×', left: { var: 'tia' }, right: 3 } },
-        { type: 'set', var: 'tia', expr: 3 }
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Biên dưới 20°C (Khối #4)',
+          blockId: 'b4',
+          catchTests: [0],
+          hint: 'Lỗi 1 ở khối #4: "từ 20°C đến 30°C" phải gồm cả 20, cần đổi `nhiệt > 20` thành `nhiệt ≥ 20`.',
+          fixBlock: { type: 'if', logic: 'và', condA: { left: { var: 'nhiệt' }, op: '≥', right: 20 }, condB: { left: { var: 'nhiệt' }, op: '≤', right: 30 } }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Biên trên 30°C bị ghi đè (Khối #6)',
+          blockId: 'b6',
+          catchTests: [1],
+          hint: 'Lỗi 2 ở khối #6: mức 2 chỉ dành cho `nhiệt > 30`; dùng `≥ 30` làm mức 1 tại 30°C bị ghi đè thành 2.',
+          fixBlock: { type: 'if', left: { var: 'nhiệt' }, op: '>', right: 30 }
+        }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 3 (n = 1) — từ 1 nhân 3 phải ra 3, nhưng máy lại ra 4!',
-        'Tầng 2 (Khoanh vùng): Khối "Thay đổi một lượng 3" là phép cộng, không phải nhân 3.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Đặt tia thành tia × 3".'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 20 — nhiệt độ 20°C bị bỏ sót ở khối #4 vì đang dùng `>` thay vì `≥`.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Chạy n = 30 — khối #6 dùng `≥ 30` nên ghi đè mất mức 1 thành mức 2!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #4 thành "Nếu nhiệt ≥ 20 và nhiệt ≤ 30" VÀ sửa khối #6 thành "Nếu nhiệt > 30".'
       ],
       reasons: [
-        { text: 'Gấp 3 lần phải đặt `tia = tia × 3`; cộng thêm 3 chỉ tăng tuyến tính 1, 4, 7, 10.', correct: true },
-        { text: 'Đặt tia thành 3 mỗi lượt là đủ.', correct: false },
-        { text: 'Cần đặt khởi đầu tia = 3 thay vì 1.', correct: false }
+        { text: 'Phải sửa cả hai biên: khối #4 nhận mốc 20 (`≥ 20`) và khối #6 chỉ bật mức 2 khi vượt hẳn 30 (`> 30`).', correct: true },
+        { text: 'Chỉ cần đổi khối #4 thành `≥ 20` là đủ cho cả 4 ca.', correct: false },
+        { text: 'Phải đặt mặc định mức = 1 ngay từ đầu.', correct: false }
       ],
-      why: 'Tăng gấp 3 sau mỗi lượt đòi hỏi phép nhân giá trị hiện tại với 3 (tạo lũy thừa 3^n).'
+      why: 'Khi phân chia 3 miền liên tiếp, hai đầu mút [20, 30] phải khớp kín (≥ 20 và ≤ 30) và miền tiếp theo bắt đầu sau 30 (> 30) để không ghi đè nhau.'
     },
 
     {
-      id: 'SC20', kind: 'Scratch', level: 'Nâng cao', vizType: 'grid',
-      vizConfig: { targetCols: 5, countVar: 'chậu', unit: 'chậu hoa' },
-      title: 'Vườn hoa thiếu cột chậu',
-      goal: 'Đếm đủ n hàng, mỗi hàng 5 chậu hoa (n × 5)',
-      desc: 'Vườn trường có n luống (hàng), mỗi luống trồng đúng 5 chậu hoa. Vòng lặp trong đang đếm thiếu cột thứ 5.',
-      tests: [[2, 10, 'Ca lộ lỗi'], [1, 5, '1 luống'], [0, 0, 'Ca biên (0)'], [3, 15, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 5, 'Nhập số luống n (0–5)'),
-      oracle: (n) => n * 5,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Kiểm tra số lần lặp của vòng lặp bên trong cho mỗi luống hoa.',
+      id: 'SC20', kind: 'Scratch', level: 'Nâng cao', vizType: 'robot_compass',
+      multiBug: true,
+      vizConfig: { mode: 'L_path', goalX: 2, showGoalFromInput: true },
+      title: 'Robot đi chữ L sai bước và góc rẽ',
+      goal: 'Đi thẳng lên n ô (y = n), rẽ phải sang Đông (+x) đi 2 ô (x = 2), rồi nói tổng x + y = n + 2',
+      desc: 'Robot xuất phát tại (0, 0) hướng 0°. Em hãy tìm và sửa CẢ HAI lỗi: bước đi mỗi lượt ở chặng 1 và hướng rẽ ở ngã tư!',
+      tests: [[0, 2, 'Bắt Lỗi 2 (n=0)'], [3, 5, 'Lệch cả 2 lỗi'], [1, 3, 'Bắt Lỗi 1 & 2'], [4, 6, 'Ca bù trừ (4)']],
+      inputSpec: parseSingleInt(0, 6, 'Nhập độ dài chặng lên n (0–6)'),
+      oracle: (n) => n + 2,
+      suspectBlockId: 'b4', suspectBlockIds: ['b4', 'b5'], suspectLine: 3,
+      lineNote: 'Hai lỗi nằm ở hai chặng riêng: khối #4 (bước đi lên trong vòng lặp) và khối #5 (góc rẽ sang Đông).',
       prediction: {
         testIndex: 0,
-        question: 'Với 2 luống hoa (n = 2), vòng lặp trong lặp 4 lần sẽ đếm được mấy chậu?',
-        choices: ['10 chậu', '8 chậu (thiếu chậu thứ 5 mỗi hàng!)', '5 chậu'],
+        question: 'Khi n = 0 (bỏ qua vòng lặp chặng 1), robot rẽ -90° đi 2 ô sẽ báo x + y bằng mấy?',
+        choices: ['2 (rẽ phải +x)', '-2 (rẽ nhầm sang trái -x!)', '0'],
         correctChoice: 1,
-        explain: '2 hàng × 4 cột = 8 chậu, thiếu mất 2 chậu ở cột thứ 5.'
+        explain: 'Ở n = 0, vòng lặp không chạy nên lỗi rẽ trái (-90° sang x = -2) lộ rõ ngay lập tức!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'chậu', expr: 0, note: 'Khởi tạo chậu = 0' },
+        { id: 'b2', type: 'set_pose', x: 0, y: 0, dir: 0, note: 'Xuất phát (0, 0), hướng lên 0°' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'hàng',
-          body: [{
-            id: 'b4', type: 'repeat', times: 4, counterVar: 'cột',
-            body: [{ id: 'b5', type: 'change', var: 'chậu', delta: 1, note: 'Đếm 1 chậu hoa' }]
-          }]
+          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
+          body: [{ id: 'b4', type: 'move', steps: 2 }]
         },
-        { id: 'b6', type: 'say', var: 'chậu' }
+        { id: 'b5', type: 'turn', angle: -90 },
+        { id: 'b6', type: 'move', steps: 2 },
+        { id: 'b7', type: 'set', var: 'tổng', expr: { op: '+', left: { var: 'x' }, right: { var: 'y' } }, note: 'Cộng hai tọa độ x + y' },
+        { id: 'b8', type: 'say', var: 'tổng' }
       ],
       palette: [
-        { label: 'Lặp lại 4 lần', block: { type: 'repeat', times: 4, counterVar: 'cột' }, tag: 'Khối ban đầu' },
-        { label: 'Lặp lại 5 lần', block: { type: 'repeat', times: 5, counterVar: 'cột' }, tag: 'Linh kiện' },
-        { label: 'Lặp lại 6 lần', block: { type: 'repeat', times: 6, counterVar: 'cột' }, tag: 'Linh kiện' }
+        { label: 'Di chuyển 2 ô', block: { type: 'move', steps: 2 }, tag: 'Khối ban đầu' },
+        { label: 'Di chuyển 1 ô', block: { type: 'move', steps: 1 }, tag: 'Linh kiện' },
+        { label: 'Quay -90 độ', block: { type: 'turn', angle: -90 }, tag: 'Khối ban đầu' },
+        { label: 'Quay 90 độ', block: { type: 'turn', angle: 90 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [4, 5, 6], guidedField: 'times',
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Bước đi chặng lên (Khối #4)',
+          blockId: 'b4',
+          catchTests: [1, 2, 3],
+          hint: 'Lỗi 1 ở khối #4: lặp n lần để lên đúng n ô thì mỗi lượt chỉ đi 1 ô (`Di chuyển 1 ô`), không phải 2 ô.',
+          fixBlock: { type: 'move', steps: 1 }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Góc rẽ sang Đông (Khối #5)',
+          blockId: 'b5',
+          catchTests: [0, 1, 2],
+          hint: 'Lỗi 2 ở khối #5: từ hướng 0° muốn rẽ phải sang Đông (+x) phải `Quay 90 độ`, không phải `-90 độ`.',
+          fixBlock: { type: 'turn', angle: 90 }
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (n = 1) và đếm số ô sáng trên hàng 1 của sa bàn.',
-        'Tầng 2 (Khoanh vùng): Mỗi luống có 5 chậu nhưng vòng lặp cột chỉ chạy 4 lần.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Lặp lại 5 lần".'
+        'Tầng 1 (Lỗi 2 · Ca 1): Chạy n = 0 — dù không chạy vòng lặp, robot vẫn đi sang x = -2 vì khối #5 quay -90°.',
+        'Tầng 2 (Lỗi 1 · Ca 2): Nếu chỉ sửa góc quay 90°, Ca 2 (n = 3) lại ra y = 6, tổng = 8 vì khối #4 đi tới 2 ô/lượt!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #4 thành "Di chuyển 1 ô" VÀ sửa khối #5 thành "Quay 90 độ".'
       ],
       reasons: [
-        { text: 'Mỗi hàng có 5 chậu nên vòng lặp trong phải chạy 5 lần để tổng bằng n × 5.', correct: true },
-        { text: 'Mỗi lần đếm phải cộng thêm 5 vào chậu.', correct: false },
-        { text: 'Vòng lặp trong cần lặp 6 lần.', correct: false }
+        { text: 'Phải sửa đủ cả bước đi chặng 1 (1 ô/lượt để y = n) và góc rẽ phải (+90° để x = +2); ở n = 4 hai lỗi cũ tình cờ bù trừ nhau.', correct: true },
+        { text: 'Chỉ cần đổi góc quay thành 90° là đủ.', correct: false },
+        { text: 'Phải đổi chặng 2 thành Di chuyển 1 ô.', correct: false }
       ],
-      why: 'Vòng lặp lồng nhau đếm tổng số ô = số hàng × số cột, nên vòng trong cần đúng 5 lượt.'
+      why: 'Ở n = 4, hai lỗi (y = 8 và x = -2) tình cờ bù trừ ra 6, nhưng thử ca biên n = 0 và n = 3 sẽ tách rõ từng lỗi cần sửa.'
     },
 
     /* ===================== LÔ 3 SCRATCH (SC21–SC30: 4 Dễ · 4 Trung bình · 2 Nâng cao) ===================== */
@@ -769,194 +833,242 @@
 
     {
       id: 'SC27', kind: 'Scratch', level: 'Trung bình', vizType: 'robot_compass',
-      title: 'Robot quay nhầm sang đông',
-      goal: 'Đi n ô sang trái theo trục x âm (Nói x = −n)',
-      desc: 'Robot ở gốc (0, 0), hướng lên 0°. Quay sang trái (−90°) để đi về hướng tây (trục x âm).',
-      tests: [[3, -3, 'Ca lộ lỗi'], [1, -1, '1 ô'], [4, -4, 'Ca mở rộng'], [0, 0, 'Ca biên (0)']],
-      inputSpec: parseSingleInt(0, 6, 'Nhập số bước n (0–6)'),
-      oracle: (n) => -n,
-      suspectBlockId: 'b3', suspectLine: 2,
-      lineNote: 'Từ 0° hướng lên: quay +90° là sang phải (+x), quay −90° là sang trái (−x).',
+      vizConfig: { mode: 'diag', showGoalFromInput: true },
+      title: 'Robot leo bậc chéo lệch trục x',
+      goal: 'Đi chéo lên phải n bước (mỗi bước x + 1, y + 1), cuối cùng nói tổng x + y = 2n',
+      desc: 'Robot ở gốc (0, 0), mỗi lượt cần tiến sang phải +1 ô (trục x) và lên trên +1 ô (trục y). Khối chỉnh x đang đi ngược sang trái!',
+      tests: [[3, 6, 'Ca lộ lỗi'], [1, 2, '1 bước chéo'], [0, 0, 'Ca biên (0)'], [4, 8, 'Ca mở rộng']],
+      inputSpec: parseSingleInt(0, 5, 'Nhập số bước chéo n (0–5)'),
+      oracle: (n) => 2 * n,
+      suspectBlockId: 'b4', suspectLine: 3,
+      lineNote: 'Đi sang phải nghĩa là tăng x (+1), còn −1 làm robot đi lùi sang trái khiến x + y triệt tiêu về 0.',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 3, góc quay +90° đang đưa robot tới x bằng bao nhiêu?',
-        choices: ['x = -3 (sang trái)', 'x = +3 (đi nhầm sang phải!)', 'x = 0'],
+        question: 'Với n = 3 bước, khi x giảm −1 còn y tăng +1 mỗi lượt, tổng x + y cuối cùng bằng mấy?',
+        choices: ['6 (x = 3, y = 3)', '0 (x = -3, y = 3 triệt tiêu nhau!)', '3'],
         correctChoice: 1,
-        explain: 'Quay +90° làm robot hướng sang phải nên đi 3 ô tới x = +3 thay vì −3.'
+        explain: 'Mỗi lượt x đi −1 còn y đi +1 nên sau 3 lượt robot ở (−3, 3), tổng x + y = 0 thay vì 6!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set_pose', x: 0, y: 0, dir: 0, note: 'Về gốc (0, 0), hướng 0°' },
-        { id: 'b3', type: 'turn', angle: 90 },
-        { id: 'b4', type: 'move', steps: { input: 'n' } },
-        { id: 'b5', type: 'say', var: 'x' }
+        { id: 'b2', type: 'set_pose', x: 0, y: 0, dir: 0, note: 'Đặt robot ở gốc (0, 0)' },
+        {
+          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'bước',
+          body: [
+            { id: 'b4', type: 'change', var: 'x', delta: -1, note: 'Dịch ngang theo trục x' },
+            { id: 'b5', type: 'change', var: 'y', delta: 1, note: 'Dịch lên theo trục y' }
+          ]
+        },
+        { id: 'b6', type: 'set', var: 'tổng', expr: { op: '+', left: { var: 'x' }, right: { var: 'y' } }, note: 'Tính tổng tọa độ x + y' },
+        { id: 'b7', type: 'say', var: 'tổng' }
       ],
       palette: [
-        { label: 'Quay 90 độ', block: { type: 'turn', angle: 90 }, tag: 'Khối ban đầu' },
-        { label: 'Quay -90 độ', block: { type: 'turn', angle: -90 }, tag: 'Linh kiện' },
-        { label: 'Quay 180 độ', block: { type: 'turn', angle: 180 }, tag: 'Linh kiện' }
+        { label: 'Thay đổi x một lượng -1', block: { type: 'change', var: 'x', delta: -1 }, tag: 'Khối ban đầu' },
+        { label: 'Thay đổi x một lượng 1', block: { type: 'change', var: 'x', delta: 1 }, tag: 'Linh kiện' },
+        { label: 'Thay đổi x một lượng 2', block: { type: 'change', var: 'x', delta: 2 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [90, -90, 180], guidedField: 'angle',
+      guidedValues: [-1, 1, 2], guidedField: 'delta',
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 và nhìn robot đi về phía +x thay vì −x.',
-        'Tầng 2 (Khoanh vùng): Muốn hướng sang trái (hướng tây) từ 0°, phải quay −90°.',
-        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Quay -90 độ".'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (n = 3) và xem robot trên sa bàn đi chéo lên TRÁI về (−3, 3).',
+        'Tầng 2 (Khoanh vùng): Muốn đi chéo lên PHẢI, trục x phải tăng +1 cùng lúc y tăng +1.',
+        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi x một lượng 1".'
       ],
       reasons: [
-        { text: 'Quay −90° đưa robot hướng sang trái để x giảm n; quay +90° làm x tăng.', correct: true },
-        { text: 'Quay 180° làm robot đi sang trái.', correct: false },
-        { text: 'Cần nói tọa độ y thay vì x.', correct: false }
+        { text: 'Đi lên phải cần x tăng +1 và y tăng +1 mỗi bước; đặt x giảm −1 làm robot đi sang trái khiến x + y = 0.', correct: true },
+        { text: 'Phải đổi y thành −1 để cùng dấu với x.', correct: false },
+        { text: 'Cần tăng x một lượng 2 mỗi bước.', correct: false }
       ],
-      why: 'Hướng −90° trong Scratch chỉ về bên trái (trục x âm), nên đi n ô cho x = −n.'
+      why: 'Trên mặt phẳng tọa độ (x, y), dịch chéo lên phải đồng bộ đòi hỏi cả x và y cùng tăng +1.'
     },
 
     {
-      id: 'SC28', kind: 'Scratch', level: 'Trung bình', vizType: 'candies',
-      vizConfig: { varName: 'tiền', iterVar: 'ngày', perItem: 10, itemLabel: 'ngày tiết kiệm (10k/ngày)', unit: 'nghìn' },
-      title: 'Ống heo tiết kiệm mất tiền cũ',
-      goal: 'Tiết kiệm n ngày, mỗi ngày bỏ 10 nghìn (tổng 10 × n)',
-      desc: 'Mỗi ngày em bỏ 10 nghìn vào ống heo. Chương trình phải cộng dồn số tiền qua n ngày.',
-      tests: [[4, 40, 'Ca lộ lỗi'], [1, 10, 'Ca trùng hợp (1)'], [0, 0, 'Ca biên (0)'], [7, 70, '1 tuần']],
-      inputSpec: parseSingleInt(0, 12, 'Nhập số ngày n (0–12)'),
-      oracle: (n) => n * 10,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Kiểm tra khối cập nhật biến "tiền" trong vòng lặp có đang ghi đè không.',
+      id: 'SC28', kind: 'Scratch', level: 'Trung bình', vizType: 'bars',
+      orderBug: true,
+      title: 'Máy nhân đôi thưởng bị đảo trình tự',
+      goal: 'Lấy điểm n nhân đôi trước rồi mới cộng thưởng +3 (2 × n + 3)',
+      desc: 'Máy tính thưởng theo đúng thứ tự: nhân đôi điểm n trước, sau đó mới cộng thêm 3 điểm. Hai khối lệnh đang bị xếp ngược thứ tự!',
+      tests: [[4, 11, 'Ca lộ lỗi'], [0, 3, 'Ca biên (0)'], [1, 5, '1 điểm gốc'], [6, 15, 'Ca mở rộng']],
+      inputSpec: parseSingleInt(0, 20, 'Nhập số điểm gốc n (0–20)'),
+      oracle: (n) => 2 * n + 3,
+      suspectBlockId: 'b3', suspectLine: 2,
+      lineNote: 'Chọn khối #3 hoặc #4 rồi dùng nút Đưa lên ↑ / Đưa xuống ↓ để đảo thứ tự nhân trước, cộng sau!',
       prediction: {
         testIndex: 0,
-        question: 'Sau 4 ngày bỏ 10 nghìn, khối "Đặt tiền thành 10" cho kết quả mấy nghìn?',
-        choices: ['40 nghìn', '10 nghìn (mất tiền các ngày trước!)', '14 nghìn'],
+        question: 'Với n = 4, nếu cộng +3 trước rồi mới nhân đôi (như mã đang lỗi), kết quả sẽ ra mấy?',
+        choices: ['11 (4 × 2 + 3)', '14 ((4 + 3) × 2 — dư 3 điểm!)', '7'],
         correctChoice: 1,
-        explain: 'Khối Đặt ghi đè tiền = 10 ở mỗi ngày nên cuối cùng chỉ còn 10 nghìn.'
+        explain: 'Cộng 3 trước làm 3 cũng bị nhân đôi thành 6, nên kết quả là 14 thay vì 11!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'tiền', expr: 0, note: 'Ống heo rỗng (0)' },
-        {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'ngày',
-          body: [{ id: 'b4', type: 'set', var: 'tiền', expr: 10, note: 'Bỏ tiền vào ống' }]
-        },
-        { id: 'b5', type: 'say', var: 'tiền' }
+        { id: 'b2', type: 'set', var: 'điểm', expr: { input: 'n' }, note: 'Nạp điểm ban đầu n' },
+        { id: 'b3', type: 'change', var: 'điểm', delta: 3, note: 'Cộng thưởng +3' },
+        { id: 'b4', type: 'set', var: 'điểm', expr: { op: '×', left: { var: 'điểm' }, right: 2 }, note: 'Nhân đôi điểm' },
+        { id: 'b5', type: 'say', var: 'điểm' }
       ],
       palette: [
-        { label: 'Đặt tiền thành 10', block: { type: 'set', var: 'tiền', expr: 10 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi tiền một lượng 10', block: { type: 'change', var: 'tiền', delta: 10 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi tiền một lượng 5', block: { type: 'change', var: 'tiền', delta: 5 }, tag: 'Linh kiện' }
+        { label: 'Thay đổi điểm một lượng 3', block: { type: 'change', var: 'điểm', delta: 3 }, tag: 'Khối ban đầu' },
+        { label: 'Đặt điểm thành điểm × 2', block: { type: 'set', var: 'điểm', expr: { op: '×', left: { var: 'điểm' }, right: 2 } }, tag: 'Khối ban đầu' },
+        { label: 'Thay đổi điểm một lượng 6', block: { type: 'change', var: 'điểm', delta: 6 }, tag: 'Linh kiện' }
       ],
-      guidedBlocks: [
-        { type: 'set', var: 'tiền', expr: 10 },
-        { type: 'change', var: 'tiền', delta: 10 },
-        { type: 'change', var: 'tiền', delta: 5 }
+      guidedSwaps: [
+        { kind: 'none' },
+        { kind: 'swap', blockId: 'b3', delta: 1 },
+        { kind: 'replace', blockId: 'b3', block: { type: 'change', var: 'điểm', delta: 6 } }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 — sang ngày 2 tiền vẫn đứng yên ở 10.',
-        'Tầng 2 (Khoanh vùng): Khối "Đặt" thay thế giá trị cũ thay vì cộng thêm 10.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi tiền một lượng 10".'
+        'Tầng 1 (Quan sát): Chạy Ca 2 (n = 0) — kết quả ra 6 thay vì 3 vì phần cộng +3 bị nhân đôi!',
+        'Tầng 2 (Khoanh vùng): Trình tự hai khối #3 (+3) và #4 (×2) đang bị đặt ngược nhau.',
+        'Tầng 3 (Cách sửa): Chọn khối #3 và bấm nút "Đưa xuống ↓" (hoặc chọn khối #4 bấm "Đưa lên ↑") để nhân đôi trước rồi mới cộng 3.'
       ],
       reasons: [
-        { text: 'Khối "Thay đổi tiền một lượng 10" cộng dồn mỗi ngày; khối "Đặt" xóa tiền cũ.', correct: true },
-        { text: 'Chỉ cần cộng 5 mỗi ngày.', correct: false },
-        { text: 'Cần đặt tiền ban đầu bằng 10.', correct: false }
+        { text: 'Thứ tự lệnh quyết định kết quả: nhân 2 trước rồi mới +3 cho 2n + 3; cộng 3 trước làm 3 cũng bị nhân đôi thành 2n + 6.', correct: true },
+        { text: 'Phải đổi phần thưởng từ +3 thành +6.', correct: false },
+        { text: 'Phải bỏ khối nhân đôi đi.', correct: false }
       ],
-      why: 'Tích lũy tiền tiết kiệm qua nhiều ngày phải dùng khối Thay đổi (+10).'
+      why: 'Trong lập trình tuần tự, thứ tự thực hiện các lệnh không giao hoán: (n × 2) + 3 khác (n + 3) × 2.'
     },
 
     {
       id: 'SC29', kind: 'Scratch', level: 'Nâng cao', vizType: 'grid',
-      vizConfig: { targetCols: 6, countVar: 'trứng', unit: 'quả trứng' },
-      title: 'Khay trứng đếm thiếu cột 6',
-      goal: 'Đếm trứng trong khay n hàng, mỗi hàng 6 quả (6 × n)',
-      desc: 'Khay trứng gồm n hàng, mỗi hàng 6 ô. Hãy sửa vòng lặp trong để đếm đủ toàn bộ khay.',
-      tests: [[2, 12, 'Ca lộ lỗi'], [1, 6, '1 hàng'], [0, 0, 'Ca biên (0)'], [3, 18, 'Ca mở rộng']],
+      multiBug: true,
+      vizConfig: { targetCols: 4, countVar: 'tổng', unit: 'điểm', evenColWeight: true },
+      title: 'Lưới trọng số cột chẵn sai cả hai khối',
+      goal: 'Duyệt lưới n hàng × 4 cột, chỉ cộng số cột của các cột chẵn (2 + 4 = 6 mỗi hàng → 6 × n)',
+      desc: 'Mỗi hàng có 4 cột (1, 2, 3, 4). Chỉ các cột chẵn (cột 2 và cột 4) được cộng trọng số bằng chính số cột. Chương trình đang vướng HAI lỗi thật!',
+      tests: [[0, 0, 'Bắt Lỗi 1 (biên 0)'], [1, 6, 'Bắt Lỗi 2 (1 hàng)'], [2, 12, '2 hàng'], [3, 18, 'Ca bù trừ (3)']],
       inputSpec: parseSingleInt(0, 5, 'Nhập số hàng n (0–5)'),
-      oracle: (n) => n * 6,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Kiểm tra vòng lặp trong đang duyệt mấy cột cho mỗi hàng trứng.',
+      oracle: (n) => 6 * n,
+      suspectBlockId: 'b2', suspectBlockIds: ['b2', 'b5'], suspectLine: 1,
+      lineNote: 'Kiểm tra cả khối khởi tạo #2 (tổng ban đầu) và khối điều kiện cột chẵn #5.',
       prediction: {
         testIndex: 0,
-        question: 'Với 2 hàng (mỗi hàng 6 quả), vòng trong lặp 5 lần sẽ đếm được mấy quả?',
-        choices: ['12 quả', '10 quả (thiếu cột thứ 6!)', '6 quả'],
+        question: 'Khi n = 0 hàng (lưới rỗng), chương trình ĐANG LỖI sẽ báo tổng bằng mấy?',
+        choices: ['0', '6 (khởi tạo sai ngay ở khối #2!)', '4'],
         correctChoice: 1,
-        explain: '2 hàng × 5 cột = 10 quả, thiếu mất 2 quả ở cột cuối cùng.'
+        explain: 'Khối #2 đặt tổng = 6 sẵn nên dù n = 0 hàng, chương trình vẫn báo 6 thay vì 0!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'trứng', expr: 0, note: 'Bộ đếm trứng = 0' },
+        { id: 'b2', type: 'set', var: 'tổng', expr: 6, note: 'Khởi tạo tổng' },
         {
           id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'hàng',
           body: [{
-            id: 'b4', type: 'repeat', times: 5, counterVar: 'cột',
-            body: [{ id: 'b5', type: 'change', var: 'trứng', delta: 1, note: 'Đếm 1 quả trứng' }]
+            id: 'b4', type: 'repeat', times: 4, counterVar: 'cột',
+            body: [{
+              id: 'b5', type: 'if', left: { op: '%', left: { var: 'cột' }, right: 2 }, op: '=', right: 1,
+              body: [{ id: 'b6', type: 'change', var: 'tổng', delta: { var: 'cột' }, note: 'Cộng trọng số cột' }]
+            }]
           }]
         },
-        { id: 'b6', type: 'say', var: 'trứng' }
+        { id: 'b7', type: 'say', var: 'tổng' }
       ],
       palette: [
-        { label: 'Lặp lại 5 lần', block: { type: 'repeat', times: 5, counterVar: 'cột' }, tag: 'Khối ban đầu' },
-        { label: 'Lặp lại 6 lần', block: { type: 'repeat', times: 6, counterVar: 'cột' }, tag: 'Linh kiện' },
-        { label: 'Lặp lại 4 lần', block: { type: 'repeat', times: 4, counterVar: 'cột' }, tag: 'Linh kiện' }
+        { label: 'Đặt tổng thành 6', block: { type: 'set', var: 'tổng', expr: 6 }, tag: 'Khối ban đầu' },
+        { label: 'Đặt tổng thành 0', block: { type: 'set', var: 'tổng', expr: 0 }, tag: 'Linh kiện' },
+        { label: 'Nếu cột chia dư 2 = 1', block: { type: 'if', left: { op: '%', left: { var: 'cột' }, right: 2 }, op: '=', right: 1 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu cột chia dư 2 = 0', block: { type: 'if', left: { op: '%', left: { var: 'cột' }, right: 2 }, op: '=', right: 0 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [5, 6, 4], guidedField: 'times',
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Khởi tạo tổng ban đầu (Khối #2)',
+          blockId: 'b2',
+          catchTests: [0],
+          hint: 'Lỗi 1 ở khối #2: khi chưa duyệt hàng nào (n = 0), tổng phải là 0 (`Đặt tổng thành 0`), không phải 6.',
+          fixBlock: { type: 'set', var: 'tổng', expr: 0 }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Điều kiện lọc cột chẵn (Khối #5)',
+          blockId: 'b5',
+          catchTests: [1, 2],
+          hint: 'Lỗi 2 ở khối #5: số chẵn chia 2 dư 0 (`cột chia dư 2 = 0`), còn dư 1 đang cộng cột lẻ 1 + 3 = 4!',
+          fixBlock: { type: 'if', left: { op: '%', left: { var: 'cột' }, right: 2 }, op: '=', right: 0 }
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (1 hàng) — kết quả là 5 thay vì 6 quả.',
-        'Tầng 2 (Khoanh vùng): Vòng lặp đếm cột đang dừng ở 5 lượt thay vì 6 lượt.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Lặp lại 6 lần".'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 0 — vòng lặp không chạy nhưng tổng vẫn ra 6 do khối #2 khởi tạo sai.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sau khi sửa tổng = 0, chạy n = 1 lại ra 4 (cột 1 + cột 3) thay vì 6 (cột 2 + cột 4)!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #2 thành "Đặt tổng thành 0" VÀ sửa khối #5 thành "Nếu cột chia dư 2 = 0".'
       ],
       reasons: [
-        { text: 'Mỗi hàng có 6 quả nên vòng lặp cột cần lặp đúng 6 lần để đạt n × 6.', correct: true },
-        { text: 'Mỗi ô phải tăng biến trứng thêm 6.', correct: false },
-        { text: 'Vòng lặp ngoài bị thiếu 1 hàng.', correct: false }
+        { text: 'Cần sửa đủ cả hai lỗi: khởi tạo `tổng = 0` và lọc cột chẵn `cột chia dư 2 = 0` để mỗi hàng cộng 2 + 4 = 6.', correct: true },
+        { text: 'Chỉ cần đổi tổng ban đầu thành 0 là đủ.', correct: false },
+        { text: 'Chỉ cần đổi vòng lặp trong thành 6 lần.', correct: false }
       ],
-      why: 'Vòng lặp trong điều khiển số cột của mỗi hàng, cần lặp 6 lần.'
+      why: 'Ở n = 3, hai lỗi cũ (6 + 3×4 = 18) tình cờ bằng 3×6 = 18, nhưng thử n = 0 và n = 1 sẽ phơi bày rõ từng lỗi độc lập.'
     },
 
     {
       id: 'SC30', kind: 'Scratch', level: 'Nâng cao', vizType: 'seeds',
-      vizConfig: { varName: 'khối', unit: 'khối gỗ' },
-      title: 'Tháp khối nhân đôi từ 2 sai',
-      goal: 'Bắt đầu từ 2 khối; lặp n lượt mỗi lượt gấp đôi (2 × 2^n)',
-      desc: 'Tầng đáy có sẵn 2 khối gỗ. Sau mỗi lượt mở rộng, tổng số khối tăng gấp đôi.',
-      tests: [[3, 16, 'Ca lộ lỗi'], [0, 2, 'Ca biên (0)'], [1, 4, 'Ca trùng hợp (1)'], [4, 32, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 6, 'Nhập số lượt n (0–6)'),
-      oracle: (n) => 2 * (2 ** n),
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Chú ý Ca 3 (n = 1) cả cộng 2 và nhân 2 đều ra 4, nhưng từ n = 2 sẽ lệch ngay!',
+      multiBug: true,
+      vizConfig: { varName: 'pin', unit: 'mức pin', cap: 20 },
+      title: 'Kho pin nhân đôi có trần bảo vệ 20',
+      goal: 'Ban đầu pin = 2; qua n trạm mỗi trạm nhân đôi, nhưng nếu vượt 20 thì kẹp trần ở đúng 20',
+      desc: 'Pin khởi đầu ở mức 2. Mỗi trạm sạc nhân đôi lượng pin, nhưng mạch bảo vệ phải khóa tối đa ở 20. Hiện có HAI lỗi độc lập!',
+      tests: [[0, 2, 'Bắt Lỗi 1 (khởi tạo)'], [2, 8, 'Bắt Lỗi 2 (dưới trần)'], [3, 16, 'Sát trần 20'], [4, 20, 'Chạm trần 20']],
+      inputSpec: parseSingleInt(0, 6, 'Nhập số trạm sạc n (0–6)'),
+      oracle: (n) => Math.min(20, 2 * (2 ** n)),
+      suspectBlockId: 'b2', suspectBlockIds: ['b2', 'b5'], suspectLine: 1,
+      lineNote: 'Kiểm tra cả khối khởi tạo pin #2 và chiều so sánh mạch kẹp trần #5.',
       prediction: {
         testIndex: 0,
-        question: 'Bắt đầu từ 2 khối, sau 3 lượt khối cộng +2 sẽ tạo mấy khối?',
-        choices: ['16 khối (2→4→8→16)', '8 khối (2→4→6→8 — sai!)', '6 khối'],
+        question: 'Khi n = 0 trạm sạc, chương trình ĐANG LỖI đặt pin = 0 ngay từ đầu sẽ báo mức pin bằng mấy?',
+        choices: ['2 (mức pin ban đầu)', '0 (khởi tạo sai ngay khối #2!)', '20'],
         correctChoice: 1,
-        explain: 'Cộng 2 mỗi lượt tạo 2 → 4 → 6 → 8; nhân đôi phải là 2 → 4 → 8 → 16.'
+        explain: 'Khối #2 đang đặt pin = 0 thay vì 2; chưa hết, khối #5 còn bị đảo dấu thành `pin < 20` khiến pin nhảy vọt quá trần!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'khối', expr: 2, note: 'Ban đầu có 2 khối' },
+        { id: 'b2', type: 'set', var: 'pin', expr: 0, note: 'Mức pin ban đầu' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
-          body: [{ id: 'b4', type: 'change', var: 'khối', delta: 2, note: 'Cập nhật số khối' }]
+          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'trạm',
+          body: [
+            { id: 'b4', type: 'set', var: 'pin', expr: { op: '×', left: { var: 'pin' }, right: 2 }, note: 'Nhân đôi mức pin' },
+            {
+              id: 'b5', type: 'if', left: { var: 'pin' }, op: '<', right: 20,
+              body: [{ id: 'b6', type: 'set', var: 'pin', expr: 20, note: 'Kẹp mức trần bảo vệ 20' }]
+            }
+          ]
         },
-        { id: 'b5', type: 'say', var: 'khối' }
+        { id: 'b7', type: 'say', var: 'pin' }
       ],
       palette: [
-        { label: 'Thay đổi khối một lượng 2', block: { type: 'change', var: 'khối', delta: 2 }, tag: 'Khối ban đầu' },
-        { label: 'Đặt khối thành khối × 2', block: { type: 'set', var: 'khối', expr: { op: '×', left: { var: 'khối' }, right: 2 } }, tag: 'Linh kiện' },
-        { label: 'Đặt khối thành 4', block: { type: 'set', var: 'khối', expr: 4 }, tag: 'Linh kiện' }
+        { label: 'Đặt pin thành 0', block: { type: 'set', var: 'pin', expr: 0 }, tag: 'Khối ban đầu' },
+        { label: 'Đặt pin thành 2', block: { type: 'set', var: 'pin', expr: 2 }, tag: 'Linh kiện' },
+        { label: 'Nếu pin < 20', block: { type: 'if', left: { var: 'pin' }, op: '<', right: 20 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu pin > 20', block: { type: 'if', left: { var: 'pin' }, op: '>', right: 20 }, tag: 'Linh kiện' }
       ],
-      guidedBlocks: [
-        { type: 'change', var: 'khối', delta: 2 },
-        { type: 'set', var: 'khối', expr: { op: '×', left: { var: 'khối' }, right: 2 } },
-        { type: 'set', var: 'khối', expr: 4 }
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Mức pin ban đầu (Khối #2)',
+          blockId: 'b2',
+          catchTests: [0],
+          hint: 'Lỗi 1 ở khối #2: pin khởi đầu là 2 (`Đặt pin thành 2`); đặt 0 thì nhân đôi mấy lần vẫn bằng 0.',
+          fixBlock: { type: 'set', var: 'pin', expr: 2 }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Điều kiện kẹp trần bảo vệ (Khối #5)',
+          blockId: 'b5',
+          catchTests: [1, 2, 3],
+          hint: 'Lỗi 2 ở khối #5: chỉ khi `pin > 20` mới kẹp lại thành 20; dùng `< 20` làm pin nhỏ bị ép lên 20 rồi nhân vọt lên 40, 80!',
+          fixBlock: { type: 'if', left: { var: 'pin' }, op: '>', right: 20 }
+        }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 (n = 3) — lượt 1 ra 4 đúng, nhưng lượt 2 ra 6 thay vì 8!',
-        'Tầng 2 (Khoanh vùng): Cộng thêm 2 chỉ đúng tình cờ ở lượt đầu (2 + 2 = 2 × 2 = 4).',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Đặt khối thành khối × 2".'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 0 — pin đang báo 0 thay vì 2 vì khối #2 khởi tạo sai.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa pin = 2 xong chạy n = 2, pin nhảy lên 40 vì khối #5 dùng `< 20` ngược hoàn toàn!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #2 thành "Đặt pin thành 2" VÀ sửa khối #5 thành "Nếu pin > 20".'
       ],
       reasons: [
-        { text: 'Gấp đôi phải lấy giá trị hiện tại nhân 2 (`khối × 2`), không phải cộng đều 2.', correct: true },
-        { text: 'Đặt khối thành 4 là đủ.', correct: false },
-        { text: 'Cần khởi tạo khối bằng 1.', correct: false }
+        { text: 'Phải vừa khởi tạo `pin = 2` (nếu 0 sẽ không nhân đôi được) vừa đảo dấu kẹp trần thành `pin > 20` để không vượt ngưỡng bảo vệ.', correct: true },
+        { text: 'Chỉ cần đổi khởi tạo `pin = 2` là đủ.', correct: false },
+        { text: 'Chỉ cần bỏ khối `Nếu` đi.', correct: false }
       ],
-      why: 'Một ca trùng hợp (n = 1) không đủ chứng minh đúng; nhân đôi thực sự là đặt thành khối × 2.'
+      why: 'Mạch tăng trưởng có giới hạn trần cần hai điều kiện đúng đồng thời: giá trị khởi đầu hợp lệ (2) và phép kẹp khi vượt ngưỡng (> 20).'
     },
 
     /* ===================== LÔ 4 SCRATCH (SC31–SC40: 4 Dễ · 4 Trung bình · 2 Nâng cao) ===================== */
@@ -1142,148 +1254,174 @@
     },
 
     {
-      id: 'SC35', kind: 'Scratch', level: 'Trung bình', vizType: 'door',
-      vizConfig: { varName: 'điểm', doorVar: 'vàng', threshold: 90, label: 'ĐIỂM THI', ruleText: 'Từ 90 điểm trở lên (≥ 90): Huy chương Vàng (1)' },
-      title: 'Huy chương Vàng bị trao ngược',
-      goal: 'Điểm từ 90 trở lên nhận Huy chương Vàng (1), thấp hơn là 0',
-      desc: 'Hội thi Tin học trẻ trao Huy chương Vàng (1) cho thí sinh đạt từ 90 điểm trở lên.',
-      tests: [[90, 1, 'Ca biên (90)'], [89, 0, 'Dưới ngưỡng'], [98, 1, 'Điểm cao'], [50, 0, 'Chưa đạt']],
-      inputSpec: parseSingleInt(0, 100, 'Nhập điểm thi n (0–100)'),
-      oracle: (n) => (n >= 90 ? 1 : 0),
-      initialEnv: (n) => ({ 'điểm': n }),
+      id: 'SC35', kind: 'Scratch', level: 'Trung bình', vizType: 'lamp',
+      vizConfig: { varName: 'tuổi', lampVar: 'vé', rangeLow: 6, rangeHigh: 60, max: 80, outerMatch: true, label: 'Tuổi khách (miễn phí ≤6 hoặc ≥60)', onText: 'Miễn phí (1) — Đối tượng ưu tiên', offText: 'Vé thường (0) — 7 đến 59 tuổi' },
+      title: 'Cổng vé ưu tiên sai phép nối hoặc',
+      goal: 'Miễn phí vé (1) nếu khách từ 6 tuổi trở xuống HOẶC từ 60 tuổi trở lên; ngược lại là 0',
+      desc: 'Bảo tàng miễn phí vé cho trẻ nhỏ (≤ 6 tuổi) HOẶC người cao tuổi (≥ 60 tuổi). Điều kiện đang nối nhầm bằng chữ "và"!',
+      tests: [[5, 1, 'Trẻ nhỏ (lộ lỗi)'], [65, 1, 'Người cao tuổi (lộ lỗi)'], [25, 0, 'Vé thường'], [6, 1, 'Ca biên (6 tuổi)']],
+      inputSpec: parseSingleInt(1, 80, 'Nhập tuổi khách n (1–80)'),
+      oracle: (n) => (n <= 6 || n >= 60 ? 1 : 0),
+      initialEnv: (n) => ({ 'tuổi': n }),
       suspectBlockId: 'b3', suspectLine: 2,
-      lineNote: 'Xem chiều dấu so sánh tại khối "Nếu điểm ... 90".',
+      lineNote: 'Không ai có thể vừa ≤ 6 tuổi VÀ vừa ≥ 60 tuổi cùng lúc! Cần phép nối nào?',
       prediction: {
         testIndex: 0,
-        question: 'Bạn đạt 90 điểm, điều kiện đang lỗi `điểm < 90` trả về mấy?',
-        choices: ['1 (Huy chương Vàng)', '0 (không có — ngược hoàn toàn!)', '90'],
+        question: 'Bé 5 tuổi đi bảo tàng, điều kiện đang dùng "và" (`tuổi ≤ 6 và tuổi ≥ 60`) sẽ cấp vé mấy?',
+        choices: ['1 (miễn phí)', '0 (không ai thỏa cả hai điều kiện cùng lúc!)', '6'],
         correctChoice: 1,
-        explain: '90 < 90 là Sai nên bạn 90 điểm trượt, còn bạn 50 điểm lại nhận Vàng!'
+        explain: '5 ≤ 6 đúng nhưng 5 ≥ 60 sai; nối bằng "và" khiến kết quả luôn là Sai với mọi lứa tuổi!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'vàng', expr: 0, note: 'Mặc định chưa có (0)' },
+        { id: 'b2', type: 'set', var: 'vé', expr: 0, note: 'Mặc định vé thường (0)' },
         {
-          id: 'b3', type: 'if', left: { var: 'điểm' }, op: '<', right: 90,
-          body: [{ id: 'b4', type: 'set', var: 'vàng', expr: 1, note: 'Trao Huy chương Vàng (1)' }]
+          id: 'b3', type: 'if', logic: 'và',
+          condA: { left: { var: 'tuổi' }, op: '≤', right: 6 },
+          condB: { left: { var: 'tuổi' }, op: '≥', right: 60 },
+          body: [{ id: 'b4', type: 'set', var: 'vé', expr: 1, note: 'Cấp vé miễn phí (1)' }]
         },
-        { id: 'b5', type: 'say', var: 'vàng' }
+        { id: 'b5', type: 'say', var: 'vé' }
       ],
       palette: [
-        { label: 'Nếu điểm < 90', block: { type: 'if', left: { var: 'điểm' }, op: '<', right: 90 }, tag: 'Khối ban đầu' },
-        { label: 'Nếu điểm ≥ 90', block: { type: 'if', left: { var: 'điểm' }, op: '≥', right: 90 }, tag: 'Linh kiện' },
-        { label: 'Nếu điểm > 90', block: { type: 'if', left: { var: 'điểm' }, op: '>', right: 90 }, tag: 'Linh kiện' }
-      ],
-      guidedValues: ['<', '≥', '>'], guidedField: 'op',
-      hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 4 (50 điểm) — 50 điểm lại nhận Huy chương Vàng!',
-        'Tầng 2 (Khoanh vùng): Dấu "<" bị ngược; còn dấu ">" sẽ bỏ sót đúng mốc 90.',
-        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Nếu điểm ≥ 90".'
-      ],
-      reasons: [
-        { text: 'Điều kiện `điểm ≥ 90` vừa đúng chiều lớn hơn vừa giữ được ca biên 90 điểm.', correct: true },
-        { text: 'Chỉ cần đổi thành `điểm > 90`.', correct: false },
-        { text: 'Phải mặc định vàng = 1.', correct: false }
-      ],
-      why: 'Từ 90 trở lên đòi hỏi dấu ≥ để nhận cả 90 và mọi điểm cao hơn.'
-    },
-
-    {
-      id: 'SC36', kind: 'Scratch', level: 'Trung bình', vizType: 'robot_ray',
-      title: 'Sâu đo bò tới quên co lại',
-      goal: 'Lặp n lượt: duỗi +4 ô rồi co −1 ô (mỗi lượt ròng 3 ô → 3 × n)',
-      desc: 'Chú sâu đo duỗi thân tiến 4 ô rồi co đuôi lùi 1 ô. Sau n lượt chú dừng tại ô 3 × n.',
-      tests: [[3, 9, 'Ca lộ lỗi'], [1, 3, '1 lượt'], [0, 0, 'Ca biên (0)'], [4, 12, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 4, 'Nhập số lượt bò n (0–4)'),
-      oracle: (n) => n * 3,
-      suspectBlockId: 'b5', suspectLine: 4,
-      lineNote: 'Bước co đuôi phải lùi lại (−1), kiểm tra dấu của khối #5.',
-      prediction: {
-        testIndex: 0,
-        question: 'Với n = 3 lượt, khối co đuôi đang là +1 sẽ đưa sâu đo tới ô nào?',
-        choices: ['Ô 9 (mỗi lượt +3)', 'Ô 15 (mỗi lượt +5 — trượt quá xa!)', 'Ô 12'],
-        correctChoice: 1,
-        explain: 'Cả hai khối đều dương (+4 và +1) nên mỗi lượt tiến tới +5, sau 3 lượt là 15.'
-      },
-      starterBlocks: [
-        { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'x', expr: 0, note: 'Xuất phát tại 0' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
-          body: [
-            { id: 'b4', type: 'change', var: 'x', delta: 4, note: 'Duỗi tiến 4 ô' },
-            { id: 'b5', type: 'change', var: 'x', delta: 1, note: 'Co đuôi lại' }
-          ]
+          label: 'Nếu tuổi ≤ 6 và tuổi ≥ 60',
+          block: { type: 'if', logic: 'và', condA: { left: { var: 'tuổi' }, op: '≤', right: 6 }, condB: { left: { var: 'tuổi' }, op: '≥', right: 60 } },
+          tag: 'Khối ban đầu'
         },
-        { id: 'b6', type: 'say', var: 'x' }
-      ],
-      palette: [
-        { label: 'Thay đổi x một lượng 1', block: { type: 'change', var: 'x', delta: 1 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi x một lượng -1', block: { type: 'change', var: 'x', delta: -1 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi x một lượng -2', block: { type: 'change', var: 'x', delta: -2 }, tag: 'Linh kiện' }
-      ],
-      guidedValues: [1, -1, -2], guidedField: 'delta',
-      hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (n = 1) — sau lượt 1, sâu đo nhảy tới 5 thay vì 3.',
-        'Tầng 2 (Khoanh vùng): Bước co đuôi cần trừ 1 (−1) chứ không cộng thêm 1.',
-        'Tầng 3 (Cách sửa): Chọn khối #5 và thay bằng "Thay đổi x một lượng -1".'
-      ],
-      reasons: [
-        { text: 'Duỗi +4 rồi co −1 cho quãng đường ròng +3 mỗi lượt; cộng +1 biến thành +5.', correct: true },
-        { text: 'Cần co −2 mới ra 3 mỗi lượt.', correct: false },
-        { text: 'Cần bỏ vòng lặp.', correct: false }
-      ],
-      why: '4 + (−1) = 3 nên sau n lượt sâu đo dừng đúng 3 × n.'
-    },
-
-    {
-      id: 'SC37', kind: 'Scratch', level: 'Trung bình', vizType: 'candies',
-      vizConfig: { varName: 'bút', iterVar: 'bàn', perItem: 2, itemLabel: 'bàn học (2 bút/bàn)', unit: 'cây bút' },
-      title: 'Hộp bút bị xóa mất bút cũ',
-      goal: 'Đếm tổng bút trên n bàn học, mỗi bàn 2 cây bút (2 × n)',
-      desc: 'Lớp trưởng thu bút từ n bàn học, mỗi bàn có 2 cây bút bỏ chung vào hộp lớn.',
-      tests: [[5, 10, 'Ca lộ lỗi'], [1, 2, 'Ca trùng hợp (1)'], [0, 0, 'Ca biên (0)'], [6, 12, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 10, 'Nhập số bàn học n (0–10)'),
-      oracle: (n) => n * 2,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Kiểm tra khối cập nhật biến "bút" trong vòng lặp có đang dùng Đặt thay vì Thay đổi không.',
-      prediction: {
-        testIndex: 0,
-        question: 'Với 5 bàn (mỗi bàn 2 bút), khối "Đặt bút thành 2" cho tổng mấy cây?',
-        choices: ['10 cây', '2 cây (ghi đè mất bút các bàn trước!)', '5 cây'],
-        correctChoice: 1,
-        explain: 'Mỗi lượt lại đặt bút = 2 nên sau 5 bàn hộp vẫn chỉ có 2 cây.'
-      },
-      starterBlocks: [
-        { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'bút', expr: 0, note: 'Hộp bút rỗng (0)' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'bàn',
-          body: [{ id: 'b4', type: 'set', var: 'bút', expr: 2, note: 'Cập nhật hộp bút' }]
+          label: 'Nếu tuổi ≤ 6 hoặc tuổi ≥ 60',
+          block: { type: 'if', logic: 'hoặc', condA: { left: { var: 'tuổi' }, op: '≤', right: 6 }, condB: { left: { var: 'tuổi' }, op: '≥', right: 60 } },
+          tag: 'Linh kiện'
         },
-        { id: 'b5', type: 'say', var: 'bút' }
-      ],
-      palette: [
-        { label: 'Đặt bút thành 2', block: { type: 'set', var: 'bút', expr: 2 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi bút một lượng 2', block: { type: 'change', var: 'bút', delta: 2 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi bút một lượng 1', block: { type: 'change', var: 'bút', delta: 1 }, tag: 'Linh kiện' }
+        {
+          label: 'Nếu tuổi < 6 hoặc tuổi > 60',
+          block: { type: 'if', logic: 'hoặc', condA: { left: { var: 'tuổi' }, op: '<', right: 6 }, condB: { left: { var: 'tuổi' }, op: '>', right: 60 } },
+          tag: 'Linh kiện'
+        }
       ],
       guidedBlocks: [
-        { type: 'set', var: 'bút', expr: 2 },
-        { type: 'change', var: 'bút', delta: 2 },
-        { type: 'change', var: 'bút', delta: 1 }
+        { type: 'if', logic: 'và', condA: { left: { var: 'tuổi' }, op: '≤', right: 6 }, condB: { left: { var: 'tuổi' }, op: '≥', right: 60 } },
+        { type: 'if', logic: 'hoặc', condA: { left: { var: 'tuổi' }, op: '≤', right: 6 }, condB: { left: { var: 'tuổi' }, op: '≥', right: 60 } },
+        { type: 'if', logic: 'hoặc', condA: { left: { var: 'tuổi' }, op: '<', right: 6 }, condB: { left: { var: 'tuổi' }, op: '>', right: 60 } }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 (5 bàn) — sang bàn 2, 3 biến bút vẫn đứng nguyên ở 2.',
-        'Tầng 2 (Khoanh vùng): Khối "Đặt" thay thế toàn bộ giá trị đang có thay vì cộng thêm 2.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi bút một lượng 2".'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (5 tuổi) và Ca 2 (65 tuổi) — cả hai đều bị từ chối vé miễn phí (ra 0)!',
+        'Tầng 2 (Khoanh vùng): Chỉ cần thỏa MỘT trong hai nhóm tuổi là được miễn phí nên phải dùng phép nối "hoặc".',
+        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Nếu tuổi ≤ 6 hoặc tuổi ≥ 60".'
       ],
       reasons: [
-        { text: 'Khối "Thay đổi bút một lượng 2" cộng dồn qua từng bàn; khối "Đặt" ghi đè thành 2.', correct: true },
-        { text: 'Chỉ cần cộng 1 mỗi bàn.', correct: false },
-        { text: 'Cần khởi tạo bút bằng 2.', correct: false }
+        { text: 'Hai khoảng rời nhau (≤ 6 và ≥ 60) phải nối bằng phép "hoặc" (chỉ cần đúng 1 vế); dùng "và" luôn Sai.', correct: true },
+        { text: 'Phải dùng `< 6` và `> 60` mới đúng.', correct: false },
+        { text: 'Cần đặt mặc định vé = 1 ngay từ đầu.', correct: false }
       ],
-      why: 'Thu gom tích lũy luôn dùng khối Thay đổi (+2) để giữ lại các phần tử đã thu.'
+      why: 'Khi gộp hai nhóm đối tượng rời nhau (trẻ nhỏ hoặc người cao tuổi), phải dùng phép nối logic "hoặc" và giữ dấu ≤, ≥.'
+    },
+
+    {
+      id: 'SC36', kind: 'Scratch', level: 'Trung bình', vizType: 'bars',
+      orderBug: true,
+      title: 'Tích lũy bậc chẵn đảo thứ tự trong vòng lặp',
+      goal: 'Cộng n số chẵn đầu 2 + 4 + … + 2n bằng cách cộng `bậc` trước rồi mới tăng `bậc` thêm 2',
+      desc: 'Biến `bậc` bắt đầu từ 2. Trong vòng lặp, máy lại tăng `bậc` lên +2 TRƯỚC khi cộng vào `tổng` nên bỏ lỡ số 2 và cộng lệch lên 4 + 6 + …!',
+      tests: [[3, 12, 'Ca lộ lỗi (2+4+6)'], [1, 2, '1 lượt (2)'], [0, 0, 'Ca biên (0)'], [4, 20, '2+4+6+8']],
+      inputSpec: parseSingleInt(0, 8, 'Nhập số lượt n (0–8)'),
+      oracle: (n) => n * (n + 1),
+      suspectBlockId: 'b5', suspectLine: 4,
+      lineNote: 'Chọn khối #5 (Thay đổi bậc) rồi bấm "Đưa xuống ↓" để cộng `bậc` vào `tổng` trước, tăng `bậc` sau!',
+      prediction: {
+        testIndex: 1,
+        question: 'Với n = 1 lượt, khi `bậc = 2` bị tăng +2 TRƯỚC rồi mới cộng vào tổng, kết quả sẽ ra mấy?',
+        choices: ['2 (đúng)', '4 (tăng lên 4 trước khi cộng!)', '0'],
+        correctChoice: 1,
+        explain: 'Vì khối tăng `bậc + 2` chạy trước khối cộng `tổng`, số 2 bị nhảy qua thành 4 ngay lượt đầu!'
+      },
+      starterBlocks: [
+        { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
+        { id: 'b2', type: 'set', var: 'tổng', expr: 0, note: 'Tổng ban đầu = 0' },
+        { id: 'b3', type: 'set', var: 'bậc', expr: 2, note: 'Số chẵn đầu tiên bậc = 2' },
+        {
+          id: 'b4', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
+          body: [
+            { id: 'b5', type: 'change', var: 'bậc', delta: 2, note: 'Tăng bậc thêm 2' },
+            { id: 'b6', type: 'change', var: 'tổng', delta: { var: 'bậc' }, note: 'Cộng bậc vào tổng' }
+          ]
+        },
+        { id: 'b7', type: 'say', var: 'tổng' }
+      ],
+      palette: [
+        { label: 'Thay đổi bậc một lượng 2', block: { type: 'change', var: 'bậc', delta: 2 }, tag: 'Khối ban đầu' },
+        { label: 'Thay đổi tổng một lượng bậc', block: { type: 'change', var: 'tổng', delta: { var: 'bậc' } }, tag: 'Khối ban đầu' },
+        { label: 'Thay đổi bậc một lượng 1', block: { type: 'change', var: 'bậc', delta: 1 }, tag: 'Linh kiện' }
+      ],
+      guidedSwaps: [
+        { kind: 'none' },
+        { kind: 'swap', blockId: 'b5', delta: 1 },
+        { kind: 'replace', blockId: 'b5', block: { type: 'change', var: 'bậc', delta: 1 } }
+      ],
+      hints: [
+        'Tầng 1 (Quan sát): Chạy từng bước Ca 2 (n = 1) — thấy `bậc` nhảy từ 2 thành 4 rồi mới cộng vào `tổng`!',
+        'Tầng 2 (Khoanh vùng): Hai khối #5 và #6 trong thân vòng lặp bị đảo trình tự.',
+        'Tầng 3 (Cách sửa): Chọn khối #5 ("Thay đổi bậc một lượng 2") và bấm nút "Đưa xuống ↓" để cộng trước rồi mới tăng bậc.'
+      ],
+      reasons: [
+        { text: 'Khi đã khởi tạo `bậc = 2`, phải cộng `bậc` vào `tổng` trước rồi mới tăng `bậc + 2` cho lượt kế tiếp.', correct: true },
+        { text: 'Chỉ cần đổi bước tăng thành 1.', correct: false },
+        { text: 'Cần xóa khối khởi tạo `bậc = 2`.', correct: false }
+      ],
+      why: 'Trình tự dùng-trước-cập-nhật-sau trong vòng lặp bảo đảm giá trị khởi tạo `bậc = 2` được cộng đúng ở lượt đầu.'
+    },
+
+    {
+      id: 'SC37', kind: 'Scratch', level: 'Trung bình', vizType: 'clock',
+      vizConfig: { varName: 'nước', unit: 'lít', floor: 0 },
+      title: 'Cảm biến bể nước sai điều kiện khóa sàn 0',
+      goal: 'Bể có n lít, xả 4 giờ (mỗi giờ −3 lít); mực nước không bao giờ âm (nếu < 0 thì đặt về 0)',
+      desc: 'Mỗi giờ van xả 3 lít trong 4 giờ liên tiếp. Khi bể cạn (< 0), cảm biến phải giữ mực nước ở sàn 0 lít, không được hiện số âm!',
+      tests: [[5, 0, 'Cạn nước (kẹp sàn 0)'], [15, 3, 'Còn dư 3 lít (lộ lỗi)'], [12, 0, 'Vừa cạn đúng 0'], [20, 8, 'Còn dư 8 lít']],
+      inputSpec: parseSingleInt(0, 30, 'Nhập lượng nước ban đầu n (0–30 lít)'),
+      oracle: (n) => Math.max(0, n - 12),
+      suspectBlockId: 'b5', suspectLine: 4,
+      lineNote: 'Kiểm tra dấu so sánh trong khối khóa sàn mực nước: khi nào mới cần đặt `nước = 0`?',
+      prediction: {
+        testIndex: 1,
+        question: 'Bể có 15 lít, sau 4 giờ xả 12 lít đáng lẽ còn 3 lít. Với lỗi `Nếu nước > 0` đặt về 0, kết quả ra mấy?',
+        choices: ['3 lít', '0 lít (vừa dương đã bị xóa về 0!)', '-3 lít'],
+        correctChoice: 1,
+        explain: 'Điều kiện `nước > 0` làm bể vừa còn nước đã bị ép về 0, còn khi tụt xuống âm lại không hề được chặn!'
+      },
+      starterBlocks: [
+        { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
+        { id: 'b2', type: 'set', var: 'nước', expr: { input: 'n' }, note: 'Nạp lượng nước ban đầu' },
+        {
+          id: 'b3', type: 'repeat', times: 4, counterVar: 'giờ',
+          body: [
+            { id: 'b4', type: 'change', var: 'nước', delta: -3, note: 'Xả 3 lít mỗi giờ' },
+            {
+              id: 'b5', type: 'if', left: { var: 'nước' }, op: '>', right: 0,
+              body: [{ id: 'b6', type: 'set', var: 'nước', expr: 0, note: 'Khóa sàn mực nước 0 lít' }]
+            }
+          ]
+        },
+        { id: 'b7', type: 'say', var: 'nước' }
+      ],
+      palette: [
+        { label: 'Nếu nước > 0', block: { type: 'if', left: { var: 'nước' }, op: '>', right: 0 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu nước < 0', block: { type: 'if', left: { var: 'nước' }, op: '<', right: 0 }, tag: 'Linh kiện' },
+        { label: 'Nếu nước = 0', block: { type: 'if', left: { var: 'nước' }, op: '=', right: 0 }, tag: 'Linh kiện' }
+      ],
+      guidedValues: ['>', '<', '='], guidedField: 'op',
+      hints: [
+        'Tầng 1 (Quan sát): Chạy Ca 1 (5 lít) — nước tụt xuống số âm, còn Ca 2 (15 lít) lại bị xóa về 0 ngay giờ đầu!',
+        'Tầng 2 (Khoanh vùng): Chỉ khi mực nước tụt xuống dưới 0 (`nước < 0`) mới kẹp lại về 0.',
+        'Tầng 3 (Cách sửa): Chọn khối #5 và thay bằng "Nếu nước < 0".'
+      ],
+      reasons: [
+        { text: 'Khóa sàn không âm chỉ kích hoạt khi `nước < 0`; dùng `>` lại xóa sạch lượng nước dương đang còn.', correct: true },
+        { text: 'Dùng `nước = 0` sẽ chặn được số âm.', correct: false },
+        { text: 'Cần đổi van xả thành +3.', correct: false }
+      ],
+      why: 'Kỹ thuật kẹp sàn (clamping) kiểm tra giá trị vượt dưới ngưỡng (`< 0`) rồi đặt lại đúng mốc sàn 0.'
     },
 
     {
@@ -1331,74 +1469,100 @@
 
     {
       id: 'SC39', kind: 'Scratch', level: 'Nâng cao', vizType: 'grid',
-      vizConfig: { targetCols: 2, countVar: 'ô', unit: 'ô đen' },
-      title: 'Bàn cờ mini đếm dư cột',
-      goal: 'Đếm số ô đen trong bảng n hàng, mỗi hàng 2 ô đen (2 × n)',
-      desc: 'Một dải bàn cờ nhỏ có n hàng, mỗi hàng đúng 2 ô đen. Vòng lặp trong đang chạy thừa cột!',
-      tests: [[3, 6, 'Ca lộ lỗi'], [1, 2, '1 hàng'], [0, 0, 'Ca biên (0)'], [5, 10, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 6, 'Nhập số hàng n (0–6)'),
-      oracle: (n) => n * 2,
-      suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Kiểm tra vòng lặp trong đang đếm mấy ô đen cho mỗi hàng.',
+      multiBug: true,
+      vizConfig: { targetCols: 3, countVar: 'đen', unit: 'ô đen', checkerboard: true },
+      title: 'Bàn cờ caro sai công thức và màu ô',
+      goal: 'Đếm số ô đen trên bàn cờ n hàng × 3 cột, biết ô (hàng, cột) màu đen khi (hàng + cột) chia hết cho 2',
+      desc: 'Bàn cờ caro tô xen kẽ đen – trắng: ô có tổng `hàng + cột` là số chẵn sẽ tô màu đen. Chương trình đang có HAI lỗi độc lập!',
+      tests: [[1, 2, 'Bắt Lỗi 1 & 2 (1 hàng)'], [2, 3, 'Bắt Lỗi 1 (2 hàng)'], [3, 5, 'Bắt Lỗi 2 (3 hàng)'], [4, 6, '4 hàng caro']],
+      inputSpec: parseSingleInt(0, 5, 'Nhập số hàng bàn cờ n (0–5)'),
+      oracle: (n) => { let d = 0; for (let r = 1; r <= n; r++) for (let c = 1; c <= 3; c++) if ((r + c) % 2 === 0) d++; return d; },
+      suspectBlockId: 'b5', suspectBlockIds: ['b5', 'b6'], suspectLine: 4,
+      lineNote: 'Kiểm tra cả phép tính tọa độ ô ở khối #5 (`hàng + cột` hay `hàng × cột`) và điều kiện chẵn/lẻ ở khối #6!',
       prediction: {
-        testIndex: 0,
-        question: 'Với 3 hàng (mỗi hàng 2 ô đen), vòng trong lặp 3 lần sẽ đếm ra mấy ô?',
-        choices: ['6 ô', '9 ô (dư 1 cột mỗi hàng!)', '3 ô'],
+        testIndex: 1,
+        question: 'Trên bàn cờ 2 hàng × 3 cột (có 3 ô đen), chương trình ĐANG LỖI tính `hàng × cột` và lọc lẻ sẽ đếm được mấy ô?',
+        choices: ['3 ô đen (đúng)', '2 ô (hàng 2 toàn tích chẵn nên bị bỏ sạch!)', '6 ô'],
         correctChoice: 1,
-        explain: '3 hàng × 3 cột = 9 ô, dư ra 3 ô so với yêu cầu 2 ô đen mỗi hàng.'
+        explain: 'Ở hàng 2, tích 2×1=2, 2×2=4, 2×3=6 đều chẵn nên lọc lẻ đếm 0 ô, làm tổng chỉ ra 2 thay vì 3!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'ô', expr: 0, note: 'Khởi tạo bộ đếm ô = 0' },
+        { id: 'b2', type: 'set', var: 'đen', expr: 0, note: 'Khởi tạo số ô đen = 0' },
         {
           id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'hàng',
           body: [{
             id: 'b4', type: 'repeat', times: 3, counterVar: 'cột',
-            body: [{ id: 'b5', type: 'change', var: 'ô', delta: 1, note: 'Đếm 1 ô đen' }]
+            body: [
+              { id: 'b5', type: 'set', var: 'tổng', expr: { op: '×', left: { var: 'hàng' }, right: { var: 'cột' } }, note: 'Tính chỉ số ô' },
+              {
+                id: 'b6', type: 'if', left: { op: '%', left: { var: 'tổng' }, right: 2 }, op: '=', right: 1,
+                body: [{ id: 'b7', type: 'change', var: 'đen', delta: 1, note: 'Đếm 1 ô đen' }]
+              }
+            ]
           }]
         },
-        { id: 'b6', type: 'say', var: 'ô' }
+        { id: 'b8', type: 'say', var: 'đen' }
       ],
       palette: [
-        { label: 'Lặp lại 3 lần', block: { type: 'repeat', times: 3, counterVar: 'cột' }, tag: 'Khối ban đầu' },
-        { label: 'Lặp lại 2 lần', block: { type: 'repeat', times: 2, counterVar: 'cột' }, tag: 'Linh kiện' },
-        { label: 'Lặp lại 4 lần', block: { type: 'repeat', times: 4, counterVar: 'cột' }, tag: 'Linh kiện' }
+        { label: 'Đặt tổng thành hàng × cột', block: { type: 'set', var: 'tổng', expr: { op: '×', left: { var: 'hàng' }, right: { var: 'cột' } } }, tag: 'Khối ban đầu' },
+        { label: 'Đặt tổng thành hàng + cột', block: { type: 'set', var: 'tổng', expr: { op: '+', left: { var: 'hàng' }, right: { var: 'cột' } } }, tag: 'Linh kiện' },
+        { label: 'Nếu tổng chia dư 2 = 1', block: { type: 'if', left: { op: '%', left: { var: 'tổng' }, right: 2 }, op: '=', right: 1 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu tổng chia dư 2 = 0', block: { type: 'if', left: { op: '%', left: { var: 'tổng' }, right: 2 }, op: '=', right: 0 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [3, 2, 4], guidedField: 'times',
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Công thức tọa độ ô (Khối #5)',
+          blockId: 'b5',
+          catchTests: [1, 3],
+          hint: 'Lỗi 1 ở khối #5: quy luật caro dựa vào TỔNG `hàng + cột`, không phải tích `hàng × cột`.',
+          fixBlock: { type: 'set', var: 'tổng', expr: { op: '+', left: { var: 'hàng' }, right: { var: 'cột' } } }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Điều kiện ô đen chẵn (Khối #6)',
+          blockId: 'b6',
+          catchTests: [0, 2],
+          hint: 'Lỗi 2 ở khối #6: ô đen có tổng CHẴN (`tổng chia dư 2 = 0`), còn dư 1 đang đếm ô trắng!',
+          fixBlock: { type: 'if', left: { op: '%', left: { var: 'tổng' }, right: 2 }, op: '=', right: 0 }
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (1 hàng) — mỗi hàng chỉ có 2 ô đen nhưng máy đếm tới 3.',
-        'Tầng 2 (Khoanh vùng): Vòng lặp cột bên trong đang thừa 1 lượt.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Lặp lại 2 lần".'
+        'Tầng 1 (Lỗi 1 · Ca 2): Với bàn cờ 2 hàng, `hàng × cột` không tạo hình caro xen kẽ; phải dùng `hàng + cột` ở khối #5.',
+        'Tầng 2 (Lỗi 2 · Ca 1 & Ca 3): Nếu chỉ sửa thành `hàng + cột`, Ca 1 (1 hàng) chỉ đếm ra 1 ô trắng (1,2) thay vì 2 ô đen (1,1) và (1,3)!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #5 thành "Đặt tổng thành hàng + cột" VÀ sửa khối #6 thành "Nếu tổng chia dư 2 = 0".'
       ],
       reasons: [
-        { text: 'Mỗi hàng chỉ có 2 ô đen nên vòng lặp trong phải lặp 2 lần (tổng n × 2).', correct: true },
-        { text: 'Cần lặp 4 lần mỗi hàng.', correct: false },
-        { text: 'Cần đặt ô ban đầu bằng 2.', correct: false }
+        { text: 'Bàn cờ caro xen kẽ tuân theo tính chẵn lẻ của tổng `hàng + cột`; cần sửa cả phép cộng ở khối #5 lẫn lọc số chẵn `= 0` ở khối #6.', correct: true },
+        { text: 'Chỉ cần sửa khối #5 thành `hàng + cột` là đạt.', correct: false },
+        { text: 'Chỉ cần đổi vòng lặp trong thành 2 cột.', correct: false }
       ],
-      why: 'Sửa vòng lặp trong về đúng số cột mục tiêu (2) để loại bỏ cột thừa.'
+      why: 'Ô đen bàn cờ caro thỏa `(hàng + cột) % 2 = 0`: hàng lẻ có 2 ô đen (cột 1, 3), hàng chẵn có 1 ô đen (cột 2).'
     },
 
     {
       id: 'SC40', kind: 'Scratch', level: 'Nâng cao', vizType: 'stars',
+      multiBug: true,
       vizConfig: { varName: 'điểm', unit: 'điểm thưởng' },
-      title: 'Điểm thưởng bậc thang cộng nhầm',
-      goal: 'Tính tổng điểm bậc thang 1 + 2 + … + n qua n lượt',
-      desc: 'Qua mỗi màn chơi thứ 1, 2, …, n, em được cộng số điểm bằng đúng số thứ tự màn (bước).',
-      tests: [[4, 10, 'Ca lộ lỗi'], [1, 1, 'Ca trùng hợp (1)'], [0, 0, 'Ca biên (0)'], [5, 15, 'Ca mở rộng']],
+      title: 'Điểm bậc thang sai cả khởi đầu lẫn bước cộng',
+      goal: 'Tính tổng điểm bậc thang 1 + 2 + … + n qua n màn chơi (n = 0 → 0 điểm)',
+      desc: 'Qua mỗi màn chơi thứ 1, 2, …, n, em được cộng số điểm bằng đúng số thứ tự màn (`bước`). Hiện có HAI lỗi ở hai khối khác nhau!',
+      tests: [[0, 0, 'Bắt Lỗi 1 (biên 0)'], [4, 10, 'Bắt Lỗi 2 (1+2+3+4)'], [1, 1, '1 màn'], [5, 15, '1+2+3+4+5']],
       inputSpec: parseSingleInt(0, 8, 'Nhập số màn chơi n (0–8)'),
       oracle: (n) => (n * (n + 1)) / 2,
-      suspectBlockId: 'b6', suspectLine: 5,
-      lineNote: 'Biến "bước" đã tăng 1, 2, 3… nhưng biến "điểm" đang cộng hằng số 1 thay vì cộng biến bước!',
+      suspectBlockId: 'b2', suspectBlockIds: ['b2', 'b6'], suspectLine: 1,
+      lineNote: 'Kiểm tra cả khối khởi tạo `điểm` #2 (khi chưa chơi màn nào) và khối cộng điểm #6 trong vòng lặp!',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 4 màn, khối đang cộng cố định +1 vào điểm sẽ cho tổng mấy điểm?',
-        choices: ['10 điểm (1+2+3+4)', '4 điểm (chỉ cộng 1+1+1+1!)', '8 điểm'],
+        question: 'Khi n = 0 màn chơi, chương trình ĐANG LỖI sẽ báo bao nhiêu điểm?',
+        choices: ['0 điểm', '1 điểm (khởi tạo dư 1 ngay từ khối #2!)', '4 điểm'],
         correctChoice: 1,
-        explain: 'Mỗi màn chỉ cộng 1 điểm thay vì cộng theo biến bước nên 4 màn chỉ được 4 điểm.'
+        explain: 'Khối #2 đặt sẵn điểm = 1 làm mọi ca đều dư 1; chưa hết, khối #6 còn chỉ cộng cứng +1 thay vì cộng biến `bước`!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'điểm', expr: 0, note: 'Tổng điểm = 0' },
+        { id: 'b2', type: 'set', var: 'điểm', expr: 1, note: 'Khởi tạo tổng điểm' },
         { id: 'b3', type: 'set', var: 'bước', expr: 0, note: 'Số thứ tự màn = 0' },
         {
           id: 'b4', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
@@ -1410,26 +1574,40 @@
         { id: 'b7', type: 'say', var: 'điểm' }
       ],
       palette: [
+        { label: 'Đặt điểm thành 1', block: { type: 'set', var: 'điểm', expr: 1 }, tag: 'Khối ban đầu' },
+        { label: 'Đặt điểm thành 0', block: { type: 'set', var: 'điểm', expr: 0 }, tag: 'Linh kiện' },
         { label: 'Thay đổi điểm một lượng 1', block: { type: 'change', var: 'điểm', delta: 1 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi điểm một lượng bước', block: { type: 'change', var: 'điểm', delta: { var: 'bước' } }, tag: 'Linh kiện' },
-        { label: 'Đặt điểm thành bước', block: { type: 'set', var: 'điểm', expr: { var: 'bước' } }, tag: 'Linh kiện' }
+        { label: 'Thay đổi điểm một lượng bước', block: { type: 'change', var: 'điểm', delta: { var: 'bước' } }, tag: 'Linh kiện' }
       ],
-      guidedBlocks: [
-        { type: 'change', var: 'điểm', delta: 1 },
-        { type: 'change', var: 'điểm', delta: { var: 'bước' } },
-        { type: 'set', var: 'điểm', expr: { var: 'bước' } }
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Điểm khởi đầu dư 1 (Khối #2)',
+          blockId: 'b2',
+          catchTests: [0, 2],
+          hint: 'Lỗi 1 ở khối #2: khi chưa chơi màn nào (n = 0) điểm phải là 0 (`Đặt điểm thành 0`), không phải 1.',
+          fixBlock: { type: 'set', var: 'điểm', expr: 0 }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Cộng hằng 1 thay vì biến bước (Khối #6)',
+          blockId: 'b6',
+          catchTests: [1, 3],
+          hint: 'Lỗi 2 ở khối #6: mỗi màn phải cộng đúng biến `bước` (`Thay đổi điểm một lượng bước`), không cộng cứng 1.',
+          fixBlock: { type: 'change', var: 'điểm', delta: { var: 'bước' } }
+        }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 (n = 4) — biến bước lên 2, 3, 4 nhưng điểm chỉ tăng thêm 1 mỗi lần.',
-        'Tầng 2 (Khoanh vùng): Khối #6 phải cộng thêm giá trị biến "bước" vào "điểm" (không phải ghi đè bằng Đặt!).',
-        'Tầng 3 (Cách sửa): Chọn khối #6 và thay bằng "Thay đổi điểm một lượng bước".'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 0 — chưa chơi màn nào nhưng điểm đã là 1 do khối #2 khởi tạo sai.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa điểm = 0 xong chạy n = 4 lại chỉ ra 4 thay vì 10 vì khối #6 cộng cứng +1 thay vì cộng `bước`!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #2 thành "Đặt điểm thành 0" VÀ sửa khối #6 thành "Thay đổi điểm một lượng bước".'
       ],
       reasons: [
-        { text: 'Cần cộng biến `bước` vào `điểm` ở mỗi lượt để tạo tổng 1 + 2 + … + n.', correct: true },
-        { text: 'Đặt điểm thành bước sẽ cho tổng đúng.', correct: false },
-        { text: 'Cần khởi tạo điểm bằng 1.', correct: false }
+        { text: 'Phải vừa khởi tạo `điểm = 0` (để n = 0 đúng bằng 0) vừa cộng biến `bước` ở mỗi lượt để tạo tổng 1 + 2 + … + n.', correct: true },
+        { text: 'Chỉ cần thay khối #6 thành cộng `bước` là đủ.', correct: false },
+        { text: 'Chỉ cần sửa `điểm = 0` ở khối #2 là đủ.', correct: false }
       ],
-      why: 'Cộng dồn biến chạy `bước` (1, 2, …, n) tạo tổng bậc thang n × (n + 1) / 2.'
+      why: 'Cộng dồn dãy tăng bậc 1 + 2 + … + n đòi hỏi điểm bắt đầu bằng 0 và mỗi lượt cộng đúng biến đếm `bước`.'
     },
 
     /* ===================== LÔ 5 SCRATCH (SC41–SC50: 4 Dễ · 4 Trung bình · 2 Nâng cao) ===================== */
@@ -1616,260 +1794,287 @@
     },
 
     {
-      id: 'SC45', kind: 'Scratch', level: 'Trung bình', vizType: 'robot_ray',
-      title: 'Robot qua cầu nhảy thiếu bước',
-      goal: 'Lặp n lượt: tiến 5 ô rồi lùi 2 ô (mỗi lượt ròng 3 ô → 3 × n)',
-      desc: 'Robot vượt cầu bậc thang: mỗi lượt nhảy tiến 5 ô rồi lùi nhẹ 2 ô giữ thăng bằng.',
-      tests: [[3, 9, 'Ca lộ lỗi'], [1, 3, '1 lượt'], [0, 0, 'Ca biên (0)'], [4, 12, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 4, 'Nhập số lượt n (0–4)'),
-      oracle: (n) => n * 3,
+      id: 'SC45', kind: 'Scratch', level: 'Trung bình', vizType: 'number_strip',
+      vizConfig: { rule: 'ge5', resultVar: 'đếm' },
+      title: 'Đếm lượt chạm mốc trong vòng lặp bỏ sót 5',
+      goal: 'Lặp n lượt (1..n), đếm xem có bao nhiêu lượt có số thứ tự từ 5 trở lên (lượt ≥ 5)',
+      desc: 'Từ lượt thứ 5 trở đi mỗi lượt được tính 1 điểm thưởng. Chương trình lặp n lượt nhưng đang bỏ sót chính lượt số 5!',
+      tests: [[5, 1, 'Ca biên (lượt 5)'], [7, 3, '7 lượt (5, 6, 7)'], [4, 0, 'Dưới ngưỡng'], [9, 5, 'Ca mở rộng']],
+      inputSpec: parseSingleInt(0, 10, 'Nhập số lượt n (0–10)'),
+      oracle: (n) => Math.max(0, n - 4),
       suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Kiểm tra bước nhảy tiến đầu tiên trong vòng lặp: bao nhiêu trừ 2 bằng 3?',
+      lineNote: 'Kiểm tra dấu so sánh bên trong vòng lặp khi biến `lượt` chạm đúng 5.',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 3 lượt, bước tiến đang là +4 (rồi lùi −2) sẽ đưa robot tới ô nào?',
-        choices: ['Ô 9 (mỗi lượt +3)', 'Ô 6 (mỗi lượt chỉ +2 — thiếu bước!)', 'Ô 12'],
+        question: 'Với n = 5 lượt, điều kiện đang lỗi `lượt > 5` sẽ đếm được mấy lượt đạt mốc?',
+        choices: ['1 lượt (lượt 5)', '0 lượt (bỏ sót chính lượt số 5!)', '5 lượt'],
         correctChoice: 1,
-        explain: 'Tiến 4 rồi lùi 2 chỉ còn +2 mỗi lượt, nên 3 lượt tới ô 6 thay vì ô 9.'
+        explain: 'Với 5 lượt (1, 2, 3, 4, 5), không có số nào lớn hơn hẳn 5 nên đếm ra 0 thay vì 1!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'x', expr: 0, note: 'Robot ở gốc 0' },
+        { id: 'b2', type: 'set', var: 'đếm', expr: 0, note: 'Khởi tạo bộ đếm = 0' },
         {
           id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
-          body: [
-            { id: 'b4', type: 'change', var: 'x', delta: 4, note: 'Nhảy tiến sang phải' },
-            { id: 'b5', type: 'change', var: 'x', delta: -2, note: 'Lùi 2 ô giữ thăng bằng' }
-          ]
+          body: [{
+            id: 'b4', type: 'if', left: { var: 'lượt' }, op: '>', right: 5,
+            body: [{ id: 'b5', type: 'change', var: 'đếm', delta: 1, note: 'Tăng đếm thêm 1' }]
+          }]
         },
-        { id: 'b6', type: 'say', var: 'x' }
+        { id: 'b6', type: 'say', var: 'đếm' }
       ],
       palette: [
-        { label: 'Thay đổi x một lượng 4', block: { type: 'change', var: 'x', delta: 4 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi x một lượng 5', block: { type: 'change', var: 'x', delta: 5 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi x một lượng 6', block: { type: 'change', var: 'x', delta: 6 }, tag: 'Linh kiện' }
+        { label: 'Nếu lượt > 5', block: { type: 'if', left: { var: 'lượt' }, op: '>', right: 5 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu lượt ≥ 5', block: { type: 'if', left: { var: 'lượt' }, op: '≥', right: 5 }, tag: 'Linh kiện' },
+        { label: 'Nếu lượt < 5', block: { type: 'if', left: { var: 'lượt' }, op: '<', right: 5 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [4, 5, 6], guidedField: 'delta',
+      guidedValues: ['>', '≥', '<'], guidedField: 'op',
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (n = 1) — sau 1 lượt robot chỉ ở ô 2 thay vì ô 3.',
-        'Tầng 2 (Khoanh vùng): Lùi 2 ô đã đúng đề; bước nhảy tiến phải là +5 (5 − 2 = 3).',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi x một lượng 5".'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (n = 5) từng bước — đến lượt 5 điều kiện `lượt > 5` báo Sai!',
+        'Tầng 2 (Khoanh vùng): "Từ lượt 5 trở đi" gồm cả lượt 5 nên phải dùng `≥ 5`.',
+        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Nếu lượt ≥ 5".'
       ],
       reasons: [
-        { text: 'Bước nhảy tiến phải là +5 để sau khi lùi −2, mỗi lượt tiến ròng đúng 3 ô.', correct: true },
-        { text: 'Bước nhảy tiến phải là +6.', correct: false },
-        { text: 'Cần đặt x ban đầu bằng 3.', correct: false }
+        { text: 'Điều kiện bên trong vòng lặp cần `lượt ≥ 5` để tính cả lượt số 5 và các lượt sau đó.', correct: true },
+        { text: 'Cần dùng `lượt < 5`.', correct: false },
+        { text: 'Phải khởi tạo `đếm = 1`.', correct: false }
       ],
-      why: '+5 + (−2) = +3 mỗi lượt, nên sau n lượt robot dừng đúng ô 3n.'
+      why: 'Kết hợp vòng lặp và điều kiện lọc mốc biên luôn cần dấu ≥ khi tính "từ mốc trở đi".'
     },
 
     {
-      id: 'SC46', kind: 'Scratch', level: 'Trung bình', vizType: 'lamp',
-      vizConfig: { varName: 'người', lampVar: 'đèn', threshold: 1, max: 10, label: 'Số người trong phòng', onText: 'Đèn BẬT (1) — Có người', offText: 'Đèn TẮT (0) — Phòng trống' },
-      title: 'Đèn tiết kiệm tắt khi có 1 người',
-      goal: 'Có từ 1 người trở lên (người ≥ 1): bật đèn (1), trống (0): tắt (0)',
-      desc: 'Cảm biến lớp học tự bật đèn (1) ngay khi có ít nhất 1 người vào phòng, tắt (0) khi 0 người.',
-      tests: [[1, 1, 'Ca biên (1 người)'], [0, 0, 'Phòng trống'], [5, 1, 'Nhiều người'], [2, 1, '2 người']],
-      inputSpec: parseSingleInt(0, 40, 'Nhập số người n (0–40)'),
-      oracle: (n) => (n >= 1 ? 1 : 0),
-      suspectBlockId: 'b3', suspectLine: 2,
-      lineNote: 'Kiểm tra điều kiện khi phòng có đúng 1 người.',
-      prediction: {
-        testIndex: 0,
-        question: 'Khi có đúng 1 người vào phòng, điều kiện `người > 1` bật đèn số mấy?',
-        choices: ['1 (bật đèn)', '0 (tắt tối om — bỏ sót 1 người!)', '2'],
-        correctChoice: 1,
-        explain: '1 > 1 là Sai nên một mình bạn vào phòng sẽ bị tắt đèn!'
-      },
-      starterBlocks: [
-        { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'người', expr: { input: 'n' }, note: 'Đếm người trong phòng' },
-        {
-          id: 'b3', type: 'if_else', left: { var: 'người' }, op: '>', right: 1,
-          body: [{ id: 'b4', type: 'set', var: 'đèn', expr: 1, note: 'Bật đèn (1)' }],
-          elseBody: [{ id: 'b5', type: 'set', var: 'đèn', expr: 0, note: 'Tắt đèn (0)' }]
-        },
-        { id: 'b6', type: 'say', var: 'đèn' }
-      ],
-      palette: [
-        { label: 'Nếu người > 1', block: { type: 'if_else', left: { var: 'người' }, op: '>', right: 1 }, tag: 'Khối ban đầu' },
-        { label: 'Nếu người ≥ 1', block: { type: 'if_else', left: { var: 'người' }, op: '≥', right: 1 }, tag: 'Linh kiện' },
-        { label: 'Nếu người = 1', block: { type: 'if_else', left: { var: 'người' }, op: '=', right: 1 }, tag: 'Linh kiện' }
-      ],
-      guidedValues: ['>', '≥', '='], guidedField: 'op',
-      hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 (1 người) — đèn báo tắt (0)!',
-        'Tầng 2 (Khoanh vùng): Nếu dùng "=" thì 5 người lại bị tắt đèn; cần "≥ 1" để nhận 1 và nhiều hơn.',
-        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Nếu người ≥ 1".'
-      ],
-      reasons: [
-        { text: 'Điều kiện `người ≥ 1` bật đèn cho cả 1 người lẫn nhiều người, và tắt khi 0 người.', correct: true },
-        { text: 'Dùng `người = 1` là đủ.', correct: false },
-        { text: 'Cần đặt đèn luôn bằng 1.', correct: false }
-      ],
-      why: 'Phép ≥ 1 tách chính xác giữa phòng có người (≥ 1) và phòng trống (0).'
-    },
-
-    {
-      id: 'SC47', kind: 'Scratch', level: 'Trung bình', vizType: 'candies',
-      vizConfig: { varName: 'sách', iterVar: 'kệ', perItem: 6, itemLabel: 'kệ sách (6 quyển/kệ)', unit: 'quyển sách' },
-      title: 'Kho sách thư viện bị ghi đè',
-      goal: 'Đếm tổng sách trên n kệ, mỗi kệ 6 quyển (6 × n)',
-      desc: 'Thư viện xếp n kệ sách thiếu nhi, mỗi kệ đúng 6 quyển. Hãy sửa lỗi không cộng dồn.',
-      tests: [[3, 18, 'Ca lộ lỗi'], [1, 6, 'Ca trùng hợp (1)'], [0, 0, 'Ca biên (0)'], [5, 30, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 10, 'Nhập số kệ sách n (0–10)'),
-      oracle: (n) => n * 6,
+      id: 'SC46', kind: 'Scratch', level: 'Trung bình', vizType: 'bars',
+      title: 'Thưởng chuyên cần kiểm tra nhầm biến trạng thái',
+      goal: 'Mỗi buổi đi học được 2 điểm; chỉ thưởng thêm +5 điểm nếu số buổi ≥ 5',
+      desc: 'Em tham gia n buổi câu lạc bộ (mỗi buổi +2 điểm). Nếu đi từ 5 buổi trở lên mới được thưởng thêm +5 điểm, nhưng khối điều kiện lại đi kiểm tra biến `điểm` thay vì `buổi`!',
+      tests: [[3, 6, 'Ca lộ lỗi (3 buổi, 6 điểm)'], [5, 15, 'Ca biên (5 buổi + thưởng)'], [2, 4, 'Dưới ngưỡng'], [6, 17, '6 buổi + thưởng']],
+      inputSpec: parseSingleInt(0, 12, 'Nhập số buổi học n (0–12)'),
+      oracle: (n) => 2 * n + (n >= 5 ? 5 : 0),
       suspectBlockId: 'b4', suspectLine: 3,
-      lineNote: 'Phân biệt khối Đặt (xóa số cũ) và khối Thay đổi (cộng thêm 6).',
+      lineNote: 'So sánh biến đang kiểm tra trong khối `Nếu`: đề yêu cầu kiểm tra số `buổi ≥ 5`, không phải `điểm ≥ 5`!',
       prediction: {
         testIndex: 0,
-        question: 'Với 3 kệ (mỗi kệ 6 quyển), khối "Đặt sách thành 6" đếm ra mấy quyển?',
-        choices: ['18 quyển', '6 quyển (chỉ giữ kệ cuối!)', '12 quyển'],
+        question: 'Đi học 3 buổi (được 6 điểm), vì khối kiểm tra nhầm `điểm ≥ 5` nên máy sẽ cộng tổng bao nhiêu điểm?',
+        choices: ['6 điểm (chưa đủ 5 buổi)', '11 điểm (thưởng oan +5 vì điểm = 6 ≥ 5!)', '5 điểm'],
         correctChoice: 1,
-        explain: 'Mỗi kệ đều đặt lại sách = 6 nên tổng bị kẹt ở 6 thay vì 18.'
+        explain: 'Mới đi 3 buổi nhưng `điểm = 6 ≥ 5` nên bị thưởng oan thêm 5 thành 11 điểm!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set', var: 'sách', expr: 0, note: 'Ban đầu 0 quyển' },
+        { id: 'b2', type: 'set', var: 'buổi', expr: { input: 'n' }, note: 'Ghi số buổi đi học' },
+        { id: 'b3', type: 'set', var: 'điểm', expr: { op: '×', left: { var: 'buổi' }, right: 2 }, note: 'Mỗi buổi 2 điểm' },
         {
-          id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'kệ',
-          body: [{ id: 'b4', type: 'set', var: 'sách', expr: 6, note: 'Cập nhật tổng sách' }]
+          id: 'b4', type: 'if', left: { var: 'điểm' }, op: '≥', right: 5,
+          body: [{ id: 'b5', type: 'change', var: 'điểm', delta: 5, note: 'Cộng thưởng chuyên cần +5' }]
         },
-        { id: 'b5', type: 'say', var: 'sách' }
+        { id: 'b6', type: 'say', var: 'điểm' }
       ],
       palette: [
-        { label: 'Đặt sách thành 6', block: { type: 'set', var: 'sách', expr: 6 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi sách một lượng 6', block: { type: 'change', var: 'sách', delta: 6 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi sách một lượng 3', block: { type: 'change', var: 'sách', delta: 3 }, tag: 'Linh kiện' }
+        { label: 'Nếu điểm ≥ 5', block: { type: 'if', left: { var: 'điểm' }, op: '≥', right: 5 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu buổi ≥ 5', block: { type: 'if', left: { var: 'buổi' }, op: '≥', right: 5 }, tag: 'Linh kiện' },
+        { label: 'Nếu buổi > 5', block: { type: 'if', left: { var: 'buổi' }, op: '>', right: 5 }, tag: 'Linh kiện' }
       ],
       guidedBlocks: [
-        { type: 'set', var: 'sách', expr: 6 },
-        { type: 'change', var: 'sách', delta: 6 },
-        { type: 'change', var: 'sách', delta: 3 }
+        { type: 'if', left: { var: 'điểm' }, op: '≥', right: 5 },
+        { type: 'if', left: { var: 'buổi' }, op: '≥', right: 5 },
+        { type: 'if', left: { var: 'buổi' }, op: '>', right: 5 }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 (3 kệ) từng bước — sau kệ 2 sách vẫn là 6 thay vì 12.',
-        'Tầng 2 (Khoanh vùng): Khối "Đặt" ghi đè tổng cũ thay vì cộng thêm 6.',
-        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi sách một lượng 6".'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (3 buổi) — chưa đủ 5 buổi nhưng vẫn vào nhánh thưởng +5!',
+        'Tầng 2 (Khoanh vùng): Biến `điểm` đã nhân đôi nên đạt 6 khi mới 3 buổi; điều kiện phải xét biến `buổi`.',
+        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Nếu buổi ≥ 5".'
       ],
       reasons: [
-        { text: 'Khối "Thay đổi sách một lượng 6" cộng dồn qua n kệ; khối "Đặt" xóa số đã đếm.', correct: true },
-        { text: 'Chỉ cần cộng 3 quyển mỗi kệ.', correct: false },
-        { text: 'Cần khởi tạo sách bằng 6.', correct: false }
+        { text: 'Điều kiện thưởng phụ thuộc số `buổi ≥ 5`; kiểm tra nhầm biến `điểm` khiến 3 buổi (6 điểm) đã bị thưởng sớm.', correct: true },
+        { text: 'Cần đổi điều kiện thành `buổi > 5` (sẽ bỏ sót đúng 5 buổi).', correct: false },
+        { text: 'Cần bỏ phép nhân 2 ở khối #3.', correct: false }
       ],
-      why: 'Tổng sách trên nhiều kệ là phép cộng dồn (+6) qua từng lượt lặp.'
+      why: 'Khi chương trình có nhiều biến trạng thái (`buổi` và `điểm`), phải kiểm tra đúng biến mang ý nghĩa điều kiện.'
     },
 
     {
-      id: 'SC48', kind: 'Scratch', level: 'Trung bình', vizType: 'robot_compass',
-      title: 'Robot từ hướng nam rẽ nhầm',
-      goal: 'Đang hướng xuống (180°), xoay sang phải (90°) rồi đi n ô trục x dương',
-      desc: 'Robot ở gốc (0, 0), ban đầu hướng xuống dưới (180°). Quay −90° để hướng sang phải (90°) rồi đi n ô.',
-      tests: [[3, 3, 'Ca lộ lỗi'], [1, 1, '1 ô'], [4, 4, 'Ca mở rộng'], [0, 0, 'Ca biên (0)']],
-      inputSpec: parseSingleInt(0, 5, 'Nhập số bước n (0–5)'),
-      oracle: (n) => n,
-      suspectBlockId: 'b3', suspectLine: 2,
-      lineNote: 'Đang ở 180°: cộng +90° thành 270° (sang trái −x); trừ −90° mới thành 90° (sang phải +x).',
+      id: 'SC47', kind: 'Scratch', level: 'Trung bình', vizType: 'robot_compass',
+      vizConfig: { mode: 'rect_area', goalY: 2, showGoalFromInput: true },
+      title: 'Robot quét hình chữ nhật dịch nhầm trục tọa độ',
+      goal: 'Đi ngang x = n ô rồi đi lên y = 2 ô; tính diện tích khung quét x × y = 2n',
+      desc: 'Robot xuất phát (0, 0), cần di chuyển sang phải n ô (trục x) rồi đi lên 2 ô (trục y) để tạo khung chữ nhật diện tích x × y. Khối thứ hai lại cộng nhầm vào trục x!',
+      tests: [[4, 8, 'Ca lộ lỗi (4 × 2)'], [1, 2, '1 × 2'], [0, 0, 'Ca biên (0)'], [5, 10, '5 × 2']],
+      inputSpec: parseSingleInt(0, 5, 'Nhập chiều ngang n (0–5)'),
+      oracle: (n) => n * 2,
+      suspectBlockId: 'b4', suspectLine: 3,
+      lineNote: 'Kiểm tra tên biến tọa độ ở khối #4: cần dịch lên trục `y`, không phải tiếp tục dịch trục `x`!',
       prediction: {
         testIndex: 0,
-        question: 'Đang hướng 180°, quay thêm +90° rồi đi 3 ô sẽ đưa robot tới x nào?',
-        choices: ['x = +3 (sang phải)', 'x = -3 (đi nhầm sang trái!)', 'x = 0'],
+        question: 'Với n = 4, vì cả hai khối đều cộng vào `x` (nên y = 0), diện tích `s = x × y` sẽ bằng mấy?',
+        choices: ['8 (4 × 2)', '0 (vì y vẫn bằng 0 nên 6 × 0 = 0!)', '6'],
         correctChoice: 1,
-        explain: '180° + 90° = 270° (hướng sang trái) nên đi 3 ô tới x = −3 thay vì +3.'
+        explain: 'Cả hai khối đều đổi x nên robot dừng ở (6, 0) với y = 0, kéo theo diện tích x × y = 0!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
-        { id: 'b2', type: 'set_pose', x: 0, y: 0, dir: 180, note: 'Ở gốc (0, 0), hướng 180° (xuống)' },
-        { id: 'b3', type: 'turn', angle: 90 },
-        { id: 'b4', type: 'move', steps: { input: 'n' } },
-        { id: 'b5', type: 'say', var: 'x' }
+        { id: 'b2', type: 'set_pose', x: 0, y: 0, dir: 0, note: 'Đặt robot ở gốc (0, 0)' },
+        { id: 'b3', type: 'change', var: 'x', delta: { input: 'n' }, note: 'Đi ngang n ô theo trục x' },
+        { id: 'b4', type: 'change', var: 'x', delta: 2, note: 'Đi lên 2 ô theo trục y' },
+        { id: 'b5', type: 'set', var: 's', expr: { op: '×', left: { var: 'x' }, right: { var: 'y' } }, note: 'Tính diện tích x × y' },
+        { id: 'b6', type: 'say', var: 's' }
       ],
       palette: [
-        { label: 'Quay 90 độ', block: { type: 'turn', angle: 90 }, tag: 'Khối ban đầu' },
-        { label: 'Quay -90 độ', block: { type: 'turn', angle: -90 }, tag: 'Linh kiện' },
-        { label: 'Quay 180 độ', block: { type: 'turn', angle: 180 }, tag: 'Linh kiện' }
+        { label: 'Thay đổi x một lượng 2', block: { type: 'change', var: 'x', delta: 2 }, tag: 'Khối ban đầu' },
+        { label: 'Thay đổi y một lượng 2', block: { type: 'change', var: 'y', delta: 2 }, tag: 'Linh kiện' },
+        { label: 'Thay đổi y một lượng 1', block: { type: 'change', var: 'y', delta: 1 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [90, -90, 180], guidedField: 'angle',
+      guidedBlocks: [
+        { type: 'change', var: 'x', delta: 2 },
+        { type: 'change', var: 'y', delta: 2 },
+        { type: 'change', var: 'y', delta: 1 }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 và xem góc xoay trên la bàn thành 270° (hướng trái).',
-        'Tầng 2 (Khoanh vùng): 180° − 90° = 90° mới là hướng sang phải (+x).',
-        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Quay -90 độ".'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (n = 4) — nhìn sa bàn thấy robot trượt ngang sang (6, 0) mà không hề đi lên!',
+        'Tầng 2 (Khoanh vùng): Trục đi lên trên là trục `y`, không phải trục `x`.',
+        'Tầng 3 (Cách sửa): Chọn khối #4 và thay bằng "Thay đổi y một lượng 2".'
       ],
       reasons: [
-        { text: 'Từ 180° quay −90° cho góc 90° (sang phải +x); quay +90° thành 270° đi sang trái.', correct: true },
-        { text: 'Quay 180° sẽ đưa robot đi sang phải.', correct: false },
-        { text: 'Cần nói tọa độ y thay vì x.', correct: false }
+        { text: 'Đi lên 2 ô phải thay đổi trục `y` một lượng 2 để tọa độ là (n, 2) và diện tích x × y = 2n.', correct: true },
+        { text: 'Chỉ cần thay đổi `y` một lượng 1.', correct: false },
+        { text: 'Phải tính diện tích bằng `x + y`.', correct: false }
       ],
-      why: 'Tính góc tương đối: 180° + (−90°) = 90° giúp robot tiến đúng chiều x dương.'
+      why: 'Trên hệ trục tọa độ 2D, trục ngang là `x` và trục đứng là `y`; nhầm biến làm mất hẳn một chiều kích thước.'
+    },
+
+    {
+      id: 'SC48', kind: 'Scratch', level: 'Trung bình', vizType: 'door',
+      vizConfig: { varName: 'vé', doorVar: 'quà', label: 'MÃ VÉ SỐ', ruleText: 'Mã số CHẴN (chia dư 2 = 0): Nhận quà (1)' },
+      title: 'Hộp quà vé chẵn sai phần dư chia 2',
+      goal: 'Mã vé n là số chẵn (n chia dư 2 = 0) thì nhận quà (1), số lẻ thì 0',
+      desc: 'Trò chơi bốc thăm tặng quà (1) cho các tấm vé mang số chẵn. Khối kiểm tra phép chia dư đang so sánh nhầm với 1!',
+      tests: [[4, 1, 'Vé chẵn (lộ lỗi)'], [7, 0, 'Vé lẻ (lộ lỗi)'], [0, 1, 'Ca biên (0 là chẵn)'], [12, 1, 'Số chẵn lớn']],
+      inputSpec: parseSingleInt(0, 99, 'Nhập mã vé n (0–99)'),
+      oracle: (n) => (n % 2 === 0 ? 1 : 0),
+      initialEnv: (n) => ({ 'vé': n }),
+      suspectBlockId: 'b3', suspectLine: 2,
+      lineNote: 'Số chẵn khi chia cho 2 có số dư bằng 0 hay bằng 1?',
+      prediction: {
+        testIndex: 0,
+        question: 'Tấm vé số 4 (số chẵn), điều kiện đang lỗi `vé chia dư 2 = 1` sẽ trả kết quả mấy?',
+        choices: ['1 (nhận quà)', '0 (bị từ chối vì 4 chia 2 dư 0!)', '2'],
+        correctChoice: 1,
+        explain: '4 chia 2 dư 0 nên điều kiện `= 1` bị Sai; ngược lại vé lẻ 7 lại nhận quà!'
+      },
+      starterBlocks: [
+        { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
+        { id: 'b2', type: 'set', var: 'quà', expr: 0, note: 'Mặc định chưa có quà (0)' },
+        {
+          id: 'b3', type: 'if', left: { op: '%', left: { var: 'vé' }, right: 2 }, op: '=', right: 1,
+          body: [{ id: 'b4', type: 'set', var: 'quà', expr: 1, note: 'Trao quà cho vé hợp lệ (1)' }]
+        },
+        { id: 'b5', type: 'say', var: 'quà' }
+      ],
+      palette: [
+        { label: 'Nếu vé chia dư 2 = 1', block: { type: 'if', left: { op: '%', left: { var: 'vé' }, right: 2 }, op: '=', right: 1 }, tag: 'Khối ban đầu' },
+        { label: 'Nếu vé chia dư 2 = 0', block: { type: 'if', left: { op: '%', left: { var: 'vé' }, right: 2 }, op: '=', right: 0 }, tag: 'Linh kiện' },
+        { label: 'Nếu vé chia dư 2 = 2', block: { type: 'if', left: { op: '%', left: { var: 'vé' }, right: 2 }, op: '=', right: 2 }, tag: 'Linh kiện' }
+      ],
+      guidedValues: [1, 0, 2], guidedField: 'right',
+      hints: [
+        'Tầng 1 (Quan sát): Chạy Ca 1 (vé 4) ra 0 còn Ca 2 (vé 7) lại ra 1 — bị ngược hoàn toàn!',
+        'Tầng 2 (Khoanh vùng): Số chia hết cho 2 luôn có phần dư bằng 0.',
+        'Tầng 3 (Cách sửa): Chọn khối #3 và thay bằng "Nếu vé chia dư 2 = 0".'
+      ],
+      reasons: [
+        { text: 'Số chẵn chia 2 luôn dư 0 (`vé chia dư 2 = 0`); so với 1 đang chọn nhầm toàn bộ số lẻ.', correct: true },
+        { text: 'Phải so với 2 (`vé chia dư 2 = 2`).', correct: false },
+        { text: 'Số 0 không phải số chẵn.', correct: false }
+      ],
+      why: 'Phép chia lấy dư (`chia dư 2 = 0`) là công cụ chuẩn kiểm tra tính chẵn của mọi số nguyên.'
     },
 
     {
       id: 'SC49', kind: 'Scratch', level: 'Nâng cao', vizType: 'stars',
+      multiBug: true,
       vizConfig: { varName: 'tổng', unit: 'tổng chẵn' },
-      title: 'Tổng n số chẵn đầu tiên sai bước',
-      goal: 'Tính tổng n số chẵn đầu: 2 + 4 + … + 2n',
-      desc: 'Biến k lần lượt nhận các số chẵn 2, 4, 6… và cộng dồn vào tổng. Hãy sửa bước tăng của k.',
-      tests: [[3, 12, 'Ca lộ lỗi (2+4+6)'], [1, 2, '1 số chẵn'], [0, 0, 'Ca biên (0)'], [4, 20, '2+4+6+8']],
+      title: 'Tổng n số chẵn sai cả số đầu lẫn bước nhảy',
+      goal: 'Tính tổng n số chẵn dương đầu tiên: 2 + 4 + 6 + … + 2n',
+      desc: 'Biến `k` phải bắt đầu từ số chẵn đầu tiên (2) và sau mỗi lượt tăng thêm 2. Hiện chương trình vướng HAI lỗi độc lập ở hai khối!',
+      tests: [[1, 2, 'Bắt Lỗi 1 (1 số chẵn)'], [3, 12, 'Bắt Lỗi 2 (2+4+6)'], [0, 0, 'Ca biên (0)'], [4, 20, '2+4+6+8']],
       inputSpec: parseSingleInt(0, 8, 'Nhập số lượng số chẵn n (0–8)'),
       oracle: (n) => n * (n + 1),
-      suspectBlockId: 'b5', suspectLine: 4,
-      lineNote: 'Biến k phải nhảy cách 2 đơn vị (2, 4, 6…) chứ không phải tăng 1 (1, 2, 3…).',
+      suspectBlockId: 'b3', suspectBlockIds: ['b3', 'b6'], suspectLine: 2,
+      lineNote: 'Kiểm tra cả số khởi đầu `k` ở khối #3 (phải là 2) và bước nhảy của `k` ở khối #6 (phải tăng +2)!',
       prediction: {
-        testIndex: 0,
-        question: 'Với n = 3, biến k chỉ tăng +1 (1, 2, 3) sẽ cho tổng bằng mấy?',
-        choices: ['12 (2 + 4 + 6)', '6 (1 + 2 + 3 — thiếu một nửa!)', '9'],
+        testIndex: 1,
+        question: 'Nếu chỉ sửa `k = 2` ở khối #3 mà quên sửa khối #6 (vẫn tăng +1), với n = 3 máy sẽ cộng 2 + 3 + 4 ra mấy?',
+        choices: ['12 (2 + 4 + 6)', '9 (cộng 2 + 3 + 4 — vẫn thiếu bước nhảy +2!)', '6'],
         correctChoice: 1,
-        explain: 'Tăng k thêm 1 tạo dãy 1 + 2 + 3 = 6 thay vì dãy số chẵn 2 + 4 + 6 = 12.'
+        explain: 'Sửa `k = 2` giúp Ca 1 (n = 1) đúng, nhưng bước nhảy vẫn +1 nên từ lượt 2 tạo 2 + 3 + 4 = 9 thay vì 12!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
         { id: 'b2', type: 'set', var: 'tổng', expr: 0, note: 'Tổng ban đầu = 0' },
-        { id: 'b3', type: 'set', var: 'k', expr: 0, note: 'Số chẵn hiện tại k = 0' },
+        { id: 'b3', type: 'set', var: 'k', expr: 1, note: 'Số chẵn đầu tiên k' },
         {
           id: 'b4', type: 'repeat', times: { input: 'n' }, counterVar: 'lượt',
           body: [
-            { id: 'b5', type: 'change', var: 'k', delta: 1, note: 'Tăng k tới số tiếp' },
-            { id: 'b6', type: 'change', var: 'tổng', delta: { var: 'k' }, note: 'Cộng k vào tổng' }
+            { id: 'b5', type: 'change', var: 'tổng', delta: { var: 'k' }, note: 'Cộng k vào tổng' },
+            { id: 'b6', type: 'change', var: 'k', delta: 1, note: 'Chuyển sang số chẵn tiếp' }
           ]
         },
         { id: 'b7', type: 'say', var: 'tổng' }
       ],
       palette: [
+        { label: 'Đặt k thành 1', block: { type: 'set', var: 'k', expr: 1 }, tag: 'Khối ban đầu' },
+        { label: 'Đặt k thành 2', block: { type: 'set', var: 'k', expr: 2 }, tag: 'Linh kiện' },
         { label: 'Thay đổi k một lượng 1', block: { type: 'change', var: 'k', delta: 1 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi k một lượng 2', block: { type: 'change', var: 'k', delta: 2 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi k một lượng 3', block: { type: 'change', var: 'k', delta: 3 }, tag: 'Linh kiện' }
+        { label: 'Thay đổi k một lượng 2', block: { type: 'change', var: 'k', delta: 2 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [1, 2, 3], guidedField: 'delta',
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Số chẵn khởi đầu k (Khối #3)',
+          blockId: 'b3',
+          catchTests: [0],
+          hint: 'Lỗi 1 ở khối #3: số chẵn dương đầu tiên là 2 (`Đặt k thành 2`), đặt 1 khiến lượt đầu cộng số lẻ 1!',
+          fixBlock: { type: 'set', var: 'k', expr: 2 }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Bước nhảy hai số chẵn liên tiếp (Khối #6)',
+          blockId: 'b6',
+          catchTests: [1, 3],
+          hint: 'Lỗi 2 ở khối #6: hai số chẵn liên tiếp cách nhau 2 đơn vị (`Thay đổi k một lượng 2`), tăng 1 sẽ ra 2, 3, 4…',
+          fixBlock: { type: 'change', var: 'k', delta: 2 }
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 (n = 3) và xem giá trị k qua các lượt là 1, 2, 3.',
-        'Tầng 2 (Khoanh vùng): Hai số chẵn liên tiếp hơn kém nhau 2 đơn vị.',
-        'Tầng 3 (Cách sửa): Chọn khối #5 và thay bằng "Thay đổi k một lượng 2".'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 1 — số chẵn đầu tiên phải là 2 nhưng khối #3 đặt `k = 1`.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa `k = 2` xong chạy n = 3 lại ra 9 (2+3+4) vì khối #6 chỉ tăng `k` thêm 1!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #3 thành "Đặt k thành 2" VÀ sửa khối #6 thành "Thay đổi k một lượng 2".'
       ],
       reasons: [
-        { text: 'Tăng `k` thêm 2 mỗi lượt tạo dãy số chẵn 2, 4, 6… rồi cộng dồn vào `tổng`.', correct: true },
-        { text: 'Phải tăng `k` thêm 3 mỗi lượt.', correct: false },
-        { text: 'Cần đặt `tổng` ban đầu bằng 2.', correct: false }
+        { text: 'Tạo dãy chẵn 2, 4, 6… cần sửa đủ cả hai: bắt đầu từ `k = 2` và mỗi bước tăng `k` thêm 2.', correct: true },
+        { text: 'Chỉ cần đổi `k = 2` ở khối #3 là đủ.', correct: false },
+        { text: 'Chỉ cần đổi bước tăng `k` thành +2 là đủ (sẽ tạo dãy lẻ 1 + 3 + 5!).', correct: false }
       ],
-      why: 'Khi k bắt đầu từ 0 và mỗi lượt tăng 2, ta cộng chính xác 2 + 4 + … + 2n = n(n + 1).'
+      why: 'Một cấp số cộng (2, 4, 6, …) được xác định bởi đúng hai yếu tố độc lập: số hạng đầu `k = 2` và công sai `+2`.'
     },
 
     {
       id: 'SC50', kind: 'Scratch', level: 'Nâng cao', vizType: 'grid',
-      vizConfig: { targetCols: 3, countVar: 'gạch', unit: 'viên gạch' },
-      title: 'Tường gạch 2 lớp cộng thiếu',
-      goal: 'Đếm gạch cho tường n tầng, mỗi tầng 3 ô, mỗi ô dày 2 viên (6 × n)',
-      desc: 'Mỗi tầng tường gồm 3 ô, nhưng tường xây 2 lớp nên mỗi ô cần 2 viên gạch. Hãy sửa số gạch mỗi ô.',
-      tests: [[2, 12, 'Ca lộ lỗi'], [1, 6, '1 tầng'], [0, 0, 'Ca biên (0)'], [3, 18, 'Ca mở rộng']],
-      inputSpec: parseSingleInt(0, 5, 'Nhập số tầng n (0–5)'),
-      oracle: (n) => n * 6,
-      suspectBlockId: 'b5', suspectLine: 4,
-      lineNote: 'Vòng lặp n tầng × 3 ô đã đúng; kiểm tra số viên gạch gắn cho MỖI ô bên trong cùng!',
+      multiBug: true,
+      vizConfig: { targetCols: 3, layers: 2, countVar: 'gạch', unit: 'viên gạch' },
+      title: 'Tường gạch 3 cột × 2 lớp thiếu cả cột lẫn độ dày',
+      goal: 'Đếm gạch cho tường n hàng × 3 cột × 2 lớp dày (n × 3 × 2 = 6n viên gạch)',
+      desc: 'Bức tường gồm n hàng, mỗi hàng 3 ô và mỗi ô xây dày 2 lớp (2 viên gạch trước–sau). Chương trình đang thiếu CẢ số cột mỗi hàng LẪN lớp gạch thứ 2!',
+      tests: [[1, 6, '1 hàng × 3 cột × 2 lớp'], [2, 12, '2 hàng × 3 cột × 2 lớp'], [0, 0, 'Ca biên (0 hàng)'], [3, 18, '3 hàng × 3 cột × 2 lớp']],
+      inputSpec: parseSingleInt(0, 5, 'Nhập số hàng tường n (0–5)'),
+      oracle: (n) => n * 3 * 2,
+      suspectBlockId: 'b4', suspectBlockIds: ['b4', 'b5'], suspectLine: 3,
+      lineNote: 'Kiểm tra cả hai khối trong vòng lặp: khối #4 (số cột mỗi hàng = 3) và khối #5 (độ dày mỗi ô = 2 viên gạch)!',
       prediction: {
         testIndex: 0,
-        question: 'Tường 2 tầng (mỗi tầng 3 ô × 2 viên), khối đang cộng 1 viên/ô sẽ ra bao nhiêu?',
-        choices: ['12 viên', '6 viên (mới xây được 1 lớp!)', '3 viên'],
+        question: 'Tường 1 hàng (3 cột × 2 lớp = 6 viên), chương trình gốc mới chạy 2 cột và đặt 1 viên/ô sẽ đếm được mấy viên?',
+        choices: ['6 viên (đủ 3 cột × 2 lớp)', '2 viên (thiếu cả cột thứ 3 lẫn lớp gạch thứ 2!)', '3 viên'],
         correctChoice: 1,
-        explain: '2 tầng × 3 ô × 1 viên = 6 viên, mới bằng một nửa số gạch của tường 2 lớp.'
+        explain: '1 hàng × 2 cột × 1 lớp = 2 viên; phải sửa đủ 3 cột ở khối #4 VÀ 2 viên/ô ở khối #5 mới ra 1 × 3 × 2 = 6 viên!'
       },
       starterBlocks: [
         { id: 'b1', type: 'hat', label: 'Khi bấm cờ xanh' },
@@ -1877,29 +2082,47 @@
         {
           id: 'b3', type: 'repeat', times: { input: 'n' }, counterVar: 'hàng',
           body: [{
-            id: 'b4', type: 'repeat', times: 3, counterVar: 'cột',
-            body: [{ id: 'b5', type: 'change', var: 'gạch', delta: 1, note: 'Gắn gạch vào ô' }]
+            id: 'b4', type: 'repeat', times: 2, counterVar: 'cột',
+            body: [{ id: 'b5', type: 'change', var: 'gạch', delta: 1, note: 'Gắn gạch vào ô (2 lớp)' }]
           }]
         },
         { id: 'b6', type: 'say', var: 'gạch' }
       ],
       palette: [
+        { label: 'Lặp lại 2 lần', block: { type: 'repeat', times: 2, counterVar: 'cột' }, tag: 'Khối ban đầu' },
+        { label: 'Lặp lại 3 lần', block: { type: 'repeat', times: 3, counterVar: 'cột' }, tag: 'Linh kiện' },
         { label: 'Thay đổi gạch một lượng 1', block: { type: 'change', var: 'gạch', delta: 1 }, tag: 'Khối ban đầu' },
-        { label: 'Thay đổi gạch một lượng 2', block: { type: 'change', var: 'gạch', delta: 2 }, tag: 'Linh kiện' },
-        { label: 'Thay đổi gạch một lượng 3', block: { type: 'change', var: 'gạch', delta: 3 }, tag: 'Linh kiện' }
+        { label: 'Thay đổi gạch một lượng 2', block: { type: 'change', var: 'gạch', delta: 2 }, tag: 'Linh kiện' }
       ],
-      guidedValues: [1, 2, 3], guidedField: 'delta',
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Số cột mỗi hàng (Khối #4)',
+          blockId: 'b4',
+          catchTests: [0, 1],
+          hint: 'Lỗi 1 ở khối #4: mỗi hàng tường có 3 cột ô nên vòng lặp trong phải là `Lặp lại 3 lần` (hiện mới có 2 cột).',
+          fixBlock: { type: 'repeat', times: 3, counterVar: 'cột' }
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Độ dày 2 viên gạch mỗi ô (Khối #5)',
+          blockId: 'b5',
+          catchTests: [0, 3],
+          hint: 'Lỗi 2 ở khối #5: tường dày 2 lớp nên mỗi ô cần cộng 2 viên (`Thay đổi gạch một lượng 2`), hiện mới cộng 1!',
+          fixBlock: { type: 'change', var: 'gạch', delta: 2 }
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (1 tầng, 3 ô) — mỗi ô cần 2 viên nên phải là 6 viên, nhưng máy đếm 3.',
-        'Tầng 2 (Khoanh vùng): Khối bên trong cùng đang cộng 1 thay vì 2 viên gạch mỗi ô.',
-        'Tầng 3 (Cách sửa): Chọn khối #5 và thay bằng "Thay đổi gạch một lượng 2".'
+        'Tầng 1 (Lỗi 1 · Số cột): Nhìn sa bàn Ca 1 (1 hàng) — mới tô sáng 2 cột, thiếu hẳn cột thứ 3 ở khối #4.',
+        'Tầng 2 (Lỗi 2 · Lớp thứ 2): Nếu chỉ sửa thành 3 cột, 1 hàng mới ra 3 viên (1 lớp), vẫn thiếu lớp gạch sau (×2) ở khối #5!',
+        'Tầng 3 (Kết hợp cả 2): Sửa khối #4 thành "Lặp lại 3 lần" VÀ sửa khối #5 thành "Thay đổi gạch một lượng 2" để đủ n × 3 × 2.'
       ],
       reasons: [
-        { text: 'Mỗi ô của tường 2 lớp cần 2 viên gạch nên khối trong cùng phải cộng 2 (n × 3 × 2 = 6n).', correct: true },
-        { text: 'Phải tăng lên 3 viên mỗi ô.', correct: false },
-        { text: 'Cần xóa vòng lặp ngoài.', correct: false }
+        { text: 'Tổng gạch là `n hàng × 3 cột × 2 lớp`; phải sửa đủ vòng lặp trong thành 3 cột và mỗi ô cộng 2 viên gạch.', correct: true },
+        { text: 'Chỉ cần sửa mỗi ô cộng 2 viên gạch là đủ (2 cột × 2 lớp mới ra 4n!).', correct: false },
+        { text: 'Chỉ cần sửa vòng lặp trong thành 3 lần là đủ (3 cột × 1 lớp mới ra 3n!).', correct: false }
       ],
-      why: 'Vòng lặp lồng nhau chạy n × 3 lần; mỗi lần cộng 2 viên cho tổng đúng 6n viên.'
+      why: 'Cấu trúc 3 chiều (n hàng × 3 cột × 2 lớp dày) đòi hỏi đủ cả số cột vòng trong (3) lẫn số viên gạch trên mỗi ô (2).'
     }
   ];
 

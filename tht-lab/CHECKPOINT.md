@@ -1,0 +1,116 @@
+# CHECKPOINT.md — XƯỞNG GỠ LỖI · GIAI ĐOẠN 2 (VÒNG 2: NÂNG CHIỀU SÂU)
+
+> Hồ sơ đối soát nghiệm thu vòng 2 trên nhánh `tht-lab/giai-doan-2` (PR #87, base `tht-lab/giai-doan-1` tại head `3fdbe12e20c7e3bdcd7468bb72058e4f8efa212e`, tiếp nối vòng 1 `7c881cc`).
+
+---
+
+## 1. Xác nhận phạm vi & bảo toàn mốc cũ
+- **Repo**: `lebaotu/tule68` — chỉ sửa trong `tht-lab/`.
+- **20 bài gốc (`SC01–SC10`, `PY01–PY10`)**: Tệp `tht-lab/data/cases.js` **0 dòng thay đổi** (`git diff tht-lab/data/cases.js` rỗng). Nguyên vẹn dữ kiện, 4 ca kiểm gốc, lời giải, mô phỏng và tương thích dữ liệu tiến độ M0.2 (`debuglab-v1:*`).
+- **Tỷ lệ kho học liệu**: Đúng **100 mã** (`SC01–SC50`, `PY01–PY50`), 5 lô × 20 bài (mỗi ngôn ngữ 4 Dễ · 4 Trung bình · 2 Nâng cao).
+- **Không chạm**: `main`, nhánh/nhà `baotule`, 11 sản phẩm hiện có, không mở cổng mã băm 8 số, không cài thư viện/CDN ngoài.
+- **Logo HNH (`tht-lab/logo-truong.png`)**: Nguyên byte `SHA-256: 74965d6f778d4b73a4cc95b589871dc0b47b7d2d52c55062ca526fff46d70193`.
+
+---
+
+## 2. Hạng mục 1 — 16 bài Boss đa lỗi thật (2 lỗi độc lập tại 2 dòng/khối khác nhau)
+
+### 2.1. Schema đa lỗi & kiểm trạng thái từng phần
+- **Schema mở rộng** (tương thích ngược 100% với 84 bài đơn lỗi):
+  - `multiBug: true`, `suspectLines` / `suspectBlockIds` (mảng 2 vị trí lỗi độc lập).
+  - `bugs: [{ id: 'A' | 'B', label, line | blockId, catchTests: number[], hint, fixBlock | applyFix, detectFixed? }]`.
+- **Bộ kiểm (`core/verifier.js`)**:
+  - `Verifier.getPartialFixProgram(caseDef, bugIds)`: dựng chính xác 4 trạng thái `raw` (`[]`), `onlyA` (`['A']`), `onlyB` (`['B']`), `both` (`['A', 'B']`).
+  - `Verifier.inspectBugs(caseDef, program, verifyResult)`: gắn `summary.bugStatus` gồm `isMultiBug`, `fixedCount`, `total`, `allFixed`, `partial`, và danh sách trạng thái từng lỗi (`items`).
+  - **Bảo vệ ưu tiên lỗi thừa dòng in**: Nếu học sinh sửa đủ/một phần nhưng in thừa dòng (`extraLines === true`), `bugStatus.partial` bắt buộc bằng `false` và hệ thống báo trạng thái `fail` (*Thừa dòng in*), không bị che lấp bởi trạng thái bán phần.
+- **Giao diện (`ui/app.js`, `index.html`, `style.css`)**:
+  - Huy hiệu `2 lỗi` trên thẻ kho bài (16/100 thẻ) và `2 lỗi cần sửa` trong đầu bài.
+  - Bảng **Theo dõi 2 lỗi độc lập** (`#multiBugPanel`): hiển thị thanh tiến độ `0/2 → 1/2 → 2/2`, trạng thái từng lỗi (`Cần sửa` / `✓ Đã sửa`), nút **Mở Ca X bắt lỗi** riêng cho từng lỗi, và nút **Gợi ý lỗi A / B** tách biệt.
+  - Trạng thái bán phần (`partial`) **không** ghi nhận hoàn thành tiến độ (`progress[id]` chỉ ghi khi `allPass === true`, tức 2/2 lỗi và 4/4 ca đạt).
+
+### 2.2. Bảng bằng chứng thực thi từng ca sửa thiếu / đủ cho toàn bộ 16 bài Boss
+*(Kết quả đo trực tiếp từ `node tht-lab/tests/verify-core.cjs` — toàn bộ 8 Boss Python đối chiếu 100% CPython `python3` thật trên cả 4 trạng thái `raw / onlyA / onlyB / both`, và toàn bộ `catchTests` đều được khẳng định bắt trượt khi lỗi tương ứng chưa được sửa.)*
+
+| Mã | Ngôn ngữ | Lỗi A (vị trí & bản chất) | Ca bắt A | Lỗi B (vị trí & bản chất) | Ca bắt B | Gốc (`0/2`) | Chỉ sửa A (`1/2`) | Chỉ sửa B (`1/2`) | Sửa đủ A+B (`2/2`) |
+|---|---|---|---|---|---|---|---|---|---|
+| **SC19** | Scratch | Khối #4: biên dưới `nhiệt > 20` bỏ sót `20°C` (đúng: `≥ 20`) | Ca 1 (`20`) | Khối #6: biên trên `nhiệt ≥ 30` ghi đè mức `30°C` thành 2 (đúng: `> 30`) | Ca 2 (`30`) | `2/4` ❌ | `3/4` ⚠️ partial | `3/4` ⚠️ partial | **`4/4` ✅** |
+| **SC20** | Scratch | Khối #4: tiến `2 ô` thay vì `1 ô` dọc trục `y` | Ca 1, 3 | Khối #5: rẽ trái `-90°` thay vì rẽ phải `+90°` vào trục `x` | Ca 1, 2 | `1/4` ❌ | `0/4` ⚠️ partial | `1/4` ⚠️ partial | **`4/4` ✅** |
+| **SC29** | Scratch | Khối #2: khởi tạo `tổng = 6` thay vì `0` | Ca 1, 2 | Khối #5: lọc `cột % 2 = 1` (lẻ) thay vì `cột % 2 = 0` (chẵn) | Ca 1, 3 | `1/4` ❌ | `1/4` ⚠️ partial | `0/4` ⚠️ partial | **`4/4` ✅** |
+| **SC30** | Scratch | Khối #2: khởi tạo `pin = 0` thay vì `2` (nhân đôi luôn ra 0) | Ca 1, 2 | Khối #5: điều kiện trần `pin < 20` ngược chiều (đúng: `pin > 20`) | Ca 1, 3 | `0/4` ❌ | `1/4` ⚠️ partial | `0/4` ⚠️ partial | **`4/4` ✅** |
+| **SC39** | Scratch | Khối #5: tính tọa độ `hàng × cột` thay vì `hàng + cột` | Ca 2 (`2`) | Khối #6: lọc `tổng % 2 = 1` (trắng) thay vì `tổng % 2 = 0` (đen) | Ca 1, 3 | `1/4` ❌ | `2/4` ⚠️ partial | `1/4` ⚠️ partial | **`4/4` ✅** |
+| **SC40** | Scratch | Khối #2: khởi tạo `điểm = 1` thay vì `0` | Ca 1, 3 | Khối #4: cộng cố định `+1` thay vì `+bước` (tổng bậc thang) | Ca 1, 2 | `0/4` ❌ | `2/4` ⚠️ partial | `0/4` ⚠️ partial | **`4/4` ✅** |
+| **SC49** | Scratch | Khối #3: số chẵn đầu `k = 1` (lẻ) thay vì `k = 2` | Ca 1, 2 | Khối #6: tăng `k + 1` thay vì `k + 2` | Ca 2, 3 | `1/4` ❌ | `2/4` ⚠️ partial | `1/4` ⚠️ partial | **`4/4` ✅** |
+| **SC50** | Scratch | Khối #4: vòng trong `Lặp lại 2 lần` thiếu cột 3 (đúng: `3 lần`) | Ca 1, 2 | Khối #5: `Thay đổi gạch +1` thiếu lớp 2 (đúng: `+2` viên/ô) | Ca 1, 2 | `1/4` ❌ | `1/4` ⚠️ partial | `1/4` ⚠️ partial | **`4/4` ✅** |
+| **PY19** | Python | Dòng 2: `gt = 0` (tích luôn bằng 0, đúng: `gt = 1`) | Ca 1 (`4`) | Dòng 3: `range(1, n)` dừng ở `n - 1` (đúng: `range(1, n + 1)`) | Ca 2, 4 | `0/4` ❌ | `2/4` ⚠️ partial | `0/4` ⚠️ partial | **`4/4` ✅** |
+| **PY20** | Python | Dòng 4: thiếu `'o'` trong `'aeiu'` (đúng: `'aeiou'`) | Ca 1, 3 | Dòng 6: thiếu `'O','U'` trong `'AEI'` (đúng: `'AEIOU'`) | Ca 2, 3 | `0/4` ❌ | `2/4` ⚠️ partial | `2/4` ⚠️ partial | **`4/4` ✅** |
+| **PY29** | Python | Dòng 3: nhánh `n == 0` in `0` thay vì `1` chữ số | Ca 1 (`0`) | Dòng 8: `n = n // 100` bỏ nhảy 2 chữ số (đúng: `n // 10`) | Ca 2, 4 | `1/4` ❌ | `2/4` ⚠️ partial | `3/4` ⚠️ partial | **`4/4` ✅** |
+| **PY30** | Python | Dòng 6: lọc `d % 2 == 1` (lẻ) thay vì `d % 2 == 0` (chẵn) | Ca 1, 2 | Dòng 7: `tong = tong + 1` (đếm) thay vì `tong = tong + d` (tổng) | Ca 1, 3 | `0/4` ❌ | `1/4` ⚠️ partial | `0/4` ⚠️ partial | **`4/4` ✅** |
+| **PY39** | Python | Dòng 3: `range(1, n)` bỏ sót `n` (đúng: `range(1, n + 1)`) | Ca 1, 3 | Dòng 4: dùng `or` thay vì `and` (bội chung 2 và 3) | Ca 1, 2 | `0/4` ❌ | `0/4` ⚠️ partial | `1/4` ⚠️ partial | **`4/4` ✅** |
+| **PY40** | Python | Dòng 6: `range(3, n)` thiếu lượt cuối (đúng: `range(3, n + 1)`) | Ca 1, 4 | Dòng 8: `a = c` nhảy cóc Fibonacci (đúng: `a = b`) | Ca 1, 2 | `2/4` ❌ | `2/4` ⚠️ partial | `1/4` ⚠️ partial | **`4/4` ✅** |
+| **PY49** | Python | Dòng 3: `range(1, n)` bỏ sót ước chính nó `n` (đúng: `range(1, n + 1)`) | Ca 1, 2 | Dòng 5: `tong = tong + 1` (đếm ước) thay vì `tong = tong + i` (tổng ước) | Ca 1, 3 | `0/4` ❌ | `1/4` ⚠️ partial | `0/4` ⚠️ partial | **`4/4` ✅** |
+| **PY50** | Python | Dòng 4: thiếu `and i % 10 != 0` có ngoặc `(...)` loại bội 10 | Ca 2, 3 | Dòng 5: `tong = tong + 1` thay vì `tong = tong + i` | Ca 1 (`5`) | `1/4` ❌ | `1/4` ⚠️ partial | `2/4` ⚠️ partial | **`4/4` ✅** |
+
+---
+
+## 3. Hạng mục 2 — Khử trùng cơ chế toàn kho 100 bài (giữ ID & tỷ lệ 4/4/2)
+
+Các cụm trùng cơ chế ở vòng 1 (`SC20/29/39` lặp số cột; `SC05/16/28/37/47` lặp ghi đè biến cộng dồn; `SC19/30` lặp nhân lặp) đã được thay bằng cơ chế lỗi và mục tiêu học thật khác biệt:
+
+| Nhóm trùng trước đây | Mã bài | Cơ chế & mục tiêu học MỚI | Kỹ năng gỡ lỗi mới |
+|---|---|---|---|
+| **Cụm lặp số cột (`SC20/29/39`)** | **SC20** | Robot đi chữ L 2D `(y = n, rẽ +90°, x = 2)` | Tọa độ 2D `(x, y)` + bước/góc rẽ (2 lỗi) |
+| | **SC29** | Lưới `n × 4` chỉ cộng trọng số cột chẵn (`2 + 4 = 6n`) | Vòng lặp lồng + điều kiện `cột % 2 = 0` (2 lỗi) |
+| | **SC39** | Bàn cờ caro `n × 3` đếm ô đen `(hàng + cột) % 2 = 0` | Vòng lặp lồng + tọa độ 2 chiều + tính chẵn lẻ (2 lỗi) |
+| **Cụm ghi đè cộng dồn (`SC05/16/28/37/47`)** | *(SC05 giữ nguyên gốc)* | — | Bảo toàn 100% bài gốc M0.2 |
+| | **SC16** | Cảm biến điều hòa vùng an toàn `18 ≤ t ≤ 26` | Điều kiện kết hợp **`và`** hai đầu biên |
+| | **SC28** | Máy nhân đôi thưởng `2n + 3` bị xếp `+3` trước `×2` | **Lỗi trình tự khối** (dùng nút `Đưa lên ↑` / `Đưa xuống ↓`) |
+| | **SC37** | Bể nước xả cạn có sàn an toàn `≥ 0` (kẹp không âm) | **Biến trạng thái kẹp sàn** (state clamping `nước < 0 → 0`) |
+| | **SC47** | Robot quét hình chữ nhật dịch nhầm trục `x` thay vì `y` | **Tọa độ 2D** (nhầm trục hoành/tung khi tính `x × y`) |
+| **Cụm nhân lặp (`SC19/30`)** | **SC19** | Nhiệt kế 3 mức (`<20` / `20..30` / `>30`) | Phân khoảng 3 mức hai biên độc lập (2 lỗi) |
+| | **SC30** | Pin nhân đôi có trần bảo vệ `≤ 20` (`min(20, 2·2^n)`) | Khởi tạo nhân + **biến trạng thái kẹp trần** (2 lỗi) |
+| **Các bài Trung bình mở rộng đa dạng** | **SC27** | Robot đi chéo 2D `(x+1, y+1)` thiếu trục `y` | Đồng bộ 2 trục tọa độ trong vòng lặp |
+| | **SC35** | Vé ưu tiên trẻ nhỏ hoặc người cao tuổi (`tuổi ≤ 6 hoặc ≥ 60`) | Điều kiện kết hợp **`hoặc`** (sửa nhầm `và` → `hoặc`) |
+| | **SC36** | Cộng dãy chẵn trong vòng lặp bị đảo thứ tự `bậc + 2` trước `tổng + bậc` | **Lỗi trình tự trong thân vòng lặp** (`Đưa lên ↑` / `Đưa xuống ↓`) |
+| | **SC45** | Vòng lặp tích điểm + thưởng thêm khi `lượt ≥ 5` | Kết hợp vòng lặp & nhánh điều kiện theo biến đếm `lượt` |
+| | **SC46** | Thẻ chuyên cần kiểm nhầm biến `điểm` thay vì `buổi` | **Nhầm biến trạng thái** (`điểm` vs `buổi`) |
+| | **SC48** | Hộp quà vé chẵn sai phần dư `vé % 2 = 1` | Toán tử **chia dư (`%`)** trong Scratch |
+| | **PY37** | Cờ phát hiện số chẵn bị nhánh `else: co = 0` xóa mất | **Biến cờ trạng thái (flag)** trong vòng lặp Python |
+| | **PY46** | Tổng số chẵn đoạn `[a, b]` cộng nhầm biên `a` thay vì biến chạy `i` | Phân biệt biến chạy vòng lặp với tham số đầu vào |
+
+---
+
+## 4. Hạng mục 3 — Rà soát Bìa SVG, Sa bàn ngữ nghĩa & Motion UI 12.3
+
+1. **SC50 (Tường gạch 3 cột × 2 lớp dày)**:
+   - **Bìa (`ui/covers-extra.js` → `brick2LayerCover`)**: Vẽ rõ 2 lớp gạch 3D lệch chiều sâu (`×2` trên mỗi ô), cột `n hàng` bên trái và chú thích `n × 3 cột × 2 lớp = 6n viên`.
+   - **Sa bàn (`ui/visualizers.js` → `renderGrid` với `layers: 2`)**: Quét vết thực thi (`maxRowsRun`, `maxColsRun`) giữ nguyên trạng thái các ô đã xây ngay cả ở bước `Nói gạch` cuối cùng; phân biệt rõ từng lỗi:
+     - Chỉ sửa số cột (`1/2 lỗi`): 3 ô hiện **lớp trước màu hổ phách `1/2 lớp`**, lớp sau còn viền nét đứt rỗng.
+     - Sửa đủ 2 lỗi (`2/2 lỗi`): cả 3 cột × `n` hàng hiện **khối 3D 2 lớp xanh ngọc `2 lớp`** kèm công thức `n hàng × 3 cột × 2 lớp`.
+2. **Kiểm định hộp chữ SVG (`getBBox()`) tự động**:
+   - Đã quét toàn bộ **100/100 bìa SVG** trên DOM thật (10 trang *Tất cả*) và **7 sa bàn đặc trưng** (`SC50, SC39, SC29, SC20, SC19, SC30, SC37`): **0 chữ bị cắt/tràn khỏi `viewBox`**.
+3. **Motion UI 12.3 (Chuyển động đa lỗi & hoán đổi khối)**:
+   - `orbPartialBreathe`: Status Particle Orb hiện trạng thái bán phần (`data-state="partial"`) với vòng cung hổ phách thở nhẹ khi mới sửa 1/2 lỗi, chỉ co tụ và vẽ dấu tích xanh ngọc (`stroke-dashoffset`) khi đạt đủ 2/2 lỗi và 4/4 ca.
+   - `bugUnlockPop` + `bugTickDraw`: Thẻ lỗi mới gỡ bật nảy lò xo tinh tế kèm vẽ dấu tích xác nhận; thanh tiến độ đa lỗi dùng `transform: scaleX(...)`.
+   - `blockSwapSpring`: Phản hồi lò xo khi hoán đổi thứ tự khối Scratch bằng nút `Đưa lên ↑` / `Đưa xuống ↓` (`SC28`, `SC36`).
+   - Toàn bộ hoạt ảnh chỉ dùng `transform`, `opacity`, `stroke-dashoffset` và tắt hoàn toàn khi bật `prefers-reduced-motion: reduce` hoặc nút `Giảm chuyển động` (`html[data-reduce="yes"]`).
+
+---
+
+## 5. Hạng mục 4 — Kết quả Hồi quy & Giới hạn kiểm thử
+
+### 5.1. Kiểm thử tự động đã đạt (0 lỗi)
+- **Kiểm cú pháp (`node --check`)**: 100% tệp `.js`/`.cjs` trong `tht-lab/` hợp lệ.
+- **Bộ kiểm lõi (`node tht-lab/tests/verify-core.cjs`)**:
+  - **11.575 khẳng định PASS** (`cases: 100`, `multiBosses: 16`).
+  - **1.264 lượt chạy hướng dẫn** deterministic (84 bài đơn lỗi × 3 phương án × 4 ca + 16 Boss × 4 trạng thái × 4 ca).
+  - **632 lần đối chiếu CPython (`python3`) thật** + **32 lượt lời giải Python thay thế** (kể cả `PY20`, `PY50` đa lỗi) + **8 ca tương đương ngữ nghĩa CPython** = khớp 100%.
+  - **100/100 ca dữ liệu tự nhập mẫu** + **6.889 lượt quét dữ liệu tự nhập hợp lệ mở rộng** trên cả 100 bài = **0 lỗi, 0 tràn bước**.
+  - **18 ca chặn cú pháp/an toàn**, **2 ca hoán đổi khối (`SC28`, `SC36`) + chặn đẩy vượt khối mũ (`hat`)**, và hồi quy `PY01`/`PY50` in thừa `print(999)` bị từ chối rõ ràng.
+- **Trình duyệt Chromium ngoại tuyến (`file://`, Playwright)**:
+  - **125 khẳng định PASS**, **0 lỗi console/pageerror**.
+  - **18 cấu hình** (`390/820/1280 × petrol/fern/copper × light/dark`): **0 tràn ngang**, nút `46×46px`, SVG `22×22px`, chỉ báo tab lệch ≤ 3px khi đổi nhanh.
+  - **100/100 bìa SVG** có cảnh riêng và `getBBox()` **0 lỗi tràn chữ**; **16/16 huy hiệu `2 lỗi`**; tương tác thực tế `SC50` (`0/2 → 1/2 partial → 2/2 pass`), `PY50` (`Tab/Shift+Tab`, `print(999)` fail, `1/2 partial`, `2/2 pass` đồng bộ tức thì), `SC28` (`Đưa xuống ↓` đạt 4/4), nút `Giảm chuyển động`, và tương thích tiến độ M0.2 (`debuglab-v1:*`).
+
+### 5.2. Hạng mục chưa kiểm trên phần cứng vật lý (báo rõ)
+- Chưa kiểm trên **trình duyệt Safari thật** (macOS / iOS WebKit).
+- Chưa kiểm trực tiếp trên **iPhone, iPad, MacBook thật** và **máy Windows phòng Tin học** (bao gồm đo 60 FPS thực địa và thao tác chạm thật trên màn hình cảm ứng).

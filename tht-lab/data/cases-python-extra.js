@@ -375,74 +375,112 @@
 
     {
       id: 'PY19', kind: 'Python', level: 'Nâng cao', vizType: 'number_strip',
+      multiBug: true,
       vizConfig: { rule: 'all', resultVar: 'gt' },
-      title: 'Tính giai thừa n! luôn ra 0',
+      title: 'Giai thừa n! sai cả khởi tạo lẫn cận lặp',
       goal: 'Tính giai thừa n! = 1 × 2 × … × n (quy ước 0! = 1)',
-      desc: 'Nhập số nguyên n (0 ≤ n ≤ 10). Tính và in n! bằng vòng lặp nhân dồn.',
-      tests: [[4, 24, 'Ca lộ lỗi (4!)'], [0, 1, 'Ca biên (0! = 1)'], [1, 1, '1!'], [5, 120, '5!']],
+      desc: 'Nhập số nguyên n (0 ≤ n ≤ 10). Chương trình tính n! đang vướng HAI lỗi ở hai dòng khác nhau: khởi tạo biến tích và cận trên vòng lặp!',
+      tests: [[0, 1, 'Bắt Lỗi 1 (0! = 1)'], [4, 24, 'Bắt Lỗi 2 (4! = 24)'], [1, 1, 'Biên 1!'], [5, 120, '5! = 120']],
       inputSpec: parseSingleInt(0, 10, 'Nhập số nguyên n (0–10)'),
       oracle: (n) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; },
-      suspectLine: 1,
-      lineNote: 'Mọi số nhân với 0 đều bằng 0! Biến tích phải khởi tạo bằng bao nhiêu?',
+      suspectLine: 1, suspectLines: [1, 2],
+      lineNote: 'Kiểm tra cả dòng 2 (`gt = 0` hay `1`) và dòng 3 (`range(1, n)` bỏ sót chính `n`!).',
       prediction: {
-        testIndex: 0,
-        question: 'Với n = 4 và khởi tạo `gt = 0`, kết quả in ra sẽ là mấy?',
-        choices: ['24', '0 (nhân với 0 luôn bằng 0!)', '10'],
+        testIndex: 1,
+        question: 'Nếu em chỉ sửa `gt = 1` ở dòng 2 mà quên sửa `range(1, n)` ở dòng 3, với n = 4 máy sẽ in ra mấy?',
+        choices: ['24 (4!)', '6 (chỉ nhân tới 3! — bỏ sót số 4!)', '0'],
         correctChoice: 1,
-        explain: '0 × 1 = 0, 0 × 2 = 0… nên khởi tạo biến tích bằng 0 khiến kết quả luôn bằng 0.'
+        explain: 'Sửa `gt = 1` giúp hết bị 0, nhưng `range(1, 4)` chỉ chạy i = 1, 2, 3 nên ra 6 thay vì 24!'
       },
-      starterCode: 'n = int(input())\ngt = 0\nfor i in range(1, n + 1):\n    gt = gt * i\nprint(gt)',
+      starterCode: 'n = int(input())\ngt = 0\nfor i in range(1, n):\n    gt = gt * i\nprint(gt)',
       solutionCode: 'n = int(input())\ngt = 1\nfor i in range(1, n + 1):\n    gt = gt * i\nprint(gt)',
-      guidedSlot: 1,
-      guidedTemplate: (v) => `n = int(input())\ngt = ${v}\nfor i in range(1, n + 1):\n    gt = gt * i\nprint(gt)`,
-      guidedOpts: ['0', '1', 'n'],
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (gt = 1)', 'Chỉ sửa Lỗi 2 (range n+1)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Khởi tạo biến tích (Dòng 2)',
+          line: 1,
+          catchTests: [0],
+          hint: 'Lỗi 1 ở dòng 2: phần tử trung hòa của phép nhân là `1` (`gt = 1`), còn `gt = 0` khiến mọi tích đều bằng 0.',
+          applyFix: (code) => code.replace('gt = 0', 'gt = 1'),
+          detectFixed: (code, v) => Boolean(v && v.results[0] && v.results[0].pass) && !/\bgt\s*=\s*0\b/.test(code)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Cận trên vòng lặp (Dòng 3)',
+          line: 2,
+          catchTests: [1, 3],
+          hint: 'Lỗi 2 ở dòng 3: `range(1, n)` dừng ở `n - 1`, phải sửa thành `range(1, n + 1)` để nhân đủ cả `n`.',
+          applyFix: (code) => code.replace('range(1, n)', 'range(1, n + 1)'),
+          detectFixed: (code) => !/range\s*\(\s*1\s*,\s*n\s*\)/.test(code)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 (n = 4) — `gt` cứ đứng mãi ở 0 dù i tăng 1, 2, 3, 4.',
-        'Tầng 2 (Khoanh vùng): Phần tử trung hòa của phép cộng là 0, còn của phép nhân là 1!',
-        'Tầng 3 (Cách sửa): Sửa dòng 2 thành `gt = 1`.'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 0 — 0! phải bằng 1, nhưng dòng 2 đang đặt `gt = 0`.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa `gt = 1` xong chạy n = 4 lại chỉ ra 6 (3!) vì dòng 3 dùng `range(1, n)` bỏ sót số 4.',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 2 thành `gt = 1` VÀ sửa dòng 3 thành `for i in range(1, n + 1):`.'
       ],
       reasons: [
-        { text: 'Biến tích phải khởi tạo bằng 1 (và đúng luôn ca biên 0! = 1); khởi tạo 0 làm mọi tích thành 0.', correct: true },
-        { text: 'Phải khởi tạo `gt = n`.', correct: false },
-        { text: 'Vòng lặp cần đổi `*` thành `+`.', correct: false }
+        { text: 'Phải sửa cả hai: khởi tạo `gt = 1` (không nhân với 0) và `range(1, n + 1)` (không bỏ sót thừa số cuối `n`).', correct: true },
+        { text: 'Chỉ cần sửa `gt = 1` là đạt 4/4.', correct: false },
+        { text: 'Chỉ cần sửa `range(1, n + 1)` là đạt 4/4.', correct: false }
       ],
-      why: 'Trong phép nhân dồn, giá trị khởi tạo luôn là 1 (khác với phép cộng dồn khởi tạo 0).'
+      why: 'Tính giai thừa n! đòi hỏi hai điều kiện đúng song song: giá trị khởi đầu của phép nhân là 1 và vòng lặp chạy đủ đến n.'
     },
 
     {
       id: 'PY20', kind: 'Python', level: 'Nâng cao', vizType: 'string_tape',
-      vizConfig: { matchChars: 'aeiou' },
-      title: 'Đếm nguyên âm bỏ sót chữ o',
-      goal: 'Đếm số nguyên âm (a, e, i, o, u) trong xâu chữ thường',
-      desc: 'Nhập xâu s gồm chữ cái thường ASCII và khoảng trắng. Đếm tổng số ký tự thuộc tập a, e, i, o, u.',
-      tests: [['hoc tin', 2, 'Ca lộ lỗi (có o)'], ['aei', 3, 'Ca không có o'], ['bcdf', 0, 'Ca biên (0)'], ['co giao', 4, 'Nhiều chữ o']],
-      inputSpec: parseAsciiText(24, false, 'Ví dụ: co giao'),
-      oracle: (s) => [...String(s)].filter((c) => 'aeiou'.includes(c)).length,
-      suspectLine: 3,
-      lineNote: 'Kiểm tra danh sách nguyên âm trong điều kiện `if c in ...:` đã đủ 5 chữ a, e, i, o, u chưa.',
+      multiBug: true,
+      vizConfig: { matchChars: 'aeiouAEIOU' },
+      title: 'Đếm nguyên âm thường & hoa sót cả hai nhánh',
+      goal: 'Đếm tổng số nguyên âm cả chữ thường (a,e,i,o,u) lẫn chữ hoa (A,E,I,O,U) trong xâu s',
+      desc: 'Nhập xâu ASCII s (gồm chữ hoa, chữ thường, khoảng trắng). Chương trình kiểm tra nhánh thường và nhánh hoa đang đều bị thiếu ký tự!',
+      tests: [['hoc', 1, 'Bắt Lỗi 1 (chữ o)'], ['OUT', 2, 'Bắt Lỗi 2 (O, U hoa)'], ['TinHoc', 2, 'Thường kết hợp'], ['AOeU', 4, 'Đủ thường & hoa']],
+      inputSpec: parseAsciiText(24, false, 'Ví dụ: TinHoc AOeU'),
+      oracle: (s) => [...String(s)].filter((c) => 'aeiouAEIOU'.includes(c)).length,
+      suspectLine: 3, suspectLines: [3, 5],
+      lineNote: 'Kiểm tra cả nhánh chữ thường ở dòng 4 và nhánh chữ hoa ở dòng 6!',
       prediction: {
-        testIndex: 0,
-        question: 'Với xâu "hoc tin", điều kiện `c in \'aeiu\'` bỏ sót chữ nào và đếm ra mấy?',
-        choices: ['2 nguyên âm', '1 nguyên âm (bỏ sót chữ o!)', '0 nguyên âm'],
+        testIndex: 1,
+        question: 'Với xâu "OUT", nhánh chữ hoa đang chỉ có `\'AEI\'` sẽ đếm ra mấy nguyên âm?',
+        choices: ['2 nguyên âm (O và U)', '0 nguyên âm (bỏ sót cả O lẫn U hoa!)', '1 nguyên âm'],
         correctChoice: 1,
-        explain: 'Trong "hoc tin" có hai nguyên âm o và i; thiếu chữ o nên máy chỉ đếm mỗi chữ i (ra 1).'
+        explain: 'Trong "OUT" có O và U hoa nhưng nhánh `elif c in \'AEI\':` không chứa O và U nên đếm ra 0!'
       },
-      starterCode: "s = input()\ndem = 0\nfor c in s:\n    if c in 'aeiu':\n        dem = dem + 1\nprint(dem)",
-      solutionCode: "s = input()\ndem = 0\nfor c in s:\n    if c in 'aeiou':\n        dem = dem + 1\nprint(dem)",
-      guidedSlot: 3,
-      guidedTemplate: (v) => `s = input()\ndem = 0\nfor c in s:\n    if c in '${v}':\n        dem = dem + 1\nprint(dem)`,
-      guidedOpts: ['aeiu', 'aeiou', 'ao'],
+      starterCode: "s = input()\ndem = 0\nfor c in s:\n    if c in 'aeiu':\n        dem = dem + 1\n    elif c in 'AEI':\n        dem = dem + 1\nprint(dem)",
+      solutionCode: "s = input()\ndem = 0\nfor c in s:\n    if c in 'aeiou':\n        dem = dem + 1\n    elif c in 'AEIOU':\n        dem = dem + 1\nprint(dem)",
+      guidedOpts: ['Mã gốc (2 lỗi)', "Chỉ sửa Lỗi 1 ('aeiou')", "Chỉ sửa Lỗi 2 ('AEIOU')", 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: "Lỗi 1 · Nhánh chữ thường thiếu 'o' (Dòng 4)",
+          line: 3,
+          catchTests: [0, 2],
+          hint: "Lỗi 1 ở dòng 4: tập nguyên âm thường bị thiếu chữ `'o'`, cần sửa `'aeiu'` thành `'aeiou'`.",
+          applyFix: (code) => code.replace("'aeiu'", "'aeiou'"),
+          detectFixed: (code, v) => Boolean(v && v.results[0] && v.results[0].pass)
+        },
+        {
+          id: 'B',
+          label: "Lỗi 2 · Nhánh chữ hoa thiếu 'O', 'U' (Dòng 6)",
+          line: 5,
+          catchTests: [1],
+          hint: "Lỗi 2 ở dòng 6: tập nguyên âm hoa bị thiếu `'O'` và `'U'`, cần sửa `'AEI'` thành `'AEIOU'`.",
+          applyFix: (code) => code.replace("'AEI'", "'AEIOU'"),
+          detectFixed: (code, v) => Boolean(v && v.results[1] && v.results[1].pass)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 ("hoc tin") từng bước — khi đi qua chữ "o", điều kiện báo Sai!',
-        'Tầng 2 (Khoanh vùng): Xâu mẫu `' + "'aeiu'" + '` bị thiếu nguyên âm `' + "'o'" + '`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 4 thành `    if c in \'aeiou\':`.'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy "hoc" — chữ "o" thường không được đếm vì dòng 4 chỉ có `\'aeiu\'`.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Chạy "OUT" — chữ "O" và "U" hoa bị bỏ sót vì dòng 6 chỉ có `\'AEI\'`.',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 4 thành `\'aeiou\'` VÀ dòng 6 thành `\'AEIOU\'` (hoặc gộp `if c in \'aeiouAEIOU\':`).'
       ],
       reasons: [
-        { text: 'Tiếng Anh/ASCII có 5 nguyên âm thường a, e, i, o, u; xâu mẫu bị thiếu chữ o.', correct: true },
-        { text: 'Chỉ cần kiểm tra `c in \'ao\'`.', correct: false },
-        { text: 'Vòng lặp `for c in s` bỏ qua khoảng trắng làm sai kết quả.', correct: false }
+        { text: 'Cần đủ cả 5 nguyên âm thường (`aeiou`) và 5 nguyên âm hoa (`AEIOU`) để không bỏ sót ký tự nào.', correct: true },
+        { text: 'Chỉ cần thêm chữ `o` vào dòng 4 là đủ cho cả chữ hoa.', correct: false },
+        { text: 'Python không phân biệt chữ hoa và chữ thường khi so sánh `in`.', correct: false }
       ],
-      why: 'Kiểm tra đủ tập 5 ký tự `\'aeiou\'` để không bỏ sót bất kỳ nguyên âm thường nào.'
+      why: 'Trong Python, chữ hoa và chữ thường là các ký tự khác nhau nên phải kiểm tra đủ cả hai tập `aeiou` và `AEIOU`.'
     },
 
     /* ===================== LÔ 3 PYTHON (PY21–PY30: 4 Dễ · 4 Trung bình · 2 Nâng cao) ===================== */
@@ -733,72 +771,110 @@
 
     {
       id: 'PY29', kind: 'Python', level: 'Nâng cao', vizType: 'bars',
-      title: 'Đếm số chữ số bỏ nhảy 2 chữ số một lúc',
-      goal: 'Đếm số chữ số của số nguyên dương n (1–999999)',
-      desc: 'Nhập số nguyên dương n. Mỗi bước vòng lặp while bỏ đi 1 chữ số cuối bằng phép chia nguyên cho 10.',
-      tests: [[1234, 4, 'Ca lộ lỗi (4 chữ số)'], [7, 1, 'Ca biên (1 chữ số)'], [99, 2, '2 chữ số'], [50000, 5, '5 chữ số']],
-      inputSpec: parseSingleInt(1, 999999, 'Nhập số nguyên dương n (1–999999)'),
+      multiBug: true,
+      title: 'Đếm số chữ số sai cả biên 0 lẫn bước chia 10',
+      goal: 'Đếm số chữ số của số nguyên không âm n (0–999999; lưu ý n = 0 có 1 chữ số!)',
+      desc: 'Nhập số nguyên không âm n. Chương trình xử lý hai trường hợp (n = 0 và n > 0) đang vướng HAI lỗi độc lập ở dòng 3 và dòng 8!',
+      tests: [[0, 1, 'Bắt Lỗi 1 (số 0 có 1 chữ số)'], [1234, 4, 'Bắt Lỗi 2 (4 chữ số)'], [7, 1, '1 chữ số'], [90500, 5, '5 chữ số']],
+      inputSpec: parseSingleInt(0, 999999, 'Nhập số nguyên không âm n (0–999999)'),
       oracle: (n) => String(n).length,
-      suspectLine: 4,
-      lineNote: 'Chia cho 100 bỏ mất 2 chữ số cùng lúc; chia cho mấy mới bỏ đúng 1 chữ số?',
+      suspectLine: 2, suspectLines: [2, 7],
+      lineNote: 'Kiểm tra cả nhánh biên `n == 0` (dòng 3) và phép cắt 1 chữ số trong vòng while (dòng 8)!',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 1234, chia `n = n // 100` mỗi lượt sẽ đếm ra mấy chữ số?',
-        choices: ['4 chữ số', '2 chữ số (bỏ 2 chữ số mỗi lần!)', '1 chữ số'],
+        question: 'Số 0 viết ra có 1 chữ số ("0"), nhưng nhánh `if n == 0:` ở dòng 3 đang in ra mấy?',
+        choices: ['1 chữ số', '0 (sai ca biên n = 0!)', '10'],
         correctChoice: 1,
-        explain: '1234 // 100 = 12 (lượt 1), 12 // 100 = 0 (lượt 2) → chỉ đếm được 2 thay vì 4.'
+        explain: 'Dòng 3 đang in 0 cho số 0; chưa hết, dòng 8 lại chia `n // 100` bỏ nhảy 2 chữ số một lúc!'
       },
-      starterCode: 'n = int(input())\ndem = 0\nwhile n > 0:\n    dem = dem + 1\n    n = n // 100\nprint(dem)',
-      solutionCode: 'n = int(input())\ndem = 0\nwhile n > 0:\n    dem = dem + 1\n    n = n // 10\nprint(dem)',
-      guidedSlot: 4,
-      guidedTemplate: (v) => `n = int(input())\ndem = 0\nwhile n > 0:\n    dem = dem + 1\n    n = n // ${v}\nprint(dem)`,
-      guidedOpts: ['100', '10', '2'],
+      starterCode: 'n = int(input())\nif n == 0:\n    print(0)\nelse:\n    dem = 0\n    while n > 0:\n        dem = dem + 1\n        n = n // 100\n    print(dem)',
+      solutionCode: 'n = int(input())\nif n == 0:\n    print(1)\nelse:\n    dem = 0\n    while n > 0:\n        dem = dem + 1\n        n = n // 10\n    print(dem)',
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (print(1))', 'Chỉ sửa Lỗi 2 (n // 10)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Ca biên n == 0 (Dòng 3)',
+          line: 2,
+          catchTests: [0],
+          hint: 'Lỗi 1 ở dòng 3: số `0` vẫn có 1 chữ số, cần sửa `print(0)` thành `print(1)`.',
+          applyFix: (code) => code.replace('print(0)', 'print(1)'),
+          detectFixed: (code, v) => Boolean(v && v.results[0] && v.results[0].pass)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Bước cắt 1 chữ số (Dòng 8)',
+          line: 7,
+          catchTests: [1, 3],
+          hint: 'Lỗi 2 ở dòng 8: trong hệ thập phân, mỗi bước phải chia `n = n // 10` (không phải `// 100`).',
+          applyFix: (code) => code.replace('n = n // 100', 'n = n // 10'),
+          detectFixed: (code, v) => Boolean(v && v.results[1] && v.results[1].pass)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 (1234) — từ 1234 tụt thẳng xuống 12 ngay lượt đầu!',
-        'Tầng 2 (Khoanh vùng): Trong hệ thập phân, mỗi lần chia nguyên cho 10 mới cắt đúng 1 chữ số cuối.',
-        'Tầng 3 (Cách sửa): Sửa dòng 5 thành `    n = n // 10`.'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 0 — số 0 có 1 chữ số nhưng dòng 3 đang `print(0)`.',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa dòng 3 xong chạy n = 1234 vẫn ra 2 vì dòng 8 chia `n // 100` bỏ 2 chữ số một lượt!',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 3 thành `    print(1)` VÀ dòng 8 thành `        n = n // 10`.'
       ],
       reasons: [
-        { text: 'Chia `n // 10` cắt đúng 1 chữ số mỗi vòng lặp; `n // 100` cắt 2 chữ số cùng lúc.', correct: true },
-        { text: 'Cần chia `n // 2`.', correct: false },
-        { text: 'Cần khởi tạo `dem = 1`.', correct: false }
+        { text: 'Phải sửa cả ca biên `n == 0` in `1` và bước lặp `n = n // 10` để cắt đúng từng chữ số thập phân.', correct: true },
+        { text: 'Chỉ cần đổi `n // 100` thành `n // 10` là đủ cho cả n = 0.', correct: false },
+        { text: 'Số 0 có 0 chữ số.', correct: false }
       ],
-      why: 'Mỗi phép chia nguyên cho 10 làm giảm đúng 1 chữ số thập phân.'
+      why: 'Vòng lặp `while n > 0` không chạy với n = 0 nên phải xử lý riêng `print(1)`, và bên trong phải chia đúng 10.'
     },
 
     {
       id: 'PY30', kind: 'Python', level: 'Nâng cao', vizType: 'bars',
-      title: 'Tổng các chữ số lại đi đếm số chữ số',
-      goal: 'Tính tổng tất cả các chữ số của số nguyên không âm n',
-      desc: 'Nhập số nguyên không âm n (0–999999). Lần lượt tách từng chữ số cuối `n % 10` và cộng vào tổng.',
-      tests: [[245, 11, 'Ca lộ lỗi (2+4+5)'], [0, 0, 'Ca biên (0)'], [111, 3, 'Ca trùng hợp (1+1+1=3)'], [908, 17, 'Có chữ số 0']],
-      inputSpec: parseSingleInt(0, 999999, 'Nhập số nguyên không âm n (0–999999)'),
-      oracle: (n) => [...String(n)].reduce((acc, ch) => acc + Number(ch), 0),
-      suspectLine: 3,
-      lineNote: 'Xem dòng cộng vào `tong` bên trong vòng lặp while: đang cộng `1` hay cộng chữ số cuối `n % 10`?',
+      multiBug: true,
+      title: 'Tổng chữ số chẵn sai cả điều kiện lọc lẫn phép cộng',
+      goal: 'Tính tổng các CHỮ SỐ CHẴN của số nguyên dương n (ví dụ 246 → 2+4+6 = 12)',
+      desc: 'Nhập số nguyên dương n (1–999999). Lần lượt tách từng chữ số `d = n % 10`, nếu `d` là chữ số chẵn thì cộng `d` vào `tong`. Đang có HAI lỗi thật!',
+      tests: [[246, 12, 'Bắt Lỗi 1 & 2 (2+4+6)'], [135, 0, 'Bắt Lỗi 1 (toàn lẻ → 0)'], [4072, 6, 'Chẵn 4, 0, 2'], [812, 10, 'Chẵn 8, 2']],
+      inputSpec: parseSingleInt(1, 999999, 'Nhập số nguyên dương n (1–999999)'),
+      oracle: (n) => [...String(n)].reduce((acc, ch) => { const d = Number(ch); return d % 2 === 0 ? acc + d : acc; }, 0),
+      suspectLine: 4, suspectLines: [4, 5],
+      lineNote: 'Kiểm tra cả điều kiện lọc chữ số chẵn ở dòng 5 (`d % 2 == 0`) và biểu thức cộng giá trị `d` ở dòng 6!',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 245, dòng `tong = tong + 1` đang cho kết quả là mấy?',
-        choices: ['11 (2 + 4 + 5)', '3 (chỉ đếm có 3 chữ số!)', '245'],
+        question: 'Nếu chỉ sửa dòng 5 thành `d % 2 == 0` mà quên sửa dòng 6 (`tong = tong + 1`), với n = 246 máy sẽ in mấy?',
+        choices: ['12 (2 + 4 + 6)', '3 (chỉ đếm có 3 chữ số chẵn chứ không cộng giá trị!)', '0'],
         correctChoice: 1,
-        explain: 'Cộng 1 mỗi lượt chỉ đếm số lượng chữ số (3), không cộng giá trị từng chữ số (5 + 4 + 2 = 11).'
+        explain: 'Sửa đúng lọc chẵn giúp chọn 2, 4, 6 nhưng cộng `+ 1` chỉ đếm ra 3 thay vì cộng `2 + 4 + 6 = 12`!'
       },
-      starterCode: 'n = int(input())\ntong = 0\nwhile n > 0:\n    tong = tong + 1\n    n = n // 10\nprint(tong)',
-      solutionCode: 'n = int(input())\ntong = 0\nwhile n > 0:\n    tong = tong + n % 10\n    n = n // 10\nprint(tong)',
-      guidedSlot: 3,
-      guidedTemplate: (v) => `n = int(input())\ntong = 0\nwhile n > 0:\n    tong = tong + ${v}\n    n = n // 10\nprint(tong)`,
-      guidedOpts: ['1', 'n % 10', 'n // 10'],
+      starterCode: 'n = int(input())\ntong = 0\nwhile n > 0:\n    d = n % 10\n    if d % 2 == 1:\n        tong = tong + 1\n    n = n // 10\nprint(tong)',
+      solutionCode: 'n = int(input())\ntong = 0\nwhile n > 0:\n    d = n % 10\n    if d % 2 == 0:\n        tong = tong + d\n    n = n // 10\nprint(tong)',
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (d % 2 == 0)', 'Chỉ sửa Lỗi 2 (tong + d)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Điều kiện lọc chữ số chẵn (Dòng 5)',
+          line: 4,
+          catchTests: [1],
+          hint: 'Lỗi 1 ở dòng 5: chữ số chẵn chia 2 dư 0 (`if d % 2 == 0:`), còn `== 1` đang lọc chữ số lẻ!',
+          applyFix: (code) => code.replace('d % 2 == 1', 'd % 2 == 0'),
+          detectFixed: (code, v) => Boolean(v && v.results[1] && v.results[1].pass) && !/d\s*%\s*2\s*==\s*1/.test(code)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Cộng giá trị chữ số d (Dòng 6)',
+          line: 5,
+          catchTests: [0, 3],
+          hint: 'Lỗi 2 ở dòng 6: muốn tính TỔNG phải cộng chính chữ số `d` (`tong = tong + d`), không cộng `1`.',
+          applyFix: (code) => code.replace('tong = tong + 1', 'tong = tong + d'),
+          detectFixed: (code) => !/tong\s*=\s*tong\s*\+\s*1\b/.test(code) && !/tong\s*\+=\s*1\b/.test(code)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Ca 3 (111) trùng hợp ra 3, nhưng Ca 1 (245) cũng ra 3 thay vì 11!',
-        'Tầng 2 (Khoanh vùng): Chữ số cuối cùng của n là `n % 10`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 4 thành `    tong = tong + n % 10`.'
+        'Tầng 1 (Lỗi 1 · Ca 2): Chạy 135 (toàn số lẻ) — tổng chẵn phải bằng 0 nhưng dòng 5 lọc `d % 2 == 1` lại đếm ra 3!',
+        'Tầng 2 (Lỗi 2 · Ca 1): Sửa `d % 2 == 0` xong chạy 246 vẫn ra 3 thay vì 12 vì dòng 6 đang cộng `+ 1` thay vì `+ d`!',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 5 thành `    if d % 2 == 0:` VÀ dòng 6 thành `        tong = tong + d`.'
       ],
       reasons: [
-        { text: 'Phải cộng chữ số cuối `n % 10` vào `tong`; cộng `1` chỉ đếm số chữ số.', correct: true },
-        { text: 'Phải cộng `n // 10`.', correct: false },
-        { text: 'Vòng lặp bị thiếu `n >= 0`.', correct: false }
+        { text: 'Phải vừa lọc đúng chữ số chẵn (`d % 2 == 0`) vừa cộng giá trị chữ số (`tong + d`) thay vì đếm `+ 1`.', correct: true },
+        { text: 'Chỉ cần sửa `d % 2 == 0` là đủ.', correct: false },
+        { text: 'Chỉ cần sửa `tong = tong + d` là đủ.', correct: false }
       ],
-      why: 'Chuẩn tách chữ số: lấy chữ số cuối bằng `n % 10`, rồi bỏ chữ số cuối bằng `n // 10`.'
+      why: 'Bài toán lọc-và-tính-tổng luôn tách rõ hai trách nhiệm: điều kiện chọn phần tử (`d % 2 == 0`) và biểu thức tích lũy (`+ d`).'
     },
 
     /* ===================== LÔ 4 PYTHON (PY31–PY40: 4 Dễ · 4 Trung bình · 2 Nâng cao) ===================== */
@@ -1016,38 +1092,38 @@
 
     {
       id: 'PY37', kind: 'Python', level: 'Trung bình', vizType: 'string_tape',
-      vizConfig: { matchChars: 'nonspace' },
-      title: 'Đếm chữ khác khoảng trắng bị ngược',
-      goal: 'Đếm số ký tự không phải khoảng trắng trong xâu s',
-      desc: 'Nhập một dòng xâu ASCII s. Đếm tất cả các ký tự khác dấu cách \' \'.',
-      tests: [['a b c', 3, 'Ca lộ lỗi'], ['tin', 3, 'Không dấu cách'], ['   ', 0, 'Ca biên (toàn cách)'], ['an va ba', 6, 'Ca mở rộng']],
-      inputSpec: parseAsciiText(24, false, 'Ví dụ: an va ba'),
-      oracle: (s) => [...String(s)].filter((c) => c !== ' ').length,
-      suspectLine: 3,
-      lineNote: 'Xem toán tử so sánh với `\' \'` ở dòng điều kiện `if`.',
+      vizConfig: { matchChars: 'a' },
+      title: 'Cờ tìm chữ a bị xóa mất ở nhánh else',
+      goal: 'In 1 nếu xâu s có chứa ít nhất một chữ \'a\' thường, ngược lại in 0',
+      desc: 'Nhập xâu ASCII s. Chương trình dùng biến cờ `co = 0`, khi gặp chữ \'a\' thì bật `co = 1`, nhưng nhánh `else` lại xóa mất cờ về 0!',
+      tests: [['ban', 1, 'Ca lộ lỗi (a ở giữa)'], ['hoa', 1, 'Ca trùng hợp (a ở cuối)'], ['tin', 0, 'Không có a'], ['an', 1, 'a ở đầu xâu']],
+      inputSpec: parseAsciiText(24, false, 'Ví dụ: ban hoc'),
+      oracle: (s) => (String(s).includes('a') ? 1 : 0),
+      suspectLine: 5,
+      lineNote: 'Khi đã thấy chữ \'a\' bật `co = 1`, nếu ký tự kế tiếp không phải \'a\' mà chạy `else: co = 0` thì dấu vết bị xóa sạch!',
       prediction: {
         testIndex: 0,
-        question: 'Với "a b c", điều kiện đang lỗi `if c == \' \':` sẽ đếm ra mấy?',
-        choices: ['3 (các chữ a, b, c)', '2 (đếm nhầm khoảng trắng!)', '5'],
+        question: 'Với xâu "ban" (chữ a nằm ở giữa, cuối là n), vì có `else: co = 0`, chương trình sẽ in mấy?',
+        choices: ['1 (tìm thấy chữ a)', '0 (chữ n ở cuối xóa mất cờ về 0!)', '3'],
         correctChoice: 1,
-        explain: '`c == \' \'` chỉ khớp 2 khoảng trắng thay vì 3 chữ cái.'
+        explain: 'Gặp a bật co = 1, nhưng sang chữ n lại rơi vào nhánh `else` nên co bị xóa về 0!'
       },
-      starterCode: "s = input()\ndem = 0\nfor c in s:\n    if c == ' ':\n        dem = dem + 1\nprint(dem)",
-      solutionCode: "s = input()\ndem = 0\nfor c in s:\n    if c != ' ':\n        dem = dem + 1\nprint(dem)",
-      guidedSlot: 3,
-      guidedTemplate: (v) => `s = input()\ndem = 0\nfor c in s:\n    if c ${v} ' ':\n        dem = dem + 1\nprint(dem)`,
-      guidedOpts: ['==', '!=', '<'],
+      starterCode: "s = input()\nco = 0\nfor c in s:\n    if c == 'a':\n        co = 1\n    else:\n        co = 0\nprint(co)",
+      solutionCode: "s = input()\nco = 0\nfor c in s:\n    if c == 'a':\n        co = 1\nprint(co)",
+      guidedSlot: 5,
+      guidedTemplate: (v) => `s = input()\nco = 0\nfor c in s:\n    if c == 'a':\n        co = 1${v}\nprint(co)`,
+      guidedOpts: ['\n    else:\n        co = 0', '', '\n    else:\n        co = 1'],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 ("tin") — có 3 chữ nhưng máy in 0!',
-        'Tầng 2 (Khoanh vùng): Muốn chọn ký tự KHÔNG PHẢI khoảng trắng phải dùng `!=`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 4 thành `    if c != \' \':`.'
+        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 ("ban") — thấy `co` lên 1 ở chữ \'a\' rồi tụt về 0 ngay ở chữ \'n\'!',
+        'Tầng 2 (Khoanh vùng): Biến cờ đã khởi tạo `co = 0` từ đầu, nên khi gặp ký tự khác \'a\' ta KHÔNG được đặt lại `co = 0`.',
+        'Tầng 3 (Cách sửa): Xóa hai dòng `else:` và `co = 0` (dòng 6–7) đi.'
       ],
       reasons: [
-        { text: 'Toán tử `!=` kiểm tra ký tự khác khoảng trắng; `==` lại đếm khoảng trắng.', correct: true },
-        { text: 'Cần dùng `c < \' \'`.', correct: false },
-        { text: 'Chỉ cần in `len(s)` là đủ.', correct: false }
+        { text: 'Biến cờ đánh dấu "đã từng xuất hiện" không được gán lại về 0 ở nhánh `else`, vì ký tự sau sẽ xóa mất kết quả trước.', correct: true },
+        { text: 'Phải đổi `else: co = 1`.', correct: false },
+        { text: 'Phải khởi tạo `co = 1` từ đầu.', correct: false }
       ],
-      why: 'Loại trừ khoảng trắng khi đếm ký tự dùng điều kiện `c != \' \'`.'
+      why: 'Mẫu chuẩn của biến cờ (flag): khởi tạo `co = 0` trước vòng lặp và chỉ bật `co = 1` khi thỏa điều kiện, không có `else: co = 0`.'
     },
 
     {
@@ -1088,73 +1164,111 @@
 
     {
       id: 'PY39', kind: 'Python', level: 'Nâng cao', vizType: 'number_strip',
+      multiBug: true,
       vizConfig: { rule: 'mod6', resultVar: 'dem' },
-      title: 'Đếm số chia hết cho cả 2 và 3 nhầm or',
-      goal: 'Đếm các số từ 1 đến n chia hết cho CẢ 2 VÀ 3',
-      desc: 'Nhập số nguyên không âm n. Một số thỏa mãn khi đồng thời chia hết cho 2 và chia hết cho 3 (bội của 6).',
-      tests: [[12, 2, 'Ca lộ lỗi (6, 12)'], [5, 0, 'Dưới 6'], [6, 1, 'Ca biên (6)'], [20, 3, '6, 12, 18']],
+      title: 'Đếm bội chung 2 và 3 sai cả cận lặp lẫn toán tử',
+      goal: 'Đếm các số từ 1 đến n (gồm cả n) chia hết cho CẢ 2 VÀ 3',
+      desc: 'Nhập số nguyên không âm n. Một số thỏa mãn khi đồng thời chia hết cho 2 và chia hết cho 3. Chương trình đang có HAI lỗi ở dòng 3 và dòng 4!',
+      tests: [[6, 1, 'Bắt Lỗi 1 & 2 (số 6)'], [12, 2, 'Bắt Lỗi 1 & 2 (6, 12)'], [5, 0, 'Bắt Lỗi 2 (dưới 6)'], [18, 3, '6, 12, 18']],
       inputSpec: parseSingleInt(0, 30, 'Nhập số nguyên n (0–30)'),
       oracle: (n) => Math.floor(n / 6),
-      suspectLine: 3,
-      lineNote: 'Phân biệt `and` (cả hai điều kiện cùng đúng) và `or` (chỉ cần một trong hai đúng).',
+      suspectLine: 2, suspectLines: [2, 3],
+      lineNote: 'Kiểm tra cả cận trên vòng lặp ở dòng 3 (`range(1, n)`) và phép nối logic `or`/`and` ở dòng 4!',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 12, dùng `or` sẽ đếm mọi số chia hết cho 2 HOẶC 3 nên ra mấy?',
-        choices: ['2 số (6 và 12)', '8 số (2,3,4,6,8,9,10,12 — quá nhiều!)', '6 số'],
+        question: 'Nếu chỉ sửa `or` thành `and` ở dòng 4 mà quên sửa `range(1, n)` ở dòng 3, với n = 6 máy đếm ra mấy?',
+        choices: ['1 số (số 6)', '0 số (vòng lặp dừng ở 5 nên bỏ sót chính số 6!)', '3 số'],
         correctChoice: 1,
-        explain: 'Dùng `or` nhận cả 2, 3, 4, 8, 9, 10 nên đếm tới 8 số thay vì 2 số (6 và 12).'
+        explain: 'Sửa `and` đúng điều kiện nhưng `range(1, 6)` chỉ duyệt 1..5 nên bỏ sót ngay số 6!'
       },
-      starterCode: 'n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0 or i % 3 == 0:\n        dem = dem + 1\nprint(dem)',
+      starterCode: 'n = int(input())\ndem = 0\nfor i in range(1, n):\n    if i % 2 == 0 or i % 3 == 0:\n        dem = dem + 1\nprint(dem)',
       solutionCode: 'n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0 and i % 3 == 0:\n        dem = dem + 1\nprint(dem)',
-      guidedSlot: 3,
-      guidedTemplate: (v) => `n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0 ${v} i % 3 == 0:\n        dem = dem + 1\nprint(dem)`,
-      guidedOpts: ['or', 'and', 'and not'],
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (range n+1)', 'Chỉ sửa Lỗi 2 (dùng and)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Vòng lặp bỏ sót chính n (Dòng 3)',
+          line: 2,
+          catchTests: [0, 1, 3],
+          hint: 'Lỗi 1 ở dòng 3: `range(1, n)` dừng trước `n`, cần sửa thành `range(1, n + 1)` để xét cả số `n`.',
+          applyFix: (code) => code.replace('range(1, n)', 'range(1, n + 1)'),
+          detectFixed: (code) => !/range\s*\(\s*1\s*,\s*n\s*\)/.test(code)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Phép nối or thay vì and (Dòng 4)',
+          line: 3,
+          catchTests: [2],
+          hint: 'Lỗi 2 ở dòng 4: "chia hết cho CẢ 2 VÀ 3" đòi hỏi toán tử `and` (`i % 2 == 0 and i % 3 == 0`), không phải `or`.',
+          applyFix: (code) => code.replace(' or ', ' and '),
+          detectFixed: (code, v) => Boolean(v && v.results[2] && v.results[2].pass) && !/\bor\b/.test(code)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (n = 5) — không có số nào chia hết cho cả 2 và 3 nhưng máy đếm ra 3 (số 2, 3, 4)!',
-        'Tầng 2 (Khoanh vùng): "Cả 2 và 3" đòi hỏi phép nối logic `and`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 4 thành `    if i % 2 == 0 and i % 3 == 0:`.'
+        'Tầng 1 (Lỗi 2 · Ca 3): Chạy n = 5 — không có bội chung 2 và 3 nào nhưng dòng 4 dùng `or` lại đếm ra 2, 3, 4!',
+        'Tầng 2 (Lỗi 1 · Ca 1): Đổi sang `and` xong chạy n = 6 lại ra 0 vì dòng 3 dùng `range(1, n)` dừng ở 5!',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 3 thành `for i in range(1, n + 1):` VÀ dòng 4 thành `    if i % 2 == 0 and i % 3 == 0:`.'
       ],
       reasons: [
-        { text: 'Phép `and` yêu cầu đồng thời chia hết cho 2 và 3; `or` chỉ cần đúng một điều kiện.', correct: true },
-        { text: 'Phải dùng `and not`.', correct: false },
-        { text: 'Vòng lặp thiếu `n + 1`.', correct: false }
+        { text: 'Phải sửa cả `range(1, n + 1)` (để xét đủ đến n) và phép nối `and` (đồng thời chia hết cho 2 và 3).', correct: true },
+        { text: 'Chỉ cần đổi `or` thành `and` là đạt 4/4.', correct: false },
+        { text: 'Chỉ cần sửa `range(1, n + 1)` là đạt 4/4.', correct: false }
       ],
-      why: 'Điều kiện đồng thời ("cả A và B") luôn nối bằng toán tử logic `and`.'
+      why: 'Đếm trên đoạn đóng [1, n] theo hai điều kiện đồng thời đòi hỏi cả cận `n + 1` lẫn toán tử logic `and`.'
     },
 
     {
       id: 'PY40', kind: 'Python', level: 'Nâng cao', vizType: 'bars',
-      title: 'Dãy Fibonacci cập nhật nhầm biến trước',
-      goal: 'In số Fibonacci thứ n (F1 = 1, F2 = 1, Fk = Fk−1 + Fk−2)',
-      desc: 'Nhập n (1 ≤ n ≤ 15). Tính số thứ n của dãy 1, 1, 2, 3, 5, 8, 13… bằng hai biến trượt a, b.',
-      tests: [[6, 8, 'Ca lộ lỗi (F6 = 8)'], [1, 1, 'Ca biên (F1)'], [3, 2, 'Ca trùng hợp (F3)'], [7, 13, 'F7 = 13']],
+      multiBug: true,
+      title: 'Dãy Fibonacci sai cả số bước lặp lẫn trượt biến',
+      goal: 'In số Fibonacci thứ n (F1 = 1, F2 = 1, F3 = 2, F4 = 3, F5 = 5, F6 = 8…)',
+      desc: 'Nhập n (1 ≤ n ≤ 15). Tính số thứ n bằng hai biến trượt a, b. Chương trình hiện vướng HAI lỗi: cận trên vòng lặp ở dòng 4 và cập nhật biến `a` ở dòng 6!',
+      tests: [[3, 2, 'Bắt Lỗi 1 (F3 = 2)'], [6, 8, 'Bắt Lỗi 2 (F6 = 8)'], [1, 1, 'Biên đầu (F1 = 1)'], [7, 13, 'F7 = 13']],
       inputSpec: parseSingleInt(1, 15, 'Nhập vị trí n (1–15)'),
       oracle: (n) => { let a = 1, b = 1; for (let i = 3; i <= n; i++) { const c = a + b; a = b; b = c; } return b; },
-      suspectLine: 5,
-      lineNote: 'Sau khi tính `c = a + b`, số liền trước mới (`a`) phải nhận giá trị cũ của `b`, không phải `c`!',
+      suspectLine: 3, suspectLines: [3, 5],
+      lineNote: 'Kiểm tra cả vòng lặp ở dòng 4 (`range(3, n)` không chạy khi n = 3!) và dòng 6 (`a = c` thay vì `a = b`)!',
       prediction: {
         testIndex: 0,
-        question: 'Với n = 6, viết `a = c` rồi `b = c` làm hai số luôn bằng nhau (2, 4, 8, 16) nên in ra mấy?',
-        choices: ['8 (Fibonacci)', '16 (nhân đôi sai vì a = c!)', '13'],
+        question: 'Với n = 3 (F3 = 2), vì dòng 4 viết `range(3, n)` (rỗng khi n = 3!), máy sẽ in ra mấy?',
+        choices: ['2 (F3 đúng)', '1 (vòng lặp không chạy lượt nào!)', '3'],
         correctChoice: 1,
-        explain: 'Gán cả a = c và b = c làm mỗi lượt sau cộng c + c = 2c → F4=4, F5=8, F6=16 thay vì 8.'
+        explain: 'range(3, 3) rỗng nên n = 3 vẫn in b = 1; chưa hết, dòng 6 viết `a = c` còn biến dãy thành 2, 4, 8, 16!'
       },
-      starterCode: 'n = int(input())\na = 1\nb = 1\nfor i in range(3, n + 1):\n    c = a + b\n    a = c\n    b = c\nprint(b)',
+      starterCode: 'n = int(input())\na = 1\nb = 1\nfor i in range(3, n):\n    c = a + b\n    a = c\n    b = c\nprint(b)',
       solutionCode: 'n = int(input())\na = 1\nb = 1\nfor i in range(3, n + 1):\n    c = a + b\n    a = b\n    b = c\nprint(b)',
-      guidedSlot: 5,
-      guidedTemplate: (v) => `n = int(input())\na = 1\nb = 1\nfor i in range(3, n + 1):\n    c = a + b\n    ${v}\n    b = c\nprint(b)`,
-      guidedOpts: ['a = c', 'a = b', 'a = a'],
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (range 3..n+1)', 'Chỉ sửa Lỗi 2 (a = b)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Vòng lặp thiếu bước thứ n (Dòng 4)',
+          line: 3,
+          catchTests: [0],
+          hint: 'Lỗi 1 ở dòng 4: để tính đến F(n) (kể cả n = 3), vòng lặp phải là `for i in range(3, n + 1):`.',
+          applyFix: (code) => code.replace('range(3, n)', 'range(3, n + 1)'),
+          detectFixed: (code, v) => Boolean(v && v.results[0] && v.results[0].pass) && !/range\s*\(\s*3\s*,\s*n\s*\)/.test(code)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Cập nhật nhầm biến trượt a (Dòng 6)',
+          line: 5,
+          catchTests: [1, 3],
+          hint: 'Lỗi 2 ở dòng 6: sau khi tính `c = a + b`, phải trượt `a = b` (không phải `a = c`) trước khi gán `b = c`.',
+          applyFix: (code) => code.replace('    a = c', '    a = b'),
+          detectFixed: (code) => !/\ba\s*=\s*c\b/.test(code)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy từng bước Ca 1 (n = 6) — ở i = 3 cả a và b đều biến thành 2 thay vì a = 1, b = 2!',
-        'Tầng 2 (Khoanh vùng): Cặp trượt mới sau `(a, b)` là `(b, c)` nên `a` phải nhận `b` trước khi `b` nhận `c`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 6 thành `    a = b`.'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 3 — F3 phải là 2 nhưng `range(3, 3)` rỗng khiến máy in 1!',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa `range(3, n + 1)` xong chạy n = 6 lại vọt lên 16 vì dòng 6 gán `a = c` làm hai số luôn bằng nhau!',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 4 thành `for i in range(3, n + 1):` VÀ dòng 6 thành `    a = b`.'
       ],
       reasons: [
-        { text: 'Phải trượt `a = b` rồi `b = c` để giữ đúng hai số liền trước; `a = c` làm dãy thành lũy thừa của 2.', correct: true },
-        { text: 'Giữ nguyên `a = a` là đúng.', correct: false },
-        { text: 'Cần đổi vòng lặp thành `range(1, n + 1)`.', correct: false }
+        { text: 'Phải vừa đủ số lượt `range(3, n + 1)` vừa trượt đúng cặp `(a, b) ← (b, c)` bằng `a = b` rồi `b = c`.', correct: true },
+        { text: 'Chỉ cần sửa `a = b` ở dòng 6 là đủ.', correct: false },
+        { text: 'Chỉ cần sửa `range(3, n + 1)` ở dòng 4 là đủ.', correct: false }
       ],
-      why: 'Trượt cửa sổ Fibonacci: tính `c = a + b`, sau đó dịch `a = b` và `b = c`.'
+      why: 'Thuật toán Fibonacci cần cả số lần trượt đúng (`n - 2` lượt từ 3 đến n) lẫn phép trượt chính xác `a = b; b = c`.'
     },
 
     /* ===================== LÔ 5 PYTHON (PY41–PY50: 4 Dễ · 4 Trung bình · 2 Nâng cao) ===================== */
@@ -1337,37 +1451,37 @@
 
     {
       id: 'PY46', kind: 'Python', level: 'Trung bình', vizType: 'bars',
-      title: 'Tổng đoạn [a, b] bỏ sót đầu mút b',
-      goal: 'Tính tổng các số nguyên từ a đến b (gồm cả a và b)',
-      desc: 'Nhập hai số nguyên a, b (0 ≤ a ≤ b ≤ 30). In tổng a + (a + 1) + … + b.',
-      tests: [[[3, 6], 18, 'Ca lộ lỗi (3+4+5+6)'], [[5, 5], 5, 'Ca biên (a = b)'], [[0, 3], 6, 'Bắt đầu từ 0'], [[1, 5], 15, 'Ca mở rộng']],
+      title: 'Tổng số chẵn trên đoạn [a, b] cộng nhầm biến a',
+      goal: 'Tính tổng các số CHẴN trong đoạn từ a đến b (gồm cả a và b)',
+      desc: 'Nhập hai số nguyên a, b (0 ≤ a ≤ b ≤ 30). Duyệt từng số chẵn `i` từ a đến b, nhưng dòng cộng lại cộng nhầm biến đầu đoạn `a` thay vì biến chạy `i`!',
+      tests: [[[2, 6], 12, 'Ca lộ lỗi (2+4+6)'], [[4, 4], 4, 'Ca trùng hợp (a = b chẵn)'], [[1, 5], 6, 'a lẻ (2+4)'], [[3, 8], 18, '4+6+8']],
       inputSpec: parseTwoInts(0, 30, 0, 30, 'Nhập a và b (0 ≤ a ≤ b ≤ 30)', (a, b) => (a > b ? 'Số đầu a phải nhỏ hơn hoặc bằng số cuối b.' : null)),
-      oracle: ([a, b]) => ((a + b) * (b - a + 1)) / 2,
-      suspectLine: 2,
-      lineNote: 'Kiểm tra cận trên trong `range(a, ...)` có bao gồm số cuối `b` không.',
+      oracle: ([a, b]) => { let s = 0; for (let i = a; i <= b; i++) if (i % 2 === 0) s += i; return s; },
+      suspectLine: 4,
+      lineNote: 'Trong vòng lặp `for i in range(a, b + 1):`, biến chạy là `i` chứ không phải hằng đầu đoạn `a`!',
       prediction: {
         testIndex: 0,
-        question: 'Với đoạn [3, 6], `range(3, 6)` chỉ cộng 3 + 4 + 5 nên in tổng bao nhiêu?',
-        choices: ['18', '12 (bỏ mất số 6!)', '15'],
+        question: 'Với đoạn [2, 6] (3 số chẵn 2, 4, 6), dòng `tong = tong + a` sẽ cộng 2 + 2 + 2 ra mấy?',
+        choices: ['12 (2 + 4 + 6)', '6 (cộng lặp lại mỗi số a = 2!)', '18'],
         correctChoice: 1,
-        explain: 'range(3, 6) dừng ở 5 nên thiếu đúng giá trị b = 6.'
+        explain: 'Biến `a` luôn giữ nguyên bằng 2 nên 3 lượt chỉ cộng `2 + 2 + 2 = 6` thay vì `2 + 4 + 6 = 12`!'
       },
-      starterCode: 'a, b = map(int, input().split())\ntong = 0\nfor i in range(a, b):\n    tong = tong + i\nprint(tong)',
-      solutionCode: 'a, b = map(int, input().split())\ntong = 0\nfor i in range(a, b + 1):\n    tong = tong + i\nprint(tong)',
-      guidedSlot: 2,
-      guidedTemplate: (v) => `a, b = map(int, input().split())\ntong = 0\nfor i in range(a, ${v}):\n    tong = tong + i\nprint(tong)`,
-      guidedOpts: ['b', 'b + 1', 'b - 1'],
+      starterCode: 'a, b = map(int, input().split())\ntong = 0\nfor i in range(a, b + 1):\n    if i % 2 == 0:\n        tong = tong + a\nprint(tong)',
+      solutionCode: 'a, b = map(int, input().split())\ntong = 0\nfor i in range(a, b + 1):\n    if i % 2 == 0:\n        tong = tong + i\nprint(tong)',
+      guidedSlot: 4,
+      guidedTemplate: (v) => `a, b = map(int, input().split())\ntong = 0\nfor i in range(a, b + 1):\n    if i % 2 == 0:\n        tong = tong + ${v}\nprint(tong)`,
+      guidedOpts: ['a', 'i', 'b'],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 2 (a = 5, b = 5) — tổng đoạn [5, 5] phải là 5 nhưng máy ra 0!',
-        'Tầng 2 (Khoanh vùng): `range(a, b)` dừng trước `b`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 3 thành `for i in range(a, b + 1):`.'
+        'Tầng 1 (Quan sát): Chạy Ca 1 (2 và 6) từng bước — khi i lên 4 rồi 6 nhưng `tong` vẫn chỉ cộng thêm 2!',
+        'Tầng 2 (Khoanh vùng): Biến thay đổi qua từng bước lặp là `i`, còn `a` cố định ở đầu đoạn.',
+        'Tầng 3 (Cách sửa): Sửa dòng 5 thành `        tong = tong + i`.'
       ],
       reasons: [
-        { text: '`range(a, b + 1)` bao gồm cả hai đầu mút a và b; `range(a, b)` bỏ mất b.', correct: true },
-        { text: 'Cần đổi thành `range(a, b - 1)`.', correct: false },
-        { text: 'Cần khởi tạo `tong = a`.', correct: false }
+        { text: 'Phải cộng biến chạy `i` vào `tong`; cộng `a` khiến mọi số chẵn đều bị thay bằng đầu mút `a`.', correct: true },
+        { text: 'Cần đổi thành `tong = tong + b`.', correct: false },
+        { text: 'Vòng lặp bị dư `b + 1`.', correct: false }
       ],
-      why: 'Duyệt đoạn đóng [a, b] trong Python luôn viết `range(a, b + 1)`.'
+      why: 'Luôn phân biệt biến đầu vào cố định (`a`, `b`) với biến chạy của vòng lặp (`i`).'
     },
 
     {
@@ -1443,78 +1557,112 @@
 
     {
       id: 'PY49', kind: 'Python', level: 'Nâng cao', vizType: 'number_strip',
+      multiBug: true,
       vizConfig: { rule: 'divisor', resultVar: 'tong' },
-      title: 'Tổng các ước của n lại đi đếm ước',
-      goal: 'Tính tổng tất cả các ước nguyên dương của n (1..n)',
-      desc: 'Nhập số nguyên dương n (1–40). Cộng tất cả các số i từ 1 đến n mà n chia hết cho i.',
-      tests: [[6, 12, 'Ca lộ lỗi (1+2+3+6)'], [1, 1, 'Ca trùng hợp (1)'], [5, 6, 'Số nguyên tố (1+5)'], [10, 18, '1+2+5+10']],
+      title: 'Tổng các ước sai cả cận lặp lẫn biểu thức cộng',
+      goal: 'Tính tổng tất cả các ước nguyên dương của n (từ 1 đến n, gồm cả chính n)',
+      desc: 'Nhập số nguyên dương n (1–40). Cộng mọi ước dương `i` của n. Chương trình đang vướng HAI lỗi: dòng 3 bỏ sót chính `n` và dòng 5 chỉ cộng `1` thay vì `i`!',
+      tests: [[1, 1, 'Bắt Lỗi 1 (ước của 1 là 1)'], [6, 12, 'Bắt Lỗi 1 & 2 (1+2+3+6)'], [4, 7, '1+2+4 = 7'], [10, 18, '1+2+5+10 = 18']],
       inputSpec: parseSingleInt(1, 40, 'Nhập số nguyên dương n (1–40)'),
       oracle: (n) => { let s = 0; for (let i = 1; i <= n; i++) if (n % i === 0) s += i; return s; },
-      suspectLine: 4,
-      lineNote: 'Xem biểu thức cộng vào `tong` khi tìm thấy một ước `i`: cộng `1` hay cộng `i`?',
+      suspectLine: 2, suspectLines: [2, 4],
+      lineNote: 'Kiểm tra cả cận trên vòng lặp ở dòng 3 (`range(1, n)`) và phép cộng vào `tong` ở dòng 5!',
       prediction: {
-        testIndex: 0,
-        question: 'Với n = 6 (các ước 1, 2, 3, 6), dòng `tong = tong + 1` cho kết quả là mấy?',
-        choices: ['12 (1 + 2 + 3 + 6)', '4 (chỉ đếm có 4 ước!)', '6'],
+        testIndex: 1,
+        question: 'Với n = 6 (các ước 1, 2, 3, 6), nếu chỉ sửa `tong = tong + i` mà quên `range(1, n + 1)`, máy in mấy?',
+        choices: ['12 (1 + 2 + 3 + 6)', '6 (chỉ cộng 1 + 2 + 3 — bỏ sót ước 6!)', '4'],
         correctChoice: 1,
-        explain: 'Cộng 1 cho mỗi ước chỉ đếm số lượng ước (4) thay vì cộng giá trị các ước (12).'
+        explain: 'Sửa `+ i` giúp cộng đúng giá trị nhưng `range(1, 6)` dừng ở 5 nên thiếu chính ước `n = 6`!'
       },
-      starterCode: 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        tong = tong + 1\nprint(tong)',
+      starterCode: 'n = int(input())\ntong = 0\nfor i in range(1, n):\n    if n % i == 0:\n        tong = tong + 1\nprint(tong)',
       solutionCode: 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        tong = tong + i\nprint(tong)',
-      guidedSlot: 4,
-      guidedTemplate: (v) => `n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        tong = tong + ${v}\nprint(tong)`,
-      guidedOpts: ['1', 'i', 'n'],
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (range n+1)', 'Chỉ sửa Lỗi 2 (tong + i)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Bỏ sót chính ước n (Dòng 3)',
+          line: 2,
+          catchTests: [0],
+          hint: 'Lỗi 1 ở dòng 3: mọi số n đều chia hết cho chính nó, nên phải duyệt `range(1, n + 1)` thay vì `range(1, n)`.',
+          applyFix: (code) => code.replace('range(1, n)', 'range(1, n + 1)'),
+          detectFixed: (code, v) => Boolean(v && v.results[0] && v.results[0].pass) && !/range\s*\(\s*1\s*,\s*n\s*\)/.test(code)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Đếm +1 thay vì cộng giá trị ước i (Dòng 5)',
+          line: 4,
+          catchTests: [1, 3],
+          hint: 'Lỗi 2 ở dòng 5: tính TỔNG ước phải cộng `i` (`tong = tong + i`), không cộng `1` (chỉ đếm số ước).',
+          applyFix: (code) => code.replace('tong = tong + 1', 'tong = tong + i'),
+          detectFixed: (code) => !/tong\s*=\s*tong\s*\+\s*1\b/.test(code) && !/tong\s*\+=\s*1\b/.test(code)
+        }
+      ],
       hints: [
-        'Tầng 1 (Quan sát): Chạy Ca 1 (n = 6) từng bước — mỗi khi chia hết, `tong` chỉ tăng thêm 1.',
-        'Tầng 2 (Khoanh vùng): Muốn tính TỔNG các ước phải cộng chính ước `i` vào `tong`.',
-        'Tầng 3 (Cách sửa): Sửa dòng 5 thành `        tong = tong + i`.'
+        'Tầng 1 (Lỗi 1 · Ca 1): Chạy n = 1 — ước của 1 là 1 nhưng `range(1, 1)` rỗng nên máy in 0!',
+        'Tầng 2 (Lỗi 2 · Ca 2): Sửa `range(1, n + 1)` xong chạy n = 6 lại chỉ ra 4 (số lượng ước) thay vì 12 vì dòng 5 đang cộng `+ 1`!',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 3 thành `for i in range(1, n + 1):` VÀ dòng 5 thành `        tong = tong + i`.'
       ],
       reasons: [
-        { text: 'Phải cộng giá trị ước `i` (`tong + i`) để tính tổng các ước; cộng `1` chỉ đếm số ước.', correct: true },
-        { text: 'Phải cộng `tong + n`.', correct: false },
-        { text: 'Điều kiện `n % i == 0` bị sai.', correct: false }
+        { text: 'Phải vừa duyệt đủ tới `n` (`range(1, n + 1)`) vừa cộng đúng giá trị ước `i` (`tong + i`).', correct: true },
+        { text: 'Chỉ cần sửa `tong = tong + i` là đủ.', correct: false },
+        { text: 'Chỉ cần sửa `range(1, n + 1)` là đủ.', correct: false }
       ],
-      why: 'Mỗi ước tìm được cần đóng góp đúng giá trị `i` của nó vào biến tổng.'
+      why: 'Tổng ước dương cần cả miền duyệt đóng [1, n] lẫn phép cộng dồn giá trị ước `i`.'
     },
 
     {
       id: 'PY50', kind: 'Python', level: 'Nâng cao', vizType: 'number_strip',
-      vizConfig: { rule: 'mod2or5not10', resultVar: 'dem' },
-      title: 'Đếm số chia hết 2 hoặc 5 quên loại bội 10',
-      goal: 'Đếm các số 1..n chia hết cho 2 hoặc 5 nhưng KHÔNG chia hết cho 10',
-      desc: 'Nhập số nguyên không âm n (0–40). Đếm i từ 1 đến n thỏa (i chia hết 2 hoặc 5) và (i không chia hết 10).',
-      tests: [[10, 5, 'Ca lộ lỗi (2,4,5,6,8)'], [5, 3, 'Ca dưới 10 (2,4,5)'], [0, 0, 'Ca biên (0)'], [20, 10, 'Loại 10 và 20']],
+      multiBug: true,
+      vizConfig: { rule: 'mod2or5not10', resultVar: 'tong' },
+      title: 'Tổng số chia hết 2 hoặc 5 (trừ bội 10) sai cả hai dòng',
+      goal: 'Tính TỔNG các số 1..n chia hết cho 2 hoặc 5 nhưng KHÔNG chia hết cho 10',
+      desc: 'Nhập số nguyên không âm n (0–40). Cộng giá trị các số i (1..n) thỏa (i chia hết 2 hoặc 5) VÀ không chia hết 10. Đang có HAI lỗi thật!',
+      tests: [[5, 11, 'Bắt Lỗi 2 (2+4+5 = 11)'], [10, 25, 'Bắt Lỗi 1 (loại 10 → 25)'], [12, 37, '25 + 12 = 37'], [1, 0, 'Ca biên (0)']],
       inputSpec: parseSingleInt(0, 40, 'Nhập số nguyên n (0–40)'),
-      oracle: (n) => { let d = 0; for (let i = 1; i <= n; i++) if ((i % 2 === 0 || i % 5 === 0) && i % 10 !== 0) d++; return d; },
-      suspectLine: 3,
-      lineNote: 'Dòng 4 mới kiểm tra chia hết cho 2 hoặc 5 — cần thêm điều kiện loại bội 10 (`and i % 10 != 0`) và đặt ngoặc đúng!',
+      oracle: (n) => { let s = 0; for (let i = 1; i <= n; i++) if ((i % 2 === 0 || i % 5 === 0) && i % 10 !== 0) s += i; return s; },
+      suspectLine: 3, suspectLines: [3, 4],
+      lineNote: 'Kiểm tra cả điều kiện loại bội 10 có ngoặc ở dòng 4 VÀ phép cộng giá trị `i` (thay vì `1`) ở dòng 5!',
       prediction: {
-        testIndex: 0,
-        question: 'Với n = 10, điều kiện chưa loại số 10 sẽ đếm cả (2, 4, 5, 6, 8, 10) ra mấy?',
-        choices: ['5 số (loại số 10)', '6 số (đếm thừa số 10!)', '4 số'],
+        testIndex: 1,
+        question: 'Với n = 10, nếu chỉ sửa dòng 5 thành `tong = tong + i` mà quên loại số 10 ở dòng 4, tổng sẽ bị cộng thừa số 10 thành mấy?',
+        choices: ['25 (2+4+5+6+8)', '35 (25 + 10 — quên loại bội 10!)', '6'],
         correctChoice: 1,
-        explain: 'Số 10 chia hết cho cả 2 và 5 nên lọt vào điều kiện cũ, làm thừa 1 số.'
+        explain: 'Sửa `+ i` giúp Ca 1 (n = 5) đúng bằng 11, nhưng tới n = 10 vẫn cộng nhầm số 10 thành 35 thay vì 25!'
       },
-      starterCode: 'n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0 or i % 5 == 0:\n        dem = dem + 1\nprint(dem)',
-      solutionCode: 'n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:\n        dem = dem + 1\nprint(dem)',
-      guidedSlot: 3,
-      guidedTemplate: (v) => `n = int(input())\ndem = 0\nfor i in range(1, n + 1):\n    if ${v}:\n        dem = dem + 1\nprint(dem)`,
-      guidedOpts: [
-        'i % 2 == 0 or i % 5 == 0',
-        '(i % 2 == 0 or i % 5 == 0) and i % 10 != 0',
-        'i % 2 == 0 or i % 5 == 0 and i % 10 != 0'
+      starterCode: 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0 or i % 5 == 0:\n        tong = tong + 1\nprint(tong)',
+      solutionCode: 'n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:\n        tong = tong + i\nprint(tong)',
+      guidedOpts: ['Mã gốc (2 lỗi)', 'Chỉ sửa Lỗi 1 (loại bội 10)', 'Chỉ sửa Lỗi 2 (tong + i)', 'Sửa đủ cả 2 lỗi'],
+      bugs: [
+        {
+          id: 'A',
+          label: 'Lỗi 1 · Điều kiện loại bội 10 và dấu ngoặc (Dòng 4)',
+          line: 3,
+          catchTests: [1, 2],
+          hint: 'Lỗi 1 ở dòng 4: cần bọc ngoặc quanh phần `or` rồi nối `and i % 10 != 0`: `if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:`.',
+          applyFix: (code) => code.replace('if i % 2 == 0 or i % 5 == 0:', 'if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:'),
+          detectFixed: (code) => /%\s*10/.test(code) && /\band\b/.test(code)
+        },
+        {
+          id: 'B',
+          label: 'Lỗi 2 · Cộng giá trị i thay vì đếm +1 (Dòng 5)',
+          line: 4,
+          catchTests: [0],
+          hint: 'Lỗi 2 ở dòng 5: bài yêu cầu tính TỔNG nên phải cộng `i` (`tong = tong + i`), không phải `+ 1`.',
+          applyFix: (code) => code.replace('tong = tong + 1', 'tong = tong + i'),
+          detectFixed: (code, v) => Boolean(v && v.results[0] && v.results[0].pass) && !/tong\s*=\s*tong\s*\+\s*1\b/.test(code)
+        }
       ],
       hints: [
-        'Tầng 1 (Quan sát): Ca 2 (n = 5) đúng vì chưa tới 10, nhưng Ca 1 (n = 10) đếm luôn số 10!',
-        'Tầng 2 (Khoanh vùng): Nhớ bọc ngoặc quanh `(i % 2 == 0 or i % 5 == 0)` trước khi nối `and i % 10 != 0` (vì `and` ưu tiên hơn `or`!).',
-        'Tầng 3 (Cách sửa): Sửa dòng 4 thành `    if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:`.'
+        'Tầng 1 (Lỗi 2 · Ca 1): Chạy n = 5 (các số thỏa là 2, 4, 5 → tổng 11) — dòng 5 cộng `+ 1` nên chỉ ra 3!',
+        'Tầng 2 (Lỗi 1 · Ca 2): Sửa `tong = tong + i` xong chạy n = 10 lại ra 35 (dư số 10!) vì dòng 4 chưa loại bội 10.',
+        'Tầng 3 (Kết hợp cả 2): Sửa dòng 4 thành `    if (i % 2 == 0 or i % 5 == 0) and i % 10 != 0:` VÀ dòng 5 thành `        tong = tong + i`.'
       ],
       reasons: [
-        { text: 'Cần thêm `and i % 10 != 0` VÀ bọc ngoặc quanh phần `or`, vì `and` có độ ưu tiên cao hơn `or`.', correct: true },
-        { text: 'Không cần ngoặc: `i % 2 == 0 or i % 5 == 0 and i % 10 != 0` là đủ (sai: số 10 vẫn qua vì `10 % 2 == 0`!).', correct: false },
-        { text: 'Cần đổi `or` thành `and`.', correct: false }
+        { text: 'Phải vừa bọc ngoặc loại bội 10 (`(i % 2 == 0 or i % 5 == 0) and i % 10 != 0`) vừa cộng giá trị `i` vào `tong`.', correct: true },
+        { text: 'Chỉ cần sửa `tong = tong + i` là đủ.', correct: false },
+        { text: 'Viết `i % 2 == 0 or i % 5 == 0 and i % 10 != 0` không cần ngoặc là đúng (sai vì `and` ưu tiên hơn `or`!).', correct: false }
       ],
-      why: 'Kết hợp điều kiện loại trừ đòi hỏi nhóm phần `or` trong ngoặc trước khi nối `and i % 10 != 0`.'
+      why: 'Bài chốt hạ kết hợp cả thứ tự ưu tiên logic (`(A or B) and C`) lẫn phân biệt tính tổng (`+ i`) với đếm (`+ 1`).'
     }
   ];
 
