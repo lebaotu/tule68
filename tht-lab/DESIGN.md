@@ -117,3 +117,6 @@ Các bài mới hiển thị mức tài nguyên/bể, mốc thời gian và vùn
 
 ### Giai đoạn 8 · Thẻ giá trị, so sánh và hàng đợi
 Mở rộng sa bàn Signal với các thẻ so sánh theo biến có thật, chỉ hiển thị số hàng chờ sau khi biến tồn tại, giới hạn hình minh họa 10 ô và ghi số thực. Sơ đồ ngưỡng nhiệt theo luật bài; không thay thế trạng thái bằng kết quả đúng. Giữ Motion UI 12.4, reduced-motion và shell đã duyệt.
+
+### Giai đoạn 9 · Bàn chơi, phản ví dụ và mẫu
+Bàn cờ đánh số ô và vị trí đang có thật, mặt xúc xắc theo số chấm đúng, thẻ số liệu hoàn tác/kiểm thử, lưới mẫu theo kích thước thật và phiếu dữ liệu. Giới hạn minh họa xâu dài 12 ký tự có ghi nhãn. Giữ Signal, motion theo dữ liệu, reduced-motion và nội dung 700 bài trước.
