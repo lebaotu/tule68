@@ -108,3 +108,6 @@ Giữ Visual+ Signal, ba theme, bìa ngữ nghĩa và Motion UI có hướng. Tr
 
 ### Giai đoạn 5 · Sa bàn tọa độ và dãy dữ liệu
 Robot thực hành góc quay, tọa độ, đường đi: bản đồ lưới có trục, điểm gốc, đường đã đi và mũi hướng theo frame thật. Không hiện robot trước khi đặt gốc. Tỷ lệ lưới ổn định trong một lần chạy, bìa tham chiếu đường của fixture đúng được sinh bằng VM khi dựng cache. Dãy dữ liệu hiển thị từng ô và chỉ số hiện tại nếu có; giữ số 0 đầu và định dạng đầu ra nguyên văn. Dùng chuyển động Signal có mục đích, tôn trọng giảm chuyển động. Giữ bố cục hệ thống và ba chủ đề.
+
+### Giai đoạn 6 · Sa bàn bit và mã tín hiệu
+Các bài mã đèn có bit 0/1 hiển thị trên ô sáng/tắt, hai hàng mã A/B tách rõ khi dò lỗi so bit. Dãy bit dài chỉ hiển thị 8 bit cuối và ghi nhãn giới hạn; giá trị tích lũy hoặc bộ đếm hiển thị từ trace thật. Giữ Signal, không dùng motion trang trí thay kết quả thực, giảm chuyển động đầy đủ.

@@ -70,17 +70,26 @@ function navCover(c){
  const [sx,sy]=pts[0],[ex,ey,dir]=pts.at(-1);
  return navGrid()+path(d,col.mint,2)+circle(X(sx),Y(sy),3,col.blue)+`<g transform="translate(${X(ex)} ${Y(ey)}) rotate(${dir})"><path d="M0 -6L-4 4L0 2L4 4Z" fill="${col.amber}" stroke="${col.ink}"/></g>`+txt(50,94,'LỘ TRÌNH',9,'middle',col.mint);
 }
+function bitGraphic(c,input,st={}){
+ const one=(label,raw,y)=>{if(typeof raw==='string'&&raw.length>8)label='8 bit cuối';let bits=typeof raw==='string'&&/^[01]+$/.test(raw)?raw.slice(-8):Number.isFinite(raw)&&raw>=0?Math.trunc(raw).toString(2).padStart(c.id==='SC210'?3:4,'0').slice(-8):'—';
+ const cells=Array.from(bits),size=Math.min(19,Math.floor(80/cells.length)),left=50-cells.length*size/2;
+ return txt(50,y,label,10,'middle',col.pale)+cells.map((b,i)=>rect(left+i*size,y+5,size-2,18,b==='1'?col.amber:'#294a58',3,col.line)+txt(left+i*size+(size-2)/2,y+18,b,11,'middle',b==='1'?col.ink:col.pale)).join('');};
+ if(c.id==='SC210')return one('Mã A',st.a??input[0],18)+one('Mã B',st.b??input[1],59);
+ if(Array.isArray(input))return one('Đầu vào',input.join(''),20)+one('Mã thực',st.mã??st.bật,61);
+ if(c.kind==='Python')return one('Tín hiệu',String(input),20)+txt(50,71,'Giá trị thực',10,'middle',col.mint)+txt(50,87,short(st.so??st.dem??st.doan??'—',10),14,'middle',col.pale);
+ return one('Ban đầu',input,20)+(Number.isFinite(st.mã)||Number.isFinite(st.bit)?one('Đang xét',st.mã??st.bit,61):txt(50,82,'Đếm: '+String(st.đếm??st.báo??'—'),11,'middle',col.pale));
+}
 function arrayGraphic(input,st){
  const items=input.slice(0,12);const active=Number.isInteger(st.i)?st.i:-1;
  return items.map((x,i)=>{const a=8+i%3*28,b=11+Math.floor(i/3)*19;return rect(a,b,26,17,i===active?col.amber:'#264c59',3,i===active?col.pale:col.line)+txt(a+13,b+12,short(x,4),10,'middle',i===active?col.ink:col.pale)}).join('')+txt(50,94,'Dãy · '+input.length+' số',10,'middle',col.mint);
 }
 function graphic(which){return (motifs[which]||motifs.signal)();}
 const scenes={};
-for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[])]){
+for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[])]){
  const cfg=c.vizConfig,first=c.tests[0],w=cfg.watch||[],m=cfg.motif;
  scenes[c.id]=()=>`<rect x="8" y="8" width="304" height="140" rx="14" fill="#152e39" stroke="#42737e"/>
  <path d="M120 16v124M127 102h177" stroke="#355960" stroke-dasharray="3 5"/>
- <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):graphic(m)}</g>
+ <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):graphic(m)}</g>
  ${txt(132,30,c.kind==='Scratch'?'KHỐI LỆNH':'PYTHON',11,'start',col.mint)}
  ${txt(132,54,'Dữ liệu: '+short(Array.isArray(first[0])?first[0].join(' · '):first[0],18),13,'start')}
  ${txt(132,76,'Mong đợi: '+short(first[1],16),13,'start',col.amber)}
@@ -99,7 +108,7 @@ function render(el,c,frame,r){
  el.dataset.vizId=c.id+'-signal';
  el.innerHTML=`<svg viewBox="0 0 360 176" role="img" aria-label="Sa bàn ${esc(c.title)}; biến thực tại bước ${frame.line+1}">
  <rect x="9" y="8" width="342" height="160" rx="14" fill="#132a34" stroke="#426a73"/>
- <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif))}</g>
+ <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif))}</g>
  ${txt(58,112,'DỮ LIỆU',10,'middle',col.mint)}
  ${txt(58,130,short(fmtInput(r.input),13),12,'middle',col.pale)}
  ${condition?txt(58,151,'Nhánh: '+condition,11,'middle',condition==='Đúng'?col.mint:col.amber):''}

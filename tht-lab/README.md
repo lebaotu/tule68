@@ -33,3 +33,6 @@ SC101–150/PY101–150, 150 mỗi ngôn ngữ. Để kiểm: `node tests/verify
 
 ### Giai đoạn 5 (400 hồ sơ)
 SC151–200/PY151–200, 200 mỗi ngôn ngữ. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage5-custom.cjs`, `node tests/verify-stage5-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Lộ trình robot trực quan lấy x/y/hướng từ trace, dữ liệu dãy của Python hiện từng số; cache dựng bằng VM thực, không thay thế thao tác chạy. Xem CHECKPOINT.md.
+
+### Giai đoạn 6 (500 hồ sơ)
+SC201–250/PY201–250, 250 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage6-custom.cjs`, `node tests/verify-stage6-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Mã bit, phép tích lũy, từ/dãy và các bài điều khiển, sa bàn đọc trạng thái thực. Xem CHECKPOINT.md.
