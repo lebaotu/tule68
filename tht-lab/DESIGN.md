@@ -111,3 +111,6 @@ Robot thực hành góc quay, tọa độ, đường đi: bản đồ lưới c�
 
 ### Giai đoạn 6 · Sa bàn bit và mã tín hiệu
 Các bài mã đèn có bit 0/1 hiển thị trên ô sáng/tắt, hai hàng mã A/B tách rõ khi dò lỗi so bit. Dãy bit dài chỉ hiển thị 8 bit cuối và ghi nhãn giới hạn; giá trị tích lũy hoặc bộ đếm hiển thị từ trace thật. Giữ Signal, không dùng motion trang trí thay kết quả thực, giảm chuyển động đầy đủ.
+
+### Giai đoạn 7 · Sa bàn tài nguyên, lịch và lưới
+Các bài mới hiển thị mức tài nguyên/bể, mốc thời gian và vùng giao, lưới theo số hàng/cột và tọa độ đang duyệt. Biến và đầu ra vẫn lấy từ snapshot chạy thật; bìa dùng dữ kiện fixture, không giả kết quả khi code sai. Mở rộng ngữ nghĩa Signal, giữ Motion UI 12.4, ba chủ đề, 4/4/2 và reduced-motion; không thay nội dung 500 bài cũ.

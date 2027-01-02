@@ -83,13 +83,59 @@ function arrayGraphic(input,st){
  const items=input.slice(0,12);const active=Number.isInteger(st.i)?st.i:-1;
  return items.map((x,i)=>{const a=8+i%3*28,b=11+Math.floor(i/3)*19;return rect(a,b,26,17,i===active?col.amber:'#264c59',3,i===active?col.pale:col.line)+txt(a+13,b+12,short(x,4),10,'middle',i===active?col.ink:col.pale)}).join('')+txt(50,94,'Dãy · '+input.length+' số',10,'middle',col.mint);
 }
+// Giai đoạn 7: sơ đồ tài nguyên/bể nhận, khoảng thời gian và lưới dựa trên biến thật.
+function resourceGraphic(c,input,st={}){
+ const id=c.id, xs=Array.isArray(input)?input:[input];
+ if(id==='SC252'){
+   const a=Number(st.a??xs[0]),b=Number(st.b??xs[1]),r=Number(st['rót']??0);
+   const tank=(x,v,label)=>rect(x,17,34,64,col.ink,5,col.blue)+rect(x+3,78-5.8*Math.max(0,Math.min(10,v)),28,5.8*Math.max(0,Math.min(10,v)),col.mint,2)+txt(x+17,94,label+' '+v,9,'middle');
+   return tank(5,a,'A')+tank(61,b,'B')+path('M41 43H59m-5 -4 5 4-5 4',col.amber,2)+txt(50,12,'Rót '+r,10,'middle',col.amber);
+ }
+ let key=['pin','bể','nuoc','còn','chưa mở','rót'].find(k=>Object.hasOwn(st,k));
+ let v=key===undefined?(id==='PY259'?10:Number(xs[0])):Number(st[key]);
+ const limit=id==='SC251'?12:id==='SC257'?9:id==='PY259'?10:Math.max(1,Number(xs[0])||0,v,24);
+ if(!Number.isFinite(v)) return graphic('water');
+ const ratio=Math.max(0,Math.min(1,v/limit));
+ return rect(20,12,60,66,col.ink,7,col.blue)+rect(25,73-56*ratio,50,56*ratio,col.mint,4)+[0,1,2,3].map(i=>path('M66 '+(22+15*i)+'h9',col.pale,1)).join('')+txt(50,50,short(v,6),16,'middle',ratio>.5?col.ink:col.pale)+txt(50,91,short(key??'ban đầu',10),10,'middle')+(v>limit?txt(50,9,'VƯỢT '+limit,8,'middle',col.amber):'');
+}
+function intervalGraphic(c,input,st={}){
+ const id=c.id,x=Array.isArray(input)?input:[input];
+ let rows;
+ if(id==='PY279')rows=[[0,x[0], 'A'],[x[1],x[1]+x[2],'B']];
+ else if(id==='SC274')rows=[[x[0],x[1],'[a,b)']];
+ else if(id==='SC275')rows=[[2,x[0],'A'],[5,9,'B']];
+ else if(id==='SC292')rows=[[20,40,'Khóa']];
+ else if(id==='PY274')rows=[[Math.min(...x),Math.max(...x),'Mốc']];
+ else return graphic('ruler');
+ const max=Math.max(1,...rows.flatMap(r=>r.slice(0,2)),...x.filter(Number.isFinite)),X=n=>10+80*n/max;
+ return path('M10 76H90',col.line,2)+rows.map(([a,b,l],i)=>{const y=19+i*28;return txt(10,y-5,l,10,'start',col.pale)+(b<a?txt(50,y+11,'rỗng',9,'middle',col.amber):rect(X(a),y,Math.max(2,X(b)-X(a)),12,i?col.amber:col.mint,3))+txt(X(a),y+24,a,8,'middle')+txt(X(b),y+24,b,8,'middle')}).join('')+txt(10,91,'0',9,'middle')+txt(90,91,max,9,'middle');
+}
+function gridGraphic(c,input,st={}){
+ const n=Number(c.id.slice(2)),xs=Array.isArray(input)?input:[input];
+ if(c.kind==='Python'&&Array.isArray(input)&&['PY285','PY286','PY287','PY288'].includes(c.id))return arrayGraphic(input,st);
+ let a=Math.max(1,Math.min(12,Number(xs[0])||1)),b=Math.max(1,Math.min(12,Number(xs[1]??xs[0])||1));
+ if(c.id==='SC282'){a=1;b=Math.min(12,Number(xs[0])||1);}
+ if(c.id==='PY281'){a=Number(xs[0]);b=4;}
+ const scale=Math.min(70/a,84/b,20),left=50-b*scale/2,top=9;
+ const row=Number(st['hàng']??st.i??-1),column=Number(st['cột']??st.j??-1);
+ return Array.from({length:a*b},(_,i)=>{const rr=Math.floor(i/b)+1,cc=i%b+1,active=rr===row&&cc===column;let fill='#31515b';if(c.id==='SC286'||c.id==='PY283'||c.id==='PY289')fill=(rr+cc)%2===0?col.blue:'#31515b';if(c.id==='SC281'||c.id==='SC289'||c.id==='PY290')fill=(rr===1||rr===a||cc===1||cc===b)?col.blue:'#31515b';return rect(left+(cc-1)*scale,top+(rr-1)*scale,Math.max(1,scale-1),Math.max(1,scale-1),active?col.amber:fill,2,col.line);}).join('')+txt(50,94,xs.join(' × '),10,'middle',col.mint);
+}
+function stage7Graphic(c,input,st={}){
+ if(Number(c.id.slice(2))<251)return null;
+ const m=c.vizConfig.motif;
+ if(m==='tank'||m==='meter')return resourceGraphic(c,input,st);
+ if(m==='interval')return intervalGraphic(c,input,st);
+ if(m==='grid')return gridGraphic(c,input,st);
+ if(m==='thermo'){const x=Number(st.n??input);return rect(42,9,16,62,col.ink,7,col.blue)+rect(46,67-54*Math.max(0,Math.min(1,x/40)),8,54*Math.max(0,Math.min(1,x/40)),x>=18&&x<=26?col.mint:col.amber,4)+circle(50,76,13,col.amber)+txt(50,80,x,10,'middle',col.ink)+txt(50,96,'18–26 °C',9,'middle')}
+ return null;
+}
 function graphic(which){return (motifs[which]||motifs.signal)();}
 const scenes={};
-for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[])]){
+for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[]),...(T.Stage7Cases||[])]){
  const cfg=c.vizConfig,first=c.tests[0],w=cfg.watch||[],m=cfg.motif;
  scenes[c.id]=()=>`<rect x="8" y="8" width="304" height="140" rx="14" fill="#152e39" stroke="#42737e"/>
  <path d="M120 16v124M127 102h177" stroke="#355960" stroke-dasharray="3 5"/>
- <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):graphic(m)}</g>
+ <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):(stage7Graphic(c,first[0])??graphic(m))}</g>
  ${txt(132,30,c.kind==='Scratch'?'KHỐI LỆNH':'PYTHON',11,'start',col.mint)}
  ${txt(132,54,'Dữ liệu: '+short(Array.isArray(first[0])?first[0].join(' · '):first[0],18),13,'start')}
  ${txt(132,76,'Mong đợi: '+short(first[1],16),13,'start',col.amber)}
@@ -108,7 +154,7 @@ function render(el,c,frame,r){
  el.dataset.vizId=c.id+'-signal';
  el.innerHTML=`<svg viewBox="0 0 360 176" role="img" aria-label="Sa bàn ${esc(c.title)}; biến thực tại bước ${frame.line+1}">
  <rect x="9" y="8" width="342" height="160" rx="14" fill="#132a34" stroke="#426a73"/>
- <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif))}</g>
+ <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(stage7Graphic(c,r.input,st)??(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif)))}</g>
  ${txt(58,112,'DỮ LIỆU',10,'middle',col.mint)}
  ${txt(58,130,short(fmtInput(r.input),13),12,'middle',col.pale)}
  ${condition?txt(58,151,'Nhánh: '+condition,11,'middle',condition==='Đúng'?col.mint:col.amber):''}

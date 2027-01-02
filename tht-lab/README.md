@@ -36,3 +36,6 @@ SC151–200/PY151–200, 200 mỗi ngôn ngữ. Kiểm: `node tests/verify-core.
 
 ### Giai đoạn 6 (500 hồ sơ)
 SC201–250/PY201–250, 250 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage6-custom.cjs`, `node tests/verify-stage6-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Mã bit, phép tích lũy, từ/dãy và các bài điều khiển, sa bàn đọc trạng thái thực. Xem CHECKPOINT.md.
+
+### Giai đoạn 7 (600 hồ sơ)
+SC251–300/PY251–300, 300 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage7-custom.cjs`, `node tests/verify-stage7-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Tài nguyên, lịch, lưới, đường đi và xác thực mã; sa bàn theo dữ kiện/trace thật. Xem CHECKPOINT.md.
