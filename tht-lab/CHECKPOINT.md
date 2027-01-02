@@ -114,3 +114,10 @@ Các cụm trùng cơ chế ở vòng 1 (`SC20/29/39` lặp số cột; `SC05/16
 ### 5.2. Hạng mục chưa kiểm trên phần cứng vật lý (báo rõ)
 - Chưa kiểm trên **trình duyệt Safari thật** (macOS / iOS WebKit).
 - Chưa kiểm trực tiếp trên **iPhone, iPad, MacBook thật** và **máy Windows phòng Tin học** (bao gồm đo 60 FPS thực địa và thao tác chạm thật trên màn hình cảm ứng).
+
+## 6. D nghiệm thu độc lập và hoàn thiện giao diện (02/01/2027)
+- Nền An: PR #87, 8f2709a8f7ecd2589769872ce1738f1b2933fb98. D chỉ chỉnh index.html, style.css, ui/app.js, ui/visualizers.js: hai thẻ lỗi không lộ dòng/khối trước khi học sinh tự chọn hoặc chủ động mở gợi ý; dự đoán độc lập từ kết quả mã gốc, tình huống dự đoán của An được giữ đầy đủ trong mục gợi ý có thể mở. Sa bàn cửa SC48 xuống dòng chữ theo kích thước khung.
+- Giữ nguyên toàn bộ data/, core/, 100 bìa SVG, 20 bài gốc, logo và 3 chủ đề. Không thêm thư viện/mã ngoài.
+- Chạy lại 11.575 kiểm định lõi; 1.264 lượt hướng dẫn; đủ 16 boss × 4 trạng thái (gốc, chỉ A, chỉ B, cả hai), 25.529 ca tự nhập hợp lệ đối chiếu oracle, 0 sai. 100 bìa có SVG riêng. Xác nhận chọn đủ 2 lỗi ở 2 vị trí và ca bắt lỗi của từng lỗi đúng.
+- Chromium cloud qua bản cục bộ: 3.187 kiểm giao diện, 0 thất bại, 18 cấu hình 390/820/1280 × 3 chủ đề × sáng/tối; 100/100 bài từ mã sai đến mã đúng, chạy 4 fixture, tua, custom; boss 0/2→1/2→2/2, tiến độ không tăng khi chỉ sửa một lỗi, gợi ý đóng lúc mở. Giảm chuyển động và hồi quy 20 bài cũ. Hình học SVG: 100 bìa, 3.792 khung ba trạng thái (và bốn trạng thái boss), 0 ngoại lệ/NaN/tràn chữ.
+- Chưa kiểm Safari, iPhone/iPad/MacBook/Windows máy thật, chưa đo 60 FPS. Dùng mô hình Scratch và tập con Python có giới hạn, không tự nhận là Scratch VM/CPython đầy đủ trên trình duyệt. Chưa merge main hoặc port baotule; thầy duyệt bản mẫu riêng trước.

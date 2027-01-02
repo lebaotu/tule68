@@ -522,7 +522,9 @@
     $('#level').textContent = c.level;
     $('#multiBugTag').hidden = !c.multiBug;
     $('#caseTitle').textContent = c.title;
-    $('#caseDesc').textContent = c.desc;
+    $('#caseDesc').textContent = c.multiBug
+      ? 'Chương trình có hai lỗi độc lập. Hãy quan sát dữ kiện, dự đoán kết quả, tự chọn từng chỗ nghi sai rồi kiểm chứng.'
+      : c.desc;
     $('#goal').textContent = c.goal;
     $('#langTag').textContent = c.kind === 'Scratch' ? 'MÔ PHỎNG KHỐI SCRATCH' : 'PYTHON TIỂU HỌC';
     $('#editorNote').textContent =
@@ -607,12 +609,14 @@
         newFixedMap[it.id] = it.fixed;
         const justFixed = it.fixed && prevBugFixedMap[it.id] === false;
         const hintOpen = openedBugHints.has(it.id);
+        const reveal = it.fixed || foundSuspects.has(it.target) || hintOpen;
+        const label = reveal ? it.label : 'Lỗi ' + it.id + ' · Chưa xác định vị trí';
         const firstTestIdx = Array.isArray(it.catchTests) && it.catchTests.length ? it.catchTests[0] : 0;
         const cls = ['bug-card', it.fixed ? 'fixed' : 'pending'];
         if (justFixed) cls.push('just-fixed');
         return `<div class="${cls.join(' ')}" data-bug-card="${esc(it.id)}">
           <div class="bug-card-top">
-            <span class="bug-card-name">${esc(it.label)}</span>
+            <span class="bug-card-name">${esc(label)}</span>
             <span class="bug-chip-state">${
               it.fixed
                 ? '<svg class="bug-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.2 14.5 16 6"/></svg>Đã sửa'
@@ -653,10 +657,45 @@
     $('#predictBody').hidden = false;
     $('#togglePredict').setAttribute('aria-expanded', 'true');
     $('#togglePredict').textContent = 'Thu gọn';
-    $('#predictQuestion').textContent = c.prediction.question;
+    const guide = $('#bossPredictGuide');
+    guide.hidden = !c.multiBug;
+    guide.open = false;
+    $('#bossGuideFeedback').hidden = true;
+    let prediction = c.prediction;
+    if (c.multiBug) {
+      // Chặng tự dò luôn hỏi về chương trình gốc; tình huống chi tiết của An
+      // (có vị trí lỗi/cách sửa) chỉ xuất hiện khi học sinh chủ động mở.
+      const starter = Verifier.getStarterProgram(c);
+      const initial = Verifier.verifyAll(c, starter);
+      const failing = initial.counterexample;
+      if (failing) {
+        fixture = failing.fixtureIndex;
+        const actual = fmtOut(failing), wanted = fmt(failing.expected);
+        const choices = Number(c.id.slice(2)) % 2 ? [actual, wanted] : [wanted, actual];
+        prediction = {
+          question: `Với dữ liệu Ca ${fixture + 1}: ${fmt(failing.input)}, em dự đoán chương trình gốc sẽ cho kết quả nào?`,
+          choices, correctChoice: choices.indexOf(actual),
+          explain: 'Hãy chạy từng bước và đối chiếu giá trị trước khi chọn vị trí nghi sai.'
+        };
+      }
+      $('#bossGuideContext').textContent = c.desc;
+      $('#bossGuideQuestion').textContent = c.prediction.question;
+      $('#bossGuideChoices').innerHTML = c.prediction.choices.map((label, idx) => `<button type="button" data-boss-guide-choice="${idx}">${esc(label)}</button>`).join('');
+      all('[data-boss-guide-choice]').forEach(btn => btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.bossGuideChoice);
+        all('[data-boss-guide-choice]').forEach(b => {
+          const idx = Number(b.dataset.bossGuideChoice);
+          b.dataset.picked = String(idx === picked);
+          b.dataset.correct = String(idx === c.prediction.correctChoice);
+        });
+        $('#bossGuideFeedback').hidden = false;
+        $('#bossGuideFeedback').textContent = (picked === c.prediction.correctChoice ? 'Dự đoán đúng! ' : 'Cùng đối chiếu nhé! ') + c.prediction.explain;
+      }));
+    }
+    $('#predictQuestion').textContent = prediction.question;
     $('#predictFeedback').hidden = true;
 
-    $('#predictChoices').innerHTML = c.prediction.choices
+    $('#predictChoices').innerHTML = prediction.choices
       .map((label, idx) => `<button type="button" data-pred="${idx}">${esc(label)}</button>`)
       .join('');
 
@@ -668,12 +707,12 @@
         all('[data-pred]').forEach((b) => {
           const idx = Number(b.dataset.pred);
           b.dataset.picked = String(idx === picked);
-          b.dataset.correct = String(idx === c.prediction.correctChoice);
+          b.dataset.correct = String(idx === prediction.correctChoice);
         });
-        const isRight = picked === c.prediction.correctChoice;
+        const isRight = picked === prediction.correctChoice;
         $('#predictFeedback').hidden = false;
         $('#predictFeedback').textContent =
-          (isRight ? 'Dự đoán rất chuẩn! ' : 'Thú vị đấy! Bấm Chạy để kiểm tra ngay: ') + c.prediction.explain;
+          (isRight ? 'Dự đoán rất chuẩn! ' : 'Thú vị đấy! Bấm Chạy để kiểm tra ngay: ') + prediction.explain;
       });
     });
   }
@@ -724,6 +763,7 @@
 
     if (c.kind === 'Python') renderPythonTraceCode();
     else renderScratchStack();
+    if (c.multiBug) renderMultiBugPanel(c, verifySummary ? verifySummary.bugStatus : null);
   }
 
   /* ======================== KHU PYTHON (ĐỒNG BỘ MÃ + KHÔNG BẪY TAB) ======================== */

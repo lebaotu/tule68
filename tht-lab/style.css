@@ -3064,3 +3064,26 @@ html[data-reduce='yes'] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* Gợi ý mở rộng có chủ đích, tách khỏi dự đoán tự dò ban đầu. */
+.predict-guide {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, rgba(80,130,130,.32));
+  border-radius: 12px;
+}
+.predict-guide > summary {
+  cursor: pointer;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.predict-guide > summary::before {
+  content: '›';
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.predict-guide[open] > summary::before { transform: rotate(90deg); }
+.predict-guide > p { margin: 8px 0; }

@@ -301,6 +301,15 @@
     const doorVar = cfg.doorVar || 'cửa';
     const label = cfg.label || 'ĐIỂM HIỆN CÓ';
     const ruleText = cfg.ruleText || 'Ngưỡng mở cửa: từ 10 trở lên';
+    // Hai dòng trên một cột hẹp; giữ nguyên ngữ nghĩa, tránh cắt chữ SC48.
+    const ruleWords = ruleText.split(/\s+/);
+    const ruleLines = [];
+    for (const word of ruleWords) {
+      const last = ruleLines.length - 1;
+      if (last < 0 || (ruleLines[last] + ' ' + word).length > 28) ruleLines.push(word);
+      else ruleLines[last] += ' ' + word;
+    }
+    const ruleSvg = ruleLines.map((line, i) => `<tspan x="174" dy="${i ? 13 : 0}">${esc(line)}</tspan>`).join('');
     const open = Number(state[doorVar] ?? 0) === 1;
     const score = Number(state[varName] ?? runResult.input ?? 0);
     el.dataset.vizId = 'door:' + caseDef.id;
@@ -312,7 +321,7 @@
       <rect x="${open ? 118 : 98}" y="30" width="50" height="116" rx="6" fill="#355e6a" stroke="#8ec4c2" opacity="${open ? 0.5 : 1}"/>
       <text x="174" y="50" font-size="11" fill="#b4dcd7" font-weight="800">${esc(label)}</text>
       <text x="174" y="90" font-size="34" fill="#f7c57c" font-weight="800">${score}</text>
-      <text x="174" y="120" font-size="10.5" fill="#8ce8d0" font-weight="700">${esc(ruleText)}</text>
+      <text x="174" y="${ruleLines.length > 1 ? 112 : 120}" font-size="10.5" fill="#8ce8d0" font-weight="700">${ruleSvg}</text>
       <text x="174" y="148" font-size="12" fill="#e6faf4">Kết quả (${esc(doorVar)}): ${open ? '1 (Đạt)' : '0 (Chưa)'}</text>
     </svg>`;
   }
