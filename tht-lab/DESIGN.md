@@ -105,3 +105,6 @@ Giữ Visual+ Signal Petrol/Hổ phách, Măng non/Lam khói, Đồng đỏ/Tím
 
 ### Giai đoạn 4: khả năng mở rộng 1.000
 Giữ Visual+ Signal, ba theme, bìa ngữ nghĩa và Motion UI có hướng. Trang được lập một lần theo kho, chỉ render 10 thẻ; dữ liệu dự đoán/ca bắt từng lỗi có cache tạo từ VM nhằm tránh timeout khi mở màn chào. Khi sửa/chạy/tua/kiểm chứng, bộ chạy vẫn đọc chương trình thực và trạng thái thực. Đầu ra chuỗi số giữ nguyên định dạng, kể cả số 0 đầu.
+
+### Giai đoạn 5 · Sa bàn tọa độ và dãy dữ liệu
+Robot thực hành góc quay, tọa độ, đường đi: bản đồ lưới có trục, điểm gốc, đường đã đi và mũi hướng theo frame thật. Không hiện robot trước khi đặt gốc. Tỷ lệ lưới ổn định trong một lần chạy, bìa tham chiếu đường của fixture đúng được sinh bằng VM khi dựng cache. Dãy dữ liệu hiển thị từng ô và chỉ số hiện tại nếu có; giữ số 0 đầu và định dạng đầu ra nguyên văn. Dùng chuyển động Signal có mục đích, tôn trọng giảm chuyển động. Giữ bố cục hệ thống và ba chủ đề.

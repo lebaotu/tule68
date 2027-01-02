@@ -5,6 +5,11 @@ const fs=require('node:fs'),path=require('node:path'),V=require('../core/verifie
 const map={};
 for(const c of V.getAllCases().filter(c=>Number(c.id.slice(2))>=51)){
  map[c.id]={first:c.prediction.testIndex,actual:c.prediction.choices[1],catchTests:c.multiBug?c.bugs.map(b=>b.catchTests):null};
+ if(c.vizConfig?.motif==='nav'){
+   const p=V.getGuidedProgram(c,c.multiBug?3:1),r=V.runFixture(c,p,0);
+   if(!r.pass)throw Error(c.id+' cover demo fixture is not correct');
+   map[c.id].path=r.trace.filter(f=>Number.isFinite(f.state?.x)&&Number.isFinite(f.state?.y)).map(f=>[f.state.x,f.state.y,Number(f.state['hướng']||0)]).filter((v,i,a)=>!i||v.some((x,j)=>x!==a[i-1][j]));
+ }
 }
 const text='/* Generated from verified starter and partial programs. Do not edit manually. */\n(function(g){g.ThtLab=g.ThtLab||{};g.ThtLab.PredictionCache='+JSON.stringify(map)+';})(typeof window!=="undefined"?window:globalThis);\n';
 const p=path.join(__dirname,'../data/prediction-cache.js');
