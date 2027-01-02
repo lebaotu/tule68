@@ -123,3 +123,6 @@ Bàn cờ đánh số ô và vị trí đang có thật, mặt xúc xắc theo s
 
 ### Giai đoạn 10 · Tuyến, ngưỡng, bản ghi và tổ hợp
 Sơ đồ tuyến có đường lựa chọn và cổng theo dữ kiện, ngưỡng thiết bị theo đúng luật đề, bản ghi tách thành thẻ dữ liệu, giá trị toán/tổ hợp lấy từ biến đang tồn tại. Giữ Signal, reduced-motion, shell và nội dung 800 bài cũ; không thêm hiệu ứng che chữ.
+
+### Giai đoạn 11 · Phiếu thử, điều kiện, dấu vết và số đo
+Sa bàn Signal bổ sung hai quân so tổng/so phép bù (hai mô hình riêng), dải dấu vết theo giá trị thật, thẻ bản ghi, nhánh điều kiện và biểu đồ đo có đường 0; ưu tiên dữ liệu đang tồn tại, không gắn kết quả đúng vào khung đang lỗi. Chuỗi dài minh họa tối đa 12 mục có nhãn, số liệu đầy đủ ở dữ liệu đầu vào/bảng biến. Các đường robot dùng tọa độ/hướng thật. Không thay shell, logo, 3 bảng màu, Motion UI 12.4, reduced-motion hoặc học liệu 900 bài cũ.

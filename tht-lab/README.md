@@ -48,3 +48,11 @@ SC351–400/PY351–400, 400 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `n
 
 ### Giai đoạn 10 (900 hồ sơ)
 SC401–450/PY401–450, 450 mỗi kho. Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage10-custom.cjs`, `node tests/verify-stage10-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Mạng điểm, ngưỡng điều khiển, ước/bội, bản ghi, tổ hợp. Xem CHECKPOINT.md.
+
+### Giai đoạn 11 — Mốc 1.000 hồ sơ (SC01–SC500, PY01–PY500)
+**500 Scratch + 500 Python**, 400 Dễ · 400 Trung bình · 200 Nâng cao. 50 trang mỗi kho và 100 trang gộp. Mỗi trang độc lập 4/4/2, trang Tất cả 5 Scratch + 5 Python (2/2/1 từng ngôn ngữ). 196 boss đa lỗi.
+- Bổ sung 100 hồ sơ SC451–500/PY451–500: quyết định theo hai điều kiện, thuật toán điểm/vòng, đo lường, bản ghi, mã kiểm tra và kiểm thử tổng hợp. Bốn ca riêng, oracle, ba tầng gợi ý, giải thích và dữ liệu tự nhập; sa bàn theo dõi trạng thái đang chạy, bìa theo dữ liệu fixture. Giữ 900 hồ sơ cũ.
+- Bài đa lỗi yêu cầu sửa độc lập tại hai vị trí, có ca phân biệt cho cả hai lỗi. Kiểm thay thế bằng chương trình khác, không chỉ sửa trùng mã mẫu.
+- Kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage11-custom.cjs`, `node tests/verify-stage11-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`.
+- Giữ 3 chủ đề và thiết lập giảm chuyển động, nhận diện HNH, tiến độ local, không CDN hay thư viện mới. Mở bằng `index.html`; không yêu cầu mạng hay tài khoản. Scratch là mô hình khối và Python là tập con tiểu học có giới hạn, không phải Scratch VM hay CPython đầy đủ. CPython thật được dùng đối chiếu trên máy kiểm.
+- Kết quả nghiệm thu và giới hạn ở CHECKPOINT.md. Đây là bản thử riêng trước phát hành; chưa port chính thức hai nhà.

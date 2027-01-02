@@ -190,7 +190,7 @@ function stage9Graphic(c,input,st={}){
 }
 // Giai đoạn 10: sơ đồ đường, ngưỡng điều khiển, bản ghi và bài toán chọn lọc.
 function stage10Graphic(c,input,st={}){
- if(Number(c.id.slice(2))<401)return null;
+ if(Number(c.id.slice(2))<401||Number(c.id.slice(2))>450)return null;
  const m=c.vizConfig.motif,arr=Array.isArray(input)?input:[input],known=k=>Object.hasOwn(st,k);
  const vals=(n=3)=>{const k=c.vizConfig.watch.filter(known).slice(0,n);return k.length?k.map(x=>[x,st[x]]):arr.slice(0,n).map((x,i)=>['D'+(i+1),x]);};
  if(m==='graph'){
@@ -226,13 +226,46 @@ function stage10Graphic(c,input,st={}){
  }
  return null;
 }
+// Giai đoạn 11: phiếu thử, chuỗi dữ liệu, trạng thái quyết định và thước đo.
+// Không hiển thị kết quả dự kiến như trạng thái đang chạy.
+function stage11Graphic(c,input,st={}){
+ if(Number(c.id.slice(2))<451)return null;
+ const m=c.vizConfig.motif,watch=c.vizConfig.watch||[],known=k=>Object.hasOwn(st,k),active=watch.filter(known);
+ const arr=Array.isArray(input)?input:typeof input==='string'?(input.includes(' ')?input.split(' '):Array.from(input)):[input];
+ if(c.id==='SC451'||c.id==='SC452'){
+  const a=st.a??arr[0],b=st.b??arr[1],sum=c.id==='SC451';
+  return circle(22,31,14,col.mint)+txt(22,35,short(a,4),12,'middle',col.ink)+circle(78,31,14,col.amber)+txt(78,35,short(b,4),12,'middle',col.ink)
+   +(sum?path('M36 31H64M22 45L50 64 78 45',col.line,2)+txt(50,28,'+',13,'middle')+txt(50,78,'TỔNG = 8?',10,'middle',col.pale)+txt(50,91,'KHÁC NHAU?',8,'middle',col.amber):path('M37 31H62m-5 -5 5 5-5 5',col.blue,2)+txt(50,23,'+2',10,'middle')+txt(50,74,'A + 2 = B?',10,'middle',col.pale));
+ }
+ if(m==='measure'){
+  const nums=active.filter(k=>typeof st[k]==='number').slice(-3).map(k=>[k,st[k]]);
+  const vals=nums.length?nums:arr.slice(0,3).map((v,i)=>['D'+(i+1),v]);
+  const max=Math.max(1,...vals.map(([,v])=>Math.abs(Number(v)||0)));
+  return path('M10 47H92',col.line,1.5)+vals.map(([k,v],i)=>{let x=13+i*28,h=26*Math.min(1,Math.abs(Number(v)||0)/max),neg=Number(v)<0;return rect(x,neg?47:47-h,20,h,i%2?col.amber:col.mint,2)+txt(x+10,12,short(k,5),8,'middle')+txt(x+10,87,short(v,5),9,'middle',col.pale)}).join('')+txt(50,96,'SỐ ĐO',8,'middle',col.mint);
+ }
+ if(m==='record'||(typeof input==='string'&&arr.length>1)){
+  const a=arr.slice(0,12);
+  const ix=Number.isInteger(st.i)?st.i:-1;
+  return a.map((v,j)=>{let x=8+j%3*28,y=9+Math.floor(j/3)*19;return rect(x,y,26,17,j===ix?col.amber:'#284b58',3,j===ix?col.pale:col.line)+txt(x+13,y+12,short(v,4),10,'middle',j===ix?col.ink:col.pale)}).join('')+txt(50,92,arr.length>12?'12 mục đầu':m==='record'?'BẢN GHI':'CHUỖI',9,'middle',col.mint);
+ }
+ if(m==='algorithm'&&Array.isArray(input)&&input.length>3)return arrayGraphic(input,st);
+ if(m==='decision'){
+  const k=active.slice(-2),rows=k.length?k.map(v=>[v,st[v]]):arr.slice(0,2).map((v,i)=>['D'+(i+1),v]);
+  return rows.map(([k,v],i)=>rect(9+i*43,8,39,25,'#294b5a',4,col.blue)+txt(28+i*43,18,short(k,5),7,'middle')+txt(28+i*43,28,short(v,5),9,'middle',col.mint)).join('')+path('M28 34L50 48 72 34',col.line,2)+path('M50 46L70 62 50 79 30 62Z',col.amber,2,'#294b58')+txt(50,65,'?',12,'middle',col.amber)+txt(50,95,'XÉT ĐIỀU KIỆN',8,'middle',col.pale);
+ }
+ if(m==='challenge'||m==='algorithm'){
+  const vals=active.length?active.slice(0,3).map(k=>[k,st[k]]):arr.slice(0,3).map((v,i)=>['D'+(i+1),v]);
+  return vals.map(([k,v],i)=>rect(10,9+i*27,80,23,i%2?'#334957':'#28505b',4,col.line)+txt(15,24+i*27,short(k,7),8,'start',col.mint)+txt(85,24+i*27,short(v,6),10,'end',col.amber)).join('')+txt(50,95,m==='challenge'?'LƯỢT THỬ':'DẤU VẾT',8,'middle');
+ }
+ return null;
+}
 function graphic(which){return (motifs[which]||motifs.signal)();}
 const scenes={};
-for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[]),...(T.Stage7Cases||[]),...(T.Stage8Cases||[]),...(T.Stage9Cases||[]),...(T.Stage10Cases||[])]){
+for(const c of [...(T.Stage3Cases||[]),...(T.Stage4Cases||[]),...(T.Stage5Cases||[]),...(T.Stage6Cases||[]),...(T.Stage7Cases||[]),...(T.Stage8Cases||[]),...(T.Stage9Cases||[]),...(T.Stage10Cases||[]),...(T.Stage11Cases||[])]){
  const cfg=c.vizConfig,first=c.tests[0],w=cfg.watch||[],m=cfg.motif;
  scenes[c.id]=()=>`<rect x="8" y="8" width="304" height="140" rx="14" fill="#152e39" stroke="#42737e"/>
  <path d="M120 16v124M127 102h177" stroke="#355960" stroke-dasharray="3 5"/>
- <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):(stage10Graphic(c,first[0])??stage9Graphic(c,first[0])??stage8Graphic(c,first[0])??stage7Graphic(c,first[0])??graphic(m))}</g>
+ <g transform="translate(11 22) scale(1.02)">${m==='nav'?navCover(c):m==='bits'?bitGraphic(c,first[0]):(stage11Graphic(c,first[0])??stage10Graphic(c,first[0])??stage9Graphic(c,first[0])??stage8Graphic(c,first[0])??stage7Graphic(c,first[0])??graphic(m))}</g>
  ${txt(132,30,c.kind==='Scratch'?'KHỐI LỆNH':'PYTHON',11,'start',col.mint)}
  ${txt(132,54,'Dữ liệu: '+short(Array.isArray(first[0])?first[0].join(' · '):first[0],18),13,'start')}
  ${txt(132,76,'Mong đợi: '+short(first[1],16),13,'start',col.amber)}
@@ -251,7 +284,7 @@ function render(el,c,frame,r){
  el.dataset.vizId=c.id+'-signal';
  el.innerHTML=`<svg viewBox="0 0 360 176" role="img" aria-label="Sa bàn ${esc(c.title)}; biến thực tại bước ${frame.line+1}">
  <rect x="9" y="8" width="342" height="160" rx="14" fill="#132a34" stroke="#426a73"/>
- <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(stage10Graphic(c,r.input,st)??stage9Graphic(c,r.input,st)??stage8Graphic(c,r.input,st)??stage7Graphic(c,r.input,st)??(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif)))}</g>
+ <g transform="translate(18 16) scale(.86)">${cfg.motif==='nav'?navigation(st,frame,r):cfg.motif==='bits'?bitGraphic(c,r.input,st):(stage11Graphic(c,r.input,st)??stage10Graphic(c,r.input,st)??stage9Graphic(c,r.input,st)??stage8Graphic(c,r.input,st)??stage7Graphic(c,r.input,st)??(Number(c.id.slice(2))>=151&&c.kind==='Python'&&Array.isArray(r.input)?arrayGraphic(r.input,st):graphic(cfg.motif)))}</g>
  ${txt(58,112,'DỮ LIỆU',10,'middle',col.mint)}
  ${txt(58,130,short(fmtInput(r.input),13),12,'middle',col.pale)}
  ${condition?txt(58,151,'Nhánh: '+condition,11,'middle',condition==='Đúng'?col.mint:col.amber):''}
