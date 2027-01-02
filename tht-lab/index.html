@@ -299,6 +299,7 @@
               <span id="caseId" class="case-id"></span>
               <span id="caseKindTag" class="kind-pill"></span>
               <span id="level" class="level"></span>
+              <span id="multiBugTag" class="multi-bug-pill" hidden>2 lỗi cần sửa</span>
               <span id="savedBadge" class="saved-pill" hidden></span>
             </div>
             <h2 id="caseTitle"></h2>
@@ -322,12 +323,26 @@
                 <g id="orbDots"></g>
                 <path class="orb-check" d="M24 53 43 71 77 31"/>
                 <path class="orb-error" d="M50 22v34M50 72v5"/>
+                <path class="orb-partial" d="M24 52a26 26 0 1 1 52 0"/>
               </svg>
             </div>
             <b id="statusText">Sẵn sàng</b>
             <span id="statusSub">Mời em quan sát</span>
           </div>
         </div>
+
+        <!-- Bảng tiến trình đa lỗi (chỉ hiện ở các bài Boss 2 lỗi) -->
+        <section id="multiBugPanel" class="panel multi-bug-panel" aria-live="polite" hidden>
+          <div class="multi-bug-head">
+            <div class="multi-bug-title">
+              <svg aria-hidden="true"><use href="#i-target"/></svg>
+              <h3>Theo dõi 2 lỗi độc lập</h3>
+            </div>
+            <span id="multiBugBadge" class="badge">0/2 lỗi đã sửa</span>
+          </div>
+          <div class="bug-progress-track" aria-hidden="true"><i id="multiBugBar"></i></div>
+          <div id="multiBugList" class="multi-bug-list"></div>
+        </section>
 
         <!-- Bước 1: Dự đoán trước khi chạy -->
         <section id="predictPanel" class="panel predict-panel">
@@ -339,6 +354,13 @@
             <p id="predictQuestion" class="predict-q"></p>
             <div id="predictChoices" class="predict-choices"></div>
             <p id="predictFeedback" class="predict-feedback" aria-live="polite" hidden></p>
+            <details id="bossPredictGuide" class="predict-guide" hidden>
+              <summary>Dự đoán có gợi ý (sau khi tự thử)</summary>
+              <p id="bossGuideContext" class="micro"></p>
+              <p id="bossGuideQuestion" class="predict-q"></p>
+              <div id="bossGuideChoices" class="predict-choices"></div>
+              <p id="bossGuideFeedback" class="predict-feedback" aria-live="polite" hidden></p>
+            </details>
           </div>
         </section>
 
@@ -384,7 +406,7 @@
                   </button>
                 </div>
                 <details id="pyGuidedBox" class="guided-box">
-                  <summary>Trợ giúp sửa nhanh (thử 3 phương án mẫu)</summary>
+                  <summary id="pyGuidedSummary">Trợ giúp sửa nhanh (thử các phương án mẫu)</summary>
                   <div id="pyGuidedOptions" class="options"></div>
                 </details>
               </div>
@@ -393,6 +415,12 @@
             <!-- KHU SCRATCH: Chồng khối tương tác + Khay linh kiện kéo-thả / chạm / bàn phím -->
             <div id="scratchWorkspace" hidden>
               <div id="scratchStack" class="scratch-stack" role="list" aria-label="Chồng khối Scratch đang chạy"></div>
+
+              <div id="scratchMoveBar" class="scratch-move-bar" role="group" aria-label="Đổi thứ tự khối đang chọn">
+                <span class="move-label">Thứ tự khối chọn:</span>
+                <button id="moveBlockUp" class="mini-btn" type="button" disabled title="Đưa khối đang chọn lên một vị trí">Đưa lên ↑</button>
+                <button id="moveBlockDown" class="mini-btn" type="button" disabled title="Đưa khối đang chọn xuống một vị trí">Đưa xuống ↓</button>
+              </div>
 
               <div class="scratch-palette-box">
                 <div class="palette-head">
@@ -533,8 +561,11 @@
   <script src="core/python-vm.js"></script>
   <script src="core/scratch-vm.js"></script>
   <script src="data/cases.js"></script>
+  <script src="data/cases-scratch-extra.js"></script>
+  <script src="data/cases-python-extra.js"></script>
   <script src="core/verifier.js"></script>
   <script src="ui/covers.js"></script>
+  <script src="ui/covers-extra.js"></script>
   <script src="ui/visualizers.js"></script>
   <script src="ui/app.js"></script>
 </body>

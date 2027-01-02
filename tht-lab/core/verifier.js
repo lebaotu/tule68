@@ -7,12 +7,20 @@
 (function (global) {
   'use strict';
 
+  let cachedNodeCases = null;
+
   function getDeps() {
-    if (typeof module !== 'undefined' && module.exports && !global.ThtLab) {
+    if (typeof module !== 'undefined' && module.exports && (!global.ThtLab || !global.ThtLab.Cases)) {
+      if (!cachedNodeCases) {
+        require('../data/cases.js');
+        require('../data/cases-scratch-extra.js');
+        require('../data/cases-python-extra.js');
+        cachedNodeCases = global.ThtLab.Cases;
+      }
       return {
-        PythonVM: require('./python-vm.js'),
-        ScratchVM: require('./scratch-vm.js'),
-        Cases: require('../data/cases.js')
+        PythonVM: (global.ThtLab && global.ThtLab.PythonVM) || require('./python-vm.js'),
+        ScratchVM: (global.ThtLab && global.ThtLab.ScratchVM) || require('./scratch-vm.js'),
+        Cases: cachedNodeCases
       };
     }
     return {
@@ -20,6 +28,10 @@
       ScratchVM: global.ThtLab.ScratchVM,
       Cases: global.ThtLab.Cases
     };
+  }
+
+  function getAllCases() {
+    return getDeps().Cases;
   }
 
   function getCaseById(id) {
@@ -36,11 +48,38 @@
   function getGuidedProgram(caseDef, optIndex) {
     const { ScratchVM } = getDeps();
     if (caseDef.kind === 'Python') {
+      if (caseDef.multiBug && Array.isArray(caseDef.bugs)) {
+        // Guided options for multi-bug: 0 = starter, 1 = fix A only, 2 = fix B only, 3 = fix A+B
+        if (optIndex === 0) return caseDef.starterCode;
+        if (optIndex === 1) return getPartialFixProgram(caseDef, [caseDef.bugs[0].id]);
+        if (optIndex === 2) return getPartialFixProgram(caseDef, [caseDef.bugs[1].id]);
+        if (optIndex === 3) return caseDef.solutionCode;
+        throw new Error('Lựa chọn Python đa lỗi không hợp lệ');
+      }
       const opt = caseDef.guidedOpts[optIndex];
       if (opt === undefined) throw new Error('Lựa chọn Python không hợp lệ');
       return caseDef.guidedTemplate(opt);
     }
     const base = ScratchVM.cloneBlocks(caseDef.starterBlocks);
+    if (caseDef.multiBug && Array.isArray(caseDef.bugs)) {
+      if (optIndex === 0) return base;
+      if (optIndex === 1) return getPartialFixProgram(caseDef, [caseDef.bugs[0].id]);
+      if (optIndex === 2) return getPartialFixProgram(caseDef, [caseDef.bugs[1].id]);
+      if (optIndex === 3) return getPartialFixProgram(caseDef, caseDef.bugs.map((b) => b.id));
+      throw new Error('Lựa chọn Scratch đa lỗi không hợp lệ');
+    }
+    if (caseDef.guidedSwaps) {
+      const action = caseDef.guidedSwaps[optIndex];
+      if (!action) throw new Error('Lựa chọn hoán đổi khối Scratch không hợp lệ');
+      if (action.kind === 'none') return base;
+      if (action.kind === 'swap') {
+        return ScratchVM.moveBlockInList(base, action.blockId, action.delta).blocks;
+      }
+      if (action.kind === 'replace') {
+        return ScratchVM.replaceBlockById(base, action.blockId, action.block).blocks;
+      }
+      return base;
+    }
     if (caseDef.guidedBlocks) {
       const repl = caseDef.guidedBlocks[optIndex];
       if (!repl) throw new Error('Lựa chọn khối Scratch không hợp lệ');
@@ -49,6 +88,94 @@
     const val = caseDef.guidedValues[optIndex];
     if (val === undefined) throw new Error('Giá trị khối Scratch không hợp lệ');
     return ScratchVM.updateBlockField(base, caseDef.suspectBlockId, caseDef.guidedField, val).blocks;
+  }
+
+  /* Tạo chương trình chỉ sửa một tập lỗi con bugIds (ví dụ ['A'], ['B'], ['A','B'] hoặc []) */
+  function getPartialFixProgram(caseDef, bugIds = []) {
+    const { ScratchVM } = getDeps();
+    const idSet = new Set(bugIds);
+    if (!caseDef.multiBug || !Array.isArray(caseDef.bugs)) {
+      return getStarterProgram(caseDef);
+    }
+    if (caseDef.kind === 'Python') {
+      let code = caseDef.starterCode;
+      for (const bug of caseDef.bugs) {
+        if (idSet.has(bug.id) && typeof bug.applyFix === 'function') {
+          code = bug.applyFix(code);
+        }
+      }
+      return code;
+    }
+    // Scratch
+    let blocks = ScratchVM.cloneBlocks(caseDef.starterBlocks);
+    for (const bug of caseDef.bugs) {
+      if (!idSet.has(bug.id)) continue;
+      if (bug.fixBlock) {
+        blocks = ScratchVM.replaceBlockById(blocks, bug.blockId, bug.fixBlock).blocks;
+      } else if (bug.fixSwap) {
+        blocks = ScratchVM.moveBlockInList(blocks, bug.fixSwap.blockId, bug.fixSwap.delta).blocks;
+      }
+    }
+    return blocks;
+  }
+
+  /* Chuẩn hóa danh sách dòng/khối nghi sai (tương thích cả đơn lỗi 20 bài cũ và đa lỗi boss) */
+  function getSuspectTargets(caseDef) {
+    if (caseDef.multiBug && Array.isArray(caseDef.bugs)) {
+      return caseDef.kind === 'Python'
+        ? caseDef.bugs.map((b) => b.line)
+        : caseDef.bugs.map((b) => b.blockId);
+    }
+    return caseDef.kind === 'Python' ? [caseDef.suspectLine] : [caseDef.suspectBlockId];
+  }
+
+  /* Kiểm trạng thái từng lỗi riêng lẻ cho bài đa lỗi (không khóa cứng cách viết hợp lệ nếu đạt 4/4) */
+  function inspectBugs(caseDef, program, verifyResult) {
+    const { ScratchVM } = getDeps();
+    if (!caseDef.multiBug || !Array.isArray(caseDef.bugs)) {
+      return { isMultiBug: false, total: 1, fixedCount: verifyResult && verifyResult.allPass ? 1 : 0, items: [] };
+    }
+    const allPass = Boolean(verifyResult && verifyResult.allPass);
+    const items = caseDef.bugs.map((bug) => {
+      let fixed = allPass;
+      if (!allPass) {
+        if (typeof bug.detectFixed === 'function') {
+          try {
+            fixed = Boolean(bug.detectFixed(program, verifyResult, ScratchVM));
+          } catch {
+            fixed = false;
+          }
+        } else if (caseDef.kind === 'Scratch' && bug.blockId && bug.fixBlock) {
+          const cur = ScratchVM.findBlockById(program, bug.blockId);
+          const normCur = cur ? ScratchVM.formatBlockText(cur, 'n') : '';
+          const normFix = ScratchVM.formatBlockText(bug.fixBlock, 'n');
+          fixed = normCur === normFix;
+        }
+      }
+      const catchPassed =
+        verifyResult && Array.isArray(bug.catchTests) && bug.catchTests.length
+          ? bug.catchTests.every((idx) => verifyResult.results[idx] && verifyResult.results[idx].pass)
+          : allPass;
+      return {
+        id: bug.id,
+        label: bug.label,
+        hint: bug.hint,
+        target: caseDef.kind === 'Python' ? bug.line : bug.blockId,
+        catchTests: bug.catchTests || [],
+        fixed,
+        catchPassed
+      };
+    });
+    const fixedCount = items.filter((it) => it.fixed).length;
+    const hasExtraLines = Boolean(verifyResult && Array.isArray(verifyResult.results) && verifyResult.results.some((r) => r.extraLines));
+    return {
+      isMultiBug: true,
+      total: items.length,
+      fixedCount,
+      allFixed: allPass,
+      partial: !allPass && !hasExtraLines && fixedCount > 0 && fixedCount < items.length,
+      items
+    };
   }
 
   function runSingle(caseDef, program, input, expectedOverride) {
@@ -168,13 +295,15 @@
     const results = caseDef.tests.map((_, idx) => runFixture(caseDef, program, idx));
     const passedCount = results.filter((r) => r.pass).length;
     const firstFail = results.find((r) => !r.pass) || null;
-    return {
+    const summary = {
       allPass: passedCount === results.length,
       passedCount,
       totalCount: results.length,
       results,
       counterexample: firstFail
     };
+    summary.bugStatus = inspectBugs(caseDef, program, summary);
+    return summary;
   }
 
   function runCustom(caseDef, program, rawInput) {
@@ -193,9 +322,13 @@
   }
 
   const api = {
+    getAllCases,
     getCaseById,
     getStarterProgram,
     getGuidedProgram,
+    getPartialFixProgram,
+    getSuspectTargets,
+    inspectBugs,
     runSingle,
     runFixture,
     verifyAll,

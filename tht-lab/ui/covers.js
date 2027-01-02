@@ -208,11 +208,19 @@
       txt(224, 130, 'Ngưỡng i ≥ 5', 14, C.gold, 800)
   };
 
+  function register(extraScenes) {
+    Object.assign(SCENES, extraScenes);
+  }
+
+  function hasScene(id) {
+    return Object.prototype.hasOwnProperty.call(SCENES, id);
+  }
+
   function art(id) {
     const fn = SCENES[id] || SCENES.SC01;
     return `<svg viewBox="0 0 320 156" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g class="cover-objects">${fn()}</g></svg>`;
   }
 
   global.ThtLab = global.ThtLab || {};
-  global.ThtLab.Covers = { art };
+  global.ThtLab.Covers = { art, register, hasScene, C, rect, box, circ, txt, p, robot };
 })(typeof window !== 'undefined' ? window : globalThis);
