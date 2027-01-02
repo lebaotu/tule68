@@ -34,9 +34,10 @@ function common(d,id,kind,rawOut){
  const spec=mkSpec(d);
  if(d.tests.length!==4)fail(id,'4 fixture bắt buộc');
  const tests=d.tests.map((x,i)=>{const p=spec.parse(spec.format(x));if(!p.ok)fail(id,'fixture ngoài miền '+fmt(x));return [x,expected(d,x),['Ca quan sát','Ca biên hoặc đối chứng','Ca kiểm quy luật','Ca mở rộng'][i]];});
- const first=tests.findIndex(t=>String(rawOut(t[0]))!==String(t[1]));
+ const cached=T.PredictionCache?.[id];
+ const first=cached?cached.first:tests.findIndex(t=>String(rawOut(t[0]))!==String(t[1]));
  if(first<0)fail(id,'mã gốc trùng tất cả');
- const inp=tests[first][0],actual=String(rawOut(inp)),want=String(tests[first][1]);
+ const inp=tests[first][0],actual=cached?cached.actual:String(rawOut(inp)),want=String(tests[first][1]);
  let distract=String(Number(want)+1);if(distract===actual||distract===want||distract==='NaN')distract='Kết quả khác';
  const choices=[want,actual,distract];
  return {id,kind,level:level(Number(id.slice(2))),title:d.title,desc:d.desc||d.goal,
@@ -61,7 +62,7 @@ function P(n,d){
   c.multiBug=true;c.suspectLines=d.faults.map(f=>f.at);
   c.guidedOpts=['Mã ban đầu','Sửa vị trí A','Sửa vị trí B','Sửa hai vị trí'];
   const apply=(program,f)=>{const q=program.split('\n');q[f.at]=d.lines[f.at];return q.join('\n');};
-  c.bugs=d.faults.map((f,i)=>{const other=d.faults[1-i],partial=apply(starter,other),catchTests=c.tests.flatMap((t,j)=>String(run(partial,t[0]))!==String(t[1])?[j]:[]);
+  c.bugs=d.faults.map((f,i)=>{const other=d.faults[1-i],partial=apply(starter,other),catchTests=T.PredictionCache?.[id]?.catchTests?.[i]??c.tests.flatMap((t,j)=>String(run(partial,t[0]))!==String(t[1])?[j]:[]);
    if(!catchTests.length)fail(id,'lỗi không độc lập');
    return {id:i?'B':'A',line:f.at,label:`Lỗi ${i?'B':'A'} · ${f.label||d.clue} (Dòng ${f.at+1})`,hint:f.hint||`Xem lại dòng ${f.at+1}: ${d.lines[f.at].trim()}`,catchTests,applyFix:p=>apply(p,f),detectFixed:p=>p.split('\n')[f.at]?.trim()===d.lines[f.at].trim()};});
  }
@@ -84,7 +85,7 @@ function S(n,d){
  }else{
   c.multiBug=true;c.suspectBlockIds=d.faults.map(f=>'b'+f.at);
   c.palette=d.faults.flatMap(f=>[option(f.bad,'Khối ban đầu'),option(f.good||SV.findBlockById(solution,'b'+f.at),'Linh kiện')]);
-  c.bugs=d.faults.map((f,i)=>{const other=d.faults[1-i],partial=repl(starter,other,'good'),catchTests=c.tests.flatMap((t,j)=>run(partial,t[0])!==t[1]?[j]:[]);
+  c.bugs=d.faults.map((f,i)=>{const other=d.faults[1-i],partial=repl(starter,other,'good'),catchTests=T.PredictionCache?.[id]?.catchTests?.[i]??c.tests.flatMap((t,j)=>run(partial,t[0])!==t[1]?[j]:[]);
    if(!catchTests.length)fail(id,'lỗi không độc lập '+i+' '+JSON.stringify(c.tests.map(t=>[t[0],run(partial,t[0]),t[1]])));
    const b=SV.findBlockById(solution,'b'+f.at),line=SV.flattenBlocks(solution).findIndex(r=>r.id==='b'+f.at);
    return {id:i?'B':'A',blockId:'b'+f.at,label:`Lỗi ${i?'B':'A'} · ${f.label||'Khối cần dò'} (Khối #${line+1})`,hint:f.hint||`Chọn khối #${line+1}: ${SV.formatBlockText(b,'n')}`,catchTests,fixBlock:simpleBlock(b)};});

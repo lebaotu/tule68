@@ -16,6 +16,7 @@
         require('../data/cases-scratch-extra.js');
         require('../data/cases-python-extra.js');
         require('../data/cases-stage3.js');
+        require('../data/cases-stage4.js');
         cachedNodeCases = global.ThtLab.Cases;
       }
       return {
@@ -234,12 +235,12 @@
         error: null,
         errorLine: -1,
         errorType: null,
-        trace: res.trace,
+        trace: typeof expected==='string' ? res.trace.map(f=>({...f,out:f.stdout?.length===1?f.stdout[0]:f.out})) : res.trace,
         stdout: res.stdout,
         stdoutText: res.stdoutText,
         extraLines,
         mismatchReason,
-        out: res.out,
+        out: typeof expected==='string' && res.stdout.length===1 ? res.stdout[0] : res.out,
         expected,
         pass: fullMatch,
         input

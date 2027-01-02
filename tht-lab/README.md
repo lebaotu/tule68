@@ -27,3 +27,6 @@ node tests/verify-core.cjs
 - `ui/stage3-visuals.js`: 100 bìa SVG mới dựa trên vật thể ngữ nghĩa của bài, 31 kiểu vật thể và sa bàn chỉ hiển thị biến đang có trong snapshot; Motion UI 12.4 nhấn biến vừa thay đổi, giữ nguyên cảnh ở 100 bài cũ.
 - `node tests/verify-core.cjs`: hồi quy toàn 200, 36 boss đa lỗi (16 cũ + 20 mới). `node tests/verify-stage3-alternatives.cjs`: 20 lời giải thay thế boss, đối chiếu Scratch mô hình/Python thật. Ghi kết quả nghiệm thu ở CHECKPOINT.md.
 - Mở `index.html` từ thư mục giải nén. Hoạt động local/offline, không dùng mạng hay thư viện mới. Mô hình Scratch và tập con Python có giới hạn không phải VM đầy đủ. Gói và máy thật cần kiểm riêng.
+
+### Giai đoạn 4 (300 hồ sơ)
+SC101–150/PY101–150, 150 mỗi ngôn ngữ. Để kiểm: `node tests/verify-core.cjs`, `node tests/verify-stage4-custom.cjs`, `node tests/verify-stage4-alternatives.cjs`, `node tests/build-prediction-cache.cjs --check`. Khi thêm hồ sơ, dựng lại cache từ chương trình thật rồi kiểm lại; cache chỉ dùng khởi tạo câu hỏi/các ca bắt lỗi, không thay thế kiểm VM khi học. Chi tiết xem CHECKPOINT.md.
